@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Investment &amp; Finance Calculators — Compound Interest, Loan EMI, Savings Goal | Numera</title>
+<meta name="description" content="Free finance calculators: compound interest with regular contributions, loan payment (EMI) calculator and savings goal planner. Instant and accurate.">
+<link rel="canonical" href="https://gregarious-licorice-1c0157.netlify.app/finance-calculators.html">
+<meta property="og:url" content="https://gregarious-licorice-1c0157.netlify.app/finance-calculators.html">
+<link rel="preload" href="styles.css" as="style">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html" dir="ltr" aria-label="Numera home"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>numera<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
+      <a href="finance-calculators.html" class="active" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">More</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Profit &amp; Loss</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Gold</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+          <a href="converters.html" data-i18n="navConverters">Converters</a>
+          <a href="date-calculators.html" data-i18n="navDate">Date &amp; Time</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Health</a>
+          <a href="math-calculators.html" data-i18n="navMath">Math</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energy</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Travel</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Statistics</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Mortgage</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Crypto</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Education</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tech</a>
+          <a href="article-compound-interest.html" data-i18n="navArticles">Guides</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="contact.html" data-i18n="navContact">Contact</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Search calculators…" autocomplete="off" aria-label="Search calculators"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">English</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en" class="active">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout2">
+  <aside class="side">
+    <div class="card">
+      <h3 data-i18n="onThisPage">On this page</h3>
+      <a href="#ci" data-i18n="ciTitle">Compound Interest Calculator</a><br>
+      <a href="#loan" data-i18n="loanTitle">Loan Payment (EMI) Calculator</a><br>
+      <a href="#sav" data-i18n="savTitle">Savings Goal Calculator</a>
+    </div>
+  </aside>
+
+  <div>
+    <div class="page-head cat-finance">
+      <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h1 data-i18n="finH1">Investment &amp; Finance Calculators</h1>
+      <p data-i18n="finH1Desc">Plan your savings, investments and borrowing with compound interest, loan payment and savings-goal calculators — all free and instant.</p>
+    </div>
+
+    <div class="calc" id="ci">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="ciTitle">Compound Interest Calculator</h2></div>
+      <p class="desc" data-i18n="ciDesc">Estimate the future value of an investment with regular contributions and compound interest.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="ciPrincipal">Initial principal (USD)</label><input id="ciPrincipal" type="number" value="10000" step="100"></div>
+        <div class="field"><label data-i18n="ciRate">Annual interest rate (%)</label><input id="ciRate" type="number" value="8" step="0.1"></div>
+        <div class="field"><label data-i18n="ciYears">Investment period (years)</label><input id="ciYears" type="number" value="15" step="1"></div>
+        <div class="field"><label data-i18n="ciContrib">Monthly contribution (USD)</label><input id="ciContrib" type="number" value="250" step="10"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="ciTitle">Compound Interest Calculator</div>
+        <div class="rrow"><span data-i18n="ciFuture">Future value</span><b id="ciFuture">—</b></div>
+        <div class="rrow"><span data-i18n="ciContribs">Total contributions</span><b id="ciContribs">—</b></div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="ciInterest">Interest earned</span><span class="big" id="ciInterest">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="loan">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="loanTitle">Loan Payment (EMI) Calculator</h2></div>
+      <p class="desc" data-i18n="loanDesc">Calculate the monthly payment, total repayment and total interest for a loan.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="loanAmount">Loan amount (USD)</label><input id="loanAmount" type="number" value="200000" step="1000"></div>
+        <div class="field"><label data-i18n="loanRate">Annual interest rate (%)</label><input id="loanRate" type="number" value="6.5" step="0.1"></div>
+        <div class="field"><label data-i18n="loanTerm">Loan term (years)</label><input id="loanTerm" type="number" value="30" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="loanTitle">Loan Payment (EMI) Calculator</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="loanMonthly">Monthly payment</span><span class="big" id="loanMonthly">—</span></div>
+        <div class="rrow"><span data-i18n="loanTotal">Total repayment</span><b id="loanTotal">—</b></div>
+        <div class="rrow"><span data-i18n="loanInterest">Total interest</span><b id="loanInterest">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="sav">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="savTitle">Savings Goal Calculator</h2></div>
+      <p class="desc" data-i18n="savDesc">Find the monthly deposit needed to reach a savings goal with compound interest.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="savGoal">Savings goal (USD)</label><input id="savGoal" type="number" value="50000" step="100"></div>
+        <div class="field"><label data-i18n="savRate">Annual interest rate (%)</label><input id="savRate" type="number" value="6" step="0.1"></div>
+        <div class="field"><label data-i18n="savYears">Time to goal (years)</label><input id="savYears" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="savTitle">Savings Goal Calculator</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="savMonthly">Required monthly deposit</span><span class="big" id="savMonthly">—</span></div>
+        <div class="rrow"><span data-i18n="savDeposited">Total deposited</span><b id="savDeposited">—</b></div>
+        <div class="rrow"><span data-i18n="savEarned">Interest earned</span><b id="savEarned">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="dti">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="dtiTitle">Debt-to-Income Calculator</h2></div>
+      <p class="desc" data-i18n="dtiDesc">Calculate your debt-to-income ratio — the percentage of your income that goes to debt payments.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="dtiIncome">Monthly income ($)</label><input id="dtiIncome" type="number" value="5000" step="0.01"></div>
+        <div class="field"><label data-i18n="dtiDebts">Monthly debt payments ($)</label><input id="dtiDebts" type="number" value="1500" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="dtiTitle">Debt-to-Income Calculator</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="dtiPctL">Debt-to-income ratio</span><span class="big" id="dtiPct">—</span></div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="dtiStatusL">Assessment</span><b id="dtiStatus">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="ar">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="arTitle">Annualized Return Calculator</h2></div>
+      <p class="desc" data-i18n="arDesc">Calculate the compound annual growth rate (CAGR) of an investment from its initial to final value over a number of years.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="arInit">Initial value ($)</label><input id="arInit" type="number" value="10000" step="0.01"></div>
+        <div class="field"><label data-i18n="arFinal">Final value ($)</label><input id="arFinal" type="number" value="18000" step="0.01"></div>
+        <div class="field"><label data-i18n="arYears">Years</label><input id="arYears" type="number" value="5" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="arTitle">Annualized Return Calculator</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="arCagrL">Annualized return (CAGR)</span><span class="big" id="arCagr">—</span></div>
+        <div class="rrow"><span data-i18n="arAbsL">Total gain</span><b id="arAbs">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="rt">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="rtTitle">Retirement Planner</h2></div>
+      <p class="desc" data-i18n="rtDesc">Estimate the future value of your retirement savings given your current age, target age, monthly contribution, and expected return rate.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="rtAge">Current age</label><input id="rtAge" type="number" value="30" step="1"></div>
+        <div class="field"><label data-i18n="rtTarget">Retirement age</label><input id="rtTarget" type="number" value="60" step="1"></div>
+        <div class="field"><label data-i18n="rtMonthly">Monthly contribution ($)</label><input id="rtMonthly" type="number" value="500" step="0.01"></div>
+        <div class="field"><label data-i18n="rtRate">Expected return rate (%)</label><input id="rtRate" type="number" value="7" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="rtTitle">Retirement Planner</div>
+        <div class="rrow"><span data-i18n="rtYearsL">Years until retirement</span><b id="retYears">—</b></div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="rtFVL">Future value</span><span class="big" id="retFV">—</span></div>
+        <div class="rrow"><span data-i18n="rtContribL">Total contributions</span><b id="retContrib">—</b></div>
+        <div class="rrow"><span data-i18n="rtGainL">Investment growth</span><b id="retGain">—</b></div>
+      </div>
+    </div>
+
+
+    <div class="calc" id="if">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="ifTitle">Inflation Calculator</h2></div>
+      <p class="desc" data-i18n="ifDesc">Calculate how inflation reduces the purchasing power of money over time.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="ifAmount">Amount ($)</label><input id="ifAmount" type="number" value="1000" step="0.01"></div>
+        <div class="field"><label data-i18n="ifRate">Inflation rate (%)</label><input id="ifRate" type="number" value="3" step="0.01"></div>
+        <div class="field"><label data-i18n="ifYears">Years</label><input id="ifYears" type="number" value="10" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="ifTitle">Inflation Calculator</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="ifFutureL">Future equivalent value</span><span class="big" id="ifFuture">—</span></div>
+        <div class="rrow"><span data-i18n="ifLossL">Lost purchasing power</span><b id="ifLoss">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="sc">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="scTitle">Salary Comparison Calculator</h2></div>
+      <p class="desc" data-i18n="scDesc">Compare two salaries and find the difference between them.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="scSal1">Salary 1 ($/year)</label><input id="scSal1" type="number" value="50000" step="0.01"></div>
+        <div class="field"><label data-i18n="scSal2">Salary 2 ($/year)</label><input id="scSal2" type="number" value="65000" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="scTitle">Salary Comparison</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="scDiffL">Difference</span><span class="big" id="scDiff">—</span></div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="scBetterL">Higher salary</span><b id="scBetter">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="ig">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="13" r="1"/></svg></div>
+      <h2 data-i18n="igTitle">Investment Growth Calculator</h2></div>
+      <p class="desc" data-i18n="igDesc">Calculate the future value of an investment with an initial principal and regular monthly contributions.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="igPrincipal">Initial principal ($)</label><input id="igPrincipal" type="number" value="10000" step="0.01"></div>
+        <div class="field"><label data-i18n="igMonthly">Monthly contribution ($)</label><input id="igMonthly" type="number" value="200" step="0.01"></div>
+        <div class="field"><label data-i18n="igRate">Annual return rate (%)</label><input id="igRate" type="number" value="8" step="0.01"></div>
+        <div class="field"><label data-i18n="igYears">Years</label><input id="igYears" type="number" value="10" step="0.01"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="igTitle">Investment Growth</div>
+        <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="igFVL">Future value</span><span class="big" id="igFV">—</span></div>
+        <div class="rrow"><span data-i18n="igContribL">Total contributions</span><b id="igContrib">—</b></div>
+        <div class="rrow"><span data-i18n="igGainL">Investment growth</span><b id="igGain">—</b></div>
+      </div>
+    </div>
+
+    <h2 class="section" data-i18n="finFaqTitle">FAQ</h2>
+    <div class="calc" id="cl">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0.01M8 15h2M12 15h2M16 15h0.01M9 19h6"/></svg></div>
+      <h2 data-i18n="clTitle">Car Loan Calculator</h2></div>
+      <p class="desc" data-i18n="clDesc">Estimate your monthly car loan payment, total interest and total cost over the loan term.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="clPrice">Vehicle price</label><input id="clPrice" type="number" value="25000" step="0.01"></div>
+      <div class="field"><label data-i18n="clDown">Down payment</label><input id="clDown" type="number" value="5000" step="0.01"></div>
+      <div class="field"><label data-i18n="clApr">Interest rate (%)</label><input id="clApr" type="number" value="6" step="0.01"></div>
+      <div class="field"><label data-i18n="clTerm">Loan term (months)</label><input id="clTerm" type="number" value="60" step="1"></div>
+      </div>
+      <div class="result" data-recalc="carLoan">
+        <div class="rtitle" data-i18n="clTitle">Car Loan Calculator</div>
+        <div class="rrow"><span data-i18n="clPayment">Monthly payment</span><b id="clPayment" class="big">—</b></div>
+      <div class="rrow"><span data-i18n="clInterest">Total interest</span><b id="clInterest">—</b></div>
+      <div class="rrow"><span data-i18n="clTotal">Total cost</span><b id="clTotal">—</b></div>
+      </div>
+    </div>
+
+<div class="calc" id="cc">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0.01M8 15h2M12 15h2M16 15h0.01M9 19h6"/></svg></div>
+      <h2 data-i18n="ccTitle">Credit Card Payoff Calculator</h2></div>
+      <p class="desc" data-i18n="ccDesc">Find how many months it will take to pay off your credit card balance and the total interest you will pay.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="ccBalance">Current balance</label><input id="ccBalance" type="number" value="8000" step="0.01"></div>
+      <div class="field"><label data-i18n="ccApr">Annual interest rate (%)</label><input id="ccApr" type="number" value="22" step="0.01"></div>
+      <div class="field"><label data-i18n="ccPayment">Monthly payment</label><input id="ccPayment" type="number" value="300" step="0.01"></div>
+      </div>
+      <div class="result" data-recalc="ccPayoff">
+        <div class="rtitle" data-i18n="ccTitle">Credit Card Payoff Calculator</div>
+        <div class="rrow"><span data-i18n="ccMonths">Months to pay off</span><b id="ccMonths" class="big">—</b></div>
+      <div class="rrow"><span data-i18n="ccInterest">Total interest</span><b id="ccInterest">—</b></div>
+      </div>
+    </div>
+
+<div class="calc" id="lp">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0.01M8 15h2M12 15h2M16 15h0.01M9 19h6"/></svg></div>
+      <h2 data-i18n="lpTitle">Lease Payment Calculator</h2></div>
+      <p class="desc" data-i18n="lpDesc">Estimate your monthly lease payment and total lease cost from capitalized cost, residual and money factor.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="lpCapCost">Capitalized (vehicle) cost</label><input id="lpCapCost" type="number" value="30000" step="0.01"></div>
+      <div class="field"><label data-i18n="lpResidual">Residual value</label><input id="lpResidual" type="number" value="15000" step="0.01"></div>
+      <div class="field"><label data-i18n="lpTerm">Lease term (months)</label><input id="lpTerm" type="number" value="36" step="1"></div>
+      <div class="field"><label data-i18n="lpMoneyFactor">Money factor</label><input id="lpMoneyFactor" type="number" value="0.0012" step="0.0001"></div>
+      </div>
+      <div class="result" data-recalc="leasePay">
+        <div class="rtitle" data-i18n="lpTitle">Lease Payment Calculator</div>
+        <div class="rrow"><span data-i18n="lpPayment">Monthly payment</span><b id="lpPayment" class="big">—</b></div>
+      <div class="rrow"><span data-i18n="lpDepreciation">Total depreciation</span><b id="lpDepreciation">—</b></div>
+      <div class="rrow"><span data-i18n="lpFinance">Total finance cost</span><b id="lpFinance">—</b></div>
+      <div class="rrow"><span data-i18n="lpTotal">Total lease cost</span><b id="lpTotal">—</b></div>
+      </div>
+    </div>
+
+<div class="calc" id="fa">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0.01M8 15h2M12 15h2M16 15h0.01M9 19h6"/></svg></div>
+      <h2 data-i18n="faTitle">Future Value of an Annuity Calculator</h2></div>
+      <p class="desc" data-i18n="faDesc">Calculate the future value of a series of regular payments using the annuity growth formula.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="faPayment">Periodic payment</label><input id="faPayment" type="number" value="200" step="0.01"></div>
+      <div class="field"><label data-i18n="faRate">Rate per period (%)</label><input id="faRate" type="number" value="0.5" step="0.01"></div>
+      <div class="field"><label data-i18n="faPeriods">Number of periods</label><input id="faPeriods" type="number" value="120" step="1"></div>
+      </div>
+      <div class="result" data-recalc="fvAnnuity">
+        <div class="rtitle" data-i18n="faTitle">Future Value of an Annuity Calculator</div>
+        <div class="rrow"><span data-i18n="faFuture">Future value</span><b id="faFuture" class="big">—</b></div>
+      <div class="rrow"><span data-i18n="faContrib">Total contributions</span><b id="faContrib">—</b></div>
+      <div class="rrow"><span data-i18n="faInterest">Interest earned</span><b id="faInterest">—</b></div>
+      </div>
+    </div>
+
+<div class="calc" id="r72">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M16 11h0.01M8 15h2M12 15h2M16 15h0.01M9 19h6"/></svg></div>
+      <h2 data-i18n="r72Title">Rule of 72 Calculator</h2></div>
+      <p class="desc" data-i18n="r72Desc">Estimate how many years it will take for an investment to double at a given annual interest rate.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="r72Principal">Principal amount</label><input id="r72Principal" type="number" value="10000" step="0.01"></div>
+      <div class="field"><label data-i18n="r72Rate">Annual interest rate (%)</label><input id="r72Rate" type="number" value="8" step="0.01"></div>
+      </div>
+      <div class="result" data-recalc="rule72">
+        <div class="rtitle" data-i18n="r72Title">Rule of 72 Calculator</div>
+        <div class="rrow"><span data-i18n="r72Years">Years to double</span><b id="r72Years" class="big">—</b></div>
+      <div class="rrow"><span data-i18n="r72Doubled">Doubled amount</span><b id="r72Doubled">—</b></div>
+      <div class="rrow"><span data-i18n="r72Actual">Actual value in those years</span><b id="r72Actual">—</b></div>
+      </div>
+    </div>
+        <div class="calc" id="am">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="amTitle">Loan Amortization Calculator</h2></div>
+      <p class="desc" data-i18n="amDesc">See your monthly payment, total interest and total repayment over the loan term.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="amPrincipalLbl">Loan amount (USD)</label><input id="amPrincipal" type="number" value="200000" step="1000"></div>
+        <div class="field"><label data-i18n="amRateLbl">Annual interest rate (%)</label><input id="amRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="amTermLbl">Loan term (years)</label><input id="amTerm" type="number" value="30" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="amTitle">Loan Amortization Calculator</div>
+        <div class="rrow"><span data-i18n="amPaymentLbl">Monthly payment</span><span class="big" id="amPayment">—</span></div>
+        <div class="rrow"><span data-i18n="amInterestLbl">Total interest</span><b class="" id="amInterest">—</b></div>
+        <div class="rrow"><span data-i18n="amTotalLbl">Total repayment</span><b class="" id="amTotal">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="infl">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="inflTitle">Inflation Calculator</h2></div>
+      <p class="desc" data-i18n="inflDesc">Estimate what an amount will be worth in the future after inflation.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="inflNowLbl">Amount today (USD)</label><input id="inflNow" type="number" value="1000" step="100"></div>
+        <div class="field"><label data-i18n="inflRateLbl">Inflation rate (%)</label><input id="inflRate" type="number" value="3" step="0.1"></div>
+        <div class="field"><label data-i18n="inflYearsLbl">Years</label><input id="inflYears" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="inflTitle">Inflation Calculator</div>
+        <div class="rrow"><span data-i18n="inflFutureLbl">Future value</span><span class="big" id="inflFuture">—</span></div>
+        <div class="rrow"><span data-i18n="inflLossLbl">Purchasing power lost</span><b class="" id="inflLoss">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="stax">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="staxTitle">Sales Tax Calculator</h2></div>
+      <p class="desc" data-i18n="staxDesc">Add sales tax to a price and see the final total.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="staxPriceLbl">Price (USD)</label><input id="staxPrice" type="number" value="50" step="0.5"></div>
+        <div class="field"><label data-i18n="staxRateLbl">Sales tax rate (%)</label><input id="staxRate" type="number" value="8" step="0.1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="staxTitle">Sales Tax Calculator</div>
+        <div class="rrow"><span data-i18n="staxTaxLbl">Tax amount</span><b class="" id="staxTax">—</b></div>
+        <div class="rrow"><span data-i18n="staxTotalLbl">Total with tax</span><span class="big" id="staxTotal">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="dp">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="dpTitle">Debt Payoff Calculator</h2></div>
+      <p class="desc" data-i18n="dpDesc">Find how many months it takes to clear a debt and the interest paid.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="dpBalanceLbl">Current balance (USD)</label><input id="dpBalance" type="number" value="5000" step="100"></div>
+        <div class="field"><label data-i18n="dpRateLbl">Annual interest rate (%)</label><input id="dpRate" type="number" value="18" step="0.1"></div>
+        <div class="field"><label data-i18n="dpPaymentLbl">Monthly payment</label><input id="dpPayment" type="number" value="300" step="10"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="dpTitle">Debt Payoff Calculator</div>
+        <div class="rrow"><span data-i18n="dpMonthsLbl">Months to pay off</span><span class="big" id="dpMonths">—</span></div>
+        <div class="rrow"><span data-i18n="dpInterestLbl">Total interest</span><b class="" id="dpInterest">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="sl">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="slTitle">Student Loan Calculator</h2></div>
+      <p class="desc" data-i18n="slDesc">Estimate your student loan payment and total interest over the term.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="slPrincipalLbl">Loan amount (USD)</label><input id="slPrincipal" type="number" value="30000" step="1000"></div>
+        <div class="field"><label data-i18n="slRateLbl">Annual interest rate (%)</label><input id="slRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="slTermLbl">Repayment term (years)</label><input id="slTerm" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="slTitle">Student Loan Calculator</div>
+        <div class="rrow"><span data-i18n="slPaymentLbl">Monthly payment</span><span class="big" id="slPayment">—</span></div>
+        <div class="rrow"><span data-i18n="slTotalLbl">Total repayment</span><b class="" id="slTotal">—</b></div>
+        <div class="rrow"><span data-i18n="slInterestLbl">Total interest</span><b class="" id="slInterest">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="si">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="siTitle">Simple Interest Calculator</h2></div>
+      <p class="desc" data-i18n="siDesc">Calculate simple interest and the final amount.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="siPrincipalLbl">Principal (USD)</label><input id="siPrincipal" type="number" value="1000" step="100"></div>
+        <div class="field"><label data-i18n="siRateLbl">Annual rate (%)</label><input id="siRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="siTimeLbl">Time (years)</label><input id="siTime" type="number" value="3" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="siTitle">Simple Interest Calculator</div>
+        <div class="rrow"><span data-i18n="siInterestLbl">Interest</span><b class="" id="siInterest">—</b></div>
+        <div class="rrow"><span data-i18n="siTotalLbl">Total amount</span><span class="big" id="siTotal">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="aff">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="affTitle">House Affordability Calculator</h2></div>
+      <p class="desc" data-i18n="affDesc">Estimate the loan amount you can afford from income and expenses.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="affIncomeLbl">Monthly income (USD)</label><input id="affIncome" type="number" value="5000" step="100"></div>
+        <div class="field"><label data-i18n="affExpensesLbl">Monthly expenses (USD)</label><input id="affExpenses" type="number" value="2000" step="100"></div>
+        <div class="field"><label data-i18n="affRateLbl">Annual interest rate (%)</label><input id="affRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="affTermLbl">Loan term (years)</label><input id="affTerm" type="number" value="30" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="affTitle">House Affordability Calculator</div>
+        <div class="rrow"><span data-i18n="affPaymentLbl">Max monthly payment</span><b class="" id="affPayment">—</b></div>
+        <div class="rrow"><span data-i18n="affLoanLbl">Max loan amount</span><span class="big" id="affLoan">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="pp">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="ppTitle">Payback Period Calculator</h2></div>
+      <p class="desc" data-i18n="ppDesc">Find how many years it takes an investment to pay back its cost.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="ppInvestLbl">Initial investment (USD)</label><input id="ppInvest" type="number" value="10000" step="100"></div>
+        <div class="field"><label data-i18n="ppCashflowLbl">Annual cash flow (USD)</label><input id="ppCashflow" type="number" value="2500" step="100"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="ppTitle">Payback Period Calculator</div>
+        <div class="rrow"><span data-i18n="ppYearsLbl">Payback period (years)</span><span class="big" id="ppYears">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="pv">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="pvTitle">Present Value Calculator</h2></div>
+      <p class="desc" data-i18n="pvDesc">Calculate the present value of a future sum of money.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="pvFutureLbl">Future value (USD)</label><input id="pvFuture" type="number" value="10000" step="100"></div>
+        <div class="field"><label data-i18n="pvRateLbl">Discount rate (%)</label><input id="pvRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="pvPeriodsLbl">Periods (years)</label><input id="pvPeriods" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="pvTitle">Present Value Calculator</div>
+        <div class="rrow"><span data-i18n="pvValueLbl">Present value</span><span class="big" id="pvValue">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="fv">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="fvTitle">Future Value Calculator</h2></div>
+      <p class="desc" data-i18n="fvDesc">Calculate the future value of a lump sum investment.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="fvPrincipalLbl">Principal (USD)</label><input id="fvPrincipal" type="number" value="1000" step="100"></div>
+        <div class="field"><label data-i18n="fvRateLbl">Annual rate (%)</label><input id="fvRate" type="number" value="5" step="0.1"></div>
+        <div class="field"><label data-i18n="fvPeriodsLbl">Periods (years)</label><input id="fvPeriods" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="fvTitle">Future Value Calculator</div>
+        <div class="rrow"><span data-i18n="fvValueLbl">Future value</span><span class="big" id="fvValue">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="irr">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="irrTitle">IRR Calculator</h2></div>
+      <p class="desc" data-i18n="irrDesc">Estimate the internal rate of return from a series of cash flows.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="irrCashflowsLbl">Cash flows (comma separated)</label><input id="irrCashflows" type="text" value="-1000, 300, 400, 500, 600"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="irrTitle">IRR Calculator</div>
+        <div class="rrow"><span data-i18n="irrResultLbl">Internal rate of return</span><span class="big" id="irrResult">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="apr">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="aprTitle">APR Calculator</h2></div>
+      <p class="desc" data-i18n="aprDesc">Approximate the annual percentage rate from total interest and term.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="aprInterestLbl">Total interest (USD)</label><input id="aprInterest" type="number" value="2000" step="10"></div>
+        <div class="field"><label data-i18n="aprBalanceLbl">Loan balance (USD)</label><input id="aprBalance" type="number" value="20000" step="100"></div>
+        <div class="field"><label data-i18n="aprTermLbl">Term (years)</label><input id="aprTerm" type="number" value="5" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="aprTitle">APR Calculator</div>
+        <div class="rrow"><span data-i18n="aprResultLbl">Approximate APR</span><span class="big" id="aprResult">—</span></div>
+      </div>
+    </div>
+
+    <div class="calc" id="dep">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="depTitle">Depreciation Calculator</h2></div>
+      <p class="desc" data-i18n="depDesc">Calculate straight-line depreciation and remaining book value.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="depCostLbl">Asset cost (USD)</label><input id="depCost" type="number" value="30000" step="1000"></div>
+        <div class="field"><label data-i18n="depSalvageLbl">Salvage value (USD)</label><input id="depSalvage" type="number" value="5000" step="100"></div>
+        <div class="field"><label data-i18n="depLifeLbl">Useful life (years)</label><input id="depLife" type="number" value="10" step="1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="depTitle">Depreciation Calculator</div>
+        <div class="rrow"><span data-i18n="depYearlyLbl">Annual depreciation</span><b class="" id="depYearly">—</b></div>
+        <div class="rrow"><span data-i18n="depBookLbl">Book value (yr 1)</span><b class="" id="depBook">—</b></div>
+      </div>
+    </div>
+
+    <div class="calc" id="comm">
+      <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.2"/></svg></div>
+      <h2 data-i18n="commTitle">Commission Calculator</h2></div>
+      <p class="desc" data-i18n="commDesc">Calculate commission earned and the net amount after commission.</p>
+      <div class="calc-grid">
+        <div class="field"><label data-i18n="commSaleLbl">Sale amount (USD)</label><input id="commSale" type="number" value="10000" step="100"></div>
+        <div class="field"><label data-i18n="commRateLbl">Commission rate (%)</label><input id="commRate" type="number" value="5" step="0.1"></div>
+      </div>
+      <div class="result">
+        <div class="rtitle" data-i18n="commTitle">Commission Calculator</div>
+        <div class="rrow"><span data-i18n="commAmountLbl">Commission earned</span><b class="" id="commAmount">—</b></div>
+        <div class="rrow"><span data-i18n="commNetLbl">Net amount</span><span class="big" id="commNet">—</span></div>
+      </div>
+    </div>
+
+<div class="faq">
+    <div class="faq-item"><div class="faq-q" data-i18n="finFaq1q">Q</div><div class="faq-a" data-i18n="finFaq1a">A</div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="finFaq2q">Q</div><div class="faq-a" data-i18n="finFaq2a">A</div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="finFaq3q">Q</div><div class="faq-a" data-i18n="finFaq3a">A</div></div>
+    </div>
+
+    <h2 class="section" data-i18n="finGuideTitle">Finance Calculator Guide</h2>
+    <ul class="check">
+      <li data-i18n="finGuideLi1"><b>Compound interest:</b> Interest is added to the principal, so your money grows faster over time — the earlier you start, the better.</li>
+      <li data-i18n="finGuideLi2"><b>EMI formula:</b> Loan payments are calculated from the amount, rate and term. Longer terms lower the monthly payment but increase total interest.</li>
+      <li data-i18n="finGuideLi3"><b>Savings goals:</b> Regular monthly deposits with compound interest are one of the most reliable ways to reach long-term goals.</li>
+      <li data-i18n="finGuideLi4"><b>Rates matter:</b> Always compare rates from different providers before borrowing or investing.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h4>Numera</h4><p data-i18n="footerDesc">Professional online calculators for AI, labor, profit &amp; loss, finance and gold prices. Fast, free and accurate.</p></div>
+    <div><h4 data-i18n="footerCalcs">Calculators</h4>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor Calculators</a>
+      <a href="profit-loss.html" data-i18n="navPL">Profit &amp; Loss</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Gold Calculator</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+      <a href="converters.html" data-i18n="navConverters">Converters</a>
+      <a href="date-calculators.html" data-i18n="navDate">Date &amp; Time</a>
+    </div>
+    <div><h4 data-i18n="footerSite">Site</h4>
+      <a href="about.html" data-i18n="footerAbout">About</a>
+      <a href="contact.html" data-i18n="footerContact">Contact</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Numera. All rights reserved. Calculation results are estimates and should be verified for critical decisions.</div>
+</footer>
+
+<script defer src="calculators.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+<script defer src="related.js"></script>
+</body>
+</html>

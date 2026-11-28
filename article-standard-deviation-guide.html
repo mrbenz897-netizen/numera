@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Standard Deviation Explained: How to Measure Variation | Numera</title>
+<meta name="description" content="Standard deviation is one of the most important ideas in statistics. It tells you how spread out a set of numbers is — how much the values deviate from their average. Whether you are analyzing test scores, investment returns, or temperatures, standard deviation helps you understand variability. This guide explains the concept, the formula, and a step-by-step calculation.">
+<link rel="canonical" href="https://gregarious-licorice-1c0157.netlify.app/article-standard-deviation-guide.html">
+<meta property="og:url" content="https://gregarious-licorice-1c0157.netlify.app/article-standard-deviation-guide.html">
+<meta property="og:title" content="Standard Deviation Explained: How to Measure Variation">
+<meta property="og:description" content="Standard deviation is one of the most important ideas in statistics. It tells you how spread out a set of numbers is — how much the values deviate from their average. Whether you are analyzing test scores, investment returns, or temperatures, standard deviation helps you understand variability. This guide explains the concept, the formula, and a step-by-step calculation.">
+<meta property="og:type" content="article">
+<link rel="preload" href="styles.css" as="style">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html" dir="ltr" aria-label="Numera home"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>numera<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">More</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Profit &amp; Loss</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Gold</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+          <a href="converters.html" data-i18n="navConverters">Converters</a>
+          <a href="date-calculators.html" data-i18n="navDate">Date &amp; Time</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Health</a>
+          <a href="math-calculators.html" data-i18n="navMath">Math</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energy</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Travel</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Statistics</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Mortgage</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Crypto</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Education</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tech</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="contact.html" data-i18n="navContact">Contact</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="search-wrap">
+      <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Search calculators…" autocomplete="off" aria-label="Search calculators"></div>
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">English</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en" class="active">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <article class="article">
+    <div class="page-head cat-article">
+      <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h1 data-i18n="sdArticleTitle">Standard Deviation Explained: How to Measure Variation</h1>
+      <p data-i18n="sdArticleMeta">By Numera · Statistics · Updated 2026</p>
+    </div>
+
+    <div class="article-body">
+    <p data-i18n="sdArticleIntro">Standard deviation is one of the most important ideas in statistics. It tells you how spread out a set of numbers is — how much the values deviate from their average. Whether you are analyzing test scores, investment returns, or temperatures, standard deviation helps you understand variability. This guide explains the concept, the formula, and a step-by-step calculation.</p>
+
+      <h2 data-i18n="sdArticleH1">What Is Standard Deviation?</h2>
+      <p data-i18n="sdArticleP1_1">Standard deviation is a measure of how spread out the values in a data set are from the mean (average). A low standard deviation means the values cluster close to the mean. A high standard deviation means the values are spread widely.</p>
+      <p data-i18n="sdArticleP1_2">It is one of the most widely used statistics because it summarizes variability in a single number that is in the same units as the data — making it easy to interpret.</p>
+      <ul>
+        <li data-i18n="sdArticleLi1_1">Low standard deviation → values close to the mean</li>
+        <li data-i18n="sdArticleLi1_2">High standard deviation → values spread out</li>
+        <li data-i18n="sdArticleLi1_3">Measured in the same units as the data</li>
+        <li data-i18n="sdArticleLi1_4">Used for scores, returns, temperatures, and more</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH2">The Formula</h2>
+      <p data-i18n="sdArticleP2_1">For a set of values, the standard deviation is found by: finding the mean, calculating each value's deviation from the mean, squaring those deviations, averaging the squares (the variance), and taking the square root.</p>
+      <p data-i18n="sdArticleP2_2">The square root returns the result to the original units, which is why the standard deviation is interpretable while the variance is not.</p>
+      <p style="text-align:center;font-size:1.1em;background:var(--card);padding:12px;border-radius:8px;font-family:monospace"><b>σ = √ [ Σ(x − μ)² / N ]</b></p>
+      <ul>
+        <li data-i18n="sdArticleLi2_1">σ = standard deviation</li>
+        <li data-i18n="sdArticleLi2_2">x = each value in the set</li>
+        <li data-i18n="sdArticleLi2_3">μ = the mean of the values</li>
+        <li data-i18n="sdArticleLi2_4">N = the number of values</li>
+        <li data-i18n="sdArticleLi2_5">Σ = sum of</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH3">A Step-by-Step Example</h2>
+      <p data-i18n="sdArticleP3_1">Take the numbers 2, 4, 4, 4, 5, 5, 7, 9. First find the mean: (2+4+4+4+5+5+7+9) ÷ 8 = 36 ÷ 8 = 4.5.</p>
+      <p data-i18n="sdArticleP3_2">Next, find each deviation from the mean and square it: (2−4.5)² = 6.25, and so on. Sum the squared deviations to get 20. Divide by the number of values (8) to get the variance, 2.5. Take the square root to get a standard deviation of about 1.58. This tells us the values typically fall about 1.58 units from the mean.</p>
+
+      <h2 data-i18n="sdArticleH4">Why It Matters</h2>
+      <p data-i18n="sdArticleP4_1">Standard deviation is essential wherever variability matters. In finance, it measures risk — a stock with a higher standard deviation has more volatile returns. In quality control, it shows how consistent a process is. In testing, it reveals how much scores vary across students.</p>
+      <p data-i18n="sdArticleP4_2">The mean tells you the center; the standard deviation tells you the spread. Used together, they describe a data set completely for many purposes.</p>
+      <ul>
+        <li data-i18n="sdArticleLi4_1">Finance: higher standard deviation = higher volatility/risk</li>
+        <li data-i18n="sdArticleLi4_2">Quality: lower standard deviation = more consistency</li>
+        <li data-i18n="sdArticleLi4_3">Combined with the mean, it describes the data fully</li>
+        <li data-i18n="sdArticleLi4_4">A key input to many other statistics</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH5">Try It Yourself</h2>
+      <p data-i18n="sdArticleP5_1">Calculate standard deviation instantly with our free standard deviation calculator. Enter your values and get the mean, variance, and standard deviation, along with related statistics like the median and range.</p>
+      <p data-i18n="sdArticleP5_2">Understanding standard deviation turns a jumble of numbers into a clear picture of how spread out — or consistent — they truly are.</p>
+
+      <h2 data-i18n="sdArticleKT">Key Takeaways</h2>
+      <ul>
+        <li data-i18n="sdArticleKT1">Standard deviation measures how spread out values are from the mean.</li>
+        <li data-i18n="sdArticleKT2">It is calculated by squaring deviations, averaging them (variance), and taking the square root.</li>
+        <li data-i18n="sdArticleKT3">Low standard deviation means values cluster near the mean; high means they spread out.</li>
+        <li data-i18n="sdArticleKT4">In finance it measures risk; in quality control it measures consistency.</li>
+      </ul>
+    </div>
+  </article>
+</main>
+
+<footer class="ft">
+  <div class="ft">
+    <div><h4>Numera</h4><p data-i18n="footerDesc">Simple, useful calculators for the questions that come up in everyday life.</p></div>
+    <div><h4 data-i18n="footerCalcs">Calculators</h4>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
+      <a href="profit-loss.html" data-i18n="navPL">Profit &amp; Loss</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Gold</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+      <a href="converters.html" data-i18n="navConverters">Converters</a>
+      <a href="date-calculators.html" data-i18n="navDate">Date &amp; Time</a>
+      <a href="health-calculators.html" data-i18n="navHealth">Health</a>
+      <a href="math-calculators.html" data-i18n="navMath">Math</a>
+      <a href="energy-calculators.html" data-i18n="navEnergy">Energy</a>
+      <a href="travel-calculators.html" data-i18n="navTravel">Travel</a>
+      <a href="statistics-calculators.html" data-i18n="navStats">Statistics</a>
+      <a href="mortgage-calculators.html" data-i18n="navMortgage">Mortgage</a>
+      <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+      <a href="crypto-calculators.html" data-i18n="navCrypto">Crypto</a>
+      <a href="education-calculators.html" data-i18n="navEducation">Education</a>
+      <a href="tech-calculators.html" data-i18n="navTech">Tech</a>
+    </div>
+    <div><h4 data-i18n="footerSite">Site</h4>
+      <a href="about.html" data-i18n="footerAbout">About</a>
+      <a href="contact.html" data-i18n="footerContact">Contact</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Numera. All rights reserved. Calculation results are estimates and should be verified for critical decisions.</div>
+</footer>
+
+<script defer src="calculators.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+<script defer src="related.js"></script>
+</body>
+</html>

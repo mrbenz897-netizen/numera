@@ -1,0 +1,1537 @@
+const $ = id => document.getElementById(id);
+
+function money(n){ return '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function num(n, d=2){ return Number(n).toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+function get(id){ return parseFloat($(id).value) || 0; }
+function setT(id, v){ const el=$(id); if(el) el.textContent = v; }
+function parseNums(str){
+  return String(str || '').split(/[\s,;]+/).map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+}
+function tr(key){
+  const el=document.querySelector(`[data-tr="${key}"]`);
+  if(el) return el.textContent;
+  if(typeof I18N !== 'undefined'){
+    const lang=(document.documentElement && document.documentElement.lang) || 'en';
+    return (I18N[lang] && I18N[lang][key]) || key;
+  }
+  return key;
+}
+
+function llmTokenCost(){
+  if(!$('llmInputTokens')) return;
+  const inCost = get('llmInputTokens') * get('llmInputPrice') / 1e6;
+  const outCost = get('llmOutputTokens') * get('llmOutputPrice') / 1e6;
+  setT('llmInCost', money(inCost));
+  setT('llmOutCost', money(outCost));
+  setT('llmTotalCost', money(inCost + outCost));
+}
+
+function aiROI(){
+  if(!$('aiInvest')) return;
+  const invest = get('aiInvest'), net = get('aiGain') - get('aiOpCost');
+  const roi = invest > 0 ? (net / invest) * 100 : 0;
+  const months = net > 0 ? (invest / net) * 12 : Infinity;
+  setT('aiNetGain', money(net));
+  setT('aiRoi', num(roi,1) + '%');
+  setT('aiBreakeven', isFinite(months) ? num(months,1) + ' ' + tr('unitMonths') : tr('never'));
+}
+
+function gpuCost(){
+  if(!$('gpuCount')) return;
+  const monthly = get('gpuCount') * get('gpuPrice') * get('gpuHours');
+  setT('gpuMonthly', money(monthly));
+  setT('gpuAnnual', money(monthly * (get('gpuMonths') || 12)));
+}
+
+function hourlyToSalary(){
+  if(!$('hrHourly')) return;
+  const annual = get('hrHourly') * get('hrHours') * get('hrWeeks');
+  setT('hrAnnual', money(annual));
+  setT('hrMonthly', money(annual / 12));
+}
+
+function overtimePay(){
+  if(!$('otHourly')) return;
+  const r = get('otHourly') * get('otRegHours');
+  const ot = get('otHourly') * get('otMultiplier') * get('otOtHours');
+  setT('otRegPay', money(r));
+  setT('otPay', money(ot));
+  setT('otGross', money(r + ot));
+}
+
+function paycheck(){
+  if(!$('pcSalary')) return;
+  const gross = get('pcSalary') / get('pcPeriods');
+  const net = gross * (1 - get('pcDeduction') / 100);
+  setT('pcGross', money(gross));
+  setT('pcNet', money(net));
+  setT('pcYearlyNet', money(net * get('pcPeriods')));
+}
+
+function contractorRate(){
+  if(!$('crTarget')) return;
+  const daily = get('crTarget') * (1 + get('crExpenses') / 100) / get('crDays');
+  setT('crDaily', money(daily));
+  setT('crHourly', money(daily / 8));
+  setT('crMonthly', money(daily * get('crDays') * 4.33));
+}
+
+function marginMarkup(){
+  if(!$('mmCost')) return;
+  const profit = get('mmRevenue') - get('mmCost');
+  setT('mmProfit', money(profit));
+  setT('mmMargin', num(profit / get('mmRevenue') * 100 || 0,1) + '%');
+  setT('mmMarkup', num(profit / get('mmCost') * 100 || 0,1) + '%');
+}
+
+function breakEven(){
+  if(!$('beFixed')) return;
+  const cm = get('bePrice') - get('beVar');
+  const units = cm > 0 ? get('beFixed') / cm : Infinity;
+  setT('beMargin', num(cm,2));
+  setT('beUnits', isFinite(units) ? num(units,0) : '∞');
+  setT('beRevenue', isFinite(units) ? money(units * get('bePrice')) : '—');
+}
+
+function roiCalc(){
+  if(!$('roiInit')) return;
+  const gain = get('roiFinal') - get('roiInit');
+  setT('roiGain', money(gain));
+  setT('roiPct', num(get('roiInit') > 0 ? gain / get('roiInit') * 100 : 0,1) + '%');
+}
+
+function pnlStatement(){
+  if(!$('pnlRevenue')) return;
+  const revenue = get('pnlRevenue'), gross = revenue - get('pnlCogs');
+  const op = get('pnlRent') + get('pnlSalaries') + get('pnlMarketing') + get('pnlOther');
+  const opInc = gross - op;
+  setT('pnlGross', money(gross));
+  setT('pnlGrossMargin', revenue > 0 ? num(gross / revenue * 100,1) + '%' : '—');
+  setT('pnlOpExp', money(op));
+  setT('pnlNet', money(opInc));
+  setT('pnlNetMargin', revenue > 0 ? num(opInc / revenue * 100,1) + '%' : '—');
+}
+
+const OZ_TO_G = 31.1034768;
+function goldValue(){
+  if(!$('gvPrice')) return;
+  const perGram = get('gvPrice') / OZ_TO_G;
+  const unit = $('gvUnit').value;
+  const grams = get('gvWeight') * (unit === 'oz' ? OZ_TO_G : (unit === 'kg' ? 1000 : 1));
+  const purity = parseFloat($('gvPurity').value) / 100;
+  setT('gvPerGram', money(perGram));
+  setT('gvPure', money(perGram * grams));
+  setT('gvPurityPct', num(purity * 100,1) + '%');
+  setT('gvValue', money(perGram * grams * purity));
+}
+
+function goldUnits(){
+  if(!$('guPrice')) return;
+  const perGram = get('guPrice') / OZ_TO_G;
+  setT('guGram', money(perGram));
+  setT('guKg', money(perGram * 1000));
+  setT('guTola', money(perGram * 11.6638));
+  setT('guPenny', money(perGram * 0.583));
+}
+
+function compoundInterest(){
+  if(!$('ciPrincipal')) return;
+  const r = get('ciRate') / 100 / 12;
+  const n = get('ciYears') * 12;
+  const p = get('ciPrincipal'), c = get('ciContrib');
+  let fv;
+  if(r === 0){ fv = p + c * n; }
+  else { fv = p * Math.pow(1 + r, n) + c * (Math.pow(1 + r, n) - 1) / r * (1 + r); }
+  const contribs = p + c * n;
+  setT('ciFuture', money(fv));
+  setT('ciContribs', money(contribs));
+  setT('ciInterest', money(fv - contribs));
+}
+
+function loanEmi(){
+  if(!$('loanAmount')) return;
+  const r = get('loanRate') / 100 / 12;
+  const n = get('loanTerm') * 12;
+  const p = get('loanAmount');
+  const m = r === 0 ? p / n : p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  setT('loanMonthly', money(m));
+  setT('loanTotal', money(m * n));
+  setT('loanInterest', money(m * n - p));
+}
+
+function savingsGoal(){
+  if(!$('savGoal')) return;
+  const r = get('savRate') / 100 / 12;
+  const n = get('savYears') * 12;
+  const goal = get('savGoal');
+  const c = r === 0 ? goal / n : goal * r / ((Math.pow(1 + r, n) - 1) * (1 + r));
+  setT('savMonthly', money(c));
+  setT('savDeposited', money(c * n));
+  setT('savEarned', money(goal - c * n));
+}
+
+function bmiCalc(){
+  if(!$('bmiHeight')) return;
+  const h = get('bmiHeight'), w = get('bmiWeight');
+  const bmi = h > 0 ? w / Math.pow(h / 100, 2) : 0;
+  let cat = tr('bmiObese');
+  if(bmi < 18.5) cat = tr('bmiUnder');
+  else if(bmi < 25) cat = tr('bmiHealthy');
+  else if(bmi < 30) cat = tr('bmiOver');
+  setT('bmiValue', num(bmi,1));
+  setT('bmiCategory', cat);
+}
+
+function tipDiscount(){
+  if(!$('tdBill')) return;
+  const bill = get('tdBill');
+  const tip = bill * get('tdTip') / 100;
+  const disc = bill * get('tdDiscount') / 100;
+  setT('tdTipLbl', money(tip));
+  setT('tdDiscountLbl', money(disc));
+  setT('tdTotal', money(bill - disc + tip));
+}
+
+function salesTax(){
+  if(!$('taxSubtotal')) return;
+  const sub = get('taxSubtotal');
+  const tax = sub * get('taxRate') / 100;
+  setT('taxTax', money(tax));
+  setT('taxTotal', money(sub + tax));
+}
+
+function areaCalc(){
+  if(!$('areaShape')) return;
+  const s = $('areaShape').value;
+  const L1 = get('areaL1'), L2 = get('areaL2'), H = get('areaH'), R = get('areaR');
+  let a = 0;
+  if(s === 'rect') a = L1 * L2;
+  else if(s === 'tri') a = L1 * H / 2;
+  else if(s === 'circ') a = Math.PI * R * R;
+  setT('areaResult', num(a,2) + ' m²');
+}
+
+function volumeCalc(){
+  if(!$('volShape')) return;
+  const s = $('volShape').value;
+  const L1 = get('volL1'), L2 = get('volL2'), H = get('volH'), R = get('volR');
+  let v = 0;
+  if(s === 'cuboid') v = L1 * L2 * H;
+  else if(s === 'cyl') v = Math.PI * R * R * H;
+  else if(s === 'sph') v = 4/3 * Math.PI * Math.pow(R,3);
+  setT('volResult', num(v,2) + ' m³');
+}
+
+function paintCalc(){
+  if(!$('paintArea')) return;
+  const coats = parseInt($('paintCoats').value, 10) || 1;
+  setT('paintResult', num(get('paintArea') * coats / get('paintCoverage'), 1) + ' L');
+}
+
+function tileCalc(){
+  if(!$('tileArea')) return;
+  const tileM2 = Math.pow(get('tileSize') / 100, 2);
+  const base = get('tileArea') / tileM2;
+  setT('tileResult', num(base,0) + ' ' + tr('units'));
+  setT('tileResult2', Math.ceil(base * (1 + get('tileWaste') / 100)) + ' ' + tr('units'));
+}
+
+const UNIT_TABLES = {
+  length:{units:['m','cm','mm','km','in','ft','mi'],
+    factor:{m:1,cm:0.01,mm:0.001,km:1000,in:0.0254,ft:0.3048,mi:1609.344}},
+  weight:{units:['kg','g','mg','oz','lb','t'],
+    factor:{kg:1,g:0.001,mg:0.000001,oz:0.0283495,lb:0.453592,t:1000}},
+  temp:{units:['c','f','k']},
+  area:{units:['m2','km2','ha','ft2','ac'],
+    factor:{m2:1,km2:1000000,ha:10000,ft2:0.092903,ac:4046.86}},
+  volume:{units:['l','ml','m3','gal','ft3'],
+    factor:{l:1,ml:0.001,m3:1000,gal:3.78541,ft3:28.3168}},
+  speed:{units:['ms','kmh','mph','kn'],
+    factor:{ms:1,kmh:0.277778,mph:0.44704,kn:0.514444}},
+  data:{units:['mb','kb','gb','tb','bit'],
+    factor:{mb:1,kb:0.001,gb:1024,tb:1048576,bit:1/8/1048576}}
+};
+const UNIT_LABEL_MAP = {
+  length:{m:'u_len_m',cm:'u_len_cm',mm:'u_len_mm',km:'u_len_km',in:'u_len_in',ft:'u_len_ft',mi:'u_len_mi'},
+  weight:{kg:'u_wt_kg',g:'u_wt_g',mg:'u_wt_mg',oz:'u_wt_oz',lb:'u_wt_lb',t:'u_wt_t'},
+  temp:{c:'u_temp_c',f:'u_temp_f',k:'u_temp_k'},
+  area:{m2:'u_area_m2',km2:'u_area_km2',ha:'u_area_ha',ft2:'u_area_ft2',ac:'u_area_ac'},
+  volume:{l:'u_vol_l',ml:'u_vol_ml',m3:'u_vol_m3',gal:'u_vol_gal',ft3:'u_vol_ft3'},
+  speed:{ms:'u_spd_ms',kmh:'u_spd_kmh',mph:'u_spd_mph',kn:'u_spd_kn'},
+  data:{mb:'u_data_mb',kb:'u_data_kb',gb:'u_data_gb',tb:'u_data_tb',bit:'u_data_bit'}
+};
+function unitLabel(cat, code){
+  return (UNIT_LABEL_MAP[cat] && UNIT_LABEL_MAP[cat][code]) || code;
+}
+function buildUnitOptions(cat){
+  const t = UNIT_TABLES[cat];
+  const fromSel = $('cvFrom'), toSel = $('cvTo');
+  if(!fromSel || !toSel || !t) return;
+  fromSel.innerHTML = ''; toSel.innerHTML = '';
+  t.units.forEach(code => {
+    [fromSel, toSel].forEach(sel => {
+      const o = document.createElement('option');
+      o.value = code;
+      o.textContent = tr(unitLabel(cat, code));
+      sel.appendChild(o);
+    });
+  });
+  fromSel.value = t.units[0];
+  toSel.value = t.units[1] || t.units[0];
+  unitConvert();
+}
+function tempToC(code, v){
+  if(code === 'c') return v;
+  if(code === 'f') return (v - 32) * 5 / 9;
+  return v - 273.15;
+}
+function tempFromC(code, c){
+  if(code === 'c') return c;
+  if(code === 'f') return c * 9 / 5 + 32;
+  return c + 273.15;
+}
+function unitConvert(){
+  if(!$('cvCategory')) return;
+  const cat = $('cvCategory').value;
+  const v = get('cvValue');
+  if(cat === 'temp'){
+    const c = tempToC($('cvFrom').value, v);
+    setT('cvResult', num(tempFromC($('cvTo').value, c), 2));
+    return;
+  }
+  const t = UNIT_TABLES[cat];
+  const base = t.factor[$('cvFrom').value] * v;
+  setT('cvResult', num(base / t.factor[$('cvTo').value], 4) + ' ' + tr(unitLabel(cat, $('cvTo').value)));
+}
+
+function ageCalc(){
+  if(!$('ageBirth')) return;
+  const b = new Date($('ageBirth').value);
+  if(isNaN(b)) return;
+  const now = new Date();
+  let years = now.getFullYear() - b.getFullYear();
+  let m = now.getMonth() - b.getMonth();
+  let d = now.getDate() - b.getDate();
+  if(m < 0 || (m === 0 && d < 0)) years--;
+  const daysOld = Math.floor((now - b) / 86400000);
+  setT('ageResult', years + ' ' + tr('years'));
+  setT('ageDays', daysOld + ' ' + tr('days'));
+}
+
+function dateDiff(){
+  if(!$('diffFrom')) return;
+  const a = new Date($('diffFrom').value), b = new Date($('diffTo').value);
+  if(isNaN(a) || isNaN(b)) return;
+  const days = Math.floor((b - a) / 86400000);
+  setT('diffDays', days + ' ' + tr('days'));
+  setT('diffWeeks', num(days / 7, 1) + ' ' + tr('weeks'));
+}
+
+function dateAdd(){
+  if(!$('addDate')) return;
+  const d = new Date($('addDate').value);
+  if(isNaN(d)) return;
+  d.setDate(d.getDate() + (parseInt($('addDays').value, 10) || 0));
+  setT('addResult', d.toISOString().slice(0, 10));
+}
+
+function contactForm(){
+  const form = $('contactForm');
+  if(!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('cfName').value.trim();
+    const email = $('cfEmail').value.trim();
+    const msg = $('cfMessage').value.trim();
+    const err = $('cfError'), ok = $('cfSuccess');
+    if(!name || !email || !msg){
+      if(err){ err.style.display = 'block'; err.textContent = tr('cfErrRequired'); }
+      if(ok) ok.style.display = 'none';
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      if(err){ err.style.display = 'block'; err.textContent = tr('cfErrEmail'); }
+      if(ok) ok.style.display = 'none';
+      return;
+    }
+    if(err) err.style.display = 'none';
+    const subject = encodeURIComponent('Message from ' + name + ' — Numera');
+    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+    window.location.href = 'mailto:contact@numera.example?subject=' + subject + '&body=' + body;
+    if(ok){ ok.style.display = 'block'; ok.textContent = tr('cfSuccess'); }
+    form.reset();
+  });
+}
+contactForm();
+
+function bmrCalc(){
+  if(!$('hbWeight')) return;
+  const w=get('hbWeight'), h=get('hbHeight'), a=get('hbAge');
+  const male = $('hbGender').value === 'male';
+  const bmr = male ? 10*w + 6.25*h - 5*a + 5 : 10*w + 6.25*h - 5*a - 161;
+  setT('hbResult', Math.round(bmr) + ' ' + tr('unitKcal'));
+}
+
+function tdeeCalc(){
+  if(!$('htBmr')) return;
+  const bmr=get('htBmr');
+  const mult=parseFloat($('htActivity').value) || 1.2;
+  setT('htResult', Math.round(bmr*mult) + ' ' + tr('unitKcal'));
+  setT('htMult', num(mult,2));
+}
+
+function idealWeight(){
+  if(!$('hiHeight')) return;
+  const h=get('hiHeight');
+  const male=$('hiGender').value === 'male';
+  const inch = h / 2.54;
+  const base = male ? 50 : 45.5;
+  const devine = base + 2.3 * (inch - 60);
+  const lo = Math.round(devine * 0.9), hi = Math.round(devine * 1.1);
+  setT('hiResult', num(devine,1) + ' ' + tr('unitKg'));
+  setT('hiRange', lo + '–' + hi + ' ' + tr('unitKg'));
+}
+
+function waterCalc(){
+  if(!$('hwWeight')) return;
+  const w=get('hwWeight');
+  const factor=parseFloat($('hwFactor').value) || 30;
+  setT('hwResult', Math.round(w*factor) + ' ' + tr('unitMl'));
+  setT('hwResultL', num((w*factor)/1000,2) + ' ' + tr('unitL'));
+}
+
+function dueDate(){
+  if(!$('hdLmp')) return;
+  const d=new Date($('hdLmp').value);
+  if(isNaN(d)) return;
+  d.setDate(d.getDate() + 280);
+  setT('hdResult', d.toISOString().slice(0,10));
+  const now=new Date();
+  const weeks = Math.floor((d - now) / (7 * 86400000));
+  setT('hdWeeks', weeks >= 0 ? num(weeks,0) + ' ' + tr('unitWeeks') : tr('hdPassed'));
+}
+
+function pctCalc(){
+  if(!$('mpValue')) return;
+  const v=get('mpValue'), p=get('mpPercent');
+  setT('mpResult', num(v*p/100,2));
+}
+
+function pctChange(){
+  if(!$('mcFrom')) return;
+  const a=get('mcFrom'), b=get('mcTo');
+  setT('mcResult', num(a > 0 ? (b-a)/a*100 : 0,1) + '%');
+  setT('mcDelta', num(b-a,2));
+}
+
+function fracCalc(){
+  if(!$('mfA1')) return;
+  const a1=get('mfA1'), b1=get('mfB1'), a2=get('mfA2'), b2=get('mfB2');
+  const op=$('mfOp').value;
+  let r, den;
+  if(op === 'add'){ r = a1*b2 + a2*b1; den = b1*b2; }
+  else if(op === 'sub'){ r = a1*b2 - a2*b1; den = b1*b2; }
+  else if(op === 'mul'){ r = a1*a2; den = b1*b2; }
+  else { r = a1*b2; den = b1*a2; }
+  if(den === 0){ setT('mfResult','—'); return; }
+  let g = Math.abs(r), t = Math.abs(den);
+  while(t){ const m = g % t; g = t; t = m; }
+  g = g || 1;
+  r /= g; den /= g;
+  setT('mfResult', r + '/' + den);
+}
+
+function expCalc(){
+  if(!$('mxBase')) return;
+  const b=get('mxBase'), e=get('mxExp');
+  setT('mxResult', num(Math.pow(b,e),4));
+}
+
+function rootCalc(){
+  if(!$('mrValue')) return;
+  const v=get('mrValue'), n=get('mrRoot');
+  setT('mrResult', num(Math.pow(Math.abs(v), 1/(n || 2)),4));
+}
+
+function elecCost(){
+  if(!$('ecPower')) return;
+  const w=get('ecPower'), h=get('ecHours'), days=get('ecDays'), price=get('ecPrice');
+  const kwh = w * h * days / 1000;
+  setT('ecKwh', num(kwh,2) + ' ' + tr('unitKwh'));
+  setT('ecCost', money(kwh * price));
+}
+
+function kwhCalc(){
+  if(!$('ekPower')) return;
+  const w=get('ekPower'), h=get('ekHours');
+  setT('ekResult', num(w*h/1000,3) + ' ' + tr('unitKwh'));
+}
+
+function powerCalc(){
+  if(!$('epVolt')) return;
+  const v=get('epVolt'), a=get('epAmp'), pf=get('epPf');
+  const w = v * a * (pf || 1);
+  setT('epResult', Math.round(w) + ' ' + tr('unitW'));
+  setT('epResultKw', num(w/1000,3) + ' ' + tr('unitKw'));
+}
+
+function power3Calc(){
+  if(!$('e3Volt')) return;
+  const v=get('e3Volt'), a=get('e3Amp'), pf=get('e3Pf');
+  const w = Math.sqrt(3) * v * a * (pf || 0.8);
+  setT('e3Result', Math.round(w) + ' ' + tr('unitW'));
+  setT('e3ResultKw', num(w/1000,3) + ' ' + tr('unitKw'));
+}
+
+function tripTime(){
+  if(!$('ttDist')) return;
+  const d=get('ttDist'), s=get('ttSpeed');
+  const h = s > 0 ? d/s : 0;
+  const hh=Math.floor(h), mm=Math.round((h - hh)*60);
+  setT('ttResult', hh + ' h ' + mm + ' min');
+}
+
+function fuelCost(){
+  if(!$('tfDist')) return;
+  const d=get('tfDist'), c=get('tfCons'), p=get('tfPrice');
+  const liters = d * c / 100;
+  setT('tfLiters', num(liters,2) + ' ' + tr('unitL'));
+  setT('tfCost', money(liters * p));
+}
+
+function avgSpeed(){
+  if(!$('tsDist')) return;
+  const d=get('tsDist'), t=get('tsTime');
+  setT('tsResult', t > 0 ? num(d/t,1) + ' ' + tr('unitKmh') : '—');
+}
+
+function stMean(){
+  if(!$('stMeanValue')) return;
+  const nums = parseNums($('stMeanValue').value);
+  if(!nums.length){ setT('stMeanResult','—'); return; }
+  const mean = nums.reduce((a,b)=>a+b,0)/nums.length;
+  setT('stMeanResult', num(mean,2));
+}
+
+function stMedian(){
+  if(!$('stMedianValue')) return;
+  const nums = parseNums($('stMedianValue').value).sort((a,b)=>a-b);
+  if(!nums.length){ setT('stMedianResult','—'); return; }
+  const mid = Math.floor(nums.length/2);
+  const med = nums.length % 2 ? nums[mid] : (nums[mid-1]+nums[mid])/2;
+  setT('stMedianResult', num(med,2));
+}
+
+function stMode(){
+  if(!$('stModeValue')) return;
+  const nums = parseNums($('stModeValue').value);
+  if(!nums.length){ setT('stModeResult','—'); return; }
+  const freq = {};
+  let max = 0, vals = [];
+  nums.forEach(n => { freq[n] = (freq[n]||0)+1; if(freq[n] > max){ max = freq[n]; vals = [n]; } else if(freq[n] === max){ vals.push(n); } });
+  setT('stModeResult', max === 1 ? tr('stNoMode') : vals.join(', '));
+}
+
+function stStd(){
+  if(!$('stStdValue')) return;
+  const nums = parseNums($('stStdValue').value);
+  if(nums.length < 2){ setT('stStdPop','—'); setT('stStdSample','—'); return; }
+  const mean = nums.reduce((a,b)=>a+b,0)/nums.length;
+  const sq = nums.map(n => Math.pow(n-mean,2));
+  const popVar = sq.reduce((a,b)=>a+b,0)/nums.length;
+  const samVar = sq.reduce((a,b)=>a+b,0)/(nums.length-1);
+  setT('stStdPop', num(Math.sqrt(popVar),4));
+  setT('stStdSample', num(Math.sqrt(samVar),4));
+}
+
+function mtPayment(){
+  if(!$('mtPrincipal')) return;
+  const p = get('mtPrincipal'), r = get('mtRate')/100/12, n = get('mtYears')*12;
+  const m = r === 0 ? p/n : p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  setT('mtMonthly', money(m));
+  setT('mtTotal', money(m*n));
+  setT('mtInterest', money(m*n-p));
+}
+
+function mtTax(){
+  if(!$('mtPropValue')) return;
+  const annual = get('mtPropValue') * get('mtTaxRate')/100;
+  setT('mtTaxAnnual', money(annual));
+  setT('mtTaxMonthly', money(annual/12));
+}
+
+function mtLtv(){
+  if(!$('mtPropValue')) return;
+  const ltv = get('mtPropValue') > 0 ? get('mtLoanAmount')/get('mtPropValue')*100 : 0;
+  setT('mtLtv', num(ltv,1) + '%');
+}
+
+function mtAfford(){
+  if(!$('mtIncome')) return;
+  const monthly = get('mtIncome')/12;
+  const maxPay = monthly * (get('mtDebtPct')/100) - get('mtDebt');
+  if(maxPay <= 0){ setT('mtMaxLoan','$0'); return; }
+  const r = get('mtRate')/100/12, n = get('mtYears')*12;
+  const loan = r === 0 ? maxPay*n : maxPay*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));
+  setT('mtMaxLoan', money(loan));
+}
+
+function mkCpc(){
+  if(!$('mkCost')) return;
+  const clicks = get('mkClicks');
+  setT('mkCpc', money(clicks > 0 ? get('mkCost')/clicks : 0));
+}
+
+function mkCpm(){
+  if(!$('mkCost')) return;
+  const imps = get('mkImpressions');
+  setT('mkCpm', money(imps > 0 ? get('mkCost')/imps*1000 : 0));
+}
+
+function mkCvr(){
+  if(!$('mkConversions')) return;
+  const vis = get('mkVisitors');
+  setT('mkCvr', num(vis > 0 ? get('mkConversions')/vis*100 : 0,2) + '%');
+}
+
+function mkRoas(){
+  if(!$('mkRevenue')) return;
+  const cost = get('mkAdCost');
+  setT('mkRoas', num(cost > 0 ? get('mkRevenue')/cost : 0,2) + 'x');
+}
+
+function crProfit(){
+  if(!$('crBuy')) return;
+  const qty = get('crQty');
+  const buy = get('crBuy'), sell = get('crSell');
+  const profit = (sell - buy) * qty;
+  setT('crProfit', money(profit));
+  setT('crRoi', num(buy > 0 ? (sell-buy)/buy*100 : 0,1) + '%');
+}
+
+function crDca(){
+  if(!$('crInitial')) return;
+  const r = get('crRate')/100/12, n = get('crYears')*12, p = get('crInitial'), c = get('crMonthly');
+  let fv;
+  if(r === 0){ fv = p + c*n; }
+  else { fv = p*Math.pow(1+r,n) + c*(Math.pow(1+r,n)-1)/r*(1+r); }
+  setT('crFuture', money(fv));
+  setT('crInvested', money(p + c*n));
+  setT('crGain', money(fv - (p + c*n)));
+}
+
+function crMining(){
+  if(!$('crHash')) return;
+  const hashTH = get('crHash');
+  const perDay = hashTH * 0.000000000000001 * get('crPrice'); // simplified estimate
+  const kwhDay = get('crPower') * 24 / 1000;
+  const costDay = kwhDay * get('crCost');
+  const net = perDay - costDay;
+  setT('crMiningDaily', money(perDay));
+  setT('crMiningMonthly', money(perDay*30));
+  setT('crMiningNet', money(net));
+}
+
+function siInterest(){
+  if(!$('siPrincipal')) return;
+  const p = get('siPrincipal'), r = get('siRate'), t = get('siYears');
+  const i = p * r / 100 * t;
+  setT('siInterest', money(i));
+  setT('siTotal', money(p + i));
+}
+
+function dtiCalc(){
+  if(!$('dtiIncome')) return;
+  const income = get('dtiIncome');
+  const debts = get('dtiDebts');
+  const pct = income > 0 ? debts / income * 100 : 0;
+  setT('dtiPct', num(pct,1) + '%');
+  const status = pct < 20 ? 'dtiGood' : pct < 36 ? 'dtiOk' : pct < 43 ? 'dtiWarn' : 'dtiBad';
+  const labels = { dtiGood:'Good', dtiOk:'Acceptable', dtiWarn:'High', dtiBad:'Very High' };
+  setT('dtiStatus', labels[status]);
+}
+
+function annReturn(){
+  if(!$('arInit')) return;
+  const init = get('arInit'), final = get('arFinal'), yrs = get('arYears');
+  if(init <= 0 || yrs <= 0) return;
+  const cagr = (Math.pow(final / init, 1 / yrs) - 1) * 100;
+  setT('arCagr', num(cagr,2) + '%');
+  setT('arAbs', money(final - init));
+}
+
+function retireCalc(){
+  if(!$('rtAge')) return;
+  const cur = get('rtAge'), target = get('rtTarget'), monthly = get('rtMonthly'), rate = get('rtRate');
+  const years = target - cur;
+  if(years <= 0 || monthly <= 0) return;
+  const mr = rate / 100 / 12;
+  const fv = monthly * ((Math.pow(1 + mr, years * 12) - 1) / mr);
+  setT('retYears', years);
+  setT('retFV', money(fv));
+  setT('retContrib', money(monthly * years * 12));
+  setT('retGain', money(fv - monthly * years * 12));
+}
+
+function triCalc(){
+  if(!$('triA')) return;
+  const a = get('triA'), b = get('triB'), c = get('triC');
+  const s = (a + b + c) / 2;
+  const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+  setT('triArea', num(area,2));
+  setT('triPerim', num(a + b + c,2));
+}
+
+function quadCalc(){
+  if(!$('quadA')) return;
+  const a = get('quadA'), b = get('quadB'), c = get('quadC');
+  if(a === 0) { setT('quadX1', tr('noSolution')); setT('quadX2', '—'); return; }
+  const disc = b * b - 4 * a * c;
+  if(disc < 0) { setT('quadX1', tr('noSolution')); setT('quadX2', tr('noSolution')); return; }
+  const sq = Math.sqrt(disc);
+  const x1 = (-b + sq) / (2 * a);
+  const x2 = (-b - sq) / (2 * a);
+  setT('quadX1', num(x1,4));
+  setT('quadX2', num(x2,4));
+}
+
+function slopeCalc(){
+  if(!$('slpY2')) return;
+  const y2 = get('slpY2'), y1 = get('slpY1'), x2 = get('slpX2'), x1 = get('slpX1');
+  const dx = x2 - x1;
+  const m = dx === 0 ? NaN : (y2 - y1) / dx;
+  setT('slpSlope', isNaN(m) ? tr('noSolution') : num(m,3));
+  setT('slpAngle', isNaN(m) ? '—' : num(Math.atan(m) * 180 / Math.PI, 1) + '°');
+}
+
+function bodyFatCalc(){
+  if(!$('bfWeight')) return;
+  const w = get('bfWeight'), h = get('bfHeight'), sex = $('bfSex') ? $('bfSex').value : 'm';
+  if(w <= 0 || h <= 0) return;
+  const bmi = w / Math.pow(h / 100, 2);
+  let bf;
+  if(sex === 'f') bf = 1.2 * bmi + 0.23 * bmi - 5.4;
+  else bf = 1.2 * bmi + 0.23 * bmi - 10.8;
+  bf = Math.max(0, bf);
+  setT('bfPct', num(bf,1) + '%');
+  let cat = bf < 6 ? 'bfAthlete' : bf < 13 ? 'bfFit' : bf < 18 ? 'bfNormal' : bf < 25 ? 'bfOver' : 'bfObese';
+  setT('bfCat', cat);
+}
+
+function hrZones(){
+  if(!$('hrAge')) return;
+  const age = get('hrAge');
+  const max = 220 - age;
+  const zones = [
+    { name:'hrZ1', lo: max*0.5, hi: max*0.6 },
+    { name:'hrZ2', lo: max*0.6, hi: max*0.7 },
+    { name:'hrZ3', lo: max*0.7, hi: max*0.8 },
+    { name:'hrZ4', lo: max*0.8, hi: max*0.9 },
+    { name:'hrZ5', lo: max*0.9, hi: max }
+  ];
+  setT('hrMax', Math.round(max));
+  zones.forEach(z => {
+    setT(z.name, Math.round(z.lo) + '–' + Math.round(z.hi));
+  });
+}
+
+function downloadCalc(){
+  if(!$('dlSize')) return;
+  const mb = get('dlSize');
+  const mbps = get('dlSpeed');
+  if(mb <= 0 || mbps <= 0) return;
+  const seconds = (mb * 8) / mbps;
+  setT('dlTime', formatDur(seconds));
+}
+function formatDur(s){
+  if(s < 60) return num(s,0) + ' s';
+  if(s < 3600) return Math.floor(s/60) + ' m ' + Math.round(s%60) + ' s';
+  return Math.floor(s/3600) + ' h ' + Math.floor((s%3600)/60) + ' m';
+}
+
+function batteryCalc(){
+  if(!$('btCapacity')) return;
+  const cap = get('btCapacity'), cons = get('btConsumption');
+  if(cap <= 0 || cons <= 0) return;
+  const hours = cap / cons;
+  setT('btHours', num(hours,1) + ' h');
+  setT('btDays', num(hours / 24,1) + ' d');
+}
+
+function gpaCalc(){
+  if(!$('gpaGrade1')) return;
+  const grades = ['gpaGrade1','gpaGrade2','gpaGrade3','gpaGrade4','gpaGrade5','gpaGrade6'];
+  const credits = [1,1,1,1,1,1];
+  const scale = { A:4, B:3, C:2, D:1, F:0 };
+  let pts = 0, cr = 0;
+  grades.forEach((id,i) => {
+    const el = $(id);
+    if(el && el.value && scale[el.value] !== undefined){ pts += scale[el.value] * credits[i]; cr += credits[i]; }
+  });
+  if(cr === 0){ setT('gpaResult', '—'); return; }
+  setT('gpaResult', num(pts / cr, 2));
+}
+
+function gradeCalc(){
+  if(!$('grPoints')) return;
+  const points = get('grPoints'), total = get('grTotal');
+  if(total <= 0) return;
+  const pct = points / total * 100;
+  setT('grPct', num(pct,1) + '%');
+  let letter = pct >= 90 ? 'A' : pct >= 80 ? 'B' : pct >= 70 ? 'C' : pct >= 60 ? 'D' : 'F';
+  setT('grLetter', letter);
+}
+
+function stairCalc(){
+  if(!$('stHeight')) return;
+  const h = get('stHeight');
+  const riser = get('stRiser');
+  if(h <= 0 || riser <= 0) return;
+  const steps = Math.ceil(h / riser);
+  const actualRiser = h / steps;
+  const tread = get('stTread');
+  const run = steps * tread;
+  setT('stSteps', steps);
+  setT('stActualRiser', num(actualRiser,1));
+  setT('stRun', num(run,1));
+}
+
+function concreteCalc(){
+  if(!$('ccLength')) return;
+  const l = get('ccLength'), w = get('ccWidth'), d = get('ccDepth');
+  if(l <= 0 || w <= 0 || d <= 0) return;
+  const m3 = l * w * d / 1000;
+  const bags = Math.ceil(m3 / 0.012);
+  setT('ccVolume', num(m3,2) + ' m³');
+  setT('ccBags', bags);
+}
+
+function inflationCalc(){
+  if(!$('ifAmount')) return;
+  const amt = get('ifAmount'), rate = get('ifRate'), yrs = get('ifYears');
+  const future = amt * Math.pow(1 + rate/100, yrs);
+  const loss = future - amt;
+  setT('ifFuture', money(future));
+  setT('ifLoss', money(loss));
+}
+
+function salaryCompare(){
+  if(!$('scSal1')) return;
+  const s1 = get('scSal1'), s2 = get('scSal2');
+  const diff = s2 - s1;
+  setT('scDiff', money(Math.abs(diff)));
+  setT('scBetter', diff >= 0 ? 'scWin2' : 'scWin1');
+}
+
+function invGrowth(){
+  if(!$('igPrincipal')) return;
+  const p = get('igPrincipal'), m = get('igMonthly'), rate = get('igRate'), yrs = get('igYears');
+  const mr = rate/100/12, n = yrs*12;
+  const fv = p * Math.pow(1+mr, n) + m * ((Math.pow(1+mr, n) - 1)/mr);
+  const contrib = p + m * n;
+  setT('igFV', money(fv));
+  setT('igContrib', money(contrib));
+  setT('igGain', money(fv - contrib));
+}
+
+function pythCalc(){
+  if(!$('pyA')) return;
+  const a = get('pyA'), b = get('pyB');
+  const c = Math.sqrt(a*a + b*b);
+  setT('pyHyp', num(c,2));
+}
+
+function circleCalc(){
+  if(!$('ciRadius')) return;
+  const r = get('ciRadius');
+  const area = Math.PI * r * r;
+  const circ = 2 * Math.PI * r;
+  setT('ciArea', num(area,2));
+  setT('ciCirc', num(circ,2));
+}
+
+function distCalc(){
+  if(!$('dtX1')) return;
+  const x1=get('dtX1'),y1=get('dtY1'),x2=get('dtX2'),y2=get('dtY2');
+  const d = Math.sqrt((x2-x1)**2 + (y2-y1)**2);
+  setT('dtDist', num(d,2));
+}
+
+function midCalc(){
+  if(!$('mdX1')) return;
+  const x1=get('mdX1'),y1=get('mdY1'),x2=get('mdX2'),y2=get('mdY2');
+  setT('mdX', num((x1+x2)/2,2));
+  setT('mdY', num((y1+y2)/2,2));
+}
+
+function ratioCalc(){
+  if(!$('raA1')) return;
+  const a1=get('raA1'),a2=get('raA2'),b1=get('raB1');
+  const ratio = a2>0 ? (a1/a2) : 0;
+  const b2 = ratio * b1;
+  setT('raRatio', num(ratio,3));
+  setT('raB2', num(b2,2));
+}
+
+function calBurn(){
+  if(!$('cbWeight')) return;
+  const w=get('cbWeight'), mins=get('cbMins'), met=get('cbMet');
+  const kcal = (w * met * mins) / 60;
+  setT('cbKcal', num(kcal,0));
+}
+
+function unitPriceCalc(){
+  if(!$('upPrice1')) return;
+  const p1=get('upPrice1'),w1=get('upWeight1'),p2=get('upPrice2'),w2=get('upWeight2');
+  const u1 = w1>0 ? p1/w1 : 0;
+  const u2 = w2>0 ? p2/w2 : 0;
+  setT('upUnit1', money(u1));
+  setT('upUnit2', money(u2));
+  setT('upBetter', u1 <= u2 ? 'upWin1' : 'upWin2');
+}
+
+function discountCalc(){
+  if(!$('dcPrice')) return;
+  const price=get('dcPrice'), pct=get('dcPct');
+  const disc = price * pct / 100;
+  setT('dcAmount', money(disc));
+  setT('dcFinal', money(price - disc));
+}
+
+function timeClock(){
+  if(!$('tcStart')) return;
+  const s = $('tcStart').value, e = $('tcEnd').value;
+  if(!s || !e) return;
+  const [sh,sm] = s.split(':').map(Number);
+  const [eh,em] = e.split(':').map(Number);
+  const mins = (eh*60+em) - (sh*60+sm);
+  const hrs = Math.floor(mins/60), m = mins%60;
+  setT('tcHours', num(hrs,0) + ' h ' + num(m,0) + ' m');
+}
+
+function roofCalc(){
+  if(!$('rcLength')) return;
+  const l=get('rcLength'), w=get('rcWidth'), pitch=get('rcPitch');
+  const slope = Math.sqrt(1 + (pitch/12)**2);
+  const area = l * w * slope;
+  setT('rcArea', num(area,2) + ' m²');
+}
+
+function floorCalc(){
+  if(!$('flLength')) return;
+  const l=get('flLength'), w=get('flWidth'), price=get('flPrice');
+  const area = l * w;
+  const cost = area * price;
+  setT('flArea', num(area,2) + ' m²');
+  setT('flCost', money(cost));
+}
+
+function scoreNeeded(){
+  if(!$('snCurrent')) return;
+  const cur=get('snCurrent'), curTotal=get('snCurTotal'), target=get('snTarget'), tgtTotal=get('snTgtTotal');
+  const targetPct = target / tgtTotal * 100;
+  const curPct = cur / curTotal * 100;
+  const needPct = Math.max(0, targetPct - curPct);
+  const need = needPct / tgtTotal * 100 * tgtTotal / 100;
+  setT('snPct', num(needPct,1) + '%');
+  setT('snScore', num((needPct/100)*tgtTotal,1));
+}
+
+function carLoan(){
+  if(!$('clPrice')) return;
+  const price=get('clPrice'), down=get('clDown'), apr=get('clApr')/100/12, term=get('clTerm')||1;
+  const principal=Math.max(0, price-down);
+  const r=apr, n=term;
+  let payment;
+  if(r<=0){ payment=principal/n; }
+  else { payment=principal*r/(1-Math.pow(1+r,-n)); }
+  const totalPaid=payment*n;
+  setT('clPayment', money(payment));
+  setT('clInterest', money(totalPaid-principal));
+  setT('clTotal', money(totalPaid));
+}
+
+function ccPayoff(){
+  if(!$('ccBalance')) return;
+  const bal=get('ccBalance'), apr=get('ccApr')/100/12, pay=get('ccPayment');
+  if(pay<=0 || apr<=0 || apr>=1){ setT('ccMonths','—'); setT('ccInterest','—'); return; }
+  const months = -Math.log(1 - (apr*bal)/pay) / Math.log(1+apr);
+  const totalInterest = pay*months - bal;
+  setT('ccMonths', num(months,1) + (typeof tr==='function'?(' '+tr('mo')):' months'));
+  setT('ccInterest', money(totalInterest));
+}
+
+function leasePay(){
+  if(!$('lpCapCost')) return;
+  const cap=get('lpCapCost'), res=get('lpResidual'), term=get('lpTerm')||1, mf=get('lpMoneyFactor');
+  const depreciation=(cap-res)/term;
+  const financeFee=(cap+res)*mf;
+  const monthly=depreciation+financeFee;
+  setT('lpPayment', money(monthly));
+  setT('lpDepreciation', money(depreciation*term));
+  setT('lpFinance', money(financeFee*term));
+  setT('lpTotal', money(monthly*term));
+}
+
+function fvAnnuity(){
+  if(!$('faPayment')) return;
+  const p=get('faPayment'), r=get('faRate')/100, n=get('faPeriods')||0;
+  let fv;
+  if(r<=0){ fv=p*n; }
+  else { fv=p*(Math.pow(1+r,n)-1)/r; }
+  setT('faFuture', money(fv));
+  setT('faContrib', money(p*n));
+  setT('faInterest', money(fv-p*n));
+}
+
+function rule72(){
+  if(!$('r72Rate')) return;
+  const rate=get('r72Rate'), principal=get('r72Principal');
+  const years=rate>0 ? 72/rate : 0;
+  const doubled=principal*2;
+  const actual=principal*Math.pow(1+rate/100, years);
+  setT('r72Years', num(years,1));
+  setT('r72Doubled', money(doubled));
+  setT('r72Actual', money(actual));
+}
+
+function sphereCalc(){
+  if(!$('spRadius')) return;
+  const r=get('spRadius');
+  const vol=4/3*Math.PI*Math.pow(r,3);
+  const surf=4*Math.PI*Math.pow(r,2);
+  setT('spVolume', num(vol,2)+' u³');
+  setT('spSurface', num(surf,2)+' u²');
+  setT('spDiameter', num(r*2,2));
+}
+
+function arcSector(){
+  if(!$('asRadius')) return;
+  const r=get('asRadius'), deg=get('asAngle')||0;
+  const arc=2*Math.PI*r*(deg/360);
+  const sector=Math.PI*Math.pow(r,2)*(deg/360);
+  const circ=2*Math.PI*r;
+  const area=Math.PI*Math.pow(r,2);
+  setT('asArc', num(arc,2));
+  setT('asSector', num(sector,2));
+  setT('asCirc', num(circ,2));
+  setT('asArea', num(area,2));
+}
+
+function bacCalc(){
+  if(!$('bcDrinks')) return;
+  const drinks=get('bcDrinks'), weight=get('bcWeight')||1, hours=get('bcHours')||0;
+  const female=($('bcSex')&&$('bcSex').value==='f');
+  const r=female?0.55:0.68;
+  const grams=drinks*14;
+  const bac=(grams*r)/(weight*1000) - 0.015*hours;
+  const bacN=Math.max(0,bac);
+  const impaired = bacN>=0.08;
+  const soberHours = bacN>0 ? bacN/0.015 : 0;
+  setT('bcLevel', num(bacN,3)+'%');
+  setT('bcStatus', (typeof tr==='function'?tr(impaired?'bcDrunk':'bcSober'):(impaired?'Above legal limit':'Below legal limit')));
+  setT('bcSober', num(soberHours,1));
+}
+
+function paceCalc(){
+  if(!$('pcDistance')) return;
+  const dist=get('pcDistance'), pace=get('pcPace')||1;
+  const totalMin=dist*pace;
+  const h=Math.floor(totalMin/60), m=Math.floor(totalMin%60), s=Math.round((totalMin%1)*60);
+  const timeStr = h>0 ? (h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')) : (m+':'+String(s).padStart(2,'0'));
+  const speedKmh=3600/pace;
+  const pacePerMile=pace*1.60934;
+  setT('pcTime', timeStr);
+  setT('pcSpeed', num(speedKmh,1)+' km/h');
+  setT('pcMile', num(pacePerMile,1)+' min/mi');
+}
+
+function corrCalc(){
+  if(!$('ccX')||!$('ccY')) return;
+  const xs=parseNums($('ccX').value), ys=parseNums($('ccY').value);
+  const n=Math.min(xs.length,ys.length);
+  if(n<2){ setT('ccR','—'); setT('ccNote','—'); return; }
+  const x=xs.slice(0,n), y=ys.slice(0,n);
+  const mx=x.reduce((a,b)=>a+b,0)/n, my=y.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0,syy=0;
+  for(let i=0;i<n;i++){ sxy+=(x[i]-mx)*(y[i]-my); sxx+=Math.pow(x[i]-mx,2); syy+=Math.pow(y[i]-my,2); }
+  const r = (sxx>0&&syy>0) ? sxy/Math.sqrt(sxx*syy) : 0;
+  const interp = Math.abs(r)>=0.7?'Strong':Math.abs(r)>=0.4?'Moderate':Math.abs(r)>=0.2?'Weak':'Very weak';
+  setT('ccR', num(r,3));
+  setT('ccNote', (typeof tr==='function'?tr('ccInterp'):interp)+' '+(typeof tr==='function'?tr('ccCorrelation'):'correlation'));
+}
+
+function sampleSize(){
+  if(!$('ssPop')||!$('ssMargin')) return;
+  const N=get('ssPop')||0, margin=get('ssMargin')/100, conf=get('ssConf')||95;
+  const p=get('ssP')/100;
+  const zMap={90:1.645,95:1.96,99:2.576};
+  const z=zMap[conf]||1.96;
+  let n0=Math.pow(z,2)*p*(1-p)/Math.pow(margin,2);
+  if(N>0 && n0>0){ n0 = n0/(1+(n0-1)/N); }
+  n0=Math.max(1,Math.ceil(n0));
+  setT('ssSize', num(n0,0));
+  setT('ssMargin', num(margin*100,1)+'%');
+  setT('ssConf', num(conf,0)+'%');
+}
+
+function ltvCac(){
+  if(!$('lcLtv')) return;
+  const ltv=get('lcLtv'), cac=get('lcCac');
+  const ratio = cac>0 ? ltv/cac : 0;
+  const verdict = ratio>=3 ? (typeof tr==='function'?tr('lcHealthy'):'Healthy') : (typeof tr==='function'?tr('lcReview'):'Review');
+  setT('lcRatio', num(ratio,2));
+  setT('lcVerdict', verdict);
+}
+
+function solarCalc(){
+  if(!$('soSize')) return;
+  const size=get('soSize'), cost=get('soCost'), price=get('soPrice'), usage=get('soUsage');
+  const annualGen=size*1300;
+  const offset=Math.min(annualGen, usage);
+  const savings=offset*price;
+  const payback = savings>0 ? cost/savings : 0;
+  const total25=savings*25;
+  setT('soSavings', money(savings)+'/yr');
+  setT('soPayback', num(payback,1)+' yrs');
+  setT('soTotal', money(total25));
+}
+
+function mpgCalc(){
+  if(!$('mgDistance')) return;
+  const dist=get('mgDistance'), fuel=get('mgFuel')||1, price=get('mgPrice'), unit=($('mgUnit')?$('mgUnit').value:'us');
+  const mpg = fuel>0 ? dist/fuel : 0;
+  const lPer100 = mpg>0 ? 235.215/mpg : 0;
+  const costPerMile = mpg>0 ? price/mpg : 0;
+  setT('mgMpg', num(mpg,1));
+  setT('mgL100', num(lPer100,1));
+  setT('mgCost', money(costPerMile)+'/mi');
+}
+
+function wordCount(){
+  if(!$('wcText')) return;
+  const text=($('wcText').value||'').trim();
+  if(!text){ setT('wcWords','0'); setT('wcChars','0'); setT('wcSent','0'); setT('wcRead','0 min'); return; }
+  const words=text.split(/\s+/).filter(Boolean).length;
+  const chars=text.length;
+  const sents=text.split(/[.!?]+/).filter(s=>s.trim().length>0).length;
+  const readMin=words/200;
+  setT('wcWords', num(words,0));
+  setT('wcChars', num(chars,0));
+  setT('wcSent', num(sents,0));
+  setT('wcRead', num(readMin,1)+' min');
+}
+
+// ===== Batch 6: high-demand calculators (gap-fill vs calculator.net) =====
+
+// ---- FINANCE ----
+// Amortization schedule
+function amCalc(){
+  if(!$('amPrincipal')) return;
+  const p=get('amPrincipal'), r=get('amRate')/100/12, n=Math.round(get('amTerm'));
+  if(r<=0){
+    setT('amPayment', money(p/n));
+    setT('amInterest', money(0));
+    setT('amTotal', money(p));
+    return;
+  }
+  const pay = p*r/(1-Math.pow(1+r,-n));
+  const total = pay*n;
+  setT('amPayment', money(pay));
+  setT('amInterest', money(total-p));
+  setT('amTotal', money(total));
+}
+// Inflation
+function inflCalc(){
+  if(!$('inflNow')) return;
+  const now=get('inflNow'), rate=get('inflRate')/100, yrs=get('inflYears');
+  const future = now*Math.pow(1+rate, yrs);
+  setT('inflFuture', money(future));
+  setT('inflLoss', money(future-now));
+}
+// Sales tax
+function staxCalc(){
+  if(!$('staxPrice')) return;
+  const price=get('staxPrice'), rate=get('staxRate');
+  const tax=price*rate/100;
+  setT('staxTax', money(tax));
+  setT('staxTotal', money(price+tax));
+}
+// Debt payoff (multi-debt simple: single debt)
+function debtPayCalc(){
+  if(!$('dpBalance')) return;
+  const bal=get('dpBalance'), rate=get('dpRate')/100/12, pay=get('dpPayment');
+  if(rate<=0){ setT('dpMonths','—'); setT('dpInterest',money(0)); return; }
+  let b=bal, m=0, interest=0;
+  while(b>0 && m<600){ const i=b*rate; interest+=i; b=b+i-pay; if(b<0)b=0; m++; }
+  setT('dpMonths', m>=600?'600+':m);
+  setT('dpInterest', money(interest));
+}
+// Student loan
+function slCalc(){
+  if(!$('slPrincipal')) return;
+  const p=get('slPrincipal'), r=get('slRate')/100/12, n=Math.round(get('slTerm'));
+  const pay = r<=0 ? p/n : p*r/(1-Math.pow(1+r,-n));
+  setT('slPayment', money(pay));
+  setT('slTotal', money(pay*n));
+  setT('slInterest', money(pay*n-p));
+}
+// Simple interest
+function sinCalc(){
+  if(!$('siPrincipal')) return;
+  const p=get('siPrincipal'), r=get('siRate')/100, t=get('siTime');
+  const i=p*r*t;
+  setT('siInterest', money(i));
+  setT('siTotal', money(p+i));
+}
+// House affordability
+function affCalc(){
+  if(!$('affIncome')) return;
+  const inc=get('affIncome'), exp=get('affExpenses'), rate=get('affRate')/100/12, yrs=get('affTerm');
+  const n=yrs*12, r=rate;
+  const monthly = Math.max(0, inc-exp);
+  const loan = r<=0 ? monthly*n : monthly*(1-Math.pow(1+r,-n))/r;
+  setT('affPayment', money(monthly));
+  setT('affLoan', money(loan));
+}
+// Payback period
+function ppCalc(){
+  if(!$('ppInvest')) return;
+  const invest=get('ppInvest'), cash=get('ppCashflow');
+  if(cash<=0){ setT('ppYears','—'); return; }
+  setT('ppYears', num(invest/cash,1));
+}
+// Present value
+function pvCalc(){
+  if(!$('pvFuture')) return;
+  const fv=get('pvFuture'), r=get('pvRate')/100, n=get('pvPeriods');
+  setT('pvValue', money(fv/Math.pow(1+r,n)));
+}
+// Future value (lump sum)
+function fvCalc(){
+  if(!$('fvPrincipal')) return;
+  const p=get('fvPrincipal'), r=get('fvRate')/100, n=get('fvPeriods');
+  setT('fvValue', money(p*Math.pow(1+r,n)));
+}
+// IRR (approx via Newton on net cashflows)
+function irrCalc(){
+  if(!$('irrCashflows')) return;
+  const raw=$('irrCashflows').value, cf=[];
+  raw.split(/[,\s]+/).forEach(x=>{const v=parseFloat(x); if(!isNaN(v))cf.push(v);});
+  if(cf.length<2){ setT('irrResult','—'); return; }
+  const npv=(rate)=>cf.reduce((acc,c,i)=>acc+c/Math.pow(1+rate,i),0);
+  let lo=-0.9, hi=10, guess=0.1;
+  for(let k=0;k<60;k++){
+    guess=(lo+hi)/2;
+    if(npv(guess)>0) lo=guess; else hi=guess;
+  }
+  setT('irrResult', (guess*100).toFixed(2)+'%');
+}
+// APR
+function aprCalc(){
+  if(!$('aprInterest')) return;
+  const i=get('aprInterest'), bal=get('aprBalance'), n=get('aprTerm');
+  if(bal<=0||n<=0||i<=0){ setT('aprResult','—'); return; }
+  const apr = 2*n*i/(bal*(n+1))*100;
+  setT('aprResult', num(apr,2)+'%');
+}
+// Depreciation (straight line)
+function depCalc(){
+  if(!$('depCost')) return;
+  const cost=get('depCost'), sal=get('depSalvage'), life=get('depLife');
+  if(life<=0){ setT('depYearly','—'); return; }
+  const per=(cost-sal)/life;
+  setT('depYearly', money(per));
+  setT('depBook', money(cost-per));
+}
+// Commission
+function commCalc(){
+  if(!$('commSale')) return;
+  const sale=get('commSale'), rate=get('commRate')/100;
+  setT('commAmount', money(sale*rate));
+  setT('commNet', money(sale-sale*rate));
+}
+
+// ---- HEALTH ----
+// BMR (Mifflin-St Jeor)
+function bmrCalc(){
+  if(!$('bmrWeight')) return;
+  const w=get('bmrWeight'), h=get('bmrHeight'), age=get('bmrAge'), male=$('bmrGender') && $('bmrGender').value==='male';
+  let base = 10*w + 6.25*h - 5*age;
+  base = male ? base+5 : base-161;
+  setT('bmrValue', Math.round(base)+' kcal');
+}
+// Macros
+function macroCalc(){
+  if(!$('macroWeight')) return;
+  const w=get('macroWeight');
+  const p=w*1.6, f=w*0.8, c=w*3;
+  setT('macroProtein', Math.round(p)+' g');
+  setT('macroFat', Math.round(f)+' g');
+  setT('macroCarb', Math.round(c)+' g');
+}
+// Due date (pregnancy: LMP + 280 days)
+function dueCalc(){
+  if(!$('dueLmp')) return;
+  const d=new Date($('dueLmp').value);
+  if(isNaN(d)){ setT('dueDate','—'); return; }
+  d.setDate(d.getDate()+280);
+  setT('dueDate', d.toLocaleDateString());
+}
+// Target heart rate
+function thrCalc(){
+  if(!$('thrAge')) return;
+  const age=get('thrAge');
+  const max=220-age;
+  setT('thrMax', Math.round(max)+' bpm');
+  setT('thrZone', Math.round(max*0.7)+'–'+Math.round(max*0.85)+' bpm');
+}
+// One rep max
+function ormCalc(){
+  if(!$('ormWeight')) return;
+  const w=get('ormWeight'), reps=get('ormReps');
+  setT('ormMax', Math.round(w*(1+reps/30))+' kg');
+}
+// Calories burned (MET approx, walking)
+function calCalc(){
+  if(!$('calWeight')) return;
+  const w=get('calWeight'), mins=get('calMinutes'), met=get('calMet')||4;
+  const burned = w*met*mins/60;
+  setT('calBurned', Math.round(burned)+' kcal');
+}
+// TDEE
+function tdeeCalc(){
+  if(!$('tdeeWeight')) return;
+  const w=get('tdeeWeight'), h=get('tdeeHeight'), age=get('tdeeAge'), act=get('tdeeActivity')||1.4;
+  let bmr=10*w+6.25*h-5*age+5;
+  setT('tdeeValue', Math.round(bmr*act)+' kcal');
+}
+// Body surface area (Mosteller)
+function bsaCalc(){
+  if(!$('bsaHeight')) return;
+  const h=get('bsaHeight'), w=get('bsaWeight');
+  const bsa=Math.sqrt(h*w/3600);
+  setT('bsaValue', num(bsa,2)+' m²');
+}
+
+// ---- MATH ----
+// Matrix 2x2 determinant
+function matCalc(){
+  if(!$('matA')) return;
+  const a=get('matA'),b=get('matB'),c=get('matC'),d=get('matD');
+  const det=a*d-b*c;
+  setT('matDet', num(det,2));
+  setT('matInv', det===0?'لا يوجد' : num(1/det,4)+' × مصفوفة الوحدة');
+}
+// Pythagorean
+function pythCalc(){
+  if(!$('pythA')) return;
+  const a=get('pythA'), b=get('pythB');
+  const c=Math.sqrt(a*a+b*b);
+  setT('pythC', num(c,2));
+  setT('pythArea', num((a*b)/2,2));
+}
+// GCF / LCM
+function gclCalc(){
+  if(!$('gclA')) return;
+  const a=Math.round(get('gclA')), b=Math.round(get('gclB'));
+  const gcd=(x,y)=>y===0?x:gcd(y,x%y);
+  const g=gcd(a,b), l=a*b/g;
+  setT('gclGcf', g);
+  setT('gclLcm', l);
+}
+// Probability
+function probCalc(){
+  if(!$('probFav')) return;
+  const fav=get('probFav'), total=get('probTotal');
+  if(total<=0){ setT('probValue','—'); return; }
+  setT('probValue', num(fav/total*100,1)+'%');
+}
+// Permutation & combination
+function permCalc(){
+  if(!$('permN')) return;
+  const n=Math.round(get('permN')), r=Math.round(get('permR'));
+  const fact=(x)=>x<=1?1:x*fact(x-1);
+  const perm = fact(n)/fact(n-r);
+  const comb = fact(n)/(fact(r)*fact(n-r));
+  setT('permResult', perm.toLocaleString());
+  setT('permComb', comb.toLocaleString());
+}
+// Mean / median / mode / range
+function meanCalc(){
+  if(!$('meanInput')) return;
+  const nums=[...$('meanInput').value.matchAll(/-?\d+(?:\.\d+)?/g)].map(m=>parseFloat(m[0]));
+  if(!nums.length){ setT('meanMean','—'); return; }
+  const mean=nums.reduce((a,b)=>a+b,0)/nums.length;
+  const sorted=[...nums].sort((a,b)=>a-b);
+  const median=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+  const range=Math.max(...nums)-Math.min(...nums);
+  setT('meanMean', num(mean,2));
+  setT('meanMedian', num(median,2));
+  setT('meanRange', num(range,2));
+}
+
+// ---- EVERYDAY ----
+// Tip
+function tipCalc(){
+  if(!$('tipBill')) return;
+  const bill=get('tipBill'), pct=get('tipPct'), people=get('tipPeople')||1;
+  const tip=bill*pct/100;
+  const total=bill+tip;
+  setT('tipAmount', money(tip));
+  setT('tipTotal', money(total));
+  setT('tipPer', money(total/people));
+}
+// Time card (hourly + overtime)
+function tcardCalc(){
+  if(!$('tcHours')) return;
+  const hrs=get('tcHours'), ot=get('tcOt')||0, rate=get('tcRate');
+  const reg=hrs*rate, otpay=ot*rate*1.5;
+  setT('tcReg', money(reg));
+  setT('tcOtp', money(otpay));
+  setT('tcTotal', money(reg+otpay));
+}
+// Time duration between two times
+function tdurCalc(){
+  if(!$('tdStart')) return;
+  const s=new Date('1970-01-01T'+$('tdStart').value), e=new Date('1970-01-01T'+$('tdEnd').value);
+  if(isNaN(s)||isNaN(e)){ setT('tdDur','—'); return; }
+  const diff=Math.max(0,(e-s)/60000);
+  const h=Math.floor(diff/60), m=Math.round(diff%60);
+  setT('tdDur', h+' ساعة '+m+' دقيقة');
+}
+
+// ---- SCIENCE ----
+// Ohm's law (V=IR)
+function ohmCalc(){
+  if(!$('ohmV')) return;
+  const v=get('ohmV'), i=get('ohmI'), r=get('ohmR');
+  const res=[];
+  if(v>0 && i>0) res.push('R='+num(v/i,2)+' Ω');
+  if(v>0 && r>0) res.push('I='+num(v/r,2)+' A');
+  if(i>0 && r>0) res.push('V='+num(i*r,2)+' V');
+  setT('ohmRes', res.length?res.join(' · '):'—');
+  setT('ohmRes2','');
+}
+// Speed
+function speedCalc(){
+  if(!$('spDistance')) return;
+  const d=get('spDistance'), t=get('spTime');
+  if(t<=0){ setT('spResult','—'); return; }
+  setT('spResult', num(d/t,2)+' وحدة/ساعة');
+}
+// Distance (speed × time)
+function distCalc(){
+  if(!$('dSpeed')) return;
+  const s=get('dSpeed'), t=get('dTime');
+  setT('distResult', num(s*t,2)+' كم');
+}
+// Density
+function densCalc(){
+  if(!$('densMass')) return;
+  const m=get('densMass'), v=get('densVol');
+  if(v<=0){ setT('densResult','—'); return; }
+  setT('densResult', num(m/v,3));
+}
+// Wind chill (simplified)
+function wcCalc(){
+  if(!$('wcTemp')) return;
+  const t=get('wcTemp'), v=get('wcWind');
+  if(t>50){ setT('wcResult','—'); return; }
+  const wci=35.74+0.6215*t-35.75*Math.pow(v,0.16)+0.4275*t*Math.pow(v,0.16);
+  setT('wcResult', Math.round(wci)+' °F');
+}
+// Dew point (Magnus approx)
+function dewCalc(){
+  if(!$('dewTemp')) return;
+  const t=get('dewTemp'), h=get('dewHum');
+  const a=Math.log(h/100)+(17.27*t)/(237.7+t);
+  const dp=237.7*a/(17.27-a);
+  setT('dewResult', Math.round(dp*1)+' °C');
+}
+
+// ---- STATISTICS ----
+// Confidence interval
+function ciCalc(){
+  if(!$('ciMean')) return;
+  const mean=get('ciMean'), sd=get('ciSd'), n=get('ciN'), z=get('ciZ')||1.96;
+  if(n<=0){ setT('ciLow','—'); return; }
+  const margin=z*sd/Math.sqrt(n);
+  setT('ciLow', num(mean-margin,2));
+  setT('ciHigh', num(mean+margin,2));
+}
+// Z-score
+function zscoreCalc(){
+  if(!$('zValue')) return;
+  const x=get('zValue'), mean=get('zMean'), sd=get('zSd');
+  if(sd<=0){ setT('zResult','—'); return; }
+  setT('zResult', num((x-mean)/sd,2));
+}
+
+// ===== BATCH 6 END =====
+function updateAllCalculators(){
+  llmTokenCost(); aiROI(); gpuCost(); hourlyToSalary(); overtimePay();
+  paycheck(); contractorRate(); marginMarkup(); breakEven(); roiCalc();
+  pnlStatement(); goldValue(); goldUnits(); compoundInterest(); loanEmi();
+  savingsGoal(); bmiCalc(); tipDiscount(); salesTax(); areaCalc();
+  volumeCalc(); paintCalc(); tileCalc(); unitConvert(); ageCalc();
+  dateDiff(); dateAdd(); bmrCalc(); tdeeCalc(); idealWeight();
+  waterCalc(); dueDate(); pctCalc(); pctChange(); fracCalc();
+  expCalc(); rootCalc(); elecCost(); kwhCalc(); powerCalc();
+  power3Calc(); tripTime(); fuelCost(); avgSpeed();
+  stMean(); stMedian(); stMode(); stStd();
+  mtPayment(); mtTax(); mtLtv(); mtAfford();
+  mkCpc(); mkCpm(); mkCvr(); mkRoas();
+  crProfit(); crDca(); crMining();
+  siInterest(); dtiCalc(); annReturn(); retireCalc();
+  triCalc(); quadCalc(); slopeCalc();
+  bodyFatCalc(); hrZones();
+  downloadCalc(); batteryCalc();
+  gpaCalc(); gradeCalc();
+  stairCalc(); concreteCalc();
+  inflationCalc(); salaryCompare(); invGrowth();
+  pythCalc(); circleCalc(); distCalc(); midCalc(); ratioCalc();
+  calBurn(); unitPriceCalc(); discountCalc(); timeClock();
+  roofCalc(); floorCalc(); scoreNeeded();
+amCalc();inflCalc();staxCalc();debtPayCalc();slCalc();sinCalc();affCalc();ppCalc();pvCalc();fvCalc();irrCalc();aprCalc();depCalc();commCalc();
+bmrCalc();macroCalc();dueCalc();thrCalc();ormCalc();calCalc();tdeeCalc();bsaCalc();
+matCalc();pythCalc();gclCalc();probCalc();permCalc();meanCalc();
+tipCalc();tcardCalc();tdurCalc();
+ohmCalc();speedCalc();distCalc();densCalc();wcCalc();dewCalc();
+ciCalc();zscoreCalc();
+  carLoan(); ccPayoff(); leasePay(); fvAnnuity(); rule72();
+  sphereCalc(); arcSector(); bacCalc(); paceCalc(); corrCalc();
+  sampleSize(); ltvCac(); solarCalc(); mpgCalc(); wordCount();
+}
+document.addEventListener('input', updateAllCalculators);
+document.addEventListener('change', updateAllCalculators);
+window.addEventListener('DOMContentLoaded', updateAllCalculators);
+
+const siteMenuButton = document.querySelector('.mobile-nav-toggle');
+const siteNav = document.getElementById('siteNav');
+if(siteMenuButton && siteNav){
+  siteMenuButton.addEventListener('click', () => {
+    const isOpen = siteNav.classList.toggle('open');
+    siteMenuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+document.querySelectorAll('.nav-dd-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const menu = btn.closest('.nav-more').querySelector('.nav-dd-menu');
+    if(menu) menu.classList.toggle('open');
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-dd-menu.open').forEach(m => m.classList.remove('open'));
+});
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-recalc]');
+  if(el){ const fn = el.getAttribute('data-recalc'); if(fn && typeof window[fn]==='function'){ try{ window[fn](); }catch(_){} } }
+});
+
+if($('cvCategory')){
+  $('cvCategory').addEventListener('change', () => buildUnitOptions($('cvCategory').value));
+  window.addEventListener('load', () => buildUnitOptions('length'));
+}

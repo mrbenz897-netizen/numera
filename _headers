@@ -1,0 +1,56 @@
+# Security headers for Numera
+# Applied to all text content
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: 1; mode=block
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Long-cache static assets (content-hashed not used here, but CSS/JS are stable)
+/styles.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/calculators.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/search-index.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/search.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/related.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-en.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-ar.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-de.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-fr.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-es.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-zh.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-pt.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/i18n-ru.js
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML pages - revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
