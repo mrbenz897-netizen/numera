@@ -10,9 +10,20 @@ function applyLang(lang){
   const dict = I18N[lang] || I18N.en;
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const en = I18N.en || {};
+  const val = k => (dict[k] !== undefined ? dict[k] : en[k]);
+  const plain = v => { const d = document.createElement('span'); d.innerHTML = v; return d.textContent; };
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n;
-    if(dict[k] !== undefined) el.innerHTML = dict[k];
+    const v = val(el.dataset.i18n);
+    if(v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const v = val(el.dataset.i18nPh);
+    if(v !== undefined) el.setAttribute('placeholder', plain(v));
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const v = val(el.dataset.i18nAria);
+    if(v !== undefined) el.setAttribute('aria-label', plain(v));
   });
   document.querySelectorAll('.lang-menu button').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === lang);

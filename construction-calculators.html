@@ -8,18 +8,23 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Construction &amp; Measurement Calculators — Area, Volume, Paint, Tiles | Numera</title>
-<meta name="description" content="Free construction calculators: area of rectangle, triangle and circle, volume of cuboid, cylinder and sphere, paint needed and tile count. Fast and accurate.">
+<title>Construction Calculators — Area, Paint, Tiles | Numera</title>
+<meta name="description" content="Free construction calculators: area and volume, paint and tile quantities, stairs, concrete bags, roof area and flooring cost — with formulas explained.">
 <link rel="canonical" href="https://mrbenz897-netizen.github.io/numera/construction-calculators.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Numera">
+<meta property="og:title" content="Construction Calculators — Area, Paint, Tiles">
+<meta property="og:description" content="Free construction calculators: area and volume, paint and tile quantities, stairs, concrete bags, roof area and flooring cost — with formulas explained.">
 <meta property="og:url" content="https://mrbenz897-netizen.github.io/numera/construction-calculators.html">
+<meta name="twitter:card" content="summary">
 <link rel="preload" href="styles.css" as="style">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
   <div class="nav">
-    <a class="logo" href="index.html" dir="ltr" aria-label="Numera home"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>numera<span class="brand-dot">.</span></span></a>
-    <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+    <a class="logo" href="index.html" dir="ltr" aria-label="Numera home" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>numera<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Main navigation" data-i18n-aria="hdrNavAria">
       <a href="index.html" data-i18n="navHome">Home</a>
       <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
       <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
@@ -49,9 +54,9 @@
       <a href="about.html" data-i18n="navAbout">About</a>
       <a href="contact.html" data-i18n="navContact">Contact</a>
     </nav>
-    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="search-wrap">
-        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Search calculators…" autocomplete="off" aria-label="Search calculators"></div>
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Search calculators…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Search calculators" data-i18n-aria="hdrSearchAria"></div>
         <div class="search-results" id="searchResults" role="listbox"></div>
       </div>
     <div class="lang-wrap">
@@ -73,7 +78,11 @@
       <a href="#area" data-i18n="areaTitle">Area Calculator</a><br>
       <a href="#volume" data-i18n="volTitle">Volume Calculator</a><br>
       <a href="#paint" data-i18n="paintTitle">Paint Calculator</a><br>
-      <a href="#tiles" data-i18n="tileTitle">Tile Calculator</a>
+      <a href="#tiles" data-i18n="tileTitle">Tile Calculator</a><br>
+      <a href="#st" data-i18n="stTitle">Stair Calculator</a><br>
+      <a href="#cc" data-i18n="concBagsTitle">Concrete Bags Calculator</a><br>
+      <a href="#rc" data-i18n="rcTitle">Roof Area Calculator</a><br>
+      <a href="#fl" data-i18n="flTitle">Flooring Cost Calculator</a>
     </div>
   </aside>
 
@@ -96,10 +105,10 @@
             <option value="circ" data-i18n="areaShapeCirc">Circle</option>
           </select>
         </div>
-        <div class="field"><label data-i18n="areaL1">Length / base (m)</label><input id="areaL1" type="number" value="5" step="0.01"></div>
-        <div class="field"><label data-i18n="areaL2">Width (m)</label><input id="areaL2" type="number" value="4" step="0.01"></div>
-        <div class="field"><label data-i18n="areaH">Height (m)</label><input id="areaH" type="number" value="3" step="0.01"></div>
-        <div class="field"><label data-i18n="areaR">Radius (m)</label><input id="areaR" type="number" value="2" step="0.01"></div>
+        <div class="field" data-shape="areaShape:rect tri"><label data-i18n="areaL1">Length / base (m)</label><input id="areaL1" type="number" value="5" step="0.01"></div>
+        <div class="field" data-shape="areaShape:rect"><label data-i18n="areaL2">Width (m)</label><input id="areaL2" type="number" value="4" step="0.01"></div>
+        <div class="field" data-shape="areaShape:tri"><label data-i18n="areaH">Height (m)</label><input id="areaH" type="number" value="3" step="0.01"></div>
+        <div class="field" data-shape="areaShape:circ"><label data-i18n="areaR">Radius (m)</label><input id="areaR" type="number" value="2" step="0.01"></div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="areaTitle">Area Calculator</div>
@@ -119,10 +128,10 @@
             <option value="sph" data-i18n="volShapeSph">Sphere</option>
           </select>
         </div>
-        <div class="field"><label data-i18n="volL1">Length (m)</label><input id="volL1" type="number" value="3" step="0.01"></div>
-        <div class="field"><label data-i18n="volL2">Width (m)</label><input id="volL2" type="number" value="2" step="0.01"></div>
-        <div class="field"><label data-i18n="volH">Height (m)</label><input id="volH" type="number" value="4" step="0.01"></div>
-        <div class="field"><label data-i18n="volR">Radius (m)</label><input id="volR" type="number" value="1.5" step="0.01"></div>
+        <div class="field" data-shape="volShape:cuboid"><label data-i18n="volL1">Length (m)</label><input id="volL1" type="number" value="3" step="0.01"></div>
+        <div class="field" data-shape="volShape:cuboid"><label data-i18n="volL2">Width (m)</label><input id="volL2" type="number" value="2" step="0.01"></div>
+        <div class="field" data-shape="volShape:cuboid cyl"><label data-i18n="volH">Height (m)</label><input id="volH" type="number" value="4" step="0.01"></div>
+        <div class="field" data-shape="volShape:cyl sph"><label data-i18n="volR">Radius (m)</label><input id="volR" type="number" value="1.5" step="0.01"></div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="volTitle">Volume Calculator</div>
@@ -270,7 +279,7 @@
 
 <script defer src="calculators.js"></script>
 <script defer src="i18n.js"></script>
-<script defer src="search-index.js"></script>
+<script defer src="search-data.js"></script>
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 </body>

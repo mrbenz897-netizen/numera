@@ -2,7 +2,7 @@
   'use strict';
 
   const currentLanguage = () => I18N[document.documentElement.lang] ? document.documentElement.lang : 'en';
-  const copy = key => (I18N[currentLanguage()] && I18N[currentLanguage()][key]) || I18N.en[key] || key;
+  const copy = key => (I18N[currentLanguage()] && I18N[currentLanguage()][key]) || (I18N.en && I18N.en[key]) || '';
   const plainText = value => {
     const node = document.createElement('span');
     node.innerHTML = value || '';
@@ -41,7 +41,7 @@
   // Search the real, locally indexed calculator pages; no network is required.
   const searchInput = document.getElementById('searchInput');
   const searchForm = document.getElementById('searchForm');
-  const searchResults = document.getElementById('searchResults');
+  const searchResults = document.getElementById('homeSearchResults');
   const suggestedHrefs = ['math-calculators.html#mp','everyday-calculators.html#bmi','mortgage-calculators.html#mtPay','date-calculators.html#age'];
   const allTools = Array.isArray(window.NUMERA_TOOLS) ? window.NUMERA_TOOLS : [];
   let foundTools = [];
@@ -210,8 +210,10 @@
   });
 
   function updateLanguage() {
-    searchInput.placeholder = copy('hSearchPlaceholder');
-    calculator.setAttribute('aria-label',copy('hQuickCalc'));
+    const placeholder = copy('hSearchPlaceholder');
+    if (placeholder) searchInput.placeholder = placeholder;
+    const quickLabel = copy('hQuickCalc');
+    if (quickLabel) calculator.setAttribute('aria-label', quickLabel);
     if (!searchResults.hidden) showResults();
     if (failed) updateDisplay();
   }
