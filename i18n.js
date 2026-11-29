@@ -1,4 +1,4 @@
-/* Numera — i18n loader
+/* Calcrely — i18n loader
    Loads only the English base dictionary + the saved language file,
    instead of bundling all four languages in one file. Saves ~60-80% of
    translation payload on first load. */

@@ -363,7 +363,7 @@ function contactForm(){
       return;
     }
     if(err) err.style.display = 'none';
-    const subject = encodeURIComponent('Message from ' + name + ' — Numera');
+    const subject = encodeURIComponent('Message from ' + name + ' — Calcrely');
     const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg);
     window.location.href = 'mailto:contact@numera.example?subject=' + subject + '&body=' + body;
     if(ok){ ok.style.display = 'block'; ok.textContent = tr('cfSuccess'); }

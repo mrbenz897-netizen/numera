@@ -1,4 +1,4 @@
-/* ============ Numera — header search (all pages) ============
+/* ============ Calcrely — header search (all pages) ============
    Uses window.NUMERA_TOOLS (search-data.js). Titles/categories are translated at render
    time from I18N; a query matches the tool name in any of the 8 site languages. */
 (function(){

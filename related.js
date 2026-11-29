@@ -1,4 +1,4 @@
-/* ============ Numera — related calculators (internal links) ============
+/* ============ Calcrely — related calculators (internal links) ============
    Built from window.NUMERA_TOOLS (search-data.js). Rendered after the dictionaries load and
    re-rendered on every language change, so titles always match the selected language. */
 (function(){
