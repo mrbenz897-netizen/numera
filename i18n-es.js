@@ -1849,7 +1849,7 @@ privacyS5Li3:"Revisa los ajustes de publicidad de Google para controlar la perso
 privacyS6T:"6. Cambios en esta política",
 privacyS6:"Podemos actualizar esta política de privacidad ocasionalmente. Cualquier cambio se reflejará en esta página con una fecha de revisión actualizada.",
 privacyS7T:"7. Contacto",
-privacyS7:"Si tienes preguntas sobre esta política de privacidad, contáctanos en <a href='mailto:contact@numera.example'>contact@numera.example</a>.",
+privacyS7:"Si tienes preguntas sobre esta política de privacidad, contáctanos en <a href='mailto:contact@calcrely.com'>contact@calcrely.com</a>.",
 cardConTitle:"Construcción",
 cardConDesc:"Calculadoras de área, volumen, pintura y baldosas para cualquier proyecto de construcción o renovación.",
 cardConMore:"Abrir calculadoras de construcción →",

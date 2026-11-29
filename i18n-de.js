@@ -1636,7 +1636,7 @@ privacyS3T:"3. Cookies",privacyS3:"Diese Website kann standardmäßige Cookies u
 privacyS4T:"4. Drittanbieter-Links",privacyS4:"Unsere Website kann Links zu Drittanbieter-Diensten enthalten. Wir sind nicht verantwortlich für Inhalt oder Datenschutzpraktiken dieser externen Websites.",
 privacyS5T:"5. Ihre Entscheidungen",privacyS5Li1:"Verwenden Sie Ad-Blocker oder Datenschutz-Erweiterungen, um Tracking zu begrenzen.",privacyS5Li2:"Löschen Sie jederzeit die Cookies Ihres Browsers.",privacyS5Li3:"Prüfen Sie die Werbeeinstellungen von Google, um die Anzeigenpersonalisierung zu steuern.",
 privacyS6T:"6. Änderungen dieser Richtlinie",privacyS6:"Wir können diese Datenschutzerklärung gelegentlich aktualisieren. Änderungen werden auf dieser Seite mit einem aktualisierten Veröffentlichungsdatum widergespiegelt.",
-privacyS7T:"7. Kontakt",privacyS7:"Bei Fragen zu dieser Datenschutzerklärung kontaktieren Sie uns unter <a href='mailto:contact@numera.example'>contact@numera.example</a>.",
+privacyS7T:"7. Kontakt",privacyS7:"Bei Fragen zu dieser Datenschutzerklärung kontaktieren Sie uns unter <a href='mailto:contact@calcrely.com'>contact@calcrely.com</a>.",
 cardConTitle:"Bauwesen",cardConDesc:"Rechner für Fläche, Volumen, Farbe und Fliesen für jedes Bau- oder Renovierungsprojekt.",cardConMore:"Baurechner öffnen →",
 cardCvTitle:"Einheitenumrechner",cardCvDesc:"Konvertieren Sie Einheiten von Länge, Gewicht, Temperatur, Fläche, Volumen, Geschwindigkeit und Daten sofort.",cardCvMore:"Umrechner öffnen →",
 cardDtTitle:"Datum & Zeit",cardDtDesc:"Praktische Tools: Altersrechner, Datumsdifferenz und Datum-Addition/-Subtraktion.",cardDtMore:"Datumsrechner öffnen →",

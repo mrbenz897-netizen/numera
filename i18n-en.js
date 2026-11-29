@@ -1636,7 +1636,7 @@ privacyS3T:"3. Cookies",privacyS3:"This site may use standard cookies and advert
 privacyS4T:"4. Third-Party Links",privacyS4:"Our site may contain links to third-party services. We are not responsible for the content or privacy practices of those external websites.",
 privacyS5T:"5. Your Choices",privacyS5Li1:"Use ad-blocking or privacy extensions to limit tracking.",privacyS5Li2:"Clear your browser cookies at any time.",privacyS5Li3:"Review Google's advertising preferences to control ad personalization.",
 privacyS6T:"6. Changes to This Policy",privacyS6:"We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated revision date.",
-privacyS7T:"7. Contact",privacyS7:"If you have questions about this privacy policy, contact us at <a href='mailto:contact@numera.example'>contact@numera.example</a>.",
+privacyS7T:"7. Contact",privacyS7:"If you have questions about this privacy policy, contact us at <a href='mailto:contact@calcrely.com'>contact@calcrely.com</a>.",
 cardConTitle:"Construction",cardConDesc:"Area, volume, paint and tile calculators for any building or renovation project.",cardConMore:"Open construction calculators →",
 cardCvTitle:"Unit Converters",cardCvDesc:"Convert length, weight, temperature, area, volume, speed and data units instantly.",cardCvMore:"Open unit converters →",
 cardDtTitle:"Date & Time",cardDtDesc:"Practical tools: age calculator, date difference and date add/subtract.",cardDtMore:"Open date calculators →",
