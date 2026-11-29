@@ -54,13 +54,18 @@
       const localized = normalize(toolTitle(tool));
       const english = normalize(tool.title);
       const category = normalize(toolCategory(tool));
-      const allTranslations = Object.keys(I18N).map(lang => plainText(I18N[lang][tool.key] || '') + ' ' + plainText(I18N[lang][tool.category] || '')).join(' ');
-      const haystack = normalize([localized,english,category,allTranslations].join(' '));
-      if (!words.every(word => haystack.includes(word))) return null;
+      const names = [localized, english].concat((tool.n || []).map(normalize));
+      const cats = ((window.NUMERA_CATS && window.NUMERA_CATS[tool.category]) || []).join(' ');
+      const primary = localized + ' ' + category;
+      const other = english + ' ' + (tool.n || []).map(normalize).join(' ') + ' ' + normalize(cats);
+      // English + other languages: Latin-letter queries must match the start of a word; other scripts match anywhere.
+      const matchWord = w => primary.includes(w) || (/^[a-z0-9]+$/.test(w) ? (' ' + other).includes(' ' + w) : other.includes(w));
+      if (!words.every(matchWord)) return null;
       let score = 0;
-      if (localized === q || english === q) score += 100;
-      if (localized.startsWith(q) || english.startsWith(q)) score += 55;
-      else if (localized.includes(q) || english.includes(q)) score += 35;
+      if (names.some(n => n === q)) score += 100;
+      if (names.some(n => n.startsWith(q))) score += 55;
+      else if (names.some(n => n.includes(q))) score += 35;
+      if (localized.includes(q)) score += 5;
       if (category.includes(q)) score += 12;
       return {tool, score};
     }).filter(Boolean).sort((a,b) => b.score - a.score || a.tool.title.localeCompare(b.tool.title)).map(item => item.tool);

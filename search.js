@@ -1,6 +1,6 @@
 /* ============ Numera — header search (all pages) ============
    Uses window.NUMERA_TOOLS (search-data.js). Titles/categories are translated at render
-   time from I18N; a query matches the English title or the title in the current language. */
+   time from I18N; a query matches the tool name in any of the 8 site languages. */
 (function(){
   "use strict";
   const input = document.getElementById('siteSearch');
@@ -21,24 +21,31 @@
 
   let active = -1;
 
+  // Current page language: match anywhere. English and other languages: Latin-letter queries must match the
+  // start of a word (avoids noise like "emi" inside "remise"); Arabic/Cyrillic/CJK queries match anywhere.
+  const matchWord = (w, primary, other) => primary.includes(w) ||
+    (/^[a-z0-9]+$/.test(w) ? (' ' + other).includes(' ' + w) : other.includes(w));
+  // Matches the tool name in ALL 8 site languages (tool.n from search-data.js), plus category names.
+  const catNames = c => ((window.NUMERA_CATS && NUMERA_CATS[c]) || []).join(' ');
   function find(q){
     const nq = norm(q);
     if(!nq) return [];
     const words = nq.split(' ');
-    const langs = window.I18N ? Object.keys(I18N) : [];
     return tools().map(tool => {
       const local = norm(titleOf(tool));
-      const english = norm(tool.title);
-      const all = langs.map(l => plain(I18N[l][tool.key]) + ' ' + plain(I18N[l][tool.category])).join(' ');
-      const hay = norm(local + ' ' + english + ' ' + all);
-      if(!words.every(w => hay.includes(w))) return null;
+      const primary = local + ' ' + norm(t(tool.category));
+      const other = norm(tool.title) + ' ' + (tool.n || []).map(norm).join(' ') + ' ' + norm(catNames(tool.category));
+      const names = [local, norm(tool.title)].concat((tool.n || []).map(norm));
+      if(!words.every(w => matchWord(w, primary, other))) return null;
       let score = 0;
-      if(local.startsWith(nq) || english.startsWith(nq)) score += 100;
-      else if(local.includes(nq) || english.includes(nq)) score += 60;
+      if(names.some(n => n === nq)) score += 120;
+      if(names.some(n => n.startsWith(nq))) score += 100;
+      else if(names.some(n => n.includes(nq))) score += 60;
+      if(local.includes(nq)) score += 10;
       if(norm(t(tool.category)).includes(nq)) score += 15;
       if(tool.category === 'navArticles') score -= 5;
       return {tool, score};
-    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8).map(x => x.tool);
+    }).filter(Boolean).sort((a, b) => b.score - a.score || titleOf(a.tool).length - titleOf(b.tool).length).slice(0, 8).map(x => x.tool);
   }
 
   function render(q){
