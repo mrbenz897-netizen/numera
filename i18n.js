@@ -4,6 +4,69 @@
    translation payload on first load. */
 window.I18N = {};
 var SAVE_KEY = 'numera-lang';
+/* ---- Currency (label only, no conversion) ---- */
+var CUR_KEY = 'numera-currency';
+var CUR_LIST = ['USD','EUR','GBP','SAR','AED','EGP','KWD','QAR','BHD','OMR','JOD','IQD','LBP','SYP','YER','SDG','LYD','TND','DZD','MAD','MRU','TRY','INR','PKR','BDT','IDR','MYR','PHP','NGN','KES','ZAR','CNY','JPY','KRW','RUB','UAH','KZT','BRL','MXN','ARS','COP','CLP','PEN','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON'];
+var CUR_BY_REGION = {US:'USD',SA:'SAR',AE:'AED',EG:'EGP',KW:'KWD',QA:'QAR',BH:'BHD',OM:'OMR',JO:'JOD',IQ:'IQD',LB:'LBP',SY:'SYP',YE:'YER',SD:'SDG',LY:'LYD',TN:'TND',DZ:'DZD',MA:'MAD',MR:'MRU',TR:'TRY',IN:'INR',PK:'PKR',BD:'BDT',ID:'IDR',MY:'MYR',PH:'PHP',NG:'NGN',KE:'KES',ZA:'ZAR',CN:'CNY',JP:'JPY',KR:'KRW',RU:'RUB',UA:'UAH',KZ:'KZT',BR:'BRL',MX:'MXN',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',CA:'CAD',AU:'AUD',NZ:'NZD',CH:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',GB:'GBP',
+  DE:'EUR',FR:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IE:'EUR',FI:'EUR',GR:'EUR',LU:'EUR',SK:'EUR',SI:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',CY:'EUR',MT:'EUR',HR:'EUR'};
+var CUR_BY_TZ = {'Asia/Riyadh':'SA','Africa/Cairo':'EG','Asia/Dubai':'AE','Asia/Kuwait':'KW','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Muscat':'OM','Asia/Amman':'JO','Asia/Baghdad':'IQ','Asia/Beirut':'LB','Asia/Damascus':'SY','Asia/Aden':'YE','Africa/Khartoum':'SD','Africa/Tripoli':'LY','Africa/Tunis':'TN','Africa/Algiers':'DZ','Africa/Casablanca':'MA','Africa/El_Aaiun':'MA','Africa/Nouakchott':'MR','Europe/Istanbul':'TR','Asia/Istanbul':'TR','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Manila':'PH','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Asia/Shanghai':'CN','Asia/Urumqi':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Europe/Moscow':'RU','Europe/Samara':'RU','Europe/Volgograd':'RU','Europe/Kaliningrad':'RU','Asia/Yekaterinburg':'RU','Asia/Omsk':'RU','Asia/Novosibirsk':'RU','Asia/Krasnoyarsk':'RU','Asia/Irkutsk':'RU','Asia/Vladivostok':'RU','Europe/Kiev':'UA','Europe/Kyiv':'UA','Asia/Almaty':'KZ','America/Sao_Paulo':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Bahia':'BR','America/Manaus':'BR','America/Belem':'BR','America/Mexico_City':'MX','America/Monterrey':'MX','America/Tijuana':'MX','America/Cancun':'MX','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Bogota':'CO','America/Santiago':'CL','America/Lima':'PE','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA','America/St_Johns':'CA','America/Regina':'CA','Pacific/Auckland':'NZ','Europe/London':'GB','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Bucharest':'RO',
+  'Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Lisbon':'PT','Atlantic/Madeira':'PT','Atlantic/Azores':'PT','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT','Europe/Dublin':'IE','Europe/Helsinki':'FI','Europe/Athens':'GR','Europe/Luxembourg':'LU','Europe/Bratislava':'SK','Europe/Ljubljana':'SI','Europe/Tallinn':'EE','Europe/Riga':'LV','Europe/Vilnius':'LT','Asia/Nicosia':'CY','Europe/Nicosia':'CY','Europe/Malta':'MT','Europe/Zagreb':'HR'};
+function detectCurrency(){
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if(CUR_BY_TZ[tz]) return CUR_BY_REGION[CUR_BY_TZ[tz]];
+    if(tz.indexOf('Australia/') === 0) return 'AUD';
+  } catch (_) {}
+  try {
+    var langs = navigator.languages || [navigator.language || ''];
+    for(var i = 0; i < langs.length; i++){
+      var m = /[-_]([A-Za-z]{2})\b/.exec(langs[i] || '');
+      if(m && CUR_BY_REGION[m[1].toUpperCase()]) return CUR_BY_REGION[m[1].toUpperCase()];
+    }
+  } catch (_) {}
+  return 'USD';
+}
+var CURRENT_CUR = null;
+function numeraCurrency(){
+  if(CURRENT_CUR) return CURRENT_CUR;
+  var c = null;
+  try { c = localStorage.getItem(CUR_KEY); } catch (_) {}
+  if(!c || CUR_LIST.indexOf(c) === -1) c = detectCurrency();
+  if(CUR_LIST.indexOf(c) === -1) c = 'USD';
+  CURRENT_CUR = c;
+  return c;
+}
+function curName(code, lang){
+  try { return new Intl.DisplayNames([lang], {type:'currency'}).of(code); } catch (_) { return code; }
+}
+function numeraCurLabel(lang){
+  var c = numeraCurrency();
+  lang = lang || (document.documentElement && document.documentElement.lang) || 'en';
+  return (lang === 'ar' || lang === 'zh') ? curName(c, lang) : c;
+}
+function fillCurrencySelect(lang){
+  var sel = document.getElementById('curSel');
+  if(!sel) return;
+  var cur = numeraCurrency(), html = '';
+  CUR_LIST.forEach(function(code){
+    var n = curName(code, lang);
+    html += '<option value="' + code + '"' + (code === cur ? ' selected' : '') + '>' + code + (n && n !== code ? ' — ' + n.replace(/</g, '&lt;') : '') + '</option>';
+  });
+  sel.innerHTML = html;
+  sel.value = cur;
+  if(!sel.dataset.bound){
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', function(){
+      if(CUR_LIST.indexOf(sel.value) === -1) return;
+      CURRENT_CUR = sel.value;
+      try { localStorage.setItem(CUR_KEY, sel.value); } catch (_) {}
+      applyLang(document.documentElement.lang || 'en');
+    });
+  }
+}
+window.numeraCurrency = numeraCurrency;
+window.numeraCurLabel = numeraCurLabel;
+
 var langNames = {en:"English",ar:"العربية",de:"Deutsch",fr:"Français",es:"Español",zh:"中文",pt:"Português",ru:"Русский"};
 
 function applyLang(lang){
@@ -11,7 +74,8 @@ function applyLang(lang){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const en = I18N.en || {};
-  const val = k => (dict[k] !== undefined ? dict[k] : en[k]);
+  const curLbl = numeraCurLabel(lang);
+  const val = k => { const v = (dict[k] !== undefined ? dict[k] : en[k]); return (typeof v === 'string' && v.indexOf('{cur}') !== -1) ? v.split('{cur}').join(curLbl) : v; };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v; return d.textContent; };
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const v = val(el.dataset.i18n);
@@ -34,6 +98,7 @@ function applyLang(lang){
     const catSel = document.getElementById('cvCategory');
     if(catSel && catSel.value) buildUnitOptions(catSel.value);
   }
+  fillCurrencySelect(lang);
   try { localStorage.setItem(SAVE_KEY, lang); } catch (_) {}
   document.dispatchEvent(new CustomEvent('numera:languagechange', {detail:{lang}}));
 }

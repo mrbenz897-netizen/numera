@@ -4,7 +4,11 @@ const NUMERA_LOCALES = {en:'en-US', ar:'en-US', de:'de-DE', fr:'fr-FR', es:'es-E
 function curLocale(){ const l = (document.documentElement && document.documentElement.lang) || 'en'; return NUMERA_LOCALES[l] || 'en-US'; }
 function money(n){
   n = Number(n); if(!isFinite(n)) return '—';
-  return n.toLocaleString(curLocale(), {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:2});
+  const c = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
+  const lang = (document.documentElement && document.documentElement.lang) || 'en';
+  const loc = lang === 'ar' ? 'ar-u-nu-latn' : curLocale();
+  try { return n.toLocaleString(loc, {style:'currency', currency:c}); }
+  catch (_) { return n.toLocaleString('en-US', {style:'currency', currency:'USD'}); }
 }
 function num(n, d=2){
   n = Number(n); if(!isFinite(n)) return '—';
@@ -20,7 +24,8 @@ function tr(key){
   if(el) return el.textContent;
   if(typeof I18N !== 'undefined'){
     const lang=(document.documentElement && document.documentElement.lang) || 'en';
-    return (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || key;
+    const v = (I18N[lang] && I18N[lang][key]) || (I18N.en && I18N.en[key]) || key;
+    return (typeof v === 'string' && v.indexOf('{cur}') !== -1 && typeof window.numeraCurLabel === 'function') ? v.split('{cur}').join(window.numeraCurLabel(lang)) : v;
   }
   return key;
 }
