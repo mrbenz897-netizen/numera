@@ -2720,5 +2720,6 @@ calArticleM3:"Cortar calorias demais, o que pode custar músculo, energia e moti
 calArticleQ1:"A TMB é o mesmo que as calorias de que preciso?",
 calArticleA1:"Não. A TMB é só a energia em repouso total. Sua necessidade diária (TDEE) é maior porque inclui movimento, exercício e digestão — geralmente de 1,2 a 1,9 vez a TMB.",
 calArticleQ2:"Preciso de calorias diferentes durante o jejum do Ramadã?",
-calArticleA2:"A necessidade total fica mais ou menos igual, mas é consumida num período menor entre o iftar e o suhoor. Divida em duas ou três refeições, inclua proteína e carboidratos de digestão lenta no suhoor, beba água suficiente e evite compensar o dia inteiro no iftar."
+calArticleA2:"A necessidade total fica mais ou menos igual, mas é consumida num período menor entre o iftar e o suhoor. Divida em duas ou três refeições, inclua proteína e carboidratos de digestão lenta no suhoor, beba água suficiente e evite compensar o dia inteiro no iftar.",
+priceNowPh:"Insira o preço atual"
 };

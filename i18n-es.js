@@ -2720,5 +2720,6 @@ calArticleM3:"Recortar demasiado las calorías, lo que puede costar músculo, en
 calArticleQ1:"¿La TMB es lo mismo que las calorías que necesito?",
 calArticleA1:"No. La TMB es solo la energía en reposo absoluto. Tus necesidades diarias (TDEE) son mayores porque incluyen movimiento, ejercicio y digestión: normalmente entre 1,2 y 1,9 veces la TMB.",
 calArticleQ2:"¿Necesito otras calorías durante el ayuno de Ramadán?",
-calArticleA2:"Tus necesidades totales son más o menos las mismas, pero se comen en una ventana más corta entre el iftar y el suhur. Repártelas en dos o tres comidas, incluye proteína y carbohidratos lentos en el suhur, bebe suficiente agua y evita compensar todo el día en el iftar."
+calArticleA2:"Tus necesidades totales son más o menos las mismas, pero se comen en una ventana más corta entre el iftar y el suhur. Repártelas en dos o tres comidas, incluye proteína y carbohidratos lentos en el suhur, bebe suficiente agua y evita compensar todo el día en el iftar.",
+priceNowPh:"Introduce el precio actual"
 };

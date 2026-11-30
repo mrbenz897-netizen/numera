@@ -133,6 +133,7 @@ function goldValue(){
   const purity = parseFloat($('gvPurity').value) / 100;
   // price basis: per troy ounce of 24K, per gram of 24K, or per gram of the chosen karat
   const basis = $('gvBasis') ? $('gvBasis').value : 'oz', price = get('gvPrice');
+  if(!(price > 0)){ ['gvPerGram','gvPure','gvValue'].forEach(id => setT(id, '—')); setT('gvPurityPct', num(purity * 100,1) + '%'); return; }
   const perGram = basis === 'g24' ? price : (basis === 'gk' ? (purity > 0 ? price / purity : 0) : price / OZ_TO_G);
   setT('gvPerGram', money(perGram));
   setT('gvPure', money(perGram * grams));
@@ -142,6 +143,7 @@ function goldValue(){
 
 function goldUnits(){
   if(!$('guPrice')) return;
+  if(!(get('guPrice') > 0)){ ['guGram','guKg','guTola','guPenny'].forEach(id => setT(id, '—')); return; }
   const perGram = get('guPrice') / OZ_TO_G;
   setT('guGram', money(perGram));
   setT('guKg', money(perGram * 1000));
@@ -624,6 +626,7 @@ function crMining(){
   if(!$('crHash')) return;
   const hashTH = get('crHash'), netEH = get('crNetHash'), reward = get('crReward');
   const share = netEH > 0 ? hashTH / (netEH * 1e6) : 0;        // 1 EH/s = 1,000,000 TH/s
+  if(!(get('crPrice') > 0)){ ['crMiningDaily','crMiningMonthly','crMiningNet'].forEach(id => setT(id, '—')); return; }
   const perDay = share * 144 * reward * get('crPrice');         // ~144 blocks per day
   const kwhDay = get('crPower') * 24 / 1000;
   const costDay = kwhDay * get('crCost');
@@ -1647,6 +1650,20 @@ function syncShapeFields(){
     el.hidden = !list.split(' ').includes(sel.value);
   });
 }
+/* Market prices (gold, silver, bitcoin, electricity) ship as US-dollar examples, and the currency
+   is only a label. In any other currency these fields start empty and ask for the current local price,
+   so nobody sees a dollar price written in riyals or pounds. */
+const USD_PRICE_FIELDS = ['gvPrice','guPrice','zkGoldPrice','zkSilverPrice','crPrice','crCost'];
+function localizePriceDefaults(){
+  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
+  USD_PRICE_FIELDS.forEach(id => {
+    const el = $(id); if(!el) return;
+    if(el.dataset.usdDefault === undefined) el.dataset.usdDefault = el.defaultValue;
+    const d = el.dataset.usdDefault;
+    if(cur !== 'USD'){ if(el.value === d) el.value = ''; el.placeholder = tr('priceNowPh'); }
+    else { if(el.value === '') el.value = d; el.removeAttribute('placeholder'); }
+  });
+}
 function updateAllCalculators(){
   syncShapeFields();
   for(const name of CALCULATORS){
@@ -1657,8 +1674,8 @@ function updateAllCalculators(){
 }
 document.addEventListener('input', updateAllCalculators);
 document.addEventListener('change', updateAllCalculators);
-window.addEventListener('DOMContentLoaded', updateAllCalculators);
-document.addEventListener('numera:languagechange', updateAllCalculators);
+window.addEventListener('DOMContentLoaded', () => { localizePriceDefaults(); updateAllCalculators(); });
+document.addEventListener('numera:languagechange', () => { localizePriceDefaults(); updateAllCalculators(); });
 
 const siteMenuButton = document.querySelector('.mobile-nav-toggle');
 const siteNav = document.getElementById('siteNav');
