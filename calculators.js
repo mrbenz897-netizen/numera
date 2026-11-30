@@ -101,7 +101,7 @@ function breakEven(){
   if(!$('beFixed')) return;
   const cm = get('bePrice') - get('beVar');
   const units = cm > 0 ? get('beFixed') / cm : Infinity;
-  setT('beMargin', num(cm,2));
+  setT('beMargin', money(cm));
   setT('beUnits', isFinite(units) ? num(units,0) : '∞');
   setT('beRevenue', isFinite(units) ? money(units * get('bePrice')) : '—');
 }
@@ -144,7 +144,7 @@ function goldUnits(){
   setT('guGram', money(perGram));
   setT('guKg', money(perGram * 1000));
   setT('guTola', money(perGram * 11.6638));
-  setT('guPenny', money(perGram * 0.583));
+  setT('guPenny', money(perGram * 1.55517));
 }
 
 function compoundInterest(){
@@ -245,7 +245,7 @@ function tileCalc(){
   if(!$('tileArea')) return;
   const tileM2 = Math.pow(get('tileSize') / 100, 2);
   const base = get('tileArea') / tileM2;
-  setT('tileResult', num(base,0) + ' ' + tr('units'));
+  setT('tileResult', Math.ceil(base - 1e-9) + ' ' + tr('units'));
   setT('tileResult2', Math.ceil(base * (1 + get('tileWaste') / 100)) + ' ' + tr('units'));
 }
 
@@ -262,7 +262,7 @@ const UNIT_TABLES = {
   speed:{units:['ms','kmh','mph','kn'],
     factor:{ms:1,kmh:0.277778,mph:0.44704,kn:0.514444}},
   data:{units:['mb','kb','gb','tb','bit'],
-    factor:{mb:1,kb:0.001,gb:1024,tb:1048576,bit:1/8/1048576}}
+    factor:{mb:1,kb:0.001,gb:1000,tb:1000000,bit:1/8/1000000}}
 };
 const UNIT_LABEL_MAP = {
   length:{m:'u_len_m',cm:'u_len_cm',mm:'u_len_mm',km:'u_len_km',in:'u_len_in',ft:'u_len_ft',mi:'u_len_mi'},
@@ -319,7 +319,7 @@ function unitConvert(){
 
 function ageCalc(){
   if(!$('ageBirth')) return;
-  const b = new Date($('ageBirth').value);
+  const b = new Date($('ageBirth').value + 'T00:00:00');
   if(isNaN(b)) return;
   const now = new Date();
   let years = now.getFullYear() - b.getFullYear();
@@ -328,15 +328,15 @@ function ageCalc(){
   if(m < 0 || (m === 0 && d < 0)) years--;
   const daysOld = Math.floor((now - b) / 86400000);
   setT('ageResult', years + ' ' + tr('years'));
-  setT('ageDays', daysOld + ' ' + tr('days'));
+  setT('ageDays', num(daysOld,0) + ' ' + tr('days'));
 }
 
 function dateDiff(){
   if(!$('diffFrom')) return;
   const a = new Date($('diffFrom').value), b = new Date($('diffTo').value);
   if(isNaN(a) || isNaN(b)) return;
-  const days = Math.floor((b - a) / 86400000);
-  setT('diffDays', days + ' ' + tr('days'));
+  const days = Math.round((b - a) / 86400000);
+  setT('diffDays', num(days,0) + ' ' + tr('days'));
   setT('diffWeeks', num(days / 7, 1) + ' ' + tr('weeks'));
 }
 
@@ -344,7 +344,7 @@ function dateAdd(){
   if(!$('addDate')) return;
   const d = new Date($('addDate').value);
   if(isNaN(d)) return;
-  d.setDate(d.getDate() + (parseInt($('addDays').value, 10) || 0));
+  d.setUTCDate(d.getUTCDate() + (parseInt($('addDays').value, 10) || 0));
   setT('addResult', d.toISOString().slice(0, 10));
 }
 
@@ -401,7 +401,7 @@ function dueDate(){
   if(!$('hdLmp')) return;
   const d=new Date($('hdLmp').value);
   if(isNaN(d)) return;
-  d.setDate(d.getDate() + 280);
+  d.setUTCDate(d.getUTCDate() + 280);
   setT('hdResult', d.toISOString().slice(0,10));
   const now=new Date();
   const weeks = Math.floor((d - now) / (7 * 86400000));
@@ -484,7 +484,7 @@ function tripTime(){
   if(!$('ttDist')) return;
   const d=get('ttDist'), s=get('ttSpeed');
   const h = s > 0 ? d/s : 0;
-  const hh=Math.floor(h), mm=Math.round((h - hh)*60);
+  const tm=Math.round(h*60), hh=Math.floor(tm/60), mm=tm%60;
   setT('ttResult', hh + ' ' + tr('unitH') + ' ' + mm + ' ' + tr('unitMin'));
 }
 
@@ -788,18 +788,18 @@ function stairCalc(){
   const steps = Math.ceil(h / riser);
   const actualRiser = h / steps;
   const tread = get('stTread');
-  const run = steps * tread;
+  const run = Math.max(steps - 1, 0) * tread;
   setT('stSteps', steps);
-  setT('stActualRiser', num(actualRiser,1));
-  setT('stRun', num(run,1));
+  setT('stActualRiser', num(actualRiser,1) + ' ' + tr('unitMm'));
+  setT('stRun', num(run,0) + ' ' + tr('unitMm'));
 }
 
 function concreteCalc(){
   if(!$('ccLength')) return;
   const l = get('ccLength'), w = get('ccWidth'), d = get('ccDepth');
   if(l <= 0 || w <= 0 || d <= 0) return;
-  const m3 = l * w * d / 1000;
-  const bags = Math.ceil(m3 / 0.012);
+  const m3 = l * w * d / 100;
+  const bags = Math.ceil(m3 / 0.0185);
   setT('ccVolume', num(m3,2) + ' m³');
   setT('ccBags', bags);
 }
@@ -859,7 +859,7 @@ function ratioCalc(){
   if(!$('raA1')) return;
   const a1=get('raA1'),a2=get('raA2'),b1=get('raB1');
   const ratio = a2>0 ? (a1/a2) : 0;
-  const b2 = ratio * b1;
+  const b2 = a1>0 ? b1 * a2 / a1 : 0;
   setT('raRatio', num(ratio,3));
   setT('raB2', num(b2,2));
 }
@@ -878,7 +878,7 @@ function unitPriceCalc(){
   const u2 = w2>0 ? p2/w2 : 0;
   setT('upUnit1', money(u1));
   setT('upUnit2', money(u2));
-  setT('upBetter', tr(u1 <= u2 ? 'upWin1' : 'upWin2'));
+  setT('upBetter', tr(Math.abs(u1 - u2) < 1e-9 ? 'upTie' : (u1 < u2 ? 'upWin1' : 'upWin2')));
 }
 
 function discountCalc(){
@@ -923,7 +923,8 @@ function scoreNeeded(){
   const cur=get('snCurrent'), curTotal=get('snCurTotal'), target=get('snTarget'), tgtTotal=get('snTgtTotal');
   if(tgtTotal <= 0){ setT('snPct','—'); setT('snScore','—'); return; }
   const needPts = Math.max(0, target / 100 * (curTotal + tgtTotal) - cur);
-  setT('snPct', num(needPts / tgtTotal * 100,1) + '%');
+  const snP = needPts / tgtTotal * 100;
+  setT('snPct', num(snP,1) + '%' + (snP > 100 ? ' — ' + tr('snNoWay') : needPts === 0 ? ' — ' + tr('snDone') : ''));
   setT('snScore', num(needPts,1) + ' / ' + num(tgtTotal,0));
 }
 
@@ -1030,7 +1031,7 @@ function paceCalc(){
   const totalMin=dist*pace;
   const h=Math.floor(totalMin/60), m=Math.floor(totalMin%60), s=Math.round((totalMin%1)*60);
   const timeStr = h>0 ? (h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')) : (m+':'+String(s).padStart(2,'0'));
-  const speedKmh=3600/pace;
+  const speedKmh=60/pace;
   const pacePerMile=pace*1.60934;
   setT('pcTime', timeStr);
   setT('pcSpeed', num(speedKmh,1) + ' ' + tr('unitKmh'));
@@ -1120,7 +1121,8 @@ function wordCount(){
 // Amortization schedule
 function amCalc(){
   if(!$('amPrincipal')) return;
-  const p=get('amPrincipal'), r=get('amRate')/100/12, n=Math.round(get('amTerm'));
+  const p=get('amPrincipal'), r=get('amRate')/100/12, n=Math.round(get('amTerm')*12);
+  if(p<=0||n<=0){ setT('amPayment','—'); setT('amInterest','—'); setT('amTotal','—'); return; }
   if(r<=0){
     setT('amPayment', money(p/n));
     setT('amInterest', money(0));
@@ -1146,7 +1148,8 @@ function debtPayCalc(){
 // Student loan
 function slCalc(){
   if(!$('slPrincipal')) return;
-  const p=get('slPrincipal'), r=get('slRate')/100/12, n=Math.round(get('slTerm'));
+  const p=get('slPrincipal'), r=get('slRate')/100/12, n=Math.round(get('slTerm')*12);
+  if(p<=0||n<=0){ setT('slPayment','—'); setT('slTotal','—'); setT('slInterest','—'); return; }
   const pay = r<=0 ? p/n : p*r/(1-Math.pow(1+r,-n));
   setT('slPayment', money(pay));
   setT('slTotal', money(pay*n));
@@ -1208,7 +1211,8 @@ function aprCalc(){
   if(!$('aprInterest')) return;
   const i=get('aprInterest'), bal=get('aprBalance'), n=get('aprTerm');
   if(bal<=0||n<=0||i<=0){ setT('aprResult','—'); return; }
-  const apr = 2*n*i/(bal*(n+1))*100;
+  const N = n*12;
+  const apr = 2*12*i/(bal*(N+1))*100;
   setT('aprResult', num(apr,2)+'%');
 }
 // Depreciation (straight line)
@@ -1381,7 +1385,7 @@ function speedCalc(){
   if(!$('spDistance')) return;
   const d=get('spDistance'), t=get('spTime');
   if(t<=0){ setT('spResult','—'); return; }
-  setT('spResult', num(d/t,2) + ' ' + tr('perHour'));
+  setT('spResult', num(d/t,2) + ' ' + tr('unitKmh'));
 }
 // Distance (speed × time)
 function distCalc(){
@@ -1394,13 +1398,14 @@ function densCalc(){
   if(!$('densMass')) return;
   const m=get('densMass'), v=get('densVol');
   if(v<=0){ setT('densResult','—'); return; }
-  setT('densResult', num(m/v,3));
+  setT('densResult', num(m/v,3) + ' kg/m³');
 }
 // Wind chill (simplified)
 function wcCalc(){
   if(!$('wcTemp')) return;
   const t=get('wcTemp'), v=get('wcWind');
   if(t>50){ setT('wcResult','—'); return; }
+  if(v<3){ setT('wcResult', Math.round(t)+' °F'); return; }
   const wci=35.74+0.6215*t-35.75*Math.pow(v,0.16)+0.4275*t*Math.pow(v,0.16);
   setT('wcResult', Math.round(wci)+' °F');
 }
@@ -1408,6 +1413,7 @@ function wcCalc(){
 function dewCalc(){
   if(!$('dewTemp')) return;
   const t=get('dewTemp'), h=get('dewHum');
+  if(!(h>0 && h<=100)){ setT('dewResult','—'); return; }
   const a=Math.log(h/100)+(17.27*t)/(237.7+t);
   const dp=237.7*a/(17.27-a);
   setT('dewResult', Math.round(dp*1)+' °C');

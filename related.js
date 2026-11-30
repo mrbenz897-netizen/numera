@@ -4,8 +4,8 @@
 (function(){
   "use strict";
   const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const SKIP = ['index.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html'];
-  if(SKIP.includes(page)) return;
+  const SKIP = ['index.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html', 'disclaimer.html', '404.html'];
+  if(SKIP.includes(page) || document.querySelector('meta[name="robots"][content*="noindex"]')) return;
 
   const ARTICLE_PAGE = {
     'article-bmi-healthy-weight-guide.html': 'health-calculators.html',
