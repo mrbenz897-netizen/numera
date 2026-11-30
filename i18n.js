@@ -4,6 +4,15 @@
    translation payload on first load. */
 window.I18N = {};
 var SAVE_KEY = 'numera-lang';
+/* Each language has its own URL: / (English), /ar/, /de/ ... The page language comes from the URL. */
+var SITE_LANGS = ['en','ar','de','fr','es','zh','pt','ru'];
+var PAGE_LANG = (function(){ var m = /^\/(ar|de|fr|es|zh|pt|ru)(\/|$)/.exec(location.pathname); return m ? m[1] : 'en'; })();
+function langUrl(lang){
+  var file = location.pathname.replace(/^\/(ar|de|fr|es|zh|pt|ru)(?=\/|$)/, '').replace(/^\//, '');
+  if(file === 'index.html') file = '';
+  return (lang === 'en' ? '/' : '/' + lang + '/') + file + location.search + location.hash;
+}
+window.numeraLangUrl = langUrl;
 /* ---- Currency (label only, no conversion) ---- */
 var CUR_KEY = 'numera-currency';
 var CUR_LIST = ['USD','EUR','GBP','SAR','AED','EGP','KWD','QAR','BHD','OMR','JOD','IQD','LBP','SYP','YER','SDG','LYD','TND','DZD','MAD','MRU','TRY','INR','PKR','BDT','IDR','MYR','PHP','NGN','KES','ZAR','CNY','JPY','KRW','RUB','UAH','KZT','BRL','MXN','ARS','COP','CLP','PEN','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON'];
@@ -99,7 +108,6 @@ function applyLang(lang){
     if(catSel && catSel.value) buildUnitOptions(catSel.value);
   }
   fillCurrencySelect(lang);
-  try { localStorage.setItem(SAVE_KEY, lang); } catch (_) {}
   document.dispatchEvent(new CustomEvent('numera:languagechange', {detail:{lang}}));
 }
 
@@ -115,20 +123,20 @@ function initLangSwitcher(){
   menu.querySelectorAll('button').forEach(b => {
     b.addEventListener('click', () => {
       const lang = b.dataset.lang;
-      loadLang(lang).then(() => { applyLang(lang); });
       menu.classList.remove('open');
+      if(SITE_LANGS.indexOf(lang) === -1) return;
+      try { localStorage.setItem(SAVE_KEY, lang); } catch (_) {}
+      if(lang !== PAGE_LANG) location.href = langUrl(lang);
     });
   });
-  let saved = 'en';
-  try { saved = localStorage.getItem(SAVE_KEY) || 'en'; } catch (_) {}
-  applyLang(saved);
+  applyLang(PAGE_LANG);
 }
 
 function loadLang(lang){
   return new Promise((resolve) => {
     if(I18N[lang]) { resolve(); return; }
     const s = document.createElement('script');
-    s.src = 'i18n-' + lang + '.js';
+    s.src = '/i18n-' + lang + '.js';
     s.onload = () => resolve();
     s.onerror = () => resolve();
     document.head.appendChild(s);
@@ -136,8 +144,7 @@ function loadLang(lang){
 }
 
 function bootI18n(){
-  let saved = 'en';
-  try { saved = localStorage.getItem(SAVE_KEY) || 'en'; } catch (_) {}
+  const saved = PAGE_LANG;
   loadLang('en')
     .then(() => (saved !== 'en') ? loadLang(saved) : null)
     .then(() => initLangSwitcher());

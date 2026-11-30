@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>标准差详解：如何衡量离散程度 | Calcrely</title>
+<meta name="description" content="标准差是统计学中最重要的概念之一。它告诉你一组数字的分散程度，即各值偏离其平均值多少。无论你分析的是考试成绩、投资回报还是温度，标准差都能帮助你理解变异性。本指南讲解这一概念、公…">
+<link rel="canonical" href="https://calcrely.com/zh/article-standard-deviation-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="标准差详解：如何衡量离散程度">
+<meta property="og:description" content="标准差是统计学中最重要的概念之一。它告诉你一组数字的分散程度，即各值偏离其平均值多少。无论你分析的是考试成绩、投资回报还是温度，标准差都能帮助你理解变异性。本指南讲解这一概念、公…">
+<meta property="og:url" content="https://calcrely.com/zh/article-standard-deviation-guide.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/article-standard-deviation-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/article-standard-deviation-guide.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Calcrely 首页" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="主导航" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">首页</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">更多</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+          <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+          <a href="converters.html" data-i18n="navConverters">换算器</a>
+          <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+          <a href="health-calculators.html" data-i18n="navHealth">健康</a>
+          <a href="math-calculators.html" data-i18n="navMath">数学</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">能源</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">旅行</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">统计</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">房贷</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">营销</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">加密货币</a>
+          <a href="education-calculators.html" data-i18n="navEducation">教育</a>
+          <a href="tech-calculators.html" data-i18n="navTech">科技</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">关于</a>
+      <a href="contact.html" data-i18n="navContact">联系</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="打开导航" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="search-wrap">
+      <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="搜索计算器…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="搜索计算器" data-i18n-aria="hdrSearchAria"></div>
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">中文</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en" class="active">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <article class="article">
+    <div class="page-head cat-article">
+      <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h1 data-i18n="sdArticleTitle">标准差详解：如何衡量离散程度</h1>
+      <p data-i18n="sdArticleMeta">由 Calcrely 提供 · 统计 · 2026 年更新</p>
+    </div>
+
+    <div class="article-body">
+    <p data-i18n="sdArticleIntro">标准差是统计学中最重要的概念之一。它告诉你一组数字的分散程度，即各值偏离其平均值多少。无论你分析的是考试成绩、投资回报还是温度，标准差都能帮助你理解变异性。本指南讲解这一概念、公式和分步计算。</p>
+
+      <h2 data-i18n="sdArticleH1">什么是标准差？</h2>
+      <p data-i18n="sdArticleP1_1">标准差衡量数据集中各值偏离均值（平均值）的分散程度。标准差低意味着各值集中在均值附近。标准差高意味着各值分布很广。</p>
+      <p data-i18n="sdArticleP1_2">它是应用最广的统计量之一，因为它用一个与数据单位相同的单一数字概括了变异性，便于解读。</p>
+      <ul>
+        <li data-i18n="sdArticleLi1_1">标准差低 → 各值接近均值</li>
+        <li data-i18n="sdArticleLi1_2">标准差高 → 各值分散</li>
+        <li data-i18n="sdArticleLi1_3">以与数据相同的单位衡量</li>
+        <li data-i18n="sdArticleLi1_4">用于分数、回报、温度等</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH2">公式</h2>
+      <p data-i18n="sdArticleP2_1">对于一组值，标准差的求法是：计算均值，算出每个值相对均值的偏差，将这些偏差平方，对平方值取平均（即方差），然后取平方根。</p>
+      <p data-i18n="sdArticleP2_2">平方根将结果还原到原始单位，这就是为什么标准差可以解读，而方差不能。</p>
+      <p style="text-align:center;font-size:1.1em;background:var(--card);padding:12px;border-radius:8px;font-family:monospace"><b>σ = √ [ Σ(x − μ)² / N ]</b></p>
+      <ul>
+        <li data-i18n="sdArticleLi2_1">σ = 标准差</li>
+        <li data-i18n="sdArticleLi2_2">x = 集中的每个值</li>
+        <li data-i18n="sdArticleLi2_3">μ = 各值的均值</li>
+        <li data-i18n="sdArticleLi2_4">N = 值的数量</li>
+        <li data-i18n="sdArticleLi2_5">Σ = 求和</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH3">分步示例</h2>
+      <p data-i18n="sdArticleP3_1">取数字 2、4、4、4、5、5、7、9。先求均值：(2+4+4+4+5+5+7+9) ÷ 8 = 36 ÷ 8 = 4.5。</p>
+      <p data-i18n="sdArticleP3_2">接着，求每个值相对均值的偏差并平方：(2−4.5)² = 6.25，其余类似。将平方偏差相加得 20。除以值的数量（8）得方差 2.5。取平方根得标准差约 1.58。这说明各值通常落在距均值约 1.58 个单位的位置。</p>
+
+      <h2 data-i18n="sdArticleH4">为何重要</h2>
+      <p data-i18n="sdArticleP4_1">只要涉及变异性，标准差就至关重要。在金融中，它衡量风险——标准差更高的股票回报更波动。在质量控制中，它显示流程的一致性。在考试中，它揭示各学生分数的差异程度。</p>
+      <p data-i18n="sdArticleP4_2">均值告诉你中心；标准差告诉你离散程度。两者结合，能在许多用途上完整描述一个数据集。</p>
+      <ul>
+        <li data-i18n="sdArticleLi4_1">金融：标准差越高 = 波动性/风险越高</li>
+        <li data-i18n="sdArticleLi4_2">质量：标准差越低 = 一致性越高</li>
+        <li data-i18n="sdArticleLi4_3">与均值结合，能完整描述数据</li>
+        <li data-i18n="sdArticleLi4_4">是许多其他统计量的关键输入</li>
+      </ul>
+
+      <h2 data-i18n="sdArticleH5">亲自试试</h2>
+      <p data-i18n="sdArticleP5_1">用我们免费的标准差计算器即时计算标准差。输入你的值，得到均值、方差和标准差，以及中位数和极差等相关统计量。</p>
+      <p data-i18n="sdArticleP5_2">理解标准差，能把一堆杂乱的数字转化为关于数据实际有多分散——或多一致——的清晰图景。</p>
+
+      <h2 data-i18n="sdArticleKT">要点总结</h2>
+      <ul>
+        <li data-i18n="sdArticleKT1">标准差衡量各值相对均值的分散程度。</li>
+        <li data-i18n="sdArticleKT2">通过将偏差平方、取平均（方差）、再取平方根来计算。</li>
+        <li data-i18n="sdArticleKT3">标准差低意味着各值集中在均值附近；高意味着分布广。</li>
+        <li data-i18n="sdArticleKT4">在金融中衡量风险，在质量控制中衡量一致性。</li>
+      </ul>
+    </div>
+  </article>
+</main>
+
+<footer class="ft">
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">免费在线计算器，涵盖理财、健康、数学、工作、建筑、教育和日常生活。快速、私密、准确。</p></div>
+    <div><h3 data-i18n="footerCalcs">计算器</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+      <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+      <a href="converters.html" data-i18n="navConverters">换算器</a>
+      <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+      <a href="health-calculators.html" data-i18n="navHealth">健康</a>
+      <a href="math-calculators.html" data-i18n="navMath">数学</a>
+      <a href="energy-calculators.html" data-i18n="navEnergy">能源</a>
+      <a href="travel-calculators.html" data-i18n="navTravel">旅行</a>
+      <a href="statistics-calculators.html" data-i18n="navStats">统计</a>
+      <a href="mortgage-calculators.html" data-i18n="navMortgage">房贷</a>
+      <a href="marketing-calculators.html" data-i18n="navMarketing">营销</a>
+      <a href="crypto-calculators.html" data-i18n="navCrypto">加密货币</a>
+      <a href="education-calculators.html" data-i18n="navEducation">教育</a>
+      <a href="tech-calculators.html" data-i18n="navTech">科技</a>
+    </div>
+    <div><h3 data-i18n="footerSite">网站</h3>
+      <a href="about.html" data-i18n="footerAbout">关于</a>
+      <a href="contact.html" data-i18n="footerContact">联系</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">隐私政策</a>
+      <a href="terms.html" data-i18n="footerTerms">服务条款</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">免责声明</a>
+      <a href="faq.html" data-i18n="footerFAQ">常见问题</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely。保留所有权利。计算结果为估算值，重要决策应予核实。</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+</body>
+</html>
