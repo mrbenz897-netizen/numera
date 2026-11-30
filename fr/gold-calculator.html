@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Calculateur de prix de l'or | Calcrely</title>
-<meta name="description" content="Estimez la valeur de l'or selon son poids et sa pureté. Saisissez le prix actuel du marché.">
+<title>Calculateur d’or – prix au gramme par carat | Calcrely</title>
+<meta name="description" content="Calculez la valeur de l’or selon le poids en grammes, onces ou kilos et le carat (24, 22, 21, 18 carats), avec le prix à l’once ou au gramme. Gratuit.">
 <link rel="canonical" href="https://calcrely.com/fr/gold-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Calculateur de prix de l'or">
-<meta property="og:description" content="Estimez la valeur de l'or selon son poids et sa pureté. Saisissez le prix actuel du marché.">
+<meta property="og:title" content="Calculateur d’or – prix au gramme par carat">
+<meta property="og:description" content="Calculez la valeur de l’or selon le poids en grammes, onces ou kilos et le carat (24, 22, 21, 18 carats), avec le prix à l’once ou au gramme. Gratuit.">
 <meta property="og:url" content="https://calcrely.com/fr/gold-calculator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,10 +75,10 @@
     <div class="lang-wrap">
       <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Français</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-lang="en" class="active">English</button>
+        <button data-lang="en">English</button>
         <button data-lang="ar">العربية</button>
         <button data-lang="de">Deutsch</button>
-        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+        <button data-lang="fr" class="active">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
       </div>
     </div>
   </div>
@@ -105,25 +105,28 @@
     <div class="calc" id="value">
       <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"/></svg></div>
       <h2 data-i18n="gvTitle">Calculateur de valeur de l'or</h2></div>
-      <p class="desc" data-i18n="gvDesc">Saisissez le prix actuel de l'or par once fine, puis le poids et le titre de votre or. 1 once fine = 31,1035 grammes.</p>
+      <p class="desc" data-i18n="gvDesc">Saisissez le prix de l’or du jour — à l’once troy ou au gramme, tel que l’affiche votre bijoutier ou un site d’actualité — puis le poids et le carat de votre or. 1 once troy = 31,1035 g.</p>
       <div class="calc-grid">
-        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Prix de l'or par once fine (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Valeur indicative uniquement. Saisissez le prix actuel ; aucun cours en direct n'est fourni.</small></div>
+        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Prix de l’or (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Valeur indicative uniquement. Saisissez le prix actuel ; aucun cours en direct n'est fourni.</small></div>
+        <div class="field"><label for="gvBasis" data-i18n="gvBasis">Ce prix correspond à</label>
+          <select id="gvBasis"><option value="oz" data-i18n="gvBasisOz">1 once troy d’or 24 carats</option><option value="g24" data-i18n="gvBasisG24">1 gramme d’or 24 carats</option><option value="gk" data-i18n="gvBasisGk">1 gramme du carat choisi ci-dessous</option></select>
+        </div>
         <div class="field"><label for="gvWeight" data-i18n="gvWeight">Poids</label><input id="gvWeight" type="number" value="10" step="0.01"></div>
         <div class="field"><label for="gvUnit" data-i18n="gvUnit">Unité de poids</label>
           <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">Grammes (g)</option><option value="oz" data-i18n="gvUnitOptOz">Once fine (oz)</option><option value="kg" data-i18n="gvUnitOptKg">Kilogramme (kg)</option></select>
         </div>
         <div class="field"><label for="gvPurity" data-i18n="gvPurity">Titre (carat)</label>
-          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24 carats — 100 % pur</option><option value="91.7" data-i18n="gvPurityOpt22">22 carats — 91,7 %</option><option value="75" data-i18n="gvPurityOpt18">18 carats — 75 %</option><option value="58.3" data-i18n="gvPurityOpt14">14 carats — 58,3 %</option><option value="41.7" data-i18n="gvPurityOpt10">10 carats — 41,7 %</option></select>
+          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24 carats — 100 % pur</option><option value="91.7" data-i18n="gvPurityOpt22">22 carats — 91,7 %</option><option value="87.5" data-i18n="gvPurityOpt21">21 carats — 87,5 %</option><option value="75" data-i18n="gvPurityOpt18">18 carats — 75 %</option><option value="58.3" data-i18n="gvPurityOpt14">14 carats — 58,3 %</option><option value="41.7" data-i18n="gvPurityOpt10">10 carats — 41,7 %</option></select>
         </div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="gvTitle">Calculateur de valeur de l'or</div>
-        <div class="rrow"><span data-i18n="gvPerGram">Prix par gramme</span><b id="gvPerGram">—</b></div>
-        <div class="rrow"><span data-i18n="gvPure">Valeur si 100 % pur</span><b id="gvPure">—</b></div>
+        <div class="rrow"><span data-i18n="gvPerGram">Prix du gramme 24 carats</span><b id="gvPerGram">—</b></div>
+        <div class="rrow"><span data-i18n="gvPure">Valeur en 24 carats (100 % pur)</span><b id="gvPure">—</b></div>
         <div class="rrow"><span data-i18n="gvPurityPct">Titrage appliqué</span><b id="gvPurityPct">—</b></div>
         <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="gvValue">Valeur de l'or (votre objet)</span><span class="big" id="gvValue">—</span></div>
       </div>
-      <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span data-i18n="how_gol_value">Prix au gramme = prix de l'once troy ÷ 31,1035 ; valeur = prix au gramme × poids en grammes × pureté (carats ÷ 24, ex. 18 K = 75 %). Exemple : à 3 745,80 l'once, 1 g vaut 120,43, donc 10 g d'or 24 K valent 1 204,30 et 10 g de 18 K environ 903,23. Les bijoutiers ajoutent la façon et rachètent en dessous de ce prix.</span></p>
+      <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span data-i18n="how_gol_value">Prix au gramme = prix de l'once troy ÷ 31,1035 ; valeur = prix au gramme × poids en grammes × pureté (carats ÷ 24, ex. 18 K = 75 %). Exemple : à 3 745,80 l'once, 1 g vaut 120,43, donc 10 g d'or 24 K valent 1 204,30 et 10 g de 18 K environ 903,23. Les bijoutiers ajoutent la façon et rachètent en dessous de ce prix.</span> <span data-i18n="how_gol_basis">Si vous saisissez le prix d’un gramme de votre propre carat (comme l’affichent souvent les bijoutiers en Égypte et dans le Golfe), la valeur est simplement ce prix × le poids en grammes — par exemple 21 carats à 5 000 le gramme × 10 g = 50 000.</span></p>
     </div>
 
     <div class="calc" id="units">
@@ -154,7 +157,7 @@
     <ul class="check">
       <li data-i18n="goldGuideLi1"><b>Prix spot :</b> l'or s'échange mondialement en dollars américains par once fine. Mettez à jour le champ prix avec le taux de marché actuel avant de calculer.</li>
       <li data-i18n="goldGuideLi2"><b>Once fine vs. once :</b> l'or utilise l'once fine (31,1035 g), différente de la once ordinaire (28,35 g) — cet outil utilise l'once fine.</li>
-      <li data-i18n="goldGuideLi3"><b>Titrage en carats :</b> 24 carats = or 100%. 22 carats ≈ 91,7 %, 18 carats ≈ 75 %, 14 carats ≈ 58,3 %, 10 carats ≈ 41,7 %.</li>
+      <li data-i18n="goldGuideLi3"><b>Titrage en carats :</b> 24 carats = or 100 %. 22 carats ≈ 91,7 %, 21 carats = 87,5 %, 18 carats = 75 %, 14 carats ≈ 58,3 %, 10 carats ≈ 41,7 %.</li>
       <li data-i18n="goldGuideLi4"><b>Important :</b> ce calculateur indique la valeur du contenu en or. Les acheteurs et vendeurs peuvent y ajouter des primes, frais ou rabais.</li>
     </ul>
 

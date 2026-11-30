@@ -58,7 +58,7 @@
       return;
     }
     results.innerHTML = found.map((tool, i) =>
-      '<a class="sr-item" role="option" href="' + escapeHtml(tool.href) + '" data-i="' + i + '">' +
+      '<a class="sr-item" role="option" href="' + escapeHtml(window.numeraToolHref ? numeraToolHref(tool) : tool.href) + '" data-i="' + i + '">' +
         '<span class="sr-title">' + escapeHtml(titleOf(tool)) + '</span>' +
         '<span class="sr-cat">' + escapeHtml(t(tool.category)) + '</span>' +
       '</a>').join('');

@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Калькулятор цены золота | Calcrely</title>
-<meta name="description" content="Оцените стоимость золота по весу и чистоте. Введите текущую рыночную цену для расчёта результата.">
+<title>Калькулятор золота – цена грамма по пробе | Calcrely</title>
+<meta name="description" content="Рассчитайте стоимость золота по весу в граммах, унциях или килограммах и по пробе (24K, 22K, 21K, 18K) — по цене за унцию или за грамм.">
 <link rel="canonical" href="https://calcrely.com/ru/gold-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Калькулятор цены золота">
-<meta property="og:description" content="Оцените стоимость золота по весу и чистоте. Введите текущую рыночную цену для расчёта результата.">
+<meta property="og:title" content="Калькулятор золота – цена грамма по пробе">
+<meta property="og:description" content="Рассчитайте стоимость золота по весу в граммах, унциях или килограммах и по пробе (24K, 22K, 21K, 18K) — по цене за унцию или за грамм.">
 <meta property="og:url" content="https://calcrely.com/ru/gold-calculator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,10 +75,10 @@
     <div class="lang-wrap">
       <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Русский</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-lang="en" class="active">English</button>
+        <button data-lang="en">English</button>
         <button data-lang="ar">العربية</button>
         <button data-lang="de">Deutsch</button>
-        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru" class="active">Русский</button>
       </div>
     </div>
   </div>
@@ -105,25 +105,28 @@
     <div class="calc" id="value">
       <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"/></svg></div>
       <h2 data-i18n="gvTitle">Калькулятор стоимости золота</h2></div>
-      <p class="desc" data-i18n="gvDesc">Введите текущую цену золота за тroy унцию, затем вес и чистоту вашего золота. 1 тroy унция = 31,1035 г.</p>
+      <p class="desc" data-i18n="gvDesc">Введите сегодняшнюю цену золота — за тройскую унцию или за грамм, как её показывает ювелирный магазин или новостной сайт, — затем вес и пробу вашего золота. 1 тройская унция = 31,1035 г.</p>
       <div class="calc-grid">
-        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Цена золота за тroy унцию (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Примерное значение. Введите текущую рыночную цену; нет источника живой цены.</small></div>
+        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Цена золота (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Примерное значение. Введите текущую рыночную цену; нет источника живой цены.</small></div>
+        <div class="field"><label for="gvBasis" data-i18n="gvBasis">Эта цена указана за</label>
+          <select id="gvBasis"><option value="oz" data-i18n="gvBasisOz">1 тройскую унцию золота 24K</option><option value="g24" data-i18n="gvBasisG24">1 грамм золота 24K</option><option value="gk" data-i18n="gvBasisGk">1 грамм выбранной ниже пробы</option></select>
+        </div>
         <div class="field"><label for="gvWeight" data-i18n="gvWeight">Вес</label><input id="gvWeight" type="number" value="10" step="0.01"></div>
         <div class="field"><label for="gvUnit" data-i18n="gvUnit">Единица веса</label>
-          <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">Граммы (г)</option><option value="oz" data-i18n="gvUnitOptOz">Тroy унция (oz)</option><option value="kg" data-i18n="gvUnitOptKg">Килограмм (кг)</option></select>
+          <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">Граммы (г)</option><option value="oz" data-i18n="gvUnitOptOz">Тройская унция (oz)</option><option value="kg" data-i18n="gvUnitOptKg">Килограмм (кг)</option></select>
         </div>
-        <div class="field"><label for="gvPurity" data-i18n="gvPurity">Чистота (карат)</label>
-          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24K — 100% чистое</option><option value="91.7" data-i18n="gvPurityOpt22">22K — 91,7%</option><option value="75" data-i18n="gvPurityOpt18">18K — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14K — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10K — 41,7%</option></select>
+        <div class="field"><label for="gvPurity" data-i18n="gvPurity">Чистота (карат / проба)</label>
+          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24K (999 проба) — 100%</option><option value="91.7" data-i18n="gvPurityOpt22">22K (916 проба) — 91,7%</option><option value="87.5" data-i18n="gvPurityOpt21">21K (875 проба) — 87,5%</option><option value="75" data-i18n="gvPurityOpt18">18K (750 проба) — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14K (585 проба) — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10K (417 проба) — 41,7%</option></select>
         </div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="gvTitle">Калькулятор стоимости золота</div>
-        <div class="rrow"><span data-i18n="gvPerGram">Цена за грамм</span><b id="gvPerGram">—</b></div>
-        <div class="rrow"><span data-i18n="gvPure">Стоимость, если бы 100% чистое</span><b id="gvPure">—</b></div>
+        <div class="rrow"><span data-i18n="gvPerGram">Цена грамма 24K</span><b id="gvPerGram">—</b></div>
+        <div class="rrow"><span data-i18n="gvPure">Стоимость при 24K (100% чистое)</span><b id="gvPure">—</b></div>
         <div class="rrow"><span data-i18n="gvPurityPct">Применяемая чистота</span><b id="gvPurityPct">—</b></div>
         <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="gvValue">Стоимость золота (ваш предмет)</span><span class="big" id="gvValue">—</span></div>
       </div>
-      <p class="how"><b data-i18n="howLbl">Как считается:</b> <span data-i18n="how_gol_value">Цена грамма = цена тройской унции ÷ 31,1035; стоимость = цена грамма × вес в граммах × проба (караты ÷ 24, например 18K = 75 %). Пример: при 3 745,80 за унцию 1 г стоит 120,43, значит 10 г золота 24K стоят 1 204,30, а 10 г 18K — около 903,23. Магазины добавляют наценку за работу и выкупают дешевле.</span></p>
+      <p class="how"><b data-i18n="howLbl">Как считается:</b> <span data-i18n="how_gol_value">Цена грамма = цена тройской унции ÷ 31,1035; стоимость = цена грамма × вес в граммах × проба (караты ÷ 24, например 18K = 75 %). Пример: при 3 745,80 за унцию 1 г стоит 120,43, значит 10 г золота 24K стоят 1 204,30, а 10 г 18K — около 903,23. Магазины добавляют наценку за работу и выкупают дешевле.</span> <span data-i18n="how_gol_basis">Если вы вводите цену 1 грамма именно вашей пробы (как обычно показывают ювелирные магазины Египта и стран Залива), стоимость равна этой цене × вес в граммах — например, 21K по 5 000 за грамм × 10 г = 50 000.</span></p>
     </div>
 
     <div class="calc" id="units">
@@ -131,7 +134,7 @@
       <h2 data-i18n="guTitle">Конвертер цены золота по единицам веса</h2></div>
       <p class="desc" data-i18n="guDesc">Конвертируйте цену золота за унцию в стоимость за грамм, за килограмм, за толу и за пеннивейт автоматически.</p>
       <div class="calc-grid">
-        <div class="field"><label for="guPrice" data-i18n="guPrice">Цена золота за тroy унцию (USD)</label><input id="guPrice" type="number" value="3745.80" step="0.01"></div>
+        <div class="field"><label for="guPrice" data-i18n="guPrice">Цена золота за тройскую унцию (USD)</label><input id="guPrice" type="number" value="3745.80" step="0.01"></div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="guTitle">Конвертер цены золота по единицам веса</div>
@@ -152,9 +155,9 @@
 
     <h2 class="section" data-i18n="goldGuideTitle">Гайд по калькуляторам золота</h2>
     <ul class="check">
-      <li data-i18n="goldGuideLi1"><b>Рыночная цена:</b> Золото торгуется глобально в долларах США за тroy унцию. Обновляйте поле цены текущей рыночной ставкой перед расчётом.</li>
-      <li data-i18n="goldGuideLi2"><b>Тroy унция против обычной:</b> Золото использует тroy унцию (31,1035 г), отличную от обычной унции (28,35 г) — этот инструмент использует тroy унции.</li>
-      <li data-i18n="goldGuideLi3"><b>Чистота в каратах:</b> 24K — золото 100% чистое. 22K ≈ 91,7%, 18K ≈ 75%, 14K ≈ 58,3%, 10K ≈ 41,7% золота.</li>
+      <li data-i18n="goldGuideLi1"><b>Рыночная цена:</b> золото торгуется на мировом рынке в долларах США за тройскую унцию. Перед расчётом обновите поле цены текущим курсом.</li>
+      <li data-i18n="goldGuideLi2"><b>Тройская унция и обычная:</b> для золота используют тройскую унцию (31,1035 г), которая отличается от обычной унции (28,35 г). Этот инструмент считает в тройских унциях.</li>
+      <li data-i18n="goldGuideLi3"><b>Чистота в каратах:</b> 24K — золото 100% чистое. 22K ≈ 91,7% (916 проба), 21K = 87,5% (875), 18K = 75% (750), 14K ≈ 58,3% (585), 10K ≈ 41,7% (417).</li>
       <li data-i18n="goldGuideLi4"><b>Важно:</b> Этот калькулятор показывает стоимость золотого содержания. Покупатели и продавцы могут добавить надбавки, сборы или скидки к этой стоимости.</li>
     </ul>
 

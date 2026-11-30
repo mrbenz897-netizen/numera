@@ -7,12 +7,19 @@ var SAVE_KEY = 'numera-lang';
 /* Each language has its own URL: / (English), /ar/, /de/ ... The page language comes from the URL. */
 var SITE_LANGS = ['en','ar','de','fr','es','zh','pt','ru'];
 var PAGE_LANG = (function(){ var m = /^\/(ar|de|fr|es|zh|pt|ru)(\/|$)/.exec(location.pathname); return m ? m[1] : 'en'; })();
+function pageLangs(){
+  var m = document.querySelector('meta[name="calcrely-langs"]');
+  return m ? m.getAttribute('content').split(',') : SITE_LANGS;
+}
 function langUrl(lang){
   var file = location.pathname.replace(/^\/(ar|de|fr|es|zh|pt|ru)(?=\/|$)/, '').replace(/^\//, '');
   if(file === 'index.html') file = '';
+  if(pageLangs().indexOf(lang) === -1) return lang === 'en' ? '/' : '/' + lang + '/';
   return (lang === 'en' ? '/' : '/' + lang + '/') + file + location.search + location.hash;
 }
 window.numeraLangUrl = langUrl;
+/* link to a tool that may not exist in the current language -> fall back to its English page */
+window.numeraToolHref = function(t){ return (t && t.l && t.l.indexOf(PAGE_LANG) === -1) ? '/' + t.href : t.href; };
 /* ---- Currency (label only, no conversion) ---- */
 var CUR_KEY = 'numera-currency';
 var CUR_LIST = ['USD','EUR','GBP','SAR','AED','EGP','KWD','QAR','BHD','OMR','JOD','IQD','LBP','SYP','YER','SDG','LYD','TND','DZD','MAD','MRU','TRY','INR','PKR','BDT','IDR','MYR','PHP','NGN','KES','ZAR','CNY','JPY','KRW','RUB','UAH','KZT','BRL','MXN','ARS','COP','CLP','PEN','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON'];

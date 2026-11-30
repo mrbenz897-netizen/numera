@@ -23,7 +23,8 @@
     'article-retirement-planning-guide.html': 'finance-calculators.html',
     'article-roi-profit-guide.html': 'profit-loss.html',
     'article-standard-deviation-guide.html': 'statistics-calculators.html',
-    'article-unit-conversion-guide.html': 'converters.html'
+    'article-unit-conversion-guide.html': 'converters.html',
+    'article-calorie-guide.html': 'health-calculators.html'
   };
   const POPULAR = [
     'finance-calculators.html#ci', 'mortgage-calculators.html#mtPay', 'everyday-calculators.html#bmi',
@@ -32,6 +33,21 @@
     'converters.html#conv', 'labor-calculators.html#hourly', 'statistics-calculators.html#stMean'
   ];
 
+  // cross-links between related tools (shown first)
+  const EXTRA = {
+    'gold-calculator.html': ['zakat-calculator.html#zakat'],
+    'health-calculators.html': ['article-calorie-guide.html'],
+    'article-bmi-healthy-weight-guide.html': ['article-calorie-guide.html'],
+    'date-calculators.html': ['hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
+    'labor-calculators.html': ['end-of-service-calculator.html#eos'],
+    'everyday-calculators.html': ['vat-calculator.html#vat'],
+    'education-calculators.html': ['weighted-percentage-calculator.html#weighted'],
+    'vat-calculator.html': ['everyday-calculators.html#tax', 'everyday-calculators.html#dc', 'profit-loss.html#margin'],
+    'zakat-calculator.html': ['gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
+    'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'date-calculators.html#diff'],
+    'hijri-date-converter.html': ['date-calculators.html#age', 'date-calculators.html#diff', 'zakat-calculator.html#zakat'],
+    'weighted-percentage-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'math-calculators.html#mp']
+  };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function t(key, fallback){
@@ -47,6 +63,7 @@
     const fileOf = x => x.href.split('#')[0];
     const out = [];
     const add = x => { if(x && fileOf(x) !== page && !out.includes(x)) out.push(x); };
+    (EXTRA[page] || []).map(byHref).forEach(add);
     const home = ARTICLE_PAGE[page];
     if(home){
       tools.filter(x => fileOf(x) === home).slice(0, 4).forEach(add);   // tools this guide talks about
@@ -73,7 +90,7 @@
       '<h2 class="section rel-title">' + esc(t('relTitle', 'Related Calculators')) + '</h2>' +
       '<p class="lead rel-sub">' + esc(t('relSub', 'Explore more tools from this category and beyond.')) + '</p>' +
       '<div class="grid cards4 rel-grid">' + list.map(x =>
-        '<a class="card cat-rel" href="' + esc(x.href) + '">' +
+        '<a class="card cat-rel" href="' + esc(window.numeraToolHref ? numeraToolHref(x) : x.href) + '">' +
           '<h3 class="rel-name">' + esc(t(x.key, x.title)) + '</h3>' +
           '<span class="more">' + esc(x.category === 'navArticles' ? t('navArticles', 'Guides') : open) + ' →</span>' +
         '</a>').join('') + '</div>';

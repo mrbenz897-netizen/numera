@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>حاسبة سعر الذهب | Calcrely</title>
-<meta name="description" content="قدّر قيمة الذهب حسب الوزن والنقاء. أدخل سعر السوق الحالي للحصول على النتيجة.">
+<title>حاسبة الذهب — سعر الجرام حسب العيار | Calcrely</title>
+<meta name="description" content="احسب قيمة ذهبك بالجرام حسب العيار 24 و22 و21 و18، بسعر الأونصة أو سعر الجرام كما يعرضه محل الذهب، وحوّل سعر الذهب بين وحدات الوزن. مجانًا.">
 <link rel="canonical" href="https://calcrely.com/ar/gold-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="حاسبة سعر الذهب">
-<meta property="og:description" content="قدّر قيمة الذهب حسب الوزن والنقاء. أدخل سعر السوق الحالي للحصول على النتيجة.">
+<meta property="og:title" content="حاسبة الذهب — سعر الجرام حسب العيار">
+<meta property="og:description" content="احسب قيمة ذهبك بالجرام حسب العيار 24 و22 و21 و18، بسعر الأونصة أو سعر الجرام كما يعرضه محل الذهب، وحوّل سعر الذهب بين وحدات الوزن. مجانًا.">
 <meta property="og:url" content="https://calcrely.com/ar/gold-calculator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,8 +75,8 @@
     <div class="lang-wrap">
       <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">العربية</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-lang="en" class="active">English</button>
-        <button data-lang="ar">العربية</button>
+        <button data-lang="en">English</button>
+        <button data-lang="ar" class="active">العربية</button>
         <button data-lang="de">Deutsch</button>
         <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
       </div>
@@ -105,25 +105,28 @@
     <div class="calc" id="value">
       <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"/></svg></div>
       <h2 data-i18n="gvTitle">حاسبة قيمة الذهب</h2></div>
-      <p class="desc" data-i18n="gvDesc">أدخل سعر الذهب الحالي للأونصة الصافية، ثم وزن ونقاء ذهبك. أونصة واحدة = 31.1035 جرام.</p>
+      <p class="desc" data-i18n="gvDesc">أدخل سعر الذهب اليوم كما تراه في محل الذهب أو موقع الأخبار — للأونصة أو للجرام — ثم وزن ذهبك وعياره. الأونصة الواحدة = 31.1035 جرام.</p>
       <div class="calc-grid">
-        <div class="field"><label for="gvPrice" data-i18n="gvPrice">سعر الذهب للأونصة الصافية (دولار أمريكي)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">السعر المعروض مثال فقط. أدخل سعر السوق الحالي؛ لا توجد أسعار مباشرة.</small></div>
+        <div class="field"><label for="gvPrice" data-i18n="gvPrice">سعر الذهب (دولار أمريكي)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">السعر المعروض مثال فقط. أدخل سعر السوق الحالي؛ لا توجد أسعار مباشرة.</small></div>
+        <div class="field"><label for="gvBasis" data-i18n="gvBasis">هذا السعر هو سعر</label>
+          <select id="gvBasis"><option value="oz" data-i18n="gvBasisOz">أونصة واحدة (عيار 24)</option><option value="g24" data-i18n="gvBasisG24">جرام واحد عيار 24</option><option value="gk" data-i18n="gvBasisGk">جرام واحد من العيار الذي أختاره بالأسفل</option></select>
+        </div>
         <div class="field"><label for="gvWeight" data-i18n="gvWeight">الوزن</label><input id="gvWeight" type="number" value="10" step="0.01"></div>
         <div class="field"><label for="gvUnit" data-i18n="gvUnit">وحدة الوزن</label>
           <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">جرام (g)</option><option value="oz" data-i18n="gvUnitOptOz">أونصة صافية (oz)</option><option value="kg" data-i18n="gvUnitOptKg">كيلوجرام (kg)</option></select>
         </div>
-        <div class="field"><label for="gvPurity" data-i18n="gvPurity">النقاء (قيراط)</label>
-          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24 قيراط — نقي 100%</option><option value="91.7" data-i18n="gvPurityOpt22">22 قيراط — 91.7%</option><option value="75" data-i18n="gvPurityOpt18">18 قيراط — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14 قيراط — 58.3%</option><option value="41.7" data-i18n="gvPurityOpt10">10 قيراط — 41.7%</option></select>
+        <div class="field"><label for="gvPurity" data-i18n="gvPurity">العيار</label>
+          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">عيار 24 — ذهب خالص 100%</option><option value="91.7" data-i18n="gvPurityOpt22">عيار 22 — 91.7%</option><option value="87.5" data-i18n="gvPurityOpt21">عيار 21 — 87.5%</option><option value="75" data-i18n="gvPurityOpt18">عيار 18 — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">عيار 14 — 58.3%</option><option value="41.7" data-i18n="gvPurityOpt10">عيار 10 — 41.7%</option></select>
         </div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="gvTitle">حاسبة قيمة الذهب</div>
-        <div class="rrow"><span data-i18n="gvPerGram">السعر للجرام</span><b id="gvPerGram">—</b></div>
-        <div class="rrow"><span data-i18n="gvPure">القيمة إذا نقي 100%</span><b id="gvPure">—</b></div>
+        <div class="rrow"><span data-i18n="gvPerGram">سعر جرام عيار 24</span><b id="gvPerGram">—</b></div>
+        <div class="rrow"><span data-i18n="gvPure">القيمة لو كان عيار 24 (خالص)</span><b id="gvPure">—</b></div>
         <div class="rrow"><span data-i18n="gvPurityPct">النقاء المطبق</span><b id="gvPurityPct">—</b></div>
         <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="gvValue">قيمة الذهب (أغراضك)</span><span class="big" id="gvValue">—</span></div>
       </div>
-      <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span data-i18n="how_gol_value">سعر الجرام = سعر الأونصة ÷ 31.1035؛ والقيمة = سعر الجرام × الوزن بالجرام × النقاء (العيار ÷ 24، فمثلًا عيار 18 = 75%). مثال: بسعر 3,745.80 للأونصة يكون الجرام 120.43، فقيمة 10 جرامات عيار 24 = 1,204.30، وعيار 18 نحو 903.23. المحلات تضيف المصنعية وتشتري بأقل من هذا السعر.</span></p>
+      <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span data-i18n="how_gol_value">سعر الجرام = سعر الأونصة ÷ 31.1035؛ والقيمة = سعر الجرام × الوزن بالجرام × النقاء (العيار ÷ 24، فمثلًا عيار 18 = 75%). مثال: بسعر 3,745.80 للأونصة يكون الجرام 120.43، فقيمة 10 جرامات عيار 24 = 1,204.30، وعيار 18 نحو 903.23. المحلات تضيف المصنعية وتشتري بأقل من هذا السعر.</span> <span data-i18n="how_gol_basis">وإذا أدخلت سعر جرام العيار نفسه (كما تعرضه محلات الذهب في مصر والخليج عادةً)، فالقيمة = هذا السعر × الوزن بالجرام مباشرةً — مثلًا عيار 21 بسعر 5,000 للجرام × 10 جرامات = 50,000.</span></p>
     </div>
 
     <div class="calc" id="units">
@@ -154,7 +157,7 @@
     <ul class="check">
       <li data-i18n="goldGuideLi1"><b>سعر السوق:</b> يتداول الذهب عالمياً بالدولار للأونصة الصافية. حدد حقل السعر بسعر السوق الحالي قبل الحساب.</li>
       <li data-i18n="goldGuideLi2"><b>الأونصة الصافية مقابل العادية:</b> الذهب يستخدم الأونصة الصافية (31.1035 جم) وهي تختلف عن الأونصة العادية (28.35 جم) — هذه الأداة تستخدم الأونصة الصافية.</li>
-      <li data-i18n="goldGuideLi3"><b>نقاء القيراط:</b> 24 قيراط ذهب نقي 100%. 22 قيراط ≈ 91.7%، 18 قيراط ≈ 75%، 14 قيراط ≈ 58.3%، 10 قيراط ≈ 41.7%.</li>
+      <li data-i18n="goldGuideLi3"><b>نسبة الذهب في كل عيار:</b> عيار 24 ذهب خالص 100%. عيار 22 ≈ 91.7%، وعيار 21 = 87.5%، وعيار 18 = 75%، وعيار 14 ≈ 58.3%، وعيار 10 ≈ 41.7%.</li>
       <li data-i18n="goldGuideLi4"><b>ملاحظة:</b> هذه الحاسبة تُظهر قيمة محتوى الذهب. قد يضيف المشترون والبائعون رسوماً أو خصومات على هذه القيمة.</li>
     </ul>
 

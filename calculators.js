@@ -128,10 +128,12 @@ function pnlStatement(){
 const OZ_TO_G = 31.1034768;
 function goldValue(){
   if(!$('gvPrice')) return;
-  const perGram = get('gvPrice') / OZ_TO_G;
   const unit = $('gvUnit').value;
   const grams = get('gvWeight') * (unit === 'oz' ? OZ_TO_G : (unit === 'kg' ? 1000 : 1));
   const purity = parseFloat($('gvPurity').value) / 100;
+  // price basis: per troy ounce of 24K, per gram of 24K, or per gram of the chosen karat
+  const basis = $('gvBasis') ? $('gvBasis').value : 'oz', price = get('gvPrice');
+  const perGram = basis === 'g24' ? price : (basis === 'gk' ? (purity > 0 ? price / purity : 0) : price / OZ_TO_G);
   setT('gvPerGram', money(perGram));
   setT('gvPure', money(perGram * grams));
   setT('gvPurityPct', num(purity * 100,1) + '%');
@@ -1440,6 +1442,182 @@ function zscoreCalc(){
 }
 
 // ===== BATCH 6 END =====
+// ===== BATCH 16 (standalone tool pages) =====
+/* number + unit with correct plural: tr value "year|years" (en) or "سنة|سنتان|سنوات|سنة" (ar: 1, 2, 3-10, 11+) */
+function fmtUnit(n, key){
+  const f = String(tr(key)).split('|');
+  if(f.length === 4){ if(n === 2) return f[1]; return n + ' ' + (n >= 3 && n <= 10 ? f[2] : n >= 11 ? f[3] : f[0]); }
+  if(f.length === 2) return n + ' ' + (n === 1 ? f[0] : f[1]);
+  return n + ' ' + f[0];
+}
+function fmtYMD(r){ return fmtUnit(r.y, 'eosY') + ' · ' + fmtUnit(r.m, 'eosM') + ' · ' + fmtUnit(r.d, 'eosD'); }
+function pctFmt(n, d){ return num(n, d === undefined ? 2 : d) + '%'; }
+
+/* VAT: add VAT to a net price, or extract it from a VAT-inclusive price */
+function vatCalc(){
+  if(!$('vtAmount')) return;
+  const preset = $('vtPreset'), rateEl = $('vtRate');
+  if(preset && preset.value !== preset.dataset.last){
+    if(preset.value !== 'custom') rateEl.value = preset.value;
+    preset.dataset.last = preset.value;
+  } else if(preset && preset.value !== 'custom' && parseFloat(preset.value) !== parseFloat(rateEl.value)){
+    preset.value = 'custom'; preset.dataset.last = 'custom';
+  }
+  const amt = get('vtAmount'), rate = get('vtRate');
+  if(!(amt >= 0) || !(rate >= 0) || rate > 100){ ['vtNet','vtTax','vtGross'].forEach(id => setT(id, '—')); return; }
+  let net, tax, gross;
+  if($('vtMode').value === 'remove'){ gross = amt; net = amt / (1 + rate / 100); tax = gross - net; }
+  else { net = amt; tax = amt * rate / 100; gross = net + tax; }
+  setT('vtNet', money(net)); setT('vtTax', money(tax)); setT('vtGross', money(gross));
+}
+
+/* Zakat: 2.5% of net zakatable wealth if it reaches the nisab (85 g pure gold or 595 g silver) */
+function zakatCalc(){
+  if(!$('zkCash')) return;
+  const nn = id => Math.max(0, get(id));
+  const goldPrice = nn('zkGoldPrice'), silverPrice = nn('zkSilverPrice');
+  const pureGold = nn('zkGoldG') * (parseFloat($('zkGoldK').value) || 24) / 24;
+  const goldVal = pureGold * goldPrice, silverVal = nn('zkSilverG') * silverPrice;
+  const total = nn('zkCash') + goldVal + silverVal + nn('zkInvest') + nn('zkRecv') - nn('zkDebts');
+  const useSilver = $('zkNisab').value === 'silver';
+  const nisab = useSilver ? 595 * silverPrice : 85 * goldPrice;
+  setT('zkGoldVal', money(goldVal)); setT('zkSilverVal', money(silverVal));
+  setT('zkPure', num(pureGold, 2) + ' ' + tr('zkGram'));
+  setT('zkTotal', money(Math.max(0, total)));
+  if(!(nisab > 0)){ setT('zkNisabVal', '—'); setT('zkStatus', tr('zkNeedPrice')); setT('zkDue', '—'); return; }
+  setT('zkNisabVal', money(nisab));
+  const due = total >= nisab;
+  setT('zkStatus', due ? tr('zkYes') : tr('zkNo'));
+  setT('zkDue', money(due ? total * 0.025 : 0));
+}
+
+/* Saudi end-of-service award (Labor Law art. 84, 85, 87) */
+function ymdDiff(a, b){
+  let y = b.getUTCFullYear() - a.getUTCFullYear(), m = b.getUTCMonth() - a.getUTCMonth(), d = b.getUTCDate() - a.getUTCDate();
+  if(d < 0){ m -= 1; d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate(); }
+  if(m < 0){ y -= 1; m += 12; }
+  return {y, m, d};
+}
+function parseDateInput(id){
+  const v = $(id) && $(id).value; if(!v) return null;
+  const p = v.split('-').map(Number); if(p.length !== 3 || p.some(isNaN)) return null;
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2], 12));
+}
+function eosCalc(){
+  if(!$('eosWage')) return;
+  const wage = get('eosWage'), a = parseDateInput('eosStart'), b = parseDateInput('eosEnd');
+  const ids = ['eosLen','eosYears','eosFull','eosPct','eosDue'];
+  if(!a || !b || b <= a || !(wage > 0)){ ids.forEach(id => setT(id, '—')); setT('eosNote', ''); return; }
+  const r = ymdDiff(a, b);
+  const years = r.y + r.m / 12 + r.d / 365;
+  const full = Math.min(years, 5) * wage / 2 + Math.max(years - 5, 0) * wage;
+  let share = 1, note = 'eosNoteFull';
+  if($('eosReason').value === 'art80'){ share = 0; note = 'eosNoteA80'; }
+  else if($('eosReason').value === 'resign'){
+    if(years < 2){ share = 0; note = 'eosNoteR0'; }
+    else if(years <= 5){ share = 1 / 3; note = 'eosNoteR1'; }
+    else if(years < 10){ share = 2 / 3; note = 'eosNoteR2'; }
+    else { share = 1; note = 'eosNoteR3'; }
+  }
+  setT('eosLen', fmtYMD(r));
+  setT('eosYears', num(years, 3));
+  setT('eosFull', money(full));
+  setT('eosPct', pctFmt(share * 100, share === 1 || share === 0 ? 0 : 2));
+  setT('eosDue', money(full * share));
+  setT('eosNote', tr(note));
+}
+
+/* Hijri (Umm al-Qura) <-> Gregorian, via the browser's built-in Intl calendar */
+const HJ_PARTS = (function(){ try { return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {timeZone:'UTC', year:'numeric', month:'numeric', day:'numeric'}); } catch(_) { return null; } })();
+function toHijri(date){
+  if(!HJ_PARTS) return null;
+  const o = {}; HJ_PARTS.formatToParts(date).forEach(p => { if(p.type === 'year' || p.type === 'month' || p.type === 'day') o[p.type] = parseInt(p.value, 10); });
+  return (o.year && o.month && o.day) ? {y:o.year, m:o.month, d:o.day} : null;
+}
+function fromHijri(y, m, d){
+  if(!HJ_PARTS || !(y >= 1343 && y <= 1500) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 30)) return null;
+  const DAY = 864e5, EPOCH = Date.UTC(622, 6, 19, 12);
+  let t = EPOCH + Math.round((y - 1) * 354.36667 + (m - 1) * 29.5306 + (d - 1)) * DAY;
+  for(let i = 0; i < 60; i++){
+    const h = toHijri(new Date(t)); if(!h) return null;
+    const diff = (y - h.y) * 354 + (m - h.m) * 29.5 + (d - h.d);
+    if(h.y === y && h.m === m && h.d === d) return new Date(t);
+    if(Math.abs(diff) < 1){
+      // day d does not exist in this month (29-day month) -> invalid
+      for(const k of [-1, 1]){
+        const nb = toHijri(new Date(t + k * DAY));
+        if(nb && nb.y === y && nb.m === m && nb.d === d) return new Date(t + k * DAY);
+      }
+      return null;
+    }
+    t += Math.round(diff) * DAY;
+  }
+  return null;
+}
+function hijriMonthLength(y, m){
+  const a = fromHijri(y, m, 1); if(!a) return 30;
+  const ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
+  const b = fromHijri(ny, nm, 1); return b ? Math.round((b - a) / 864e5) : 30;
+}
+function pageLangCode(){ return (document.documentElement && document.documentElement.lang) || 'en'; }
+function fmtHijri(date){
+  const ar = pageLangCode() === 'ar';
+  try { return new Intl.DateTimeFormat(ar ? 'ar-SA-u-ca-islamic-umalqura-nu-latn' : 'en-u-ca-islamic-umalqura', {timeZone:'UTC', weekday:'long', year:'numeric', month:'long', day:'numeric'}).format(date); }
+  catch(_) { const h = toHijri(date); return h ? h.d + '/' + h.m + '/' + h.y : '—'; }
+}
+function fmtGreg(date){
+  const ar = pageLangCode() === 'ar';
+  try { return new Intl.DateTimeFormat(ar ? 'ar-u-ca-gregory-nu-latn' : 'en-GB', {timeZone:'UTC', weekday:'long', year:'numeric', month:'long', day:'numeric'}).format(date); }
+  catch(_) { return date.toISOString().slice(0, 10); }
+}
+function todayUTC(){ const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), 12)); }
+function hijriCalc(){
+  if(!$('hjGDate')) return;
+  if(!$('hjGDate').value){ const t = todayUTC(); $('hjGDate').value = t.toISOString().slice(0, 10); }
+  if(!HJ_PARTS){ ['hjGOut','hjHOut','hjAgeH','hjAgeG','hjBirthH'].forEach(id => setT(id, tr('hjNoSupport'))); return; }
+  const g = parseDateInput('hjGDate');
+  const gh = g && toHijri(g);
+  setT('hjGOut', gh ? fmtHijri(g) : '—');
+  setT('hjGNum', gh ? gh.d + '/' + gh.m + '/' + gh.y : '—');
+  const hd = fromHijri(Math.round(get('hjHYear')), parseInt($('hjHMonth').value, 10), Math.round(get('hjHDay')));
+  setT('hjHOut', hd ? fmtGreg(hd) : tr('hjInvalid'));
+  setT('hjHNum', hd ? hd.toISOString().slice(0, 10) : '—');
+  // age
+  const b = parseDateInput('hjBirth'), today = todayUTC();
+  if(!b || b > today){ ['hjAgeH','hjAgeG','hjBirthH'].forEach(id => setT(id, '—')); return; }
+  const bh = toHijri(b), th = toHijri(today);
+  if(!bh || !th){ ['hjAgeH','hjAgeG','hjBirthH'].forEach(id => setT(id, '—')); return; }
+  let y = th.y - bh.y, m = th.m - bh.m, d = th.d - bh.d;
+  if(d < 0){ m -= 1; const pm = th.m === 1 ? 12 : th.m - 1, py = th.m === 1 ? th.y - 1 : th.y; d += hijriMonthLength(py, pm); }
+  if(m < 0){ y -= 1; m += 12; }
+  const gr = ymdDiff(b, today);
+  setT('hjAgeH', fmtYMD({y, m, d}));
+  setT('hjAgeG', fmtYMD(gr));
+  setT('hjBirthH', fmtHijri(b));
+}
+
+/* Weighted percentage (Saudi university admission) */
+function weightedCalc(){
+  if(!$('wpHs')) return;
+  const preset = $('wpPreset');
+  if(preset.value !== preset.dataset.last){
+    if(preset.value !== 'custom'){ const w = preset.value.split('-'); $('wpW1').value = w[0]; $('wpW2').value = w[1]; $('wpW3').value = w[2]; }
+    preset.dataset.last = preset.value;
+  }
+  const s = [get('wpHs'), get('wpQd'), get('wpTh')], w = [get('wpW1'), get('wpW2'), get('wpW3')];
+  const sum = w[0] + w[1] + w[2];
+  const bad = s.some((v, i) => w[i] > 0 && (v < 0 || v > 100)) || w.some(v => v < 0);
+  if(bad || Math.abs(sum - 100) > 0.001){
+    setT('wpResult', '—'); setT('wpParts', '—');
+    setT('wpWarn', bad ? tr('wpBadScore') : tr('wpBadSum').replace('{n}', num(sum, 0)));
+    return;
+  }
+  const parts = s.map((v, i) => v * w[i] / 100);
+  setT('wpResult', pctFmt(parts[0] + parts[1] + parts[2]));
+  setT('wpParts', parts.map(p => num(p, 2)).join(' + '));
+  setT('wpWarn', '');
+}
+// ===== BATCH 16 END =====
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -1459,6 +1637,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc'
 ];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {

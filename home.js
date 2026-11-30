@@ -95,7 +95,7 @@
     } else {
       foundTools.slice(0,7).forEach(tool => {
         const link = document.createElement('a');
-        link.href = tool.href;
+        link.href = window.numeraToolHref ? numeraToolHref(tool) : tool.href;
         const icon = document.createElement('span'); icon.className = 'result-icon'; icon.appendChild(svgIcon('i-logo'));
         const details = document.createElement('span'); details.className = 'result-copy';
         const title = document.createElement('strong'); title.textContent = toolTitle(tool);
@@ -118,7 +118,7 @@
     event.preventDefault();
     if (!searchInput.value.trim()) { searchInput.focus(); showResults(); return; }
     foundTools = findTools(searchInput.value);
-    if (foundTools.length) window.location.href = foundTools[0].href;
+    if (foundTools.length) window.location.href = window.numeraToolHref ? numeraToolHref(foundTools[0]) : foundTools[0].href;
     else showResults();
   });
   document.addEventListener('click', event => { if (!searchForm.contains(event.target)) closeResults(); });

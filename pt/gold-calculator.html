@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Calculadora de preço do ouro | Calcrely</title>
-<meta name="description" content="Estime o valor do ouro por peso e pureza. Insira o preço de mercado atual para calcular seu resultado.">
+<title>Calculadora de ouro – preço do grama por quilate | Calcrely</title>
+<meta name="description" content="Calcule o valor do ouro pelo peso em gramas, onças ou quilos e pelo quilate (24K, 22K, 21K, 18K), com o preço por onça ou por grama. Grátis.">
 <link rel="canonical" href="https://calcrely.com/pt/gold-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Calculadora de preço do ouro">
-<meta property="og:description" content="Estime o valor do ouro por peso e pureza. Insira o preço de mercado atual para calcular seu resultado.">
+<meta property="og:title" content="Calculadora de ouro – preço do grama por quilate">
+<meta property="og:description" content="Calcule o valor do ouro pelo peso em gramas, onças ou quilos e pelo quilate (24K, 22K, 21K, 18K), com o preço por onça ou por grama. Grátis.">
 <meta property="og:url" content="https://calcrely.com/pt/gold-calculator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,10 +75,10 @@
     <div class="lang-wrap">
       <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Português</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-lang="en" class="active">English</button>
+        <button data-lang="en">English</button>
         <button data-lang="ar">العربية</button>
         <button data-lang="de">Deutsch</button>
-        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt" class="active">Português</button><button data-lang="ru">Русский</button>
       </div>
     </div>
   </div>
@@ -105,25 +105,28 @@
     <div class="calc" id="value">
       <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"/></svg></div>
       <h2 data-i18n="gvTitle">Calculadora de valor do ouro</h2></div>
-      <p class="desc" data-i18n="gvDesc">Insira o preço atual do ouro por onça troy, depois o peso e a pureza do seu ouro. 1 onça troy = 31,1035 gramas.</p>
+      <p class="desc" data-i18n="gvDesc">Digite o preço do ouro de hoje — por onça troy ou por grama, exatamente como a joalheria ou um site de notícias mostra — e depois o peso e o quilate do seu ouro. 1 onça troy = 31,1035 g.</p>
       <div class="calc-grid">
-        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Preço do ouro por onça troy (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Valor de exemplo apenas. Insira o preço de mercado atual; não há fonte de preço ao vivo.</small></div>
+        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Preço do ouro (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Valor de exemplo apenas. Insira o preço de mercado atual; não há fonte de preço ao vivo.</small></div>
+        <div class="field"><label for="gvBasis" data-i18n="gvBasis">Este preço é de</label>
+          <select id="gvBasis"><option value="oz" data-i18n="gvBasisOz">1 onça troy de ouro 24K</option><option value="g24" data-i18n="gvBasisG24">1 grama de ouro 24K</option><option value="gk" data-i18n="gvBasisGk">1 grama do quilate que escolho abaixo</option></select>
+        </div>
         <div class="field"><label for="gvWeight" data-i18n="gvWeight">Peso</label><input id="gvWeight" type="number" value="10" step="0.01"></div>
         <div class="field"><label for="gvUnit" data-i18n="gvUnit">Unidade de peso</label>
           <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">Gramas (g)</option><option value="oz" data-i18n="gvUnitOptOz">Onça troy (oz)</option><option value="kg" data-i18n="gvUnitOptKg">Quilograma (kg)</option></select>
         </div>
         <div class="field"><label for="gvPurity" data-i18n="gvPurity">Pureza (quilate)</label>
-          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24K — 100% puro</option><option value="91.7" data-i18n="gvPurityOpt22">22K — 91,7%</option><option value="75" data-i18n="gvPurityOpt18">18K — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14K — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10K — 41,7%</option></select>
+          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24K — 100% puro</option><option value="91.7" data-i18n="gvPurityOpt22">22K — 91,7%</option><option value="87.5" data-i18n="gvPurityOpt21">21K — 87,5%</option><option value="75" data-i18n="gvPurityOpt18">18K — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14K — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10K — 41,7%</option></select>
         </div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="gvTitle">Calculadora de valor do ouro</div>
-        <div class="rrow"><span data-i18n="gvPerGram">Preço por grama</span><b id="gvPerGram">—</b></div>
-        <div class="rrow"><span data-i18n="gvPure">Valor se fosse 100% puro</span><b id="gvPure">—</b></div>
+        <div class="rrow"><span data-i18n="gvPerGram">Preço por grama 24K</span><b id="gvPerGram">—</b></div>
+        <div class="rrow"><span data-i18n="gvPure">Valor se fosse 24K (100% puro)</span><b id="gvPure">—</b></div>
         <div class="rrow"><span data-i18n="gvPurityPct">Pureza aplicada</span><b id="gvPurityPct">—</b></div>
         <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="gvValue">Valor do ouro (seu item)</span><span class="big" id="gvValue">—</span></div>
       </div>
-      <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span data-i18n="how_gol_value">Preço por grama = preço por onça troy ÷ 31,1035; valor = preço por grama × peso em gramas × pureza (quilates ÷ 24; ex.: 18 K = 75%). Exemplo: a 3.745,80 a onça, 1 g custa 120,43, então 10 g de ouro 24 K valem 1.204,30 e 10 g de 18 K cerca de 903,23. Joalherias cobram mão de obra e recompram abaixo desse preço.</span></p>
+      <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span data-i18n="how_gol_value">Preço por grama = preço por onça troy ÷ 31,1035; valor = preço por grama × peso em gramas × pureza (quilates ÷ 24; ex.: 18 K = 75%). Exemplo: a 3.745,80 a onça, 1 g custa 120,43, então 10 g de ouro 24 K valem 1.204,30 e 10 g de 18 K cerca de 903,23. Joalherias cobram mão de obra e recompram abaixo desse preço.</span> <span data-i18n="how_gol_basis">Se você digitar o preço de 1 grama do seu próprio quilate (como as joalherias do Egito e do Golfo costumam mostrar), o valor é simplesmente esse preço × o peso em gramas — por exemplo, 21K a 5.000 por grama × 10 g = 50.000.</span></p>
     </div>
 
     <div class="calc" id="units">
@@ -154,7 +157,7 @@
     <ul class="check">
       <li data-i18n="goldGuideLi1"><b>Preço de mercado:</b> O ouro negocia globalmente em dólares americanos por onça troy. Atualize o campo do preço com a taxa de mercado atual antes de calcular.</li>
       <li data-i18n="goldGuideLi2"><b>Onça troy versus onça normal:</b> O ouro usa a onça troy (31,1035 g), diferente da onça normal (28,35 g) — esta ferramenta usa onças troy.</li>
-      <li data-i18n="goldGuideLi3"><b>Pureza em quilates:</b> 24K é ouro 100% puro. 22K ≈ 91,7%, 18K ≈ 75%, 14K ≈ 58,3%, 10K ≈ 41,7% de ouro.</li>
+      <li data-i18n="goldGuideLi3"><b>Pureza em quilates:</b> 24K é ouro 100% puro. 22K ≈ 91,7%, 21K = 87,5%, 18K = 75%, 14K ≈ 58,3%, 10K ≈ 41,7% de ouro.</li>
       <li data-i18n="goldGuideLi4"><b>Importante:</b> Esta calculadora mostra o valor do conteúdo de ouro. Compradores e vendedores podem adicionar prêmios, taxas ou descontos a esse valor.</li>
     </ul>
 

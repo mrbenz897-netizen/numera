@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Goldpreis-Rechner | Calcrely</title>
-<meta name="description" content="Schätzen Sie den Goldwert nach Gewicht und Reinheit. Geben Sie den aktuellen Marktpreis ein.">
+<title>Goldrechner – Goldpreis pro Gramm nach Karat | Calcrely</title>
+<meta name="description" content="Berechnen Sie den Goldwert nach Gewicht in Gramm, Unzen oder Kilogramm und nach Karat (24, 22, 21, 18 K) – mit dem Preis pro Unze oder pro Gramm.">
 <link rel="canonical" href="https://calcrely.com/de/gold-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Goldpreis-Rechner">
-<meta property="og:description" content="Schätzen Sie den Goldwert nach Gewicht und Reinheit. Geben Sie den aktuellen Marktpreis ein.">
+<meta property="og:title" content="Goldrechner – Goldpreis pro Gramm nach Karat">
+<meta property="og:description" content="Berechnen Sie den Goldwert nach Gewicht in Gramm, Unzen oder Kilogramm und nach Karat (24, 22, 21, 18 K) – mit dem Preis pro Unze oder pro Gramm.">
 <meta property="og:url" content="https://calcrely.com/de/gold-calculator.html">
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,9 +75,9 @@
     <div class="lang-wrap">
       <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Deutsch</span></button>
       <div class="lang-menu" id="langMenu">
-        <button data-lang="en" class="active">English</button>
+        <button data-lang="en">English</button>
         <button data-lang="ar">العربية</button>
-        <button data-lang="de">Deutsch</button>
+        <button data-lang="de" class="active">Deutsch</button>
         <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
       </div>
     </div>
@@ -105,25 +105,28 @@
     <div class="calc" id="value">
       <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3 6 9l6 12M15 3l3 6-6 12"/></svg></div>
       <h2 data-i18n="gvTitle">Goldwert-Rechner</h2></div>
-      <p class="desc" data-i18n="gvDesc">Geben Sie den aktuellen Goldpreis pro Feinunze ein, dann das Gewicht und die Reinheit Ihres Goldes. 1 Feinunze = 31,1035 Gramm.</p>
+      <p class="desc" data-i18n="gvDesc">Geben Sie den heutigen Goldpreis ein – pro Feinunze oder pro Gramm, genau wie ihn Ihr Händler oder eine Nachrichtenseite zeigt – und dann Gewicht und Karat Ihres Goldes. 1 Feinunze = 31,1035 g.</p>
       <div class="calc-grid">
-        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Goldpreis pro Feinunze (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Nur ein Beispielwert. Bitte den aktuellen Marktpreis eingeben; es gibt keinen Live-Preis.</small></div>
+        <div class="field"><label for="gvPrice" data-i18n="gvPrice">Goldpreis (USD)</label><input id="gvPrice" type="number" value="3745.80" step="0.01"><small class="field-note" data-i18n="goldPriceNote">Nur ein Beispielwert. Bitte den aktuellen Marktpreis eingeben; es gibt keinen Live-Preis.</small></div>
+        <div class="field"><label for="gvBasis" data-i18n="gvBasis">Dieser Preis gilt für</label>
+          <select id="gvBasis"><option value="oz" data-i18n="gvBasisOz">1 Feinunze 24-Karat-Gold</option><option value="g24" data-i18n="gvBasisG24">1 Gramm 24-Karat-Gold</option><option value="gk" data-i18n="gvBasisGk">1 Gramm der unten gewählten Karatzahl</option></select>
+        </div>
         <div class="field"><label for="gvWeight" data-i18n="gvWeight">Gewicht</label><input id="gvWeight" type="number" value="10" step="0.01"></div>
         <div class="field"><label for="gvUnit" data-i18n="gvUnit">Gewichteinheit</label>
           <select id="gvUnit"><option value="g" data-i18n="gvUnitOptG">Gramm (g)</option><option value="oz" data-i18n="gvUnitOptOz">Feinunze (oz)</option><option value="kg" data-i18n="gvUnitOptKg">Kilogramm (kg)</option></select>
         </div>
         <div class="field"><label for="gvPurity" data-i18n="gvPurity">Reinheit (Karat)</label>
-          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24 Karat — 100% rein</option><option value="91.7" data-i18n="gvPurityOpt22">22 Karat — 91,7%</option><option value="75" data-i18n="gvPurityOpt18">18 Karat — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14 Karat — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10 Karat — 41,7%</option></select>
+          <select id="gvPurity"><option value="100" data-i18n="gvPurityOpt24">24 Karat — 100% rein</option><option value="91.7" data-i18n="gvPurityOpt22">22 Karat — 91,7%</option><option value="87.5" data-i18n="gvPurityOpt21">21 Karat — 87,5%</option><option value="75" data-i18n="gvPurityOpt18">18 Karat — 75%</option><option value="58.3" data-i18n="gvPurityOpt14">14 Karat — 58,3%</option><option value="41.7" data-i18n="gvPurityOpt10">10 Karat — 41,7%</option></select>
         </div>
       </div>
       <div class="result">
         <div class="rtitle" data-i18n="gvTitle">Goldwert-Rechner</div>
-        <div class="rrow"><span data-i18n="gvPerGram">Preis pro Gramm</span><b id="gvPerGram">—</b></div>
-        <div class="rrow"><span data-i18n="gvPure">Wert bei 100% Reinheit</span><b id="gvPure">—</b></div>
+        <div class="rrow"><span data-i18n="gvPerGram">Grammpreis 24 Karat</span><b id="gvPerGram">—</b></div>
+        <div class="rrow"><span data-i18n="gvPure">Wert bei 24 Karat (100 % rein)</span><b id="gvPure">—</b></div>
         <div class="rrow"><span data-i18n="gvPurityPct">Angewandte Reinheit</span><b id="gvPurityPct">—</b></div>
         <div class="rrow"><span style="font-weight:800;color:var(--ok)" data-i18n="gvValue">Goldwert (Ihr Gegenstand)</span><span class="big" id="gvValue">—</span></div>
       </div>
-      <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span data-i18n="how_gol_value">Preis pro Gramm = Preis pro Feinunze ÷ 31,1035; Wert = Grammpreis × Gewicht in Gramm × Reinheit (Karat ÷ 24, z. B. 18 K = 75 %). Beispiel: Bei 3.745,80 pro Unze kostet 1 g 120,43; 10 g 24-K-Gold sind 1.204,30 wert, 10 g 18 K etwa 903,23. Händler verlangen Aufschläge und kaufen unter diesem Preis an.</span></p>
+      <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span data-i18n="how_gol_value">Preis pro Gramm = Preis pro Feinunze ÷ 31,1035; Wert = Grammpreis × Gewicht in Gramm × Reinheit (Karat ÷ 24, z. B. 18 K = 75 %). Beispiel: Bei 3.745,80 pro Unze kostet 1 g 120,43; 10 g 24-K-Gold sind 1.204,30 wert, 10 g 18 K etwa 903,23. Händler verlangen Aufschläge und kaufen unter diesem Preis an.</span> <span data-i18n="how_gol_basis">Wenn Sie den Preis für 1 Gramm Ihrer eigenen Karatzahl eingeben (wie Goldhändler in Ägypten und am Golf ihn meist anzeigen), ist der Wert einfach dieser Preis × Gewicht in Gramm – z. B. 21 Karat zu 5.000 pro Gramm × 10 g = 50.000.</span></p>
     </div>
 
     <div class="calc" id="units">
@@ -154,7 +157,7 @@
     <ul class="check">
       <li data-i18n="goldGuideLi1"><b>Spot-Preis:</b> Gold wird weltweit in US-Dollar pro Feinunze gehandelt. Aktualisieren Sie das Preisfeld vor der Berechnung mit dem aktuellen Marktkurs.</li>
       <li data-i18n="goldGuideLi2"><b>Feinunze vs. Unze:</b> Gold verwendet die Feinunze (31,1035 g), die sich von der normalen Unze (28,35 g) unterscheidet — dieser Rechner verwendet Feinunzen.</li>
-      <li data-i18n="goldGuideLi3"><b>Karat-Reinheit:</b> 24 Karat ist 100% Gold. 22 Karat ≈ 91,7%, 18 Karat ≈ 75%, 14 Karat ≈ 58,3%, 10 Karat ≈ 41,7%.</li>
+      <li data-i18n="goldGuideLi3"><b>Karat-Reinheit:</b> 24 Karat ist 100% Gold. 22 Karat ≈ 91,7%, 21 Karat = 87,5%, 18 Karat = 75%, 14 Karat ≈ 58,3%, 10 Karat ≈ 41,7%.</li>
       <li data-i18n="goldGuideLi4"><b>Wichtig:</b> Dieser Rechner zeigt den Goldgehaltswert. Käufer und Verkäufer können auf diesen Wert Aufschläge, Gebühren oder Nachlässe hinzufügen.</li>
     </ul>
 
