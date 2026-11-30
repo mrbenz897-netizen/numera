@@ -244,6 +244,7 @@ function paintCalc(){
 function tileCalc(){
   if(!$('tileArea')) return;
   const tileM2 = Math.pow(get('tileSize') / 100, 2);
+  if(!(tileM2 > 0) || !(get('tileArea') > 0)){ setT('tileResult','—'); setT('tileResult2','—'); return; }
   const base = get('tileArea') / tileM2;
   setT('tileResult', Math.ceil(base - 1e-9) + ' ' + tr('units'));
   setT('tileResult2', Math.ceil(base * (1 + get('tileWaste') / 100)) + ' ' + tr('units'));
@@ -1300,7 +1301,8 @@ function pythCalc(){
 // GCF / LCM
 function gclCalc(){
   if(!$('gclA')) return;
-  const a=Math.round(get('gclA')), b=Math.round(get('gclB'));
+  const a=Math.abs(Math.round(get('gclA'))), b=Math.abs(Math.round(get('gclB')));
+  if(!(a > 0) || !(b > 0)){ setT('gclGcf','—'); setT('gclLcm','—'); return; }
   const gcd=(x,y)=>y===0?x:gcd(y,x%y);
   const g=gcd(a,b), l=a*b/g;
   setT('gclGcf', g);
