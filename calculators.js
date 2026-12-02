@@ -2066,3 +2066,196 @@ if($('cvCategory')){
   $('cvCategory').addEventListener('change', () => buildUnitOptions($('cvCategory').value));
   window.addEventListener('load', () => buildUnitOptions('length'));
 }
+// ===== BATCH 19 (share results as a link + embed calculators on other websites) =====
+const CR_SH = {
+  en: {share: 'Share result', wa: 'WhatsApp', copy: 'Copy link', embed: 'Add to your website', copied: 'Link copied', more: 'More options', email: 'Email',
+       msg: 'I calculated it on Calcrely — {t}: {r}. Try it yourself for free:', msg0: 'Free {t} on Calcrely:', priv: 'The link contains only the numbers you entered. We do not store anything.',
+       recv: 'Someone shared this result with you. Change the numbers to calculate your own.', eh: 'Add this calculator to your website', ep: 'Free for schools, universities, companies and shops. Copy the code and paste it into your page (HTML block). Keep the Calcrely link under the calculator.',
+       ecopy: 'Copy code', eterms: 'Terms of use', close: 'Close', by: 'Calculator by Calcrely', of: 'from'},
+  ar: {share: 'شارك النتيجة', wa: 'واتساب', copy: 'نسخ الرابط', embed: 'أضفها إلى موقعك', copied: 'تم نسخ الرابط', more: 'خيارات أخرى', email: 'البريد',
+       msg: 'حسبتها على Calcrely — {t}: {r}. جرّبها بنفسك مجانًا:', msg0: '{t} مجانًا على Calcrely:', priv: 'الرابط يحمل الأرقام التي أدخلتها فقط، ولا نحفظ أي شيء.',
+       recv: 'هذه النتيجة شاركها معك أحد أصدقائك. غيّر الأرقام واحسب بنفسك.', eh: 'أضف هذه الحاسبة إلى موقعك', ep: 'مجانًا للمدارس والجامعات والشركات والمتاجر. انسخ الكود والصقه في صفحتك (مربع HTML)، مع الإبقاء على رابط Calcrely أسفل الحاسبة.',
+       ecopy: 'نسخ الكود', eterms: 'شروط الاستخدام', close: 'إغلاق', by: 'الحاسبة مقدمة من Calcrely', of: 'من'},
+  de: {share: 'Ergebnis teilen', wa: 'WhatsApp', copy: 'Link kopieren', embed: 'Auf Ihrer Website einbinden', copied: 'Link kopiert', more: 'Weitere Optionen', email: 'E-Mail',
+       msg: 'Mit Calcrely berechnet — {t}: {r}. Rechne es kostenlos selbst nach:', msg0: '{t} kostenlos bei Calcrely:', priv: 'Der Link enthält nur Ihre eingegebenen Zahlen. Wir speichern nichts.',
+       recv: 'Dieses Ergebnis wurde mit Ihnen geteilt. Ändern Sie die Zahlen, um selbst zu rechnen.', eh: 'Diesen Rechner auf Ihrer Website einbinden', ep: 'Kostenlos für Schulen, Hochschulen, Unternehmen und Shops. Code kopieren und in Ihre Seite einfügen (HTML-Block). Der Calcrely-Link unter dem Rechner muss erhalten bleiben.',
+       ecopy: 'Code kopieren', eterms: 'Nutzungsbedingungen', close: 'Schließen', by: 'Rechner von Calcrely', of: 'von'},
+  fr: {share: 'Partager le résultat', wa: 'WhatsApp', copy: 'Copier le lien', embed: 'Ajouter à votre site', copied: 'Lien copié', more: 'Plus d’options', email: 'E-mail',
+       msg: 'Calculé avec Calcrely — {t} : {r}. Essayez gratuitement :', msg0: '{t} gratuit sur Calcrely :', priv: 'Le lien contient uniquement les nombres saisis. Nous n’enregistrons rien.',
+       recv: 'Quelqu’un a partagé ce résultat avec vous. Modifiez les nombres pour faire votre propre calcul.', eh: 'Ajouter ce calculateur à votre site', ep: 'Gratuit pour les écoles, universités, entreprises et boutiques. Copiez le code et collez-le dans votre page (bloc HTML). Conservez le lien Calcrely sous le calculateur.',
+       ecopy: 'Copier le code', eterms: 'Conditions d’utilisation', close: 'Fermer', by: 'Calculateur par Calcrely', of: 'par'},
+  es: {share: 'Compartir resultado', wa: 'WhatsApp', copy: 'Copiar enlace', embed: 'Añadir a tu web', copied: 'Enlace copiado', more: 'Más opciones', email: 'Correo',
+       msg: 'Lo calculé con Calcrely — {t}: {r}. Pruébalo gratis:', msg0: '{t} gratis en Calcrely:', priv: 'El enlace solo contiene los números que introdujiste. No guardamos nada.',
+       recv: 'Alguien compartió este resultado contigo. Cambia los números para hacer tu propio cálculo.', eh: 'Añade esta calculadora a tu web', ep: 'Gratis para colegios, universidades, empresas y tiendas. Copia el código y pégalo en tu página (bloque HTML). Mantén el enlace de Calcrely debajo de la calculadora.',
+       ecopy: 'Copiar código', eterms: 'Términos de uso', close: 'Cerrar', by: 'Calculadora de Calcrely', of: 'de'},
+  zh: {share: '分享结果', wa: 'WhatsApp', copy: '复制链接', embed: '添加到您的网站', copied: '链接已复制', more: '更多选项', email: '邮件',
+       msg: '我在 Calcrely 上算了一下——{t}：{r}。你也免费试试：', msg0: 'Calcrely 免费{t}：', priv: '链接只包含您输入的数字，我们不保存任何内容。',
+       recv: '这是朋友分享给您的结果。修改数字即可自己计算。', eh: '把这个计算器添加到您的网站', ep: '学校、大学、公司和商店均可免费使用。复制代码并粘贴到您的网页（HTML 区块），请保留计算器下方的 Calcrely 链接。',
+       ecopy: '复制代码', eterms: '使用条款', close: '关闭', by: '计算器由 Calcrely 提供', of: '来自'},
+  pt: {share: 'Compartilhar resultado', wa: 'WhatsApp', copy: 'Copiar link', embed: 'Adicionar ao seu site', copied: 'Link copiado', more: 'Mais opções', email: 'E-mail',
+       msg: 'Calculei no Calcrely — {t}: {r}. Experimente grátis:', msg0: '{t} grátis no Calcrely:', priv: 'O link contém apenas os números que você digitou. Não guardamos nada.',
+       recv: 'Alguém compartilhou este resultado com você. Mude os números para fazer o seu cálculo.', eh: 'Adicione esta calculadora ao seu site', ep: 'Grátis para escolas, universidades, empresas e lojas. Copie o código e cole na sua página (bloco HTML). Mantenha o link do Calcrely abaixo da calculadora.',
+       ecopy: 'Copiar código', eterms: 'Termos de uso', close: 'Fechar', by: 'Calculadora do Calcrely', of: 'do'},
+  ru: {share: 'Поделиться', wa: 'WhatsApp', copy: 'Копировать ссылку', embed: 'Добавить на свой сайт', copied: 'Ссылка скопирована', more: 'Другие варианты', email: 'E-mail',
+       msg: 'Посчитал на Calcrely — {t}: {r}. Попробуйте бесплатно:', msg0: '{t} бесплатно на Calcrely:', priv: 'Ссылка содержит только введённые вами числа. Мы ничего не сохраняем.',
+       recv: 'Этим результатом с вами поделились. Измените числа, чтобы посчитать своё.', eh: 'Добавьте этот калькулятор на свой сайт', ep: 'Бесплатно для школ, вузов, компаний и магазинов. Скопируйте код и вставьте на свою страницу (HTML-блок). Ссылка на Calcrely под калькулятором должна остаться.',
+       ecopy: 'Копировать код', eterms: 'Условия использования', close: 'Закрыть', by: 'Калькулятор от Calcrely', of: 'от'}
+};
+function crT(k){ const l = pageLangCode(); return (CR_SH[l] || CR_SH.en)[k]; }
+const CR_SKIP = new Set(['c', 'embed', 'source', 'fbclid', 'gclid']);
+function crPageUrl(){ return location.origin + location.pathname; }
+function crFields(calc){ return [...calc.querySelectorAll('input[id], select[id], textarea[id]')].filter(el => !el.closest('.cr-share,.ac-tape') && el.type !== 'button' && el.type !== 'file'); }
+function crChanged(el){
+  if(el.type === 'checkbox' || el.type === 'radio') return el.checked !== el.defaultChecked;
+  if(el.tagName === 'SELECT'){ const d = [...el.options].find(o => o.defaultSelected) || el.options[0]; return !!d && el.value !== d.value; }
+  return el.value !== el.defaultValue;
+}
+function crShareUrl(calc, medium){
+  const q = new URLSearchParams(); q.set('c', calc.id);
+  crFields(calc).forEach(el => { if(crChanged(el) && el.value.length < 200) q.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value); });
+  if(medium){ q.set('utm_source', 'share'); q.set('utm_medium', medium); q.set('utm_campaign', calc.id); }
+  return crPageUrl() + '?' + q.toString() + '#' + calc.id;
+}
+function crTitle(calc){ const h = calc.querySelector('.calc-head h2, h2'); return h ? h.textContent.trim() : document.title.split('|')[0].trim(); }
+function crResult(calc){
+  if(calc.id === 'accounting') return '';
+  const el = calc.querySelector('.result .big, .big, .result b');
+  const v = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  return v && v !== '—' && v !== '-' && v.length < 60 ? v : '';
+}
+function crMessage(calc){
+  const t = crTitle(calc), r = crResult(calc);
+  return r ? crT('msg').replace('{t}', t).replace('{r}', r) : crT('msg0').replace('{t}', t);
+}
+function crToast(calc, msg){
+  let t = calc.querySelector('.cr-toast');
+  if(!t){ t = document.createElement('div'); t.className = 'cr-toast'; t.setAttribute('role', 'status'); calc.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(crToast.h); crToast.h = setTimeout(() => { t.hidden = true; }, 1800);
+}
+function crCopy(text, calc, okMsg){
+  const done = () => crToast(calc, okMsg);
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(() => { window.prompt('', text); });
+  else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(_) { window.prompt('', text); } ta.remove(); }
+}
+function crTrack(name, calc){ try { if(typeof window.gtag === 'function') window.gtag('event', name, {calculator: calc.id, page_lang: pageLangCode()}); } catch(_) {} }
+const CR_ICON = {
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1.3-1.3-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>'
+};
+function crBar(calc){
+  const bar = document.createElement('div'); bar.className = 'cr-share'; bar.dataset.crfor = calc.id;
+  bar.innerHTML = '<button type="button" class="cr-main" data-cr="share">' + CR_ICON.share + '<span>' + crT('share') + '</span></button>'
+    + '<button type="button" data-cr="wa">' + CR_ICON.wa + '<span>' + crT('wa') + '</span></button>'
+    + '<button type="button" data-cr="copy">' + CR_ICON.link + '<span>' + crT('copy') + '</span></button>'
+    + '<button type="button" data-cr="embed">' + CR_ICON.code + '<span>' + crT('embed') + '</span></button>'
+    + '<div class="cr-pop" hidden><a data-cr="tg" target="_blank" rel="noopener">Telegram</a><a data-cr="li" target="_blank" rel="noopener">LinkedIn</a>'
+    + '<a data-cr="fb" target="_blank" rel="noopener">Facebook</a><a data-cr="x" target="_blank" rel="noopener">X</a><a data-cr="mail">' + crT('email') + '</a>'
+    + '<small>' + crT('priv') + '</small></div>';
+  const how = calc.querySelector(':scope > .how');
+  if(how) calc.insertBefore(bar, how); else calc.appendChild(bar);
+}
+function crEmbedCode(calc){
+  const lang = pageLangCode(), page = location.pathname.replace(/^\//, '') || 'index.html';
+  const src = 'https://calcrely.com/' + page + '?embed=' + encodeURIComponent(calc.id);
+  const href = 'https://calcrely.com/' + page + '#' + calc.id;
+  const h = Math.min(1400, Math.max(420, Math.round(calc.getBoundingClientRect().height) + 70));
+  const t = crTitle(calc).replace(/[<>"&]/g, '');
+  return '<iframe src="' + src + '" title="' + t + ' — Calcrely" width="100%" height="' + h + '" style="border:0;max-width:760px;width:100%" loading="lazy"></iframe>\n'
+    + '<p style="font:13px/1.4 sans-serif;margin:4px 0 0"' + (lang === 'ar' ? ' dir="rtl"' : '') + '>' + t + ' ' + crT('of') + ' <a href="' + href + '">Calcrely</a></p>';
+}
+function crEmbedModal(calc){
+  let m = document.getElementById('crEmbed');
+  if(!m){
+    m = document.createElement('div'); m.id = 'crEmbed'; m.className = 'cr-modal'; m.hidden = true;
+    m.innerHTML = '<div class="cr-box" role="dialog" aria-modal="true" aria-labelledby="crEmbedH"><button type="button" class="cr-x" data-crm="close" aria-label="' + crT('close') + '">×</button>'
+      + '<h3 id="crEmbedH">' + crT('eh') + '</h3><p>' + crT('ep') + '</p><textarea id="crEmbedCode" readonly spellcheck="false" dir="ltr"></textarea>'
+      + '<div class="cr-mact"><button type="button" class="cr-main" data-crm="copy">' + crT('ecopy') + '</button><a href="terms.html#embed" target="_blank" rel="noopener">' + crT('eterms') + '</a></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click', e => {
+      const a = e.target.closest('[data-crm]');
+      if(e.target === m || (a && a.dataset.crm === 'close')){ m.hidden = true; return; }
+      if(a && a.dataset.crm === 'copy'){ crCopy(document.getElementById('crEmbedCode').value, document.getElementById(m.dataset.calc) || document.body, crT('copied')); crTrack('embed_copy', {id: m.dataset.calc}); }
+    });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') m.hidden = true; });
+  }
+  m.dataset.calc = calc.id; document.getElementById('crEmbedCode').value = crEmbedCode(calc); m.hidden = false;
+  const ta = document.getElementById('crEmbedCode'); ta.focus(); ta.select();
+}
+function crOpen(url){ window.open(url, '_blank', 'noopener'); }
+function crHandle(btn){
+  const bar = btn.closest('.cr-share'), calc = document.getElementById(bar.dataset.crfor); if(!calc) return;
+  const k = btn.dataset.cr, msg = crMessage(calc), pop = bar.querySelector('.cr-pop');
+  if(k === 'share'){
+    const url = crShareUrl(calc, 'native');
+    if(navigator.share && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){ navigator.share({title: crTitle(calc), text: msg, url}).then(() => crTrack('share_native', calc)).catch(() => {}); }
+    else pop.hidden = !pop.hidden;
+    return;
+  }
+  if(k === 'wa'){ crOpen('https://wa.me/?text=' + encodeURIComponent(msg + ' ' + crShareUrl(calc, 'whatsapp'))); crTrack('share_whatsapp', calc); return; }
+  if(k === 'copy'){ crCopy(crShareUrl(calc, 'copy'), calc, crT('copied')); crTrack('share_copy', calc); return; }
+  if(k === 'embed'){ crEmbedModal(calc); crTrack('embed_open', calc); return; }
+  const map = {
+    tg: u => 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(msg),
+    li: u => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u),
+    fb: u => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u),
+    x: u => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(u),
+    mail: u => 'mailto:?subject=' + encodeURIComponent(crTitle(calc) + ' — Calcrely') + '&body=' + encodeURIComponent(msg + '\n' + u)
+  };
+  if(map[k]){ const u = map[k](crShareUrl(calc, {tg: 'telegram', li: 'linkedin', fb: 'facebook', x: 'x', mail: 'email'}[k])); if(k === 'mail') location.href = u; else crOpen(u); crTrack('share_' + k, calc); pop.hidden = true; }
+}
+function crRestore(){
+  const q = new URLSearchParams(location.search), id = q.get('c');
+  if(!id) return;
+  const calc = document.getElementById(id); if(!calc || !calc.classList.contains('calc')) return;
+  const fields = crFields(calc); let n = 0;
+  const apply = el => {
+    if(!q.has(el.id) || CR_SKIP.has(el.id) || el.id.startsWith('utm_')) return;
+    const v = q.get(el.id);
+    if(el.type === 'checkbox') el.checked = v === '1';
+    else if(el.tagName === 'SELECT'){ if(![...el.options].some(o => o.value === v)) return; el.value = v; }
+    else el.value = v;
+    el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); n++;
+  };
+  fields.filter(el => el.tagName === 'SELECT').forEach(apply);    /* selects first: they can show/hide other fields */
+  fields.filter(el => el.tagName !== 'SELECT').forEach(apply);
+  if(!n) return;
+  const note = document.createElement('p'); note.className = 'cr-recv'; note.textContent = '👋 ' + crT('recv');
+  const head = calc.querySelector('.calc-head'); if(head) head.after(note); else calc.prepend(note);
+  calc.classList.add('cr-flash'); setTimeout(() => calc.classList.remove('cr-flash'), 2400);
+  setTimeout(() => calc.scrollIntoView({block: 'start'}), 60);
+}
+function crEmbedMode(){
+  const id = new URLSearchParams(location.search).get('embed'); if(!id) return false;
+  const calc = document.getElementById(id); if(!calc || !calc.classList.contains('calc')) return false;
+  document.documentElement.classList.add('cr-embed'); calc.classList.add('cr-target');
+  let el = calc; while(el && el.parentElement && el.parentElement !== document.body){ el.parentElement.classList.add('cr-path'); el = el.parentElement; }
+  if(el) el.classList.add('cr-path');
+  const lang = pageLangCode(), page = location.pathname.replace(/^\//, '');
+  const by = document.createElement('a'); by.className = 'cr-by'; by.target = '_blank'; by.rel = 'noopener';
+  by.href = 'https://calcrely.com/' + page + '?utm_source=embed&utm_medium=iframe&utm_campaign=' + encodeURIComponent(id) + '#' + id;
+  by.textContent = crT('by') + ' ↗'; calc.appendChild(by);
+  document.querySelectorAll('a[href]').forEach(a => { if(!a.target) a.target = '_blank'; });
+  try { if(typeof window.gtag === 'function') window.gtag('event', 'embed_view', {calculator: id, page_lang: lang, referrer_host: document.referrer ? new URL(document.referrer).host : ''}); } catch(_) {}
+  return true;
+}
+function crInit(){
+  const calcs = [...document.querySelectorAll('main .calc[id]')];
+  if(!calcs.length) return;
+  const embed = crEmbedMode();
+  if(!embed) calcs.forEach(crBar);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.cr-share [data-cr]');
+    if(b){ e.preventDefault(); crHandle(b); return; }
+    document.querySelectorAll('.cr-pop:not([hidden])').forEach(p => { if(!p.parentElement.contains(e.target)) p.hidden = true; });
+  });
+}
+window.addEventListener('DOMContentLoaded', crInit);
+window.addEventListener('load', () => setTimeout(crRestore, 80));
+document.addEventListener('numera:languagechange', () => {
+  if(document.documentElement.classList.contains('cr-embed')) return;
+  document.querySelectorAll('.cr-share').forEach(b => b.remove());
+  const m = document.getElementById('crEmbed'); if(m) m.remove();
+  document.querySelectorAll('main .calc[id]').forEach(crBar);
+});
