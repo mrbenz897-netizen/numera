@@ -2241,6 +2241,87 @@ function pitCalc(){
   setT('cpLoose', ok ? svFixed(loose, 2) + ' m³' : '—'); setT('cpTrucks', ok ? cfTr(loose, get('cpTruck')) : '—');
 }
 
+// ===== BATCH 23 (students: university GPA — Saudi 5.0 / 4.0 and Egyptian 4.0 credit-hour scales) =====
+const UG_ORDER = ['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','F'];
+/* points per letter (official KSU/IMSIU tables for Saudi; Egyptian credit-hour table, same points as the US 4.0 scale) */
+const UG_PTS = {
+  sa5: {'A+':5, 'A':4.75, 'B+':4.5, 'B':4, 'C+':3.5, 'C':3, 'D+':2.5, 'D':2, 'F':1},
+  sa4: {'A+':4, 'A':3.75, 'B+':3.5, 'B':3, 'C+':2.5, 'C':2, 'D+':1.5, 'D':1, 'F':0},
+  eg4: {'A+':4, 'A':4, 'A-':3.7, 'B+':3.3, 'B':3, 'B-':2.7, 'C+':2.3, 'C':2, 'C-':1.7, 'D+':1.3, 'D':1, 'F':0}
+};
+const UG_MAX = {sa5: 5, sa4: 4, eg4: 4};
+/* mark (%) -> letter: lower bound of each band */
+const UG_MARK = {
+  sa: [[95,'A+'],[90,'A'],[85,'B+'],[80,'B'],[75,'C+'],[70,'C'],[65,'D+'],[60,'D'],[0,'F']],
+  eg: [[95,'A'],[90,'A-'],[85,'B+'],[80,'B'],[75,'B-'],[70,'C+'],[65,'C'],[60,'C-'],[55,'D+'],[50,'D'],[0,'F']]
+};
+const UG_NAME = {'A+':'ugNAp','A':'ugNA','B+':'ugNBp','B':'ugNB','C+':'ugNCp','C':'ugNC','D+':'ugNDp','D':'ugND','F':'ugNF'};
+function ugScale(id){ const v = $(id) ? $(id).value : 'sa5'; return UG_PTS[v] ? v : 'sa5'; }
+function ugIso(t){ return '\u2066' + t + '\u2069'; }
+function ugOf(v, sc){ return ugIso(svFixed(v, 2) + ' / ' + UG_MAX[sc]); }
+function ugR2(v){ return Math.round(v * 100 + 1e-9) / 100; }
+function ugGpa(v, sc){ return ugOf(ugR2(v), sc); }
+function ugRate(g, sc){
+  if(sc === 'eg4') return tr('ugRNA');
+  const t = sc === 'sa5' ? [4.5, 3.75, 2.75, 2] : [3.5, 2.75, 1.75, 1];
+  return g >= t[0] - 1e-9 ? tr('ugR1') : g >= t[1] - 1e-9 ? tr('ugR2') : g >= t[2] - 1e-9 ? tr('ugR3') : g >= t[3] - 1e-9 ? tr('ugR4') : tr('ugR0');
+}
+function ugLabel(letter){ const o = $('ugG1') && [...$('ugG1').options].find(x => x.value === letter); return o ? o.text : letter; }
+/* show only the letters of the chosen scale; a letter that does not exist there moves to the nearest one */
+function ugSyncLetters(sel, pts){
+  [...sel.options].forEach(o => { const ok = o.value in pts; o.disabled = !ok; o.hidden = !ok; });
+  if(!(sel.value in pts)){
+    const i = UG_ORDER.indexOf(sel.value); let best = 'A', bd = 99;
+    UG_ORDER.forEach((l, j) => { if(l in pts && Math.abs(j - i) < bd){ bd = Math.abs(j - i); best = l; } });
+    sel.value = best;
+  }
+}
+/* 1) semester + cumulative GPA */
+function ugGpaCalc(){
+  if(!$('ugScale')) return;
+  const sc = ugScale('ugScale'), pts = UG_PTS[sc];
+  let qp = 0, hrs = 0;
+  for(let i = 1; i <= 8; i++){
+    const g = $('ugG' + i), h = $('ugH' + i); if(!g || !h) continue;
+    ugSyncLetters(g, pts);
+    const hv = parseFloat(h.value);
+    if(isFinite(hv) && hv > 0){ qp += pts[g.value] * hv; hrs += hv; }
+  }
+  const ok = hrs > 0, sem = ok ? qp / hrs : NaN;
+  const hasPrev = !svEmpty('ugPrev') && !svEmpty('ugPrevH'), pg = get('ugPrev'), ph = get('ugPrevH');
+  const prevOk = !hasPrev || (pg >= 0 && pg <= UG_MAX[sc] && ph >= 0);
+  const tq = qp + (hasPrev && prevOk ? pg * ph : 0), th = hrs + (hasPrev && prevOk ? ph : 0), cum = th > 0 ? tq / th : NaN;
+  setT('ugSem', ok ? ugGpa(sem, sc) : '—');
+  setT('ugCum', ok && prevOk ? ugGpa(cum, sc) : '—');
+  setT('ugRate', ok && prevOk ? ugRate(ugR2(cum), sc) : '—');
+  setT('ugPts', ok ? svFix(qp, 2) : '—');
+  setT('ugHrs', ok ? svFix(hrs, 1) + ' ' + tr('ugHu') : '—');
+  setT('ugTotH', ok && prevOk ? svFix(th, 1) + ' ' + tr('ugHu') : '—');
+}
+/* 2) course mark (%) -> letter, points and band */
+function ugMarkCalc(){
+  if(!$('umScale')) return;
+  const sc = ugScale('umScale'), band = UG_MARK[sc === 'eg4' ? 'eg' : 'sa'], m = parseFloat($('umMark').value);
+  const ok = isFinite(m) && m >= 0 && m <= 100;
+  let k = 0; if(ok) while(m < band[k][0] - 1e-9) k++;
+  const L = ok ? band[k][1] : null;
+  setT('umLetter', ok ? ugLabel(L) : '—');
+  setT('umPts', ok ? ugOf(UG_PTS[sc][L], sc) : '—');
+  setT('umRange', ok ? ugIso(k === band.length - 1 ? '< ' + band[k - 1][0] : k === 0 ? band[0][0] + '–100' : band[k][0] + '–' + svFixed(band[k - 1][0] - 0.01, 2)) : '—');
+  setT('umName', ok ? (sc === 'eg4' ? tr('ugRNA') : tr(UG_NAME[L])) : '—');
+}
+/* 3) semester GPA needed to reach a target cumulative GPA */
+function ugTargetCalc(){
+  if(!$('utScale')) return;
+  const sc = ugScale('utScale'), mx = UG_MAX[sc], mn = Math.min(...Object.values(UG_PTS[sc]));
+  const cur = get('utCur'), done = get('utDone'), h = get('utHrs'), tg = get('utTarget');
+  const ok = h > 0 && done >= 0 && cur >= 0 && cur <= mx && tg > 0 && tg <= mx, need = ok ? (tg * (done + h) - cur * done) / h : NaN;
+  const best = ok ? (cur * done + mx * h) / (done + h) : NaN;
+  setT('utNeed', ok ? (need > mx + 1e-9 ? '—' : ugOf(Math.ceil(Math.max(need, mn) * 100 - 1e-7) / 100, sc)) : '—');
+  setT('utVerdict', ok ? (need > mx + 1e-9 ? tr('utNo') : need <= mn + 1e-9 ? tr('utSure') : tr('utOk')) : '—');
+  setT('utBest', ok ? ugGpa(best, sc) : '—');
+}
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -2260,7 +2341,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc'];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc','ugGpaCalc','ugMarkCalc','ugTargetCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');

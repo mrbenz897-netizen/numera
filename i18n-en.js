@@ -2364,5 +2364,6 @@ brickPageTitle:"Brick & Block Calculator",
 concretePageTitle:"Concrete Mix Calculator",
 plasterPageTitle:"Plaster & Tile Calculator",
 surveyPageTitle:"Surveying Calculator",
-cutfillPageTitle:"Cut & Fill Calculator"
+cutfillPageTitle:"Cut & Fill Calculator",
+gpaPageTitle:"University GPA Calculator"
 };

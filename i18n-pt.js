@@ -2738,5 +2738,6 @@ brickPageTitle:"Calculadora de tijolos e blocos",
 concretePageTitle:"Calculadora de concreto (traço)",
 plasterPageTitle:"Calculadora de reboco e piso",
 surveyPageTitle:"Calculadora de topografia",
-cutfillPageTitle:"Calculadora de corte e aterro"
+cutfillPageTitle:"Calculadora de corte e aterro",
+gpaPageTitle:"Calculadora de GPA universitário"
 };

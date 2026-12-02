@@ -2364,5 +2364,6 @@ brickPageTitle:"Calcul briques et parpaings",
 concretePageTitle:"Calcul dosage béton",
 plasterPageTitle:"Calcul enduit et carrelage",
 surveyPageTitle:"Calculatrice de topographie",
-cutfillPageTitle:"Calcul déblais remblais"
+cutfillPageTitle:"Calcul déblais remblais",
+gpaPageTitle:"Calculateur de GPA universitaire"
 };

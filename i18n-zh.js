@@ -2738,5 +2738,6 @@ brickPageTitle:"砖块与砌块计算器",
 concretePageTitle:"混凝土配合比计算器",
 plasterPageTitle:"抹灰与瓷砖计算器",
 surveyPageTitle:"工程测量计算器",
-cutfillPageTitle:"土方挖填计算器"
+cutfillPageTitle:"土方挖填计算器",
+gpaPageTitle:"大学 GPA 计算器"
 };

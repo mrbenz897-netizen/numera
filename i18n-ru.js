@@ -2738,5 +2738,6 @@ brickPageTitle:"Калькулятор кирпича и блоков",
 concretePageTitle:"Калькулятор бетона",
 plasterPageTitle:"Калькулятор штукатурки и плитки",
 surveyPageTitle:"Геодезический калькулятор",
-cutfillPageTitle:"Калькулятор земляных работ"
+cutfillPageTitle:"Калькулятор земляных работ",
+gpaPageTitle:"Калькулятор GPA для вузов"
 };

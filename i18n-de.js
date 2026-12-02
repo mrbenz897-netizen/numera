@@ -2364,5 +2364,6 @@ brickPageTitle:"Steinrechner (Ziegel & Mörtel)",
 concretePageTitle:"Betonrechner (Zement, Sand, Kies)",
 plasterPageTitle:"Putz- und Fliesenrechner",
 surveyPageTitle:"Vermessungsrechner",
-cutfillPageTitle:"Erdmassenrechner (Abtrag & Auftrag)"
+cutfillPageTitle:"Erdmassenrechner (Abtrag & Auftrag)",
+gpaPageTitle:"GPA-Rechner für Hochschulen"
 };
