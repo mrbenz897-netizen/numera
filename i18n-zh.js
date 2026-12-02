@@ -2726,5 +2726,6 @@ calPageTitle:"卡路里计算器",
 bmiPageTitle:"BMI 计算器",
 pctPageTitle:"百分比计算器",
 sciPageTitle:"科学计算器",
-agePageTitle:"年龄计算器（精确周岁）"
+agePageTitle:"年龄计算器（精确周岁）",
+acPageTitle:"会计计算器（带纸带）"
 };

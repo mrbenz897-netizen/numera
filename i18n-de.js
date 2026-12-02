@@ -2352,5 +2352,6 @@ calPageTitle:"Kalorienrechner",
 bmiPageTitle:"BMI-Rechner",
 pctPageTitle:"Prozentrechner",
 sciPageTitle:"Wissenschaftlicher Taschenrechner",
-agePageTitle:"Altersrechner — genaues Alter"
+agePageTitle:"Altersrechner — genaues Alter",
+acPageTitle:"Tischrechner mit Papierstreifen"
 };

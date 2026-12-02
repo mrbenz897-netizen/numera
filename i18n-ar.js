@@ -2352,5 +2352,6 @@ calPageTitle:"حاسبة السعرات الحرارية",
 bmiPageTitle:"حاسبة مؤشر كتلة الجسم",
 pctPageTitle:"حاسبة النسبة المئوية",
 sciPageTitle:"الآلة الحاسبة العلمية",
-agePageTitle:"حساب العمر بالضبط"
+agePageTitle:"حساب العمر بالضبط",
+acPageTitle:"آلة حاسبة محاسبية بشريط"
 };

@@ -2726,5 +2726,6 @@ calPageTitle:"Calculadora de calorias",
 bmiPageTitle:"Calculadora de IMC",
 pctPageTitle:"Calculadora de porcentagem",
 sciPageTitle:"Calculadora científica",
-agePageTitle:"Calculadora de idade exata"
+agePageTitle:"Calculadora de idade exata",
+acPageTitle:"Calculadora contábil com fita"
 };

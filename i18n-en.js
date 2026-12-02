@@ -2352,5 +2352,6 @@ calPageTitle:"Calorie Calculator",
 bmiPageTitle:"BMI Calculator",
 pctPageTitle:"Percentage Calculator",
 sciPageTitle:"Scientific Calculator",
-agePageTitle:"Age Calculator — Exact Age"
+agePageTitle:"Age Calculator — Exact Age",
+acPageTitle:"Accounting Calculator with Tape"
 };

@@ -27,7 +27,7 @@
     'article-calorie-guide.html': 'health-calculators.html'
   };
   const POPULAR = [
-    'finance-calculators.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
+    'accounting-calculator.html#accounting', 'finance-calculators.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
     'percentage-calculator.html#pct', 'age-calculator.html#age', 'scientific-calculator.html#scientific',
     'mortgage-calculators.html#mtPay', 'finance-calculators.html#loan',
     'gold-calculator.html#value', 'profit-loss.html#margin', 'education-calculators.html#gp',
@@ -36,6 +36,9 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
+    'finance-calculators.html': ['accounting-calculator.html#accounting'],
+    'profit-loss.html': ['accounting-calculator.html#accounting'],
     'gold-calculator.html': ['zakat-calculator.html#zakat'],
     'health-calculators.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'article-calorie-guide.html'],
     'article-bmi-healthy-weight-guide.html': ['bmi-calculator.html#bmi', 'calorie-calculator.html#calories', 'article-calorie-guide.html'],
@@ -48,7 +51,7 @@
     'labor-calculators.html': ['end-of-service-calculator.html#eos'],
     'everyday-calculators.html': ['vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'education-calculators.html': ['weighted-percentage-calculator.html#weighted'],
-    'vat-calculator.html': ['everyday-calculators.html#tax', 'everyday-calculators.html#dc', 'profit-loss.html#margin'],
+    'vat-calculator.html': ['accounting-calculator.html#accounting', 'everyday-calculators.html#tax', 'everyday-calculators.html#dc', 'profit-loss.html#margin'],
     'zakat-calculator.html': ['gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
     'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'date-calculators.html#diff'],
     'hijri-date-converter.html': ['date-calculators.html#age', 'date-calculators.html#diff', 'zakat-calculator.html#zakat'],

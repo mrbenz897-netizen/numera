@@ -2352,5 +2352,6 @@ calPageTitle:"Calculateur de calories",
 bmiPageTitle:"Calcul IMC",
 pctPageTitle:"Calcul de pourcentage",
 sciPageTitle:"Calculatrice scientifique",
-agePageTitle:"Calcul de l’âge exact"
+agePageTitle:"Calcul de l’âge exact",
+acPageTitle:"Calculatrice comptable à ruban"
 };
