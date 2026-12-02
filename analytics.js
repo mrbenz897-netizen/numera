@@ -38,6 +38,16 @@
     return (l || 'en').slice(0, 5);
   }
 
+  // Page address sent to Analytics: only utm_* campaign tags and the embed flag are kept;
+  // anything else in the query string and the #fragment (shared calculator values) is removed.
+  function cleanLocation() {
+    var keep = [];
+    try {
+      new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_/.test(k) || k === 'embed') keep.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); });
+    } catch (e) {}
+    return location.origin + location.pathname + (keep.length ? '?' + keep.join('&') : '');
+  }
+
   var loaded = false;
   var TRIGGERS = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove'];
   function load() {
@@ -46,7 +56,7 @@
     TRIGGERS.forEach(function (ev) { window.removeEventListener(ev, load, true); });
     gtag('js', new Date());
     gtag('set', 'user_properties', { site_language: siteLang() });
-    gtag('config', GA_ID, { site_language: siteLang() });
+    gtag('config', GA_ID, { site_language: siteLang(), page_location: cleanLocation() });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;

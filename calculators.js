@@ -2111,10 +2111,12 @@ function crChanged(el){
   return el.value !== el.defaultValue;
 }
 function crShareUrl(calc, medium){
-  const q = new URLSearchParams(); q.set('c', calc.id);
-  crFields(calc).forEach(el => { if(crChanged(el) && el.value.length < 200) q.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value); });
-  if(medium){ q.set('utm_source', 'share'); q.set('utm_medium', medium); q.set('utm_campaign', calc.id); }
-  return crPageUrl() + '?' + q.toString() + '#' + calc.id;
+  /* values go in the #fragment: browsers never send it to the server or to analytics */
+  const v = new URLSearchParams();
+  crFields(calc).forEach(el => { if(crChanged(el) && el.value.length < 200) v.set(el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value); });
+  const q = medium ? '?utm_source=share&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + encodeURIComponent(calc.id) : '';
+  const vs = v.toString();
+  return crPageUrl() + q + '#' + calc.id + (vs ? '/' + vs : '');
 }
 function crTitle(calc){ const h = calc.querySelector('.calc-head h2, h2'); return h ? h.textContent.trim() : document.title.split('|')[0].trim(); }
 function crResult(calc){
@@ -2137,7 +2139,7 @@ function crCopy(text, calc, okMsg){
   if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(() => { window.prompt('', text); });
   else { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(_) { window.prompt('', text); } ta.remove(); }
 }
-function crTrack(name, calc){ try { if(typeof window.gtag === 'function') window.gtag('event', name, {calculator: calc.id, page_lang: pageLangCode()}); } catch(_) {} }
+function crTrack(name, calc){ try { if(typeof window.gtag === 'function') window.gtag('event', name, {calculator_id: calc.id, site_language: pageLangCode()}); } catch(_) {} }
 const CR_ICON = {
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1.3-1.3-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>',
@@ -2206,7 +2208,10 @@ function crHandle(btn){
   if(map[k]){ const u = map[k](crShareUrl(calc, {tg: 'telegram', li: 'linkedin', fb: 'facebook', x: 'x', mail: 'email'}[k])); if(k === 'mail') location.href = u; else crOpen(u); crTrack('share_' + k, calc); pop.hidden = true; }
 }
 function crRestore(){
-  const q = new URLSearchParams(location.search), id = q.get('c');
+  let id = null, q = null;
+  const m = /^#([A-Za-z][\w-]*)\/(.+)$/.exec(location.hash);
+  if(m){ id = m[1]; q = new URLSearchParams(m[2]); }
+  else { q = new URLSearchParams(location.search); id = q.get('c'); }   /* older ?c= links */
   if(!id) return;
   const calc = document.getElementById(id); if(!calc || !calc.classList.contains('calc')) return;
   const fields = crFields(calc); let n = 0;
@@ -2220,7 +2225,8 @@ function crRestore(){
   };
   fields.filter(el => el.tagName === 'SELECT').forEach(apply);    /* selects first: they can show/hide other fields */
   fields.filter(el => el.tagName !== 'SELECT').forEach(apply);
-  if(!n) return;
+  if(!n){ setTimeout(() => calc.scrollIntoView({block: 'start'}), 60); return; }
+  calc.querySelectorAll('.cr-recv').forEach(x => x.remove());
   const note = document.createElement('p'); note.className = 'cr-recv'; note.textContent = '👋 ' + crT('recv');
   const head = calc.querySelector('.calc-head'); if(head) head.after(note); else calc.prepend(note);
   calc.classList.add('cr-flash'); setTimeout(() => calc.classList.remove('cr-flash'), 2400);
@@ -2237,7 +2243,7 @@ function crEmbedMode(){
   by.href = 'https://calcrely.com/' + page + '?utm_source=embed&utm_medium=iframe&utm_campaign=' + encodeURIComponent(id) + '#' + id;
   by.textContent = crT('by') + ' ↗'; calc.appendChild(by);
   document.querySelectorAll('a[href]').forEach(a => { if(!a.target) a.target = '_blank'; });
-  try { if(typeof window.gtag === 'function') window.gtag('event', 'embed_view', {calculator: id, page_lang: lang, referrer_host: document.referrer ? new URL(document.referrer).host : ''}); } catch(_) {}
+  try { if(typeof window.gtag === 'function') window.gtag('event', 'embed_view', {calculator_id: id, site_language: lang, referrer_host: document.referrer ? new URL(document.referrer).host : ''}); } catch(_) {}
   return true;
 }
 function crInit(){
@@ -2253,6 +2259,7 @@ function crInit(){
 }
 window.addEventListener('DOMContentLoaded', crInit);
 window.addEventListener('load', () => setTimeout(crRestore, 80));
+window.addEventListener('hashchange', () => { if(/^#[A-Za-z][\w-]*\//.test(location.hash)) crRestore(); });
 document.addEventListener('numera:languagechange', () => {
   if(document.documentElement.classList.contains('cr-embed')) return;
   document.querySelectorAll('.cr-share').forEach(b => b.remove());
