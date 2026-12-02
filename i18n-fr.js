@@ -2365,5 +2365,9 @@ concretePageTitle:"Calcul dosage béton",
 plasterPageTitle:"Calcul enduit et carrelage",
 surveyPageTitle:"Calculatrice de topographie",
 cutfillPageTitle:"Calcul déblais remblais",
-gpaPageTitle:"Calculateur de GPA universitaire"
+gpaPageTitle:"Calculateur de GPA universitaire",
+zfPageTitle:"Calcul de la zakat al-Fitr",
+fidyaTitle:"Calcul de la fidya (jeûne manqué)",
+rdPageTitle:"Compte à rebours du Ramadan",
+rdDatesTitle:"Dates du Ramadan et des Aïds par année hégirienne"
 };

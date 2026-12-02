@@ -2365,5 +2365,9 @@ concretePageTitle:"حساب كميات الخرسانة",
 plasterPageTitle:"حساب المحارة والسيراميك",
 surveyPageTitle:"حاسبة المساحين والانحراف",
 cutfillPageTitle:"حساب الحفر والردم",
-gpaPageTitle:"حساب المعدل التراكمي للجامعات"
+gpaPageTitle:"حساب المعدل التراكمي للجامعات",
+zfPageTitle:"حساب زكاة الفطر",
+fidyaTitle:"حساب فدية الصيام",
+rdPageTitle:"كم باقي على رمضان",
+rdDatesTitle:"مواعيد رمضان والعيدين حسب السنة الهجرية"
 };

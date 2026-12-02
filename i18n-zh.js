@@ -2739,5 +2739,9 @@ concretePageTitle:"混凝土配合比计算器",
 plasterPageTitle:"抹灰与瓷砖计算器",
 surveyPageTitle:"工程测量计算器",
 cutfillPageTitle:"土方挖填计算器",
-gpaPageTitle:"大学 GPA 计算器"
+gpaPageTitle:"大学 GPA 计算器",
+zfPageTitle:"开斋捐计算器",
+fidyaTitle:"斋戒罚赎计算器",
+rdPageTitle:"斋月倒计时",
+rdDatesTitle:"按伊斯兰历年份查询斋月和节日日期"
 };

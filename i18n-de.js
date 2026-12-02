@@ -2365,5 +2365,9 @@ concretePageTitle:"Betonrechner (Zement, Sand, Kies)",
 plasterPageTitle:"Putz- und Fliesenrechner",
 surveyPageTitle:"Vermessungsrechner",
 cutfillPageTitle:"Erdmassenrechner (Abtrag & Auftrag)",
-gpaPageTitle:"GPA-Rechner für Hochschulen"
+gpaPageTitle:"GPA-Rechner für Hochschulen",
+zfPageTitle:"Zakat-al-Fitr-Rechner",
+fidyaTitle:"Fidya-Rechner (versäumtes Fasten)",
+rdPageTitle:"Ramadan-Countdown",
+rdDatesTitle:"Ramadan- und Festtermine nach Hidschri-Jahr"
 };

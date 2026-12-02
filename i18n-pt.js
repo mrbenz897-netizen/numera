@@ -2739,5 +2739,9 @@ concretePageTitle:"Calculadora de concreto (traço)",
 plasterPageTitle:"Calculadora de reboco e piso",
 surveyPageTitle:"Calculadora de topografia",
 cutfillPageTitle:"Calculadora de corte e aterro",
-gpaPageTitle:"Calculadora de GPA universitário"
+gpaPageTitle:"Calculadora de GPA universitário",
+zfPageTitle:"Calculadora de zakat al-Fitr",
+fidyaTitle:"Calculadora de fidya (jejum perdido)",
+rdPageTitle:"Contagem regressiva para o Ramadã",
+rdDatesTitle:"Datas do Ramadã e dos Eids por ano da hégira"
 };

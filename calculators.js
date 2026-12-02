@@ -2322,6 +2322,103 @@ function ugTargetCalc(){
   setT('utBest', ok ? ugGpa(best, sc) : '—');
 }
 
+// ===== BATCH 24 (Ramadan: Zakat al-Fitr + fidya, Ramadan countdown & dates — Umm al-Qura via Intl) =====
+const RD_DAY = 864e5;
+/* one saa' per person: ~3 kg (Ibn Baz / Saudi Permanent Committee, rice or local staple); 2.04 kg wheat (Dar al-Ifta Egypt, Ibn Uthaymeen) */
+const ZF_KG = {sa3: 3, eg204: 2.04};
+function rdIso(t){ return '\u2066' + t + '\u2069'; }
+/* plural-aware unit: Arabic uses CLDR categories (100, 200… take the singular), other languages reuse fmtUnit */
+function rdUnit(n, key){
+  const f = String(tr(key)).split('|');
+  if(pageLangCode() === 'ar' && f.length === 4 && typeof Intl !== 'undefined' && Intl.PluralRules){
+    const c = new Intl.PluralRules('ar').select(n);
+    return c === 'two' ? f[1] : n + ' ' + (c === 'few' ? f[2] : c === 'many' ? f[3] : f[0]);
+  }
+  return fmtUnit(n, key);
+}
+function rdShift(d, k){ return new Date(d.getTime() + k * RD_DAY); }
+function rdMonthYear(d){
+  const l = pageLangCode();
+  try { return new Intl.DateTimeFormat(l === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-latn' : l + '-u-ca-islamic-umalqura-nu-latn', {timeZone:'UTC', year:'numeric', month:'long'}).format(d); }
+  catch(_) { const h = toHijri(d); return h ? h.m + '/' + h.y : '—'; }
+}
+function rdAdj(id){ const v = $(id) ? parseInt($(id).value, 10) : 0; return v === 1 || v === -1 ? v : 0; }
+/* upcoming (or current) Ramadan, shifted by the local moon-sighting adjustment */
+function rdNext(adj){
+  if(!HJ_PARTS) return null;
+  const today = todayUTC(), h = toHijri(rdShift(today, -adj)); if(!h) return null;
+  const y = h.m <= 9 ? h.y : h.y + 1;
+  const s0 = fromHijri(y, 9, 1), e0 = fromHijri(y, 10, 1); if(!s0 || !e0) return null;
+  const start = rdShift(s0, adj), eid = rdShift(e0, adj);
+  return {y, start, eid, len: Math.round((e0 - s0) / RD_DAY), today, inRamadan: h.m === 9, day: h.m === 9 ? h.d : 0};
+}
+function rdLocalMidnight(d){ return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+function rdPad(n){ return (n < 10 ? '0' : '') + n; }
+function rdTick(){
+  if(!$('rdLeft')) return;
+  const r = rdNext(rdAdj('rdAdjust'));
+  if(!r){ setT('rdLeft', HJ_PARTS ? '—' : tr('hjNoSupport')); return; }
+  if(r.inRamadan){ setT('rdLeft', tr('rdNowDay').replace('{d}', r.day).replace('{n}', r.len)); return; }
+  let s = Math.max(0, Math.floor((rdLocalMidnight(r.start) - new Date()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  setT('rdLeft', rdUnit(d, 'rdD') + ' · ' + rdIso(rdPad(hh) + ':' + rdPad(mm) + ':' + rdPad(ss)));
+}
+/* 1) Ramadan countdown */
+function ramadanCalc(){
+  if(!$('rdAdjust')) return;
+  const r = rdNext(rdAdj('rdAdjust'));
+  if(!r){ ['rdStart','rdMonth','rdEid','rdEidLeft','rdLen','rdTen'].forEach(id => setT(id, '—')); rdTick(); return; }
+  setT('rdStart', fmtGreg(r.start));
+  setT('rdMonth', rdMonthYear(fromHijri(r.y, 9, 1)));
+  setT('rdEid', fmtGreg(r.eid));
+  setT('rdEidLeft', rdUnit(Math.round((r.eid - r.today) / RD_DAY), 'rdD'));
+  setT('rdLen', rdUnit(r.len, 'rdD'));
+  setT('rdTen', fmtGreg(rdShift(r.start, 19)));
+  rdTick();
+}
+/* 2) Ramadan and Eid dates for any Hijri year (Umm al-Qura calendar, no adjustment) */
+function ramadanYearCalc(){
+  if(!$('rdYear')) return;
+  const el = $('rdYear');
+  if(!el.dataset.init){ el.dataset.init = '1'; if(!el.value){ const r = rdNext(0); if(r) el.value = r.y; } }
+  const y = Math.round(get('rdYear'));
+  const s = HJ_PARTS && fromHijri(y, 9, 1), e = HJ_PARTS && fromHijri(y, 10, 1), a = HJ_PARTS && fromHijri(y, 12, 10);
+  const ok = !!(s && e);
+  setT('rdYStart', ok ? fmtGreg(s) : (HJ_PARTS ? tr('hjInvalid') : tr('hjNoSupport')));
+  setT('rdYEnd', ok ? fmtGreg(rdShift(e, -1)) : '—');
+  setT('rdYLen', ok ? rdUnit(Math.round((e - s) / RD_DAY), 'rdD') : '—');
+  setT('rdYEid', ok ? fmtGreg(e) : '—');
+  setT('rdYTen', ok ? fmtGreg(rdShift(s, 19)) : '—');
+  setT('rdYAdha', ok && a ? fmtGreg(a) : '—');
+}
+/* 3) Zakat al-Fitr: one saa' of staple food per person, or a cash amount per person */
+function zakatFitrCalc(){
+  if(!$('zfBasis')) return;
+  const b = $('zfBasis').value, n = get('zfPeople'), okN = n >= 1 && n <= 10000 && Math.round(n) === n;
+  const r = rdNext(0); setT('zfEid', r ? fmtGreg(r.eid) : '—');
+  if(b === 'cash'){
+    const per = get('zfCash'), ok = okN && !svEmpty('zfCash') && per > 0;
+    setT('zfTotal', ok ? money(n * per) : '—'); setT('zfPer', ok ? money(per) : '—'); setT('zfCost', '—');
+    return;
+  }
+  const kg = b === 'custom' ? get('zfKg') : ZF_KG[b], ok = okN && kg > 0 && kg <= 10;
+  const price = get('zfPrice'), hasP = !svEmpty('zfPrice') && price > 0;
+  setT('zfTotal', ok ? svFix(n * kg, 2) + ' ' + tr('zfKgU') : '—');
+  setT('zfPer', ok ? svFix(kg, 2) + ' ' + tr('zfKgU') : '—');
+  setT('zfCost', ok && hasP ? money(n * kg * price) : '—');
+}
+/* 4) Fidya for days that can never be made up: feed one poor person per day
+   (food: half a saa' ~ 1.5 kg per day per the Saudi Permanent Committee; or the cash amount set in your country) */
+function fidyaCalc(){
+  if(!$('fdDays')) return;
+  const d = get('fdDays'), per = get('fdAmount'), okD = d >= 1 && d <= 3000 && Math.round(d) === d;
+  setT('fdMeals', okD ? rdUnit(d, 'fdMeal') : '—');
+  setT('fdFood', okD ? svFix(d * 1.5, 2) + ' ' + tr('zfKgU') : '—');
+  setT('fdTotal', okD && !svEmpty('fdAmount') && per > 0 ? money(d * per) : '—');
+}
+if(typeof window !== 'undefined' && typeof setInterval === 'function') setInterval(() => { if(typeof document !== 'undefined' && document.getElementById('rdLeft') && !document.hidden) rdTick(); }, 1000);
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -2341,7 +2438,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc','ugGpaCalc','ugMarkCalc','ugTargetCalc'];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc','ugGpaCalc','ugMarkCalc','ugTargetCalc','ramadanCalc','ramadanYearCalc','zakatFitrCalc','fidyaCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');

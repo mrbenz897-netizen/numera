@@ -2739,5 +2739,9 @@ concretePageTitle:"Калькулятор бетона",
 plasterPageTitle:"Калькулятор штукатурки и плитки",
 surveyPageTitle:"Геодезический калькулятор",
 cutfillPageTitle:"Калькулятор земляных работ",
-gpaPageTitle:"Калькулятор GPA для вузов"
+gpaPageTitle:"Калькулятор GPA для вузов",
+zfPageTitle:"Калькулятор закят аль-фитр",
+fidyaTitle:"Калькулятор фидьи за пропущенный пост",
+rdPageTitle:"Сколько дней до Рамадана",
+rdDatesTitle:"Даты Рамадана и праздников по году хиджры"
 };

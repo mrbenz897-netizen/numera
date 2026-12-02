@@ -2365,5 +2365,9 @@ concretePageTitle:"Concrete Mix Calculator",
 plasterPageTitle:"Plaster & Tile Calculator",
 surveyPageTitle:"Surveying Calculator",
 cutfillPageTitle:"Cut & Fill Calculator",
-gpaPageTitle:"University GPA Calculator"
+gpaPageTitle:"University GPA Calculator",
+zfPageTitle:"Zakat al-Fitr Calculator",
+fidyaTitle:"Fidya Calculator (Missed Fasts)",
+rdPageTitle:"Ramadan Countdown",
+rdDatesTitle:"Ramadan & Eid Dates by Hijri Year"
 };
