@@ -2458,8 +2458,8 @@ function crHandle(btn){
   const map = {
     tg: u => 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(msg),
     li: u => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u),
-    fb: u => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u),
-    x: u => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(u),
+    fb: u => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '&hashtag=' + encodeURIComponent('#Calcrely'),
+    x: u => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(u) + '&hashtags=Calcrely',
     mail: u => 'mailto:?subject=' + encodeURIComponent(crTitle(calc) + ' — Calcrely') + '&body=' + encodeURIComponent(msg + '\n' + u)
   };
   if(map[k]){ const u = map[k](crShareUrl(calc, {tg: 'telegram', li: 'linkedin', fb: 'facebook', x: 'x', mail: 'email'}[k])); if(k === 'mail') location.href = u; else crOpen(u); crTrack('share_' + k, calc); pop.hidden = true; }
