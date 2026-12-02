@@ -2146,6 +2146,101 @@ function tileBoxCalc(){
   setT('tbCost', ok && box > 0 && price > 0 ? money(buy * price) : '—');
 }
 
+// ===== BATCH 22 (engineers: surveying tools + earthwork cut & fill) =====
+function svEmpty(id){ return !$(id) || $(id).value.trim() === ''; }
+function svFix(v, d){ return isFinite(v) ? landFmt(Math.round(v * Math.pow(10, d)) / Math.pow(10, d), d).replace(/^-0([.,]0+)?$/, '0$1') : '—'; }
+function svFixed(v, d){ return isFinite(v) ? v.toLocaleString(pageLangCode() === 'ar' ? 'en-US' : curLocale(), {minimumFractionDigits: d, maximumFractionDigits: d}) : '—'; }
+/* decimal degrees -> 36° 52′ 11.6″ (with carry) */
+function svDMS(deg, sd){
+  if(!isFinite(deg)) return '—';
+  const neg = deg < 0; let a = Math.abs(deg), d = Math.floor(a), m = Math.floor((a - d) * 60);
+  let s = Math.round(((a - d) * 60 - m) * 60 * Math.pow(10, sd)) / Math.pow(10, sd);
+  if(s >= 60){ s -= 60; m++; } if(m >= 60){ m -= 60; d++; }
+  return (neg ? '−' : '') + d + '° ' + String(m).padStart(2, '0') + '′ ' + (s < 10 ? '0' : '') + s.toFixed(sd) + '″';
+}
+function svAz(dE, dN){ let a = Math.atan2(dE, dN) * 180 / Math.PI; if(a < 0) a += 360; return a; }
+function svQuad(az, dE, dN){
+  if(!(dE !== 0 || dN !== 0)) return '—';
+  let ns = 'N', ew = 'E', q = az;
+  if(az <= 90){ q = az; } else if(az <= 180){ ns = 'S'; q = 180 - az; } else if(az <= 270){ ns = 'S'; ew = 'W'; q = az - 180; } else { ew = 'W'; q = 360 - az; }
+  return ns + ' ' + svDMS(q, 0) + ' ' + ew;
+}
+/* 1) inverse: distance and bearing between two points */
+function svInverseCalc(){
+  if(!$('svE1')) return;
+  const dE = get('svE2') - get('svE1'), dN = get('svN2') - get('svN1'), hd = Math.hypot(dE, dN), ok = hd > 0, az = svAz(dE, dN);
+  setT('svDist', ok ? svFixed(hd, 3) + ' m' : '—');
+  setT('svAzD', ok ? svDMS(az, 1) : '—');
+  setT('svAzDec', ok ? svFixed(az, 4) + '°' : '—');
+  setT('svQuad', ok ? svQuad(az, dE, dN) : '—');
+  setT('svDE', svFixed(dE, 3) + ' m'); setT('svDN', svFixed(dN, 3) + ' m');
+  const hasZ = !svEmpty('svZ1') && !svEmpty('svZ2'), dz = get('svZ2') - get('svZ1');
+  setT('svSD', ok && hasZ ? svFixed(Math.hypot(hd, dz), 3) + ' m' : '—');
+  setT('svGrade', ok && hasZ ? svFixed(dz / hd * 100, 2) + ' % · ' + svDMS(Math.atan2(dz, hd) * 180 / Math.PI, 0) : '—');
+}
+/* 2) forward: coordinates of a new point from bearing and distance */
+function svPolarCalc(){
+  if(!$('svPE')) return;
+  const az = get('svPd') + get('svPm') / 60 + get('svPs') / 3600, dist = get('svPdist'), r = az * Math.PI / 180;
+  const ok = dist > 0 && az >= 0 && az <= 360, dE = dist * Math.sin(r), dN = dist * Math.cos(r);
+  setT('svPE2', ok ? svFixed(get('svPE') + dE, 3) : '—'); setT('svPN2', ok ? svFixed(get('svPN') + dN, 3) : '—');
+  setT('svPdE', ok ? svFixed(dE, 3) + ' m' : '—'); setT('svPdN', ok ? svFixed(dN, 3) + ' m' : '—');
+  setT('svPaz', ok ? svDMS(az, 1) + ' = ' + svFixed(az, 4) + '°' : '—');
+}
+/* 3) angle conversion: decimal degrees <-> DMS, radians, gon */
+function svAngleCalc(){
+  if(!$('svAm')) return;
+  const dms = $('svAm').value === 'dms';
+  const a = dms ? get('svAd') + get('svAmn') / 60 + get('svAs') / 3600 : get('svAdec'), ok = isFinite(a);
+  setT('svAdms', ok ? svDMS(a, 2) : '—'); setT('svAdeg', ok ? svFixed(a, 6) + '°' : '—');
+  setT('svArad', ok ? svFixed(a * Math.PI / 180, 6) + ' rad' : '—'); setT('svAgon', ok ? svFixed(a * 400 / 360, 4) + ' gon' : '—');
+}
+/* 4) slope / grade between two levels + level of an intermediate point */
+function svGradeCalc(){
+  if(!$('svL1')) return;
+  const l1 = get('svL1'), l2 = get('svL2'), d = get('svLd'), dh = l2 - l1, ok = d > 0, g = dh / d;
+  setT('svGp', ok ? svFixed(g * 100, 2) + ' %' : '—');
+  setT('svGdh', svFixed(dh, 3) + ' m');
+  setT('svGr', ok && dh !== 0 ? '1 : ' + svFix(Math.abs(d / dh), 1) : '—');
+  setT('svGa', ok ? svFixed(Math.atan(g) * 180 / Math.PI, 3) + '° · ' + svDMS(Math.atan(g) * 180 / Math.PI, 0) : '—');
+  setT('svGm', ok ? svFixed(g * 1000, 1) + ' ‰' : '—');
+  setT('svGx', ok && !svEmpty('svLx') ? svFixed(l1 + g * get('svLx'), 3) + ' m' : '—');
+}
+/* 5) cut & fill from spot levels (each level represents an equal share of the area) */
+function cfTr(v, truck){ return truck > 0 && v > 0 ? btWhole(v / truck) + ' ' + tr('btTrucks') : '—'; }
+function cutFillCalc(){
+  if(!$('cfL')) return;
+  const area = get('cfL') * get('cfW'), dz = get('cfD'), hs = [];
+  for(let i = 1; i <= 9; i++){ if(!svEmpty('cfH' + i)){ const v = parseFloat($('cfH' + i).value); if(isFinite(v)) hs.push(v); } }
+  const ok = area > 0 && hs.length > 0 && !svEmpty('cfD'), share = ok ? area / hs.length : 0;
+  const cut = hs.reduce((s, h) => s + Math.max(0, h - dz), 0) * share, fill = hs.reduce((s, h) => s + Math.max(0, dz - h), 0) * share;
+  const cl = cut * (1 + Math.max(0, get('cfSwell')) / 100), fl = fill * (1 + Math.max(0, get('cfComp')) / 100), bal = cl - fl, truck = get('cfTruck');
+  setT('cfCut', ok ? svFixed(cut, 2) + ' m³' : '—'); setT('cfFill', ok ? svFixed(fill, 2) + ' m³' : '—');
+  setT('cfCutL', ok ? svFixed(cl, 2) + ' m³' : '—'); setT('cfFillL', ok ? svFixed(fl, 2) + ' m³' : '—');
+  setT('cfBal', ok ? (Math.abs(bal) < 0.005 ? tr('cfEven') : (bal > 0 ? tr('cfSurplus') : tr('cfShort')) + ' \u2066' + svFixed(Math.abs(bal), 2) + ' m³\u2069') : '—');
+  setT('cfTrucks', ok ? cfTr(Math.abs(bal), truck) : '—');
+  setT('cfAvg', ok ? '\u2066' + svFixed(hs.reduce((s, h) => s + h, 0) / hs.length, 3) + ' m\u2069 · ' + hs.length + ' ' + tr('cfPts') : '—');
+  setT('cfArea', ok ? svFixed(area, 2) + ' m²' : '—');
+}
+/* 6) trench: trapezoidal section, side slope s (horizontal per 1 vertical) on each side */
+function trenchCalc(){
+  if(!$('ctL')) return;
+  const L = get('ctL'), W = get('ctW'), D = get('ctD'), s = Math.max(0, get('ctS')), n = Math.max(0, get('ctN'));
+  const ok = L > 0 && W > 0 && D > 0 && n > 0, v = ok ? L * (W + s * D) * D * n : NaN, loose = v * (1 + Math.max(0, get('ctSwell')) / 100);
+  setT('ctVol', ok ? svFixed(v, 2) + ' m³' : '—'); setT('ctTop', ok ? svFixed(W + 2 * s * D, 2) + ' m' : '—');
+  setT('ctLoose', ok ? svFixed(loose, 2) + ' m³' : '—'); setT('ctTrucks', ok ? cfTr(loose, get('ctTruck')) : '—');
+}
+/* 7) excavation pit with sloped sides: prismoidal formula V = d/6 (A_bottom + 4 A_mid + A_top) */
+function pitCalc(){
+  if(!$('cpL')) return;
+  const L = get('cpL'), W = get('cpW'), d = get('cpD'), s = Math.max(0, get('cpS')), ok = L > 0 && W > 0 && d > 0;
+  const Lt = L + 2 * s * d, Wt = W + 2 * s * d, v = ok ? d / 6 * (L * W + 4 * (L + s * d) * (W + s * d) + Lt * Wt) : NaN;
+  const loose = v * (1 + Math.max(0, get('cpSwell')) / 100);
+  setT('cpVol', ok ? svFixed(v, 2) + ' m³' : '—'); setT('cpTop', ok ? svFixed(Lt, 2) + ' × ' + svFixed(Wt, 2) + ' m' : '—');
+  setT('cpTopA', ok ? svFixed(Lt * Wt, 2) + ' m²' : '—');
+  setT('cpLoose', ok ? svFixed(loose, 2) + ' m³' : '—'); setT('cpTrucks', ok ? cfTr(loose, get('cpTruck')) : '—');
+}
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -2165,7 +2260,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc'];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');

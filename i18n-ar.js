@@ -2362,5 +2362,7 @@ landPageTitle:"حساب مساحة الأرض",
 rebarPageTitle:"حساب وزن الحديد",
 brickPageTitle:"حساب كمية الطوب والبلوك",
 concretePageTitle:"حساب كميات الخرسانة",
-plasterPageTitle:"حساب المحارة والسيراميك"
+plasterPageTitle:"حساب المحارة والسيراميك",
+surveyPageTitle:"حاسبة المساحين والانحراف",
+cutfillPageTitle:"حساب الحفر والردم"
 };

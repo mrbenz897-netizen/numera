@@ -2736,5 +2736,7 @@ landPageTitle:"Calculadora de área de terreno",
 rebarPageTitle:"Peso do vergalhão",
 brickPageTitle:"Calculadora de tijolos e blocos",
 concretePageTitle:"Calculadora de concreto (traço)",
-plasterPageTitle:"Calculadora de reboco e piso"
+plasterPageTitle:"Calculadora de reboco e piso",
+surveyPageTitle:"Calculadora de topografia",
+cutfillPageTitle:"Calculadora de corte e aterro"
 };

@@ -2362,5 +2362,7 @@ landPageTitle:"Land Area Calculator",
 rebarPageTitle:"Rebar Weight Calculator",
 brickPageTitle:"Brick & Block Calculator",
 concretePageTitle:"Concrete Mix Calculator",
-plasterPageTitle:"Plaster & Tile Calculator"
+plasterPageTitle:"Plaster & Tile Calculator",
+surveyPageTitle:"Surveying Calculator",
+cutfillPageTitle:"Cut & Fill Calculator"
 };

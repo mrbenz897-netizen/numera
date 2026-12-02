@@ -2362,5 +2362,7 @@ landPageTitle:"Calcul de surface de terrain",
 rebarPageTitle:"Poids des aciers HA",
 brickPageTitle:"Calcul briques et parpaings",
 concretePageTitle:"Calcul dosage béton",
-plasterPageTitle:"Calcul enduit et carrelage"
+plasterPageTitle:"Calcul enduit et carrelage",
+surveyPageTitle:"Calculatrice de topographie",
+cutfillPageTitle:"Calcul déblais remblais"
 };

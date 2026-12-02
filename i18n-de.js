@@ -2362,5 +2362,7 @@ landPageTitle:"Grundstücksfläche berechnen",
 rebarPageTitle:"Bewehrungsstahl-Gewicht berechnen",
 brickPageTitle:"Steinrechner (Ziegel & Mörtel)",
 concretePageTitle:"Betonrechner (Zement, Sand, Kies)",
-plasterPageTitle:"Putz- und Fliesenrechner"
+plasterPageTitle:"Putz- und Fliesenrechner",
+surveyPageTitle:"Vermessungsrechner",
+cutfillPageTitle:"Erdmassenrechner (Abtrag & Auftrag)"
 };

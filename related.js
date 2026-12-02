@@ -36,9 +36,11 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
-    'land-area-calculator.html': ['rebar-weight-calculator.html#rebar', 'concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
+    'land-area-calculator.html': ['surveying-calculator.html#sv-inverse', 'rebar-weight-calculator.html#rebar', 'concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
     'rebar-weight-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
-    'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
+    'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar', 'surveying-calculator.html#sv-inverse', 'cut-fill-calculator.html#cut-fill'],
+    'surveying-calculator.html': ['land-area-calculator.html#land-coords', 'cut-fill-calculator.html#cut-fill', 'math-calculators.html#pyth', 'construction-calculators.html#area'],
+    'cut-fill-calculator.html': ['surveying-calculator.html#sv-inverse', 'land-area-calculator.html#land-coords', 'concrete-mix-calculator.html#concrete-mix', 'construction-calculators.html#volume'],
     'brick-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'plaster-tile-calculator.html#plaster', 'rebar-weight-calculator.html#rebar', 'construction-calculators.html#area'],
     'concrete-mix-calculator.html': ['rebar-weight-calculator.html#rebar', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'construction-calculators.html#volume'],
     'plaster-tile-calculator.html': ['brick-calculator.html#bricks', 'concrete-mix-calculator.html#concrete-mix', 'construction-calculators.html#paint', 'construction-calculators.html#area'],

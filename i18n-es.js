@@ -2736,5 +2736,7 @@ landPageTitle:"Calculadora de área de terreno",
 rebarPageTitle:"Peso de varilla corrugada",
 brickPageTitle:"Calculadora de ladrillos y bloques",
 concretePageTitle:"Calculadora de concreto",
-plasterPageTitle:"Calculadora de revoque y cerámica"
+plasterPageTitle:"Calculadora de revoque y cerámica",
+surveyPageTitle:"Calculadora topográfica",
+cutfillPageTitle:"Calculadora de corte y relleno"
 };
