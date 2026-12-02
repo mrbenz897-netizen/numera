@@ -2359,5 +2359,8 @@ termsEmb:"Sie dürfen jede Calcrely-Seite frei teilen und verlinken, auch Ergebn
 privEmbT:"6. Geteilte Links und eingebettete Rechner",
 privEmb:"Wenn Sie eine Teilen-Schaltfläche drücken, enthält der erzeugte Link die Werte, die Sie in diesen Rechner eingegeben haben, damit der Empfänger dasselbe Ergebnis sieht. Der Link wird in Ihrem Browser erstellt — wir speichern weder ihn noch Ihre Werte auf einem Server —, aber jeder, der den Link erhält, kann diese Werte sehen. Teilen Sie daher keine personenbezogenen Daten. Geteilte Links enthalten Kampagnen-Parameter (utm), mit denen wir Teilungen in Google Analytics anonym zählen. Auf anderen Websites eingebettete Rechner werden von calcrely.com geladen und unterliegen dieser Datenschutzerklärung; die einbettende Website hat eine eigene Datenschutzerklärung. Der Papierstreifen des Tischrechners wird nur in Ihrem Browser (lokaler Speicher) auf Ihrem Gerät gespeichert. Die Werte stehen hinter dem #-Zeichen des Links; diesen Teil senden Browser weder an Server noch an Google Analytics.",
 landPageTitle:"Grundstücksfläche berechnen",
-rebarPageTitle:"Bewehrungsstahl-Gewicht berechnen"
+rebarPageTitle:"Bewehrungsstahl-Gewicht berechnen",
+brickPageTitle:"Steinrechner (Ziegel & Mörtel)",
+concretePageTitle:"Betonrechner (Zement, Sand, Kies)",
+plasterPageTitle:"Putz- und Fliesenrechner"
 };

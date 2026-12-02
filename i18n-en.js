@@ -2359,5 +2359,8 @@ termsEmb:"You may freely share and link to any Calcrely page, including result l
 privEmbT:"6. Shared Links and Embedded Calculators",
 privEmb:"When you press a Share button, the link that is created contains the values you entered in that calculator so the recipient sees the same result. The link is built in your browser — we do not save it or your values on any server — but anyone who receives the link can see those values, so do not share personal data. Share links include campaign tags (utm) that let us count shares anonymously in Google Analytics. Calculators embedded on other websites load from calcrely.com and follow this privacy policy; the hosting website has its own privacy policy. The accounting calculator tape is stored only in your browser (local storage) on your device. The values are placed after the # sign of the link, a part that browsers never send to servers or to Google Analytics.",
 landPageTitle:"Land Area Calculator",
-rebarPageTitle:"Rebar Weight Calculator"
+rebarPageTitle:"Rebar Weight Calculator",
+brickPageTitle:"Brick & Block Calculator",
+concretePageTitle:"Concrete Mix Calculator",
+plasterPageTitle:"Plaster & Tile Calculator"
 };

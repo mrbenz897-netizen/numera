@@ -2068,6 +2068,84 @@ function rebarCalc(){
   setT('rbCost', ok && price > 0 ? money(total / 1000 * price) : '—');
 }
 
+// ===== BATCH 21 (engineers: bricks/blocks, concrete mix, plaster, tiles) =====
+const BK_PRESET = {eg: [25, 12, 6], blk20: [40, 20, 20], blk15: [40, 20, 15], blk10: [40, 20, 10], nf: [24, 11.5, 7.1], us: [19.4, 9.2, 5.7]};
+function btWhole(v){ return isFinite(v) && v > 0 ? Math.ceil(v - 1e-9) : 0; }
+document.addEventListener('change', e => {
+  if(!e.target || e.target.id !== 'bkPreset') return;
+  const p = BK_PRESET[e.target.value]; if(!p) return;
+  ['bkL', 'bkW', 'bkH'].forEach((id, i) => { if($(id)) $(id).value = p[i]; });
+});
+document.addEventListener('input', e => {
+  if(!e.target || !['bkL', 'bkW', 'bkH'].includes(e.target.id) || !$('bkPreset')) return;
+  const p = BK_PRESET[$('bkPreset').value];
+  if(p && ['bkL', 'bkW', 'bkH'].some((id, i) => get(id) !== p[i])) $('bkPreset').value = 'custom';
+});
+/* mortar: dry volume = wet × 1.33 (bulking of sand + losses), cement 1440 kg/m³, mix 1 : r */
+function btMortar(dry, r){ return {kg: dry / (1 + r) * 1440, sand: dry * r / (1 + r)}; }
+function brickCalc(){
+  if(!$('bkL')) return;
+  const L = get('bkL') / 100, W = get('bkW') / 100, H = get('bkH') / 100, j = Math.max(0, get('bkJoint')) / 1000;
+  const one = $('bkThick') && $('bkThick').value === 'one';
+  const area = get('bkLen') * get('bkHt') - get('bkOpen');
+  const ok = L > 0 && W > 0 && H > 0 && area > 0;
+  const per = ok ? 1 / ((L + j) * (H + j)) * (one ? (L + j) / (W + j) : 1) : NaN;
+  const n = area * per, waste = Math.max(0, get('bkWaste')) / 100, total = btWhole(n * (1 + waste));
+  const wet = ok ? Math.max(0, area * (one ? L : W) - n * L * W * H) : NaN;
+  const r = parseFloat($('bkMix').value) || 4, m = btMortar(wet * 1.33, r), price = get('bkPrice');
+  setT('bkCount', ok ? landFmt(total, 0) + ' ' + tr('btBricks') : '—');
+  setT('bkPerM2', ok ? landFmt(per, 1) + ' ' + tr('btPerM2') : '—');
+  setT('bkArea', ok ? landFmt(area, 2) + ' m²' : '—');
+  setT('bkMortar', ok ? landFmt(wet, 3) + ' m³' : '—');
+  setT('bkCement', ok ? landFmt(m.kg, 0) + ' ' + tr('btKg') + ' · ' + btWhole(m.kg / 50) + ' ' + tr('btBags50') : '—');
+  setT('bkSand', ok ? landFmt(m.sand, 2) + ' m³' : '—');
+  setT('bkCost', ok && price > 0 ? money(total / 1000 * price) : '—');
+}
+/* concrete: kg-based mixes use 0.4 m³ sand + 0.8 m³ gravel per m³; nominal 1:s:2s mixes use dry factor 1.54 */
+function concreteMixCalc(){
+  if(!$('cmMix')) return;
+  const round = $('cmShape') && $('cmShape').value === 'round';
+  const one = round ? Math.PI / 4 * Math.pow(get('cmD'), 2) * get('cmH') : get('cmL') * get('cmW') * get('cmT');
+  const vol = one * Math.max(0, get('cmCount')) * (1 + Math.max(0, get('cmWaste')) / 100);
+  const v = $('cmMix').value; let c, s, g;
+  if(['350', '300', '250'].includes(v)){ c = parseFloat(v); s = 0.4; g = 0.8; }
+  else { const k = parseFloat(v) || 2, sum = 1 + 3 * k; c = 1.54 / sum * 1440; s = 1.54 * k / sum; g = 1.54 * 2 * k / sum; }
+  const ok = vol > 0, bag = get('cmBag'), kg = c * vol, bags = bag > 0 ? btWhole(kg / bag) : NaN, price = get('cmPrice');
+  setT('cmVol', ok ? landFmt(vol, 3) + ' m³' : '—');
+  setT('cmCement', ok ? landFmt(kg, 0) + ' ' + tr('btKg') : '—');
+  setT('cmBags', ok && bag > 0 ? landFmt(bags, 0) + ' ' + tr('btBags') + ' (' + landFmt(bag, 1) + ' ' + tr('btKg') + ')' : '—');
+  setT('cmSand', ok ? landFmt(s * vol, 2) + ' m³' : '—');
+  setT('cmGravel', ok ? landFmt(g * vol, 2) + ' m³' : '—');
+  setT('cmWater', ok ? landFmt(kg * 0.5, 0) + ' ' + tr('btLiters') : '—');
+  setT('cmCost', ok && bag > 0 && price > 0 ? money(bags * price) : '—');
+}
+/* plaster: wet volume = area × thickness; dry = wet × 1.27 × (1 + waste) */
+function plasterCalc(){
+  if(!$('plArea')) return;
+  const net = get('plArea') - get('plOpen'), ok = net > 0 && get('plThick') > 0;
+  const wet = ok ? net * get('plThick') / 1000 : NaN, r = parseFloat($('plMix').value) || 4;
+  const m = btMortar(wet * 1.27 * (1 + Math.max(0, get('plWaste')) / 100), r), bags = btWhole(m.kg / 50), price = get('plPrice');
+  setT('plBags', ok ? landFmt(bags, 0) + ' ' + tr('btBags50') : '—');
+  setT('plCement', ok ? landFmt(m.kg, 0) + ' ' + tr('btKg') : '—');
+  setT('plSand', ok ? landFmt(m.sand, 2) + ' m³' : '—');
+  setT('plWet', ok ? landFmt(wet, 3) + ' m³' : '—');
+  setT('plNet', ok ? landFmt(net, 2) + ' m²' : '—');
+  setT('plCost', ok && price > 0 ? money(bags * price) : '—');
+}
+/* tiles: count = area ÷ tile area × (1 + waste), rounded up; boxes rounded up */
+function tileBoxCalc(){
+  if(!$('tbTL')) return;
+  const area = get('tbLen') * get('tbWid'), ta = get('tbTL') * get('tbTW') / 10000, box = Math.floor(get('tbBox'));
+  const ok = area > 0 && ta > 0, cnt = ok ? btWhole(area / ta * (1 + Math.max(0, get('tbWaste')) / 100)) : 0;
+  const boxes = ok && box > 0 ? btWhole(cnt / box) : NaN, buy = boxes * box * ta, adh = area * Math.max(0, get('tbAdh')), price = get('tbPrice');
+  setT('tbCount', ok ? landFmt(cnt, 0) + ' ' + tr('btTiles') : '—');
+  setT('tbBoxes', ok && box > 0 ? landFmt(boxes, 0) + ' ' + tr('btBoxes') : '—');
+  setT('tbBuy', ok && box > 0 ? landFmt(buy, 2) + ' m²' : '—');
+  setT('tbArea', ok ? landFmt(area, 2) + ' m²' : '—');
+  setT('tbAdhKg', ok && adh > 0 ? landFmt(adh, 0) + ' ' + tr('btKg') + ' · ' + btWhole(adh / 25) + ' ' + tr('btBags25') : '—');
+  setT('tbCost', ok && box > 0 && price > 0 ? money(buy * price) : '—');
+}
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -2087,7 +2165,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc'];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');

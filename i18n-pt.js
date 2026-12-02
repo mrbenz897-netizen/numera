@@ -2733,5 +2733,8 @@ termsEmb:"Você pode compartilhar e criar links para qualquer página do Calcrel
 privEmbT:"6. Links compartilhados e calculadoras incorporadas",
 privEmb:"Ao tocar num botão Compartilhar, o link criado contém os valores que você digitou naquela calculadora, para que o destinatário veja o mesmo resultado. O link é gerado no seu navegador — não o guardamos, nem os seus valores, em nenhum servidor —, mas qualquer pessoa que receber o link pode ver esses valores, por isso não compartilhe dados pessoais. Os links compartilhados incluem parâmetros de campanha (utm) que nos permitem contar compartilhamentos de forma anônima no Google Analytics. Calculadoras incorporadas em outros sites são carregadas de calcrely.com e seguem esta política; o site que as incorpora tem a sua própria política de privacidade. A fita da calculadora contábil fica guardada apenas no seu navegador (armazenamento local) no seu dispositivo. Os valores ficam depois do sinal # do link, uma parte que os navegadores nunca enviam aos servidores nem ao Google Analytics.",
 landPageTitle:"Calculadora de área de terreno",
-rebarPageTitle:"Peso do vergalhão"
+rebarPageTitle:"Peso do vergalhão",
+brickPageTitle:"Calculadora de tijolos e blocos",
+concretePageTitle:"Calculadora de concreto (traço)",
+plasterPageTitle:"Calculadora de reboco e piso"
 };

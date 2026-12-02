@@ -2733,5 +2733,8 @@ termsEmb:"您可以自由分享和链接 Calcrely 的任何页面，包括通过
 privEmbT:"6. 分享链接与嵌入的计算器",
 privEmb:"当您点击分享按钮时，生成的链接会包含您在该计算器中输入的数值，以便接收者看到相同的结果。链接在您的浏览器中生成，我们不会在任何服务器上保存该链接或您的数值；但收到链接的任何人都能看到这些数值，因此请勿分享个人数据。分享链接带有活动参数（utm），用于在 Google Analytics 中匿名统计分享次数。嵌入在其他网站上的计算器从 calcrely.com 加载，适用本隐私政策；嵌入方网站另有其自己的隐私政策。会计计算器的纸带仅保存在您设备上的浏览器中（本地存储）。 这些数值位于链接中 # 号之后，浏览器从不会把这一部分发送给服务器或 Google Analytics。",
 landPageTitle:"土地面积计算器",
-rebarPageTitle:"钢筋重量计算器"
+rebarPageTitle:"钢筋重量计算器",
+brickPageTitle:"砖块与砌块计算器",
+concretePageTitle:"混凝土配合比计算器",
+plasterPageTitle:"抹灰与瓷砖计算器"
 };

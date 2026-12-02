@@ -36,9 +36,12 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
-    'land-area-calculator.html': ['rebar-weight-calculator.html#rebar', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
-    'rebar-weight-calculator.html': ['construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
-    'construction-calculators.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
+    'land-area-calculator.html': ['rebar-weight-calculator.html#rebar', 'concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
+    'rebar-weight-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
+    'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
+    'brick-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'plaster-tile-calculator.html#plaster', 'rebar-weight-calculator.html#rebar', 'construction-calculators.html#area'],
+    'concrete-mix-calculator.html': ['rebar-weight-calculator.html#rebar', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'construction-calculators.html#volume'],
+    'plaster-tile-calculator.html': ['brick-calculator.html#bricks', 'concrete-mix-calculator.html#concrete-mix', 'construction-calculators.html#paint', 'construction-calculators.html#area'],
     'article-construction-guide.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
     'converters.html': ['land-area-calculator.html#land-coords'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],

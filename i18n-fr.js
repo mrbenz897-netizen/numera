@@ -2359,5 +2359,8 @@ termsEmb:"Vous pouvez partager librement toute page de Calcrely et y faire un li
 privEmbT:"6. Liens partagés et calculateurs intégrés",
 privEmb:"Lorsque vous appuyez sur un bouton Partager, le lien créé contient les valeurs saisies dans ce calculateur afin que le destinataire voie le même résultat. Le lien est généré dans votre navigateur — nous ne l’enregistrons pas, ni vos valeurs, sur un serveur — mais toute personne qui reçoit le lien peut voir ces valeurs : ne partagez donc pas de données personnelles. Les liens partagés contiennent des balises de campagne (utm) qui nous permettent de compter les partages de façon anonyme dans Google Analytics. Les calculateurs intégrés sur d’autres sites sont chargés depuis calcrely.com et relèvent de la présente politique ; le site hôte a sa propre politique de confidentialité. Le ruban de la calculatrice comptable est stocké uniquement dans votre navigateur (stockage local) sur votre appareil. Les valeurs sont placées après le signe # du lien, une partie que les navigateurs n’envoient jamais aux serveurs ni à Google Analytics.",
 landPageTitle:"Calcul de surface de terrain",
-rebarPageTitle:"Poids des aciers HA"
+rebarPageTitle:"Poids des aciers HA",
+brickPageTitle:"Calcul briques et parpaings",
+concretePageTitle:"Calcul dosage béton",
+plasterPageTitle:"Calcul enduit et carrelage"
 };

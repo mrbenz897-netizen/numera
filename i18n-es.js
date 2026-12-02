@@ -2733,5 +2733,8 @@ termsEmb:"Puedes compartir y enlazar libremente cualquier página de Calcrely, i
 privEmbT:"6. Enlaces compartidos y calculadoras insertadas",
 privEmb:"Al pulsar un botón Compartir, el enlace creado contiene los valores que introdujiste en esa calculadora para que el destinatario vea el mismo resultado. El enlace se genera en tu navegador — no lo guardamos, ni tus valores, en ningún servidor —, pero cualquiera que reciba el enlace puede ver esos valores, así que no compartas datos personales. Los enlaces compartidos incluyen etiquetas de campaña (utm) que nos permiten contar las veces que se comparte de forma anónima en Google Analytics. Las calculadoras insertadas en otros sitios se cargan desde calcrely.com y se rigen por esta política; el sitio que las inserta tiene su propia política de privacidad. El rollo de la calculadora contable se guarda solo en tu navegador (almacenamiento local) en tu dispositivo. Los valores van después del signo # del enlace, una parte que los navegadores nunca envían a los servidores ni a Google Analytics.",
 landPageTitle:"Calculadora de área de terreno",
-rebarPageTitle:"Peso de varilla corrugada"
+rebarPageTitle:"Peso de varilla corrugada",
+brickPageTitle:"Calculadora de ladrillos y bloques",
+concretePageTitle:"Calculadora de concreto",
+plasterPageTitle:"Calculadora de revoque y cerámica"
 };
