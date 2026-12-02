@@ -1622,6 +1622,194 @@ function weightedCalc(){
   setT('wpWarn', '');
 }
 // ===== BATCH 16 END =====
+// ===== BATCH 17 (top-5 standalone pages: calories, BMI, percentage, scientific, age) =====
+/* show/hide fields marked data-unit="<selectId>:<value>" */
+function spUnitFields(selId){
+  const sel = $(selId); if(!sel) return 'metric';
+  document.querySelectorAll('[data-unit^="' + selId + ':"]').forEach(el => { el.hidden = el.dataset.unit.split(':')[1] !== sel.value; });
+  return sel.value;
+}
+/* height in cm and weight in kg from metric or imperial (ft + in, lb) inputs */
+function spBody(p){
+  const u = spUnitFields(p + 'Unit');
+  if(u === 'imperial') return { u, cm: (get(p + 'Ft') * 12 + get(p + 'In')) * 2.54, kg: get(p + 'Lb') * 0.45359237 };
+  return { u, cm: get(p + 'Cm'), kg: get(p + 'Kg') };
+}
+/* Calorie calculator (Mifflin-St Jeor BMR x activity factor) */
+function calPageCalc(){
+  if(!$('clAge')) return;
+  const b = spBody('cl'), age = get('clAge'), male = $('clSex').value === 'm', act = parseFloat($('clAct').value) || 1.2;
+  const ids = ['clBmr','clKeep','clMild','clLose','clGain'];
+  const note = $('clNote');
+  if(!(b.cm > 50 && b.cm < 260 && b.kg > 20 && b.kg < 400 && age >= 15 && age <= 100)){ ids.forEach(id => setT(id, '—')); if(note) note.hidden = true; return; }
+  const bmr = 10 * b.kg + 6.25 * b.cm - 5 * age + (male ? 5 : -161);
+  const keep = bmr * act, floor = male ? 1500 : 1200;
+  const k = v => Math.round(v).toLocaleString(curLocale()) + ' kcal';
+  setT('clBmr', k(bmr)); setT('clKeep', k(keep)); setT('clMild', k(keep - 250)); setT('clLose', k(keep - 500)); setT('clGain', k(keep + 300));
+  if(note) note.hidden = keep - 500 >= floor;
+}
+/* BMI calculator with WHO category, healthy weight range and BMI Prime */
+function bmiPageCalc(){
+  if(!$('bpBmi')) return;
+  const b = spBody('bp');
+  const ids = ['bpBmi','bpCat','bpRange','bpPrime','bpDiff'];
+  const mk = $('bpMark');
+  if(!(b.cm > 50 && b.cm < 260 && b.kg > 2 && b.kg < 500)){ ids.forEach(id => setT(id, '—')); if(mk) mk.style.left = '0%'; return; }
+  const m = b.cm / 100, bmi = b.kg / (m * m);
+  const cat = bmi < 18.5 ? 'bpUnder' : bmi < 25 ? 'bpNormal' : bmi < 30 ? 'bpOver' : bmi < 35 ? 'bpOb1' : bmi < 40 ? 'bpOb2' : 'bpOb3';
+  const lo = 18.5 * m * m, hi = 24.9 * m * m;
+  const w = kg => b.u === 'imperial' ? num(kg / 0.45359237, 1) + ' lb' : num(kg, 1) + ' kg';
+  setT('bpBmi', num(bmi, 1)); setT('bpCat', tr(cat)); setT('bpPrime', num(bmi / 25, 2));
+  setT('bpRange', w(lo) + ' – ' + w(hi));
+  ['bpRange','bpDiff'].forEach(id => { const el = $(id); if(el) el.dir = 'auto'; });
+  setT('bpDiff', b.kg < lo ? '+' + w(lo - b.kg) : b.kg > hi ? '−' + w(b.kg - hi) : tr('bpInRange'));
+  const c = $('bpCat'); if(c) c.style.color = cat === 'bpNormal' ? 'var(--ok)' : cat === 'bpUnder' || cat === 'bpOver' ? '#d97706' : 'var(--bad)';
+  if(mk){ const pos = Math.max(0, Math.min(100, (bmi - 15) / 25 * 100)); mk.style.left = pos + '%'; }
+}
+/* Percentage calculator: 4 everyday questions */
+function pctPageCalc(){
+  if(!$('pq1r')) return;
+  const n = (v, d) => isFinite(v) ? num(v, d === undefined ? 2 : d).replace(/([.,]\d*?)0+$/, '$1').replace(/[.,]$/, '') : '—';
+  const a1 = get('pq1a'), b1 = get('pq1b'); setT('pq1r', n(a1 * b1 / 100, 4));
+  const a2 = get('pq2a'), b2 = get('pq2b'); setT('pq2r', b2 ? n(a2 / b2 * 100, 4) + '%' : '—');
+  const a3 = get('pq3a'), b3 = get('pq3b');
+  if(a3){ const ch = (b3 - a3) / Math.abs(a3) * 100; setT('pq3r', (ch > 0 ? '+' : ch < 0 ? '−' : '') + n(Math.abs(ch), 4) + '%'); setT('pq3d', (b3 - a3 > 0 ? '+' : b3 - a3 < 0 ? '−' : '') + n(Math.abs(b3 - a3), 4)); }
+  else { setT('pq3r', '—'); setT('pq3d', '—'); }
+  const a4 = get('pq4a'), b4 = get('pq4b'); setT('pq4up', n(a4 * (1 + b4 / 100), 4)); setT('pq4dn', n(a4 * (1 - b4 / 100), 4));
+  const a5 = get('pq5a'), b5 = get('pq5b'); setT('pq5r', b5 ? n(a5 / b5 * 100, 4) : '—');
+}
+/* Age calculator */
+function agePageCalc(){
+  if(!$('agBirth')) return;
+  const to = $('agTo');
+  if(to && !to.value){ const t = new Date(); to.value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+  const a = parseDateInput('agBirth'), b = parseDateInput('agTo');
+  const ids = ['agYmd','agMonths','agWeeks','agDays','agHours','agNext','agWeekday'];
+  if(!a || !b || b < a){ ids.forEach(id => setT(id, '—')); return; }
+  const r = ymdDiff(a, b), days = Math.round((b - a) / 864e5);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : curLocale();
+  setT('agYmd', fmtYMD(r));
+  setT('agMonths', (r.y * 12 + r.m).toLocaleString(curLocale()));
+  setT('agWeeks', fmtUnit(Math.floor(days / 7), 'agW') + ' · ' + fmtUnit(days % 7, 'eosD'));
+  setT('agDays', days.toLocaleString(curLocale()));
+  setT('agHours', (days * 24).toLocaleString(curLocale()));
+  let nx = new Date(Date.UTC(b.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate(), 12));
+  if(nx.getUTCMonth() !== a.getUTCMonth()) nx = new Date(Date.UTC(b.getUTCFullYear(), 2, 1, 12));      /* 29 Feb -> 1 Mar */
+  if(nx < b) { nx = new Date(Date.UTC(b.getUTCFullYear() + 1, a.getUTCMonth(), a.getUTCDate(), 12)); if(nx.getUTCMonth() !== a.getUTCMonth()) nx = new Date(Date.UTC(b.getUTCFullYear() + 1, 2, 1, 12)); }
+  const left = Math.round((nx - b) / 864e5);
+  setT('agNext', left === 0 ? tr('agToday') : fmtUnit(left, 'eosD') + ' · ' + nx.toLocaleDateString(loc, {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'}));
+  setT('agWeekday', a.toLocaleDateString(loc, {timeZone:'UTC', weekday:'long'}));
+}
+/* Scientific calculator: safe recursive-descent parser (no eval) */
+const SC = { ans: 0, deg: true, hist: [] };
+function scEval(src){
+  const s = String(src).replace(/\s+/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+  let i = 0;
+  const toR = x => SC.deg ? x * Math.PI / 180 : x, frR = x => SC.deg ? x * 180 / Math.PI : x;
+  const fact = n => { if(n < 0 || n !== Math.floor(n) || n > 170) return NaN; let r = 1; for(let k = 2; k <= n; k++) r *= k; return r; };
+  const trig = (f, x) => { const v = f(toR(x)); return Math.abs(v) < 1e-12 ? 0 : v; };
+  const F = { sin: x => trig(Math.sin, x), cos: x => trig(Math.cos, x), tan: x => { if(SC.deg && Math.abs(((x % 180) + 180) % 180 - 90) < 1e-9) return NaN; return trig(Math.tan, x); },
+    asin: x => frR(Math.asin(x)), acos: x => frR(Math.acos(x)), atan: x => frR(Math.atan(x)),
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs, exp: Math.exp };
+  const peek = () => s[i];
+  function primary(){
+    if(peek() === '('){ i++; const v = expr(); if(peek() === ')') i++; return v; }
+    const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));
+    if(m){ i += m[0].length; return parseFloat(m[0]); }
+    const w = /^[a-z]+/i.exec(s.slice(i));
+    if(w){
+      const name = w[0].toLowerCase(); i += name.length;
+      if(name === 'pi') return Math.PI;
+      if(name === 'e') return Math.E;
+      if(name === 'ans') return SC.ans;
+      if(F[name]) return F[name](unary());
+      throw 0;
+    }
+    throw 0;
+  }
+  function postfix(){
+    let v = primary();
+    for(;;){
+      if(peek() === '!'){ i++; v = fact(v); }
+      else if(peek() === '%'){ i++; v = v / 100; }
+      else break;
+    }
+    return v;
+  }
+  function power(){
+    const b = postfix();
+    if(peek() === '^'){ i++; return Math.pow(b, unary()); }
+    return b;
+  }
+  function unary(){
+    if(peek() === '-'){ i++; return -unary(); }
+    if(peek() === '+'){ i++; return unary(); }
+    return power();
+  }
+  function term(){
+    let v = unary();
+    for(;;){
+      const c = peek();
+      if(c === '*'){ i++; v *= unary(); }
+      else if(c === '/'){ i++; v /= unary(); }
+      else if(c !== undefined && /[\d.(a-z]/i.test(c)){ v *= unary(); }   /* implicit multiplication: 2pi, 3(4), 2sin30 */
+      else break;
+    }
+    return v;
+  }
+  function expr(){
+    let v = term();
+    for(;;){
+      if(peek() === '+'){ i++; v += term(); }
+      else if(peek() === '-'){ i++; v -= term(); }
+      else break;
+    }
+    return v;
+  }
+  if(!s) return NaN;
+  const v = expr();
+  if(i < s.length) throw 0;
+  return v;
+}
+function scFmt(v){
+  if(!isFinite(v)) return tr('scErr');
+  if(v === 0) return '0';
+  const a = Math.abs(v);
+  if(a >= 1e15 || a < 1e-9) return v.toExponential(9).replace(/\.?0+e/, 'e');
+  return String(parseFloat(v.toPrecision(12)));
+}
+function sciCalc(){
+  const ex = $('scExpr'); if(!ex) return;
+  const m = $('scMode'); if(m) SC.deg = m.value === 'deg';
+  let out = '';
+  try { const v = scEval(ex.value); out = ex.value.trim() ? '= ' + scFmt(v) : ''; } catch(_) { out = ''; }
+  setT('scPrev', out);
+}
+function sciPress(k){
+  const ex = $('scExpr'); if(!ex) return;
+  if(k === 'C'){ ex.value = ''; }
+  else if(k === 'DEL'){ ex.value = ex.value.slice(0, -1); }
+  else if(k === '='){
+    let v; try { v = scEval(ex.value); } catch(_) { v = NaN; }
+    if(ex.value.trim()){
+      const r = scFmt(v);
+      if(isFinite(v)){ SC.ans = v; SC.hist.unshift(ex.value + ' = ' + r); SC.hist = SC.hist.slice(0, 6); ex.value = r; }
+      else { setT('scPrev', r); return; }
+      const h = $('scHist'); if(h) h.innerHTML = SC.hist.map(x => '<li>' + x.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]) + '</li>').join('');
+    }
+  }
+  else if(k === 'NEG'){ ex.value = /^-\(.*\)$/.test(ex.value) ? ex.value.slice(2, -1) : (ex.value ? '-(' + ex.value + ')' : '-'); }
+  else { ex.value += k; }
+  sciCalc();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sc]');
+  if(b){ e.preventDefault(); sciPress(b.dataset.sc); }
+});
+document.addEventListener('keydown', e => {
+  if(e.target && e.target.id === 'scExpr' && e.key === 'Enter'){ e.preventDefault(); sciPress('='); }
+});
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -1641,8 +1829,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc'
-];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');

@@ -2347,5 +2347,10 @@ calArticleQ1:"Is BMR the same as the calories I need?",
 calArticleA1:"No. BMR is only the energy used at complete rest. Your daily needs (TDEE) are higher because they include movement, exercise and digestion — usually 1.2 to 1.9 times your BMR.",
 calArticleQ2:"Do I need different calories during Ramadan fasting?",
 calArticleA2:"Your total needs stay about the same, but they are eaten in a shorter window between iftar and suhoor. Spread them over two or three meals, include protein and slow carbohydrates at suhoor, drink enough water, and avoid making up the whole day at iftar.",
-priceNowPh:"Enter the current price"
+priceNowPh:"Enter the current price",
+calPageTitle:"Calorie Calculator",
+bmiPageTitle:"BMI Calculator",
+pctPageTitle:"Percentage Calculator",
+sciPageTitle:"Scientific Calculator",
+agePageTitle:"Age Calculator — Exact Age"
 };

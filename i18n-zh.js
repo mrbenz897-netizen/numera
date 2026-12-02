@@ -2721,5 +2721,10 @@ calArticleQ1:"BMR 就是我需要的热量吗？",
 calArticleA1:"不是。BMR 只是完全静息时的消耗。每日需求（TDEE）更高，因为还包括活动、运动和消化——通常是 BMR 的 1.2 到 1.9 倍。",
 calArticleQ2:"斋月禁食期间需要的热量不同吗？",
 calArticleA2:"总需求大致不变，只是集中在开斋饭（iftar）到封斋饭（suhoor）之间较短的时间内摄入。分成两到三餐，封斋饭吃些蛋白质和慢消化碳水，多喝水，避免在开斋时一次补足全天的量。",
-priceNowPh:"请输入当前价格"
+priceNowPh:"请输入当前价格",
+calPageTitle:"卡路里计算器",
+bmiPageTitle:"BMI 计算器",
+pctPageTitle:"百分比计算器",
+sciPageTitle:"科学计算器",
+agePageTitle:"年龄计算器（精确周岁）"
 };

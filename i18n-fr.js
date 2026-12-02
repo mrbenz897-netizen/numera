@@ -2347,5 +2347,10 @@ calArticleQ1:"Le métabolisme de base correspond-il à mes besoins caloriques ?"
 calArticleA1:"Non. Le métabolisme de base correspond seulement à l’énergie au repos complet. Vos besoins quotidiens (TDEE) sont plus élevés car ils incluent mouvement, sport et digestion — généralement 1,2 à 1,9 fois le métabolisme de base.",
 calArticleQ2:"Mes besoins changent-ils pendant le jeûne du Ramadan ?",
 calArticleA2:"Les besoins totaux restent à peu près les mêmes, mais ils sont consommés sur une période plus courte entre l’iftar et le suhoor. Répartissez-les sur deux ou trois repas, privilégiez protéines et glucides lents au suhoor, buvez assez d’eau et évitez de tout rattraper à l’iftar.",
-priceNowPh:"Saisissez le prix actuel"
+priceNowPh:"Saisissez le prix actuel",
+calPageTitle:"Calculateur de calories",
+bmiPageTitle:"Calcul IMC",
+pctPageTitle:"Calcul de pourcentage",
+sciPageTitle:"Calculatrice scientifique",
+agePageTitle:"Calcul de l’âge exact"
 };

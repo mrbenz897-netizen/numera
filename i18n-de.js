@@ -2347,5 +2347,10 @@ calArticleQ1:"Ist der Grundumsatz mein Kalorienbedarf?",
 calArticleA1:"Nein. Der Grundumsatz ist nur der Verbrauch in völliger Ruhe. Ihr Tagesbedarf (TDEE) ist höher, weil er Bewegung, Sport und Verdauung einschließt – meist das 1,2- bis 1,9-Fache des Grundumsatzes.",
 calArticleQ2:"Brauche ich im Ramadan andere Kalorienmengen?",
 calArticleA2:"Der Gesamtbedarf bleibt etwa gleich, wird aber in einem kürzeren Zeitfenster zwischen Iftar und Suhur gegessen. Verteilen Sie ihn auf zwei bis drei Mahlzeiten, essen Sie zum Suhur Eiweiß und langsame Kohlenhydrate, trinken Sie genug Wasser und holen Sie nicht den ganzen Tag beim Iftar nach.",
-priceNowPh:"Aktuellen Preis eingeben"
+priceNowPh:"Aktuellen Preis eingeben",
+calPageTitle:"Kalorienrechner",
+bmiPageTitle:"BMI-Rechner",
+pctPageTitle:"Prozentrechner",
+sciPageTitle:"Wissenschaftlicher Taschenrechner",
+agePageTitle:"Altersrechner — genaues Alter"
 };

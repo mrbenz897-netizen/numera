@@ -27,8 +27,9 @@
     'article-calorie-guide.html': 'health-calculators.html'
   };
   const POPULAR = [
-    'finance-calculators.html#ci', 'mortgage-calculators.html#mtPay', 'everyday-calculators.html#bmi',
-    'math-calculators.html#mp', 'date-calculators.html#age', 'finance-calculators.html#loan',
+    'finance-calculators.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
+    'percentage-calculator.html#pct', 'age-calculator.html#age', 'scientific-calculator.html#scientific',
+    'mortgage-calculators.html#mtPay', 'finance-calculators.html#loan',
     'gold-calculator.html#value', 'profit-loss.html#margin', 'education-calculators.html#gp',
     'converters.html#conv', 'labor-calculators.html#hourly', 'statistics-calculators.html#stMean'
   ];
@@ -36,17 +37,27 @@
   // cross-links between related tools (shown first)
   const EXTRA = {
     'gold-calculator.html': ['zakat-calculator.html#zakat'],
-    'health-calculators.html': ['article-calorie-guide.html'],
-    'article-bmi-healthy-weight-guide.html': ['article-calorie-guide.html'],
-    'date-calculators.html': ['hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
+    'health-calculators.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'article-calorie-guide.html'],
+    'article-bmi-healthy-weight-guide.html': ['bmi-calculator.html#bmi', 'calorie-calculator.html#calories', 'article-calorie-guide.html'],
+    'article-calorie-guide.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi'],
+    'article-percentage-discount-guide.html': ['percentage-calculator.html#pct'],
+    'article-date-age-calculation-guide.html': ['age-calculator.html#age'],
+    'math-calculators.html': ['percentage-calculator.html#pct', 'scientific-calculator.html#scientific'],
+    'statistics-calculators.html': ['scientific-calculator.html#scientific'],
+    'date-calculators.html': ['age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
     'labor-calculators.html': ['end-of-service-calculator.html#eos'],
-    'everyday-calculators.html': ['vat-calculator.html#vat'],
+    'everyday-calculators.html': ['vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'education-calculators.html': ['weighted-percentage-calculator.html#weighted'],
     'vat-calculator.html': ['everyday-calculators.html#tax', 'everyday-calculators.html#dc', 'profit-loss.html#margin'],
     'zakat-calculator.html': ['gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
     'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'date-calculators.html#diff'],
     'hijri-date-converter.html': ['date-calculators.html#age', 'date-calculators.html#diff', 'zakat-calculator.html#zakat'],
-    'weighted-percentage-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'math-calculators.html#mp']
+    'weighted-percentage-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct'],
+    'calorie-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#macro', 'health-calculators.html#cb', 'article-calorie-guide.html'],
+    'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html'],
+    'percentage-calculator.html': ['everyday-calculators.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
+    'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
+    'age-calculator.html': ['date-calculators.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
