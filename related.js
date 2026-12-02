@@ -36,6 +36,11 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'land-area-calculator.html': ['rebar-weight-calculator.html#rebar', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
+    'rebar-weight-calculator.html': ['construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
+    'construction-calculators.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
+    'article-construction-guide.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
+    'converters.html': ['land-area-calculator.html#land-coords'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
     'finance-calculators.html': ['accounting-calculator.html#accounting'],
     'profit-loss.html': ['accounting-calculator.html#accounting'],

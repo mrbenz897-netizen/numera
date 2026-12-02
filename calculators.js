@@ -1984,6 +1984,90 @@ function acInit(){
 }
 window.addEventListener('DOMContentLoaded', acInit);
 
+
+// ===== BATCH 20 (engineers: land area / surveying + rebar steel weight) =====
+const LAND_U = {ha: 10000, acre: 4046.8564224, ft2: 0.09290304, dun: 1000, iqd: 2500, ar: 100, mu: 10000 / 15, fed: 4200.8333};
+function landFmt(v, d){ return isFinite(v) ? v.toLocaleString(pageLangCode() === 'ar' ? 'en-US' : curLocale(), {minimumFractionDigits: 0, maximumFractionDigits: d}) : '—'; }
+function landLen(p){ return $(p + 'U') && $(p + 'U').value === 'ft' ? 0.3048 : 1; }
+/* feddan · qirat · sahm (Egypt): 1 feddan = 24 qirat, 1 qirat = 24 sahm, 1 feddan = 4200.8333 m² */
+function landFed(m2){
+  const sahmAll = m2 / LAND_U.fed * 576;
+  let f = Math.floor(sahmAll / 576), q = Math.floor((sahmAll - f * 576) / 24), s = Math.round((sahmAll - f * 576 - q * 24) * 10) / 10;
+  if(s >= 24){ s = 0; q++; } if(q >= 24){ q = 0; f++; }
+  return f + ' ' + tr('lnFed') + ' · ' + q + ' ' + tr('lnQir') + ' · ' + landFmt(s, 1) + ' ' + tr('lnSahm');
+}
+function landOut(p, m2, perim){
+  const ok = isFinite(m2) && m2 > 0;
+  setT(p + 'M2', ok ? landFmt(m2, 2) + ' m²' : '—');
+  setT(p + 'Per', ok && perim > 0 ? landFmt(perim, 2) + ' m' : '—');
+  setT(p + 'Ha', ok ? landFmt(m2 / LAND_U.ha, 4) + ' ha' : '—');
+  setT(p + 'Acre', ok ? landFmt(m2 / LAND_U.acre, 4) + ' ac' : '—');
+  setT(p + 'Ft2', ok ? landFmt(m2 / LAND_U.ft2, 0) + ' ft²' : '—');
+  setT(p + 'Ar', ok ? landFmt(m2 / LAND_U.ar, 2) + ' ' + tr('lnAr') : '—');
+  setT(p + 'Dun', ok ? landFmt(m2 / LAND_U.dun, 3) + ' ' + tr('lnDun') : '—');
+  setT(p + 'Iqd', ok ? landFmt(m2 / LAND_U.iqd, 3) + ' ' + tr('lnDun') : '—');
+  setT(p + 'Mu', ok ? landFmt(m2 / LAND_U.mu, 3) + ' ' + tr('lnMu') : '—');
+  setT(p + 'Fed', ok ? landFed(m2) : '—');
+  const er = $(p + 'Err'); if(er) er.hidden = ok || !landOut.bad;
+}
+function heron(a, b, c){
+  if(!(a > 0 && b > 0 && c > 0) || a + b <= c || a + c <= b || b + c <= a) return NaN;
+  const s = (a + b + c) / 2; return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+}
+/* 1) irregular plot from corner coordinates (shoelace / surveyor's formula) */
+function landCoordsCalc(){
+  if(!$('lcX1')) return;
+  const k = landLen('lc'), pts = [];
+  for(let i = 1; i <= 8; i++){
+    const xe = $('lcX' + i), ye = $('lcY' + i);
+    if(!xe || !ye || xe.value.trim() === '' || ye.value.trim() === '') continue;
+    const x = parseFloat(xe.value), y = parseFloat(ye.value);
+    if(isFinite(x) && isFinite(y)) pts.push([x * k, y * k]);
+  }
+  let a = 0, per = 0;
+  for(let i = 0; i < pts.length; i++){
+    const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length];
+    a += x1 * y2 - x2 * y1; per += Math.hypot(x2 - x1, y2 - y1);
+  }
+  const area = pts.length >= 3 ? Math.abs(a) / 2 : NaN;
+  landOut.bad = pts.length >= 3 && !(area > 0); landOut('lc', area, per);
+  setT('lcN', String(pts.length));
+}
+/* 2) four-sided plot: 4 sides + one diagonal (two triangles, Heron) */
+function landQuadCalc(){
+  if(!$('lqA')) return;
+  const k = landLen('lq'), a = get('lqA') * k, b = get('lqB') * k, c = get('lqC') * k, d = get('lqD') * k, p = get('lqP') * k;
+  const area = heron(a, b, p) + heron(c, d, p);
+  landOut.bad = true; landOut('lq', area, a + b + c + d);
+}
+/* 3) triangle from three sides (Heron) */
+function landTriCalc(){
+  if(!$('ltA')) return;
+  const k = landLen('lt'), a = get('ltA') * k, b = get('ltB') * k, c = get('ltC') * k;
+  landOut.bad = true; landOut('lt', heron(a, b, c), a + b + c);
+}
+/* 4) trapezoid plot: two parallel sides + distance between them */
+function landTrapCalc(){
+  if(!$('lzA')) return;
+  const k = landLen('lz'), a = get('lzA') * k, b = get('lzB') * k, h = get('lzH') * k;
+  landOut.bad = true; landOut('lz', a > 0 && b > 0 && h > 0 ? (a + b) / 2 * h : NaN, 0);
+}
+/* rebar (reinforcing steel) weight: kg/m = π/4 · d² · 7850 kg/m³ = 0.0061654 · d²(mm) */
+function rebarCalc(){
+  if(!$('rbDia')) return;
+  const d = parseFloat($('rbDia').value) || 0, len = get('rbLen'), n = get('rbCount'), price = get('rbPrice');
+  const kgm = Math.PI / 4 * d * d * 7850 / 1e6, bar = kgm * len, total = bar * n;
+  const ok = d > 0 && len > 0 && n > 0;
+  const f = (v, dd) => isFinite(v) ? v.toLocaleString(pageLangCode() === 'ar' ? 'en-US' : curLocale(), {minimumFractionDigits: dd, maximumFractionDigits: dd}) : '—';
+  setT('rbKgm', d > 0 ? f(kgm, 3) + ' ' + tr('rbKgPerM') : '—');
+  setT('rbBar', d > 0 && len > 0 ? f(bar, 2) + ' ' + tr('rbKg') : '—');
+  setT('rbTotal', ok ? f(total, 2) + ' ' + tr('rbKg') : '—');
+  setT('rbTons', ok ? f(total / 1000, 3) + ' ' + tr('rbTon') : '—');
+  setT('rbPerTon', d > 0 && len > 0 ? f(1000 / bar, 1) + ' ' + tr('rbBars') : '—');
+  setT('rbMeters', ok ? f(len * n, 1) + ' ' + tr('rbM') : '—');
+  setT('rbCost', ok && price > 0 ? money(total / 1000 * price) : '—');
+}
+
 const CALCULATORS = [
   'llmTokenCost','aiROI','gpuCost','hourlyToSalary','overtimePay','paycheck','contractorRate','marginMarkup'
   ,'breakEven','roiCalc','pnlStatement','goldValue','goldUnits','compoundInterest','loanEmi','savingsGoal'
@@ -2003,7 +2087,7 @@ const CALCULATORS = [
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc'];
+  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');
