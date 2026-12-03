@@ -2395,5 +2395,14 @@ gVtShort:"Brutto, Netto, die typische Falle und Sätze 2026.",
 gElTitle:"Stromkosten berechnen",
 gElShort:"Von Watt über kWh zu Euro — mit Strompreisen 2026.",
 gCalTitle:"Kalorienbedarf verstehen",
-gCalShort:"Wie viele Kalorien Sie wirklich pro Tag brauchen."
+gCalShort:"Wie viele Kalorien Sie wirklich pro Tag brauchen.",
+hMoreGuides:"Weitere Ratgeber",
+gm_percentageDiscount:"So berechnen Sie Prozentsätze und Rabatte — Ein praktischer Leitfaden",
+gm_loanEmi:"Kredit-EMI: So berechnen Sie Ihre monatliche Rate einfach",
+gm_retirementPlanning:"Rentenplanung: So schätzen Sie, was Sie brauchen",
+gm_bmiHealthyWeight:"BMI und gesundes Gewicht: So berechnen und interpretieren Sie sie",
+gm_dateAgeCalculation:"So berechnen Sie Alter und Datumsunterschiede genau",
+gm_payTimeClock:"So berechnen Sie den Lohn aus einem Stundenzettel — Ein praktischer Leitfaden",
+gm_unitConversion:"Einheitenumrechnung: So wandeln Sie jede Einheit sicher um",
+gm_standardDeviation:"Standardabweichung erklärt: So missen Sie die Streuung"
 };

@@ -2395,5 +2395,14 @@ gVtShort:"The two formulas, the common trap and 2026 rates.",
 gElTitle:"Your Electricity Bill",
 gElShort:"From watts to kWh to money, with 2026–2027 tariffs.",
 gCalTitle:"Calories & Healthy Eating",
-gCalShort:"How many calories you really need each day."
+gCalShort:"How many calories you really need each day.",
+hMoreGuides:"More guides",
+gm_percentageDiscount:"How to Calculate Percentages and Discounts — A Practical Guide",
+gm_loanEmi:"Loan EMI: How to Calculate Your Monthly Payment Easily",
+gm_retirementPlanning:"Retirement Planning: How to Estimate What You Need",
+gm_bmiHealthyWeight:"BMI and Healthy Weight: How to Calculate and Interpret Them",
+gm_dateAgeCalculation:"How to Calculate Age and Date Differences Accurately",
+gm_payTimeClock:"How to Calculate Pay from a Time Card — A Practical Guide",
+gm_unitConversion:"Unit Conversion: How to Convert Any Unit Confidently",
+gm_standardDeviation:"Standard Deviation Explained: How to Measure Variation"
 };

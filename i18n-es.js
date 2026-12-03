@@ -2769,5 +2769,14 @@ gVtShort:"Las dos fórmulas, la trampa típica y los tipos de 2026.",
 gElTitle:"Tu factura de la luz",
 gElShort:"De vatios a kWh y a dinero, con tarifas 2026–2027.",
 gCalTitle:"Calorías y alimentación",
-gCalShort:"Cuántas calorías necesitas de verdad cada día."
+gCalShort:"Cuántas calorías necesitas de verdad cada día.",
+hMoreGuides:"Más guías",
+gm_percentageDiscount:"Cómo calcular porcentajes y descuentos — Una guía práctica",
+gm_loanEmi:"Cuota EMI del préstamo: cómo calcular tu pago mensual fácilmente",
+gm_retirementPlanning:"Planificación de la jubilación: cómo estimar lo que necesitas",
+gm_bmiHealthyWeight:"IMC y peso saludable: cómo calcularlos e interpretarlos",
+gm_dateAgeCalculation:"Cómo calcular la edad y las diferencias de fechas con precisión",
+gm_payTimeClock:"Cómo calcular el sueldo de una tarjeta de horario — Una guía práctica",
+gm_unitConversion:"Conversión de unidades: cómo convertir cualquier unidad con confianza",
+gm_standardDeviation:"Varianza explicada: cómo medir la dispersión"
 };

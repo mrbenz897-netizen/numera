@@ -2769,5 +2769,14 @@ gVtShort:"As duas fórmulas, a armadilha comum e as taxas de 2026.",
 gElTitle:"A sua conta de luz",
 gElShort:"De watts a kWh e a dinheiro, com tarifas 2026–2027.",
 gCalTitle:"Calorias e alimentação",
-gCalShort:"Quantas calorias precisa realmente por dia."
+gCalShort:"Quantas calorias precisa realmente por dia.",
+hMoreGuides:"Mais guias",
+gm_percentageDiscount:"Como calcular percentuais e descontos — Um guia prático",
+gm_loanEmi:"EMI de empréstimo: como calcular seu pagamento mensal com facilidade",
+gm_retirementPlanning:"Planejamento da aposentadoria: como estimar o que você precisa",
+gm_bmiHealthyWeight:"IMC e peso saudável: como calcular e interpretar",
+gm_dateAgeCalculation:"Como calcular a idade e diferenças de datas com precisão",
+gm_payTimeClock:"Como calcular o pagamento a partir de uma carteira de pontos — Um guia prático",
+gm_unitConversion:"Conversão de unidades: como converter qualquer unidade com confiança",
+gm_standardDeviation:"Desvio padrão explicado: como medir a variação"
 };

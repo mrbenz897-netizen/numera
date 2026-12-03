@@ -2395,5 +2395,14 @@ gVtShort:"HT, TTC, le piège classique et les taux 2026.",
 gElTitle:"Votre facture d’électricité",
 gElShort:"Des watts aux kWh puis aux euros, avec les tarifs 2026–2027.",
 gCalTitle:"Calories et alimentation",
-gCalShort:"Combien de calories il vous faut vraiment par jour."
+gCalShort:"Combien de calories il vous faut vraiment par jour.",
+hMoreGuides:"Autres guides",
+gm_percentageDiscount:"Comment calculer pourcentages et réductions — Un guide pratique",
+gm_loanEmi:"L'EMI de prêt : comment calculer facilement votre mensualité",
+gm_retirementPlanning:"Planification de la retraite : comment estimer ce dont vous avez besoin",
+gm_bmiHealthyWeight:"IMC et poids sain : comment les calculer et les interpréter",
+gm_dateAgeCalculation:"Comment calculer l'âge et les différences de dates avec précision",
+gm_payTimeClock:"Comment calculer le salaire à partir d'une fiche de temps — Un guide pratique",
+gm_unitConversion:"Conversion d'unités : comment convertir toute unité avec confiance",
+gm_standardDeviation:"L'écart-type expliqué : comment mesurer la dispersion"
 };

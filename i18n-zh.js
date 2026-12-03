@@ -2769,5 +2769,14 @@ gVtShort:"两个公式、常见陷阱和 2026 年税率。",
 gElTitle:"电费怎么算",
 gElShort:"从瓦到千瓦时再到电费，附 2026–2027 年电价。",
 gCalTitle:"卡路里与健康饮食",
-gCalShort:"您每天真正需要多少卡路里。"
+gCalShort:"您每天真正需要多少卡路里。",
+hMoreGuides:"更多指南",
+gm_percentageDiscount:"如何计算百分比与折扣——实用指南",
+gm_loanEmi:"贷款等额本息（EMI）：如何轻松计算你的月供",
+gm_retirementPlanning:"退休规划：如何估算你需要多少",
+gm_bmiHealthyWeight:"BMI 与健康体重：如何计算并解读",
+gm_dateAgeCalculation:"如何准确计算年龄和日期差",
+gm_payTimeClock:"如何根据工时卡计算工资——实用指南",
+gm_unitConversion:"单位换算：如何自信地换算任何单位",
+gm_standardDeviation:"标准差详解：如何衡量离散程度"
 };
