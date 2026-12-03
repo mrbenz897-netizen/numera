@@ -1457,10 +1457,42 @@ function fmtUnit(n, key){
 function fmtYMD(r){ return fmtUnit(r.y, 'eosY') + ' · ' + fmtUnit(r.m, 'eosM') + ' · ' + fmtUnit(r.d, 'eosD'); }
 function pctFmt(n, d){ return num(n, d === undefined ? 2 : d) + '%'; }
 
+/* VAT country preset follows the currency (EGP -> Egypt 14%, AED -> UAE 5% ...) until the visitor
+   picks a rate or opens a shared link with its own rate. Unknown currencies keep the page default. */
+const VAT_CUR_REGION = {SAR:'SA',EGP:'EG',AED:'AE',OMR:'OM',BHD:'BH',JOD:'JO',MAD:'MA',TND:'TN',DZD:'DZ',TRY:'TR',GBP:'GB',CHF:'CH',
+  MXN:'MX',ARS:'AR',COP:'CO',CLP:'CL',PEN:'PE',CAD:'CA',KZT:'KZ',UAH:'UA',JPY:'JP',KRW:'KR',AUD:'AU',NZD:'NZ'};
+const VAT_REGION_ALIAS = {ar:{SA:'السعودية', AE:'الإمارات'}};
+function vatPresetByCurrency(){
+  const preset = $('vtPreset'), rateEl = $('vtRate');
+  if(!preset || !rateEl || preset.dataset.user) return;
+  if(/[#&\/](vtPreset|vtRate)=/.test(location.hash)) { preset.dataset.user = '1'; return; }
+  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
+  const cc = VAT_CUR_REGION[cur], lang = pageLangCode();
+  let idx = 0;
+  if(cc){
+    const names = [];
+    try { names.push(new Intl.DisplayNames([lang], {type:'region'}).of(cc)); } catch (_) {}
+    if(VAT_REGION_ALIAS[lang] && VAT_REGION_ALIAS[lang][cc]) names.push(VAT_REGION_ALIAS[lang][cc]);
+    const opts = [...preset.options];
+    const i = opts.findIndex(o => o.value !== 'custom' && names.some(n => n && o.textContent.normalize('NFC').indexOf(n.normalize('NFC')) !== -1));
+    if(i >= 0) idx = i;
+  }
+  if(preset.selectedIndex !== idx){
+    preset.selectedIndex = idx; rateEl.value = preset.value; preset.dataset.last = preset.value;
+  }
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(!t || !t.id) return;
+  if((t.id === 'vtPreset' || t.id === 'vtRate') && $('vtPreset')) $('vtPreset').dataset.user = '1';
+  if(t.id === 'curSel' && $('vtPreset') && !$('vtPreset').dataset.user){ vatPresetByCurrency(); vatCalc(); }
+});
+
 /* VAT: add VAT to a net price, or extract it from a VAT-inclusive price */
 function vatCalc(){
   if(!$('vtAmount')) return;
   const preset = $('vtPreset'), rateEl = $('vtRate');
+  if(preset && !preset.dataset.auto){ preset.dataset.auto = '1'; vatPresetByCurrency(); }
   if(preset && preset.value !== preset.dataset.last){
     if(preset.value !== 'custom') rateEl.value = preset.value;
     preset.dataset.last = preset.value;
