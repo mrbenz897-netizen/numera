@@ -2383,5 +2383,17 @@ aboutEdTitle:"Politique éditoriale et sources",
 aboutEdText:"Les pages qui dépendent de lois ou de règles religieuses — zakat, zakat al-fitr, indemnité de fin de service saoudienne, TVA — affichent une date de <b>dernière vérification</b> et listent leurs sources officielles en bas de page : textes de loi, administrations, références du Coran et des hadiths, et instances de fatwa reconnues. Lorsque les savants divergent, nous présentons les principaux avis et vous laissons choisir. Nous revoyons ces pages au moins une fois par an et dès que les règles ou les montants officiels changent.",
 privPrice:"Certains calculateurs, comme celui de la zakat, proposent un bouton facultatif qui charge le cours du jour de l’or et de l’argent. Uniquement lorsque vous appuyez dessus, votre navigateur demande le cours à gold-api.com et le taux de change à open.er-api.com (ExchangeRate-API). Comme toute requête web, cela transmet votre adresse IP et des informations sur votre navigateur à ces services ; aucun des nombres saisis n’est envoyé.",
 catIslamic:"Islam",
-hStdPages:"Pages de calculateurs détaillées"
+hStdPages:"Pages de calculateurs détaillées",
+hIslamicGuide:"FINANCE ISLAMIQUE",
+hTaxGuide:"GUIDE FISCAL",
+hEnergyGuide:"GUIDE ÉNERGIE",
+hBusinessGuide:"GUIDE ENTREPRISE",
+gZkTitle:"Calculer la zakat",
+gZkShort:"Nisab, 2,5 %, or, dettes et bijoux — avec un exemple.",
+gVtTitle:"Calculer la TVA",
+gVtShort:"HT, TTC, le piège classique et les taux 2026.",
+gElTitle:"Votre facture d’électricité",
+gElShort:"Des watts aux kWh puis aux euros, avec les tarifs 2026–2027.",
+gCalTitle:"Calories et alimentation",
+gCalShort:"Combien de calories il vous faut vraiment par jour."
 };

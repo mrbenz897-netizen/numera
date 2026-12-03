@@ -2383,5 +2383,17 @@ aboutEdTitle:"Redaktionelle Richtlinien und Quellen",
 aboutEdText:"Seiten, die von Gesetzen oder religiösen Regeln abhängen – etwa Zakat, Zakat al-Fitr, die saudische Abfindung und die Mehrwertsteuer –, zeigen ein Datum der <b>letzten Prüfung</b> und nennen unten ihre offiziellen Quellen: Gesetzestexte, Behörden, Koran- und Hadith-Stellen sowie anerkannte Fatwa-Stellen. Wo Gelehrte unterschiedlicher Meinung sind, zeigen wir die wichtigsten Ansichten und lassen Sie wählen. Wir prüfen diese Seiten mindestens einmal im Jahr und immer dann, wenn sich Regeln oder amtliche Beträge ändern.",
 privPrice:"Einige Rechner, etwa der Zakat-Rechner, bieten eine optionale Schaltfläche, die den heutigen Gold- und Silberpreis lädt. Nur wenn Sie sie drücken, ruft Ihr Browser den Preis bei gold-api.com und den Wechselkurs bei open.er-api.com (ExchangeRate-API) ab. Wie bei jeder Webanfrage werden dabei Ihre IP-Adresse und Browserdaten an diese Dienste übermittelt; Ihre eingegebenen Zahlen werden nicht gesendet.",
 catIslamic:"Islamisch",
-hStdPages:"Ausführliche Rechner-Seiten"
+hStdPages:"Ausführliche Rechner-Seiten",
+hIslamicGuide:"ISLAMISCHE FINANZEN",
+hTaxGuide:"STEUER-RATGEBER",
+hEnergyGuide:"ENERGIE-RATGEBER",
+hBusinessGuide:"BUSINESS-RATGEBER",
+gZkTitle:"Zakat richtig berechnen",
+gZkShort:"Nisab, 2,5 %, Gold, Schulden und Schmuck — mit Beispiel.",
+gVtTitle:"Mehrwertsteuer berechnen",
+gVtShort:"Brutto, Netto, die typische Falle und Sätze 2026.",
+gElTitle:"Stromkosten berechnen",
+gElShort:"Von Watt über kWh zu Euro — mit Strompreisen 2026.",
+gCalTitle:"Kalorienbedarf verstehen",
+gCalShort:"Wie viele Kalorien Sie wirklich pro Tag brauchen."
 };

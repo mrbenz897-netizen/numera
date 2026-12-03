@@ -2757,5 +2757,17 @@ aboutEdTitle:"Política editorial y fuentes",
 aboutEdText:"Las páginas que dependen de leyes o normas religiosas —como la zakat, la zakat al-fitr, la indemnización saudí por fin de servicio y el IVA— muestran la fecha de <b>última revisión</b> y sus fuentes oficiales al final de la página: textos legales, organismos públicos, referencias del Corán y los hadices, e instituciones de fatwa reconocidas. Cuando los sabios difieren, mostramos las opiniones principales y te dejamos elegir. Revisamos estas páginas al menos una vez al año y cada vez que cambian las normas o los importes oficiales.",
 privPrice:"Algunas calculadoras, como la de zakat, ofrecen un botón opcional que carga el precio del oro y la plata de hoy. Solo cuando lo pulsas, tu navegador pide el precio a gold-api.com y el tipo de cambio a open.er-api.com (ExchangeRate-API). Como cualquier petición web, esto comparte tu dirección IP y datos del navegador con esos servicios; no se envía ninguno de los números que introdujiste.",
 catIslamic:"Islámicas",
-hStdPages:"Páginas de calculadoras detalladas"
+hStdPages:"Páginas de calculadoras detalladas",
+hIslamicGuide:"FINANZAS ISLÁMICAS",
+hTaxGuide:"GUÍA FISCAL",
+hEnergyGuide:"GUÍA DE ENERGÍA",
+hBusinessGuide:"GUÍA DE NEGOCIO",
+gZkTitle:"Cómo calcular el zakat",
+gZkShort:"Nisab, 2,5 %, oro, deudas y joyas, con un ejemplo.",
+gVtTitle:"Sumar y quitar el IVA",
+gVtShort:"Las dos fórmulas, la trampa típica y los tipos de 2026.",
+gElTitle:"Tu factura de la luz",
+gElShort:"De vatios a kWh y a dinero, con tarifas 2026–2027.",
+gCalTitle:"Calorías y alimentación",
+gCalShort:"Cuántas calorías necesitas de verdad cada día."
 };

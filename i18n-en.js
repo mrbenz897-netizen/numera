@@ -2383,5 +2383,17 @@ aboutEdTitle:"Editorial Policy and Sources",
 aboutEdText:"Pages that depend on laws or religious rulings — such as zakat, zakat al-fitr, the Saudi end-of-service award and VAT — show a <b>last reviewed</b> date and list their official sources at the bottom of the page: the law texts, government authorities, Qur’an and hadith references, and recognized fatwa bodies. Where scholars differ, we show the main views and let you choose. We review these pages at least once a year and whenever the rules or official amounts change.",
 privPrice:"Some calculators, such as the zakat calculator, offer an optional button that loads today’s gold and silver price. Only when you press it, your browser requests the price from gold-api.com and the exchange rate from open.er-api.com (ExchangeRate-API). Like any web request, this shares your IP address and browser details with those services; none of the numbers you entered are sent.",
 catIslamic:"Islamic",
-hStdPages:"Detailed calculator pages"
+hStdPages:"Detailed calculator pages",
+hIslamicGuide:"ISLAMIC FINANCE",
+hTaxGuide:"TAX GUIDE",
+hEnergyGuide:"ENERGY GUIDE",
+hBusinessGuide:"BUSINESS GUIDE",
+gZkTitle:"How to Calculate Zakat",
+gZkShort:"Nisab, 2.5%, gold, debts and jewelry — with a full example.",
+gVtTitle:"Add or Remove VAT",
+gVtShort:"The two formulas, the common trap and 2026 rates.",
+gElTitle:"Your Electricity Bill",
+gElShort:"From watts to kWh to money, with 2026–2027 tariffs.",
+gCalTitle:"Calories & Healthy Eating",
+gCalShort:"How many calories you really need each day."
 };
