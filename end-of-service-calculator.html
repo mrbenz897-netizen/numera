@@ -105,14 +105,15 @@
       </select></div>
     <div class="field"><label for="eosStart">Start date</label><input id="eosStart" type="date" value="2019-01-01"></div>
     <div class="field"><label for="eosEnd">End date</label><input id="eosEnd" type="date" value="2026-01-01"></div>
+    <div class="field"><label for="eosUnpaid">Unpaid leave days beyond 20 (deducted from service)</label><input id="eosUnpaid" type="number" value="0" step="1" min="0"></div>
   </div>
   <div class="result">
     <div class="rtitle">End of Service Calculator</div>
     <div class="rrow"><span>Length of service</span><b id="eosLen">—</b></div>
     <div class="rrow"><span>Service in years</span><b id="eosYears">—</b></div>
-    <div class="rrow"><span>Full award (Article 84)</span><b id="eosFull">—</b></div>
-    <div class="rrow"><span>Your share of the award</span><b id="eosPct">—</b></div>
-    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Award due</span><span class="big" id="eosDue">—</span></div>
+    <div class="rrow"><span>Full award (Article 84)<small class="rhint">before any reduction for resignation</small></span><b id="eosFull">—</b></div>
+    <div class="rrow"><span>Your share of the award<small class="rhint">100% when the contract ends or the employer ends it; ⅓ or ⅔ on resignation</small></span><b id="eosPct">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Award due<small class="rhint">what you actually receive = full award × your share</small></span><span class="big" id="eosDue">—</span></div>
     <div class="rrow"><span id="eosNote" style="color:var(--muted)"></span></div>
   </div>
   <div hidden><span data-tr="eosY">year|years</span><span data-tr="eosM">month|months</span><span data-tr="eosD">day|days</span>
@@ -121,8 +122,9 @@
     <span data-tr="eosNoteR1">Resignation after 2 to 5 years: one third of the award.</span>
     <span data-tr="eosNoteR2">Resignation after more than 5 and less than 10 years: two thirds of the award.</span>
     <span data-tr="eosNoteR3">Resignation after 10 years or more: the full award.</span>
+    <span data-tr="eosNoteUnpaid">{n} days of unpaid leave were deducted from your service (Article 116).</span>
     <span data-tr="eosNoteA80">Dismissal under Article 80: the worker loses the award.</span></div>
-  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Service in years = full years + months ÷ 12 + days ÷ 365. Full award = wage × ½ for each of the first 5 years + wage × 1 for each year after 5, with parts of a year counted pro rata. When resigning, the share is 0 (under 2 years), ⅓ (2–5 years), ⅔ (over 5 and under 10 years) or the full award (10 years or more). Example: wage 10,000 and 7 years → 5 × 5,000 + 2 × 10,000 = 45,000; if you resign, ⅔ = 30,000.</span></p>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Service in years = full years + months ÷ 12 + days ÷ 365. Full award = wage × ½ for each of the first 5 years + wage × 1 for each year after 5, with parts of a year counted pro rata. When resigning, the share is 0 (under 2 years), ⅓ (2–5 years), ⅔ (over 5 and under 10 years) or the full award (10 years or more). Example: wage 10,000 and 7 years → 5 × 5,000 + 2 × 10,000 = 45,000; if you resign, ⅔ = 30,000. Unpaid leave days beyond 20 are subtracted from the service period first (Article 116).</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -165,10 +167,22 @@
 
   <h2>When Must It Be Paid?</h2>
   <p>Under Article 88, the employer must pay the worker's dues within one week if the employer ended the relationship, and within two weeks if the worker ended it.</p>
+  <h2>Unpaid Leave: Does It Count as Service?</h2>
+  <p>Under Article 116 a worker may take unpaid leave with the employer’s approval, and the contract is suspended for any part of that leave beyond twenty days, unless both sides agree otherwise. Article 25 of the Implementing Regulations adds that the effects of the contract stop during the suspension. So the days beyond twenty normally do not count as service. Enter them in the field “Unpaid leave days beyond 20” and the calculator subtracts them from your service. Example: 45 days of unpaid leave → 25 days are deducted.</p>
+  <h2>Variable Pay and Commissions</h2>
+  <p>The award uses the <b>last wage</b>, meaning the actual wage defined in Article 2: the basic wage plus the other increases due to the worker, including commissions and percentages of sales or profits. However, Article 86 allows the two sides to agree in writing that commissions, percentages of sales and similar elements that rise and fall are not included in the wage used for the award. If part of your income is variable, check your contract and the company’s work regulations to see what is included, then enter the monthly wage that applies to you. In a dispute, the law and the competent authority decide.</p>
 </div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Sources and review</h2>
+  <p class="trust-date"><b>Last reviewed:</b> <time datetime="2026-12-03">3 December 2026</time> · by the Calcrely team · <a href="about.html#editorial">How we review</a></p>
+  <ol class="trust-src"><li><a href="https://www.hrsd.gov.sa/sites/default/files/2025-11/labor-law.pdf" target="_blank" rel="noopener">Saudi Labor Law, official text (Ministry of Human Resources and Social Development) — Art. 2 (actual wage), 84 (award), 85 (resignation), 86 (commissions), 87 (full award cases), 116 (unpaid leave)</a></li><li>Implementing Regulations of the Labor Law, Art. 25 — effects of unpaid leave longer than 20 days</li></ol>
+  <p class="trust-note">Rules and official amounts can change. If you notice an outdated value, please tell us through the <a href="contact.html">contact page</a> and we will correct it.</p>
+</section>
 
 <h2 class="section">End of Service FAQ</h2>
 <div class="faq">
+  <div class="faq-item"><div class="faq-q">What is the difference between “Full award” and “Award due”?</div><div class="faq-a">The full award is what Article 84 gives for your whole period of service. The award due is what you are actually paid after your share is applied: 100% when the contract ends, when the employer ends it or in the Article 87 cases; on resignation nothing, one third, two thirds or the full award depending on your service (Article 85); and nothing after a dismissal under Article 80.</div></div>
   <div class="faq-item"><div class="faq-q">How is the end of service award calculated in Saudi Arabia?</div><div class="faq-a">Half a month's last wage for each of the first five years, and a full month's wage for each following year, with parts of a year counted pro rata (Article 84).</div></div>
   <div class="faq-item"><div class="faq-q">How much do I get if I resign?</div><div class="faq-a">Nothing under 2 years, one third from 2 to 5 years, two thirds after more than 5 and less than 10 years, and the full award after 10 years or more (Article 85).</div></div>
   <div class="faq-item"><div class="faq-q">Is the end of a fixed-term contract treated as resignation?</div><div class="faq-a">No. When a fixed-term contract ends without renewal, the worker is entitled to the full award under Article 84.</div></div>

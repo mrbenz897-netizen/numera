@@ -553,6 +553,58 @@ function mtPayment(){
   setT('mtMonthly', money(m));
   setT('mtTotal', money(m*n));
   setT('mtInterest', money(m*n-p));
+  amortSchedule('mtPay', p, get('mtRate'), get('mtYears'));
+}
+/* Yearly amortization: chart (principal vs interest per year + remaining balance) and a table */
+function amortRows(p, annualRate, years){
+  const n = Math.round(years * 12), r = annualRate / 100 / 12;
+  if(!(p > 0) || !(n > 0) || n > 1200 || !(r >= 0)) return null;
+  const pay = r === 0 ? p / n : p * r / (1 - Math.pow(1 + r, -n));
+  const rows = []; let bal = p, yp = 0, yi = 0;
+  for(let k = 1; k <= n; k++){
+    const it = bal * r; let pr = pay - it; if(k === n) pr = bal;
+    bal = Math.max(0, bal - pr); yp += pr; yi += it;
+    if(k % 12 === 0 || k === n){ rows.push({y: Math.ceil(k / 12), p: yp, i: yi, b: bal}); yp = 0; yi = 0; }
+  }
+  return rows;
+}
+function amortSchedule(calcId, p, annualRate, years){
+  const calc = $(calcId); if(!calc) return;
+  let box = calc.querySelector('.am-box');
+  const rows = amortRows(p, annualRate, years);
+  if(!rows){ if(box) box.hidden = true; return; }
+  if(!box){
+    box = document.createElement('div'); box.className = 'am-box';
+    box.innerHTML = '<div class="am-chart" role="img"></div><div class="am-legend"><span class="am-k am-kp"></span><span class="am-lp"></span><span class="am-k am-ki"></span><span class="am-li"></span><span class="am-k am-kb"></span><span class="am-lb"></span></div>'
+      + '<details class="am-det"><summary></summary><div class="am-tw"><table class="eng-table am-table"><thead><tr><th></th><th></th><th></th><th></th></tr></thead><tbody></tbody></table></div></details>';
+    const res = calc.querySelector(':scope > .result');
+    const after = calc.querySelector(':scope > .am-note') || res;
+    if(after && after.nextSibling) calc.insertBefore(box, after.nextSibling); else calc.appendChild(box);
+  }
+  box.hidden = false;
+  box.querySelector('.am-lp').textContent = tr('amPrinPaid'); box.querySelector('.am-li').textContent = tr('amIntPaid'); box.querySelector('.am-lb').textContent = tr('amBalance');
+  box.querySelector('summary').textContent = tr('amSchedT');
+  const th = box.querySelectorAll('thead th'); [tr('amYear'), tr('amPrinPaid'), tr('amIntPaid'), tr('amBalance')].forEach((t, i) => { th[i].textContent = t; });
+  box.querySelector('tbody').innerHTML = rows.map(o => '<tr><td>' + o.y + '</td><td>' + money(o.p) + '</td><td>' + money(o.i) + '</td><td>' + money(o.b) + '</td></tr>').join('');
+  /* SVG chart, always left-to-right (year 1 on the left) */
+  const W = 640, H = 230, L = 8, R = 8, T = 10, B = 24, cw = W - L - R, ch = H - T - B;
+  const maxY = Math.max(...rows.map(o => o.p + o.i)) || 1, bw = cw / rows.length;
+  let bars = '', pts = [];
+  rows.forEach((o, k) => {
+    const x = L + k * bw + bw * 0.12, w = Math.max(1, bw * 0.76), hp = o.p / maxY * ch, hi = o.i / maxY * ch;
+    bars += '<rect x="' + x.toFixed(1) + '" y="' + (T + ch - hp).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#4c60df"/>'
+         +  '<rect x="' + x.toFixed(1) + '" y="' + (T + ch - hp - hi).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hi.toFixed(1) + '" fill="#f2a33a"/>';
+    pts.push((L + k * bw + bw / 2).toFixed(1) + ',' + (T + ch - o.b / p * ch).toFixed(1));
+  });
+  pts.unshift(L.toFixed(1) + ',' + T);
+  const step = rows.length > 20 ? 5 : rows.length > 10 ? 2 : 1;
+  let ticks = '';
+  rows.forEach((o, k) => { if(o.y === 1 || o.y % step === 0) ticks += '<text x="' + (L + k * bw + bw / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + o.y + '</text>'; });
+  const chart = box.querySelector('.am-chart');
+  chart.setAttribute('aria-label', tr('amChartT'));
+  chart.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" dir="ltr"><line x1="' + L + '" y1="' + (T + ch) + '" x2="' + (W - R) + '" y2="' + (T + ch) + '" stroke="#cfd6e6"/>' + bars
+    + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0f7a5a" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'
+    + '<g font-size="11" fill="#5a687e">' + ticks + '</g></svg>';
 }
 
 function mtTax(){
@@ -1128,11 +1180,12 @@ function wordCount(){
 function amCalc(){
   if(!$('amPrincipal')) return;
   const p=get('amPrincipal'), r=get('amRate')/100/12, n=Math.round(get('amTerm')*12);
-  if(p<=0||n<=0){ setT('amPayment','—'); setT('amInterest','—'); setT('amTotal','—'); return; }
+  if(p<=0||n<=0){ setT('amPayment','—'); setT('amInterest','—'); setT('amTotal','—'); amortSchedule('am', 0, 0, 0); return; }
   if(r<=0){
     setT('amPayment', money(p/n));
     setT('amInterest', money(0));
     setT('amTotal', money(p));
+    amortSchedule('am', p, 0, get('amTerm'));
     return;
   }
   const pay = p*r/(1-Math.pow(1+r,-n));
@@ -1140,6 +1193,7 @@ function amCalc(){
   setT('amPayment', money(pay));
   setT('amInterest', money(total-p));
   setT('amTotal', money(total));
+  amortSchedule('am', p, get('amRate'), get('amTerm'));
 }
 // Debt payoff (multi-debt simple: single debt)
 function debtPayCalc(){
@@ -1507,18 +1561,24 @@ function vatCalc(){
   setT('vtNet', money(net)); setT('vtTax', money(tax)); setT('vtGross', money(gross));
 }
 
-/* Zakat: 2.5% of net zakatable wealth if it reaches the nisab (85 g pure gold or 595 g silver) */
+/* Zakat: 2.5% of net zakatable wealth if it reaches the nisab (85 g pure gold, 85 g of 21K per Egyptian Dar al-Ifta, or 595 g silver).
+   Worn jewelry can be excluded (majority view) or included (Hanafi view / Ibn Baz). */
 function zakatCalc(){
   if(!$('zkCash')) return;
+  if($('zkNisab') && !$('zkNisab').dataset.auto){ $('zkNisab').dataset.auto = '1'; zakatNisabPreset(); }
   const nn = id => Math.max(0, get(id));
   const goldPrice = nn('zkGoldPrice'), silverPrice = nn('zkSilverPrice');
-  const pureGold = nn('zkGoldG') * (parseFloat($('zkGoldK').value) || 24) / 24;
+  const karat = (parseFloat($('zkGoldK').value) || 24) / 24;
+  const goldG = nn('zkGoldG'), jewelG = Math.min(nn('zkJewelG'), goldG);
+  const exclude = !!$('zkJewelRule') && $('zkJewelRule').value === 'exclude';
+  const pureGold = (exclude ? goldG - jewelG : goldG) * karat;
   const goldVal = pureGold * goldPrice, silverVal = nn('zkSilverG') * silverPrice;
   const total = nn('zkCash') + goldVal + silverVal + nn('zkInvest') + nn('zkRecv') - nn('zkDebts');
-  const useSilver = $('zkNisab').value === 'silver';
-  const nisab = useSilver ? 595 * silverPrice : 85 * goldPrice;
+  const std = $('zkNisab').value;
+  const nisab = std === 'silver' ? 595 * silverPrice : std === 'gold21' ? 85 * 21 / 24 * goldPrice : 85 * goldPrice;
   setT('zkGoldVal', money(goldVal)); setT('zkSilverVal', money(silverVal));
   setT('zkPure', num(pureGold, 2) + ' ' + tr('zkGram'));
+  setT('zkJewelOut', exclude && jewelG > 0 ? num(jewelG * karat, 2) + ' ' + tr('zkGram') : '—');
   setT('zkTotal', money(Math.max(0, total)));
   if(!(nisab > 0)){ setT('zkNisabVal', '—'); setT('zkStatus', tr('zkNeedPrice')); setT('zkDue', '—'); return; }
   setT('zkNisabVal', money(nisab));
@@ -1526,6 +1586,43 @@ function zakatCalc(){
   setT('zkStatus', due ? tr('zkYes') : tr('zkNo'));
   setT('zkDue', money(due ? total * 0.025 : 0));
 }
+/* Egyptian visitors (EGP) start on Dar al-Ifta's 21K nisab unless they chose a standard or opened a shared link */
+function zakatNisabPreset(){
+  const sel = $('zkNisab'); if(!sel || sel.dataset.user) return;
+  if(/[#&\/]zkNisab=/.test(location.hash)){ sel.dataset.user = '1'; return; }
+  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
+  const want = cur === 'EGP' ? 'gold21' : 'gold';
+  if(sel.value !== want && (sel.value === 'gold' || sel.value === 'gold21')) sel.value = want;
+}
+document.addEventListener('change', e => {
+  const t = e.target; if(!t || !t.id || !$('zkNisab')) return;
+  if(t.id === 'zkNisab' && e.isTrusted) $('zkNisab').dataset.user = '1';
+  if(t.id === 'curSel'){ zakatNisabPreset(); zakatCalc(); }
+});
+/* Optional live price: fetched only when the visitor taps the button. Spot price in USD per troy ounce
+   (gold-api.com) converted with the daily USD exchange rate (open.er-api.com). */
+const TROY_OZ_G = 31.1034768;
+async function zakatLivePrice(){
+  const btn = $('zkLive'), note = $('zkLiveNote'); if(!btn) return;
+  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
+  btn.disabled = true; note.textContent = tr('zkLiveLoad');
+  const j = u => fetch(u, {cache: 'no-store'}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+  try {
+    const [au, ag, fx] = await Promise.all([j('https://api.gold-api.com/price/XAU'), j('https://api.gold-api.com/price/XAG'),
+      cur === 'USD' ? Promise.resolve({rates: {USD: 1}}) : j('https://open.er-api.com/v6/latest/USD')]);
+    const rate = fx && fx.rates && fx.rates[cur];
+    if(!(au.price > 0) || !(ag.price > 0) || !(rate > 0)) throw new Error('bad data');
+    const g = au.price / TROY_OZ_G * rate, sv = ag.price / TROY_OZ_G * rate;
+    $('zkGoldPrice').value = g.toFixed(2); $('zkSilverPrice').value = sv.toFixed(2);
+    let d; try { d = new Date(au.updatedAt || Date.now()).toLocaleString(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : curLocale(), {dateStyle: 'medium', timeStyle: 'short'}); } catch(_) { d = new Date().toISOString().slice(0, 16).replace('T', ' '); }
+    note.textContent = tr('zkLiveOk').replace('{d}', d).replace('{g}', money(g)).replace('{s}', money(sv));
+    zakatCalc();
+    try { if(typeof window.gtag === 'function') window.gtag('event', 'live_price', {calculator_id: 'zakat', currency: cur}); } catch(_) {}
+  } catch(_) {
+    note.textContent = tr('zkLiveErr');
+  } finally { btn.disabled = false; }
+}
+document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#zkLive')) zakatLivePrice(); });
 
 /* Saudi end-of-service award (Labor Law art. 84, 85, 87) */
 function ymdDiff(a, b){
@@ -1541,7 +1638,9 @@ function parseDateInput(id){
 }
 function eosCalc(){
   if(!$('eosWage')) return;
-  const wage = get('eosWage'), a = parseDateInput('eosStart'), b = parseDateInput('eosEnd');
+  const wage = get('eosWage'), a = parseDateInput('eosStart'), b0 = parseDateInput('eosEnd');
+  const unpaid = Math.max(0, Math.round(get('eosUnpaid')));
+  const b = b0 ? new Date(b0.getTime() - unpaid * 864e5) : null;   /* unpaid leave beyond 20 days suspends the contract (art. 116) */
   const ids = ['eosLen','eosYears','eosFull','eosPct','eosDue'];
   if(!a || !b || b <= a || !(wage > 0)){ ids.forEach(id => setT(id, '—')); setT('eosNote', ''); return; }
   const r = ymdDiff(a, b);
@@ -1560,7 +1659,7 @@ function eosCalc(){
   setT('eosFull', money(full));
   setT('eosPct', pctFmt(share * 100, share === 1 || share === 0 ? 0 : 2));
   setT('eosDue', money(full * share));
-  setT('eosNote', tr(note));
+  setT('eosNote', tr(note) + (unpaid > 0 && $('eosUnpaid') ? ' ' + tr('eosNoteUnpaid').replace('{n}', unpaid) : ''));
 }
 
 /* Hijri (Umm al-Qura) <-> Gregorian, via the browser's built-in Intl calendar */
@@ -2535,35 +2634,35 @@ if($('cvCategory')){
 }
 // ===== BATCH 19 (share results as a link + embed calculators on other websites) =====
 const CR_SH = {
-  en: {share: 'Share result', wa: 'WhatsApp', copy: 'Copy link', embed: 'Add to your website', copied: 'Link copied', more: 'More options', email: 'Email',
+  en: {print: 'Print / PDF', pfoot: 'Calculated on {d} with Calcrely (estimate for guidance only):', share: 'Share result', wa: 'WhatsApp', copy: 'Copy link', embed: 'Add to your website', copied: 'Link copied', more: 'More options', email: 'Email',
        msg: 'I calculated it on Calcrely — {t}: {r}. Try it yourself for free:', msg0: 'Free {t} on Calcrely:', priv: 'The link contains only the numbers you entered. We do not store anything.',
        recv: 'Someone shared this result with you. Change the numbers to calculate your own.', eh: 'Add this calculator to your website', ep: 'Free for schools, universities, companies and shops. Copy the code and paste it into your page (HTML block). Keep the Calcrely link under the calculator.',
        ecopy: 'Copy code', eterms: 'Terms of use', close: 'Close', by: 'Calculator by Calcrely', of: 'from'},
-  ar: {share: 'شارك النتيجة', wa: 'واتساب', copy: 'نسخ الرابط', embed: 'أضفها إلى موقعك', copied: 'تم نسخ الرابط', more: 'خيارات أخرى', email: 'البريد',
+  ar: {print: 'طباعة / PDF', pfoot: 'حُسبت بتاريخ {d} على Calcrely (نتيجة تقديرية للاسترشاد):', share: 'شارك النتيجة', wa: 'واتساب', copy: 'نسخ الرابط', embed: 'أضفها إلى موقعك', copied: 'تم نسخ الرابط', more: 'خيارات أخرى', email: 'البريد',
        msg: 'حسبتها على Calcrely — {t}: {r}. جرّبها بنفسك مجانًا:', msg0: '{t} مجانًا على Calcrely:', priv: 'الرابط يحمل الأرقام التي أدخلتها فقط، ولا نحفظ أي شيء.',
        recv: 'هذه النتيجة شاركها معك أحد أصدقائك. غيّر الأرقام واحسب بنفسك.', eh: 'أضف هذه الحاسبة إلى موقعك', ep: 'مجانًا للمدارس والجامعات والشركات والمتاجر. انسخ الكود والصقه في صفحتك (مربع HTML)، مع الإبقاء على رابط Calcrely أسفل الحاسبة.',
        ecopy: 'نسخ الكود', eterms: 'شروط الاستخدام', close: 'إغلاق', by: 'الحاسبة مقدمة من Calcrely', of: 'من'},
-  de: {share: 'Ergebnis teilen', wa: 'WhatsApp', copy: 'Link kopieren', embed: 'Auf Ihrer Website einbinden', copied: 'Link kopiert', more: 'Weitere Optionen', email: 'E-Mail',
+  de: {print: 'Drucken / PDF', pfoot: 'Berechnet am {d} mit Calcrely (unverbindliche Schätzung):', share: 'Ergebnis teilen', wa: 'WhatsApp', copy: 'Link kopieren', embed: 'Auf Ihrer Website einbinden', copied: 'Link kopiert', more: 'Weitere Optionen', email: 'E-Mail',
        msg: 'Mit Calcrely berechnet — {t}: {r}. Rechne es kostenlos selbst nach:', msg0: '{t} kostenlos bei Calcrely:', priv: 'Der Link enthält nur Ihre eingegebenen Zahlen. Wir speichern nichts.',
        recv: 'Dieses Ergebnis wurde mit Ihnen geteilt. Ändern Sie die Zahlen, um selbst zu rechnen.', eh: 'Diesen Rechner auf Ihrer Website einbinden', ep: 'Kostenlos für Schulen, Hochschulen, Unternehmen und Shops. Code kopieren und in Ihre Seite einfügen (HTML-Block). Der Calcrely-Link unter dem Rechner muss erhalten bleiben.',
        ecopy: 'Code kopieren', eterms: 'Nutzungsbedingungen', close: 'Schließen', by: 'Rechner von Calcrely', of: 'von'},
-  fr: {share: 'Partager le résultat', wa: 'WhatsApp', copy: 'Copier le lien', embed: 'Ajouter à votre site', copied: 'Lien copié', more: 'Plus d’options', email: 'E-mail',
+  fr: {print: 'Imprimer / PDF', pfoot: 'Calculé le {d} avec Calcrely (estimation indicative) :', share: 'Partager le résultat', wa: 'WhatsApp', copy: 'Copier le lien', embed: 'Ajouter à votre site', copied: 'Lien copié', more: 'Plus d’options', email: 'E-mail',
        msg: 'Calculé avec Calcrely — {t} : {r}. Essayez gratuitement :', msg0: '{t} gratuit sur Calcrely :', priv: 'Le lien contient uniquement les nombres saisis. Nous n’enregistrons rien.',
        recv: 'Quelqu’un a partagé ce résultat avec vous. Modifiez les nombres pour faire votre propre calcul.', eh: 'Ajouter ce calculateur à votre site', ep: 'Gratuit pour les écoles, universités, entreprises et boutiques. Copiez le code et collez-le dans votre page (bloc HTML). Conservez le lien Calcrely sous le calculateur.',
        ecopy: 'Copier le code', eterms: 'Conditions d’utilisation', close: 'Fermer', by: 'Calculateur par Calcrely', of: 'par'},
-  es: {share: 'Compartir resultado', wa: 'WhatsApp', copy: 'Copiar enlace', embed: 'Añadir a tu web', copied: 'Enlace copiado', more: 'Más opciones', email: 'Correo',
+  es: {print: 'Imprimir / PDF', pfoot: 'Calculado el {d} con Calcrely (estimación orientativa):', share: 'Compartir resultado', wa: 'WhatsApp', copy: 'Copiar enlace', embed: 'Añadir a tu web', copied: 'Enlace copiado', more: 'Más opciones', email: 'Correo',
        msg: 'Lo calculé con Calcrely — {t}: {r}. Pruébalo gratis:', msg0: '{t} gratis en Calcrely:', priv: 'El enlace solo contiene los números que introdujiste. No guardamos nada.',
        recv: 'Alguien compartió este resultado contigo. Cambia los números para hacer tu propio cálculo.', eh: 'Añade esta calculadora a tu web', ep: 'Gratis para colegios, universidades, empresas y tiendas. Copia el código y pégalo en tu página (bloque HTML). Mantén el enlace de Calcrely debajo de la calculadora.',
        ecopy: 'Copiar código', eterms: 'Términos de uso', close: 'Cerrar', by: 'Calculadora de Calcrely', of: 'de'},
-  zh: {share: '分享结果', wa: 'WhatsApp', copy: '复制链接', embed: '添加到您的网站', copied: '链接已复制', more: '更多选项', email: '邮件',
+  zh: {print: '打印 / PDF', pfoot: '{d} 使用 Calcrely 计算（结果仅供参考）：', share: '分享结果', wa: 'WhatsApp', copy: '复制链接', embed: '添加到您的网站', copied: '链接已复制', more: '更多选项', email: '邮件',
        msg: '我在 Calcrely 上算了一下——{t}：{r}。你也免费试试：', msg0: 'Calcrely 免费{t}：', priv: '链接只包含您输入的数字，我们不保存任何内容。',
        recv: '这是朋友分享给您的结果。修改数字即可自己计算。', eh: '把这个计算器添加到您的网站', ep: '学校、大学、公司和商店均可免费使用。复制代码并粘贴到您的网页（HTML 区块），请保留计算器下方的 Calcrely 链接。',
        ecopy: '复制代码', eterms: '使用条款', close: '关闭', by: '计算器由 Calcrely 提供', of: '来自'},
-  pt: {share: 'Compartilhar resultado', wa: 'WhatsApp', copy: 'Copiar link', embed: 'Adicionar ao seu site', copied: 'Link copiado', more: 'Mais opções', email: 'E-mail',
+  pt: {print: 'Imprimir / PDF', pfoot: 'Calculado em {d} com Calcrely (estimativa apenas para orientação):', share: 'Compartilhar resultado', wa: 'WhatsApp', copy: 'Copiar link', embed: 'Adicionar ao seu site', copied: 'Link copiado', more: 'Mais opções', email: 'E-mail',
        msg: 'Calculei no Calcrely — {t}: {r}. Experimente grátis:', msg0: '{t} grátis no Calcrely:', priv: 'O link contém apenas os números que você digitou. Não guardamos nada.',
        recv: 'Alguém compartilhou este resultado com você. Mude os números para fazer o seu cálculo.', eh: 'Adicione esta calculadora ao seu site', ep: 'Grátis para escolas, universidades, empresas e lojas. Copie o código e cole na sua página (bloco HTML). Mantenha o link do Calcrely abaixo da calculadora.',
        ecopy: 'Copiar código', eterms: 'Termos de uso', close: 'Fechar', by: 'Calculadora do Calcrely', of: 'do'},
-  ru: {share: 'Поделиться', wa: 'WhatsApp', copy: 'Копировать ссылку', embed: 'Добавить на свой сайт', copied: 'Ссылка скопирована', more: 'Другие варианты', email: 'E-mail',
+  ru: {print: 'Печать / PDF', pfoot: 'Рассчитано {d} на Calcrely (ориентировочная оценка):', share: 'Поделиться', wa: 'WhatsApp', copy: 'Копировать ссылку', embed: 'Добавить на свой сайт', copied: 'Ссылка скопирована', more: 'Другие варианты', email: 'E-mail',
        msg: 'Посчитал на Calcrely — {t}: {r}. Попробуйте бесплатно:', msg0: '{t} бесплатно на Calcrely:', priv: 'Ссылка содержит только введённые вами числа. Мы ничего не сохраняем.',
        recv: 'Этим результатом с вами поделились. Измените числа, чтобы посчитать своё.', eh: 'Добавьте этот калькулятор на свой сайт', ep: 'Бесплатно для школ, вузов, компаний и магазинов. Скопируйте код и вставьте на свою страницу (HTML-блок). Ссылка на Calcrely под калькулятором должна остаться.',
        ecopy: 'Копировать код', eterms: 'Условия использования', close: 'Закрыть', by: 'Калькулятор от Calcrely', of: 'от'}
@@ -2608,6 +2707,7 @@ function crCopy(text, calc, okMsg){
 }
 function crTrack(name, calc){ try { if(typeof window.gtag === 'function') window.gtag('event', name, {calculator_id: calc.id, site_language: pageLangCode()}); } catch(_) {} }
 const CR_ICON = {
+  print: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5l1.3-1.3-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/></svg>',
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
@@ -2619,6 +2719,7 @@ function crBar(calc){
     + '<button type="button" data-cr="wa">' + CR_ICON.wa + '<span>' + crT('wa') + '</span></button>'
     + '<button type="button" data-cr="copy">' + CR_ICON.link + '<span>' + crT('copy') + '</span></button>'
     + '<button type="button" data-cr="embed">' + CR_ICON.code + '<span>' + crT('embed') + '</span></button>'
+    + '<button type="button" data-cr="print">' + CR_ICON.print + '<span>' + crT('print') + '</span></button>'
     + '<div class="cr-pop" hidden><a data-cr="tg" target="_blank" rel="noopener">Telegram</a><a data-cr="li" target="_blank" rel="noopener">LinkedIn</a>'
     + '<a data-cr="fb" target="_blank" rel="noopener">Facebook</a><a data-cr="x" target="_blank" rel="noopener">X</a><a data-cr="mail">' + crT('email') + '</a>'
     + '<small>' + crT('priv') + '</small></div>';
@@ -2652,6 +2753,22 @@ function crEmbedModal(calc){
   m.dataset.calc = calc.id; document.getElementById('crEmbedCode').value = crEmbedCode(calc); m.hidden = false;
   const ta = document.getElementById('crEmbedCode'); ta.focus(); ta.select();
 }
+/* Print / save as PDF: only this calculator is printed, with the date and page address */
+function crPrint(calc){
+  const root = document.documentElement;
+  document.querySelectorAll('.cr-ppath,.cr-ptarget').forEach(e => e.classList.remove('cr-ppath', 'cr-ptarget'));
+  calc.classList.add('cr-ptarget');
+  for(let e = calc.parentElement; e && e !== document.body; e = e.parentElement) e.classList.add('cr-ppath');
+  let head = calc.querySelector(':scope > .cr-phead');
+  if(!head){ head = document.createElement('p'); head.className = 'cr-phead'; calc.insertBefore(head, calc.firstChild); }
+  let d; try { d = new Date().toLocaleDateString(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : curLocale(), {year: 'numeric', month: 'long', day: 'numeric'}); } catch(_) { d = new Date().toISOString().slice(0, 10); }
+  head.textContent = crT('pfoot').replace('{d}', d) + ' ' + crPageUrl();
+  const closed = [...calc.querySelectorAll('details:not([open])')]; closed.forEach(x => { x.open = true; });
+  root.classList.add('cr-print');
+  const done = () => { root.classList.remove('cr-print'); closed.forEach(x => { x.open = false; }); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  window.print();
+}
 function crOpen(url){ window.open(url, '_blank', 'noopener'); }
 function crHandle(btn){
   const bar = btn.closest('.cr-share'), calc = document.getElementById(bar.dataset.crfor); if(!calc) return;
@@ -2665,6 +2782,7 @@ function crHandle(btn){
   if(k === 'wa'){ crOpen('https://wa.me/?text=' + encodeURIComponent(msg + ' ' + crShareUrl(calc, 'whatsapp'))); crTrack('share_whatsapp', calc); return; }
   if(k === 'copy'){ crCopy(crShareUrl(calc, 'copy'), calc, crT('copied')); crTrack('share_copy', calc); return; }
   if(k === 'embed'){ crEmbedModal(calc); crTrack('embed_open', calc); return; }
+  if(k === 'print'){ crPrint(calc); crTrack('print', calc); return; }
   const map = {
     tg: u => 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(msg),
     li: u => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u),

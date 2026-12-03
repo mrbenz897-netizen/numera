@@ -98,33 +98,38 @@
 <div class="calc" id="zakat">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
   <h2>Calculadora de zakat</h2></div>
-  <p class="desc">Introduce solo los bienes que has tenido durante un año lunar (hégira) completo. Deja en 0 lo que no te corresponda. Los precios son ejemplos: escribe los precios de hoy.</p>
+  <p class="desc">Introduce solo los bienes que has tenido durante un año lunar (hégira) completo. Deja en 0 lo que no te corresponda. Los precios son un ejemplo hipotético: carga el precio de hoy con el botón o escribe el de tu joyero.</p>
   <div class="calc-grid">
     <div class="field"><label for="zkCash">Efectivo y saldos bancarios</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
     <div class="field"><label for="zkGoldG">Oro que tienes (gramos)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
     <div class="field"><label for="zkGoldK">Quilates del oro</label>
       <select id="zkGoldK"><option value="24">24 quilates</option><option value="22">22 quilates</option><option value="21" selected>21 quilates</option><option value="18">18 quilates</option><option value="14">14 quilates</option></select></div>
     <div class="field"><label for="zkGoldPrice">Precio de 1 g de oro de 24 quilates hoy</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
+    <div class="field"><label for="zkJewelG">De ellos: joyas que usas (gramos, mismo quilate)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkJewelRule">Joyas de uso personal</label>
+      <select id="zkJewelRule"><option value="include">Incluir (hanafíes, Ibn Baz)</option><option value="exclude">Excluir (mayoría, Dar al-Ifta)</option></select></div>
     <div class="field"><label for="zkSilverG">Plata que tienes (gramos)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkSilverPrice">Precio de 1 g de plata hoy</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Cargar el precio del oro y la plata de hoy</button><small id="zkLiveNote" aria-live="polite">Precio internacional convertido a tu moneda. El precio de los joyeros puede variar un poco; puedes editar los campos.</small></div>
     <div class="field"><label for="zkInvest">Acciones, fondos y mercancías (valor de mercado)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkRecv">Dinero que te deben y esperas cobrar</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkDebts">Deudas que debes pagar ahora</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
     <div class="field"><label for="zkNisab">Referencia del nisab</label>
-      <select id="zkNisab"><option value="gold">Oro — 85 g de oro puro</option><option value="silver">Plata — 595 g de plata</option></select></div>
+      <select id="zkNisab"><option value="gold">Oro — 85 g de oro puro (24 quilates)</option><option value="gold21">Oro — 85 g de 21 quilates (Dar al-Ifta)</option><option value="silver">Plata — 595 g de plata</option></select></div>
   </div>
   <div class="result">
     <div class="rtitle">Calculadora de zakat</div>
     <div class="rrow"><span>Oro puro (equivalente a 24 quilates)</span><b id="zkPure">—</b></div>
     <div class="rrow"><span>Valor de tu oro</span><b id="zkGoldVal">—</b></div>
+    <div class="rrow"><span>Joyas excluidas (oro puro)</span><b id="zkJewelOut">—</b></div>
     <div class="rrow"><span>Valor de tu plata</span><b id="zkSilverVal">—</b></div>
     <div class="rrow"><span>Bienes netos sujetos a zakat</span><b id="zkTotal">—</b></div>
     <div class="rrow"><span>Valor del nisab</span><b id="zkNisabVal">—</b></div>
     <div class="rrow"><span>¿Debes pagar zakat?</span><b id="zkStatus">—</b></div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zakat a pagar (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
-  <div hidden><span data-tr="zkYes">Sí — tus bienes alcanzan el nisab</span><span data-tr="zkNo">No — tus bienes están por debajo del nisab</span><span data-tr="zkNeedPrice">Escribe el precio del oro o de la plata para calcular el nisab</span><span data-tr="zkGram">g</span></div>
-  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Oro puro = peso × quilates ÷ 24. Bienes netos = efectivo + valor del oro + valor de la plata + inversiones + dinero que te deben − deudas vencidas. Nisab = 85 × precio de 1 g de oro de 24 quilates (o 595 × precio de 1 g de plata). Si los bienes netos ≥ nisab, zakat = bienes netos × 2,5 %. Ejemplo: 20.000 en efectivo + 50 g de oro de 21 quilates a 120,43 por gramo de 24 quilates (43,75 g de oro puro = 5.268,81) − 2.000 de deudas = 23.268,81, por encima del nisab de 10.236,55, así que zakat = 581,72.</span></p>
+  <div hidden><span data-tr="zkYes">Sí — tus bienes alcanzan el nisab</span><span data-tr="zkNo">No — tus bienes están por debajo del nisab</span><span data-tr="zkNeedPrice">Escribe el precio del oro o de la plata para calcular el nisab</span><span data-tr="zkLiveLoad">Cargando precios…</span><span data-tr="zkLiveOk">Actualizado {d}: oro de 24 quilates {g} por gramo, plata {s} por gramo. Fuentes: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">No se pudieron cargar los precios ahora. Escribe tú mismo el precio de hoy.</span><span data-tr="zkGram">g</span></div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Oro puro = peso × quilates ÷ 24. Bienes netos = efectivo + valor del oro + valor de la plata + inversiones + dinero que te deben − deudas vencidas. Nisab = 85 × precio de 1 g de oro de 24 quilates (o 595 × precio de 1 g de plata). Si los bienes netos ≥ nisab, zakat = bienes netos × 2,5 %. Ejemplo: 20.000 en efectivo + 50 g de oro de 21 quilates a 120,43 (precio hipotético) por gramo de 24 quilates (43,75 g de oro puro = 5.268,81) − 2.000 de deudas = 23.268,81, por encima del nisab de 10.236,55, así que zakat = 581,72.</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -165,13 +170,21 @@
   <p>Supón que tienes 20.000 en el banco, 50 g de oro de 21 quilates y una factura de 2.000 que vence ahora. Tu oro vale 5.268,81, así que tus bienes netos sujetos a zakat son 20.000 + 5.268,81 − 2.000 = 23.268,81. Esto supera el nisab del oro de 10.236,55, por lo que debes pagar zakat: 23.268,81 × 2,5 % = 581,72.</p>
 </div></article>
 
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Fuentes y revisión</h2>
+  <p class="trust-date"><b>Última revisión:</b> <time datetime="2026-12-03">3 de diciembre de 2026</time> · por el equipo de Calcrely · <a href="about.html#editorial">Cómo revisamos</a></p>
+  <ol class="trust-src"><li><a href="https://quran.com/9/103" target="_blank" rel="noopener">Corán, sura At-Tawba 9:103 — el mandato de la zakat sobre los bienes</a></li><li><a href="https://quran.com/9/34-35" target="_blank" rel="noopener">Corán 9:34–35 — advertencia contra atesorar oro y plata sin pagar lo debido</a></li><li><a href="https://sunnah.com/bukhari:1454" target="_blank" rel="noopener">Sahih al-Bujari 1454 — «sobre la plata, una cuadragésima parte» (tasa del 2,5 %)</a></li><li><a href="https://sunnah.com/abudawud:1573" target="_blank" rel="noopener">Sunan Abi Dawud 1573 (calificado sahih por al-Albani) — nisab de 20 dinares de oro o 200 dírhams de plata y un año lunar completo (hawl)</a></li><li><a href="https://www.aliftaa.jo/fatwa/4327" target="_blank" rel="noopener">Departamento General de Iftaa de Jordania, fatwa 4327 — nisab = 85 g de oro de 24 quilates (unos 97 g de 21 quilates)</a></li><li><a href="https://www.dar-alifta.org/ar/fatwa/details/22484" target="_blank" rel="noopener">Dar al-Ifta de Egipto, fatwa 22484 — no hay zakat sobre las joyas de uso personal (opinión mayoritaria); nisab de 85 g de oro de 21 quilates</a></li><li><a href="https://binbaz.org.sa/fatwas/12380/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84" target="_blank" rel="noopener">Jeque Ibn Baz, fatwa 12380 — la zakat es obligatoria sobre las joyas usadas o guardadas si alcanzan el nisab (también opinión hanafí)</a></li><li><a href="https://gold-api.com/" target="_blank" rel="noopener">Botón opcional de precio en vivo: gold-api.com (precio internacional) y ExchangeRate-API (tipos de cambio diarios)</a></li></ol>
+  <p class="trust-note">Las normas y los importes oficiales pueden cambiar. Si ves un valor desactualizado, avísanos desde la <a href="contact.html">página de contacto</a> y lo corregiremos.</p>
+</section>
+
 <h2 class="section">Preguntas frecuentes sobre la calculadora de zakat</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">¿Cuánto es el zakat?</div><div class="faq-a">El zakat sobre el dinero, el oro, la plata y las mercancías es el 2,5 % (una cuadragésima parte) de los bienes netos, una vez alcanzado el nisab y transcurrido un año lunar completo.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuál es el nisab del oro?</div><div class="faq-a">85 gramos de oro puro de 24 quilates, que equivalen a unos 97,1 g de oro de 21 quilates o 113,3 g de oro de 18 quilates. Su valor en dinero cambia con el precio diario del oro.</div></div>
   <div class="faq-item"><div class="faq-q">¿Uso el nisab del oro o el de la plata?</div><div class="faq-a">Ambos son válidos. El del oro es habitual para el dinero; el de la plata es más bajo y hace que más personas paguen zakat. Sigue la opinión del sabio u organismo de zakat en el que confíes.</div></div>
   <div class="faq-item"><div class="faq-q">¿Hay zakat sobre mi casa o mi coche?</div><div class="faq-a">No. Los bienes de uso personal, como la vivienda, el coche y los muebles, no están sujetos a zakat. Un inmueble comprado para revenderlo con beneficio se trata como mercancía.</div></div>
-  <div class="faq-item"><div class="faq-q">¿La calculadora usa precios del oro en tiempo real?</div><div class="faq-a">No. Los precios son ejemplos. Escribe el precio de hoy del oro de 24 quilates y de la plata en tu moneda para obtener un resultado exacto.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Hay zakat sobre las joyas de oro que uso?</div><div class="faq-a">Los sabios difieren: la mayoría (malikíes, shafiíes y hanbalíes), seguida por Dar al-Ifta de Egipto, exime las joyas de uso personal; los hanafíes y el jeque Ibn Baz las consideran sujetas a zakat si alcanzan el nisab. Indica el peso de tus joyas y elige la opinión que sigues; las fuentes están arriba.</div></div>
+  <div class="faq-item"><div class="faq-q">¿La calculadora usa precios del oro en tiempo real?</div><div class="faq-a">Sí, de forma opcional. El botón «Cargar el precio del oro y la plata de hoy» obtiene el precio internacional convertido a tu moneda con el cambio del día. Solo se consulta cuando pulsas el botón y el precio de los joyeros puede variar un poco, así que siempre puedes escribir tus propios precios.</div></div>
 </div>
 <!--/content-->
 </main>

@@ -98,33 +98,38 @@
 <div class="calc" id="zakat">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
   <h2>Zakat-Rechner</h2></div>
-  <p class="desc">Geben Sie nur Vermögen ein, das Sie seit einem vollen Mondjahr (Hidschra-Jahr) besitzen. Lassen Sie ein Feld auf 0, wenn es nicht zutrifft. Die Preise sind Beispiele — tragen Sie die heutigen Preise ein.</p>
+  <p class="desc">Geben Sie nur Vermögen ein, das Sie seit einem vollen Mondjahr (Hidschra-Jahr) besitzen. Lassen Sie ein Feld auf 0, wenn es nicht zutrifft. Die Preise sind ein fiktives Beispiel — laden Sie den heutigen Preis per Schaltfläche oder tragen Sie den Preis Ihres Juweliers ein.</p>
   <div class="calc-grid">
     <div class="field"><label for="zkCash">Bargeld und Bankguthaben</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
     <div class="field"><label for="zkGoldG">Ihr Gold (Gramm)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
     <div class="field"><label for="zkGoldK">Goldfeinheit (Karat)</label>
       <select id="zkGoldK"><option value="24">24 Karat</option><option value="22">22 Karat</option><option value="21" selected>21 Karat</option><option value="18">18 Karat</option><option value="14">14 Karat</option></select></div>
     <div class="field"><label for="zkGoldPrice">Heutiger Preis für 1 g Gold (24 Karat)</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
+    <div class="field"><label for="zkJewelG">Davon: getragener Schmuck (Gramm, gleiches Karat)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkJewelRule">Getragener Schmuck</label>
+      <select id="zkJewelRule"><option value="include">Einrechnen (Hanafiten, Ibn Baz)</option><option value="exclude">Ausnehmen (Mehrheit, Dar al-Ifta)</option></select></div>
     <div class="field"><label for="zkSilverG">Ihr Silber (Gramm)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkSilverPrice">Heutiger Preis für 1 g Silber</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Heutigen Gold- und Silberpreis laden</button><small id="zkLiveNote" aria-live="polite">Internationaler Spotpreis, umgerechnet in Ihre Währung. Juwelierpreise können leicht abweichen – Sie können die Felder ändern.</small></div>
     <div class="field"><label for="zkInvest">Aktien, Fonds und Handelsware (Marktwert)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkRecv">Forderungen, die Sie zurückerwarten</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkDebts">Sofort fällige Schulden</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
     <div class="field"><label for="zkNisab">Nisab-Maßstab</label>
-      <select id="zkNisab"><option value="gold">Gold — 85 g reines Gold</option><option value="silver">Silber — 595 g Silber</option></select></div>
+      <select id="zkNisab"><option value="gold">Gold — 85 g Feingold (24 K)</option><option value="gold21">Gold — 85 g 21 K (Dar al-Ifta Ägypten)</option><option value="silver">Silber — 595 g Silber</option></select></div>
   </div>
   <div class="result">
     <div class="rtitle">Zakat-Rechner</div>
     <div class="rrow"><span>Reines Gold (24-Karat-Äquivalent)</span><b id="zkPure">—</b></div>
     <div class="rrow"><span>Wert Ihres Goldes</span><b id="zkGoldVal">—</b></div>
+    <div class="rrow"><span>Ausgenommener Schmuck (Feingold)</span><b id="zkJewelOut">—</b></div>
     <div class="rrow"><span>Wert Ihres Silbers</span><b id="zkSilverVal">—</b></div>
     <div class="rrow"><span>Zakatpflichtiges Nettovermögen</span><b id="zkTotal">—</b></div>
     <div class="rrow"><span>Wert des Nisab</span><b id="zkNisabVal">—</b></div>
     <div class="rrow"><span>Ist Zakat fällig?</span><b id="zkStatus">—</b></div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fällige Zakat (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
-  <div hidden><span data-tr="zkYes">Ja — Ihr Vermögen erreicht den Nisab</span><span data-tr="zkNo">Nein — Ihr Vermögen liegt unter dem Nisab</span><span data-tr="zkNeedPrice">Geben Sie den Gold- oder Silberpreis ein, um den Nisab zu berechnen</span><span data-tr="zkGram">g</span></div>
-  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Reines Gold = Gewicht × Karat ÷ 24. Nettovermögen = Bargeld + Goldwert + Silberwert + Anlagen + Forderungen − fällige Schulden. Nisab = 85 × Preis für 1 g 24-Karat-Gold (oder 595 × Preis für 1 g Silber). Ist das Nettovermögen ≥ Nisab, beträgt die Zakat Nettovermögen × 2,5 %. Beispiel: 20.000 Guthaben + 50 g 21-Karat-Gold bei 120,43 je Gramm 24 Karat (43,75 g reines Gold = 5.268,81) − 2.000 Schulden = 23.268,81, über dem Nisab von 10.236,55, also Zakat = 581,72.</span></p>
+  <div hidden><span data-tr="zkYes">Ja — Ihr Vermögen erreicht den Nisab</span><span data-tr="zkNo">Nein — Ihr Vermögen liegt unter dem Nisab</span><span data-tr="zkNeedPrice">Geben Sie den Gold- oder Silberpreis ein, um den Nisab zu berechnen</span><span data-tr="zkLiveLoad">Preise werden geladen…</span><span data-tr="zkLiveOk">Aktualisiert {d}: Gold 24 K {g} pro Gramm, Silber {s} pro Gramm. Quellen: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Die Preise konnten gerade nicht geladen werden. Bitte tragen Sie den heutigen Preis selbst ein.</span><span data-tr="zkGram">g</span></div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Reines Gold = Gewicht × Karat ÷ 24. Nettovermögen = Bargeld + Goldwert + Silberwert + Anlagen + Forderungen − fällige Schulden. Nisab = 85 × Preis für 1 g 24-Karat-Gold (oder 595 × Preis für 1 g Silber). Ist das Nettovermögen ≥ Nisab, beträgt die Zakat Nettovermögen × 2,5 %. Beispiel: 20.000 Guthaben + 50 g 21-Karat-Gold bei 120,43 (fiktiver Preis) je Gramm 24 Karat (43,75 g reines Gold = 5.268,81) − 2.000 Schulden = 23.268,81, über dem Nisab von 10.236,55, also Zakat = 581,72.</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -165,13 +170,21 @@
   <p>Angenommen, Sie haben 20.000 auf dem Konto, 50 g 21-Karat-Gold und eine jetzt fällige Rechnung über 2.000. Ihr Gold ist 5.268,81 wert, Ihr zakatpflichtiges Nettovermögen beträgt also 20.000 + 5.268,81 − 2.000 = 23.268,81. Das liegt über dem Gold-Nisab von 10.236,55, die Zakat ist also fällig: 23.268,81 × 2,5 % = 581,72.</p>
 </div></article>
 
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Quellen und Prüfung</h2>
+  <p class="trust-date"><b>Zuletzt geprüft:</b> <time datetime="2026-12-03">3. Dezember 2026</time> · vom Calcrely-Team · <a href="about.html#editorial">So prüfen wir</a></p>
+  <ol class="trust-src"><li><a href="https://quran.com/9/103" target="_blank" rel="noopener">Koran, Sure At-Tauba 9:103 — das Gebot der Zakat auf Vermögen</a></li><li><a href="https://quran.com/9/34-35" target="_blank" rel="noopener">Koran 9:34–35 — Warnung vor dem Horten von Gold und Silber ohne die Abgabe</a></li><li><a href="https://sunnah.com/bukhari:1454" target="_blank" rel="noopener">Sahih al-Buchari 1454 — „bei Silber ein Vierzigstel“ (Satz von 2,5 %)</a></li><li><a href="https://sunnah.com/abudawud:1573" target="_blank" rel="noopener">Sunan Abi Dawud 1573 (von al-Albani als sahih eingestuft) — Nisab von 20 Dinar Gold oder 200 Dirham Silber und ein volles Mondjahr (Hawl)</a></li><li><a href="https://www.aliftaa.jo/fatwa/4327" target="_blank" rel="noopener">Allgemeine Iftaa-Behörde Jordaniens, Fatwa 4327 — Nisab = 85 g Gold 24 K (etwa 97 g 21 K)</a></li><li><a href="https://www.dar-alifta.org/ar/fatwa/details/22484" target="_blank" rel="noopener">Ägyptisches Dar al-Ifta, Fatwa 22484 — keine Zakat auf getragenen Schmuck (Mehrheitsmeinung); Nisab 85 g Gold 21 K</a></li><li><a href="https://binbaz.org.sa/fatwas/12380/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84" target="_blank" rel="noopener">Scheich Ibn Baz, Fatwa 12380 — Zakat auf getragenen und aufbewahrten Schmuck ab dem Nisab (auch die hanafitische Ansicht)</a></li><li><a href="https://gold-api.com/" target="_blank" rel="noopener">Optionale Live-Preis-Schaltfläche: gold-api.com (internationaler Spotpreis) und ExchangeRate-API (tägliche Wechselkurse)</a></li></ol>
+  <p class="trust-note">Regeln und amtliche Beträge können sich ändern. Wenn Ihnen ein veralteter Wert auffällt, schreiben Sie uns über die <a href="contact.html">Kontaktseite</a> – wir korrigieren ihn.</p>
+</section>
+
 <h2 class="section">Häufige Fragen zum Zakat-Rechner</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Wie viel beträgt die Zakat?</div><div class="faq-a">Die Zakat auf Geld, Gold, Silber und Handelswaren beträgt 2,5 % (ein Vierzigstel) des zakatpflichtigen Nettovermögens, sobald der Nisab erreicht ist und ein volles Mondjahr vergangen ist.</div></div>
   <div class="faq-item"><div class="faq-q">Wie hoch ist der Nisab für Gold?</div><div class="faq-a">85 Gramm reines 24-Karat-Gold, also etwa 97,1 g 21-Karat-Gold oder 113,3 g 18-Karat-Gold. Der Geldwert ändert sich mit dem täglichen Goldpreis.</div></div>
   <div class="faq-item"><div class="faq-q">Soll ich den Gold- oder den Silber-Nisab verwenden?</div><div class="faq-a">Beide sind anerkannt. Der Goldmaßstab ist bei Geld verbreitet, der Silbermaßstab ist niedriger, sodass mehr Menschen Zakat zahlen. Folgen Sie der Meinung des Gelehrten oder der Zakat-Organisation Ihres Vertrauens.</div></div>
   <div class="faq-item"><div class="faq-q">Fällt Zakat auf mein Haus oder Auto an?</div><div class="faq-a">Nein. Gegenstände für den persönlichen Gebrauch wie Wohnung, Auto und Möbel sind nicht zakatpflichtig. Eine Immobilie, die zum gewinnbringenden Weiterverkauf gekauft wurde, gilt als Handelsware.</div></div>
-  <div class="faq-item"><div class="faq-q">Verwendet der Rechner aktuelle Goldpreise?</div><div class="faq-a">Nein. Die Preise sind Beispiele. Geben Sie für ein genaues Ergebnis den heutigen Preis für 24-Karat-Gold und Silber in Ihrer Währung ein.</div></div>
+  <div class="faq-item"><div class="faq-q">Muss ich Zakat auf getragenen Goldschmuck zahlen?</div><div class="faq-a">Die Gelehrten sind sich uneinig: Die Mehrheit (Malikiten, Schafiiten, Hanbaliten), der auch das ägyptische Dar al-Ifta folgt, befreit getragenen Schmuck; die Hanafiten und Scheich Ibn Baz halten ihn ab dem Nisab für zakatpflichtig. Geben Sie das Gewicht Ihres Schmucks ein und wählen Sie die Ansicht, der Sie folgen – die Quellen stehen oben.</div></div>
+  <div class="faq-item"><div class="faq-q">Verwendet der Rechner aktuelle Goldpreise?</div><div class="faq-a">Optional ja. Mit „Heutigen Gold- und Silberpreis laden“ wird der internationale Spotpreis geladen und mit dem Tageskurs in Ihre Währung umgerechnet. Das geschieht nur, wenn Sie die Schaltfläche antippen. Juwelierpreise können leicht abweichen, daher können Sie die Preise jederzeit selbst eintragen.</div></div>
 </div>
 <!--/content-->
 </main>

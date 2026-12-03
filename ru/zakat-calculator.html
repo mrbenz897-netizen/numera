@@ -98,33 +98,38 @@
 <div class="calc" id="zakat">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
   <h2>Калькулятор закята</h2></div>
-  <p class="desc">Вводите только имущество, которым вы владеете полный лунный год (год по хиджре). Оставьте 0 в полях, которые вас не касаются. Цены указаны для примера — введите сегодняшние цены.</p>
+  <p class="desc">Вводите только имущество, которым вы владеете полный лунный год (год по хиджре). Оставьте 0 в полях, которые вас не касаются. Цены — условный пример: загрузите сегодняшнюю цену кнопкой или введите цену вашего ювелира.</p>
   <div class="calc-grid">
     <div class="field"><label for="zkCash">Наличные и деньги на счетах</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
     <div class="field"><label for="zkGoldG">Ваше золото (граммы)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
     <div class="field"><label for="zkGoldK">Проба золота (карат)</label>
       <select id="zkGoldK"><option value="24">24 карата (999)</option><option value="22">22 карата (916)</option><option value="21" selected>21 карат (875)</option><option value="18">18 карат (750)</option><option value="14">14 карат (585)</option></select></div>
     <div class="field"><label for="zkGoldPrice">Цена 1 г золота 24 карата сегодня</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
+    <div class="field"><label for="zkJewelG">Из них: носимые украшения (граммы, та же проба)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkJewelRule">Носимые украшения</label>
+      <select id="zkJewelRule"><option value="include">Учитывать (ханафиты, Ибн Баз)</option><option value="exclude">Не учитывать (большинство, Дар аль-Ифта)</option></select></div>
     <div class="field"><label for="zkSilverG">Ваше серебро (граммы)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkSilverPrice">Цена 1 г серебра сегодня</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Загрузить сегодняшние цены золота и серебра</button><small id="zkLiveNote" aria-live="polite">Международная спотовая цена в вашей валюте. Цены ювелиров могут немного отличаться — поля можно изменить.</small></div>
     <div class="field"><label for="zkInvest">Акции, фонды и товары для продажи (рыночная стоимость)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkRecv">Деньги, которые вам должны и вернут</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkDebts">Долги, которые нужно погасить сейчас</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
     <div class="field"><label for="zkNisab">Нисаб по</label>
-      <select id="zkNisab"><option value="gold">Золоту — 85 г чистого золота</option><option value="silver">Серебру — 595 г серебра</option></select></div>
+      <select id="zkNisab"><option value="gold">Золоту — 85 г чистого золота (24 карата)</option><option value="gold21">Золоту — 85 г 21 карата (Дар аль-Ифта)</option><option value="silver">Серебру — 595 г серебра</option></select></div>
   </div>
   <div class="result">
     <div class="rtitle">Калькулятор закята</div>
     <div class="rrow"><span>Чистое золото (в пересчёте на 24 карата)</span><b id="zkPure">—</b></div>
     <div class="rrow"><span>Стоимость вашего золота</span><b id="zkGoldVal">—</b></div>
+    <div class="rrow"><span>Исключённые украшения (чистое золото)</span><b id="zkJewelOut">—</b></div>
     <div class="rrow"><span>Стоимость вашего серебра</span><b id="zkSilverVal">—</b></div>
     <div class="rrow"><span>Чистое облагаемое имущество</span><b id="zkTotal">—</b></div>
     <div class="rrow"><span>Стоимость нисаба</span><b id="zkNisabVal">—</b></div>
     <div class="rrow"><span>Нужно ли платить закят?</span><b id="zkStatus">—</b></div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Сумма закята (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
-  <div hidden><span data-tr="zkYes">Да — ваше имущество достигает нисаба</span><span data-tr="zkNo">Нет — ваше имущество ниже нисаба</span><span data-tr="zkNeedPrice">Введите цену золота или серебра, чтобы рассчитать нисаб</span><span data-tr="zkGram">г</span></div>
-  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Чистое золото = вес × карат ÷ 24. Чистое имущество = наличные + стоимость золота + стоимость серебра + вложения + долги вам − долги к оплате сейчас. Нисаб = 85 × цена 1 г золота 24 карата (или 595 × цена 1 г серебра). Если чистое имущество ≥ нисаба, закят = чистое имущество × 2,5 %. Пример: 20 000 на счёте + 50 г золота 21 карат при цене 120,43 за грамм 24 карат (43,75 г чистого золота = 5 268,81) − 2 000 долгов = 23 268,81, это выше нисаба 10 236,55, значит закят = 581,72.</span></p>
+  <div hidden><span data-tr="zkYes">Да — ваше имущество достигает нисаба</span><span data-tr="zkNo">Нет — ваше имущество ниже нисаба</span><span data-tr="zkNeedPrice">Введите цену золота или серебра, чтобы рассчитать нисаб</span><span data-tr="zkLiveLoad">Загрузка цен…</span><span data-tr="zkLiveOk">Обновлено {d}: золото 24 карата {g} за грамм, серебро {s} за грамм. Источники: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Не удалось загрузить цены. Пожалуйста, введите сегодняшнюю цену вручную.</span><span data-tr="zkGram">г</span></div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Чистое золото = вес × карат ÷ 24. Чистое имущество = наличные + стоимость золота + стоимость серебра + вложения + долги вам − долги к оплате сейчас. Нисаб = 85 × цена 1 г золота 24 карата (или 595 × цена 1 г серебра). Если чистое имущество ≥ нисаба, закят = чистое имущество × 2,5 %. Пример: 20 000 на счёте + 50 г золота 21 карат при цене 120,43 (условная цена) за грамм 24 карат (43,75 г чистого золота = 5 268,81) − 2 000 долгов = 23 268,81, это выше нисаба 10 236,55, значит закят = 581,72.</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -165,13 +170,21 @@
   <p>Допустим, у вас 20 000 на счёте, 50 г золота 21 карат и счёт на 2 000, который нужно оплатить сейчас. Ваше золото стоит 5 268,81, значит чистое облагаемое имущество — 20 000 + 5 268,81 − 2 000 = 23 268,81. Это выше нисаба по золоту в 10 236,55, поэтому закят обязателен: 23 268,81 × 2,5 % = 581,72.</p>
 </div></article>
 
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Источники и проверка</h2>
+  <p class="trust-date"><b>Последняя проверка:</b> <time datetime="2026-12-03">3 декабря 2026 г.</time> · командой Calcrely · <a href="about.html#editorial">Как мы проверяем</a></p>
+  <ol class="trust-src"><li><a href="https://quran.com/9/103" target="_blank" rel="noopener">Коран, сура «Ат-Тауба» 9:103 — повеление взимать закят с имущества</a></li><li><a href="https://quran.com/9/34-35" target="_blank" rel="noopener">Коран 9:34–35 — предостережение от накопления золота и серебра без выплаты закята</a></li><li><a href="https://sunnah.com/bukhari:1454" target="_blank" rel="noopener">Сахих аль-Бухари 1454 — «с серебра — одна сороковая» (ставка 2,5 %)</a></li><li><a href="https://sunnah.com/abudawud:1573" target="_blank" rel="noopener">Сунан Абу Дауда 1573 (достоверный по оценке аль-Албани) — нисаб 20 динаров золота или 200 дирхамов серебра и полный лунный год (хауль)</a></li><li><a href="https://www.aliftaa.jo/fatwa/4327" target="_blank" rel="noopener">Главное управление фетв Иордании, фетва 4327 — нисаб = 85 г золота 24 карата (около 97 г золота 21 карата)</a></li><li><a href="https://www.dar-alifta.org/ar/fatwa/details/22484" target="_blank" rel="noopener">Дар аль-Ифта Египта, фетва 22484 — с носимых украшений закят не взимается (мнение большинства); нисаб 85 г золота 21 карата</a></li><li><a href="https://binbaz.org.sa/fatwas/12380/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84" target="_blank" rel="noopener">Шейх Ибн Баз, фетва 12380 — закят обязателен с украшений, носимых и хранимых, при достижении нисаба (также мнение ханафитов)</a></li><li><a href="https://gold-api.com/" target="_blank" rel="noopener">Необязательная кнопка актуальной цены: gold-api.com (международная спотовая цена) и ExchangeRate-API (ежедневные курсы валют)</a></li></ol>
+  <p class="trust-note">Правила и официальные суммы могут меняться. Если вы заметили устаревшее значение, сообщите нам через <a href="contact.html">страницу контактов</a>, и мы его исправим.</p>
+</section>
+
 <h2 class="section">Частые вопросы о калькуляторе закята</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Сколько составляет закят?</div><div class="faq-a">Закят с денег, золота, серебра и товаров для продажи — 2,5 % (одна сороковая) чистого облагаемого имущества, когда достигнут нисаб и прошёл полный лунный год.</div></div>
   <div class="faq-item"><div class="faq-q">Каков нисаб по золоту?</div><div class="faq-a">85 граммов чистого золота 24 карата, то есть около 97,1 г золота 21 карат (875 проба) или 113,3 г золота 18 карат (750 проба). Его денежная стоимость меняется вместе с ценой золота.</div></div>
   <div class="faq-item"><div class="faq-q">Какой нисаб выбрать — по золоту или по серебру?</div><div class="faq-a">Признаются оба. Золотой нисаб часто используют для денег, серебряный ниже, и поэтому закят платит больше людей. Следуйте мнению учёного или организации, которым доверяете.</div></div>
   <div class="faq-item"><div class="faq-q">Нужно ли платить закят с квартиры или машины?</div><div class="faq-a">Нет. Вещи для личного пользования — жильё, автомобиль, мебель — закятом не облагаются. Недвижимость, купленная для перепродажи с прибылью, считается товаром.</div></div>
-  <div class="faq-item"><div class="faq-q">Использует ли калькулятор актуальные цены на золото?</div><div class="faq-a">Нет. Цены указаны для примера. Для точного результата введите сегодняшнюю цену золота 24 карата и серебра в вашей валюте.</div></div>
+  <div class="faq-item"><div class="faq-q">Нужно ли платить закят с золотых украшений, которые я ношу?</div><div class="faq-a">Мнения учёных расходятся: большинство (маликиты, шафииты, ханбалиты), а также Дар аль-Ифта Египта освобождают носимые украшения; ханафиты и шейх Ибн Баз считают их облагаемыми при достижении нисаба. Укажите вес украшений и выберите мнение, которому вы следуете, — источники приведены выше.</div></div>
+  <div class="faq-item"><div class="faq-q">Использует ли калькулятор актуальные цены на золото?</div><div class="faq-a">Да, по желанию. Кнопка «Загрузить сегодняшние цены золота и серебра» получает международную спотовую цену и пересчитывает её в вашу валюту по курсу дня. Запрос выполняется только при нажатии кнопки; цены ювелиров могут немного отличаться, поэтому цены всегда можно ввести вручную.</div></div>
 </div>
 <!--/content-->
 </main>

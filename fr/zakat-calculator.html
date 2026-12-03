@@ -98,33 +98,38 @@
 <div class="calc" id="zakat">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
   <h2>Calculateur de zakat</h2></div>
-  <p class="desc">Saisissez seulement les biens que vous possédez depuis une année lunaire (hégirienne) complète. Laissez 0 si un champ ne vous concerne pas. Les prix sont des exemples : saisissez les prix du jour.</p>
+  <p class="desc">Saisissez seulement les biens que vous possédez depuis une année lunaire (hégirienne) complète. Laissez 0 si un champ ne vous concerne pas. Les prix affichés sont un exemple fictif : chargez le cours du jour avec le bouton ou saisissez le prix de votre bijoutier.</p>
   <div class="calc-grid">
     <div class="field"><label for="zkCash">Espèces et soldes bancaires</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
     <div class="field"><label for="zkGoldG">Or possédé (grammes)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
     <div class="field"><label for="zkGoldK">Carat de l'or</label>
       <select id="zkGoldK"><option value="24">24 carats</option><option value="22">22 carats</option><option value="21" selected>21 carats</option><option value="18">18 carats</option><option value="14">14 carats</option></select></div>
     <div class="field"><label for="zkGoldPrice">Prix du gramme d'or 24 carats aujourd'hui</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
+    <div class="field"><label for="zkJewelG">Dont : bijoux portés (grammes, même carat)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkJewelRule">Bijoux portés</label>
+      <select id="zkJewelRule"><option value="include">Inclure (hanafites, Ibn Baz)</option><option value="exclude">Exclure (majorité, Dar al-Ifta)</option></select></div>
     <div class="field"><label for="zkSilverG">Argent métal possédé (grammes)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkSilverPrice">Prix du gramme d'argent aujourd'hui</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Charger le cours de l’or et de l’argent du jour</button><small id="zkLiveNote" aria-live="polite">Cours international converti dans votre devise. Le prix des bijoutiers peut légèrement différer : vous pouvez modifier les champs.</small></div>
     <div class="field"><label for="zkInvest">Actions, fonds et marchandises (valeur de marché)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkRecv">Sommes qu'on vous doit et que vous comptez récupérer</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
     <div class="field"><label for="zkDebts">Dettes à payer maintenant</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
     <div class="field"><label for="zkNisab">Référence du nisab</label>
-      <select id="zkNisab"><option value="gold">Or — 85 g d'or pur</option><option value="silver">Argent — 595 g d'argent</option></select></div>
+      <select id="zkNisab"><option value="gold">Or — 85 g d’or pur (24 carats)</option><option value="gold21">Or — 85 g en 21 carats (Dar al-Ifta)</option><option value="silver">Argent — 595 g d'argent</option></select></div>
   </div>
   <div class="result">
     <div class="rtitle">Calculateur de zakat</div>
     <div class="rrow"><span>Or pur (équivalent 24 carats)</span><b id="zkPure">—</b></div>
     <div class="rrow"><span>Valeur de votre or</span><b id="zkGoldVal">—</b></div>
+    <div class="rrow"><span>Bijoux portés exclus (or pur)</span><b id="zkJewelOut">—</b></div>
     <div class="rrow"><span>Valeur de votre argent métal</span><b id="zkSilverVal">—</b></div>
     <div class="rrow"><span>Biens nets soumis à la zakat</span><b id="zkTotal">—</b></div>
     <div class="rrow"><span>Valeur du nisab</span><b id="zkNisabVal">—</b></div>
     <div class="rrow"><span>La zakat est-elle due ?</span><b id="zkStatus">—</b></div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zakat due (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
-  <div hidden><span data-tr="zkYes">Oui — vos biens atteignent le nisab</span><span data-tr="zkNo">Non — vos biens sont sous le nisab</span><span data-tr="zkNeedPrice">Saisissez le prix de l'or ou de l'argent pour calculer le nisab</span><span data-tr="zkGram">g</span></div>
-  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Or pur = poids × carat ÷ 24. Biens nets = espèces + valeur de l'or + valeur de l'argent + placements + sommes dues − dettes exigibles. Nisab = 85 × prix du gramme d'or 24 carats (ou 595 × prix du gramme d'argent). Si les biens nets ≥ nisab, zakat = biens nets × 2,5 %. Exemple : 20 000 d'épargne + 50 g d'or 21 carats à 120,43 le gramme de 24 carats (43,75 g d'or pur = 5 268,81) − 2 000 de dettes = 23 268,81, au-dessus du nisab de 10 236,55, donc zakat = 581,72.</span></p>
+  <div hidden><span data-tr="zkYes">Oui — vos biens atteignent le nisab</span><span data-tr="zkNo">Non — vos biens sont sous le nisab</span><span data-tr="zkNeedPrice">Saisissez le prix de l'or ou de l'argent pour calculer le nisab</span><span data-tr="zkLiveLoad">Chargement des cours…</span><span data-tr="zkLiveOk">Mis à jour {d} : or 24 carats {g} le gramme, argent {s} le gramme. Sources : gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Impossible de charger les cours pour le moment. Saisissez le prix du jour vous-même.</span><span data-tr="zkGram">g</span></div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Or pur = poids × carat ÷ 24. Biens nets = espèces + valeur de l'or + valeur de l'argent + placements + sommes dues − dettes exigibles. Nisab = 85 × prix du gramme d'or 24 carats (ou 595 × prix du gramme d'argent). Si les biens nets ≥ nisab, zakat = biens nets × 2,5 %. Exemple : 20 000 d'épargne + 50 g d'or 21 carats à 120,43 (prix fictif) le gramme de 24 carats (43,75 g d'or pur = 5 268,81) − 2 000 de dettes = 23 268,81, au-dessus du nisab de 10 236,55, donc zakat = 581,72.</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -165,13 +170,21 @@
   <p>Supposons que vous ayez 20 000 en banque, 50 g d'or 21 carats et une facture de 2 000 à payer maintenant. Votre or vaut 5 268,81, donc vos biens nets soumis à la zakat sont 20 000 + 5 268,81 − 2 000 = 23 268,81. C'est au-dessus du nisab de l'or de 10 236,55, donc la zakat est due : 23 268,81 × 2,5 % = 581,72.</p>
 </div></article>
 
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Sources et vérification</h2>
+  <p class="trust-date"><b>Dernière vérification:</b> <time datetime="2026-12-03">3 décembre 2026</time> · par l’équipe Calcrely · <a href="about.html#editorial">Notre méthode de vérification</a></p>
+  <ol class="trust-src"><li><a href="https://quran.com/9/103" target="_blank" rel="noopener">Coran, sourate At-Tawba 9:103 — l’ordre de prélever la zakat sur les biens</a></li><li><a href="https://quran.com/9/34-35" target="_blank" rel="noopener">Coran 9:34–35 — mise en garde contre la thésaurisation de l’or et de l’argent sans en acquitter le dû</a></li><li><a href="https://sunnah.com/bukhari:1454" target="_blank" rel="noopener">Sahih al-Bukhari 1454 — « sur l’argent, un quarantième » (taux de 2,5 %)</a></li><li><a href="https://sunnah.com/abudawud:1573" target="_blank" rel="noopener">Sunan Abi Dawud 1573 (jugé sahih par al-Albani) — nisab de 20 dinars d’or ou 200 dirhams d’argent, et une année lunaire complète (hawl)</a></li><li><a href="https://www.aliftaa.jo/fatwa/4327" target="_blank" rel="noopener">Département général de l’Iftaa de Jordanie, fatwa 4327 — nisab = 85 g d’or 24 carats (environ 97 g en 21 carats)</a></li><li><a href="https://www.dar-alifta.org/ar/fatwa/details/22484" target="_blank" rel="noopener">Dar al-Ifta d’Égypte, fatwa 22484 — pas de zakat sur les bijoux portés pour la parure (avis majoritaire) ; nisab de 85 g d’or 21 carats</a></li><li><a href="https://binbaz.org.sa/fatwas/12380/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D8%B2%D9%83%D8%A7%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84" target="_blank" rel="noopener">Cheikh Ibn Baz, fatwa 12380 — zakat due sur les bijoux portés ou conservés dès le nisab (c’est aussi l’avis hanafite)</a></li><li><a href="https://gold-api.com/" target="_blank" rel="noopener">Bouton de cours en direct (facultatif) : gold-api.com (cours international) et ExchangeRate-API (taux de change quotidiens)</a></li></ol>
+  <p class="trust-note">Les règles et les montants officiels peuvent changer. Si vous remarquez une valeur dépassée, signalez-la via la <a href="contact.html">page de contact</a> et nous la corrigerons.</p>
+</section>
+
 <h2 class="section">Questions fréquentes sur le calcul de la zakat</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Combien représente la zakat ?</div><div class="faq-a">La zakat sur l'argent, l'or, l'argent métal et les marchandises est de 2,5 % (un quarantième) des biens nets, une fois le nisab atteint et une année lunaire complète écoulée.</div></div>
   <div class="faq-item"><div class="faq-q">Quel est le nisab de l'or ?</div><div class="faq-a">85 grammes d'or pur 24 carats, soit environ 97,1 g d'or 21 carats ou 113,3 g d'or 18 carats. Sa valeur en monnaie change avec le cours quotidien de l'or.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il utiliser le nisab de l'or ou de l'argent ?</div><div class="faq-a">Les deux sont reconnus. Le nisab de l'or est courant pour l'argent liquide, celui de l'argent est plus bas et fait donc payer la zakat à plus de personnes. Suivez l'avis du savant ou de l'organisme de zakat en qui vous avez confiance.</div></div>
   <div class="faq-item"><div class="faq-q">Doit-on la zakat sur sa maison ou sa voiture ?</div><div class="faq-a">Non. Les biens d'usage personnel, comme le logement, la voiture et les meubles, ne sont pas soumis à la zakat. Un bien acheté pour être revendu avec profit est traité comme une marchandise.</div></div>
-  <div class="faq-item"><div class="faq-q">Le calculateur utilise-t-il le cours de l'or en direct ?</div><div class="faq-a">Non. Les prix sont des exemples. Saisissez le prix du jour de l'or 24 carats et de l'argent dans votre devise pour un résultat exact.</div></div>
+  <div class="faq-item"><div class="faq-q">Les bijoux en or que je porte sont-ils soumis à la zakat ?</div><div class="faq-a">Les savants divergent : la majorité (malikites, chaféites, hanbalites), suivie par Dar al-Ifta d’Égypte, exempte les bijoux portés ; les hanafites et cheikh Ibn Baz les soumettent à la zakat dès le nisab. Indiquez le poids de vos bijoux et choisissez l’avis que vous suivez — les sources sont listées plus haut.</div></div>
+  <div class="faq-item"><div class="faq-q">Le calculateur utilise-t-il le cours de l'or en direct ?</div><div class="faq-a">Oui, en option. Le bouton « Charger le cours de l’or et de l’argent du jour » récupère le cours international, converti dans votre devise au taux du jour. Rien n’est chargé tant que vous n’appuyez pas sur le bouton, et le prix des bijoutiers peut légèrement différer : vous pouvez toujours saisir vos propres prix.</div></div>
 </div>
 <!--/content-->
 </main>
