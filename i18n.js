@@ -27,6 +27,9 @@ var CUR_BY_REGION = {US:'USD',SA:'SAR',AE:'AED',EG:'EGP',KW:'KWD',QA:'QAR',BH:'B
   DE:'EUR',FR:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IE:'EUR',FI:'EUR',GR:'EUR',LU:'EUR',SK:'EUR',SI:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',CY:'EUR',MT:'EUR',HR:'EUR'};
 var CUR_BY_TZ = {'Asia/Riyadh':'SA','Africa/Cairo':'EG','Asia/Dubai':'AE','Asia/Kuwait':'KW','Asia/Qatar':'QA','Asia/Bahrain':'BH','Asia/Muscat':'OM','Asia/Amman':'JO','Asia/Baghdad':'IQ','Asia/Beirut':'LB','Asia/Damascus':'SY','Asia/Aden':'YE','Africa/Khartoum':'SD','Africa/Tripoli':'LY','Africa/Tunis':'TN','Africa/Algiers':'DZ','Africa/Casablanca':'MA','Africa/El_Aaiun':'MA','Africa/Nouakchott':'MR','Europe/Istanbul':'TR','Asia/Istanbul':'TR','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Jakarta':'ID','Asia/Kuala_Lumpur':'MY','Asia/Manila':'PH','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Johannesburg':'ZA','Asia/Shanghai':'CN','Asia/Urumqi':'CN','Asia/Tokyo':'JP','Asia/Seoul':'KR','Europe/Moscow':'RU','Europe/Samara':'RU','Europe/Volgograd':'RU','Europe/Kaliningrad':'RU','Asia/Yekaterinburg':'RU','Asia/Omsk':'RU','Asia/Novosibirsk':'RU','Asia/Krasnoyarsk':'RU','Asia/Irkutsk':'RU','Asia/Vladivostok':'RU','Europe/Kiev':'UA','Europe/Kyiv':'UA','Asia/Almaty':'KZ','America/Sao_Paulo':'BR','America/Fortaleza':'BR','America/Recife':'BR','America/Bahia':'BR','America/Manaus':'BR','America/Belem':'BR','America/Mexico_City':'MX','America/Monterrey':'MX','America/Tijuana':'MX','America/Cancun':'MX','America/Argentina/Buenos_Aires':'AR','America/Buenos_Aires':'AR','America/Bogota':'CO','America/Santiago':'CL','America/Lima':'PE','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Winnipeg':'CA','America/Halifax':'CA','America/St_Johns':'CA','America/Regina':'CA','Pacific/Auckland':'NZ','Europe/London':'GB','Europe/Zurich':'CH','Europe/Stockholm':'SE','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Warsaw':'PL','Europe/Prague':'CZ','Europe/Budapest':'HU','Europe/Bucharest':'RO',
   'Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Atlantic/Canary':'ES','Europe/Lisbon':'PT','Atlantic/Madeira':'PT','Atlantic/Azores':'PT','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Vienna':'AT','Europe/Dublin':'IE','Europe/Helsinki':'FI','Europe/Athens':'GR','Europe/Luxembourg':'LU','Europe/Bratislava':'SK','Europe/Ljubljana':'SI','Europe/Tallinn':'EE','Europe/Riga':'LV','Europe/Vilnius':'LT','Asia/Nicosia':'CY','Europe/Nicosia':'CY','Europe/Malta':'MT','Europe/Zagreb':'HR'};
+/* Default currency follows the PAGE language (URL), not the browser: /ar/ -> SAR, /de/ -> EUR ...
+   A currency the visitor picked manually is saved and always wins over this default. */
+var CUR_BY_LANG = {en:'USD',ar:'SAR',de:'EUR',fr:'EUR',es:'EUR',zh:'CNY',pt:'EUR',ru:'RUB'};
 function detectCurrency(){
   try {
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
@@ -47,7 +50,7 @@ function numeraCurrency(){
   if(CURRENT_CUR) return CURRENT_CUR;
   var c = null;
   try { c = localStorage.getItem(CUR_KEY); } catch (_) {}
-  if(!c || CUR_LIST.indexOf(c) === -1) c = detectCurrency();
+  if(!c || CUR_LIST.indexOf(c) === -1) c = CUR_BY_LANG[PAGE_LANG] || detectCurrency();
   if(CUR_LIST.indexOf(c) === -1) c = 'USD';
   CURRENT_CUR = c;
   return c;
