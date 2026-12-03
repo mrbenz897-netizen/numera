@@ -101,20 +101,20 @@
   <h2>Zakat Calculator</h2></div>
   <p class="desc">Enter only wealth you have owned for a full lunar (Hijri) year. Leave a field at 0 if it does not apply to you. The prices shown are a hypothetical example — tap the button to load today’s price or type your jeweler’s price.</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">Cash and bank balances</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">Gold you own (grams)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">Cash and bank balances</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">Gold you own (grams)</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">Gold karat</label>
       <select id="zkGoldK"><option value="24">24K</option><option value="22">22K</option><option value="21" selected>21K</option><option value="18">18K</option><option value="14">14K</option></select></div>
-    <div class="field"><label for="zkGoldPrice">Price of 1 g of 24K gold today</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">Of which: jewelry you wear (grams, same karat)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">Price of 1 g of 24K gold today</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">Of which: jewelry you wear (grams, same karat)</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">Jewelry you wear</label>
       <select id="zkJewelRule"><option value="include">Include (Hanafi view, Ibn Baz)</option><option value="exclude">Exclude (majority, Dar al-Ifta Egypt)</option></select></div>
-    <div class="field"><label for="zkSilverG">Silver you own (grams)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">Price of 1 g of silver today</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">Silver you own (grams)</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">Price of 1 g of silver today</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Get today’s gold and silver price</button><small id="zkLiveNote" aria-live="polite">International spot price, converted into your currency. Jewelers’ prices may differ slightly — you can edit the fields.</small></div>
-    <div class="field"><label for="zkInvest">Shares, funds and trade goods (market value)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">Money owed to you that you expect to receive</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">Debts you must pay now</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">Shares, funds and trade goods (market value)</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">Money owed to you that you expect to receive</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">Debts you must pay now</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">Nisab standard</label>
       <select id="zkNisab"><option value="gold">Gold — 85 g of pure 24K gold</option><option value="gold21">Gold — 85 g of 21K (Dar al-Ifta Egypt)</option><option value="silver">Silver — 595 g of silver</option></select></div>
   </div>
@@ -130,6 +130,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zakat due (2.5%)</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">Yes — your wealth reaches the nisab</span><span data-tr="zkNo">No — your wealth is below the nisab</span><span data-tr="zkNeedPrice">Enter the gold or silver price to find the nisab</span><span data-tr="zkLiveLoad">Loading prices…</span><span data-tr="zkLiveOk">Updated {d}: 24K gold {g} per gram, silver {s} per gram. Sources: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Prices could not be loaded right now. Please type today’s price yourself.</span><span data-tr="zkGram">g</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>Note:</b> the result is an arithmetic estimate, not a fatwa. The calculator <b>does not track the hawl (lunar year) automatically</b>: enter only wealth you have held for a full Hijri year at or above the nisab. Wealth acquired during the year (salary, gifts, profit) is treated differently depending on its type and the school of thought: some add it to your existing wealth, others start a separate year for it. The nisab standard and the ruling on worn jewelry are matters of scholarly difference; the calculator shows the options without preferring one, so follow a scholar or zakat body you trust. Changing the currency changes the label only; numbers are not converted.</p>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Pure gold = weight × karat ÷ 24. Net wealth = cash + gold value + silver value + investments + money owed to you − debts due now. Nisab = 85 × price of 1 g of 24K gold (or 595 × price of 1 g of silver). If net wealth ≥ nisab, zakat = net wealth × 2.5%. Example: 20,000 cash + 50 g of 21K gold at 120.43 (hypothetical price) per gram of 24K (43.75 g pure = 5,268.81) − 2,000 debts = 23,268.81, above the 10,236.55 nisab, so zakat = 581.72.</span></p>
 </div>
 

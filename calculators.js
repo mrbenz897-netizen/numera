@@ -1561,37 +1561,354 @@ function vatCalc(){
   setT('vtNet', money(net)); setT('vtTax', money(tax)); setT('vtGross', money(gross));
 }
 
-/* Zakat: 2.5% of net zakatable wealth if it reaches the nisab (85 g pure gold, 85 g of 21K per Egyptian Dar al-Ifta, or 595 g silver).
-   Worn jewelry can be excluded (majority view) or included (Hanafi view / Ibn Baz). */
+/* ===== Zakat calculator (audited Dec 2026) =====
+   zkParseNumber  : the one place where typed text becomes a number (Arabic-Indic and Persian digits, Arabic
+                    decimal/thousands marks, clear errors for negative, invalid, ambiguous or huge values).
+   zakatEngine    : pure function, no DOM. Money is handled in integer minor units (cents) so that a net
+                    wealth exactly equal to the nisab counts as reaching it (85 x 120.43 = 10236.55, not ...0001).
+   The calculator applies arithmetic only. Which nisab standard and which ruling on worn jewelry to follow are
+   scholarly opinions that the visitor chooses; nothing here marks one of them as the only valid view. */
+const ZK_MAX = {money: 1e13, grams: 1e7, price: 1e9};
+const ZK_KARATS = [24, 22, 21, 18, 14];
+const ZK_NUM_KEYS = ['cash', 'goldG', 'goldPrice', 'jewelG', 'silverG', 'silverPrice', 'invest', 'recv', 'debts'];
+function zkParseNumber(raw, opts){
+  opts = opts || {};
+  let s = String(raw == null ? '' : raw)
+    .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/\u066B/g, '.').replace(/[\u066C\u060C]/g, ',')
+    .replace(/[\s\u00A0\u202F\u2009\u200E\u200F\u061C\u066A']/g, '');
+  if(s === '') return {ok: true, empty: true, value: 0};
+  if(/^[-\u2212\u2012\u2013\u2014]/.test(s)) return {ok: false, code: 'negative'};
+  if(s[0] === '+') s = s.slice(1);
+  if(!/^[0-9.,]+$/.test(s) || !/[0-9]/.test(s)) return {ok: false, code: 'invalid'};
+  const cd = !!opts.commaDecimal;           /* de, fr, es, pt, ru write 1.500,50 */
+  let t;
+  if(/^\d+$/.test(s)) t = s;
+  else if(/^\d+\.$/.test(s)) t = s.slice(0, -1);
+  else if(/^\d*\.\d+$/.test(s)) { if(cd && /^\d{1,3}\.\d{3}$/.test(s)) return {ok: false, code: 'ambiguous'}; t = s; }
+  else if(/^\d+,\d+$/.test(s)) {
+    if(/^\d{1,3},\d{3}$/.test(s)) { if(cd) return {ok: false, code: 'ambiguous'}; t = s.replace(',', ''); }
+    else if(/^\d+,\d{1,2}$/.test(s)) t = s.replace(',', '.');
+    else return {ok: false, code: 'ambiguous'};
+  }
+  else if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) t = s.replace(/,/g, '');
+  else if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) t = s.replace(/\./g, '').replace(',', '.');
+  else return {ok: false, code: /[.,]{2,}|^[.,]|[.,]$/.test(s) ? 'invalid' : 'ambiguous'};
+  const v = Number(t);
+  if(!isFinite(v)) return {ok: false, code: 'tooLarge'};
+  if(opts.max && v > opts.max) return {ok: false, code: 'tooLarge'};
+  return {ok: true, empty: false, value: v};
+}
+function zkCents(x){ return Math.round(+(x * 100).toPrecision(15)); }
+/* input: {cash, goldG, karat, goldPrice, jewelG, jewelRule:'include'|'exclude', silverG, silverPrice, invest, recv, debts,
+           nisabStd:'gold'|'gold21'|'silver'}; numbers >= 0, or null/undefined for an empty field.
+   Prices are per gram in the visitor's currency (24K gold, silver). All money results are integer cents. */
+function zakatEngine(inp){
+  inp = inp || {};
+  const errors = [], warnings = [], v = {};
+  ZK_NUM_KEYS.forEach(k => {
+    const x = inp[k];
+    if(x == null || x === '') { v[k] = 0; return; }
+    if(typeof x !== 'number' || !isFinite(x)) errors.push({field: k, code: 'invalid'});
+    else if(x < 0) errors.push({field: k, code: 'negative'});
+    else v[k] = x;
+  });
+  const karat = Number(inp.karat == null ? 24 : inp.karat);
+  if(ZK_KARATS.indexOf(karat) < 0) errors.push({field: 'karat', code: 'invalid'});
+  const rule = inp.jewelRule === 'exclude' ? 'exclude' : 'include';
+  const std = ['gold', 'gold21', 'silver'].indexOf(inp.nisabStd) >= 0 ? inp.nisabStd : 'gold';
+  if(!errors.length && v.jewelG > v.goldG) errors.push({field: 'jewelG', code: 'jewelGtGold'});
+  const base = {ok: false, status: 'invalid', errors, warnings, karat, jewelRule: rule, nisabStd: std};
+  if(errors.length) return base;
+  const taxableG = rule === 'exclude' ? v.goldG - v.jewelG : v.goldG;
+  const r = Object.assign(base, {ok: true,
+    pureGoldG: taxableG * karat / 24, totalPureGoldG: v.goldG * karat / 24,
+    excludedPureG: rule === 'exclude' ? v.jewelG * karat / 24 : 0,
+    goldValueC: null, silverValueC: null, assetsC: null, debtsC: zkCents(v.debts), netC: null, nisabC: null, zakatC: null});
+  const needGold = taxableG > 0 && !(v.goldPrice > 0), needSilver = v.silverG > 0 && !(v.silverPrice > 0);
+  const nisabPrice = std === 'silver' ? v.silverPrice : v.goldPrice;
+  if(needGold) warnings.push({field: 'goldPrice', code: 'needGoldPrice'});
+  if(needSilver) warnings.push({field: 'silverPrice', code: 'needSilverPrice'});
+  if(!(nisabPrice > 0) && !(std === 'silver' ? needSilver : needGold))
+    warnings.push({field: std === 'silver' ? 'silverPrice' : 'goldPrice', code: std === 'silver' ? 'needNisabSilver' : 'needNisabGold'});
+  if(!needGold) r.goldValueC = zkCents(r.pureGoldG * v.goldPrice);
+  if(!needSilver) r.silverValueC = zkCents(v.silverG * v.silverPrice);
+  if(nisabPrice > 0) r.nisabC = zkCents(std === 'silver' ? 595 * nisabPrice : std === 'gold21' ? 85 * 21 * nisabPrice / 24 : 85 * nisabPrice);
+  if(r.goldValueC !== null && r.silverValueC !== null){
+    r.assetsC = zkCents(v.cash) + r.goldValueC + r.silverValueC + zkCents(v.invest) + zkCents(v.recv);
+    r.netC = r.assetsC - r.debtsC;
+    if(r.netC < 0) warnings.push({field: 'debts', code: 'netNegative'});
+  }
+  const big = [r.goldValueC, r.silverValueC, r.assetsC, r.netC, r.nisabC, r.debtsC].some(c => c !== null && Math.abs(c) > Number.MAX_SAFE_INTEGER);
+  if(big){ errors.push({field: null, code: 'tooLarge'}); return Object.assign(r, {ok: false, status: 'invalid'}); }
+  if(r.netC === null || r.nisabC === null){ r.status = 'needPrice'; return r; }
+  const due = r.netC > 0 && r.netC >= r.nisabC;
+  r.status = due ? 'due' : 'below';
+  r.zakatC = due ? Math.round(r.netC / 40) : 0;           /* 2.5% = 1/40, rounded half-up to the cent */
+  return r;
+}
+
+/* ---- messages: <span data-tr="zk_KEY"> on the page wins, then this table, then English ---- */
+const ZK_MSG = {
+  ar: {e_negative: 'لا يمكن أن تكون القيمة سالبة.', e_invalid: 'اكتب رقمًا فقط، مثل 1500 أو 1500.50.',
+    e_ambiguous: 'صيغة الرقم غير واضحة. اكتبه بدون فواصل الآلاف واستخدم النقطة للكسور، مثل 1500.5.',
+    e_tooLarge: 'الرقم كبير جدًا، تأكد منه.', e_jewelGtGold: 'وزن ذهب الزينة أكبر من إجمالي الذهب. ذهب الزينة جزء من الذهب الذي تملكه، فصحّح أحد الرقمين.',
+    w_needGoldPrice: 'أدخل سعر جرام الذهب عيار 24، لأنك أدخلت وزن ذهب. لن نحسب الذهب بصفر.',
+    w_needSilverPrice: 'أدخل سعر جرام الفضة، لأنك أدخلت وزن فضة. لن نحسب الفضة بصفر.',
+    w_needNisabGold: 'أدخل سعر جرام الذهب عيار 24 لحساب النصاب.', w_needNisabSilver: 'أدخل سعر جرام الفضة لحساب نصاب الفضة.',
+    w_netNegative: 'الديون أكبر من أموالك الزكوية، فالصافي سالب ولا زكاة بهذه الأرقام.',
+    w_liveCur: 'هذا السعر جُلب بعملة {c}. تغيير العملة لا يحوّل الأرقام؛ اضغط زر سعر اليوم مجددًا أو اكتب السعر بالعملة الحالية.',
+    st_invalid: 'صحّح الخانات المشار إليها أولًا', st_needPrice: 'أدخل الأسعار الناقصة لإكمال الحساب',
+    liveLoad: 'جارٍ جلب الأسعار…',
+    liveOk: 'تم الجلب {now}. السعر العالمي: أونصة الذهب {au} دولار، وأونصة الفضة {ag} دولار (gold-api.com، آخر تحديث من المصدر: {d}).',
+    liveFx: 'سعر الصرف: 1 دولار = {r} {c} (ExchangeRate-API، آخر تحديث: {fd}).',
+    liveRes: 'جرام الذهب عيار 24 ≈ {g}، وجرام الفضة ≈ {s}. سعر عالمي تقريبي بدون مصنعية، وقد يختلف سعر الصاغة عندك.',
+    liveStale: 'تنبيه: بيانات المصدر قديمة نسبيًا، فتحقق من السعر قبل الاعتماد عليه.', liveNoTime: 'غير متاح',
+    liveConfirm: 'في الخانات سعر كتبته أنت. هل تريد استبداله بالسعر المجلوب؟\nجرام الذهب عيار 24 ≈ {g}\nجرام الفضة ≈ {s}',
+    liveKept: 'أبقينا أسعارك المكتوبة كما هي، ولم نغيّر شيئًا.',
+    liveEdited: 'عدّلت السعر يدويًا، والحساب الآن يستخدم السعر المكتوب في الخانة وليس السعر المجلوب.',
+    liveErr_timeout: 'انتهت مهلة الاتصال (10 ثوانٍ) قبل وصول الأسعار.', liveErr_net: 'تعذر الاتصال بمصدر الأسعار. تحقق من الإنترنت.',
+    liveErr_offline: 'أنت غير متصل بالإنترنت الآن.', liveErr_http: 'مصدر الأسعار لا يستجيب الآن.',
+    liveErr_data: 'وصلت بيانات غير صالحة من مصدر الأسعار، فلم نستخدمها.', liveErr_cur: 'لا يتوفر سعر صرف لعملتك الحالية.',
+    liveErr_curChanged: 'تغيّرت العملة أثناء الجلب، فلم نستخدم الأسعار. اضغط الزر مرة أخرى.',
+    liveManual: 'لم نغيّر أسعارك؛ يمكنك كتابة سعر اليوم بنفسك.'},
+  en: {e_negative: 'The value cannot be negative.', e_invalid: 'Enter a number only, e.g. 1500 or 1500.50.',
+    e_ambiguous: 'This number format is ambiguous. Type it without thousands separators and use a dot for decimals, e.g. 1500.5.',
+    e_tooLarge: 'This number is too large. Please check it.', e_jewelGtGold: 'Worn jewelry is larger than your total gold. Jewelry is part of the gold you own, so correct one of the two numbers.',
+    w_needGoldPrice: 'Enter the price of one gram of 24K gold, because you entered a gold weight. Gold is not counted as zero.',
+    w_needSilverPrice: 'Enter the price of one gram of silver, because you entered a silver weight. Silver is not counted as zero.',
+    w_needNisabGold: 'Enter the price of one gram of 24K gold to work out the nisab.', w_needNisabSilver: 'Enter the price of one gram of silver to work out the silver nisab.',
+    w_netNegative: 'Your debts are larger than your zakatable wealth, so the net is negative and no zakat is due on these figures.',
+    w_liveCur: 'This price was fetched in {c}. Changing the currency does not convert numbers; tap the live price button again or type the price in the current currency.',
+    st_invalid: 'Correct the highlighted fields first', st_needPrice: 'Enter the missing prices to finish the calculation',
+    liveLoad: 'Fetching prices…',
+    liveOk: 'Fetched {now}. World price: gold {au} USD/oz, silver {ag} USD/oz (gold-api.com, source last updated: {d}).',
+    liveFx: 'Exchange rate: 1 USD = {r} {c} (ExchangeRate-API, last updated: {fd}).',
+    liveRes: '24K gold ≈ {g} per gram, silver ≈ {s} per gram. Approximate world price without making charges; your local jeweler may differ.',
+    liveStale: 'Note: the source data is not recent. Check the price before relying on it.', liveNoTime: 'not provided',
+    liveConfirm: 'The price fields contain prices you typed. Replace them with the fetched prices?\n24K gold ≈ {g} per gram\nSilver ≈ {s} per gram',
+    liveKept: 'Your typed prices were kept; nothing was changed.',
+    liveEdited: 'You edited the price by hand. The calculation now uses the price in the field, not the fetched price.',
+    liveErr_timeout: 'The connection timed out (10 seconds) before the prices arrived.', liveErr_net: 'Could not reach the price source. Check your internet connection.',
+    liveErr_offline: 'You are offline right now.', liveErr_http: 'The price source is not responding right now.',
+    liveErr_data: 'The price source sent invalid data, so it was not used.', liveErr_cur: 'No exchange rate is available for your current currency.',
+    liveErr_curChanged: 'The currency changed while fetching, so the prices were not used. Tap the button again.',
+    liveManual: 'Your prices were not changed; you can type today\'s price yourself.'},
+  de: {e_negative: 'Der Wert darf nicht negativ sein.', e_invalid: 'Bitte nur eine Zahl eingeben, z. B. 1500 oder 1500,50.',
+    e_ambiguous: 'Das Zahlenformat ist mehrdeutig. Bitte ohne Tausendertrennzeichen eingeben, z. B. 1500,5.',
+    e_tooLarge: 'Die Zahl ist zu groß. Bitte prüfen.', e_jewelGtGold: 'Getragener Schmuck ist größer als Ihr gesamtes Gold. Schmuck ist Teil Ihres Goldes – bitte eine der beiden Zahlen korrigieren.',
+    w_needGoldPrice: 'Geben Sie den Preis für 1 g 24-Karat-Gold ein, da Sie ein Goldgewicht eingegeben haben. Gold wird nicht mit null gerechnet.',
+    w_needSilverPrice: 'Geben Sie den Preis für 1 g Silber ein, da Sie ein Silbergewicht eingegeben haben. Silber wird nicht mit null gerechnet.',
+    w_needNisabGold: 'Geben Sie den Preis für 1 g 24-Karat-Gold ein, um den Nisab zu berechnen.', w_needNisabSilver: 'Geben Sie den Preis für 1 g Silber ein, um den Silber-Nisab zu berechnen.',
+    w_netNegative: 'Ihre Schulden sind höher als Ihr zakatpflichtiges Vermögen; der Saldo ist negativ, mit diesen Zahlen ist keine Zakat fällig.',
+    w_liveCur: 'Dieser Preis wurde in {c} abgerufen. Ein Währungswechsel rechnet nicht um; rufen Sie den Tagespreis erneut ab oder geben Sie den Preis in der aktuellen Währung ein.',
+    st_invalid: 'Bitte zuerst die markierten Felder korrigieren', st_needPrice: 'Fehlende Preise eingeben, um die Berechnung abzuschließen',
+    liveLoad: 'Preise werden abgerufen…',
+    liveOk: 'Abgerufen {now}. Weltmarktpreis: Gold {au} USD/oz, Silber {ag} USD/oz (gold-api.com, Stand der Quelle: {d}).',
+    liveFx: 'Wechselkurs: 1 USD = {r} {c} (ExchangeRate-API, Stand: {fd}).',
+    liveRes: '24-Karat-Gold ≈ {g} pro Gramm, Silber ≈ {s} pro Gramm. Ungefährer Weltmarktpreis ohne Verarbeitung; Ihr Händler kann abweichen.',
+    liveStale: 'Hinweis: Die Quelldaten sind nicht aktuell. Bitte den Preis prüfen.', liveNoTime: 'nicht angegeben',
+    liveConfirm: 'In den Preisfeldern stehen von Ihnen eingegebene Preise. Durch die abgerufenen Preise ersetzen?\n24-Karat-Gold ≈ {g} pro Gramm\nSilber ≈ {s} pro Gramm',
+    liveKept: 'Ihre eingegebenen Preise wurden beibehalten; nichts wurde geändert.',
+    liveEdited: 'Sie haben den Preis von Hand geändert. Die Berechnung nutzt jetzt den Preis im Feld, nicht den abgerufenen.',
+    liveErr_timeout: 'Zeitüberschreitung (10 Sekunden), bevor die Preise ankamen.', liveErr_net: 'Die Preisquelle ist nicht erreichbar. Bitte Internetverbindung prüfen.',
+    liveErr_offline: 'Sie sind gerade offline.', liveErr_http: 'Die Preisquelle antwortet gerade nicht.',
+    liveErr_data: 'Die Preisquelle hat ungültige Daten geliefert; sie wurden nicht verwendet.', liveErr_cur: 'Für Ihre aktuelle Währung ist kein Wechselkurs verfügbar.',
+    liveErr_curChanged: 'Die Währung wurde während des Abrufs geändert; die Preise wurden nicht verwendet. Bitte erneut tippen.',
+    liveManual: 'Ihre Preise wurden nicht geändert; Sie können den Tagespreis selbst eingeben.'},
+  fr: {e_negative: 'La valeur ne peut pas être négative.', e_invalid: 'Saisissez uniquement un nombre, p. ex. 1500 ou 1500,50.',
+    e_ambiguous: 'Format de nombre ambigu. Saisissez-le sans séparateur de milliers, p. ex. 1500,5.',
+    e_tooLarge: 'Nombre trop grand. Vérifiez-le.', e_jewelGtGold: 'Les bijoux portés dépassent votre or total. Les bijoux font partie de votre or : corrigez l’un des deux nombres.',
+    w_needGoldPrice: 'Saisissez le prix d’un gramme d’or 24 carats, car vous avez saisi un poids d’or. L’or n’est pas compté à zéro.',
+    w_needSilverPrice: 'Saisissez le prix d’un gramme d’argent, car vous avez saisi un poids d’argent. L’argent n’est pas compté à zéro.',
+    w_needNisabGold: 'Saisissez le prix d’un gramme d’or 24 carats pour calculer le nisab.', w_needNisabSilver: 'Saisissez le prix d’un gramme d’argent pour calculer le nisab argent.',
+    w_netNegative: 'Vos dettes dépassent vos biens soumis à la zakat : le net est négatif, aucune zakat n’est due avec ces chiffres.',
+    w_liveCur: 'Ce prix a été obtenu en {c}. Changer de devise ne convertit pas les nombres ; relancez le prix du jour ou saisissez le prix dans la devise actuelle.',
+    st_invalid: 'Corrigez d’abord les champs signalés', st_needPrice: 'Saisissez les prix manquants pour terminer le calcul',
+    liveLoad: 'Récupération des prix…',
+    liveOk: 'Obtenu {now}. Prix mondial : or {au} USD/oz, argent {ag} USD/oz (gold-api.com, mise à jour de la source : {d}).',
+    liveFx: 'Taux de change : 1 USD = {r} {c} (ExchangeRate-API, mise à jour : {fd}).',
+    liveRes: 'Or 24 carats ≈ {g} le gramme, argent ≈ {s} le gramme. Prix mondial approximatif sans façon ; votre bijoutier peut différer.',
+    liveStale: 'Attention : les données de la source ne sont pas récentes. Vérifiez le prix.', liveNoTime: 'non fourni',
+    liveConfirm: 'Les champs contiennent des prix que vous avez saisis. Les remplacer par les prix obtenus ?\nOr 24 carats ≈ {g} le gramme\nArgent ≈ {s} le gramme',
+    liveKept: 'Vos prix saisis ont été conservés ; rien n’a changé.',
+    liveEdited: 'Vous avez modifié le prix à la main. Le calcul utilise maintenant le prix du champ, pas le prix obtenu.',
+    liveErr_timeout: 'Délai dépassé (10 secondes) avant l’arrivée des prix.', liveErr_net: 'Impossible de joindre la source des prix. Vérifiez votre connexion.',
+    liveErr_offline: 'Vous êtes hors ligne.', liveErr_http: 'La source des prix ne répond pas pour le moment.',
+    liveErr_data: 'La source a envoyé des données invalides ; elles n’ont pas été utilisées.', liveErr_cur: 'Aucun taux de change disponible pour votre devise actuelle.',
+    liveErr_curChanged: 'La devise a changé pendant la récupération ; les prix n’ont pas été utilisés. Réessayez.',
+    liveManual: 'Vos prix n’ont pas été modifiés ; vous pouvez saisir le prix du jour vous-même.'},
+  es: {e_negative: 'El valor no puede ser negativo.', e_invalid: 'Escribe solo un número, p. ej. 1500 o 1500,50.',
+    e_ambiguous: 'El formato del número es ambiguo. Escríbelo sin separador de miles, p. ej. 1500,5.',
+    e_tooLarge: 'El número es demasiado grande. Revísalo.', e_jewelGtGold: 'Las joyas de uso superan tu oro total. Las joyas forman parte de tu oro: corrige uno de los dos números.',
+    w_needGoldPrice: 'Introduce el precio de un gramo de oro de 24 quilates, porque escribiste un peso de oro. El oro no se cuenta como cero.',
+    w_needSilverPrice: 'Introduce el precio de un gramo de plata, porque escribiste un peso de plata. La plata no se cuenta como cero.',
+    w_needNisabGold: 'Introduce el precio de un gramo de oro de 24 quilates para calcular el nisab.', w_needNisabSilver: 'Introduce el precio de un gramo de plata para calcular el nisab de plata.',
+    w_netNegative: 'Tus deudas superan tu patrimonio sujeto a zakat: el neto es negativo y no se debe zakat con estas cifras.',
+    w_liveCur: 'Este precio se obtuvo en {c}. Cambiar la moneda no convierte los números; vuelve a pedir el precio de hoy o escríbelo en la moneda actual.',
+    st_invalid: 'Corrige primero los campos señalados', st_needPrice: 'Introduce los precios que faltan para terminar el cálculo',
+    liveLoad: 'Obteniendo precios…',
+    liveOk: 'Obtenido {now}. Precio mundial: oro {au} USD/oz, plata {ag} USD/oz (gold-api.com, actualización de la fuente: {d}).',
+    liveFx: 'Tipo de cambio: 1 USD = {r} {c} (ExchangeRate-API, actualización: {fd}).',
+    liveRes: 'Oro de 24 quilates ≈ {g} por gramo, plata ≈ {s} por gramo. Precio mundial aproximado sin hechura; tu joyero puede variar.',
+    liveStale: 'Aviso: los datos de la fuente no son recientes. Comprueba el precio.', liveNoTime: 'no disponible',
+    liveConfirm: 'Los campos tienen precios que escribiste tú. ¿Reemplazarlos por los precios obtenidos?\nOro de 24 quilates ≈ {g} por gramo\nPlata ≈ {s} por gramo',
+    liveKept: 'Se mantuvieron tus precios; no se cambió nada.',
+    liveEdited: 'Editaste el precio a mano. El cálculo usa ahora el precio del campo, no el obtenido.',
+    liveErr_timeout: 'Se agotó el tiempo (10 segundos) antes de recibir los precios.', liveErr_net: 'No se pudo conectar con la fuente de precios. Revisa tu conexión.',
+    liveErr_offline: 'Estás sin conexión.', liveErr_http: 'La fuente de precios no responde ahora.',
+    liveErr_data: 'La fuente envió datos no válidos, así que no se usaron.', liveErr_cur: 'No hay tipo de cambio para tu moneda actual.',
+    liveErr_curChanged: 'La moneda cambió durante la consulta; no se usaron los precios. Pulsa de nuevo.',
+    liveManual: 'Tus precios no cambiaron; puedes escribir el precio de hoy tú mismo.'},
+  pt: {e_negative: 'O valor não pode ser negativo.', e_invalid: 'Digite apenas um número, ex.: 1500 ou 1500,50.',
+    e_ambiguous: 'O formato do número é ambíguo. Digite sem separador de milhar, ex.: 1500,5.',
+    e_tooLarge: 'Número grande demais. Verifique.', e_jewelGtGold: 'As joias de uso superam o seu ouro total. As joias fazem parte do seu ouro: corrija um dos dois números.',
+    w_needGoldPrice: 'Informe o preço de um grama de ouro 24 quilates, pois você informou um peso de ouro. O ouro não é contado como zero.',
+    w_needSilverPrice: 'Informe o preço de um grama de prata, pois você informou um peso de prata. A prata não é contada como zero.',
+    w_needNisabGold: 'Informe o preço de um grama de ouro 24 quilates para calcular o nisab.', w_needNisabSilver: 'Informe o preço de um grama de prata para calcular o nisab de prata.',
+    w_netNegative: 'Suas dívidas superam seu patrimônio sujeito a zakat: o líquido é negativo e não há zakat com esses números.',
+    w_liveCur: 'Este preço foi obtido em {c}. Mudar a moeda não converte os números; busque o preço de hoje de novo ou digite o preço na moeda atual.',
+    st_invalid: 'Corrija primeiro os campos indicados', st_needPrice: 'Informe os preços que faltam para concluir o cálculo',
+    liveLoad: 'Buscando preços…',
+    liveOk: 'Obtido {now}. Preço mundial: ouro {au} USD/oz, prata {ag} USD/oz (gold-api.com, atualização da fonte: {d}).',
+    liveFx: 'Câmbio: 1 USD = {r} {c} (ExchangeRate-API, atualização: {fd}).',
+    liveRes: 'Ouro 24 quilates ≈ {g} por grama, prata ≈ {s} por grama. Preço mundial aproximado sem feitio; seu joalheiro pode variar.',
+    liveStale: 'Aviso: os dados da fonte não são recentes. Confira o preço.', liveNoTime: 'não informado',
+    liveConfirm: 'Os campos têm preços digitados por você. Substituir pelos preços obtidos?\nOuro 24 quilates ≈ {g} por grama\nPrata ≈ {s} por grama',
+    liveKept: 'Seus preços digitados foram mantidos; nada mudou.',
+    liveEdited: 'Você editou o preço manualmente. O cálculo agora usa o preço do campo, não o obtido.',
+    liveErr_timeout: 'Tempo esgotado (10 segundos) antes de os preços chegarem.', liveErr_net: 'Não foi possível acessar a fonte de preços. Verifique a internet.',
+    liveErr_offline: 'Você está offline.', liveErr_http: 'A fonte de preços não está respondendo agora.',
+    liveErr_data: 'A fonte enviou dados inválidos, que não foram usados.', liveErr_cur: 'Não há câmbio disponível para sua moeda atual.',
+    liveErr_curChanged: 'A moeda mudou durante a busca; os preços não foram usados. Toque de novo.',
+    liveManual: 'Seus preços não foram alterados; você pode digitar o preço de hoje.'},
+  ru: {e_negative: 'Значение не может быть отрицательным.', e_invalid: 'Введите только число, например 1500 или 1500,50.',
+    e_ambiguous: 'Формат числа неоднозначен. Введите без разделителей тысяч, например 1500,5.',
+    e_tooLarge: 'Слишком большое число. Проверьте его.', e_jewelGtGold: 'Носимые украшения больше всего вашего золота. Украшения — часть вашего золота; исправьте одно из чисел.',
+    w_needGoldPrice: 'Введите цену 1 г золота 999 пробы (24 карата), так как вы указали вес золота. Золото не считается нулём.',
+    w_needSilverPrice: 'Введите цену 1 г серебра, так как вы указали вес серебра. Серебро не считается нулём.',
+    w_needNisabGold: 'Введите цену 1 г золота 24 карата, чтобы рассчитать нисаб.', w_needNisabSilver: 'Введите цену 1 г серебра, чтобы рассчитать нисаб по серебру.',
+    w_netNegative: 'Ваши долги больше облагаемого имущества: итог отрицательный, по этим цифрам закят не нужен.',
+    w_liveCur: 'Эта цена получена в {c}. Смена валюты не пересчитывает числа; запросите цену заново или введите цену в текущей валюте.',
+    st_invalid: 'Сначала исправьте отмеченные поля', st_needPrice: 'Введите недостающие цены, чтобы завершить расчёт',
+    liveLoad: 'Получаем цены…',
+    liveOk: 'Получено {now}. Мировая цена: золото {au} USD/унц., серебро {ag} USD/унц. (gold-api.com, обновление источника: {d}).',
+    liveFx: 'Курс: 1 USD = {r} {c} (ExchangeRate-API, обновление: {fd}).',
+    liveRes: 'Золото 24 карата ≈ {g} за грамм, серебро ≈ {s} за грамм. Примерная мировая цена без работы ювелира; у продавца может отличаться.',
+    liveStale: 'Внимание: данные источника устарели. Проверьте цену.', liveNoTime: 'не указано',
+    liveConfirm: 'В полях указаны ваши цены. Заменить их полученными?\nЗолото 24 карата ≈ {g} за грамм\nСеребро ≈ {s} за грамм',
+    liveKept: 'Ваши цены сохранены, ничего не изменено.',
+    liveEdited: 'Вы изменили цену вручную. Расчёт использует цену из поля, а не полученную.',
+    liveErr_timeout: 'Время ожидания (10 секунд) истекло до получения цен.', liveErr_net: 'Не удалось связаться с источником цен. Проверьте интернет.',
+    liveErr_offline: 'Нет подключения к интернету.', liveErr_http: 'Источник цен сейчас не отвечает.',
+    liveErr_data: 'Источник прислал некорректные данные, они не использованы.', liveErr_cur: 'Для текущей валюты нет курса.',
+    liveErr_curChanged: 'Валюта изменилась во время запроса, цены не использованы. Нажмите ещё раз.',
+    liveManual: 'Ваши цены не изменены; можно ввести цену самостоятельно.'},
+  zh: {e_negative: '数值不能为负数。', e_invalid: '请只输入数字，例如 1500 或 1500.50。',
+    e_ambiguous: '数字格式不明确。请不要使用千位分隔符，小数用点号，例如 1500.5。',
+    e_tooLarge: '数字过大，请检查。', e_jewelGtGold: '佩戴首饰的重量大于黄金总量。首饰属于您拥有的黄金，请更正其中一个数字。',
+    w_needGoldPrice: '您填写了黄金重量，请输入每克 24K 金的价格。黄金不会按零计算。',
+    w_needSilverPrice: '您填写了白银重量，请输入每克白银的价格。白银不会按零计算。',
+    w_needNisabGold: '请输入每克 24K 金的价格以计算起征点（Nisab）。', w_needNisabSilver: '请输入每克白银的价格以计算白银起征点。',
+    w_netNegative: '您的债务大于应缴天课的财产，净额为负，按这些数字无需缴纳天课。',
+    w_liveCur: '该价格是以 {c} 获取的。切换货币不会换算数字；请重新获取今日价格，或按当前货币输入价格。',
+    st_invalid: '请先更正标出的字段', st_needPrice: '请输入缺少的价格以完成计算',
+    liveLoad: '正在获取价格…',
+    liveOk: '获取时间 {now}。国际价格：黄金 {au} 美元/盎司，白银 {ag} 美元/盎司（gold-api.com，来源更新时间：{d}）。',
+    liveFx: '汇率：1 美元 = {r} {c}（ExchangeRate-API，更新时间：{fd}）。',
+    liveRes: '24K 金约 {g}/克，白银约 {s}/克。不含加工费的国际参考价，当地金店价格可能不同。',
+    liveStale: '提示：来源数据不是最新的，请先核对价格。', liveNoTime: '未提供',
+    liveConfirm: '价格栏中是您自己输入的价格。要用获取的价格替换吗？\n24K 金约 {g}/克\n白银约 {s}/克',
+    liveKept: '已保留您输入的价格，未做任何更改。',
+    liveEdited: '您手动修改了价格，现在按输入框中的价格计算，而不是获取的价格。',
+    liveErr_timeout: '连接超时（10 秒），未收到价格。', liveErr_net: '无法连接价格来源，请检查网络。',
+    liveErr_offline: '您当前处于离线状态。', liveErr_http: '价格来源暂时没有响应。',
+    liveErr_data: '价格来源返回了无效数据，未予使用。', liveErr_cur: '当前货币没有可用汇率。',
+    liveErr_curChanged: '获取期间货币已更改，未使用该价格。请再点一次。',
+    liveManual: '您的价格未被更改，您可以自行输入今日价格。'}
+};
+function zkLang(){ return ((document.documentElement && document.documentElement.lang) || 'en').slice(0, 2); }
+function zkMsg(key, vars){
+  const el = typeof document !== 'undefined' && document.querySelector ? document.querySelector('[data-tr="zk_' + key + '"]') : null;
+  const L = ZK_MSG[zkLang()] || ZK_MSG.en;
+  let s = el ? el.textContent : (L[key] || ZK_MSG.en[key] || key);
+  if(vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+
+/* ---- DOM binding ---- */
+const ZK_FIELDS = {cash: ['zkCash', 'money'], goldG: ['zkGoldG', 'grams'], goldPrice: ['zkGoldPrice', 'price'], jewelG: ['zkJewelG', 'grams'],
+  silverG: ['zkSilverG', 'grams'], silverPrice: ['zkSilverPrice', 'price'], invest: ['zkInvest', 'money'], recv: ['zkRecv', 'money'], debts: ['zkDebts', 'money']};
+function zkCur(){ return (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD'; }
+function zakatRead(){
+  const commaDecimal = /^(de|fr|es|pt|ru)$/.test(zkLang());
+  const inp = {}, parseErrors = [];
+  Object.keys(ZK_FIELDS).forEach(k => {
+    const el = $(ZK_FIELDS[k][0]); if(!el){ inp[k] = null; return; }
+    const r = zkParseNumber(el.value, {max: ZK_MAX[ZK_FIELDS[k][1]], commaDecimal});
+    if(!r.ok){ parseErrors.push({field: k, code: r.code}); inp[k] = null; } else inp[k] = r.empty ? null : r.value;
+  });
+  inp.karat = parseFloat($('zkGoldK') ? $('zkGoldK').value : 24);
+  inp.jewelRule = $('zkJewelRule') ? $('zkJewelRule').value : 'include';
+  inp.nisabStd = $('zkNisab') ? $('zkNisab').value : 'gold';
+  return {inp, parseErrors};
+}
+function zkFieldMsg(id, text, level){
+  const el = $(id); if(!el) return;
+  const mid = id + 'Msg';
+  let m = $(mid);
+  if(!text){
+    if(m){ m.textContent = ''; m.hidden = true; }
+    el.removeAttribute('aria-invalid'); el.style.borderColor = '';
+    return;
+  }
+  if(!m){
+    m = document.createElement('small'); m.id = mid; m.className = 'zk-msg';
+    m.style.cssText = 'display:block;margin-top:5px;font-size:12.5px;line-height:1.5;font-weight:600';
+    el.insertAdjacentElement('afterend', m);
+    const d = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if(d.indexOf(mid) < 0){ d.push(mid); el.setAttribute('aria-describedby', d.join(' ')); }
+  }
+  m.hidden = false; m.textContent = text;
+  m.style.color = level === 'error' ? '#b42318' : '#8a5a00';
+  if(level === 'error'){ el.setAttribute('aria-invalid', 'true'); el.style.borderColor = '#d92d20'; }
+  else { el.removeAttribute('aria-invalid'); el.style.borderColor = '#d6a100'; }
+}
 function zakatCalc(){
   if(!$('zkCash')) return;
   if($('zkNisab') && !$('zkNisab').dataset.auto){ $('zkNisab').dataset.auto = '1'; zakatNisabPreset(); }
-  const nn = id => Math.max(0, get(id));
-  const goldPrice = nn('zkGoldPrice'), silverPrice = nn('zkSilverPrice');
-  const karat = (parseFloat($('zkGoldK').value) || 24) / 24;
-  const goldG = nn('zkGoldG'), jewelG = Math.min(nn('zkJewelG'), goldG);
-  const exclude = !!$('zkJewelRule') && $('zkJewelRule').value === 'exclude';
-  const pureGold = (exclude ? goldG - jewelG : goldG) * karat;
-  const goldVal = pureGold * goldPrice, silverVal = nn('zkSilverG') * silverPrice;
-  const total = nn('zkCash') + goldVal + silverVal + nn('zkInvest') + nn('zkRecv') - nn('zkDebts');
-  const std = $('zkNisab').value;
-  const nisab = std === 'silver' ? 595 * silverPrice : std === 'gold21' ? 85 * 21 / 24 * goldPrice : 85 * goldPrice;
-  setT('zkGoldVal', money(goldVal)); setT('zkSilverVal', money(silverVal));
-  setT('zkPure', num(pureGold, 2) + ' ' + tr('zkGram'));
-  setT('zkJewelOut', exclude && jewelG > 0 ? num(jewelG * karat, 2) + ' ' + tr('zkGram') : '—');
-  setT('zkTotal', money(Math.max(0, total)));
-  if(!(nisab > 0)){ setT('zkNisabVal', '—'); setT('zkStatus', tr('zkNeedPrice')); setT('zkDue', '—'); return; }
-  setT('zkNisabVal', money(nisab));
-  const due = total >= nisab;
-  setT('zkStatus', due ? tr('zkYes') : tr('zkNo'));
-  setT('zkDue', money(due ? total * 0.025 : 0));
+  const {inp, parseErrors} = zakatRead();
+  const res = parseErrors.length ? {ok: false, status: 'invalid', errors: parseErrors, warnings: []} : zakatEngine(inp);
+  window.zakatLastResult = res;
+  const msgs = {};
+  const put = (k, text, level) => { const id = ZK_FIELDS[k] ? ZK_FIELDS[k][0] : null; if(id && !msgs[id]) msgs[id] = [text, level]; };
+  res.errors.forEach(e => put(e.field, zkMsg('e_' + e.code), 'error'));
+  res.warnings.forEach(w => put(w.field, zkMsg('w_' + w.code), 'warn'));
+  const cur = zkCur();
+  ['zkGoldPrice', 'zkSilverPrice'].forEach(id => {
+    const el = $(id);
+    if(el && el.dataset.liveCur && el.dataset.liveCur !== cur && el.value === el.dataset.liveVal && !msgs[id]) msgs[id] = [zkMsg('w_liveCur', {c: el.dataset.liveCur}), 'warn'];
+  });
+  Object.keys(ZK_FIELDS).forEach(k => { const id = ZK_FIELDS[k][0]; zkFieldMsg(id, msgs[id] ? msgs[id][0] : '', msgs[id] ? msgs[id][1] : ''); });
+  const C = c => c === null || c === undefined ? '—' : money(c / 100);
+  if(!res.ok){
+    ['zkPure', 'zkGoldVal', 'zkJewelOut', 'zkSilverVal', 'zkTotal', 'zkNisabVal', 'zkDue'].forEach(id => setT(id, '—'));
+    setT('zkStatus', res.errors.some(e => !e.field) ? zkMsg('e_tooLarge') : zkMsg('st_invalid')); return;
+  }
+  setT('zkPure', num(res.pureGoldG, 2) + ' ' + tr('zkGram'));
+  setT('zkJewelOut', res.jewelRule === 'exclude' && res.excludedPureG > 0 ? num(res.excludedPureG, 2) + ' ' + tr('zkGram') : '—');
+  setT('zkGoldVal', C(res.goldValueC)); setT('zkSilverVal', C(res.silverValueC));
+  setT('zkTotal', C(res.netC)); setT('zkNisabVal', C(res.nisabC));
+  if(res.status === 'needPrice'){ setT('zkStatus', zkMsg('st_needPrice')); setT('zkDue', '—'); return; }
+  setT('zkStatus', res.status === 'due' ? tr('zkYes') : tr('zkNo'));
+  setT('zkDue', C(res.zakatC));
 }
 /* Egyptian visitors (EGP) start on Dar al-Ifta's 21K nisab unless they chose a standard or opened a shared link */
 function zakatNisabPreset(){
   const sel = $('zkNisab'); if(!sel || sel.dataset.user) return;
   if(/[#&\/]zkNisab=/.test(location.hash)){ sel.dataset.user = '1'; return; }
-  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
-  const want = cur === 'EGP' ? 'gold21' : 'gold';
+  const want = zkCur() === 'EGP' ? 'gold21' : 'gold';
   if(sel.value !== want && (sel.value === 'gold' || sel.value === 'gold21')) sel.value = want;
 }
 document.addEventListener('change', e => {
@@ -1599,28 +1916,81 @@ document.addEventListener('change', e => {
   if(t.id === 'zkNisab' && e.isTrusted) $('zkNisab').dataset.user = '1';
   if(t.id === 'curSel'){ zakatNisabPreset(); zakatCalc(); }
 });
-/* Optional live price: fetched only when the visitor taps the button. Spot price in USD per troy ounce
-   (gold-api.com) converted with the daily USD exchange rate (open.er-api.com). */
+/* A fetched price that the visitor then edits is no longer "live": say so instead of keeping the live note. */
+document.addEventListener('input', e => {
+  const t = e.target; if(!t || (t.id !== 'zkGoldPrice' && t.id !== 'zkSilverPrice') || !t.dataset.liveVal) return;
+  if(t.value !== t.dataset.liveVal){
+    ['zkGoldPrice', 'zkSilverPrice'].forEach(id => { const el = $(id); if(el){ delete el.dataset.liveVal; delete el.dataset.liveCur; } });
+    const note = $('zkLiveNote'); if(note) note.textContent = zkMsg('liveEdited');
+  }
+});
+/* Optional live price, fetched only when the visitor taps the button: spot price in USD per troy ounce
+   (gold-api.com) converted with the daily USD exchange rate (open.er-api.com). No API keys are used. */
 const TROY_OZ_G = 31.1034768;
+const ZK_LIVE_TIMEOUT_MS = 10000;
+function zkErr(code){ const e = new Error(code); e.zk = code; return e; }
+function zkDate(d){
+  if(!d || isNaN(d.getTime())) return zkMsg('liveNoTime');
+  try { return d.toLocaleString(zkLang() === 'ar' ? 'ar-u-nu-latn' : curLocale(), {dateStyle: 'medium', timeStyle: 'short'}); }
+  catch(_) { return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
+}
+/* Validates the three API responses; throws zkErr('data'|'cur') on anything unusable. Pure, so it can be unit-tested. */
+function zkLiveParse(au, ag, fx, cur, now){
+  const auP = Number(au && au.price), agP = Number(ag && ag.price);
+  if(!(auP >= 100 && auP <= 100000) || !(agP >= 1 && agP <= 5000)) throw zkErr('data');
+  let rate = 1, fxTime = null;
+  if(cur !== 'USD'){
+    if(!fx || typeof fx !== 'object' || !fx.rates || typeof fx.rates !== 'object' || (fx.result && fx.result !== 'success')) throw zkErr('data');
+    if(!(cur in fx.rates)) throw zkErr('cur');
+    rate = Number(fx.rates[cur]);
+    if(!(rate > 0) || !isFinite(rate)) throw zkErr('data');
+    fxTime = fx.time_last_update_unix ? new Date(fx.time_last_update_unix * 1000) : null;
+    if(fxTime && isNaN(fxTime.getTime())) fxTime = null;
+  }
+  let auTime = au.updatedAt ? new Date(au.updatedAt) : null;
+  if(auTime && isNaN(auTime.getTime())) auTime = null;
+  const t = now || Date.now();
+  const stale = !auTime || t - auTime.getTime() > 24 * 3600e3 || (cur !== 'USD' && (!fxTime || t - fxTime.getTime() > 48 * 3600e3));
+  return {auP, agP, rate, auTime, fxTime, stale, gold: (auP / TROY_OZ_G * rate).toFixed(2), silver: (agP / TROY_OZ_G * rate).toFixed(2)};
+}
 async function zakatLivePrice(){
-  const btn = $('zkLive'), note = $('zkLiveNote'); if(!btn) return;
-  const cur = (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD';
-  btn.disabled = true; note.textContent = tr('zkLiveLoad');
-  const j = u => fetch(u, {cache: 'no-store'}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+  const btn = $('zkLive'), note = $('zkLiveNote'), gp = $('zkGoldPrice'), sp = $('zkSilverPrice');
+  if(!btn || !note || !gp || !sp || btn.disabled) return;
+  const cur = zkCur();
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true'); note.textContent = zkMsg('liveLoad');
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; if(ctrl) ctrl.abort(); }, ZK_LIVE_TIMEOUT_MS);
+  let raceTimer = null;          /* backup for browsers without AbortController; cleared in finally */
+  const timeout = new Promise((_, rej) => { raceTimer = setTimeout(() => rej(zkErr('timeout')), ZK_LIVE_TIMEOUT_MS + 50); });
+  const j = u => fetch(u, {cache: 'no-store', signal: ctrl ? ctrl.signal : undefined})
+    .then(r => { if(!r.ok) throw zkErr('http'); return r.json().catch(() => { throw zkErr('data'); }); });
   try {
-    const [au, ag, fx] = await Promise.all([j('https://api.gold-api.com/price/XAU'), j('https://api.gold-api.com/price/XAG'),
-      cur === 'USD' ? Promise.resolve({rates: {USD: 1}}) : j('https://open.er-api.com/v6/latest/USD')]);
-    const rate = fx && fx.rates && fx.rates[cur];
-    if(!(au.price > 0) || !(ag.price > 0) || !(rate > 0)) throw new Error('bad data');
-    const g = au.price / TROY_OZ_G * rate, sv = ag.price / TROY_OZ_G * rate;
-    $('zkGoldPrice').value = g.toFixed(2); $('zkSilverPrice').value = sv.toFixed(2);
-    let d; try { d = new Date(au.updatedAt || Date.now()).toLocaleString(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : curLocale(), {dateStyle: 'medium', timeStyle: 'short'}); } catch(_) { d = new Date().toISOString().slice(0, 16).replace('T', ' '); }
-    note.textContent = tr('zkLiveOk').replace('{d}', d).replace('{g}', money(g)).replace('{s}', money(sv));
+    if(typeof navigator !== 'undefined' && navigator.onLine === false) throw zkErr('offline');
+    const [au, ag, fx] = await Promise.race([Promise.all([j('https://api.gold-api.com/price/XAU'), j('https://api.gold-api.com/price/XAG'),
+      cur === 'USD' ? Promise.resolve(null) : j('https://open.er-api.com/v6/latest/USD')]), timeout]);
+    if(zkCur() !== cur) throw zkErr('curChanged');
+    const p = zkLiveParse(au, ag, fx, cur);
+    const isTyped = el => el.value.trim() !== '' && el.value !== el.dataset.liveVal && (!!el.dataset.typed || el.value !== el.dataset.usdDefault);
+    const gS = money(+p.gold), sS = money(+p.silver);
+    let apply = true;
+    if(isTyped(gp) || isTyped(sp)) apply = window.confirm(zkMsg('liveConfirm', {g: gS, s: sS}));
+    const lines = [zkMsg('liveOk', {now: zkDate(new Date()), au: num(p.auP, 2), ag: num(p.agP, 2), d: zkDate(p.auTime)})];
+    if(cur !== 'USD') lines.push(zkMsg('liveFx', {r: num(p.rate, 4), c: cur, fd: zkDate(p.fxTime)}));
+    lines.push(zkMsg('liveRes', {g: gS, s: sS}));
+    if(p.stale) lines.push(zkMsg('liveStale'));
+    if(apply){
+      gp.value = p.gold; sp.value = p.silver;
+      gp.dataset.liveVal = p.gold; sp.dataset.liveVal = p.silver; gp.dataset.liveCur = sp.dataset.liveCur = cur;
+      delete gp.dataset.typed; delete sp.dataset.typed;
+    } else lines.push(zkMsg('liveKept'));
+    note.textContent = lines.join(' ');
     zakatCalc();
-    try { if(typeof window.gtag === 'function') window.gtag('event', 'live_price', {calculator_id: 'zakat', currency: cur}); } catch(_) {}
-  } catch(_) {
-    note.textContent = tr('zkLiveErr');
-  } finally { btn.disabled = false; }
+    try { if(apply && typeof window.gtag === 'function') window.gtag('event', 'live_price', {calculator_id: 'zakat', currency: cur}); } catch(_) {}
+  } catch(e) {
+    const code = (e && e.zk) || (timedOut || (e && e.name === 'AbortError') ? 'timeout' : (e instanceof TypeError ? 'net' : 'data'));
+    note.textContent = zkMsg('liveErr_' + (timedOut && code !== 'curChanged' ? 'timeout' : code)) + ' ' + zkMsg('liveManual');
+  } finally { clearTimeout(timer); clearTimeout(raceTimer); btn.disabled = false; btn.removeAttribute('aria-busy'); }
 }
 document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#zkLive')) zakatLivePrice(); });
 
@@ -2587,10 +2957,12 @@ function localizePriceDefaults(){
     const el = $(id); if(!el) return;
     if(el.dataset.usdDefault === undefined) el.dataset.usdDefault = el.defaultValue;
     const d = el.dataset.usdDefault;
+    if(el.dataset.typed){ if(cur !== 'USD') el.placeholder = tr('priceNowPh'); else el.removeAttribute('placeholder'); return; }  /* never touch a value the visitor typed */
     if(cur !== 'USD'){ if(el.value === d) el.value = ''; el.placeholder = tr('priceNowPh'); }
     else { if(el.value === '') el.value = d; el.removeAttribute('placeholder'); }
   });
 }
+document.addEventListener('input', e => { const t = e.target; if(t && t.id && USD_PRICE_FIELDS.indexOf(t.id) >= 0) t.dataset.typed = '1'; });
 function updateAllCalculators(){
   syncShapeFields();
   for(const name of CALCULATORS){

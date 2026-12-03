@@ -100,20 +100,20 @@
   <h2>Calculadora de zakat</h2></div>
   <p class="desc">Introduce solo los bienes que has tenido durante un año lunar (hégira) completo. Deja en 0 lo que no te corresponda. Los precios son un ejemplo hipotético: carga el precio de hoy con el botón o escribe el de tu joyero.</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">Efectivo y saldos bancarios</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">Oro que tienes (gramos)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">Efectivo y saldos bancarios</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">Oro que tienes (gramos)</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">Quilates del oro</label>
       <select id="zkGoldK"><option value="24">24 quilates</option><option value="22">22 quilates</option><option value="21" selected>21 quilates</option><option value="18">18 quilates</option><option value="14">14 quilates</option></select></div>
-    <div class="field"><label for="zkGoldPrice">Precio de 1 g de oro de 24 quilates hoy</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">De ellos: joyas que usas (gramos, mismo quilate)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">Precio de 1 g de oro de 24 quilates hoy</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">De ellos: joyas que usas (gramos, mismo quilate)</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">Joyas de uso personal</label>
       <select id="zkJewelRule"><option value="include">Incluir (hanafíes, Ibn Baz)</option><option value="exclude">Excluir (mayoría, Dar al-Ifta)</option></select></div>
-    <div class="field"><label for="zkSilverG">Plata que tienes (gramos)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">Precio de 1 g de plata hoy</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">Plata que tienes (gramos)</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">Precio de 1 g de plata hoy</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Cargar el precio del oro y la plata de hoy</button><small id="zkLiveNote" aria-live="polite">Precio internacional convertido a tu moneda. El precio de los joyeros puede variar un poco; puedes editar los campos.</small></div>
-    <div class="field"><label for="zkInvest">Acciones, fondos y mercancías (valor de mercado)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">Dinero que te deben y esperas cobrar</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">Deudas que debes pagar ahora</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">Acciones, fondos y mercancías (valor de mercado)</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">Dinero que te deben y esperas cobrar</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">Deudas que debes pagar ahora</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">Referencia del nisab</label>
       <select id="zkNisab"><option value="gold">Oro — 85 g de oro puro (24 quilates)</option><option value="gold21">Oro — 85 g de 21 quilates (Dar al-Ifta)</option><option value="silver">Plata — 595 g de plata</option></select></div>
   </div>
@@ -129,6 +129,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zakat a pagar (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">Sí — tus bienes alcanzan el nisab</span><span data-tr="zkNo">No — tus bienes están por debajo del nisab</span><span data-tr="zkNeedPrice">Escribe el precio del oro o de la plata para calcular el nisab</span><span data-tr="zkLiveLoad">Cargando precios…</span><span data-tr="zkLiveOk">Actualizado {d}: oro de 24 quilates {g} por gramo, plata {s} por gramo. Fuentes: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">No se pudieron cargar los precios ahora. Escribe tú mismo el precio de hoy.</span><span data-tr="zkGram">g</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>Nota:</b> el resultado es una estimación aritmética, no una fatua. La calculadora <b>no controla el hawl (año lunar) automáticamente</b>: introduce solo el patrimonio que has tenido durante un año hégira completo por encima del nisab. Lo adquirido durante el año (salario, regalos, ganancias) se trata de forma distinta según su tipo y la escuela jurídica: algunos lo suman a lo que ya tienes y otros le inician un año propio. El criterio del nisab y la norma sobre las joyas de uso son cuestiones de diferencia entre sabios; la calculadora muestra las opciones sin preferir ninguna. Sigue a un sabio o entidad de zakat de confianza. Cambiar la moneda solo cambia el símbolo; los números no se convierten.</p>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Oro puro = peso × quilates ÷ 24. Bienes netos = efectivo + valor del oro + valor de la plata + inversiones + dinero que te deben − deudas vencidas. Nisab = 85 × precio de 1 g de oro de 24 quilates (o 595 × precio de 1 g de plata). Si los bienes netos ≥ nisab, zakat = bienes netos × 2,5 %. Ejemplo: 20.000 en efectivo + 50 g de oro de 21 quilates a 120,43 (precio hipotético) por gramo de 24 quilates (43,75 g de oro puro = 5.268,81) − 2.000 de deudas = 23.268,81, por encima del nisab de 10.236,55, así que zakat = 581,72.</span></p>
 </div>
 

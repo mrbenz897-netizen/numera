@@ -100,20 +100,20 @@
   <h2>Calculateur de zakat</h2></div>
   <p class="desc">Saisissez seulement les biens que vous possédez depuis une année lunaire (hégirienne) complète. Laissez 0 si un champ ne vous concerne pas. Les prix affichés sont un exemple fictif : chargez le cours du jour avec le bouton ou saisissez le prix de votre bijoutier.</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">Espèces et soldes bancaires</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">Or possédé (grammes)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">Espèces et soldes bancaires</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">Or possédé (grammes)</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">Carat de l'or</label>
       <select id="zkGoldK"><option value="24">24 carats</option><option value="22">22 carats</option><option value="21" selected>21 carats</option><option value="18">18 carats</option><option value="14">14 carats</option></select></div>
-    <div class="field"><label for="zkGoldPrice">Prix du gramme d'or 24 carats aujourd'hui</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">Dont : bijoux portés (grammes, même carat)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">Prix du gramme d'or 24 carats aujourd'hui</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">Dont : bijoux portés (grammes, même carat)</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">Bijoux portés</label>
       <select id="zkJewelRule"><option value="include">Inclure (hanafites, Ibn Baz)</option><option value="exclude">Exclure (majorité, Dar al-Ifta)</option></select></div>
-    <div class="field"><label for="zkSilverG">Argent métal possédé (grammes)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">Prix du gramme d'argent aujourd'hui</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">Argent métal possédé (grammes)</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">Prix du gramme d'argent aujourd'hui</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Charger le cours de l’or et de l’argent du jour</button><small id="zkLiveNote" aria-live="polite">Cours international converti dans votre devise. Le prix des bijoutiers peut légèrement différer : vous pouvez modifier les champs.</small></div>
-    <div class="field"><label for="zkInvest">Actions, fonds et marchandises (valeur de marché)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">Sommes qu'on vous doit et que vous comptez récupérer</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">Dettes à payer maintenant</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">Actions, fonds et marchandises (valeur de marché)</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">Sommes qu'on vous doit et que vous comptez récupérer</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">Dettes à payer maintenant</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">Référence du nisab</label>
       <select id="zkNisab"><option value="gold">Or — 85 g d’or pur (24 carats)</option><option value="gold21">Or — 85 g en 21 carats (Dar al-Ifta)</option><option value="silver">Argent — 595 g d'argent</option></select></div>
   </div>
@@ -129,6 +129,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zakat due (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">Oui — vos biens atteignent le nisab</span><span data-tr="zkNo">Non — vos biens sont sous le nisab</span><span data-tr="zkNeedPrice">Saisissez le prix de l'or ou de l'argent pour calculer le nisab</span><span data-tr="zkLiveLoad">Chargement des cours…</span><span data-tr="zkLiveOk">Mis à jour {d} : or 24 carats {g} le gramme, argent {s} le gramme. Sources : gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Impossible de charger les cours pour le moment. Saisissez le prix du jour vous-même.</span><span data-tr="zkGram">g</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>Remarque :</b> le résultat est une estimation arithmétique, pas une fatwa. Le calculateur <b>ne vérifie pas le hawl (année lunaire) automatiquement</b> : saisissez seulement les biens détenus pendant une année hégirienne complète au-dessus du nisab. Les biens acquis en cours d’année (salaire, dons, bénéfices) sont traités différemment selon leur nature et l’école juridique : certains les ajoutent aux biens existants, d’autres leur font commencer une année distincte. Le choix du nisab et le statut des bijoux portés font l’objet de divergences entre savants ; le calculateur présente les options sans en privilégier une. Suivez un savant ou un organisme de zakat de confiance. Changer de devise ne change que le symbole ; les nombres ne sont pas convertis.</p>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Or pur = poids × carat ÷ 24. Biens nets = espèces + valeur de l'or + valeur de l'argent + placements + sommes dues − dettes exigibles. Nisab = 85 × prix du gramme d'or 24 carats (ou 595 × prix du gramme d'argent). Si les biens nets ≥ nisab, zakat = biens nets × 2,5 %. Exemple : 20 000 d'épargne + 50 g d'or 21 carats à 120,43 (prix fictif) le gramme de 24 carats (43,75 g d'or pur = 5 268,81) − 2 000 de dettes = 23 268,81, au-dessus du nisab de 10 236,55, donc zakat = 581,72.</span></p>
 </div>
 

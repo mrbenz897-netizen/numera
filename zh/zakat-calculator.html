@@ -100,20 +100,20 @@
   <h2>天课计算器</h2></div>
   <p class="desc">只输入持有满一个太阴年（伊斯兰历年）的财产。不适用的项目保持为 0。价格仅为假设示例，请点击按钮获取今日价格，或输入金店报价。</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">现金和银行存款</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">您拥有的黄金（克）</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">现金和银行存款</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">您拥有的黄金（克）</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">黄金开数（K）</label>
       <select id="zkGoldK"><option value="24">24K</option><option value="22">22K</option><option value="21" selected>21K</option><option value="18">18K</option><option value="14">14K</option></select></div>
-    <div class="field"><label for="zkGoldPrice">今日 24K 黄金每克价格</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">其中：日常佩戴的首饰（克，相同开数）</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">今日 24K 黄金每克价格</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">其中：日常佩戴的首饰（克，相同开数）</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">佩戴的首饰</label>
       <select id="zkJewelRule"><option value="include">计入（哈奈菲派、伊本·巴兹）</option><option value="exclude">不计入（多数学者、埃及教法判令院）</option></select></div>
-    <div class="field"><label for="zkSilverG">您拥有的白银（克）</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">今日白银每克价格</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">您拥有的白银（克）</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">今日白银每克价格</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">获取今日金银价格</button><small id="zkLiveNote" aria-live="polite">国际现货价，已换算为您的货币。金店价格可能略有不同，您可以修改输入框。</small></div>
-    <div class="field"><label for="zkInvest">股票、基金和商品（市值）</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">别人欠您且预计能收回的钱</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">现在必须偿还的债务</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">股票、基金和商品（市值）</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">别人欠您且预计能收回的钱</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">现在必须偿还的债务</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">满贯标准</label>
       <select id="zkNisab"><option value="gold">黄金 — 85 克纯金（24K）</option><option value="gold21">黄金 — 85 克 21K 金（埃及教法判令院）</option><option value="silver">白银 — 595 克白银</option></select></div>
   </div>
@@ -129,6 +129,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">应缴天课（2.5%）</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">是 — 您的财产已达到满贯</span><span data-tr="zkNo">否 — 您的财产低于满贯</span><span data-tr="zkNeedPrice">请输入黄金或白银价格以计算满贯</span><span data-tr="zkLiveLoad">正在获取价格…</span><span data-tr="zkLiveOk">已更新 {d}：24K 金每克 {g}，白银每克 {s}。来源：gold-api.com、ExchangeRate-API。</span><span data-tr="zkLiveErr">暂时无法获取价格，请自行输入今日价格。</span><span data-tr="zkGram">克</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>提示：</b>结果仅为数学估算，并非教法判令（法特瓦）。本计算器<b>不会自动计算满年（哈乌勒）</b>：请只填写已持有满一个伊斯兰历年且不低于起征点的财产。年内新得的财产（工资、礼物、利润）因类型和教法学派不同而处理不同：有的并入原有财产一起计算，有的另起一年。起征点标准和佩戴首饰的裁定属于学者间的分歧问题，本计算器只列出选项而不作偏向，请遵循您信任的学者或天课机构。切换货币只改变符号，数字不会被换算。</p>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>纯金 = 重量 × 开数 ÷ 24。净财产 = 现金 + 黄金价值 + 白银价值 + 投资 + 应收款 − 到期债务。满贯 = 85 × 24K 黄金每克价格（或 595 × 白银每克价格）。若净财产 ≥ 满贯，天课 = 净财产 × 2.5%。例如：20,000 存款 + 50 克 21K 黄金，24K 金价每克 120.43（假设价格）（纯金 43.75 克 = 5,268.81）− 2,000 债务 = 23,268.81，高于 10,236.55 的满贯，因此天课 = 581.72。</span></p>
 </div>
 

@@ -100,20 +100,20 @@
   <h2>Zakat-Rechner</h2></div>
   <p class="desc">Geben Sie nur Vermögen ein, das Sie seit einem vollen Mondjahr (Hidschra-Jahr) besitzen. Lassen Sie ein Feld auf 0, wenn es nicht zutrifft. Die Preise sind ein fiktives Beispiel — laden Sie den heutigen Preis per Schaltfläche oder tragen Sie den Preis Ihres Juweliers ein.</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">Bargeld und Bankguthaben</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">Ihr Gold (Gramm)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">Bargeld und Bankguthaben</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">Ihr Gold (Gramm)</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">Goldfeinheit (Karat)</label>
       <select id="zkGoldK"><option value="24">24 Karat</option><option value="22">22 Karat</option><option value="21" selected>21 Karat</option><option value="18">18 Karat</option><option value="14">14 Karat</option></select></div>
-    <div class="field"><label for="zkGoldPrice">Heutiger Preis für 1 g Gold (24 Karat)</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">Davon: getragener Schmuck (Gramm, gleiches Karat)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">Heutiger Preis für 1 g Gold (24 Karat)</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">Davon: getragener Schmuck (Gramm, gleiches Karat)</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">Getragener Schmuck</label>
       <select id="zkJewelRule"><option value="include">Einrechnen (Hanafiten, Ibn Baz)</option><option value="exclude">Ausnehmen (Mehrheit, Dar al-Ifta)</option></select></div>
-    <div class="field"><label for="zkSilverG">Ihr Silber (Gramm)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">Heutiger Preis für 1 g Silber</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">Ihr Silber (Gramm)</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">Heutiger Preis für 1 g Silber</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Heutigen Gold- und Silberpreis laden</button><small id="zkLiveNote" aria-live="polite">Internationaler Spotpreis, umgerechnet in Ihre Währung. Juwelierpreise können leicht abweichen – Sie können die Felder ändern.</small></div>
-    <div class="field"><label for="zkInvest">Aktien, Fonds und Handelsware (Marktwert)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">Forderungen, die Sie zurückerwarten</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">Sofort fällige Schulden</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">Aktien, Fonds und Handelsware (Marktwert)</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">Forderungen, die Sie zurückerwarten</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">Sofort fällige Schulden</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">Nisab-Maßstab</label>
       <select id="zkNisab"><option value="gold">Gold — 85 g Feingold (24 K)</option><option value="gold21">Gold — 85 g 21 K (Dar al-Ifta Ägypten)</option><option value="silver">Silber — 595 g Silber</option></select></div>
   </div>
@@ -129,6 +129,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fällige Zakat (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">Ja — Ihr Vermögen erreicht den Nisab</span><span data-tr="zkNo">Nein — Ihr Vermögen liegt unter dem Nisab</span><span data-tr="zkNeedPrice">Geben Sie den Gold- oder Silberpreis ein, um den Nisab zu berechnen</span><span data-tr="zkLiveLoad">Preise werden geladen…</span><span data-tr="zkLiveOk">Aktualisiert {d}: Gold 24 K {g} pro Gramm, Silber {s} pro Gramm. Quellen: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Die Preise konnten gerade nicht geladen werden. Bitte tragen Sie den heutigen Preis selbst ein.</span><span data-tr="zkGram">g</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>Hinweis:</b> Das Ergebnis ist eine rechnerische Schätzung, keine Fatwa. Der Rechner <b>prüft den Hawl (das Mondjahr) nicht automatisch</b>: Geben Sie nur Vermögen ein, das Sie ein volles Hidschra-Jahr lang mindestens in Höhe des Nisab besessen haben. Vermögen, das während des Jahres hinzukommt (Gehalt, Geschenke, Gewinn), wird je nach Art und Rechtsschule unterschiedlich behandelt: Manche rechnen es zum vorhandenen Vermögen, andere beginnen dafür ein eigenes Jahr. Der Nisab-Maßstab und die Regel zu getragenem Schmuck sind unter Gelehrten umstritten; der Rechner zeigt die Optionen ohne Wertung. Folgen Sie einem Gelehrten oder einer Zakat-Stelle Ihres Vertrauens. Ein Währungswechsel ändert nur das Symbol; Zahlen werden nicht umgerechnet.</p>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Reines Gold = Gewicht × Karat ÷ 24. Nettovermögen = Bargeld + Goldwert + Silberwert + Anlagen + Forderungen − fällige Schulden. Nisab = 85 × Preis für 1 g 24-Karat-Gold (oder 595 × Preis für 1 g Silber). Ist das Nettovermögen ≥ Nisab, beträgt die Zakat Nettovermögen × 2,5 %. Beispiel: 20.000 Guthaben + 50 g 21-Karat-Gold bei 120,43 (fiktiver Preis) je Gramm 24 Karat (43,75 g reines Gold = 5.268,81) − 2.000 Schulden = 23.268,81, über dem Nisab von 10.236,55, also Zakat = 581,72.</span></p>
 </div>
 

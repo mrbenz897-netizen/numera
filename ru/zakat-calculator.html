@@ -100,20 +100,20 @@
   <h2>Калькулятор закята</h2></div>
   <p class="desc">Вводите только имущество, которым вы владеете полный лунный год (год по хиджре). Оставьте 0 в полях, которые вас не касаются. Цены — условный пример: загрузите сегодняшнюю цену кнопкой или введите цену вашего ювелира.</p>
   <div class="calc-grid">
-    <div class="field"><label for="zkCash">Наличные и деньги на счетах</label><input id="zkCash" type="number" value="20000" step="1" min="0"></div>
-    <div class="field"><label for="zkGoldG">Ваше золото (граммы)</label><input id="zkGoldG" type="number" value="50" step="0.1" min="0"></div>
+    <div class="field"><label for="zkCash">Наличные и деньги на счетах</label><input id="zkCash" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20000"></div>
+    <div class="field"><label for="zkGoldG">Ваше золото (граммы)</label><input id="zkGoldG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50"></div>
     <div class="field"><label for="zkGoldK">Проба золота (карат)</label>
       <select id="zkGoldK"><option value="24">24 карата (999)</option><option value="22">22 карата (916)</option><option value="21" selected>21 карат (875)</option><option value="18">18 карат (750)</option><option value="14">14 карат (585)</option></select></div>
-    <div class="field"><label for="zkGoldPrice">Цена 1 г золота 24 карата сегодня</label><input id="zkGoldPrice" type="number" value="120.43" step="0.01" min="0"></div>
-    <div class="field"><label for="zkJewelG">Из них: носимые украшения (граммы, та же проба)</label><input id="zkJewelG" type="number" value="0" step="0.1" min="0"></div>
+    <div class="field"><label for="zkGoldPrice">Цена 1 г золота 24 карата сегодня</label><input id="zkGoldPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120.43"></div>
+    <div class="field"><label for="zkJewelG">Из них: носимые украшения (граммы, та же проба)</label><input id="zkJewelG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
     <div class="field"><label for="zkJewelRule">Носимые украшения</label>
       <select id="zkJewelRule"><option value="include">Учитывать (ханафиты, Ибн Баз)</option><option value="exclude">Не учитывать (большинство, Дар аль-Ифта)</option></select></div>
-    <div class="field"><label for="zkSilverG">Ваше серебро (граммы)</label><input id="zkSilverG" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkSilverPrice">Цена 1 г серебра сегодня</label><input id="zkSilverPrice" type="number" value="1.60" step="0.01" min="0"></div>
+    <div class="field"><label for="zkSilverG">Ваше серебро (граммы)</label><input id="zkSilverG" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkSilverPrice">Цена 1 г серебра сегодня</label><input id="zkSilverPrice" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.60"></div>
     <div class="field zk-live"><button type="button" class="btn-live" id="zkLive">Загрузить сегодняшние цены золота и серебра</button><small id="zkLiveNote" aria-live="polite">Международная спотовая цена в вашей валюте. Цены ювелиров могут немного отличаться — поля можно изменить.</small></div>
-    <div class="field"><label for="zkInvest">Акции, фонды и товары для продажи (рыночная стоимость)</label><input id="zkInvest" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkRecv">Деньги, которые вам должны и вернут</label><input id="zkRecv" type="number" value="0" step="1" min="0"></div>
-    <div class="field"><label for="zkDebts">Долги, которые нужно погасить сейчас</label><input id="zkDebts" type="number" value="2000" step="1" min="0"></div>
+    <div class="field"><label for="zkInvest">Акции, фонды и товары для продажи (рыночная стоимость)</label><input id="zkInvest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkRecv">Деньги, которые вам должны и вернут</label><input id="zkRecv" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field"><label for="zkDebts">Долги, которые нужно погасить сейчас</label><input id="zkDebts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2000"></div>
     <div class="field"><label for="zkNisab">Нисаб по</label>
       <select id="zkNisab"><option value="gold">Золоту — 85 г чистого золота (24 карата)</option><option value="gold21">Золоту — 85 г 21 карата (Дар аль-Ифта)</option><option value="silver">Серебру — 595 г серебра</option></select></div>
   </div>
@@ -129,6 +129,7 @@
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Сумма закята (2,5 %)</span><span class="big" id="zkDue">—</span></div>
   </div>
   <div hidden><span data-tr="zkYes">Да — ваше имущество достигает нисаба</span><span data-tr="zkNo">Нет — ваше имущество ниже нисаба</span><span data-tr="zkNeedPrice">Введите цену золота или серебра, чтобы рассчитать нисаб</span><span data-tr="zkLiveLoad">Загрузка цен…</span><span data-tr="zkLiveOk">Обновлено {d}: золото 24 карата {g} за грамм, серебро {s} за грамм. Источники: gold-api.com, ExchangeRate-API.</span><span data-tr="zkLiveErr">Не удалось загрузить цены. Пожалуйста, введите сегодняшнюю цену вручную.</span><span data-tr="zkGram">г</span></div>
+  <p class="zk-disc" style="margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#fff8e6;border:1px solid #f1d48a;color:#4a3b12;font-size:13.5px;line-height:1.8"><b>Примечание:</b> результат — арифметическая оценка, а не фетва. Калькулятор <b>не отслеживает хауль (лунный год) автоматически</b>: вводите только имущество, которое было у вас полный год по хиджре на уровне нисаба или выше. Имущество, полученное в течение года (зарплата, подарки, прибыль), разные мазхабы рассматривают по-разному в зависимости от его вида: одни прибавляют его к имеющемуся, другие начинают для него отдельный год. Выбор нисаба и правило о носимых украшениях — вопросы разногласий учёных; калькулятор показывает варианты, не отдавая предпочтения. Следуйте мнению учёного или организации по закяту, которым доверяете. Смена валюты меняет только символ; числа не пересчитываются.</p>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Чистое золото = вес × карат ÷ 24. Чистое имущество = наличные + стоимость золота + стоимость серебра + вложения + долги вам − долги к оплате сейчас. Нисаб = 85 × цена 1 г золота 24 карата (или 595 × цена 1 г серебра). Если чистое имущество ≥ нисаба, закят = чистое имущество × 2,5 %. Пример: 20 000 на счёте + 50 г золота 21 карат при цене 120,43 (условная цена) за грамм 24 карат (43,75 г чистого золота = 5 268,81) − 2 000 долгов = 23 268,81, это выше нисаба 10 236,55, значит закят = 581,72.</span></p>
 </div>
 
