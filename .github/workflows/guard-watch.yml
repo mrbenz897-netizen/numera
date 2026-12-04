@@ -1,0 +1,60 @@
+# حارس الموقع المنشور: كل ساعة فحص سريع، ومرة يوميًا فحص شامل.
+# لو ظهرت مشكلة بسبب تعديل: رجوع تلقائي لآخر نسخة سليمة + تقرير بالعربي على الإيميل.
+name: Guard - live watch
+on:
+  schedule:
+    - cron: '17 * * * *'     # hourly quick check
+    - cron: '41 2 * * *'     # daily full check (05:41 KSA)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'hourly or daily'
+        default: 'hourly'
+      simulate:
+        description: 'true = drill with a fake problem (tests the report e-mail)'
+        default: 'false'
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  actions: write
+concurrency:
+  group: calcrely-guard
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      MODE: ${{ github.event.schedule == '41 2 * * *' && 'daily' || inputs.mode || 'hourly' }}
+      SIMULATE: ${{ inputs.simulate || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install browser (daily full check only)
+        if: env.MODE == 'daily'
+        run: |
+          pip install -q playwright==1.49.1
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Check live site, act and report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "Calcrely Guard"
+          git config user.email "guard@calcrely.com"
+          python .github/guard/orchestrate.py guard
+      - name: Keep the schedule alive (GitHub pauses schedules after 60 quiet days)
+        if: always() && env.MODE == 'daily'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -o /dev/null -w "keepalive %{http_code}\n" -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/guard-watch.yml/enable"
