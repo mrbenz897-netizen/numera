@@ -1,0 +1,345 @@
+"""Deep QA layer C: independent known answers for every calculator (English pages).
+
+Expected values are computed HERE from the standard formulas stated on each page — never copied
+from calculators.js. Numbers are parsed from the output and compared within the display rounding.
+usage: python3 known.py [base]   -> qa/deep/out/known.json + printed summary
+"""
+import asyncio, json, math, os, re, sys
+from playwright.async_api import async_playwright
+
+ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
+JSON_OUT = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
+if JSON_OUT in ARGS:
+    ARGS.remove(JSON_OUT)
+BASE = (ARGS[0] if ARGS else 'http://127.0.0.1:8111/').rstrip('/') + '/'
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def amort(P, apr, n):
+    r = apr / 100 / 12
+    return P * r * (1 + r) ** n / ((1 + r) ** n - 1) if r else P / n
+
+
+def pv_annuity(M, apr, n):
+    r = apr / 100 / 12
+    return M * (1 - (1 + r) ** -n) / r
+
+
+def fv_start(P, C, apr, n):
+    r = apr / 100 / 12
+    return P * (1 + r) ** n + C * ((1 + r) ** n - 1) / r * (1 + r)
+
+
+def payoff_sim(B, apr, pay):
+    r, m, interest = apr / 100 / 12, 0, 0.0
+    while B > 1e-9 and m < 1200:
+        i = B * r; interest += i; B = B + i - pay; m += 1
+        if B < 0:
+            B = 0
+    return m, interest
+
+
+def heron(a, b, c):
+    s = (a + b + c) / 2
+    return math.sqrt(s * (s - a) * (s - b) * (s - c))
+
+
+def irr(cfs):
+    lo, hi = -0.99, 10
+    f = lambda r: sum(c / (1 + r) ** i for i, c in enumerate(cfs))
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if f(lo) * f(mid) <= 0:
+            hi = mid
+        else:
+            lo = mid
+    return mid * 100
+
+
+def dms(x):
+    d = int(x); m = int((x - d) * 60); s = ((x - d) * 60 - m) * 60
+    return d, m, s
+
+
+T = lambda s: ('text', s)          # output must contain this text
+A = lambda v, tol: ('approx', v, tol)  # explicit tolerance
+
+bmi = 70 / 1.75 ** 2
+bmr_m = 10 * 70 + 6.25 * 175 - 5 * 30 + 5
+ci_fv = fv_start(10000, 250, 8, 180)
+dca_fv = fv_start(1000, 200, 15, 60)
+r = 0.005
+fa = 200 * ((1 + r) ** 120 - 1) / r
+mt = amort(300000, 6.5, 360)
+loan = amort(200000, 6.5, 360)
+cc_r = 0.22 / 12
+cc_months = -math.log(1 - cc_r * 8000 / 300) / math.log(1 + cc_r)
+dp_m, dp_i = payoff_sim(5000, 18, 300)
+ret_fv = 500 * ((1 + 0.07 / 12) ** 360 - 1) / (0.07 / 12)
+share = 200 / (1000 * 1e6)
+mine_daily = share * 144 * 3.125 * 90000
+az = math.degrees(math.atan2(30, 40))
+pit_top = (12 + 2 * 0.5 * 3, 10 + 2 * 0.5 * 3)
+pit_vol = 3 / 6 * (12 * 10 + 4 * ((12 + pit_top[0]) / 2) * ((10 + pit_top[1]) / 2) + pit_top[0] * pit_top[1])
+lq = heron(30, 40, 50) + heron(36, 35, 50)
+gram = 3745.80 / 31.1034768
+dew_g = math.log(0.6) + 17.27 * 25 / (237.7 + 25)
+V16 = 15 ** 0.16
+wind = 13.12 + 0.6215 * 10 - 11.37 * V16 + 0.3965 * 10 * V16
+
+V = [
+ # ---------------- finance
+ ('finance-calculators.html', {'ciPrincipal': 10000, 'ciRate': 8, 'ciYears': 15, 'ciContrib': 250}, {'ciFuture': ci_fv}),
+ ('finance-calculators.html', {'loanAmount': 200000, 'loanRate': 6.5, 'loanTerm': 30}, {'loanMonthly': loan, 'loanTotal': loan * 360, 'loanInterest': loan * 360 - 200000}),
+ ('finance-calculators.html', {'dtiIncome': 5000, 'dtiDebts': 1500}, {'dtiPct': 30}),
+ ('finance-calculators.html', {'arInit': 10000, 'arFinal': 18000, 'arYears': 5}, {'arCagr': (1.8 ** 0.2 - 1) * 100, 'arAbs': 8000}),
+ ('finance-calculators.html', {'rtAge': 30, 'rtTarget': 60, 'rtMonthly': 500, 'rtRate': 7}, {'retYears': 30, 'retFV': ret_fv, 'retContrib': 180000, 'retGain': ret_fv - 180000}),
+ ('finance-calculators.html', {'ifAmount': 1000, 'ifRate': 3, 'ifYears': 10}, {'ifFuture': 1000 * 1.03 ** 10}),
+ ('finance-calculators.html', {'scSal1': 50000, 'scSal2': 65000}, {'scDiff': 15000}),
+ ('finance-calculators.html', {'clPrice': 25000, 'clDown': 5000, 'clApr': 6, 'clTerm': 60}, {'clPayment': amort(20000, 6, 60), 'clInterest': amort(20000, 6, 60) * 60 - 20000}),
+ ('finance-calculators.html', {'ccBalance': 8000, 'ccApr': 22, 'ccPayment': 300}, {'ccMonths': A(cc_months, 1.01)}),
+ ('finance-calculators.html', {'lpCapCost': 30000, 'lpResidual': 15000, 'lpTerm': 36, 'lpMoneyFactor': 0.0012}, {'lpPayment': 15000 / 36 + 45000 * 0.0012, 'lpDepreciation': 15000, 'lpFinance': 54 * 36, 'lpTotal': (15000 / 36 + 54) * 36}),
+ ('finance-calculators.html', {'faPayment': 200, 'faRate': 0.5, 'faPeriods': 120}, {'faFuture': fa, 'faContrib': 24000, 'faInterest': fa - 24000}),
+ ('finance-calculators.html', {'r72Principal': 10000, 'r72Rate': 8}, {'r72Years': 9, 'r72Doubled': 20000, 'r72Actual': 10000 * 1.08 ** 9}),
+ ('finance-calculators.html', {'amPrincipal': 200000, 'amRate': 5, 'amTerm': 30}, {'amPayment': amort(200000, 5, 360), 'amTotal': amort(200000, 5, 360) * 360}),
+ ('finance-calculators.html', {'dpBalance': 5000, 'dpRate': 18, 'dpPayment': 300}, {'dpMonths': dp_m, 'dpInterest': A(dp_i, 1.0)}),
+ ('finance-calculators.html', {'slPrincipal': 30000, 'slRate': 5, 'slTerm': 10}, {'slPayment': amort(30000, 5, 120), 'slTotal': amort(30000, 5, 120) * 120}),
+ ('finance-calculators.html', {'siPrincipal': 1000, 'siRate': 5, 'siTime': 3}, {'siInterest': 150, 'siTotal': 1150}),
+ ('finance-calculators.html', {'affIncome': 5000, 'affExpenses': 2000, 'affRate': 5, 'affTerm': 30}, {'affPayment': 3000, 'affLoan': pv_annuity(3000, 5, 360)}),
+ ('finance-calculators.html', {'ppInvest': 10000, 'ppCashflow': 2500}, {'ppYears': 4}),
+ ('finance-calculators.html', {'pvFuture': 10000, 'pvRate': 5, 'pvPeriods': 10}, {'pvValue': 10000 / 1.05 ** 10}),
+ ('finance-calculators.html', {'fvPrincipal': 1000, 'fvRate': 5, 'fvPeriods': 10}, {'fvValue': 1000 * 1.05 ** 10}),
+ ('finance-calculators.html', {'irrCashflows': '-1000, 300, 400, 500'}, {'irrResult': irr([-1000, 300, 400, 500])}),
+ ('finance-calculators.html', {'aprInterest': 2000, 'aprBalance': 20000, 'aprTerm': 5}, {'aprResult': 2 * 12 * 2000 / (20000 * 61) * 100}),
+ ('finance-calculators.html', {'depCost': 30000, 'depSalvage': 5000, 'depLife': 10}, {'depYearly': 2500, 'depBook': 27500}),
+ ('finance-calculators.html', {'commSale': 10000, 'commRate': 5}, {'commAmount': 500, 'commNet': 9500}),
+ ('mortgage-calculators.html', {'mtPrincipal': 300000, 'mtRate': 6.5, 'mtYears': 30}, {'mtMonthly': mt, 'mtTotal': mt * 360, 'mtInterest': mt * 360 - 300000}),
+ ('mortgage-calculators.html', {'mtPropValue': 400000, 'mtTaxRate': 1.2}, {'mtTaxAnnual': 4800, 'mtTaxMonthly': 400}),
+ ('mortgage-calculators.html', {'mtLtvPropValue': 400000, 'mtLoanAmount': 320000}, {'mtLtvOut': 80}),
+ ('mortgage-calculators.html', {'mtIncome': 90000, 'mtDebt': 400, 'mtDebtPct': 36, 'mtAffRate': 6.5, 'mtAffYears': 30}, {'mtMaxLoan': pv_annuity(2300, 6.5, 360)}),
+ ('vat-calculator.html', {'vtMode': 'add', 'vtAmount': 1000, 'vtRate': 15}, {'vtNet': 1000, 'vtTax': 150, 'vtGross': 1150}),
+ ('vat-calculator.html', {'vtMode': 'remove', 'vtAmount': 1150, 'vtRate': 15}, {'vtNet': 1000, 'vtTax': 150}),
+ ('profit-loss.html', {'mmCost': 60, 'mmRevenue': 100}, {'mmProfit': 40, 'mmMargin': 40, 'mmMarkup': 200 / 3}),
+ ('profit-loss.html', {'beFixed': 15000, 'bePrice': 75, 'beVar': 45}, {'beMargin': 30, 'beUnits': 500, 'beRevenue': 37500}),
+ ('profit-loss.html', {'roiInit': 10000, 'roiFinal': 13500}, {'roiGain': 3500, 'roiPct': 35}),
+ ('profit-loss.html', {'pnlRevenue': 250000, 'pnlCogs': 100000, 'pnlRent': 18000, 'pnlSalaries': 60000, 'pnlMarketing': 12000, 'pnlOther': 5000},
+  {'pnlGross': 150000, 'pnlGrossMargin': 60, 'pnlOpExp': 95000, 'pnlNet': 55000, 'pnlNetMargin': 22}),
+ ('crypto-calculators.html', {'crBuy': 2000, 'crSell': 2800, 'crQty': 2}, {'crProfitOut': 1600, 'crRoi': 40}),
+ ('crypto-calculators.html', {'crInitial': 1000, 'crMonthly': 200, 'crRate': 15, 'crYears': 5}, {'crFuture': dca_fv, 'crInvested': 13000, 'crGain': dca_fv - 13000}),
+ ('crypto-calculators.html', {'crHash': 200, 'crNetHash': 1000, 'crReward': 3.125, 'crPrice': 90000, 'crPower': 3500, 'crCost': 0.06},
+  {'crMiningDaily': mine_daily, 'crMiningMonthly': mine_daily * 30, 'crMiningNet': mine_daily - 3500 * 24 / 1000 * 0.06}),
+ ('ai-calculators.html', {'llmInputTokens': 20000, 'llmOutputTokens': 8000, 'llmInputPrice': 5, 'llmOutputPrice': 15}, {'llmInCost': 0.10, 'llmOutCost': 0.12, 'llmTotalCost': 0.22}),
+ ('ai-calculators.html', {'gpuCount': 4, 'gpuPrice': 2.5, 'gpuHours': 720, 'gpuMonths': 12}, {'gpuMonthly': 7200, 'gpuAnnual': 86400}),
+ ('labor-calculators.html', {'hrHourly': 25, 'hrHours': 40, 'hrWeeks': 52}, {'hrAnnual': 52000, 'hrMonthly': 52000 / 12}),
+ ('labor-calculators.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 1.5}, {'otRegPay': 880, 'otPay': 330, 'otGross': 1210}),
+ ('labor-calculators.html', {'pcSalary': 75000, 'pcPeriods': '26', 'pcDeduction': 25}, {'pcGross': 75000 / 26, 'pcNet': 75000 / 26 * 0.75, 'pcYearlyNet': 56250}),
+ ('labor-calculators.html', {'crTarget': 120000, 'crDays': 220, 'crExpenses': 20}, {'crDaily': 144000 / 220, 'crHourly': 144000 / 220 / 8, 'crMonthly': 12000}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'end', 'eosStart': '2019-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 45000}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'resign', 'eosStart': '2019-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 30000}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'resign', 'eosStart': '2023-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 5000}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'resign', 'eosStart': '2025-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 0}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'resign', 'eosStart': '2014-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 95000}),
+ ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'art80', 'eosStart': '2014-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 0}),
+ # ---------------- health
+ ('health-calculators.html', {'hiGender': 'male', 'hiHeight': 170}, {'hiResult': A(50 + 2.3 * (170 / 2.54 - 60), 0.15)}),
+ ('health-calculators.html', {'hwWeight': 70, 'hwFactor': 30}, {'hwResult': 2100, 'hwResultL': 2.1}),
+ ('health-calculators.html', {'bfWeight': 70, 'bfHeight': 175, 'bfAge': 30, 'bfSex': 'm'}, {'bfPct': 1.2 * bmi + 0.23 * 30 - 16.2}),
+ ('health-calculators.html', {'bfWeight': 70, 'bfHeight': 175, 'bfAge': 30, 'bfSex': 'f'}, {'bfPct': 1.2 * bmi + 0.23 * 30 - 5.4}),
+ ('health-calculators.html', {'hrAge': 25}, {'hrMax': 195}),
+ ('health-calculators.html', {'cbWeight': 70, 'cbMins': 30, 'cbMet': 8}, {'cbKcal': 280}),
+ ('health-calculators.html', {'pcDistance': 10, 'pcPace': 5}, {'pcSpeed': 12}),
+ ('health-calculators.html', {'bmrWeight': 70, 'bmrHeight': 175, 'bmrAge': 30, 'bmrGender': 'male'}, {'bmrValue': A(bmr_m, 1)}),
+ ('health-calculators.html', {'bmrWeight': 70, 'bmrHeight': 175, 'bmrAge': 30, 'bmrGender': 'female'}, {'bmrValue': A(bmr_m - 166, 1)}),
+ ('health-calculators.html', {'thrAge': 30}, {'thrMax': 190, 'thrZone': T('133')}),
+ ('health-calculators.html', {'ormWeight': 100, 'ormReps': 5}, {'ormMax': 100 * (1 + 5 / 30)}),
+ ('health-calculators.html', {'tdeeWeight': 70, 'tdeeHeight': 175, 'tdeeAge': 30, 'tdeeGender': 'male', 'tdeeActivity': '1.55'}, {'tdeeValue': A(bmr_m * 1.55, 1)}),
+ ('health-calculators.html', {'bsaHeight': 175, 'bsaWeight': 70}, {'bsaValue': math.sqrt(175 * 70 / 3600)}),
+ ('bmi-calculator.html', {'bpUnit': 'metric', 'bpCm': 175, 'bpKg': 70}, {'bpBmi': bmi}),
+ ('bmi-calculator.html', {'bpUnit': 'imperial', 'bpFt': 5, 'bpIn': 9, 'bpLb': 165}, {'bpBmi': 703 * 165 / 69 ** 2}),
+ ('calorie-calculator.html', {'clSex': 'm', 'clAge': 30, 'clUnit': 'metric', 'clCm': 175, 'clKg': 70, 'clAct': '1.55'}, {'clBmr': A(bmr_m, 1), 'clKeep': A(bmr_m * 1.55, 1)}),
+ ('everyday-calculators.html', {'bmiHeight': 170, 'bmiWeight': 70}, {'bmiValue': 70 / 1.7 ** 2}),
+ # ---------------- everyday / percentage / math
+ ('everyday-calculators.html', {'tdBill': 80, 'tdTip': 15, 'tdDiscount': 10}, {'tdTotal': 84}),
+ ('everyday-calculators.html', {'taxSubtotal': 200, 'taxRate': 8}, {'taxTax': 16, 'taxTotal': 216}),
+ ('everyday-calculators.html', {'upPrice1': 10, 'upWeight1': 2, 'upPrice2': 18, 'upWeight2': 3}, {'upUnit1': 5, 'upUnit2': 6}),
+ ('everyday-calculators.html', {'dcPrice': 200, 'dcPct': 15}, {'dcAmount': 30, 'dcFinal': 170}),
+ ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
+ ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
+ ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),
+ ('percentage-calculator.html', {'pq1a': 15, 'pq1b': 200}, {'pq1r': 30}),
+ ('percentage-calculator.html', {'pq2a': 30, 'pq2b': 120}, {'pq2r': 25}),
+ ('percentage-calculator.html', {'pq3a': 80, 'pq3b': 100}, {'pq3r': 25, 'pq3d': 20}),
+ ('percentage-calculator.html', {'pq3a': 100, 'pq3b': 80}, {'pq3r': -20}),
+ ('percentage-calculator.html', {'pq4a': 200, 'pq4b': 15}, {'pq4up': 230, 'pq4dn': 170}),
+ ('percentage-calculator.html', {'pq5a': 45, 'pq5b': 30}, {'pq5r': 150}),
+ ('weighted-percentage-calculator.html', {'wpHs': 92, 'wpQd': 88, 'wpTh': 85, 'wpPreset': 'custom', 'wpW1': 30, 'wpW2': 30, 'wpW3': 40}, {'wpResult': 0.3 * 92 + 0.3 * 88 + 0.4 * 85}),
+ ('math-calculators.html', {'mpValue': 250, 'mpPercent': 15}, {'mpResult': 37.5}),
+ ('math-calculators.html', {'mcFrom': 80, 'mcTo': 100}, {'mcResult': 25}),
+ ('math-calculators.html', {'mfA1': 3, 'mfB1': 4, 'mfA2': 1, 'mfB2': 2, 'mfOp': 'add'}, {'mfResult': T('5/4')}),
+ ('math-calculators.html', {'mfA1': 3, 'mfB1': 4, 'mfA2': 1, 'mfB2': 2, 'mfOp': 'div'}, {'mfResult': T('3/2')}),
+ ('math-calculators.html', {'mxBase': 2, 'mxExp': 10}, {'mxResult': 1024}),
+ ('math-calculators.html', {'mrValue': 64, 'mrRoot': 3}, {'mrResult': 4}),
+ ('math-calculators.html', {'triA': 3, 'triB': 4, 'triC': 5}, {'triArea': 6, 'triPerim': 12}),
+ ('math-calculators.html', {'quadA': 1, 'quadB': -3, 'quadC': 2}, {'quadX1': T('2'), 'quadX2': T('1')}),
+ ('math-calculators.html', {'slpX1': 1, 'slpY1': 2, 'slpX2': 4, 'slpY2': 8}, {'slpSlope': 2, 'slpAngle': math.degrees(math.atan(2))}),
+ ('math-calculators.html', {'ciRadius': 5}, {'ciArea': math.pi * 25, 'ciCirc': math.pi * 10}),
+ ('math-calculators.html', {'dtX1': 1, 'dtY1': 2, 'dtX2': 4, 'dtY2': 6}, {'dtDist': 5}),
+ ('math-calculators.html', {'mdX1': 2, 'mdY1': 4, 'mdX2': 8, 'mdY2': 10}, {'mdX': 5, 'mdY': 7}),
+ ('math-calculators.html', {'raA1': 3, 'raA2': 6, 'raB1': 10}, {'raB2': 20}),
+ ('math-calculators.html', {'spRadius': 5}, {'spVolume': 4 / 3 * math.pi * 125, 'spSurface': 4 * math.pi * 25, 'spDiameter': 10}),
+ ('math-calculators.html', {'asRadius': 5, 'asAngle': 60}, {'asArc': 5 * math.pi / 3, 'asSector': 0.5 * 25 * math.pi / 3}),
+ ('math-calculators.html', {'matA': 1, 'matB': 2, 'matC': 3, 'matD': 4}, {'matDet': -2}),
+ ('math-calculators.html', {'pythA': 3, 'pythB': 4}, {'pythC': 5, 'pythArea': 6}),
+ ('math-calculators.html', {'gclA': 12, 'gclB': 18}, {'gclGcf': 6, 'gclLcm': 36}),
+ ('math-calculators.html', {'permN': 5, 'permR': 3}, {'permResult': 60, 'permComb': 10}),
+ ('math-calculators.html', {'meanInput': '2 4 6 8 10'}, {'meanMean': 6, 'meanMedian': 6, 'meanRange': 8}),
+ # ---------------- statistics
+ ('statistics-calculators.html', {'stMeanValue': '10, 20, 30, 40, 50'}, {'stMeanResult': 30}),
+ ('statistics-calculators.html', {'stMedianValue': '15, 22, 8, 4'}, {'stMedianResult': 11.5}),
+ ('statistics-calculators.html', {'stModeValue': '5, 3, 7, 3, 9'}, {'stModeResult': T('3')}),
+ ('statistics-calculators.html', {'stStdValue': '2, 4, 4, 4, 5, 5, 7, 9'}, {'stStdPop': 2, 'stStdSample': math.sqrt(32 / 7)}),
+ ('statistics-calculators.html', {'corrX': '1 2 3 4 5', 'corrY': '2 4 6 8 10'}, {'corrR': 1}),
+ ('statistics-calculators.html', {'ssPop': 10000, 'ssMargin': 5, 'ssConf': 95, 'ssP': 50}, {'ssSize': 370}),
+ ('statistics-calculators.html', {'ciMean': 50, 'ciSd': 10, 'ciN': 100, 'ciZ': 1.96}, {'ciLow': 48.04, 'ciHigh': 51.96}),
+ ('statistics-calculators.html', {'zValue': 70, 'zMean': 50, 'zSd': 10}, {'zResult': 2}),
+ # ---------------- tech / travel / energy
+ ('tech-calculators.html', {'dlSize': 500, 'dlSpeed': 10}, {'dlTime': T('6')}),
+ ('tech-calculators.html', {'btCapacity': 50, 'btConsumption': 10}, {'btHours': 5}),
+ ('tech-calculators.html', {'spDistance': 120, 'spTime': 2}, {'spResult': 60}),
+ ('tech-calculators.html', {'dSpeed': 60, 'dTime': 2.5}, {'distResult': 150}),
+ ('tech-calculators.html', {'densMass': 10, 'densVol': 2}, {'densResult': 5}),
+ ('tech-calculators.html', {'wcTemp': 10, 'wcWind': 15}, {'wcResult': A(35.74 + 0.6215 * 10 - 35.75 * V16 + 0.4275 * 10 * V16, 0.5)}),
+ ('tech-calculators.html', {'dewTemp': 25, 'dewHum': 60}, {'dewResult': A(237.7 * dew_g / (17.27 - dew_g), 0.5)}),
+ ('travel-calculators.html', {'ttDist': 300, 'ttSpeed': 100}, {'ttResult': T('3')}),
+ ('travel-calculators.html', {'tfDist': 500, 'tfCons': 7, 'tfPrice': 1.5}, {'tfLiters': 35, 'tfCost': 52.5}),
+ ('travel-calculators.html', {'tsDist': 180, 'tsTime': 2.5}, {'tsResult': 72}),
+ ('travel-calculators.html', {'mgDistance': 300, 'mgFuel': 10, 'mgPrice': 3.5}, {'mgMpg': 30, 'mgL100': 235.215 / 30}),
+ ('energy-calculators.html', {'ecPower': 1500, 'ecHours': 3, 'ecDays': 30, 'ecPrice': 0.15}, {'ecKwh': 135, 'ecCost': 20.25}),
+ ('energy-calculators.html', {'ekPower': 1000, 'ekHours': 5}, {'ekResult': 5}),
+ ('energy-calculators.html', {'epVolt': 220, 'epAmp': 10, 'epPf': 0.9}, {'epResult': 1980, 'epResultKw': 1.98}),
+ ('energy-calculators.html', {'e3Volt': 400, 'e3Amp': 20, 'e3Pf': 0.85}, {'e3Result': math.sqrt(3) * 400 * 20 * 0.85, 'e3ResultKw': math.sqrt(3) * 400 * 20 * 0.85 / 1000}),
+ ('energy-calculators.html', {'soSize': 5, 'soCost': 15000, 'soPrice': 0.15, 'soUsage': 6000}, {'soSavings': 900, 'soPayback': 15000 / 900, 'soTotal': 22500}),
+ ('marketing-calculators.html', {'mkCost': 500, 'mkClicks': 250}, {'mkCpcOut': 2}),
+ ('marketing-calculators.html', {'mkCpmCost': 200, 'mkImpressions': 100000}, {'mkCpmOut': 2}),
+ ('marketing-calculators.html', {'mkConversions': 120, 'mkVisitors': 10000}, {'mkCvrOut': 1.2}),
+ ('marketing-calculators.html', {'mkRevenue': 2500, 'mkAdCost': 500}, {'mkRoasOut': T('5')}),
+ ('marketing-calculators.html', {'lcLtv': 9000, 'lcCac': 3000}, {'lcRatio': T('3')}),
+ # ---------------- construction / land / survey
+ ('construction-calculators.html', {'areaShape': 'rect', 'areaL1': 5, 'areaL2': 4}, {'areaResult': 20}),
+ ('construction-calculators.html', {'areaShape': 'tri', 'areaL1': 5, 'areaH': 4}, {'areaResult': 10}),
+ ('construction-calculators.html', {'areaShape': 'circ', 'areaR': 2}, {'areaResult': math.pi * 4}),
+ ('construction-calculators.html', {'volShape': 'cuboid', 'volL1': 3, 'volL2': 2, 'volH': 4}, {'volResult': 24}),
+ ('construction-calculators.html', {'volShape': 'cyl', 'volR': 1.5, 'volH': 4}, {'volResult': math.pi * 2.25 * 4}),
+ ('construction-calculators.html', {'volShape': 'sph', 'volR': 1.5}, {'volResult': 4 / 3 * math.pi * 1.5 ** 3}),
+ ('construction-calculators.html', {'paintArea': 50, 'paintCoverage': 11, 'paintCoats': 2}, {'paintResult': 100 / 11}),
+ ('construction-calculators.html', {'tileArea': 30, 'tileSize': 30, 'tileWaste': 10}, {'tileResult': 334}),
+ ('construction-calculators.html', {'stHeight': 3000, 'stRiser': 180, 'stTread': 250}, {'stSteps': 17, 'stActualRiser': 3000 / 17, 'stRun': 4000}),
+ ('construction-calculators.html', {'ccLength': 5, 'ccWidth': 4, 'ccDepth': 10}, {'ccVolume': 2}),
+ ('construction-calculators.html', {'rcLength': 10, 'rcWidth': 8, 'rcPitch': 6}, {'rcArea': 80 * math.sqrt(1.25)}),
+ ('construction-calculators.html', {'flLength': 5, 'flWidth': 4, 'flPrice': 20}, {'flArea': 20, 'flCost': 400}),
+ ('rebar-weight-calculator.html', {'rbDia': '12', 'rbLen': 12, 'rbCount': 100}, {'rbKgm': A(144 / 162, 0.002), 'rbTotal': A(math.pi / 4 * 0.012 ** 2 * 7850 * 1200, 0.05), 'rbMeters': 1200}),
+ ('land-area-calculator.html', {'lcU': 'm', 'lcX1': 0, 'lcY1': 0, 'lcX2': 42, 'lcY2': 0, 'lcX3': 47, 'lcY3': 31, 'lcX4': -4, 'lcY4': 28}, {'lcM2': 1371, 'lcHa': 0.1371, 'lcDun': 1.371}),
+ ('land-area-calculator.html', {'lqU': 'm', 'lqA': 30, 'lqB': 40, 'lqC': 36, 'lqD': 35, 'lqP': 50}, {'lqM2': A(lq, 0.6)}),
+ ('land-area-calculator.html', {'ltU': 'm', 'ltA': 30, 'ltB': 40, 'ltC': 50}, {'ltM2': 600, 'ltPer': 120, 'ltAcre': 600 / 4046.8564224}),
+ ('land-area-calculator.html', {'lzU': 'm', 'lzA': 25, 'lzB': 35, 'lzH': 20}, {'lzM2': 600, 'lzFt2': 600 / 0.09290304}),
+ ('surveying-calculator.html', {'svE1': 1000, 'svN1': 2000, 'svE2': 1030, 'svN2': 2040, 'svZ1': '', 'svZ2': ''}, {'svDist': 50, 'svAzDec': az}),
+ ('surveying-calculator.html', {'svPE': 1000, 'svPN': 2000, 'svPd': 36, 'svPm': 52, 'svPs': 11.6, 'svPdist': 50}, {'svPE2': A(1030, 0.005), 'svPN2': A(2040, 0.005)}),
+ ('surveying-calculator.html', {'svAm': 'dec', 'svAdec': 36.8699}, {'svArad': math.radians(36.8699), 'svAgon': 36.8699 / 0.9}),
+ ('surveying-calculator.html', {'svL1': 100, 'svL2': 101.5, 'svLd': 60, 'svLx': 20}, {'svGp': 2.5, 'svGdh': 1.5, 'svGx': 100.5}),
+ ('cut-fill-calculator.html', {'ctL': 20, 'ctW': 0.6, 'ctD': 1.2, 'ctS': 0, 'ctN': 1, 'ctSwell': 25, 'ctTruck': 10}, {'ctVol': 14.4, 'ctLoose': 18, 'ctTrucks': 2}),
+ ('cut-fill-calculator.html', {'cpL': 12, 'cpW': 10, 'cpD': 3, 'cpS': 0.5, 'cpSwell': 25, 'cpTruck': 10}, {'cpVol': A(pit_vol, 0.6), 'cpLoose': A(pit_vol * 1.25, 0.8), 'cpTrucks': math.ceil(pit_vol * 1.25 / 10)}),
+ # ---------------- dates / education / religious
+ ('date-calculators.html', {'diffFrom': '2026-01-01', 'diffTo': '2026-12-31'}, {'diffDays': 364}),
+ ('date-calculators.html', {'addDate': '2026-11-26', 'addDays': 30}, {'addResult': T('26')}),
+ ('age-calculator.html', {'agBirth': '1990-05-15', 'agTo': '2026-12-04'}, {'agYmd': T('36')}),
+ ('education-calculators.html', {'gpaGrade1': 'A', 'gpaGrade2': 'B', 'gpaGrade3': 'A'}, {'gpaResult': 11 / 3}),
+ ('education-calculators.html', {'grPoints': 85, 'grTotal': 100}, {'grPct': 85, 'grLetter': T('B')}),
+ ('education-calculators.html', {'snCurrent': 75, 'snCurTotal': 100, 'snTarget': 85, 'snTgtTotal': 100}, {'snScore': 95}),
+ ('education-calculators.html', {'wcText': 'One two three. Four five.'}, {'wcWords': 5}),
+ ('gpa-calculator.html', {'ugScale': 'sa5', 'ugG1': 'B+', 'ugH1': 2, 'ugG2': 'C', 'ugH2': 3, 'ugG3': 'A', 'ugH3': 3, 'ugG4': 'B', 'ugH4': 4},
+  {'ugSem': (4.5 * 2 + 3 * 3 + 4.75 * 3 + 4 * 4) / 12}),
+ ('gpa-calculator.html', {'utScale': 'sa5', 'utCur': 3.8, 'utDone': 60, 'utHrs': 15, 'utTarget': 4}, {'utNeed': (4 * 75 - 3.8 * 60) / 15}),
+ ('gold-calculator.html', {'gvPrice': 3745.80, 'gvBasis': 'oz', 'gvWeight': 10, 'gvUnit': 'g', 'gvPurity': '100'}, {'gvPerGram': gram, 'gvValue': gram * 10}),
+ ('gold-calculator.html', {'gvPrice': 3745.80, 'gvBasis': 'oz', 'gvWeight': 10, 'gvUnit': 'g', 'gvPurity': '87.5'}, {'gvValue': gram * 10 * 0.875}),
+ ('gold-calculator.html', {'guPrice': 3745.80}, {'guGram': gram, 'guKg': A(gram * 1000, 0.6)}),
+ ('zakat-calculator.html', {'zkCash': 20000, 'zkGoldG': 50, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 2000, 'zkNisab': 'gold'},
+  {'zkTotal': 20000 + 50 * 21 / 24 * 120.43 - 2000, 'zkDue': (20000 + 50 * 21 / 24 * 120.43 - 2000) * 0.025, 'zkNisabVal': 85 * 120.43}),
+ ('zakat-calculator.html', {'zkCash': 5000, 'zkGoldG': 0, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'gold'},
+  {'zkDue': T('0')}),
+ ('zakat-calculator.html', {'zkCash': 5000, 'zkGoldG': 0, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'silver'},
+  {'zkNisabVal': 595 * 1.6, 'zkDue': 125}),
+ ('hijri-date-converter.html', {'hjHDay': 1, 'hjHMonth': '9', 'hjHYear': 1448}, {'hjHNum': T('2027-02-08')}),
+ ('ramadan-countdown.html', {'rdYear': 1448}, {'rdYStart': T('8'), 'rdYEid': T('9')}),
+]
+
+
+def parse_num(t):
+    if t is None:
+        return None
+    t = t.replace('\u2212', '-').replace('\u00a0', ' ')
+    m = re.search(r'(-?)\s*[^\d\-]{0,4}?(\d[\d,]*(?:\.\d+)?)', t)
+    if not m:
+        return None
+    s = m.group(2)
+    neg = '-' in t[:m.start(2)][-6:]
+    return (-1 if neg else 1) * float(s.replace(',', '')), (len(s.split('.')[1]) if '.' in s else 0)
+
+
+SET = '''([id, v]) => { const e = document.getElementById(id); if (!e) return 'missing';
+  if (e.tagName === 'SELECT' && ![...e.options].some(o => o.value === v)) return 'no-option ' + v;
+  e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok'; }'''
+READ = '''(ids) => Object.fromEntries(ids.map(i => [i, (document.getElementById(i) || {}).textContent]))'''
+
+
+async def main():
+    results, fails = [], 0
+    async with async_playwright() as p:
+        br = await p.chromium.launch(); pg = await br.new_page()
+        errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        cur = None
+        for page, ins, exp in V:
+            if page != cur:
+                await pg.goto(BASE + page, wait_until='networkidle'); await pg.wait_for_timeout(250); cur = page
+            for k, v in ins.items():
+                s = await pg.evaluate(SET, [k, str(v)])
+                if s != 'ok':
+                    results.append({'page': page, 'out': k, 'status': 'FAIL', 'detail': f'input {k}: {s}'}); fails += 1
+            await pg.wait_for_timeout(60)
+            got = await pg.evaluate(READ, list(exp))
+            for oid, e in exp.items():
+                g = got.get(oid)
+                ok, detail = False, ''
+                if isinstance(e, tuple) and e[0] == 'text':
+                    ok = g is not None and e[1] in g.replace('\u00a0', ' ')
+                    detail = f'expected text {e[1]!r}'
+                else:
+                    val, tol = (e[1], e[2]) if isinstance(e, tuple) else (e, None)
+                    pn = parse_num(g)
+                    if pn:
+                        n, dec = pn
+                        if tol is None:
+                            tol = max(0.5 * 10 ** -dec + 1e-9, abs(val) * 1e-6)
+                            if dec == 0 and abs(val) >= 1 and abs(n - round(val)) <= 1 and abs(val - round(val)) > 0.3:
+                                tol = 1  # whole-number display of a fractional value (e.g. ceil/round) gets ±1
+                        ok = abs(n - val) <= tol
+                    detail = f'expected {val:.6g} (±{tol if tol is not None else "?"})'
+                results.append({'page': page, 'out': oid, 'status': 'ok' if ok else 'FAIL', 'got': g, 'detail': detail, 'inputs': ins})
+                if not ok:
+                    fails += 1
+        await br.close()
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    json.dump({'results': results, 'js_errors': errs}, open(os.path.join(HERE, 'out', 'known.json'), 'w'), ensure_ascii=False, indent=1)
+    for r in results:
+        if r['status'] != 'ok':
+            print('FAIL', r['page'], r['out'], '| got', repr(r.get('got')), '|', r['detail'])
+    print(f'KNOWN: {len(results) - fails} passed, {fails} failed; vectors {len(V)}; JS errors {len(errs)}')
+    if JSON_OUT:
+        gf = [{'severity': 'high', 'code': 'wrong_result', 'message': f"{r['page']} {r['out']}: got {r.get('got')!r}, {r['detail']}"} for r in results if r['status'] != 'ok']
+        gf += [{'severity': 'critical', 'code': 'js_error', 'message': 'known-answer run: ' + e[:200]} for e in errs[:3]]
+        json.dump({'passed': len(results) - fails, 'fails': gf}, open(JSON_OUT, 'w'), ensure_ascii=False, indent=1)
+    if errs:
+        sys.exit(1)
+    sys.exit(1 if fails else 0)
+
+asyncio.run(main())

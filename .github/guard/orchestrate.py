@@ -176,7 +176,7 @@ def roll_and_report(res, bad_sha, good, simulate=False):
 def gate():
     branch = os.environ.get('GITHUB_REF_NAME', 'main')
     sha = os.environ.get('GITHUB_SHA') or sh('git', 'rev-parse', 'HEAD')
-    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'))
+    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'))
     good = last_good()
     if branch == 'staging':
         # True pre-publication gate: main (the live site) is touched only if everything passes.
@@ -215,6 +215,8 @@ def guard():
     cmds = [run_json(['python3', os.path.join(HERE, 'live_checks.py'), mode], '/tmp/live.json')]
     if mode == 'daily':
         cmds.append(run_json(['python3', os.path.join(HERE, 'smoke.py'), 'https://calcrely.com/'], '/tmp/smoke_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'known.py'), 'https://calcrely.com/'], '/tmp/known_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'keypads.py'), 'https://calcrely.com/'], '/tmp/keypads_live.json'))
     res = merged(*cmds)
     if simulate:
         res['fails'].append({'severity': 'critical', 'code': 'simulated',
