@@ -86,6 +86,7 @@ for f in pages:
                 continue
         nlinks += 1
         path, _, anchor = u.partition('#')
+        path = path.split('?', 1)[0]           # query strings (e.g. ?notrack=1) do not change the target file
         if not path:
             target = f
         else:
