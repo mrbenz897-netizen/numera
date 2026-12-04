@@ -71,18 +71,38 @@ def set_last_good(sha):
     print('last good version is now', sha[:7])
 
 
+def pages_builds_for(sha):
+    st, b = api('GET', f'repos/{REPO}/pages/builds?per_page=15')
+    return [x for x in b if isinstance(x, dict) and x.get('commit') == sha] if st == 200 and isinstance(b, list) else []
+
+
 def request_pages_build(sha):
-    st, _ = api('POST', f'repos/{REPO}/pages/builds')
-    print('pages build requested:', st)
-    for _ in range(40):                      # up to ~13 minutes
+    """Wait until GitHub Pages has built `sha`.
+
+    The push itself normally starts a Pages build. Requesting another one at the same moment makes GitHub
+    cancel one of the two, and the API reports the cancelled one as "errored" - that caused a false
+    rollback on 4 Dec 2026. So: only request a build if none started, judge ALL builds of this commit
+    (any 'built' = success), and request one retry before declaring a real failure.
+    """
+    time.sleep(30)
+    if not pages_builds_for(sha):
+        st, _ = api('POST', f'repos/{REPO}/pages/builds')
+        print('pages build requested:', st)
+    retried_at = None
+    for i in range(45):                      # up to ~15 minutes
         time.sleep(20)
-        st, b = api('GET', f'repos/{REPO}/pages/builds/latest')
-        if st == 200 and isinstance(b, dict):
-            print('pages build', b.get('status'), (b.get('commit') or '')[:7])
-            if b.get('commit') == sha and b.get('status') == 'built':
-                time.sleep(30)
-                return True
-            if b.get('commit') == sha and b.get('status') == 'errored':
+        bs = pages_builds_for(sha)
+        statuses = [x.get('status') for x in bs]
+        print('pages builds for', sha[:7], statuses)
+        if 'built' in statuses:
+            time.sleep(30)
+            return True
+        if i >= 3 and bs and all(s == 'errored' for s in statuses):
+            if retried_at is None:
+                retried_at = len(bs)
+                st, _ = api('POST', f'repos/{REPO}/pages/builds')
+                print('all builds errored/cancelled - requesting one retry:', st)
+            elif len(bs) > retried_at:
                 return False
     return False
 

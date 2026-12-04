@@ -272,6 +272,55 @@ V = [
  ('ramadan-countdown.html', {'rdYear': 1448}, {'rdYStart': T('8'), 'rdYEid': T('9')}),
 ]
 
+# ---- remaining calculators (added in deep QA round 1) ----
+import datetime as _dt
+_today = _dt.date.today()
+def _age(b):
+    y = _today.year - b.year - ((_today.month, _today.day) < (b.month, b.day))
+    return y
+_r = 0.06 / 12
+_sav = 50000 * _r / (((1 + _r) ** 120 - 1) * (1 + _r))
+_r8 = 0.08 / 12
+_ig = 10000 * (1 + _r8) ** 120 + 200 * ((1 + _r8) ** 120 - 1) / _r8
+_bac = 2 * 14 / (75 * 1000 * 0.68) * 100 - 0.015 * 2
+# next Ramadan start / Eid (Umm al-Qura, verified with an independent table): page shows the upcoming one
+_RAM = [(_dt.date(2027, 2, 8), '8 February 2027', '9 March 2027'), (_dt.date(2028, 1, 28), '28 January 2028', '26 February 2028')]
+_next = next((x for x in _RAM if x[0] > _today), None)
+V += [
+ ('finance-calculators.html', {'savGoal': 50000, 'savRate': 6, 'savYears': 10}, {'savMonthly': _sav, 'savDeposited': _sav * 120}),
+ ('finance-calculators.html', {'igPrincipal': 10000, 'igMonthly': 200, 'igRate': 8, 'igYears': 10}, {'igFV': _ig, 'igContrib': 34000, 'igGain': _ig - 34000}),
+ ('ai-calculators.html', {'aiInvest': 50000, 'aiGain': 40000, 'aiOpCost': 12000}, {'aiNetGain': 28000, 'aiRoi': 56, 'aiBreakeven': 50000 / 28000 * 12}),
+ ('converters.html', {'cvCategory': 'length', 'cvValue': 1, 'cvFrom': 'in', 'cvTo': 'cm'}, {'cvResult': 2.54}),
+ ('converters.html', {'cvCategory': 'length', 'cvValue': 1, 'cvFrom': 'km', 'cvTo': 'm'}, {'cvResult': 1000}),
+ ('converters.html', {'cvCategory': 'temp', 'cvValue': 100, 'cvFrom': 'c', 'cvTo': 'f'}, {'cvResult': 212}),
+ ('converters.html', {'cvCategory': 'temp', 'cvValue': 32, 'cvFrom': 'f', 'cvTo': 'c'}, {'cvResult': 0}),
+ ('date-calculators.html', {'ageBirth': '1995-06-15'}, {'ageResult': T(str(_age(_dt.date(1995, 6, 15)))), 'ageDays': (_today - _dt.date(1995, 6, 15)).days}),
+ ('gpa-calculator.html', {'umScale': 'sa5', 'umMark': 87}, {'umLetter': T('B+'), 'umPts': 4.5}),
+ ('gpa-calculator.html', {'umScale': 'sa5', 'umMark': 96}, {'umLetter': T('A+'), 'umPts': 5}),
+ ('health-calculators.html', {'hdLmp': '2026-01-01'}, {'hdResult': T('2026-10-08')}),
+ ('health-calculators.html', {'bcDrinks': 2, 'bcWeight': 75, 'bcHours': 2, 'bcSex': 'm'}, {'bcLevel': _bac, 'bcSober': _bac / 0.015}),
+ ('health-calculators.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
+ ('hijri-date-converter.html', {'hjGDate': '2026-12-04'}, {'hjGNum': T('24/6/1448')}),
+ ('hijri-date-converter.html', {'hjGDate': '2027-02-08'}, {'hjGNum': T('1/9/1448')}),
+ ('hijri-date-converter.html', {'hjBirth': '2000-01-01'}, {'hjAgeG': T(str(_age(_dt.date(2000, 1, 1))))}),
+ ('math-calculators.html', {'probFav': 3, 'probTotal': 10}, {'probValue': 30}),
+ ('tech-calculators.html', {'ohmV': 12, 'ohmI': 2, 'ohmR': 6}, {'ohmRes': T('R=6')}),
+ ('zakat-al-fitr-calculator.html', {'zfPeople': 5, 'zfBasis': 'sa3'}, {'zfTotal': 15, 'zfPer': 3}),
+ ('zakat-al-fitr-calculator.html', {'zfPeople': 4, 'zfBasis': 'eg204'}, {'zfTotal': 8.16}),
+ ('zakat-al-fitr-calculator.html', {'fdDays': 30, 'fdAmount': 10}, {'fdFood': 45, 'fdTotal': 300}),
+ ('brick-calculator.html', {'bkPreset': 'eg', 'bkL': 25, 'bkW': 12, 'bkH': 6, 'bkThick': 'half', 'bkJoint': 10, 'bkLen': 10, 'bkHt': 3, 'bkOpen': 0, 'bkMix': '4', 'bkWaste': 5},
+  {'bkArea': 30, 'bkPerM2': 1 / (0.26 * 0.07), 'bkCount': math.ceil(30 / (0.26 * 0.07) * 1.05)}),
+ ('concrete-mix-calculator.html', {'cmShape': 'rect', 'cmL': 5, 'cmW': 4, 'cmT': 0.15, 'cmCount': 1, 'cmMix': '350', 'cmBag': 50, 'cmWaste': 5},
+  {'cmVol': 3.15, 'cmCement': 350 * 3.15, 'cmBags': math.ceil(350 * 3.15 / 50)}),
+ ('plaster-tile-calculator.html', {'plArea': 100, 'plOpen': 0, 'plThick': 20, 'plMix': '4', 'plWaste': 5}, {'plWet': 2, 'plCement': A(2 * 1.27 * 1.05 / 5 * 1440, 1)}),
+ ('plaster-tile-calculator.html', {'tbLen': 5, 'tbWid': 4, 'tbTL': 60, 'tbTW': 60, 'tbBox': 4, 'tbWaste': 10, 'tbAdh': 5},
+  {'tbArea': 20, 'tbCount': math.ceil(20 / 0.36 * 1.1), 'tbBoxes': math.ceil(math.ceil(20 / 0.36 * 1.1) / 4)}),
+ ('cut-fill-calculator.html', {'cfL': 30, 'cfW': 20, 'cfD': 100, 'cfH1': 100.8, 'cfH2': 100.4, 'cfH3': 99.6, 'cfH4': 100.2, 'cfSwell': 25, 'cfComp': 20, 'cfTruck': 10},
+  {'cfArea': 600, 'cfCut': (0.8 + 0.4 + 0.2) / 4 * 600, 'cfFill': 0.4 / 4 * 600}),
+]
+if _next:
+    V.append(('ramadan-countdown.html', {'rdAdjust': '0'}, {'rdStart': T(_next[1]), 'rdEid': T(_next[2])}))
+
 
 def parse_num(t):
     if t is None:
