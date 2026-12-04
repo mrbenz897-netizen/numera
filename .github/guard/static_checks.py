@@ -113,7 +113,7 @@ for js in sorted(glob.glob(os.path.join(SITE, '*.js'))):
 r = subprocess.run(['node', os.path.join(HERE, 'zakat_unit.js'), os.path.join(SITE, 'calculators.js')], capture_output=True, text=True)
 m = re.search(r'UNIT: (\d+) passed, (\d+) failed', r.stdout)
 check(bool(m) and m.group(2) == '0' and int(m.group(1)) >= 59, 'critical', 'zakat_unit',
-      'zakat engine tests: ' + (m.group(0) if m else (r.stdout[-300:] + r.stderr[-300:]).strip()))
+      'zakat engine tests: ' + (m.group(0) if m else 'engine did not load: ' + (r.stderr.strip().splitlines() or ['?'])[-1][:200]))
 
 # 7) No credentials in published files
 pat = re.compile(rb'(?:github_pat_[A-Za-z0-9_]{25,}|ghp_[A-Za-z0-9]{25,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16})')

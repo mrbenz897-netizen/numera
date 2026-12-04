@@ -58,11 +58,17 @@ def code_title(code):
 
 
 def _details(fails):
-    lines = []
-    for f in fails[:15]:
-        lines.append(f"- {code_title(f['code'])} — `{f['message'][:220]}`")
-    if len(fails) > 15:
-        lines.append(f'- … و {len(fails) - 15} مشكلة أخرى (التفاصيل في رابط التشغيل)')
+    lines, seen = [], set()
+    for f in fails:
+        key = (f['code'], f['message'][:120])
+        if key in seen:
+            continue
+        seen.add(key)
+        if len(lines) < 15:
+            msg = ' '.join(f['message'].split())[:220].replace('`', "'")
+            lines.append(f"- {code_title(f['code'])} — `{msg}`")
+    if len(seen) > 15:
+        lines.append(f'- … و {len(seen) - 15} مشكلة أخرى (التفاصيل في رابط التشغيل)')
     return '\n'.join(lines)
 
 

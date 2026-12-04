@@ -200,6 +200,7 @@ def gate():
         roll_and_report(live, sha, good)
         sys.exit(1)
     set_last_good(sha)
+    close_kind('rollback', '✅ تم نشر نسخة جديدة سليمة بعد هذه المشكلة، وكل الفحوصات نجحت على الموقع المنشور. أغلقنا التقرير تلقائيًا.')
     close_kind('gate', '✅ تم نشر نسخة جديدة سليمة بعد هذا التنبيه، وكل الفحوصات نجحت. أغلقنا التنبيه تلقائيًا.')
     print('published and verified', sha[:7])
 
