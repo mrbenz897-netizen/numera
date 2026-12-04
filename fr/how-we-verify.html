@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Comment nous vérifions nos calculateurs : tests, sources et corrections | Calcrely</title>
+<meta name="description" content="Comment Calcrely conçoit et teste ses calculateurs : formules issues de sources reconnues, 330 vérifications à résultat connu, mêmes résultats en 8 langues, contrôles automatiques avant chaque mise à jour et journal public des corrections.">
+<link rel="canonical" href="https://calcrely.com/fr/how-we-verify.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="Comment nous vérifions nos calculateurs : tests, sources et corrections">
+<meta property="og:description" content="Comment Calcrely conçoit et teste ses calculateurs : formules issues de sources reconnues, 330 vérifications à résultat connu, mêmes résultats en 8 langues, contrôles automatiques avant chaque mise à jour et journal public des corrections.">
+<meta property="og:url" content="https://calcrely.com/fr/how-we-verify.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/how-we-verify.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/how-we-verify.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/how-we-verify.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/how-we-verify.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/how-we-verify.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/how-we-verify.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/how-we-verify.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/how-we-verify.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/how-we-verify.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Accueil Calcrely" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Navigation principale" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">Accueil</a>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculateurs IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Travail</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finances</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Quotidien</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">Plus</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Bénéfice & Perte</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Or</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Bâtiment</a>
+          <a href="converters.html" data-i18n="navConverters">Convertisseurs</a>
+          <a href="date-calculators.html" data-i18n="navDate">Date & Temps</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Santé</a>
+          <a href="math-calculators.html" data-i18n="navMath">Maths</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Énergie</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Voyage</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Statistiques</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Immobilier & Prêt</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Crypto</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Éducation</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tech</a>
+          <a href="guides.html" data-i18n="navArticles">Guides</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">À propos</a>
+      <a href="contact.html" data-i18n="navContact">Contact</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Ouvrir le menu" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Rechercher un calculateur…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Rechercher des calculateurs" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Français</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr" class="active">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+  <h1>Comment nous vérifions nos calculateurs</h1>
+  <p>Un calculateur n’est utile que si l’on peut se fier à son résultat. Cette page explique simplement d’où viennent nos formules, comment nous les testons, ce que les tests ne peuvent pas garantir et comment nous corrigeons les erreurs.</p>
+</div>
+  <h2 class="section" id="formulas">D’où viennent les formules</h2>
+  <p class="lead">Chaque calculateur utilise une méthode standard et documentée publiquement — par exemple la formule d’amortissement des prêts, l’équation de Mifflin-St Jeor pour les besoins caloriques ou le nisab officiel de la zakat. Chaque page explique sa formule dans « Comment ça marche », et nos guides citent leurs sources à la fin. Les pages qui dépendent de lois ou de règles religieuses (zakat, zakat al-fitr, indemnité de fin de service saoudienne, TVA) affichent une date de dernière vérification et renvoient aux textes officiels.</p>
+  <h2 class="section" id="testing">Comment nous testons</h2>
+  <p class="lead">Nous testons les calculateurs automatiquement, comme un visiteur les utilise : en saisissant des valeurs dans les vraies pages, dans un navigateur. Au 4 décembre 2026 :</p>
+    <ul class="check">
+      <li><b>Résultats connus :</b> 330 résultats sur 172 de nos 174 calculateurs sont comparés à des réponses que nous calculons indépendamment à partir de la formule publiée — et non copiées de notre propre code.</li>
+      <li><b>Calculatrices à touches :</b> la calculatrice scientifique et la calculatrice de bureau sont testées en appuyant réellement sur leurs touches — 112 vérifications en 8 langues.</li>
+      <li><b>Même résultat dans chaque langue :</b> les mêmes valeurs sont saisies dans les 8 langues et chaque nombre du résultat est comparé.</li>
+      <li><b>Saisies inhabituelles :</b> chaque champ est essayé avec zéro, des valeurs négatives, vides ou très grandes, pour qu’aucune page n’affiche une erreur comme « NaN ».</li>
+    </ul>
+  <h2 class="section" id="updates">Avant chaque mise à jour — et chaque jour</h2>
+  <p class="lead">Aucune modification n’arrive sur le site tant qu’plus de 4 000 contrôles automatiques n’ont pas réussi : les résultats connus ci-dessus, la vérification des pages et des liens des 546 pages, et le moteur de calcul de la zakat. Après la publication, le site en ligne est de nouveau vérifié ; en cas d’échec, la version précédente est restaurée automatiquement. Le site est aussi retesté chaque jour et surveillé toutes les heures.</p>
+  <h2 class="section" id="rules">Des règles qui changent</h2>
+  <p class="lead">Les taux de taxe, les tarifs d’électricité, le droit du travail et les montants officiels évoluent. Les pages concernées affichent la date de leur dernière vérification et leurs sources. Nous les revoyons au moins une fois par an et dès que les règles changent.</p>
+  <h2 class="section" id="limits">Ce que les tests ne peuvent pas garantir</h2>
+  <p class="lead">Les tests prouvent que chaque calculateur applique correctement la formule annoncée. Ils ne connaissent pas votre situation personnelle, et une formule générale ne convient pas à tous les cas. Les résultats sont des estimations à titre d’information et de planification — pas un conseil financier, juridique, religieux ou médical. Pour les décisions importantes, consultez un professionnel qualifié. Voir notre <a href="disclaimer.html">avertissement</a>.</p>
+  <h2 class="section" id="corrections">Une erreur ? Notre politique de correction</h2>
+  <p class="lead">Si un résultat vous semble faux, écrivez-nous via la <a href="contact.html">page de contact</a> en indiquant le nom du calculateur et les valeurs saisies. Nous examinons chaque signalement. Lorsqu’une erreur est confirmée, nous la corrigeons, ajoutons un test pour qu’elle ne revienne pas inaperçue et l’inscrivons dans le journal ci-dessous.</p>
+  <h2 class="section" id="log">Journal des corrections</h2>
+    <ul class="check">
+      <li><b><time datetime="2026-12-04">4 décembre 2026</time>:</b> Indemnité de fin de service : un nombre impossible de jours de congé sans solde affichait « NaN », il affiche désormais « — ». Seuil de rentabilité : un prix égal ou inférieur au coût variable affichait « ∞ », désormais « — ».</li>
+      <li><b><time datetime="2026-12-03">3 décembre 2026</time>:</b> Calculateur de zakat : révision complète — calcul au centime près pour traiter correctement un patrimoine exactement égal au nisab, gestion des chiffres arabes et des saisies invalides, alerte si le poids des bijoux dépasse l’or total, et le cours de l’or en direct indique désormais sa source et l’heure.</li>
+      <li><b><time datetime="2026-12-02">2 décembre 2026</time>:</b> Zakat al-fitr : suppression d’un poids de riz attribué sans source fiable, et citation exacte de la déclaration du cheikh Ibn Uthaymin.</li>
+      <li><b><time datetime="2026-11-30">30 novembre 2026</time>:</b> Les calculateurs de carrelage et de PGCD/PPCM affichaient « NaN » pour une saisie vide ou nulle — corrigé. Chiffres des exemples corrigés dans les guides des intérêts composés et des mensualités de prêt.</li>
+      <li><b><time datetime="2026-11-29">29 novembre 2026</time>:</b> Six calculateurs affichaient un mauvais titre à cause de clés de traduction en double — corrigé, ainsi que des mots anglais restés dans certaines traductions.</li>
+    </ul>
+<!--/content-->
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">Calculatrices en ligne gratuites pour la finance, la santé, les mathématiques, le travail, la construction, l'éducation et la vie quotidienne. Rapides, confidentielles et précises.</p></div>
+    <div><h3 data-i18n="footerCalcs">Calculateurs</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculateurs IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Travail</a>
+      <a href="profit-loss.html" data-i18n="navPL">Bénéfice & Perte</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Or</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finances</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Quotidien</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Bâtiment</a>
+      <a href="converters.html" data-i18n="navConverters">Convertisseurs</a>
+      <a href="date-calculators.html" data-i18n="navDate">Date & Temps</a>
+    </div>
+    <div><h3 data-i18n="footerSite">Site</h3>
+      <a href="about.html" data-i18n="footerAbout">À propos</a>
+      <a href="contact.html" data-i18n="footerContact">Contact</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Politique de confidentialité</a>
+      <a href="terms.html" data-i18n="footerTerms">Conditions d'utilisation</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">Avertissement</a>
+      <a href="how-we-verify.html" class="t2-ft">Nos vérifications</a>
+      <a href="faq.html" data-i18n="footerFAQ">FAQ</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely. Tous droits réservés. Les résultats des calculs sont des estimations et doivent être vérifiés pour les décisions importantes.</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Comment nous vérifions nos calculateurs","item":"https://calcrely.com/fr/how-we-verify.html"}]}]}</script>
+</body>
+</html>
