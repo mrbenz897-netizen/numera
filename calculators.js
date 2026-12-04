@@ -102,7 +102,7 @@ function breakEven(){
   const cm = get('bePrice') - get('beVar');
   const units = cm > 0 ? get('beFixed') / cm : Infinity;
   setT('beMargin', money(cm));
-  setT('beUnits', isFinite(units) ? num(units,0) : '—');   /* price must exceed variable cost */
+  setT('beUnits', isFinite(units) ? num(units,0) : '∞');
   setT('beRevenue', isFinite(units) ? money(units * get('bePrice')) : '—');
 }
 
@@ -2012,7 +2012,7 @@ function eosCalc(){
   const unpaid = Math.max(0, Math.round(get('eosUnpaid')));
   const b = b0 ? new Date(b0.getTime() - unpaid * 864e5) : null;   /* unpaid leave beyond 20 days suspends the contract (art. 116) */
   const ids = ['eosLen','eosYears','eosFull','eosPct','eosDue'];
-  if(!a || !b || isNaN(b.getTime()) || b <= a || !(wage > 0)){ ids.forEach(id => setT(id, '—')); setT('eosNote', ''); return; }
+  if(!a || !b || b <= a || !(wage > 0)){ ids.forEach(id => setT(id, '—')); setT('eosNote', ''); return; }
   const r = ymdDiff(a, b);
   const years = r.y + r.m / 12 + r.d / 365;
   const full = Math.min(years, 5) * wage / 2 + Math.max(years - 5, 0) * wage;
