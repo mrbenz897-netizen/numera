@@ -34,6 +34,7 @@ CODE = {
     'ssl': 'شهادة الأمان (HTTPS) فيها مشكلة — المتصفح سيحذّر الزوار',
     'ssl_expiry': 'شهادة الأمان (HTTPS) قربت تنتهي',
     'domain_expiry': 'الدومين calcrely.com قرب ينتهي',
+    'duplicate_copy': 'ظهرت نسخة مكررة من الموقع على رابط تاني غير calcrely.com',
     'test_crash': 'أداة الفحص نفسها لم تكتمل',
     'simulated': 'مشكلة وهمية للتجربة (تدريب على الحارس)',
 }
@@ -133,7 +134,7 @@ def warning(w, run_url):
 تم اكتشافها مبكرًا بواسطة الفحص اليومي.
 
 ## المطلوب منك
-{'افتح Cloudflare ← Domain Registration ← تأكد أن Auto-Renew مفعّل.' if w['code'] == 'domain_expiry' else 'لا شيء الآن؛ GitHub يجدد الشهادة تلقائيًا. لو لم تختفِ هذه الرسالة خلال أسبوع أرسلها في محادثة الدعم.'}
+{'افتح Cloudflare ← Domain Registration ← تأكد أن Auto-Renew مفعّل.' if w['code'] == 'domain_expiry' else 'ابعت الرسالة دي في محادثة الدعم وهنقفل النسخة المكررة (مثلًا نتلفاي القديم: إدارة ← تعطيل).' if w['code'] == 'duplicate_copy' else 'لا شيء الآن؛ GitHub يجدد الشهادة تلقائيًا. لو لم تختفِ هذه الرسالة خلال أسبوع أرسلها في محادثة الدعم.'}
 
 ---
 `{w['message']}` · {run_url}"""

@@ -96,6 +96,36 @@ if MODE == 'daily':
         with cf.ThreadPoolExecutor(8) as ex:
             bad = [f'{u} ({s})' for u, s in ex.map(head, locs) if s != 200]
         check(not bad, 'high', 'sitemap_urls', f'{len(bad)} of {len(locs)} sitemap URLs fail, e.g. ' + '; '.join(bad[:5]))
+    # 4b) No duplicate copies of the site on other addresses (heads-up only, never a rollback)
+    class _NoRedir(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    _op = urllib.request.build_opener(_NoRedir)
+    def _peek(u):
+        try:
+            r = _op.open(urllib.request.Request(u, headers={'User-Agent': UA}), timeout=30)
+            return r.status, '', r.read(4000).decode('utf-8', 'replace')
+        except urllib.error.HTTPError as e:
+            return e.code, e.headers.get('Location', '') or '', ''
+        except Exception as e:
+            return 0, '', str(e)
+    dup = []
+    # must redirect permanently to calcrely.com
+    for u in ['http://calcrely.com/', 'http://www.calcrely.com/', 'https://www.calcrely.com/',
+              'https://mrbenz897-netizen.github.io/numera/']:
+        st, loc, _ = _peek(u)
+        if st and not (st in (301, 308) and loc.startswith(('https://calcrely.com', 'http://calcrely.com'))):
+            dup.append(f'{u} -> HTTP {st} {loc}'.strip())
+    # old hosting copies must stay offline (or redirect to calcrely.com)
+    for u in ['https://gregarious-licorice-1c0157.netlify.app/', 'https://gregarious-licorice-1c0157.netlify.app/sitemap.xml']:
+        st, loc, body = _peek(u)
+        if st == 200 or (st in (301, 302, 307, 308) and 'calcrely.com' not in loc):
+            dup.append(f'{u} -> HTTP {st} (old Netlify copy is online again)')
+    if dup:
+        warnings.append({'severity': 'medium', 'code': 'duplicate_copy',
+                         'message': 'Duplicate copy of the site reachable: ' + '; '.join(dup)})
+    else:
+        passed += 1
     # 5) Advance warnings (no rollback, just a heads-up)
     try:
         ctx = ssl.create_default_context()
