@@ -12,6 +12,23 @@
   var GA_ID = 'G-V1Q1YTXX9R';
   if (location.hostname !== 'calcrely.com') return;
 
+  // Do not count automated browsers (test tools, headless crawlers, speed testers) so the
+  // visitor numbers reflect real people only. Real browsers are never affected.
+  try {
+    var UA = navigator.userAgent || '';
+    if (navigator.webdriver === true ||
+        /HeadlessChrome|PhantomJS|Puppeteer|Playwright|Lighthouse|PageSpeed|GTmetrix|bot\b|crawler|spider|slurp/i.test(UA)) return;
+  } catch (e) {}
+
+  // Owner opt-out: open any page once with ?notrack=1 to stop counting this browser
+  // (stored on this device only); ?notrack=0 turns counting back on.
+  try {
+    var nt = new URLSearchParams(location.search).get('notrack');
+    if (nt === '1') localStorage.setItem('calcrely-notrack', '1');
+    else if (nt === '0') localStorage.removeItem('calcrely-notrack');
+    if (localStorage.getItem('calcrely-notrack') === '1') return;
+  } catch (e) {}
+
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
