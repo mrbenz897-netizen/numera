@@ -56,17 +56,32 @@
 /* iPhone/iPad: Safari zooms the page when a focused field's font is under 16px. Phones only, so the desktop look is unchanged. */
 @media (max-width:768px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}.sc-screen input{font-size:22px!important}}
 
-/* Phones: one-row header. Search collapses to a 42px icon and expands over the header when tapped. */
+/* Phones: one-row header. Search collapses to a 42px icon and expands over the header when tapped. The menu (nav-links) wraps to its own row below. */
 @media(max-width:640px){
-header .nav{position:relative;flex-wrap:nowrap;gap:8px;height:64px}
+header .nav{position:relative;flex-wrap:wrap;column-gap:7px;row-gap:0;min-height:64px;height:auto}
 header .nav .logo{margin-inline-end:auto}
 header .search-wrap{position:static}
 header .search-box{width:42px;height:42px;max-width:none;cursor:pointer}
 header .search-box input{opacity:0;height:100%;padding:0!important;cursor:pointer}
-header .search-box:focus-within{position:absolute;top:11px;inset-inline:15px;width:auto;z-index:75;background:#fff}
+header .search-box:focus-within{position:absolute;top:11px;left:15px;right:15px;width:auto;z-index:75;background:#fff}
 header .search-box:focus-within input{opacity:1;cursor:text;padding:10px 13px 10px 36px!important}
 [dir="rtl"] header .search-box:focus-within input{padding:10px 36px 10px 13px!important}
-header .search-results{top:calc(100% - 4px);inset-inline:15px!important;min-width:0;width:auto;max-width:none}
-header .lang-btn{padding:9px 10px}
+header .search-results{top:calc(100% - 4px);left:15px!important;right:15px!important;min-width:0;width:auto;max-width:none}
+header .lang-wrap{margin-inline-start:0}
+header .lang-btn{height:42px;padding:0 10px;gap:5px}
+header .lang-btn #langCurrent{display:none}
+header .lang-btn::after{content:attr(data-code);font-size:.8rem;font-weight:700;letter-spacing:.3px}
 }
-@media(max-width:360px){header .lang-btn #langCurrent{display:none}header .nav{gap:6px}}
+@media(max-width:370px){header .lang-btn::after{content:none}header .nav{column-gap:5px}}
+/* Header controls keep the same physical place in every language (only the page content flips for Arabic). */
+html[dir="rtl"] header .nav{direction:ltr}
+html[dir="rtl"] header .nav>*:not(.logo){direction:rtl}
+html[dir="rtl"] header .lang-menu{left:auto;right:0}
+html[dir="rtl"] header .search-results{left:auto;right:0}
+/* Home button (added by i18n.js on every page except the homepage) */
+.home-btn{order:1;display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.home-btn svg{width:20px;height:20px}
+.home-btn:hover{border-color:var(--blue);color:var(--blue)}
+@media(min-width:1041px){.home-btn{display:none}}
+@media(max-width:350px){header .nav{padding-left:10px!important;padding-right:10px!important;column-gap:4px}header .logo{font-size:19px;gap:6px}header .logo .dot{width:30px;height:30px}header .home-btn,header .search-box,header .mobile-nav-toggle{width:38px;height:38px;flex-basis:38px}header .lang-btn{height:38px;padding:0 8px}}
+html[dir="rtl"] header .lang-btn{direction:ltr}

@@ -184,3 +184,19 @@ if(document.readyState === 'loading'){
 } else {
   bootI18n();
 }
+
+/* Header: visible Home button + short language code for phones */
+(function () {
+  function run() {
+    var nav = document.querySelector('header .nav'); if (!nav) return;
+    var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    var btn = document.getElementById('langBtn'); if (btn) btn.setAttribute('data-code', lang.toUpperCase());
+    var logo = nav.querySelector('.logo'); if (!logo || nav.querySelector('.home-btn')) return;
+    var L = { ar: 'الرئيسية', en: 'Home', de: 'Startseite', fr: 'Accueil', es: 'Inicio', pt: 'Início', zh: '首页', ru: 'Главная' };
+    var a = document.createElement('a'); a.className = 'home-btn'; a.href = logo.getAttribute('href') || '/';
+    a.setAttribute('aria-label', L[lang] || L.en); a.title = L[lang] || L.en;
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>';
+    var lw = nav.querySelector('.lang-wrap'); nav.insertBefore(a, lw || null);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
