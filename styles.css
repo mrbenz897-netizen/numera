@@ -55,3 +55,18 @@
 
 /* iPhone/iPad: Safari zooms the page when a focused field's font is under 16px. Phones only, so the desktop look is unchanged. */
 @media (max-width:768px),(pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}.sc-screen input{font-size:22px!important}}
+
+/* Phones: one-row header. Search collapses to a 42px icon and expands over the header when tapped. */
+@media(max-width:640px){
+header .nav{position:relative;flex-wrap:nowrap;gap:8px;height:64px}
+header .nav .logo{margin-inline-end:auto}
+header .search-wrap{position:static}
+header .search-box{width:42px;height:42px;max-width:none;cursor:pointer}
+header .search-box input{opacity:0;height:100%;padding:0!important;cursor:pointer}
+header .search-box:focus-within{position:absolute;top:11px;inset-inline:15px;width:auto;z-index:75;background:#fff}
+header .search-box:focus-within input{opacity:1;cursor:text;padding:10px 13px 10px 36px!important}
+[dir="rtl"] header .search-box:focus-within input{padding:10px 36px 10px 13px!important}
+header .search-results{top:calc(100% - 4px);inset-inline:15px!important;min-width:0;width:auto;max-width:none}
+header .lang-btn{padding:9px 10px}
+}
+@media(max-width:360px){header .lang-btn #langCurrent{display:none}header .nav{gap:6px}}
