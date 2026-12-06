@@ -6,11 +6,16 @@
  * - Honors Global Privacy Control (navigator.globalPrivacyControl).
  * - Never sends the numbers visitors type: only the calculator id that was used.
  * - Runs only on the production domain, so local tests never pollute the stats.
+ * - Never runs inside calculators embedded on other websites (?embed=...).
  */
 (function () {
   'use strict';
   var GA_ID = 'G-V1Q1YTXX9R';
   if (location.hostname !== 'calcrely.com') return;
+
+  // Calculators embedded on other websites (?embed=<id>) never load Analytics:
+  // we do not measure the visitors of other sites. Our own pages are not affected.
+  try { if (new URLSearchParams(location.search).has('embed')) return; } catch (e) {}
 
   // Do not count automated browsers (test tools, headless crawlers, speed testers) so the
   // visitor numbers reflect real people only. Real browsers are never affected.
