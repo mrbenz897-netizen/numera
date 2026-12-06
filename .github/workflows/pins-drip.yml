@@ -1,0 +1,51 @@
+# بنترست: ينزّل البنات الجديدة من الطابور (pins/queue.json) للـ RSS كل يوم تلقائيًا — 2 في اليوم.
+# Only pins/*.xml are touched. Same concurrency group as the guard so they never run at the same time.
+name: Pins - daily drip
+on:
+  schedule:
+    - cron: '7 12 * * *'      # 15:07 KSA
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: calcrely-guard
+  cancel-in-progress: false
+jobs:
+  drip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Release today's pins into the feeds
+        run: python3 .github/pins/drip.py
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- pins/; then echo "nothing new today"; exit 0; fi
+          python3 - <<'PY'
+          import xml.dom.minidom, glob
+          for f in glob.glob('pins/*.xml'): xml.dom.minidom.parse(f)
+          print('feeds are valid XML')
+          PY
+          git -c user.name="Calcrely" -c user.email="calcrely@local" commit -q -m "Pinterest: daily pins $(date -u +%F)" -- pins/*.xml
+          git push origin HEAD:main
+          SHA=$(git rev-parse HEAD)
+          # keep staging in step (fast-forward only; skipped if staging has unpublished work)
+          git push origin HEAD:staging || echo "staging is ahead - left as is"
+          sleep 45
+          N=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages/builds?per_page=10" | grep -c "\"commit\": \"$SHA\"" || true)
+          if [ "$N" = "0" ]; then
+            curl -s -o /dev/null -w "pages build requested: %{http_code}\n" -X POST -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages/builds"
+          fi
+          for i in $(seq 1 30); do
+            sleep 20
+            S=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$REPO/pages/builds/latest")
+            echo "$S" | grep -q "\"commit\": \"$SHA\"" && echo "$S" | grep -q '"status": "built"' && { echo "live: $SHA"; break; }
+          done
+          for f in money health every; do curl -s -o /dev/null -w "$f.xml %{http_code}\n" "https://calcrely.com/pins/$f.xml?v=$SHA"; done
