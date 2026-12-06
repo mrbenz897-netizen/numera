@@ -1,0 +1,24 @@
+# تيليجرام: ينشر بوست اليوم من .github/telegram/queue.json في قناة @calcrely_ar — كل يوم 8:20 بالليل (السعودية).
+# Does not change the repo. If it fails, GitHub e-mails the account owner.
+name: Telegram - daily post
+on:
+  schedule:
+    - cron: '20 17 * * *'     # 20:20 KSA
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: telegram-daily
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Post today's item
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 .github/telegram/post.py
