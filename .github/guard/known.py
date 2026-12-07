@@ -91,6 +91,8 @@ V = [
  # ---------------- finance
  ('finance-calculators.html', {'ciPrincipal': 10000, 'ciRate': 8, 'ciYears': 15, 'ciContrib': 250}, {'ciFuture': ci_fv}),
  ('finance-calculators.html', {'loanAmount': 200000, 'loanRate': 6.5, 'loanTerm': 30}, {'loanMonthly': loan, 'loanTotal': loan * 360, 'loanInterest': loan * 360 - 200000}),
+ ('loan-calculator.html', {'loanAmount': 200000, 'loanRate': 6.5, 'loanTerm': 30}, {'loanMonthly': loan, 'loanTotal': loan * 360, 'loanInterest': loan * 360 - 200000}),   # standalone page (spec step 2)
+ ('loan-calculator.html', {'loanAmount': 20000, 'loanRate': 8, 'loanTerm': 5}, {'loanMonthly': amort(20000, 8, 60), 'loanInterest': amort(20000, 8, 60) * 60 - 20000}),
  ('finance-calculators.html', {'dtiIncome': 5000, 'dtiDebts': 1500}, {'dtiPct': 30}),
  ('finance-calculators.html', {'arInit': 10000, 'arFinal': 18000, 'arYears': 5}, {'arCagr': (1.8 ** 0.2 - 1) * 100, 'arAbs': 8000}),
  ('finance-calculators.html', {'rtAge': 30, 'rtTarget': 60, 'rtMonthly': 500, 'rtRate': 7}, {'retYears': 30, 'retFV': ret_fv, 'retContrib': 180000, 'retGain': ret_fv - 180000}),
