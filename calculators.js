@@ -341,8 +341,30 @@ function dateDiff(){
   const a = new Date($('diffFrom').value), b = new Date($('diffTo').value);
   if(isNaN(a) || isNaN(b)) return;
   const days = Math.round((b - a) / 86400000);
-  setT('diffDays', num(days,0) + ' ' + tr('days'));
-  setT('diffWeeks', num(days / 7, 1) + ' ' + tr('weeks'));
+  setT('diffDays', ddUnit(days, 0, 'd'));
+  setT('diffWeeks', ddUnit(days / 7, 1, 'w'));
+}
+/* Plural-aware day/week label (CLDR categories via Intl.PluralRules; same Arabic forms as rdUnit: 1 يوم, يومان, 3 أيام, 11 يومًا, 100 يوم).
+   Numbers shown with decimals (weeks) use the decimal plural category, e.g. ru "52,0 недели", ar "52.0 أسبوع". */
+const DD_FORMS = {
+  en: {d: {one: 'day', other: 'days'}, w: {one: 'week', other: 'weeks'}},
+  de: {d: {one: 'Tag', other: 'Tage'}, w: {one: 'Woche', other: 'Wochen'}},
+  fr: {d: {one: 'jour', other: 'jours'}, w: {one: 'semaine', other: 'semaines'}},
+  es: {d: {one: 'día', other: 'días'}, w: {one: 'semana', other: 'semanas'}},
+  pt: {d: {one: 'dia', other: 'dias'}, w: {one: 'semana', other: 'semanas'}},
+  zh: {d: {other: '天'}, w: {other: '周'}},
+  ru: {d: {one: 'день', few: 'дня', many: 'дней', other: 'дня'}, w: {one: 'неделя', few: 'недели', many: 'недель', other: 'недели'}},
+  ar: {d: {zero: 'يوم', one: 'يوم', two: 'يومان', few: 'أيام', many: 'يومًا', other: 'يوم'}, w: {zero: 'أسبوع', one: 'أسبوع', two: 'أسبوعان', few: 'أسابيع', many: 'أسبوعًا', other: 'أسبوع'}}
+};
+function ddUnit(n, dec, kind){
+  const l = pageLangCode(), F = DD_FORMS[l], shown = num(n, dec);
+  if(!F || !isFinite(n)) return shown + ' ' + tr(kind === 'd' ? 'days' : 'weeks');
+  let c = 'other';
+  try { c = new Intl.PluralRules(l, {minimumFractionDigits: dec, maximumFractionDigits: dec}).select(Math.abs(Number(Math.abs(n).toFixed(dec)))); } catch(_) {}
+  /* pt (CLDR "one" = 0 and 1) and es/en/de: only exactly 1 takes the singular */
+  if(c === 'one' && (l === 'pt') && Math.abs(Number(n.toFixed(dec))) !== 1) c = 'other';
+  const w = F[kind][c] || F[kind].other;
+  return (l === 'ar' && c === 'two') ? w : shown + ' ' + w;
 }
 
 function dateAdd(){
@@ -1955,7 +1977,7 @@ function zkLiveParse(au, ag, fx, cur, now){
 }
 async function zakatLivePrice(){
   const btn = $('zkLive'), note = $('zkLiveNote'), gp = $('zkGoldPrice'), sp = $('zkSilverPrice');
-  if(!btn || !note || !gp || !sp || btn.disabled) return;
+  if(!btn || !note || !gp || !sp || btn.disabled || fxEmbedded()) return;
   const cur = zkCur();
   btn.disabled = true; btn.setAttribute('aria-busy', 'true'); note.textContent = zkMsg('liveLoad');
   const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
@@ -1985,6 +2007,10 @@ async function zakatLivePrice(){
       delete gp.dataset.typed; delete sp.dataset.typed;
     } else lines.push(zkMsg('liveKept'));
     note.textContent = lines.join(' ');
+    if(cur !== 'USD'){   /* ExchangeRate-API open access requires this attribution link wherever its rates are shown */
+      const a = document.createElement('a'); a.href = 'https://www.exchangerate-api.com'; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Rates By Exchange Rate API'; note.append(' ', a);
+    }
     zakatCalc();
     try { if(apply && typeof window.gtag === 'function') window.gtag('event', 'live_price', {calculator_id: 'zakat', currency: cur}); } catch(_) {}
   } catch(e) {
@@ -1993,6 +2019,9 @@ async function zakatLivePrice(){
   } finally { clearTimeout(timer); clearTimeout(raceTimer); btn.disabled = false; btn.removeAttribute('aria-busy'); }
 }
 document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#zkLive')) zakatLivePrice(); });
+/* Inside a widget/iframe the live button is hidden: ExchangeRate-API terms forbid redistribution (same rule as the currency converter). */
+function zkLiveEmbedHide(){ const b = $('zkLive'); if(b && fxEmbedded()){ const box = b.closest('.zk-live') || b; box.style.display = 'none'; } }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zkLiveEmbedHide); else zkLiveEmbedHide();
 
 /* Saudi end-of-service award (Labor Law art. 84, 85, 87) */
 function ymdDiff(a, b){
