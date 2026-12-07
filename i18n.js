@@ -190,7 +190,10 @@ if(document.readyState === 'loading'){
   function run() {
     var nav = document.querySelector('header .nav'); if (!nav) return;
     var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
-    var btn = document.getElementById('langBtn'); if (btn) btn.setAttribute('data-code', lang.toUpperCase());
+    var btn = document.getElementById('langBtn'); if (btn) { btn.setAttribute('data-code', lang.toUpperCase());
+      /* accessible name for screen readers (the visible text is hidden on small screens) */
+      var LN = { ar: 'اللغة: العربية', en: 'Language: English', de: 'Sprache: Deutsch', fr: 'Langue : Français', es: 'Idioma: Español', pt: 'Idioma: Português', zh: '语言：中文', ru: 'Язык: Русский' };
+      if (!btn.getAttribute('aria-label')) btn.setAttribute('aria-label', LN[lang] || LN.en); }
     var logo = nav.querySelector('.logo'); if (!logo || nav.querySelector('.home-btn')) return;
     var L = { ar: 'الرئيسية', en: 'Home', de: 'Startseite', fr: 'Accueil', es: 'Inicio', pt: 'Início', zh: '首页', ru: 'Главная' };
     var a = document.createElement('a'); a.className = 'home-btn'; a.href = logo.getAttribute('href') || '/';
