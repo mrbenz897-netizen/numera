@@ -62,7 +62,8 @@ async def main():
             for page, ids in PAGES:
                 url = BASE + lang + page
                 r = await pg.goto(url, wait_until='networkidle')
-                if not r or r.status != 200:
+                if not r or r.status not in (200, 304):
+                    print('skip (not published in this language):', url, r and r.status)
                     continue                      # page not published in this language (e.g. English/Arabic-only pages)
                 await pg.wait_for_timeout(300)
                 for cid in ids:
