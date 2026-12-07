@@ -48,9 +48,10 @@
 
   function findTools(query) {
     const q = normalize(query);
-    if (!q) return suggestedHrefs.map(href => allTools.find(tool => tool.href === href)).filter(Boolean);
+    if (!q) return (window.NumeraSearch ? NumeraSearch.suggested() : suggestedHrefs.map(href => allTools.find(tool => tool.href === href)).filter(Boolean));
     const words = q.split(' ').filter(Boolean);
-    return allTools.map(tool => {
+    const same = (window.NumeraSearch && NumeraSearch.same) || {};
+    const found = allTools.filter(tool => !same[tool.href]).map(tool => {
       const localized = normalize(toolTitle(tool));
       const english = normalize(tool.title);
       const category = normalize(toolCategory(tool));
@@ -67,8 +68,10 @@
       else if (names.some(n => n.includes(q))) score += 35;
       if (localized.includes(q)) score += 5;
       if (category.includes(q)) score += 12;
+      if (/PageTitle$/.test(tool.key || '')) score += 5;   // stand-alone page with a guide wins a tie
       return {tool, score};
     }).filter(Boolean).sort((a,b) => b.score - a.score || a.tool.title.localeCompare(b.tool.title)).map(item => item.tool);
+    return found.length || !window.NumeraSearch ? found : NumeraSearch.fuzzy(query);   // typo tolerance
   }
   function svgIcon(id, className) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
