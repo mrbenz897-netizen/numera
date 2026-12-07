@@ -81,6 +81,27 @@ function paycheck(){
   setT('pcYearlyNet', money(net * get('pcPeriods')));
 }
 
+/* Net salary (net-salary-calculator.html). Saudi GOSI employee share on the contributory wage (basic + housing, floor 1,500, cap 45,000):
+   registered before 3 Jul 2024 = 9 % annuities + 0.75 % SANED = 9.75 %; new system (no contributions before 3 Jul 2024) = annuities 9 % + 0.5 % every 1 July
+   from 2025 to 2028 (max 11 %) + 0.75 %; non-Saudi = 0 % (employer pays 2 % occupational hazards, floor 400). "Other country": own social-contribution % of gross.
+   Saudi Arabia has no personal income tax on salaries; the tax % field is for other countries (average rate on gross). */
+function npNewRate(d){ const y = d.getUTCFullYear(), steps = Math.min(4, Math.max(0, y - 2025 + (d.getUTCMonth() >= 6 ? 1 : 0))); return 9 + 0.5 * steps; }
+function npCalc(){
+  if(!$('npBasic')) return;
+  const basic = get('npBasic'), housing = get('npHousing'), other = get('npOther'), type = $('npType').value;
+  const gross = basic + housing + other, ids = ['npGross','npBase','npRateOut','npGosi','npTaxAmt','npNet','npYear','npEmployer'];
+  if(!(basic > 0) || housing < 0 || other < 0){ ids.forEach(id => setT(id, '—')); return; }
+  const cw = basic + housing, newP = npNewRate(todayUTC());
+  let base, emp, er;
+  if(type === 'other'){ base = gross; emp = get('npSoc'); er = null; }
+  else if(type === 'non'){ base = Math.min(45000, Math.max(400, cw)); emp = 0; er = 2; }
+  else { base = Math.min(45000, Math.max(1500, cw)); const pen = type === 'new' ? newP : 9; emp = pen + 0.75; er = pen + 0.75 + 2; }
+  const soc = base * emp / 100, tax = gross * get('npTax') / 100, net = gross - soc - tax - get('npDed');
+  setT('npGross', money(gross)); setT('npBase', money(base)); setT('npRateOut', num(emp, 2) + '%');
+  setT('npGosi', money(soc)); setT('npTaxAmt', money(tax)); setT('npNet', money(net)); setT('npYear', money(net * 12));
+  setT('npEmployer', er === null ? '—' : money(base * er / 100));
+}
+
 function contractorRate(){
   if(!$('crTarget')) return;
   const daily = get('crTarget') * (1 + get('crExpenses') / 100) / get('crDays');
@@ -3001,7 +3022,7 @@ const CALCULATORS = ['calcFx',
   ,'stairCalc','concreteCalc','inflationCalc','salaryCompare','invGrowth','pythCalc','circleCalc','distCalc'
   ,'midCalc','ratioCalc','calBurn','unitPriceCalc','discountCalc','timeClock','roofCalc','floorCalc'
   ,'scoreNeeded','amCalc','debtPayCalc','slCalc','sinCalc','affCalc'
-  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc','msCalc','hmCalc'
+  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc','msCalc','hmCalc','npCalc'
   ,'thrCalc','ormCalc','bsaCalc','matCalc','gclCalc','probCalc'
   ,'permCalc','meanCalc','tipCalc','tcardCalc','tdurCalc','ohmCalc','speedCalc','densCalc'
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'

@@ -322,6 +322,10 @@ V += [
  ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 60}, {'hdResult': T('2026-10-08')}),   # out of 20-45 range -> 28-day rule
  ('health-calculators.html', {'bcDrinks': 2, 'bcWeight': 75, 'bcHours': 2, 'bcSex': 'm'}, {'bcLevel': _bac, 'bcSober': _bac / 0.015}),
  ('health-calculators.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
+ ('net-salary-calculator.html', {'npBasic': 10000, 'npHousing': 2500, 'npOther': 1000, 'npType': 'old', 'npSoc': 0, 'npTax': 0, 'npDed': 0}, {'npGosi': 1218.75, 'npNet': 12281.25, 'npEmployer': 1468.75, 'npBase': 12500}),   # standalone page 11: GOSI 9.75 % on basic+housing
+ ('net-salary-calculator.html', {'npBasic': 10000, 'npHousing': 2500, 'npOther': 1000, 'npType': 'non', 'npSoc': 0, 'npTax': 0, 'npDed': 0}, {'npGosi': 0, 'npNet': 13500, 'npEmployer': 250}),   # non-Saudi: employer 2 % only
+ ('net-salary-calculator.html', {'npBasic': 50000, 'npHousing': 0, 'npOther': 0, 'npType': 'old', 'npSoc': 0, 'npTax': 0, 'npDed': 0}, {'npBase': 45000, 'npGosi': 4387.5, 'npNet': 45612.5}),   # cap 45,000
+ ('net-salary-calculator.html', {'npBasic': 5000, 'npHousing': 0, 'npOther': 0, 'npType': 'other', 'npSoc': 8, 'npTax': 12, 'npDed': 100}, {'npGosi': 400, 'npTaxAmt': 600, 'npNet': 3900}),   # other country: 8 % + 12 % + 100
  ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 20, 'hmRate': 6.5, 'hmYears': 30, 'hmTax': 1.2, 'hmIns': 1800, 'hmPmi': 0.5, 'hmHoa': 0}, {'hmPI': 2022.62, 'hmTotal': 2572.62, 'hmLoan': 320000, 'hmPmiM': 0}),   # standalone page 10: P&I + tax 400 + ins 150, no PMI at 20 %
  ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 10, 'hmRate': 6.5, 'hmYears': 30, 'hmTax': 1.2, 'hmIns': 1800, 'hmPmi': 0.5, 'hmHoa': 0}, {'hmPI': 2275.44, 'hmPmiM': 150, 'hmTotal': 2975.44, 'hmLtv': 90}),   # 10 % down -> PMI 0.5 %/yr
  ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 20, 'hmRate': 6.5, 'hmYears': 15, 'hmTax': 0, 'hmIns': 0, 'hmPmi': 0.5, 'hmHoa': 200}, {'hmPI': 2787.54, 'hmTotal': 2987.54}),   # 15 yr + HOA 200
