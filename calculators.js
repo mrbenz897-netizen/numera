@@ -1341,6 +1341,20 @@ function macroCalc(){
   setT('macroFat', Math.round(f) + ' ' + tr('unitG'));
   setT('macroCarb', Math.round(c) + ' ' + tr('unitG'));
 }
+/* Macro split by calories (macro-calculator.html): grams = kcal × share ÷ 4 (protein, carbs) or ÷ 9 (fat), Atwater factors.
+   Carbohydrate share = 100 − protein − fat. Adult AMDR check (National Academies): carbs 45–65 %, fat 20–35 %, protein 10–35 %. */
+function msCalc(){
+  if(!$('msKcal')) return;
+  const k = get('msKcal'), p = get('msP'), f = get('msF'), c = 100 - p - f;
+  if(!(k > 0) || p < 0 || f < 0 || c < 0){ ['msC','msGP','msGF','msGC'].forEach(id => setT(id, '—')); setT('msCheck', tr('msBad')); return; }
+  const g = ' ' + tr('unitG');
+  setT('msC', num(c, 0) + '%');
+  setT('msGP', num(Math.round(k * p / 100 / 4), 0) + g);
+  setT('msGF', num(Math.round(k * f / 100 / 9), 0) + g);
+  setT('msGC', num(Math.round(k * c / 100 / 4), 0) + g);
+  const inR = c >= 45 && c <= 65 && f >= 20 && f <= 35 && p >= 10 && p <= 35;
+  setT('msCheck', tr(inR ? 'msIn' : 'msOut'));
+}
 // Target heart rate
 function thrCalc(){
   if(!$('thrAge')) return;
@@ -2971,7 +2985,7 @@ const CALCULATORS = ['calcFx',
   ,'stairCalc','concreteCalc','inflationCalc','salaryCompare','invGrowth','pythCalc','circleCalc','distCalc'
   ,'midCalc','ratioCalc','calBurn','unitPriceCalc','discountCalc','timeClock','roofCalc','floorCalc'
   ,'scoreNeeded','amCalc','debtPayCalc','slCalc','sinCalc','affCalc'
-  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc'
+  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc','msCalc'
   ,'thrCalc','ormCalc','bsaCalc','matCalc','gclCalc','probCalc'
   ,'permCalc','meanCalc','tipCalc','tcardCalc','tdurCalc','ohmCalc','speedCalc','densCalc'
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'

@@ -322,6 +322,10 @@ V += [
  ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 60}, {'hdResult': T('2026-10-08')}),   # out of 20-45 range -> 28-day rule
  ('health-calculators.html', {'bcDrinks': 2, 'bcWeight': 75, 'bcHours': 2, 'bcSex': 'm'}, {'bcLevel': _bac, 'bcSober': _bac / 0.015}),
  ('health-calculators.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
+ ('macro-calculator.html', {'msKcal': 2000, 'msP': 25, 'msF': 30}, {'msGP': 125, 'msGF': 67, 'msGC': 225, 'msC': 45, 'msCheck': T('Inside')}),   # standalone page 9: kcal x share / 4 or / 9
+ ('macro-calculator.html', {'msKcal': 2500, 'msP': 40, 'msF': 20}, {'msGP': 250, 'msGF': 56, 'msGC': 250, 'msC': 40, 'msCheck': T('Outside')}),   # carbs 40% < AMDR 45%
+ ('macro-calculator.html', {'msKcal': 2000, 'msP': 60, 'msF': 50}, {'msCheck': T('100%')}),   # protein+fat > 100 -> error text
+ ('macro-calculator.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
  ('hijri-date-converter.html', {'hjGDate': '2026-12-04'}, {'hjGNum': T('24/6/1448')}),
  ('hijri-date-converter.html', {'hjGDate': '2027-02-08'}, {'hjGNum': T('1/9/1448')}),
  ('hijri-date-converter.html', {'hjBirth': '2000-01-01'}, {'hjAgeG': T(str(_age(_dt.date(2000, 1, 1))))}),
