@@ -142,6 +142,10 @@ V = [
  ('currency-converter.html', {'fxAmt': 1, 'fxFrom': 'OMR', 'fxTo': 'USD'}, {'fxOut': 2.6008}),
  ('currency-converter.html', {'fxAmt': 500, 'fxFrom': 'AED', 'fxTo': 'QAR'}, {'fxOut': 500 * 3.64 / 3.6725}),
  ('labor-calculators.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 1.5}, {'otRegPay': 880, 'otPay': 330, 'otGross': 1210}),
+ ('overtime-calculator.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 1.5}, {'otRegPay': 880, 'otPay': 330, 'otGross': 1210}),   # standalone page (spec step 2)
+ ('overtime-calculator.html', {'otHourly': 25, 'otRegHours': 40, 'otOtHours': 5, 'otMultiplier': 1.5}, {'otRegPay': 1000, 'otPay': 187.5, 'otGross': 1187.5}),   # US FLSA example
+ ('overtime-calculator.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 2}, {'otRegPay': 880, 'otPay': 440, 'otGross': 1320}),   # double time
+ ('overtime-calculator.html', {'otHourly': 40, 'otRegHours': 0, 'otOtHours': 10, 'otMultiplier': 1.375}, {'otRegPay': 0, 'otPay': 550, 'otGross': 550}),   # KSA Art. 107 example
  ('labor-calculators.html', {'pcSalary': 75000, 'pcPeriods': '26', 'pcDeduction': 25}, {'pcGross': 75000 / 26, 'pcNet': 75000 / 26 * 0.75, 'pcYearlyNet': 56250}),
  ('labor-calculators.html', {'crTarget': 120000, 'crDays': 220, 'crExpenses': 20}, {'crDaily': 144000 / 220, 'crHourly': 144000 / 220 / 8, 'crMonthly': 12000}),
  ('end-of-service-calculator.html', {'eosWage': 10000, 'eosReason': 'end', 'eosStart': '2019-01-01', 'eosEnd': '2026-01-01', 'eosUnpaid': 0}, {'eosDue': 45000}),

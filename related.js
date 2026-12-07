@@ -63,7 +63,7 @@
     'math-calculators.html': ['percentage-calculator.html#pct', 'scientific-calculator.html#scientific'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific'],
     'date-calculators.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
-    'labor-calculators.html': ['hourly-to-salary-calculator.html#hourly', 'end-of-service-calculator.html#eos'],
+    'labor-calculators.html': ['hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
     'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted'],
@@ -82,7 +82,8 @@
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html'],
     'currency-converter.html': ['vat-calculator.html#vat', 'discount-calculator.html#dc', 'loan-calculator.html#loan', 'converters.html#conv'],
-    'hourly-to-salary-calculator.html': ['labor-calculators.html#overtime', 'labor-calculators.html#paycheck', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
+    'overtime-calculator.html': ['hourly-to-salary-calculator.html#hourly', 'labor-calculators.html#paycheck', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
+    'hourly-to-salary-calculator.html': ['overtime-calculator.html#overtime', 'labor-calculators.html#paycheck', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
     'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
