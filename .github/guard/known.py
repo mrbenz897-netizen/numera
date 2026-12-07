@@ -90,6 +90,8 @@ wind = 13.12 + 0.6215 * 10 - 11.37 * V16 + 0.3965 * 10 * V16
 V = [
  # ---------------- finance
  ('finance-calculators.html', {'ciPrincipal': 10000, 'ciRate': 8, 'ciYears': 15, 'ciContrib': 250}, {'ciFuture': ci_fv}),
+ ('compound-interest-calculator.html', {'ciPrincipal': 10000, 'ciRate': 8, 'ciYears': 15, 'ciContrib': 250}, {'ciFuture': ci_fv, 'ciContribs': 55000, 'ciInterest': ci_fv - 55000}),   # standalone page (spec step 2)
+ ('compound-interest-calculator.html', {'ciPrincipal': 0, 'ciRate': 7, 'ciYears': 40, 'ciContrib': 200}, {'ciFuture': fv_start(0, 200, 7, 480), 'ciContribs': 96000}),
  ('finance-calculators.html', {'loanAmount': 200000, 'loanRate': 6.5, 'loanTerm': 30}, {'loanMonthly': loan, 'loanTotal': loan * 360, 'loanInterest': loan * 360 - 200000}),
  ('loan-calculator.html', {'loanAmount': 200000, 'loanRate': 6.5, 'loanTerm': 30}, {'loanMonthly': loan, 'loanTotal': loan * 360, 'loanInterest': loan * 360 - 200000}),   # standalone page (spec step 2)
  ('loan-calculator.html', {'loanAmount': 20000, 'loanRate': 8, 'loanTerm': 5}, {'loanMonthly': amort(20000, 8, 60), 'loanInterest': amort(20000, 8, 60) * 60 - 20000}),

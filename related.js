@@ -27,7 +27,7 @@
     'article-calorie-guide.html': 'health-calculators.html'
   };
   const POPULAR = [
-    'accounting-calculator.html#accounting', 'finance-calculators.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
+    'accounting-calculator.html#accounting', 'compound-interest-calculator.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
     'percentage-calculator.html#pct', 'age-calculator.html#age', 'scientific-calculator.html#scientific',
     'mortgage-calculators.html#mtPay', 'loan-calculator.html#loan',
     'gold-calculator.html#value', 'profit-loss.html#margin', 'education-calculators.html#gp',
@@ -47,7 +47,9 @@
     'article-construction-guide.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
     'converters.html': ['land-area-calculator.html#land-coords'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['loan-calculator.html#loan', 'accounting-calculator.html#accounting'],
+    'finance-calculators.html': ['loan-calculator.html#loan', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting'],
+    'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
+    'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],
     'loan-calculator.html': ['finance-calculators.html#am', 'finance-calculators.html#apr', 'finance-calculators.html#dti', 'mortgage-calculators.html#mtPay', 'article-loan-emi-guide.html'],
     'profit-loss.html': ['accounting-calculator.html#accounting'],
