@@ -31,7 +31,7 @@
     'percentage-calculator.html#pct', 'age-calculator.html#age', 'scientific-calculator.html#scientific',
     'mortgage-calculators.html#mtPay', 'loan-calculator.html#loan',
     'gold-calculator.html#value', 'profit-loss.html#margin', 'education-calculators.html#gp',
-    'converters.html#conv', 'labor-calculators.html#hourly', 'statistics-calculators.html#stMean'
+    'converters.html#conv', 'hourly-to-salary-calculator.html#hourly', 'statistics-calculators.html#stMean'
   ];
 
   // cross-links between related tools (shown first)
@@ -62,7 +62,7 @@
     'math-calculators.html': ['percentage-calculator.html#pct', 'scientific-calculator.html#scientific'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific'],
     'date-calculators.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
-    'labor-calculators.html': ['end-of-service-calculator.html#eos'],
+    'labor-calculators.html': ['hourly-to-salary-calculator.html#hourly', 'end-of-service-calculator.html#eos'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
     'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted'],
@@ -72,7 +72,7 @@
     'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
     'zakat-al-fitr-calculator.html': ['ramadan-countdown.html#ramadan', 'zakat-calculator.html#zakat', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan-dates'],
     'ramadan-countdown.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'zakat-al-fitr-calculator.html#fidya', 'hijri-date-converter.html#toHijri', 'zakat-calculator.html#zakat'],
-    'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'days-between-dates-calculator.html#diff'],
+    'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'hourly-to-salary-calculator.html#hourly', 'days-between-dates-calculator.html#diff'],
     'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
     'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct'],
     'calorie-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#macro', 'health-calculators.html#cb', 'article-calorie-guide.html'],
@@ -80,6 +80,7 @@
     'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html'],
+    'hourly-to-salary-calculator.html': ['labor-calculators.html#overtime', 'labor-calculators.html#paycheck', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
     'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };

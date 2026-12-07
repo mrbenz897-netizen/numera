@@ -135,6 +135,8 @@ V = [
  ('ai-calculators.html', {'llmInputTokens': 20000, 'llmOutputTokens': 8000, 'llmInputPrice': 5, 'llmOutputPrice': 15}, {'llmInCost': 0.10, 'llmOutCost': 0.12, 'llmTotalCost': 0.22}),
  ('ai-calculators.html', {'gpuCount': 4, 'gpuPrice': 2.5, 'gpuHours': 720, 'gpuMonths': 12}, {'gpuMonthly': 7200, 'gpuAnnual': 86400}),
  ('labor-calculators.html', {'hrHourly': 25, 'hrHours': 40, 'hrWeeks': 52}, {'hrAnnual': 52000, 'hrMonthly': 52000 / 12}),
+ ('hourly-to-salary-calculator.html', {'hrHourly': 25, 'hrHours': 40, 'hrWeeks': 52}, {'hrAnnual': 52000, 'hrMonthly': 52000 / 12}),   # standalone page (spec step 2)
+ ('hourly-to-salary-calculator.html', {'hrHourly': 25, 'hrHours': 20, 'hrWeeks': 48}, {'hrAnnual': 24000, 'hrMonthly': 2000}),
  ('labor-calculators.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 1.5}, {'otRegPay': 880, 'otPay': 330, 'otGross': 1210}),
  ('labor-calculators.html', {'pcSalary': 75000, 'pcPeriods': '26', 'pcDeduction': 25}, {'pcGross': 75000 / 26, 'pcNet': 75000 / 26 * 0.75, 'pcYearlyNet': 56250}),
  ('labor-calculators.html', {'crTarget': 120000, 'crDays': 220, 'crExpenses': 20}, {'crDaily': 144000 / 220, 'crHourly': 144000 / 220 / 8, 'crMonthly': 12000}),
