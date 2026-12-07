@@ -322,6 +322,10 @@ V += [
  ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 60}, {'hdResult': T('2026-10-08')}),   # out of 20-45 range -> 28-day rule
  ('health-calculators.html', {'bcDrinks': 2, 'bcWeight': 75, 'bcHours': 2, 'bcSex': 'm'}, {'bcLevel': _bac, 'bcSober': _bac / 0.015}),
  ('health-calculators.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
+ ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 20, 'hmRate': 6.5, 'hmYears': 30, 'hmTax': 1.2, 'hmIns': 1800, 'hmPmi': 0.5, 'hmHoa': 0}, {'hmPI': 2022.62, 'hmTotal': 2572.62, 'hmLoan': 320000, 'hmPmiM': 0}),   # standalone page 10: P&I + tax 400 + ins 150, no PMI at 20 %
+ ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 10, 'hmRate': 6.5, 'hmYears': 30, 'hmTax': 1.2, 'hmIns': 1800, 'hmPmi': 0.5, 'hmHoa': 0}, {'hmPI': 2275.44, 'hmPmiM': 150, 'hmTotal': 2975.44, 'hmLtv': 90}),   # 10 % down -> PMI 0.5 %/yr
+ ('mortgage-calculator.html', {'hmPrice': 400000, 'hmDown': 20, 'hmRate': 6.5, 'hmYears': 15, 'hmTax': 0, 'hmIns': 0, 'hmPmi': 0.5, 'hmHoa': 200}, {'hmPI': 2787.54, 'hmTotal': 2987.54}),   # 15 yr + HOA 200
+ ('mortgage-calculator.html', {'hmPrice': 300000, 'hmDown': 0, 'hmRate': 0, 'hmYears': 25, 'hmTax': 0, 'hmIns': 0, 'hmPmi': 0, 'hmHoa': 0}, {'hmPI': 1000, 'hmTotal': 1000}),   # 0 % rate -> L / n
  ('macro-calculator.html', {'msKcal': 2000, 'msP': 25, 'msF': 30}, {'msGP': 125, 'msGF': 67, 'msGC': 225, 'msC': 45, 'msCheck': T('Inside')}),   # standalone page 9: kcal x share / 4 or / 9
  ('macro-calculator.html', {'msKcal': 2500, 'msP': 40, 'msF': 20}, {'msGP': 250, 'msGF': 56, 'msGC': 250, 'msC': 40, 'msCheck': T('Outside')}),   # carbs 40% < AMDR 45%
  ('macro-calculator.html', {'msKcal': 2000, 'msP': 60, 'msF': 50}, {'msCheck': T('100%')}),   # protein+fat > 100 -> error text

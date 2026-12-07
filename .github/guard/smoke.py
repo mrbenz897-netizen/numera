@@ -82,7 +82,8 @@ LANG_PAGES = [('index.html', {}, None, None),
               ('currency-converter.html', {'fxAmt': 100, 'fxFrom': 'USD', 'fxTo': 'SAR'}, 'fxOut', '37500'),
               ('overtime-calculator.html', {}, 'otGross', '121000'),
               ('due-date-calculator.html', {'hdLmp': '2026-01-01'}, 'hdResult', '20261008'),
-              ('macro-calculator.html', {'msKcal': 2000, 'msP': 25, 'msF': 30}, 'msGC', '225')]   # spec step 6 (fixed SAR peg)
+              ('macro-calculator.html', {'msKcal': 2000, 'msP': 25, 'msF': 30}, 'msGC', '225'),
+              ('mortgage-calculator.html', {}, 'hmTotal', '257262')]   # spec step 6 (fixed SAR peg)
 GET = '''(ids) => Object.fromEntries(ids.map(i => [i, (document.getElementById(i)||{}).textContent]))'''
 SET = '''([id, v]) => { const e = document.getElementById(id); if(!e) return 'MISSING ' + id; e.value = v;
   e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); return 'ok'; }'''

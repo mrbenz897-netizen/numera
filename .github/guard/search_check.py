@@ -13,7 +13,7 @@ BASE = (ARGS[0] if ARGS else 'http://127.0.0.1:8111/').rstrip('/') + '/'
 # (language folder, query, href that must be in the first 3 results)  — '' = no result expected
 CASES = [
  ('', 'loan', 'loan-calculator.html#loan'),                     # normal search unchanged
- ('', 'mortage', 'mortgage-calculators.html#mtPay'),
+ ('', 'mortage', 'mortgage-calculator.html#hm'),
  ('', 'percentge', 'percentage-calculator.html#pct'),
  ('', 'compund interest', 'compound-interest-calculator.html#ci'),
  ('', 'bmi calculater', 'bmi-calculator.html#bmi'),
@@ -25,11 +25,11 @@ CASES = [
  ('ar/', 'مكافئة نهاية الخدمة', 'end-of-service-calculator.html#eos'),
  ('ar/', 'ضريبه القيمه المضافه', 'vat-calculator.html#vat'),
  ('ar/', 'نسبه مئويه', 'percentage-calculator.html#pct'),
- ('de/', 'Hypotek', 'mortgage-calculators.html#mtPay'),
+ ('de/', 'Hypotek', 'mortgage-calculator.html#hm'),
  ('fr/', 'pourcentge', 'percentage-calculator.html#pct'),
  ('es/', 'descuetno', 'discount-calculator.html#dc'),
  ('pt/', 'emprestimo', 'loan-calculator.html#loan'),
- ('ru/', 'ипотечнго', 'mortgage-calculators.html#mtPay'),
+ ('ru/', 'ипотечнго', 'mortgage-calculator.html#hm'),
  ('', 'hourly salary', 'hourly-to-salary-calculator.html#hourly'),
  ('', 'days betwen dates', 'days-between-dates-calculator.html#diff'),
  ('zh/', '折扣', 'discount-calculator.html#dc'),
@@ -63,7 +63,7 @@ async def main():
             await pg.click('#searchInput'); await pg.wait_for_timeout(200)
             hg = await pg.evaluate("() => [...document.querySelectorAll('#homeSearchResults a')].map(a => a.getAttribute('href'))")
             res.append({'case': f'{lang or "en/"} home suggested', 'ok': len(hg) == 6 and first in hg[0], 'got': hg, 'exp': first})
-            q, exp = ('mortage', 'mortgage-calculators.html') if not lang else ('زكات', 'zakat-calculator.html')
+            q, exp = ('mortage', 'mortgage-calculator.html') if not lang else ('زكات', 'zakat-calculator.html')
             await pg.fill('#searchInput', q); await pg.wait_for_timeout(200)
             hg = await pg.evaluate("() => [...document.querySelectorAll('#homeSearchResults a')].map(a => a.getAttribute('href'))")
             res.append({'case': f'{lang or "en/"} home "{q}"', 'ok': any(exp in h for h in hg[:3]), 'got': hg[:4], 'exp': exp})

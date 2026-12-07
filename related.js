@@ -29,7 +29,7 @@
   const POPULAR = [
     'accounting-calculator.html#accounting', 'compound-interest-calculator.html#ci', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi',
     'percentage-calculator.html#pct', 'age-calculator.html#age', 'scientific-calculator.html#scientific',
-    'mortgage-calculators.html#mtPay', 'loan-calculator.html#loan',
+    'mortgage-calculator.html#hm', 'loan-calculator.html#loan',
     'gold-calculator.html#value', 'profit-loss.html#margin', 'education-calculators.html#gp',
     'converters.html#conv', 'hourly-to-salary-calculator.html#hourly', 'statistics-calculators.html#stMean'
   ];
@@ -48,11 +48,11 @@
     'travel-calculators.html': ['currency-converter.html#fx'],
     'converters.html': ['currency-converter.html#fx', 'land-area-calculator.html#land-coords'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['loan-calculator.html#loan', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx'],
+    'finance-calculators.html': ['loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx'],
     'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
     'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],
-    'loan-calculator.html': ['finance-calculators.html#am', 'finance-calculators.html#apr', 'finance-calculators.html#dti', 'mortgage-calculators.html#mtPay', 'article-loan-emi-guide.html'],
+    'loan-calculator.html': ['finance-calculators.html#am', 'finance-calculators.html#apr', 'finance-calculators.html#dti', 'mortgage-calculator.html#hm', 'article-loan-emi-guide.html'],
     'profit-loss.html': ['accounting-calculator.html#accounting'],
     'gold-calculator.html': ['zakat-calculator.html#zakat'],
     'health-calculators.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'due-date-calculator.html#hd', 'macro-calculator.html#ms', 'article-calorie-guide.html'],
@@ -77,6 +77,8 @@
     'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
     'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct'],
     'calorie-calculator.html': ['bmi-calculator.html#bmi', 'macro-calculator.html#ms', 'health-calculators.html#cb', 'article-calorie-guide.html'],
+    'mortgage-calculator.html': ['mortgage-calculators.html#mtAfford', 'loan-calculator.html#loan', 'mortgage-calculators.html#mtTax', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html'],
+    'mortgage-calculators.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html'],
     'macro-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bmr', 'bmi-calculator.html#bmi', 'health-calculators.html#hw', 'article-calorie-guide.html'],
     'due-date-calculator.html': ['days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'hijri-date-converter.html#toHijri', 'article-health-metrics.html'],
     'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html'],

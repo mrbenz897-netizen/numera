@@ -638,6 +638,22 @@ function amortSchedule(calcId, p, annualRate, years){
     + '<g font-size="11" fill="#5a687e">' + ticks + '</g></svg>';
 }
 
+/* Full monthly home payment (mortgage-calculator.html): price − down payment = loan; P&I by the amortization formula,
+   + property tax (% of price / 12) + home insurance (yearly / 12) + mortgage insurance (% of loan / 12, only when down < 20 %) + HOA/service fee. */
+function hmCalc(){
+  if(!$('hmPrice')) return;
+  const price = get('hmPrice'), dp = get('hmDown'), rate = get('hmRate'), yrs = get('hmYears');
+  const loan = price * (1 - dp / 100), n = Math.round(yrs * 12), r = rate / 1200;
+  const ids = ['hmDownAmt','hmLoan','hmPI','hmTaxM','hmInsM','hmPmiM','hmTotal','hmIntTotal','hmLtv'];
+  if(!(price > 0) || dp < 0 || dp >= 100 || !(n > 0) || n > 1200 || r < 0){ ids.forEach(id => setT(id, '—')); amortSchedule('hm', 0, rate, yrs); return; }
+  const pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+  const tax = price * get('hmTax') / 100 / 12, ins = get('hmIns') / 12, pmi = dp < 20 ? loan * get('hmPmi') / 100 / 12 : 0, hoa = get('hmHoa');
+  setT('hmDownAmt', money(price - loan)); setT('hmLoan', money(loan)); setT('hmPI', money(pi));
+  setT('hmTaxM', money(tax)); setT('hmInsM', money(ins)); setT('hmPmiM', money(pmi));
+  setT('hmTotal', money(pi + tax + ins + pmi + hoa)); setT('hmIntTotal', money(pi * n - loan)); setT('hmLtv', num(100 - dp, 1) + '%');
+  amortSchedule('hm', loan, rate, yrs);
+}
+
 function mtTax(){
   if(!$('mtPropValue')) return;
   const annual = get('mtPropValue') * get('mtTaxRate')/100;
@@ -2985,7 +3001,7 @@ const CALCULATORS = ['calcFx',
   ,'stairCalc','concreteCalc','inflationCalc','salaryCompare','invGrowth','pythCalc','circleCalc','distCalc'
   ,'midCalc','ratioCalc','calBurn','unitPriceCalc','discountCalc','timeClock','roofCalc','floorCalc'
   ,'scoreNeeded','amCalc','debtPayCalc','slCalc','sinCalc','affCalc'
-  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc','msCalc'
+  ,'ppCalc','pvCalc','fvCalc','irrCalc','aprCalc','depCalc','commCalc','macroCalc','msCalc','hmCalc'
   ,'thrCalc','ormCalc','bsaCalc','matCalc','gclCalc','probCalc'
   ,'permCalc','meanCalc','tipCalc','tcardCalc','tdurCalc','ohmCalc','speedCalc','densCalc'
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
