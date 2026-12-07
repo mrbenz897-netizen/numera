@@ -427,12 +427,21 @@ function waterCalc(){
 function dueDate(){
   if(!$('hdLmp')) return;
   const d=new Date($('hdLmp').value);
-  if(isNaN(d)){ setT('hdResult', '—'); setT('hdWeeks', '—'); return; }   /* field emptied -> clear the old result */
-  d.setUTCDate(d.getUTCDate() + 280);
+  if(isNaN(d)){ setT('hdResult', '—'); setT('hdWeeks', '—'); setT('hdGa', '—'); return; }   /* field emptied -> clear the old result */
+  const lmp = d.getTime();
+  /* optional cycle length (standalone page): due date = LMP + 280 days + (cycle − 28), as in the NHS due date calculator */
+  let adj = 0;
+  if($('hdCycle')){ const c = parseInt($('hdCycle').value, 10); if(c >= 20 && c <= 45) adj = c - 28; }
+  d.setUTCDate(d.getUTCDate() + 280 + adj);
   setT('hdResult', d.toISOString().slice(0,10));
   const now=new Date();
   const weeks = Math.floor((d - now) / (7 * 86400000));
-  setT('hdWeeks', weeks >= 0 ? num(weeks,0) + ' ' + tr('unitWeeks') : tr('hdPassed'));
+  setT('hdWeeks', weeks >= 0 ? ddUnit(weeks, 0, 'w') : tr('hdPassed'));   /* plural-aware (ar 25 أسبوعًا, ru 25 недель, en 1 week) */
+  /* gestational age today (weeks + days), only for a plausible current pregnancy (0 … 300 days) */
+  if($('hdGa')){
+    const ga = Math.floor((todayUTC().getTime() - lmp) / 864e5) - adj;
+    setT('hdGa', ga >= 0 && ga <= 300 ? ddUnit(Math.floor(ga / 7), 0, 'w') + ' + ' + ddUnit(ga % 7, 0, 'd') : '—');
+  }
 }
 
 function pctCalc(){

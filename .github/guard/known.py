@@ -316,6 +316,10 @@ V += [
  ('gpa-calculator.html', {'umScale': 'sa5', 'umMark': 87}, {'umLetter': T('B+'), 'umPts': 4.5}),
  ('gpa-calculator.html', {'umScale': 'sa5', 'umMark': 96}, {'umLetter': T('A+'), 'umPts': 5}),
  ('health-calculators.html', {'hdLmp': '2026-01-01'}, {'hdResult': T('2026-10-08')}),
+ ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 28}, {'hdResult': T('2026-10-08')}),   # standalone page (spec step 2)
+ ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 35}, {'hdResult': T('2026-10-15')}),   # 35-day cycle: +7 days (NHS method)
+ ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 32}, {'hdResult': T('2026-10-12')}),
+ ('due-date-calculator.html', {'hdLmp': '2026-01-01', 'hdCycle': 60}, {'hdResult': T('2026-10-08')}),   # out of 20-45 range -> 28-day rule
  ('health-calculators.html', {'bcDrinks': 2, 'bcWeight': 75, 'bcHours': 2, 'bcSex': 'm'}, {'bcLevel': _bac, 'bcSober': _bac / 0.015}),
  ('health-calculators.html', {'macroWeight': 70}, {'macroProtein': 112, 'macroFat': 56, 'macroCarb': 210}),
  ('hijri-date-converter.html', {'hjGDate': '2026-12-04'}, {'hjGNum': T('24/6/1448')}),
