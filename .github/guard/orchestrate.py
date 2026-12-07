@@ -196,7 +196,10 @@ def roll_and_report(res, bad_sha, good, simulate=False):
 def gate():
     branch = os.environ.get('GITHUB_REF_NAME', 'main')
     sha = os.environ.get('GITHUB_SHA') or sh('git', 'rev-parse', 'HEAD')
-    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'))
+    # copy-result + reset buttons on every calculator (spec step 3): run here so the workflow file does not need to change;
+    # the local test server started by the earlier workflow step is still running.
+    btn = run_json(['python3', os.path.join(HERE, 'buttons.py'), 'http://127.0.0.1:8099/', '--langs', 'en,ar'], '/tmp/buttons.json')
+    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'), btn)
     good = last_good()
     if branch == 'staging':
         # True pre-publication gate: main (the live site) is touched only if everything passes.
@@ -237,6 +240,7 @@ def guard():
         cmds.append(run_json(['python3', os.path.join(HERE, 'smoke.py'), 'https://calcrely.com/'], '/tmp/smoke_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'known.py'), 'https://calcrely.com/'], '/tmp/known_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'keypads.py'), 'https://calcrely.com/'], '/tmp/keypads_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'buttons.py'), 'https://calcrely.com/', '--langs', 'en,ar'], '/tmp/buttons_live.json'))
     res = merged(*cmds)
     if simulate:
         res['fails'].append({'severity': 'critical', 'code': 'simulated',
