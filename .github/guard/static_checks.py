@@ -127,6 +127,41 @@ for dp, dn, fn in os.walk(SITE):
                 if pat.search(fh.read()):
                     check(False, 'critical', 'secret', f'possible credential in {os.path.relpath(p, SITE)}')
 
+# 8) Broken HTML structure (added 2026-12-07 after the ar finance '</b:' bug slipped through):
+#    every page body (scripts/styles removed) must have balanced tags, and no translation
+#    string in i18n-*.js may contain a malformed tag like '</b:'.
+import html.parser
+_VOID = {'area','base','br','col','embed','hr','img','input','link','meta','source','track','wbr',
+         'path','circle','rect','line','polyline','polygon','ellipse','use','stop'}
+class _Tags(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True); self.st = []; self.err = []
+    def handle_starttag(self, t, a):
+        if t not in _VOID: self.st.append((t, self.getpos()[0]))
+    def handle_endtag(self, t):
+        if t in _VOID: return
+        if self.st and self.st[-1][0] == t: self.st.pop(); return
+        if t in [x[0] for x in self.st]:
+            while self.st[-1][0] != t:
+                self.err.append(f'unclosed <{self.st[-1][0]}> line {self.st[-1][1]}'); self.st.pop()
+            self.st.pop()
+        else:
+            self.err.append(f'stray </{t}> line {self.getpos()[0]}')
+bad_html = []
+for p in pages:
+    s = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', '', read(p))
+    tp = _Tags(); tp.feed(s); tp.close()
+    e = tp.err + [f'unclosed <{t}> line {l}' for t, l in tp.st]
+    if re.search(r'</[a-z]+[^a-z0-9>\s]', s): e.append('malformed closing tag')
+    if e: bad_html.append(f'{os.path.relpath(p, SITE)}: ' + ', '.join(e[:3]))
+check(not bad_html, 'high', 'html_structure', f'{len(bad_html)} pages with broken HTML, e.g. ' + '; '.join(bad_html[:5]))
+bad_i18n = []
+for js in sorted(glob.glob(os.path.join(SITE, 'i18n-*.js'))):
+    for k, v in re.findall(r'(\w+):"((?:[^"\\]|\\.)*)"', read(js)):
+        if re.search(r'</[a-z]+[^a-z0-9>\s]|<[a-z]+[^a-z0-9>\s/="\']', v):
+            bad_i18n.append(f'{os.path.basename(js)} {k}')
+check(not bad_i18n, 'high', 'i18n_html', f'{len(bad_i18n)} translation strings with malformed HTML, e.g. ' + ', '.join(bad_i18n[:5]))
+
 print(f'STATIC: {passed} passed, {len(fails)} failed')
 if OUT:
     with open(OUT, 'w', encoding='utf-8') as f:
