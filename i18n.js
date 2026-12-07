@@ -203,3 +203,55 @@ if(document.readyState === 'loading'){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* Dark mode (spec step 5, 7 Dec 2026).
+   First paint: the inline <script id="themeInit"> in <head> sets html[data-theme] before the page is drawn (no white flash).
+   Default = the device setting (prefers-color-scheme). The visitor's own choice is saved ONLY after pressing the button,
+   in localStorage 'calcrely-theme' ('dark'|'light') — a display preference, no personal data (listed in privacy.html).
+   Embedded calculators (?embed=) always stay light and show no button. */
+(function () {
+  var KEY = 'calcrely-theme', root = document.documentElement;
+  var L = { ar: 'الوضع الليلي', en: 'Dark mode', de: 'Dunkelmodus', fr: 'Mode sombre', es: 'Modo oscuro', pt: 'Modo escuro', zh: '深色模式', ru: 'Тёмная тема' };
+  var MOON = '<svg class="ti-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+  var SUN = '<svg class="ti-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+  var isEmbed = /[?&]embed=/.test(location.search);
+  function saved() { try { var v = localStorage.getItem(KEY); return v === 'dark' || v === 'light' ? v : null; } catch (e) { return null; } }
+  function current() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function sync() {
+    var on = String(current() === 'dark');
+    var b = document.querySelectorAll('.theme-btn,.theme-item');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', on);
+  }
+  function set(t, remember) {
+    root.setAttribute('data-theme', t); sync();
+    if (remember) { try { localStorage.setItem(KEY, t); } catch (e) {} }
+  }
+  if (isEmbed) { root.setAttribute('data-theme', 'light'); return; }
+  if (!root.getAttribute('data-theme')) set(saved() || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), false);
+  /* follow the device setting live, unless the visitor chose a theme */
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) { if (!saved()) set(e.matches ? 'dark' : 'light', false); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  function make(cls, withText, lang) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls;
+    var label = L[lang] || L.en;
+    b.setAttribute('aria-pressed', String(current() === 'dark'));
+    if (withText) b.innerHTML = MOON + SUN + '<span class="theme-text">' + label + '</span><span class="theme-switch" aria-hidden="true"></span>';
+    else { b.innerHTML = MOON + SUN; b.setAttribute('aria-label', label); b.title = label; }
+    b.addEventListener('click', function () { set(current() === 'dark' ? 'light' : 'dark', true); });
+    return b;
+  }
+  function run() {
+    var lang = (root.lang || 'en').slice(0, 2).toLowerCase();
+    if (document.querySelector('.theme-btn')) return;
+    var nav = document.querySelector('header .nav'), acts = document.querySelector('.site-header .header-actions');
+    var bar = nav || acts; if (!bar) return;
+    var lw = bar.querySelector('.lang-wrap');
+    bar.insertBefore(make('theme-btn', false, lang), lw || null);          /* header icon (wide screens) */
+    var menu = document.getElementById('siteNav') || document.getElementById('primaryNav');
+    if (menu) menu.appendChild(make('theme-item', true, lang));            /* row inside the phone menu */
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

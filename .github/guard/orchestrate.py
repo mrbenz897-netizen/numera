@@ -200,7 +200,8 @@ def gate():
     # the local test server started by the earlier workflow step is still running.
     btn = run_json(['python3', os.path.join(HERE, 'buttons.py'), 'http://127.0.0.1:8099/', '--langs', 'en,ar'], '/tmp/buttons.json')
     srch = run_json(['python3', os.path.join(HERE, 'search_check.py'), 'http://127.0.0.1:8099/'], '/tmp/search.json')   # spec step 4
-    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'), btn, srch)
+    thm = run_json(['python3', os.path.join(HERE, 'theme_check.py'), 'http://127.0.0.1:8099/'], '/tmp/theme.json')     # spec step 5
+    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'), btn, srch, thm)
     good = last_good()
     if branch == 'staging':
         # True pre-publication gate: main (the live site) is touched only if everything passes.
@@ -243,6 +244,7 @@ def guard():
         cmds.append(run_json(['python3', os.path.join(HERE, 'keypads.py'), 'https://calcrely.com/'], '/tmp/keypads_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'buttons.py'), 'https://calcrely.com/', '--langs', 'en,ar'], '/tmp/buttons_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'search_check.py'), 'https://calcrely.com/'], '/tmp/search_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'theme_check.py'), 'https://calcrely.com/'], '/tmp/theme_live.json'))
     res = merged(*cmds)
     if simulate:
         res['fails'].append({'severity': 'critical', 'code': 'simulated',
