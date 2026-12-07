@@ -58,10 +58,10 @@
     'article-bmi-healthy-weight-guide.html': ['bmi-calculator.html#bmi', 'calorie-calculator.html#calories', 'article-calorie-guide.html'],
     'article-calorie-guide.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi'],
     'article-percentage-discount-guide.html': ['discount-calculator.html#dc', 'percentage-calculator.html#pct'],
-    'article-date-age-calculation-guide.html': ['age-calculator.html#age'],
+    'article-date-age-calculation-guide.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age'],
     'math-calculators.html': ['percentage-calculator.html#pct', 'scientific-calculator.html#scientific'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific'],
-    'date-calculators.html': ['age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
+    'date-calculators.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
     'labor-calculators.html': ['end-of-service-calculator.html#eos'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
@@ -72,14 +72,15 @@
     'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
     'zakat-al-fitr-calculator.html': ['ramadan-countdown.html#ramadan', 'zakat-calculator.html#zakat', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan-dates'],
     'ramadan-countdown.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'zakat-al-fitr-calculator.html#fidya', 'hijri-date-converter.html#toHijri', 'zakat-calculator.html#zakat'],
-    'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'date-calculators.html#diff'],
-    'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'date-calculators.html#diff', 'zakat-calculator.html#zakat'],
+    'end-of-service-calculator.html': ['labor-calculators.html#paycheck', 'labor-calculators.html#hourly', 'days-between-dates-calculator.html#diff'],
+    'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
     'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct'],
     'calorie-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#macro', 'health-calculators.html#cb', 'article-calorie-guide.html'],
     'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html'],
     'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
-    'age-calculator.html': ['date-calculators.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html']
+    'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html'],
+    'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -256,6 +256,8 @@ V = [
  ('cut-fill-calculator.html', {'cpL': 12, 'cpW': 10, 'cpD': 3, 'cpS': 0.5, 'cpSwell': 25, 'cpTruck': 10}, {'cpVol': A(pit_vol, 0.6), 'cpLoose': A(pit_vol * 1.25, 0.8), 'cpTrucks': math.ceil(pit_vol * 1.25 / 10)}),
  # ---------------- dates / education / religious
  ('date-calculators.html', {'diffFrom': '2026-01-01', 'diffTo': '2026-12-31'}, {'diffDays': 364}),
+ ('days-between-dates-calculator.html', {'diffFrom': '2026-01-01', 'diffTo': '2026-12-31'}, {'diffDays': 364, 'diffWeeks': 52}),   # standalone page (spec step 2)
+ ('days-between-dates-calculator.html', {'diffFrom': '2028-02-01', 'diffTo': '2028-03-01'}, {'diffDays': 29, 'diffWeeks': 29 / 7}),   # leap February
  ('date-calculators.html', {'addDate': '2026-11-26', 'addDays': 30}, {'addResult': T('26')}),
  ('age-calculator.html', {'agBirth': '1990-05-15', 'agTo': '2026-12-04'}, {'agYmd': T('36')}),
  ('education-calculators.html', {'gpaGrade1': 'A', 'gpaGrade2': 'B', 'gpaGrade3': 'A'}, {'gpaResult': 11 / 3}),
