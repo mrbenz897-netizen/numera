@@ -137,6 +137,10 @@ V = [
  ('labor-calculators.html', {'hrHourly': 25, 'hrHours': 40, 'hrWeeks': 52}, {'hrAnnual': 52000, 'hrMonthly': 52000 / 12}),
  ('hourly-to-salary-calculator.html', {'hrHourly': 25, 'hrHours': 40, 'hrWeeks': 52}, {'hrAnnual': 52000, 'hrMonthly': 52000 / 12}),   # standalone page (spec step 2)
  ('hourly-to-salary-calculator.html', {'hrHourly': 25, 'hrHours': 20, 'hrWeeks': 48}, {'hrAnnual': 24000, 'hrMonthly': 2000}),
+ ('currency-converter.html', {'fxAmt': 100, 'fxFrom': 'USD', 'fxTo': 'SAR'}, {'fxOut': 375}),        # spec step 6: fixed (pegged) rates only — ECB rates change daily
+ ('currency-converter.html', {'fxAmt': 1000, 'fxFrom': 'SAR', 'fxTo': 'AED'}, {'fxOut': 1000 * 3.6725 / 3.75}),
+ ('currency-converter.html', {'fxAmt': 1, 'fxFrom': 'OMR', 'fxTo': 'USD'}, {'fxOut': 2.6008}),
+ ('currency-converter.html', {'fxAmt': 500, 'fxFrom': 'AED', 'fxTo': 'QAR'}, {'fxOut': 500 * 3.64 / 3.6725}),
  ('labor-calculators.html', {'otHourly': 22, 'otRegHours': 40, 'otOtHours': 10, 'otMultiplier': 1.5}, {'otRegPay': 880, 'otPay': 330, 'otGross': 1210}),
  ('labor-calculators.html', {'pcSalary': 75000, 'pcPeriods': '26', 'pcDeduction': 25}, {'pcGross': 75000 / 26, 'pcNet': 75000 / 26 * 0.75, 'pcYearlyNet': 56250}),
  ('labor-calculators.html', {'crTarget': 120000, 'crDays': 220, 'crExpenses': 20}, {'crDaily': 144000 / 220, 'crHourly': 144000 / 220 / 8, 'crMonthly': 12000}),

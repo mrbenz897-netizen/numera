@@ -73,7 +73,8 @@ V += [
 LANG_PAGES = [('index.html', {}, None, None),
               ('zakat-calculator.html', {'zkGoldPrice': 120.43, 'zkSilverPrice': 1.6}, 'zkDue', '58172'),
               ('vat-calculator.html', {'vtMode': 'add', 'vtAmount': 1000, 'vtRate': 15}, 'vtGross', '115000'),
-              ('end-of-service-calculator.html', {}, 'eosDue', '4500000')]
+              ('end-of-service-calculator.html', {}, 'eosDue', '4500000'),
+              ('currency-converter.html', {'fxAmt': 100, 'fxFrom': 'USD', 'fxTo': 'SAR'}, 'fxOut', '37500')]   # spec step 6 (fixed SAR peg)
 GET = '''(ids) => Object.fromEntries(ids.map(i => [i, (document.getElementById(i)||{}).textContent]))'''
 SET = '''([id, v]) => { const e = document.getElementById(id); if(!e) return 'MISSING ' + id; e.value = v;
   e.dispatchEvent(new Event('input', {bubbles:true})); e.dispatchEvent(new Event('change', {bubbles:true})); return 'ok'; }'''

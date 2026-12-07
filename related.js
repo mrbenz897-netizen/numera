@@ -45,9 +45,10 @@
     'concrete-mix-calculator.html': ['rebar-weight-calculator.html#rebar', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'construction-calculators.html#volume'],
     'plaster-tile-calculator.html': ['brick-calculator.html#bricks', 'concrete-mix-calculator.html#concrete-mix', 'construction-calculators.html#paint', 'construction-calculators.html#area'],
     'article-construction-guide.html': ['land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar'],
-    'converters.html': ['land-area-calculator.html#land-coords'],
+    'travel-calculators.html': ['currency-converter.html#fx'],
+    'converters.html': ['currency-converter.html#fx', 'land-area-calculator.html#land-coords'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['loan-calculator.html#loan', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting'],
+    'finance-calculators.html': ['loan-calculator.html#loan', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx'],
     'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
     'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],
@@ -80,6 +81,7 @@
     'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html'],
+    'currency-converter.html': ['vat-calculator.html#vat', 'discount-calculator.html#dc', 'loan-calculator.html#loan', 'converters.html#conv'],
     'hourly-to-salary-calculator.html': ['labor-calculators.html#overtime', 'labor-calculators.html#paycheck', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
     'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html']
   };

@@ -162,6 +162,23 @@ for js in sorted(glob.glob(os.path.join(SITE, 'i18n-*.js'))):
             bad_i18n.append(f'{os.path.basename(js)} {k}')
 check(not bad_i18n, 'high', 'i18n_html', f'{len(bad_i18n)} translation strings with malformed HTML, e.g. ' + ', '.join(bad_i18n[:5]))
 
+# 9) Currency converter (spec step 6): ExchangeRate-API attribution + disclaimer on every language page,
+#    never offered as a widget (their terms forbid redistribution), valid local ECB snapshot.
+fxp = [os.path.join(SITE, 'currency-converter.html')] + [os.path.join(SITE, l, 'currency-converter.html') for l in LANGS]
+for p in fxp:
+    if not os.path.isfile(p):
+        check(False, 'high', 'fx_page', f'{os.path.relpath(p, SITE)} missing'); continue
+    t = read(p)
+    check(t.count('<a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>') >= 2, 'high', 'fx_attribution', f'{os.path.relpath(p, SITE)}: ExchangeRate-API attribution link missing')
+    check('class="ymyl"' in t and 'id="fxMore"' in t and 'ecb.europa.eu' in t, 'high', 'fx_disclaimer', f'{os.path.relpath(p, SITE)}: disclaimer / ECB source / More button missing')
+w = read(os.path.join(SITE, 'widgets.html')) if os.path.isfile(os.path.join(SITE, 'widgets.html')) else ''
+check('embed=fx' not in w and 'currency-converter' not in w, 'high', 'fx_widget', 'currency converter must not be offered as a widget')
+try:
+    fxj = json.load(open(os.path.join(SITE, 'fx-rates.json')))
+    check(fxj['rates']['USD'] > 0 and len(fxj['rates']) >= 25 and re.match(r'\d{4}-\d\d-\d\d$', fxj['date']), 'high', 'fx_rates', 'fx-rates.json invalid')
+except Exception as e:
+    check(False, 'high', 'fx_rates', f'fx-rates.json unreadable: {e}')
+
 print(f'STATIC: {passed} passed, {len(fails)} failed')
 if OUT:
     with open(OUT, 'w', encoding='utf-8') as f:

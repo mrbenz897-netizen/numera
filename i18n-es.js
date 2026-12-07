@@ -2844,5 +2844,19 @@ libTitle19:"Guía de la calculadora de GPA — Cómo calcular tu media de califi
 libDesc19:"Tu media de calificaciones (GPA) es una de las cifras más importantes en la carrera académica de un estudiante. Resume tu rendimiento general en todos tus…",
 libTitle20:"Guía de área de tejado y costes de pavimento — Cálculos de construcción",
 libDesc20:"Ya sea que estés planeando una renovación, construyendo una casa nueva o simplemente estimando costes de un proyecto, los cálculos de construcción precisos…",
-libIndexKicker:"EL ÍNDICE"
+libIndexKicker:"EL ÍNDICE",
+fxPageTitle:"Conversor de divisas",
+fxTitle:"Conversor de divisas",
+fxDesc:"Convierte un importe entre divisas con tipos de referencia diarios.",
+fxAmt:"Importe",
+fxFrom:"De",
+fxTo:"A",
+fxSwap:"Intercambiar divisas",
+fxRes:"Importe convertido",
+fxRate:"Tipo de cambio",
+fxInv:"Tipo inverso",
+fxMore:"Más monedas",
+fxMoreHelp:"Añade unas 130 monedas más, como EGP, KWD y MAD. Solo cuando lo pulsas, tu navegador las carga desde ExchangeRate-API.",
+howFx:"Cada moneda se pasa a dólares estadounidenses y luego a la moneda de destino: resultado = importe × (destino por USD ÷ origen por USD). Ejemplo: 100 USD = 375 SAR, porque el riyal está fijado en 3,75 por dólar.",
+privFx:"El conversor de divisas usa tipos de cambio que Calcrely copia del Banco Central Europeo en su propio sitio, así que abrirlo no contacta con ningún otro servicio. Solo si pulsas «Más monedas», tu navegador pide tipos adicionales a open.er-api.com (ExchangeRate-API, gestionado por AYR Tech, Sudáfrica). Como cualquier petición web, esto comparte tu dirección IP y datos del navegador con ese servicio; los importes que escribes nunca se envían."
 };

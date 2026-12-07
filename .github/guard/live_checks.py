@@ -80,6 +80,19 @@ if os.path.isfile(os.path.join(tmp, 'calculators.js')):
 st, body = get(BASE + 'robots.txt')
 check(st == 200 and not re.search(rb'(?im)^\s*Disallow:\s*/\s*$', body), 'critical', 'robots', f'robots.txt HTTP {st} or blocks the whole site')
 
+# 3b) Currency converter rates file (spec step 6): must be valid; stale ECB rates are a heads-up only (never a rollback)
+st, body = get(BASE + 'fx-rates.json')
+try:
+    fx = json.loads(body) if st == 200 else None
+    fx_ok = bool(fx and fx['rates']['USD'] > 0 and len(fx['rates']) >= 25)
+except Exception:
+    fx, fx_ok = None, False
+check(fx_ok, 'high', 'fx_rates', f'fx-rates.json: HTTP {st} or invalid')
+if fx_ok:
+    age = (dt.date.today() - dt.date.fromisoformat(fx['date'])).days
+    if age > 6:
+        warnings.append({'severity': 'medium', 'code': 'fx_stale', 'message': f'Currency converter: ECB rates are {age} days old ({fx["date"]}); the daily rates workflow may have stopped.'})
+
 if MODE == 'daily':
     # 4) Every sitemap URL
     st, body = get(BASE + 'sitemap.xml')
