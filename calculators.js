@@ -3230,11 +3230,9 @@ function crBar(calc){
     + (calc.id === 'fx' ? '' : '<button type="button" data-cr="embed">' + CR_ICON.code + '<span>' + crT('embed') + '</span></button>')   /* no widget: ExchangeRate-API terms forbid redistribution */
     + '<button type="button" data-cr="print">' + CR_ICON.print + '<span>' + crT('print') + '</span></button>'
     + (rows ? '<button type="button" data-cr="reset">' + CR_ICON.reset + '<span>' + crT('reset') + '</span></button>' : '')
-    + '<div class="cr-pop" hidden><a data-cr="tg" target="_blank" rel="nofollow noopener">Telegram</a><a data-cr="li" target="_blank" rel="nofollow noopener">LinkedIn</a>'
-    + '<a data-cr="fb" target="_blank" rel="nofollow noopener">Facebook</a><a data-cr="x" target="_blank" rel="nofollow noopener">X</a><a data-cr="mail">' + crT('email') + '</a>'
+    + '<div class="cr-pop" hidden><a data-cr="tg" target="_blank" rel="noopener">Telegram</a><a data-cr="li" target="_blank" rel="noopener">LinkedIn</a>'
+    + '<a data-cr="fb" target="_blank" rel="noopener">Facebook</a><a data-cr="x" target="_blank" rel="noopener">X</a><a data-cr="mail">' + crT('email') + '</a>'
     + '<small>' + crT('priv') + '</small></div>';
-  const sm = crShareMap(calc, crTitle(calc)), base = crPageUrl() + '#' + calc.id;
-  bar.querySelectorAll('.cr-pop a[data-cr]').forEach(x => { if(sm[x.dataset.cr]) x.href = sm[x.dataset.cr](base); });
   const how = calc.querySelector(':scope > .how');
   if(how) calc.insertBefore(bar, how); else calc.appendChild(bar);
 }
@@ -3324,16 +3322,6 @@ function crReset(calc){
   crToast(calc, crT('rdone'));
 }
 function crOpen(url){ window.open(url, '_blank', 'noopener'); }
-/* share targets; also used to give the pop-up links a real href (crawlable, Lighthouse) — clicks are still handled in crHandle */
-function crShareMap(calc, msg){
-  return {
-    tg: u => 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(msg),
-    li: u => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u),
-    fb: u => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '&hashtag=' + encodeURIComponent('#Calcrely'),
-    x: u => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(u) + '&hashtags=Calcrely',
-    mail: u => 'mailto:?subject=' + encodeURIComponent(crTitle(calc) + ' — Calcrely') + '&body=' + encodeURIComponent(msg + '\n' + u)
-  };
-}
 function crHandle(btn){
   const bar = btn.closest('.cr-share'), calc = document.getElementById(bar.dataset.crfor); if(!calc) return;
   const k = btn.dataset.cr, msg = crMessage(calc), pop = bar.querySelector('.cr-pop');
@@ -3349,7 +3337,13 @@ function crHandle(btn){
   if(k === 'cres'){ crCopy(crResultText(calc), calc, crT('rcopied')); crTrack('copy_result', calc); return; }
   if(k === 'reset'){ crReset(calc); crTrack('reset', calc); return; }
   if(k === 'print'){ crPrint(calc); crTrack('print', calc); return; }
-  const map = crShareMap(calc, msg);
+  const map = {
+    tg: u => 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(msg),
+    li: u => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u),
+    fb: u => 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u) + '&hashtag=' + encodeURIComponent('#Calcrely'),
+    x: u => 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(msg) + '&url=' + encodeURIComponent(u) + '&hashtags=Calcrely',
+    mail: u => 'mailto:?subject=' + encodeURIComponent(crTitle(calc) + ' — Calcrely') + '&body=' + encodeURIComponent(msg + '\n' + u)
+  };
   if(map[k]){ const u = map[k](crShareUrl(calc, {tg: 'telegram', li: 'linkedin', fb: 'facebook', x: 'x', mail: 'email'}[k])); if(k === 'mail') location.href = u; else crOpen(u); crTrack('share_' + k, calc); pop.hidden = true; }
 }
 function crRestore(){
