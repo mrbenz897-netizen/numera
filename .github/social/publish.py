@@ -134,7 +134,7 @@ def video_file(it, cache={}):
     return cache[it['video']]
 
 
-def p_youtube(it, tk):
+def yt_auth(it, tk):
     L = it['lang'].upper()
     cid, sec = need('YT_CLIENT_ID', 'YT_CLIENT_SECRET')
     rt = tk.get(f'YT_REFRESH_{L}')
@@ -142,6 +142,24 @@ def p_youtube(it, tk):
         raise Skip(f'missing YT_REFRESH_{L}')
     _, tok, _ = http('POST', 'https://oauth2.googleapis.com/token',
                      {'client_id': cid, 'client_secret': sec, 'refresh_token': rt, 'grant_type': 'refresh_token'})
+    return {'Authorization': 'Bearer ' + tok['access_token']}
+
+
+def yt_thumb(it, vid, auth):
+    """Custom thumbnail. Needs a phone-verified channel; returns True/False and never raises."""
+    try:
+        img = urllib.request.urlopen(it['youtube_thumbnail'], timeout=120).read()
+        ctype = 'image/png' if it['youtube_thumbnail'].lower().endswith('.png') else 'image/jpeg'
+        http('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media',
+             raw=img, headers={**auth, 'Content-Type': ctype})
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f'WARNING thumbnail not set for {vid} (will retry next runs, max 3): {str(e)[:300]}')
+        return False
+
+
+def p_youtube(it, tk):
+    auth = yt_auth(it, tk)
     title, desc = text_for('youtube', it)
     path = video_file(it)
     size = os.path.getsize(path)
@@ -150,21 +168,14 @@ def p_youtube(it, tk):
                         'tags': it.get('youtube_tags') or [h.lstrip('#') for h in it.get('hashtags', [])]},
             'status': {'privacyStatus': it.get('youtube_privacy', 'public'), 'selfDeclaredMadeForKids': False,
                        'containsSyntheticMedia': bool(it.get('ai', True))}}
-    auth = {'Authorization': 'Bearer ' + tok['access_token']}
     _, _, h = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', meta,
                    {**auth, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})
     loc = h.get('Location') or h.get('location')
     with open(path, 'rb') as f:
         _, res, _ = http('PUT', loc, raw=f.read(), headers={**auth, 'Content-Type': 'video/mp4'}, timeout=900)
     vid = res['id']
-    if it.get('youtube_thumbnail'):  # custom thumbnail (long videos); a failure here never re-uploads the video
-        try:
-            img = urllib.request.urlopen(it['youtube_thumbnail'], timeout=120).read()
-            ctype = 'image/png' if it['youtube_thumbnail'].lower().endswith('.png') else 'image/jpeg'
-            http('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media',
-                 raw=img, headers={**auth, 'Content-Type': ctype})
-        except Exception as e:  # noqa: BLE001
-            print(f'WARNING thumbnail not set for {vid} (set it by hand in YouTube Studio): {str(e)[:300]}')
+    if it.get('youtube_thumbnail'):  # a thumbnail failure never re-uploads the video; it is retried on later runs
+        it['_thumb_ok'] = yt_thumb(it, vid, auth)
     return ('https://www.youtube.com/watch?v=' if it.get('youtube_long') else 'https://youtube.com/shorts/') + vid
 
 
@@ -310,6 +321,19 @@ def main():
         st = state.setdefault(it['id'], {})
         for p in it['platforms']:
             s = st.get(p, {})
+            if (p == 'youtube' and s.get('ok') and it.get('youtube_thumbnail') and not s.get('thumb')
+                    and s.get('thumb_tries', 0) < MAX_TRIES and not a.dry_run):
+                vid = s['ref'].rstrip('/').split('=')[-1].split('/')[-1]
+                try:
+                    ok = yt_thumb(it, vid, yt_auth(it, tk))
+                except Exception as e:  # noqa: BLE001
+                    print('thumbnail retry failed:', str(e)[:300]); ok = False
+                s['thumb'] = ok
+                if not ok:
+                    s['thumb_tries'] = s.get('thumb_tries', 0) + 1
+                summary.append(f'THUMBNAIL {it["id"]} -> {"set" if ok else "not set (try %d/%d)" % (s["thumb_tries"], MAX_TRIES)}')
+                changed = True
+                continue
             if s.get('ok') or s.get('tries', 0) >= MAX_TRIES:
                 continue
             if a.dry_run:
@@ -318,6 +342,9 @@ def main():
             try:
                 ref = PLAT[p](it, tk)
                 st[p] = {'ok': True, 'ref': ref, 'at': now.isoformat()}
+                if p == 'youtube' and it.get('youtube_thumbnail'):
+                    st[p]['thumb'] = bool(it.get('_thumb_ok'))
+                    st[p]['thumb_tries'] = 0 if it.get('_thumb_ok') else 1
                 summary.append(f'POSTED {it["id"]} -> {p}: {ref}')
             except Skip as e:
                 summary.append(f'skip {it["id"]} -> {p} ({e})')
