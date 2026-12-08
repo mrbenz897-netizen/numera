@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Social publish guard — posts queued videos to our own accounts (official APIs only).
+
+Queue:  .github/social/queue.json  (list of items, see README.md)
+State:  orphan branch `social-state` -> posted.json (+ tokens.enc, refreshed tokens, encrypted)
+Rules:
+  * a platform whose secrets are missing is SKIPPED (never an error) -> platforms switch on one by one
+  * an item is posted only between its time (`at`, Saudi time) and 48 h later (no surprise late posts)
+  * every platform gets max 3 attempts (one per run); after the 3rd failure the run fails -> GitHub e-mails the owner
+  * TikTok = upload to the TikTok inbox (owner finishes in the app); Snapchat/WhatsApp = reminder issue (no public API)
+Stdlib only. `--dry-run` prints the plan and calls nothing.
+"""
+import argparse, base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+
+KSA = timezone(timedelta(hours=3))
+GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
+THREADS = 'https://graph.threads.net/v1.0'
+WINDOW_H = 48
+MAX_TRIES = 3
+ACCOUNTS = {  # platform -> languages we have accounts for
+    'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
+    'threads': ['ar', 'de'], 'tiktok': ['ar', 'de'], 'snapchat': ['ar'], 'whatsapp': ['ar']}
+BIO = {'ar': '🔗 الرابط في البايو', 'de': '🔗 Link in der Bio', 'en': '🔗 Link in bio'}
+E = os.environ.get
+
+
+class Skip(Exception):
+    """Missing credentials: not an error."""
+
+
+# ---------------------------------------------------------------- HTTP
+def http(method, url, data=None, headers=None, raw=None, timeout=300):
+    headers = dict(headers or {})
+    body = None
+    if raw is not None:
+        body = raw
+    elif data is not None:
+        if headers.get('Content-Type') == 'application/json':
+            body = json.dumps(data).encode()
+        else:
+            body = urllib.parse.urlencode(data).encode()
+            headers.setdefault('Content-Type', 'application/x-www-form-urlencoded')
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            txt = r.read().decode('utf-8', 'replace')
+            return r.status, (json.loads(txt) if txt.strip().startswith(('{', '[')) else txt), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        txt = e.read().decode('utf-8', 'replace')[:600]
+        raise RuntimeError(f'HTTP {e.code} {method} {url.split("?")[0]}: {txt}')
+
+
+def need(*names):
+    vals = [E(n) for n in names]
+    if not all(vals):
+        raise Skip('missing ' + ', '.join(n for n, v in zip(names, vals) if not v))
+    return vals
+
+
+def poll(fn, ok, bad=('ERROR', 'EXPIRED'), tries=40, wait=15):
+    for _ in range(tries):
+        s = fn()
+        if s in ok:
+            return s
+        if s in bad:
+            raise RuntimeError(f'media processing failed: {s}')
+        time.sleep(wait)
+    raise RuntimeError('media processing timed out')
+
+
+# ---------------------------------------------------------------- token store (refreshed tokens, encrypted with SOCIAL_STATE_KEY)
+class Tokens:
+    def __init__(self, path):
+        self.path, self.data, self.dirty = path, {}, False
+        key = E('SOCIAL_STATE_KEY')
+        if key and path and os.path.exists(path) and os.path.getsize(path) > 0:
+            out = subprocess.run(['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-a', '-A', '-in', path, '-pass', 'env:SOCIAL_STATE_KEY'],
+                                 capture_output=True, text=True)
+            if out.returncode == 0:
+                self.data = json.loads(out.stdout)
+            else:
+                print('token store could not be decrypted - using secrets only')
+
+    def get(self, name):
+        return self.data.get(name, {}).get('v') or E(name)
+
+    def put(self, name, value):
+        self.data[name] = {'v': value, 'at': datetime.now(timezone.utc).isoformat()}
+        self.dirty = True
+
+    def age_days(self, name):
+        at = self.data.get(name, {}).get('at')
+        return 999 if not at else (datetime.now(timezone.utc) - datetime.fromisoformat(at)).days
+
+    def save(self):
+        if not (self.dirty and E('SOCIAL_STATE_KEY') and self.path):
+            return False
+        subprocess.run(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-a', '-A', '-out', self.path, '-pass', 'env:SOCIAL_STATE_KEY'],
+                       input=json.dumps(self.data), text=True, check=True)
+        return True
+
+
+# ---------------------------------------------------------------- text per platform
+def tags(it, n=5):
+    return ' '.join(it.get('hashtags', [])[:n])
+
+
+def text_for(p, it):
+    cap, link, lang = it.get('caption', '').strip(), it.get('link', ''), it['lang']
+    if p == 'youtube':
+        title = it.get('youtube_title') or it['title']
+        if '#shorts' not in title.lower() and len(title) + 8 <= 100:
+            title += ' #Shorts'
+        desc = it.get('youtube_description') or '\n\n'.join(x for x in [cap, link and '👉 ' + link, tags(it)] if x)
+        return title[:100], desc[:4900]
+    if p == 'facebook':
+        return '\n\n'.join(x for x in [cap, link and '👈 ' + link, tags(it)] if x)
+    if p == 'instagram':
+        return '\n\n'.join(x for x in [cap, BIO.get(lang, BIO['en']), tags(it)] if x)[:2200]
+    if p == 'threads':
+        t = '\n\n'.join(x for x in [cap, link] if x)
+        return t if len(t) <= 500 else cap[:500 - len(link) - 3].rstrip() + '…\n\n' + link
+    return '\n\n'.join(x for x in [it.get('title', ''), cap, link, tags(it)] if x)
+
+
+# ---------------------------------------------------------------- platforms
+def video_file(it, cache={}):
+    if it['video'] not in cache:
+        path = '/tmp/social-' + hashlib.sha1(it['video'].encode()).hexdigest()[:10] + '.mp4'
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(it['video'], path)
+        cache[it['video']] = path
+    return cache[it['video']]
+
+
+def p_youtube(it, tk):
+    L = it['lang'].upper()
+    cid, sec = need('YT_CLIENT_ID', 'YT_CLIENT_SECRET')
+    rt = tk.get(f'YT_REFRESH_{L}')
+    if not rt:
+        raise Skip(f'missing YT_REFRESH_{L}')
+    _, tok, _ = http('POST', 'https://oauth2.googleapis.com/token',
+                     {'client_id': cid, 'client_secret': sec, 'refresh_token': rt, 'grant_type': 'refresh_token'})
+    title, desc = text_for('youtube', it)
+    path = video_file(it)
+    size = os.path.getsize(path)
+    meta = {'snippet': {'title': title, 'description': desc, 'categoryId': '27', 'defaultLanguage': it['lang'],
+                        'defaultAudioLanguage': it['lang'], 'tags': [h.lstrip('#') for h in it.get('hashtags', [])]},
+            'status': {'privacyStatus': it.get('youtube_privacy', 'public'), 'selfDeclaredMadeForKids': False,
+                       'containsSyntheticMedia': bool(it.get('ai', True))}}
+    auth = {'Authorization': 'Bearer ' + tok['access_token']}
+    _, _, h = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', meta,
+                   {**auth, 'Content-Type': 'application/json', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})
+    loc = h.get('Location') or h.get('location')
+    with open(path, 'rb') as f:
+        _, res, _ = http('PUT', loc, raw=f.read(), headers={**auth, 'Content-Type': 'video/mp4'}, timeout=900)
+    return 'https://youtube.com/shorts/' + res['id']
+
+
+def p_facebook(it, tk):
+    L = it['lang'].upper()
+    pid, tok = need(f'FB_PAGE_ID_{L}', f'FB_PAGE_TOKEN_{L}')
+    _, st, _ = http('POST', f'{GRAPH}/{pid}/video_reels', {'upload_phase': 'start', 'access_token': tok})
+    vid = st['video_id']
+    http('POST', f'https://rupload.facebook.com/video-upload/{GRAPH.rsplit("/", 1)[1]}/{vid}', raw=b'',
+         headers={'Authorization': 'OAuth ' + tok, 'file_url': it['video']})
+    http('POST', f'{GRAPH}/{pid}/video_reels', {'upload_phase': 'finish', 'video_id': vid, 'video_state': 'PUBLISHED',
+                                                'description': text_for('facebook', it), 'access_token': tok})
+    return f'https://www.facebook.com/reel/{vid}'
+
+
+def p_instagram(it, tk):
+    L = it['lang'].upper()
+    (ig,) = need(f'IG_USER_ID_{L}')
+    tok = E(f'IG_TOKEN_{L}') or E(f'FB_PAGE_TOKEN_{L}')
+    if not tok:
+        raise Skip(f'missing IG_TOKEN_{L}')
+    _, c, _ = http('POST', f'{GRAPH}/{ig}/media', {'media_type': 'REELS', 'video_url': it['video'], 'share_to_feed': 'true',
+                                                   'caption': text_for('instagram', it), 'access_token': tok})
+    poll(lambda: http('GET', f'{GRAPH}/{c["id"]}?fields=status_code&access_token={tok}')[1].get('status_code'), ('FINISHED',))
+    _, r, _ = http('POST', f'{GRAPH}/{ig}/media_publish', {'creation_id': c['id'], 'access_token': tok})
+    return 'ig-media:' + r['id']
+
+
+def p_threads(it, tk):
+    L = it['lang'].upper()
+    (uid,) = need(f'THREADS_USER_ID_{L}')
+    name = f'THREADS_TOKEN_{L}'
+    tok = tk.get(name)
+    if not tok:
+        raise Skip('missing ' + name)
+    if tk.age_days(name) > 30:  # long-lived token lasts 60 days; refresh keeps it alive
+        try:
+            _, r, _ = http('GET', f'https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token={tok}')
+            tok = r['access_token']
+            tk.put(name, tok)
+        except RuntimeError as e:
+            print('threads token refresh failed (will still try to post):', e)
+    _, c, _ = http('POST', f'{THREADS}/{uid}/threads', {'media_type': 'VIDEO', 'video_url': it['video'],
+                                                        'text': text_for('threads', it), 'access_token': tok})
+    poll(lambda: http('GET', f'{THREADS}/{c["id"]}?fields=status&access_token={tok}')[1].get('status'), ('FINISHED',))
+    _, r, _ = http('POST', f'{THREADS}/{uid}/threads_publish', {'creation_id': c['id'], 'access_token': tok})
+    return 'threads:' + r['id']
+
+
+def p_tiktok(it, tk):
+    L = it['lang'].upper()
+    key, sec = need('TIKTOK_CLIENT_KEY', 'TIKTOK_CLIENT_SECRET')
+    name = f'TIKTOK_REFRESH_{L}'
+    rt = tk.get(name)
+    if not rt:
+        raise Skip('missing ' + name)
+    _, t, _ = http('POST', 'https://open.tiktokapis.com/v2/oauth/token/',
+                   {'client_key': key, 'client_secret': sec, 'grant_type': 'refresh_token', 'refresh_token': rt})
+    if t.get('refresh_token') and t['refresh_token'] != rt:
+        tk.put(name, t['refresh_token'])
+    path = video_file(it)
+    size = os.path.getsize(path)
+    if size > 64 * 1024 * 1024:
+        raise RuntimeError('video over 64 MB - single-chunk upload not possible')
+    auth = {'Authorization': 'Bearer ' + t['access_token'], 'Content-Type': 'application/json'}
+    _, r, _ = http('POST', 'https://open.tiktokapis.com/v2/post/publish/inbox/video/init/',
+                   {'source_info': {'source': 'FILE_UPLOAD', 'video_size': size, 'chunk_size': size, 'total_chunk_count': 1}}, auth)
+    with open(path, 'rb') as f:
+        http('PUT', r['data']['upload_url'], raw=f.read(),
+             headers={'Content-Type': 'video/mp4', 'Content-Range': f'bytes 0-{size - 1}/{size}'}, timeout=900)
+    reminder(it, 'tiktok', 'الفيديو وصل صندوق تيك توك: افتح التطبيق ← الإشعارات ← كمّل النشر، والصق الكلام ده:')
+    return 'tiktok-inbox:' + r['data']['publish_id']
+
+
+def reminder(it, p, intro=None):
+    """Owner reminder as a GitHub issue (GitHub notifies by e-mail / app)."""
+    tok, repo = E('GITHUB_TOKEN'), E('GITHUB_REPOSITORY')
+    if not (tok and repo):
+        raise Skip('no GITHUB_TOKEN for reminder issue')
+    names = {'tiktok': 'تيك توك', 'snapchat': 'سناب شات', 'whatsapp': 'قناة واتساب'}
+    body = (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
+        f'🎬 الفيديو: {it["video"]}\n\n```\n{text_for(p, it)}\n```'
+    _, r, _ = http('POST', f'https://api.github.com/repos/{repo}/issues',
+                   {'title': f'📣 {names.get(p, p)} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body},
+                   {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json'})
+    return r.get('html_url', 'issue')
+
+
+PLAT = {'youtube': p_youtube, 'facebook': p_facebook, 'instagram': p_instagram, 'threads': p_threads, 'tiktok': p_tiktok,
+        'snapchat': lambda it, tk: reminder(it, 'snapchat'), 'whatsapp': lambda it, tk: reminder(it, 'whatsapp')}
+
+
+# ---------------------------------------------------------------- main
+def validate(items):
+    errs, ids = [], set()
+    for i, it in enumerate(items):
+        w = f'item {i} ({it.get("id")})'
+        for k in ('id', 'at', 'lang', 'video', 'title', 'platforms'):
+            if not it.get(k):
+                errs.append(f'{w}: missing {k}')
+        if it.get('id') in ids:
+            errs.append(f'{w}: duplicate id')
+        ids.add(it.get('id'))
+        try:
+            datetime.strptime(it.get('at', ''), '%Y-%m-%d %H:%M')
+        except ValueError:
+            errs.append(f'{w}: at must be "YYYY-MM-DD HH:MM" (Saudi time)')
+        for p in it.get('platforms', []):
+            if p not in PLAT:
+                errs.append(f'{w}: unknown platform {p}')
+            elif it.get('lang') not in ACCOUNTS[p]:
+                errs.append(f'{w}: no {p} account for language {it.get("lang")}')
+        if len(it.get('hashtags', [])) > 5:
+            errs.append(f'{w}: more than 5 hashtags (owner rule 4)')
+        if not str(it.get('video', '')).startswith('https://'):
+            errs.append(f'{w}: video must be a public https URL (release asset)')
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--queue', default=os.path.join(os.path.dirname(__file__), 'queue.json'))
+    ap.add_argument('--state', default='/tmp/posted.json')
+    ap.add_argument('--tokens', default='/tmp/tokens.enc')
+    ap.add_argument('--now', help='override "now" (Saudi time, YYYY-MM-DD HH:MM) for tests')
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+
+    items = json.load(open(a.queue, encoding='utf-8'))
+    errs = validate(items)
+    if errs:
+        print('QUEUE ERRORS:\n  ' + '\n  '.join(errs))
+        sys.exit(2)
+    state = json.load(open(a.state)) if os.path.exists(a.state) and os.path.getsize(a.state) else {}
+    tk = Tokens(a.tokens)
+    now = datetime.strptime(a.now, '%Y-%m-%d %H:%M').replace(tzinfo=KSA) if a.now else datetime.now(KSA)
+    changed, failed, summary = False, [], []
+
+    for it in items:
+        at = datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
+        if not (at <= now <= at + timedelta(hours=WINDOW_H)):
+            continue
+        st = state.setdefault(it['id'], {})
+        for p in it['platforms']:
+            s = st.get(p, {})
+            if s.get('ok') or s.get('tries', 0) >= MAX_TRIES:
+                continue
+            if a.dry_run:
+                summary.append(f'WOULD POST {it["id"]} -> {p}')
+                continue
+            try:
+                ref = PLAT[p](it, tk)
+                st[p] = {'ok': True, 'ref': ref, 'at': now.isoformat()}
+                summary.append(f'POSTED {it["id"]} -> {p}: {ref}')
+            except Skip as e:
+                summary.append(f'skip {it["id"]} -> {p} ({e})')
+                continue
+            except Exception as e:  # noqa: BLE001 - any platform error counts as one attempt
+                tries = s.get('tries', 0) + 1
+                st[p] = {'ok': False, 'tries': tries, 'error': str(e)[:500], 'at': now.isoformat()}
+                summary.append(f'FAILED {it["id"]} -> {p} (try {tries}/{MAX_TRIES}): {str(e)[:300]}')
+                if tries >= MAX_TRIES:
+                    failed.append(f'{it["id"]} -> {p}')
+            changed = True
+
+    print('\n'.join(summary) or 'nothing due')
+    if not a.dry_run:
+        if changed:
+            json.dump(state, open(a.state, 'w'), ensure_ascii=False, indent=1)
+        if tk.save():
+            changed = True
+        if changed and E('GITHUB_OUTPUT'):
+            open(E('GITHUB_OUTPUT'), 'a').write('changed=true\n')
+    if failed:
+        print('GAVE UP AFTER 3 TRIES:', ', '.join(failed))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

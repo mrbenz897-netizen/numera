@@ -1,0 +1,75 @@
+# حارس النشر على السوشيال: ينشر فيديوهات الطابور (.github/social/queue.json) في ميعادها على حساباتنا.
+# Any platform without its secrets is skipped (no error). State lives on the orphan branch `social-state`
+# (does not touch main/staging, so no site build). After 3 failed tries on one platform the run fails -> GitHub e-mails the owner.
+name: Social - publish videos
+on:
+  schedule:
+    - cron: '13,43 * * * *'   # every 30 min (off the top of the hour)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = only print what would be posted'
+        default: 'false'
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: social-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Load state
+        run: |
+          if git fetch -q origin social-state 2>/dev/null; then
+            git show FETCH_HEAD:posted.json > /tmp/posted.json 2>/dev/null || echo '{}' > /tmp/posted.json
+            git show FETCH_HEAD:tokens.enc > /tmp/tokens.enc 2>/dev/null || true
+          else
+            echo '{}' > /tmp/posted.json
+          fi
+      - name: Publish due videos
+        id: pub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOCIAL_STATE_KEY: ${{ secrets.SOCIAL_STATE_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_AR: ${{ secrets.YT_REFRESH_AR }}
+          YT_REFRESH_DE: ${{ secrets.YT_REFRESH_DE }}
+          YT_REFRESH_EN: ${{ secrets.YT_REFRESH_EN }}
+          FB_PAGE_ID_AR: ${{ secrets.FB_PAGE_ID_AR }}
+          FB_PAGE_TOKEN_AR: ${{ secrets.FB_PAGE_TOKEN_AR }}
+          FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+          FB_PAGE_TOKEN_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
+          IG_USER_ID_AR: ${{ secrets.IG_USER_ID_AR }}
+          IG_TOKEN_AR: ${{ secrets.IG_TOKEN_AR }}
+          IG_USER_ID_DE: ${{ secrets.IG_USER_ID_DE }}
+          IG_TOKEN_DE: ${{ secrets.IG_TOKEN_DE }}
+          THREADS_USER_ID_AR: ${{ secrets.THREADS_USER_ID_AR }}
+          THREADS_TOKEN_AR: ${{ secrets.THREADS_TOKEN_AR }}
+          THREADS_USER_ID_DE: ${{ secrets.THREADS_USER_ID_DE }}
+          THREADS_TOKEN_DE: ${{ secrets.THREADS_TOKEN_DE }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_AR: ${{ secrets.TIKTOK_REFRESH_AR }}
+          TIKTOK_REFRESH_DE: ${{ secrets.TIKTOK_REFRESH_DE }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
+          python3 .github/social/publish.py --state /tmp/posted.json --tokens /tmp/tokens.enc $ARGS
+      - name: Save state
+        if: always() && steps.pub.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          rm -rf /tmp/st && mkdir /tmp/st && cd /tmp/st
+          git init -q && git checkout -q -b social-state
+          cp /tmp/posted.json . && { [ -s /tmp/tokens.enc ] && cp /tmp/tokens.enc . || true; }
+          git add -A && git -c user.name="Calcrely" -c user.email="calcrely@local" commit -qm "social state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" social-state
