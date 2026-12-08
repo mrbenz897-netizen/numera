@@ -110,7 +110,7 @@ def text_for(p, it):
     cap, link, lang = it.get('caption', '').strip(), it.get('link', ''), it['lang']
     if p == 'youtube':
         title = it.get('youtube_title') or it['title']
-        if '#shorts' not in title.lower() and len(title) + 8 <= 100:
+        if not it.get('youtube_long') and '#shorts' not in title.lower() and len(title) + 8 <= 100:
             title += ' #Shorts'
         desc = it.get('youtube_description') or '\n\n'.join(x for x in [cap, link and '👉 ' + link, tags(it)] if x)
         return title[:100], desc[:4900]
@@ -146,7 +146,8 @@ def p_youtube(it, tk):
     path = video_file(it)
     size = os.path.getsize(path)
     meta = {'snippet': {'title': title, 'description': desc, 'categoryId': '27', 'defaultLanguage': it['lang'],
-                        'defaultAudioLanguage': it['lang'], 'tags': [h.lstrip('#') for h in it.get('hashtags', [])]},
+                        'defaultAudioLanguage': it['lang'],
+                        'tags': it.get('youtube_tags') or [h.lstrip('#') for h in it.get('hashtags', [])]},
             'status': {'privacyStatus': it.get('youtube_privacy', 'public'), 'selfDeclaredMadeForKids': False,
                        'containsSyntheticMedia': bool(it.get('ai', True))}}
     auth = {'Authorization': 'Bearer ' + tok['access_token']}
@@ -155,7 +156,16 @@ def p_youtube(it, tk):
     loc = h.get('Location') or h.get('location')
     with open(path, 'rb') as f:
         _, res, _ = http('PUT', loc, raw=f.read(), headers={**auth, 'Content-Type': 'video/mp4'}, timeout=900)
-    return 'https://youtube.com/shorts/' + res['id']
+    vid = res['id']
+    if it.get('youtube_thumbnail'):  # custom thumbnail (long videos); a failure here never re-uploads the video
+        try:
+            img = urllib.request.urlopen(it['youtube_thumbnail'], timeout=120).read()
+            ctype = 'image/png' if it['youtube_thumbnail'].lower().endswith('.png') else 'image/jpeg'
+            http('POST', f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media',
+                 raw=img, headers={**auth, 'Content-Type': ctype})
+        except Exception as e:  # noqa: BLE001
+            print(f'WARNING thumbnail not set for {vid} (set it by hand in YouTube Studio): {str(e)[:300]}')
+    return ('https://www.youtube.com/watch?v=' if it.get('youtube_long') else 'https://youtube.com/shorts/') + vid
 
 
 def p_facebook(it, tk):
