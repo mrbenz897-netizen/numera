@@ -4,7 +4,10 @@
 name: Social - publish videos
 on:
   schedule:
-    - cron: '13,43 * * * *'   # every 30 min (off the top of the hour)
+    - cron: '13,43 * * * *'   # every 30 min (off the top of the hour); GitHub often delays/skips scheduled runs
+  push:                       # also run right away when the queue changes (owner pushes to staging)
+    branches: [staging]
+    paths: ['.github/social/queue.json', '.github/workflows/social-publish.yml']
   workflow_dispatch:
     inputs:
       dry_run:
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
       - name: Load state
         run: |
           if git fetch -q origin social-state 2>/dev/null; then
