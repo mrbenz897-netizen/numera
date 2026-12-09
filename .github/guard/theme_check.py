@@ -67,7 +67,8 @@ CONTRAST_JS = r"""() => {
 def static_checks():
     res = []
     files = [f for f in glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/*/*.html')
-             if not os.path.basename(f).startswith(('yandex_', 'google')) and '/.github/' not in f and '/node_modules/' not in f]
+             if not os.path.basename(f).startswith(('yandex_', 'google')) and '/.github/' not in f and '/node_modules/' not in f
+             and '/connect/' not in f]  # connect/: noindex sign-in helpers (TikTok OAuth), self-contained, no site theme
     bad = []
     for f in files:
         s = open(f, encoding='utf-8').read()
