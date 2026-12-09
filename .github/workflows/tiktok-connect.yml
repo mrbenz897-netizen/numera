@@ -1,0 +1,63 @@
+# TikTok sign-in: the owner opens an issue "tiktok-code ar|de" from calcrely.com/connect/tiktok.html.
+# This exchanges the one-time code for a refresh token, stores it encrypted (SOCIAL_STATE_KEY) on social-state,
+# then wipes the code from the issue and closes it. Only issues opened by the repo owner are processed.
+name: Social - connect TikTok
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: social-publish
+  cancel-in-progress: false
+jobs:
+  connect:
+    if: startsWith(github.event.issue.title, 'tiktok-code') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Load state
+        run: |
+          if git fetch -q origin social-state 2>/dev/null; then
+            git show FETCH_HEAD:posted.json > /tmp/posted.json 2>/dev/null || echo '{}' > /tmp/posted.json
+            git show FETCH_HEAD:tokens.enc > /tmp/tokens.enc 2>/dev/null || true
+          else
+            echo '{}' > /tmp/posted.json
+          fi
+      - name: Exchange code
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          CODE: ${{ github.event.issue.body }}
+          SOCIAL_STATE_KEY: ${{ secrets.SOCIAL_STATE_KEY }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+        run: python3 .github/social/tiktok_connect.py > /tmp/result.txt; cat /tmp/result.txt
+      - name: Save state
+        run: |
+          rm -rf /tmp/st && mkdir /tmp/st && cd /tmp/st
+          git init -q && git checkout -q -b social-state
+          cp /tmp/posted.json . && cp /tmp/tokens.enc .
+          git add -A && git -c user.name="Calcrely" -c user.email="calcrely@local" commit -qm "tiktok connect $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" social-state
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+      - name: Wipe code and close issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          export MSG=$(cat /tmp/result.txt 2>/dev/null || echo "❌ فشل — شوف سجل التشغيل")
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = json.dumps({'body': os.environ['MSG'], 'state': 'closed'}).encode()
+          r = urllib.request.Request(f"https://api.github.com/repos/{os.environ['REPO']}/issues/{os.environ['NUM']}", data=body, method='PATCH',
+                                     headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+          urllib.request.urlopen(r)
+          PY
+        shell: bash
