@@ -433,7 +433,7 @@ def main():
         print('Buffer org', org)
         for c in ch:
             print(' channel', c['service'], c['type'], c['name'], c['id'])
-        for status in ('sent', 'error', 'buffer'):
+        for status in ('sent', 'error', 'scheduled'):
             try:
                 r = bq('query($o: OrganizationId!, $c: [ChannelId!], $s: [PostStatus!]) { posts(input: {organizationId: $o, '
                        'sort: [{field: createdAt, direction: desc}], filter: {status: $s, channelIds: $c}}, first: 10) '

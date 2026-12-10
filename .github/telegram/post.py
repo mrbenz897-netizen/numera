@@ -36,6 +36,8 @@ for q in items:
         m = call('sendVideo', {'chat_id': CHAT, 'caption': q['text'], 'parse_mode': 'HTML', 'supports_streaming': 'true',
                                'width': '1080', 'height': '1920'},
                  {'video': (q['video'].rsplit('/', 1)[1], vid, 'video/mp4')})
+    elif q.get('photo'):
+        m = call('sendPhoto', {'chat_id': CHAT, 'photo': q['photo'], 'caption': q['text'], 'parse_mode': 'HTML'})
     else:
         url = next((w for w in q['text'].split() if w.startswith('https://calcrely.com')), 'https://calcrely.com/ar/')
         m = call('sendMessage', {'chat_id': CHAT, 'text': q['text'], 'parse_mode': 'HTML',
