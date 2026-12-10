@@ -61,7 +61,9 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_AR: ${{ secrets.TIKTOK_REFRESH_AR }}
           TIKTOK_REFRESH_DE: ${{ secrets.TIKTOK_REFRESH_DE }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BUFFER_API_KEY" ]; then python3 .github/social/publish.py --buffer-info || true; fi
           ARGS=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python3 .github/social/publish.py --state /tmp/posted.json --tokens /tmp/tokens.enc $ARGS

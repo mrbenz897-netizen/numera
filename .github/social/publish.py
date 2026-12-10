@@ -21,7 +21,7 @@ MAX_TRIES = 3
 ACCOUNTS = {  # platform -> languages we have accounts for
     'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
     'threads': ['ar', 'de'], 'tiktok': ['ar', 'de'], 'snapchat': ['ar'], 'whatsapp': ['ar']}
-BIO = {'ar': '🔗 الرابط في البايو', 'de': '🔗 Link in der Bio', 'en': '🔗 Link in bio'}
+BIO = {'ar': '🔗 الحاسبة ببلاش على calcrely.com', 'de': '🔗 Link in der Bio', 'en': '🔗 Link in bio'}
 E = os.environ.get
 
 
@@ -280,14 +280,108 @@ def reminder(it, p, intro=None):
         raise Skip('no GITHUB_TOKEN for reminder issue')
     names = {'tiktok': 'تيك توك', 'snapchat': 'سناب شات', 'whatsapp': 'قناة واتساب'}
     body = (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
-        f'🎬 الفيديو: {it["video"]}\n\n```\n{text_for(p, it)}\n```'
+        f'🎬 الفيديو: {it.get("video") or it.get("image", "")}\n\n```\n{text_for(p, it)}\n```'
     _, r, _ = http('POST', f'https://api.github.com/repos/{repo}/issues',
                    {'title': f'📣 {names.get(p, p)} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body},
                    {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json'})
     return r.get('html_url', 'issue')
 
 
-PLAT = {'youtube': p_youtube, 'facebook': p_facebook, 'instagram': p_instagram, 'threads': p_threads, 'tiktok': p_tiktok,
+# ---------------------------------------------------------------- Buffer (buffer.com) - AR Facebook / Instagram / Threads
+# One API key (secret BUFFER_API_KEY) instead of Meta tokens. Media is uploaded to Buffer (tus, one request),
+# then published right away (mode shareNow). Channels are found by service name, so no ids are needed.
+BUFFER_LANGS = {'ar'}
+BUFFER_SERVICE = {'facebook': 'facebook', 'instagram': 'instagram', 'threads': 'threads'}
+
+
+def bq(query, variables=None):
+    (key,) = need('BUFFER_API_KEY')
+    _, r, _ = http('POST', 'https://api.buffer.com', {'query': query, 'variables': variables or {}},
+                   {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'}, timeout=120)
+    if isinstance(r, dict) and r.get('errors'):
+        raise RuntimeError('Buffer: ' + json.dumps(r['errors'], ensure_ascii=False)[:500])
+    return r['data']
+
+
+def buffer_channels(cache={}):
+    if not cache:
+        orgs = bq('query { account { organizations { id } } }')['account']['organizations']
+        cache['org'] = orgs[0]['id']
+        ch = bq('query($o: OrganizationId!) { channels(input: {organizationId: $o}) { id service type name } }',
+                {'o': cache['org']})['channels']
+        cache['ch'] = ch
+    return cache['org'], cache['ch']
+
+
+def buffer_upload(org, path, name):
+    (key,) = need('BUFFER_API_KEY')
+    b64 = lambda x: base64.b64encode(x.encode()).decode()
+    size = os.path.getsize(path)
+    with open(path, 'rb') as f:
+        _, r, _ = http('POST', 'https://uploads.buffer.com/uploads', raw=f.read(), timeout=900, headers={
+            'Authorization': 'Bearer ' + key, 'Tus-Resumable': '1.0.0', 'Content-Type': 'application/offset+octet-stream',
+            'Upload-Length': str(size), 'Upload-Metadata': f'filename {b64(name)},organizationId {b64(org)}'})
+    if not isinstance(r, dict) or not r.get('id'):
+        raise RuntimeError(f'Buffer upload: unexpected reply {str(r)[:300]}')
+    return r['id']
+
+
+def media_file(url, ext, cache={}):
+    if url not in cache:
+        path = '/tmp/social-' + hashlib.sha1(url.encode()).hexdigest()[:10] + ext
+        if not os.path.exists(path):
+            urllib.request.urlretrieve(url, path)
+        cache[url] = path
+    return cache[url]
+
+
+def p_buffer(p, it, tk):
+    org, chans = buffer_channels()
+    svc = BUFFER_SERVICE[p]
+    ch = next((c for c in chans if c['service'] == svc), None)
+    if not ch:
+        raise Skip(f'no {svc} channel connected in Buffer')
+    assets, kind = [], None
+    if it.get('video'):
+        kind = 'video'
+        aid = buffer_upload(org, media_file(it['video'], '.mp4'), it['id'] + '.mp4')
+        assets = [{'video': {'id': aid}}]
+    elif it.get('image'):
+        kind = 'image'
+        ext = '.png' if it['image'].lower().endswith('.png') else '.jpg'
+        aid = buffer_upload(org, media_file(it['image'], ext), it['id'] + ext)
+        assets = [{'image': {'id': aid}}]
+    if p == 'instagram' and not assets:
+        raise RuntimeError('instagram needs a video or an image')
+    meta = {}
+    if p == 'instagram':
+        meta = {'instagram': {'type': 'reel' if kind == 'video' else 'post', 'shouldShareToFeed': True,
+                              'isAiGenerated': bool(it.get('ai', kind == 'video'))}}
+    elif p == 'facebook':
+        meta = {'facebook': {'type': 'reel' if kind == 'video' else 'post'}}
+    elif p == 'threads':
+        meta = {'threads': {'type': 'post'}}
+    inp = {'channelId': ch['id'], 'text': text_for(p, it), 'schedulingType': 'automatic', 'mode': 'shareNow',
+           'assets': assets, 'metadata': meta, 'aiAssisted': True}
+    r = bq('mutation($i: CreatePostInput!) { createPost(input: $i) { '
+           '... on PostActionSuccess { post { id status } } ... on MutationError { message } } }', {'i': inp})['createPost']
+    if not r.get('post'):
+        raise RuntimeError('Buffer createPost: ' + str(r.get('message', r))[:400])
+    return f'buffer-{svc}:' + r['post']['id']
+
+
+def via_buffer(p, native):
+    def run(it, tk):
+        if it['lang'] in BUFFER_LANGS and E('BUFFER_API_KEY'):
+            return p_buffer(p, it, tk)
+        if not it.get('video'):
+            raise Skip(f'{p}: image/text posts only via Buffer')
+        return native(it, tk)
+    return run
+
+
+PLAT = {'youtube': p_youtube, 'facebook': via_buffer('facebook', p_facebook), 'instagram': via_buffer('instagram', p_instagram),
+        'threads': via_buffer('threads', p_threads), 'tiktok': p_tiktok,
         'snapchat': lambda it, tk: reminder(it, 'snapchat'), 'whatsapp': lambda it, tk: reminder(it, 'whatsapp')}
 
 
@@ -296,9 +390,16 @@ def validate(items):
     errs, ids = [], set()
     for i, it in enumerate(items):
         w = f'item {i} ({it.get("id")})'
-        for k in ('id', 'at', 'lang', 'video', 'title', 'platforms'):
+        for k in ('id', 'at', 'lang', 'title', 'platforms'):
             if not it.get(k):
                 errs.append(f'{w}: missing {k}')
+        media = it.get('video') or it.get('image')
+        if not media and not set(it.get('platforms', [])) <= {'facebook', 'threads'}:
+            errs.append(f'{w}: needs video or image (text-only works for facebook/threads only)')
+        if not it.get('video') and set(it.get('platforms', [])) & {'youtube', 'tiktok', 'snapchat', 'whatsapp'}:
+            errs.append(f'{w}: youtube/tiktok/snapchat/whatsapp need a video')
+        if it.get('video') and it.get('image'):
+            errs.append(f'{w}: video and image both set')
         if it.get('id') in ids:
             errs.append(f'{w}: duplicate id')
         ids.add(it.get('id'))
@@ -313,8 +414,8 @@ def validate(items):
                 errs.append(f'{w}: no {p} account for language {it.get("lang")}')
         if len(it.get('hashtags', [])) > 5:
             errs.append(f'{w}: more than 5 hashtags (owner rule 4)')
-        if not str(it.get('video', '')).startswith('https://'):
-            errs.append(f'{w}: video must be a public https URL (release asset)')
+        if media and not str(media).startswith('https://'):
+            errs.append(f'{w}: video/image must be a public https URL (release asset)')
     return errs
 
 
@@ -325,7 +426,14 @@ def main():
     ap.add_argument('--tokens', default='/tmp/tokens.enc')
     ap.add_argument('--now', help='override "now" (Saudi time, YYYY-MM-DD HH:MM) for tests')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--buffer-info', action='store_true', help='print Buffer channels and exit')
     a = ap.parse_args()
+    if a.buffer_info:
+        org, ch = buffer_channels()
+        print('Buffer org', org)
+        for c in ch:
+            print(' channel', c['service'], c['type'], c['name'], c['id'])
+        return
 
     items = json.load(open(a.queue, encoding='utf-8'))
     errs = validate(items)
