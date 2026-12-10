@@ -106,6 +106,29 @@ def tags(it, n=5):
     return ' '.join(it.get('hashtags', [])[:n])
 
 
+YT_CTA = {
+    'ar': '🔔 اشترك في القناة وفعّل الجرس عشان يوصلك كل جديد، ولا تنسى اللايك والمشاركة 👍',
+    'de': '🔔 Abonniere den Kanal und aktiviere die Glocke, damit du kein Video verpasst. Liken & Teilen hilft uns sehr 👍',
+    'en': '🔔 Subscribe and turn on the bell so you never miss a new video. Like & share if this helped 👍',
+}
+
+
+def yt_extras(desc, it):
+    """Every YouTube video: subscribe/bell/like/share line + hashtags as the last line (never forgotten)."""
+    desc = desc.rstrip()
+    cta = YT_CTA.get(it['lang'], YT_CTA['en'])
+    if '🔔' not in desc:
+        parts = desc.split('\n\n')
+        if parts and parts[-1].lstrip().startswith('#'):
+            parts.insert(len(parts) - 1, cta)
+        else:
+            parts.append(cta)
+        desc = '\n\n'.join(parts)
+    if '#' not in desc and it.get('hashtags'):
+        desc += '\n\n' + tags(it)
+    return desc
+
+
 def text_for(p, it):
     cap, link, lang = it.get('caption', '').strip(), it.get('link', ''), it['lang']
     if p == 'youtube':
@@ -113,7 +136,7 @@ def text_for(p, it):
         if not it.get('youtube_long') and '#shorts' not in title.lower() and len(title) + 8 <= 100:
             title += ' #Shorts'
         desc = it.get('youtube_description') or '\n\n'.join(x for x in [cap, link and '👉 ' + link, tags(it)] if x)
-        return title[:100], desc[:4900]
+        return title[:100], yt_extras(desc, it)[:4900]
     if p == 'facebook':
         return '\n\n'.join(x for x in [cap, link and '👈 ' + link, tags(it)] if x)
     if p == 'instagram':
