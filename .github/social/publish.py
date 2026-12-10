@@ -435,10 +435,10 @@ def main():
             print(' channel', c['service'], c['type'], c['name'], c['id'])
         for status in ('sent', 'error', 'buffer'):
             try:
-                r = bq('query($o: OrganizationId!, $c: [ChannelId!], $s: PostStatus) { posts(input: {organizationId: $o, '
+                r = bq('query($o: OrganizationId!, $c: [ChannelId!], $s: [PostStatus!]) { posts(input: {organizationId: $o, '
                        'sort: [{field: createdAt, direction: desc}], filter: {status: $s, channelIds: $c}}, first: 10) '
                        '{ edges { node { id channelService status sentAt externalLink error { message } } } } }',
-                       {'o': org, 'c': [c['id'] for c in ch], 's': status})
+                       {'o': org, 'c': [c['id'] for c in ch], 's': [status]})
                 for e in r['posts']['edges']:
                     n = e['node']
                     print(' post', status, n['channelService'], n['id'], n.get('sentAt'), n.get('externalLink'),
