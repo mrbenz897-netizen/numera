@@ -370,6 +370,21 @@ def p_buffer(p, it, tk):
     return f'buffer-{svc}:' + r['post']['id']
 
 
+def buffer_verify(s, now):
+    """'live' (sets s['live'] = post link), 'retry' (Buffer says error, or not sent 2 h after posting) or 'wait'."""
+    pid = s['ref'].split(':', 1)[1]
+    try:
+        n = bq('query($i: PostId!) { post(input: {id: $i}) { status externalLink error { message } } }', {'i': pid})['post']
+    except Exception as e:  # noqa: BLE001 - a failed check is not a failed post; try again next run
+        print('verify failed:', str(e)[:200]); return 'wait'
+    if n['status'] == 'sent':
+        s['live'] = n.get('externalLink') or 'sent'; return 'live'
+    age = (now - datetime.fromisoformat(s['at'])).total_seconds() / 3600
+    if n['status'] == 'error' or age > 2:
+        s['error'] = 'Buffer: ' + ((n.get('error') or {}).get('message') or f'status {n["status"]} after {age:.1f} h'); return 'retry'
+    return 'wait'
+
+
 def via_buffer(p, native):
     def run(it, tk):
         if it['lang'] in BUFFER_LANGS and E('BUFFER_API_KEY'):
@@ -477,6 +492,21 @@ def main():
                 summary.append(f'THUMBNAIL {it["id"]} -> {"set" if ok else "not set (try %d/%d)" % (s["thumb_tries"], MAX_TRIES)}')
                 changed = True
                 continue
+            if (s.get('ok') and str(s.get('ref', '')).startswith('buffer-') and not s.get('live') and not a.dry_run
+                    and E('BUFFER_API_KEY')):
+                # self-check: did Buffer really publish it? error / stuck -> counts as a failed try and is re-posted
+                v = buffer_verify(s, now)
+                if v == 'live':
+                    summary.append(f'LIVE {it["id"]} -> {p}: {s["live"]}'); changed = True
+                elif v == 'retry':
+                    tries = s.get('tries', 0) + 1
+                    st[p] = s = {'ok': False, 'tries': tries, 'error': s.get('error', ''), 'at': now.isoformat()}
+                    summary.append(f'NOT PUBLISHED {it["id"]} -> {p} (try {tries}/{MAX_TRIES}): {s["error"][:200]}')
+                    changed = True
+                    if tries >= MAX_TRIES:
+                        failed.append(f'{it["id"]} -> {p}: {s["error"][:200]}')
+                if v != 'retry':
+                    continue
             if s.get('ok') or s.get('tries', 0) >= MAX_TRIES:
                 continue
             if a.dry_run:
@@ -484,7 +514,7 @@ def main():
                 continue
             try:
                 ref = PLAT[p](it, tk)
-                st[p] = {'ok': True, 'ref': ref, 'at': now.isoformat()}
+                st[p] = {'ok': True, 'ref': ref, 'at': now.isoformat(), 'tries': s.get('tries', 0)}
                 if p == 'youtube' and it.get('youtube_thumbnail'):
                     st[p]['thumb'] = bool(it.get('_thumb_ok'))
                     st[p]['thumb_tries'] = 0 if it.get('_thumb_ok') else 1
@@ -510,6 +540,16 @@ def main():
             open(E('GITHUB_OUTPUT'), 'a').write('changed=true\n')
     if failed:
         print('GAVE UP AFTER 3 TRIES:', ', '.join(failed))
+        if not a.dry_run and E('GITHUB_TOKEN') and E('GITHUB_REPOSITORY'):
+            try:
+                body = ('النشر التلقائي جرّب 3 مرات ومقدرش ينشر:\n\n' + '\n'.join('- ' + f for f in failed) +
+                        '\n\nباقي الجدول شغال عادي. المساعد هيصلحها في أول جلسة.')
+                req = urllib.request.Request(f'https://api.github.com/repos/{E("GITHUB_REPOSITORY")}/issues',
+                                             json.dumps({'title': '⚠️ منشور لم يُنشر بعد 3 محاولات', 'body': body}).encode(),
+                                             {'Authorization': 'Bearer ' + E('GITHUB_TOKEN'), 'Accept': 'application/vnd.github+json'})
+                urllib.request.urlopen(req, timeout=30)
+            except Exception as e:  # noqa: BLE001
+                print('issue not opened:', str(e)[:200])
         sys.exit(1)
 
 
