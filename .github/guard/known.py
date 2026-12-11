@@ -179,6 +179,8 @@ V = [
  ('everyday-calculators.html', {'dcPrice': 200, 'dcPct': 15}, {'dcAmount': 30, 'dcFinal': 170}),
  ('discount-calculator.html', {'dcPrice': 200, 'dcPct': 15}, {'dcAmount': 30, 'dcFinal': 170}),   # standalone page (spec step 2)
  ('discount-calculator.html', {'dcPrice': 250, 'dcPct': 70}, {'dcAmount': 175, 'dcFinal': 75}),
+ ('ovulation-calculator.html', {'ovLmp': '2026-01-01', 'ovCycle': 28}, {'ovDay': T('15 January'), 'ovWindow': T('10 January'), 'ovNext': T('29 January'), 'ovDue': T('8 October')}),
+ ('ovulation-calculator.html', {'ovLmp': '2026-01-01', 'ovCycle': 35}, {'ovDay': T('22 January'), 'ovNext': T('5 February')}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),

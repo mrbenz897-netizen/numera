@@ -36,6 +36,8 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'ovulation-calculator.html': ['due-date-calculator.html#hd', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'health-calculators.html#hw'],
+    'random-number-generator.html': ['math-calculators.html#prob', 'math-calculators.html#perm', 'percentage-calculator.html#pct', 'statistics-calculators.html#stMean'],
     'land-area-calculator.html': ['surveying-calculator.html#sv-inverse', 'rebar-weight-calculator.html#rebar', 'concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
     'rebar-weight-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
     'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar', 'surveying-calculator.html#sv-inverse', 'cut-fill-calculator.html#cut-fill'],
@@ -55,12 +57,12 @@
     'loan-calculator.html': ['finance-calculators.html#am', 'finance-calculators.html#apr', 'finance-calculators.html#dti', 'mortgage-calculator.html#hm', 'article-loan-emi-guide.html'],
     'profit-loss.html': ['accounting-calculator.html#accounting'],
     'gold-calculator.html': ['zakat-calculator.html#zakat'],
-    'health-calculators.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'due-date-calculator.html#hd', 'macro-calculator.html#ms', 'article-calorie-guide.html'],
+    'health-calculators.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'ovulation-calculator.html#ov', 'due-date-calculator.html#hd', 'macro-calculator.html#ms', 'article-calorie-guide.html'],
     'article-bmi-healthy-weight-guide.html': ['bmi-calculator.html#bmi', 'calorie-calculator.html#calories', 'article-calorie-guide.html'],
     'article-calorie-guide.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi'],
     'article-percentage-discount-guide.html': ['discount-calculator.html#dc', 'percentage-calculator.html#pct'],
     'article-date-age-calculation-guide.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age'],
-    'math-calculators.html': ['percentage-calculator.html#pct', 'scientific-calculator.html#scientific'],
+    'math-calculators.html': ['percentage-calculator.html#pct', 'random-number-generator.html#rng', 'scientific-calculator.html#scientific'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific'],
     'date-calculators.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos'],
@@ -80,7 +82,7 @@
     'mortgage-calculator.html': ['mortgage-calculators.html#mtAfford', 'loan-calculator.html#loan', 'mortgage-calculators.html#mtTax', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html'],
     'mortgage-calculators.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html'],
     'macro-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bmr', 'bmi-calculator.html#bmi', 'health-calculators.html#hw', 'article-calorie-guide.html'],
-    'due-date-calculator.html': ['days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'hijri-date-converter.html#toHijri', 'article-health-metrics.html'],
+    'due-date-calculator.html': ['ovulation-calculator.html#ov', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'hijri-date-converter.html#toHijri', 'article-health-metrics.html'],
     'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html'],
     'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],

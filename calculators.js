@@ -3500,3 +3500,84 @@ document.addEventListener('numera:languagechange', () => {
   const m = document.getElementById('crEmbed'); if(m) m.remove();
   document.querySelectorAll('main .calc[id]').forEach(crBar);
 });
+
+/* ===== Ovulation calculator (ovulation-calculator.html, id="ov") — added 12 Dec 2026 =====
+   Method (ACOG): ovulation ≈ 14 days before the next period = LMP + cycle − 14; fertile window = 5 days before
+   ovulation to 1 day after; next period = LMP + cycle; due date if conceived = LMP + 280 + (cycle − 28). */
+function ovLocale(){ const l = pageLangCode(); return l === 'en' ? 'en-GB' : (l === 'ar' ? 'ar-u-nu-latn' : l); }
+function ovFmt(d, long){ return new Intl.DateTimeFormat(ovLocale(), long === false ? {day:'numeric', month:'short'} : {weekday:'short', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(d); }
+function ovAdd(d, n){ return new Date(d.getTime() + n * 86400000); }
+function ovulationCalc(){
+  if(!$('ovLmp')) return;
+  const v = $('ovLmp').value, cyc = Math.round(get('ovCycle'));
+  const bad = !/^\d{4}-\d{2}-\d{2}$/.test(v) || !(cyc >= 21 && cyc <= 45);
+  const msg = $('ovMsg'); if(msg) msg.hidden = !bad;
+  ['ovDay','ovWindow','ovNext','ovTest','ovDue'].forEach(id => { if(bad) setT(id, '—'); });
+  const list = $('ovList'); if(bad){ if(list) list.innerHTML = ''; return; }
+  const lmp = new Date(v + 'T00:00:00Z');
+  const ov = ovAdd(lmp, cyc - 14);
+  const short = { timeZone:'UTC', day:'numeric', month:'short' };
+  const f2 = d => new Intl.DateTimeFormat(ovLocale(), short).format(d);
+  setT('ovDay', ovFmt(ov));
+  setT('ovWindow', ovFmt(ovAdd(ov, -5)) + ' – ' + ovFmt(ovAdd(ov, 1)));
+  setT('ovNext', ovFmt(ovAdd(lmp, cyc)));
+  setT('ovTest', ovFmt(ovAdd(lmp, cyc)));
+  setT('ovDue', ovFmt(ovAdd(lmp, 280 + cyc - 28)));
+  if(list){
+    list.innerHTML = '';
+    for(let k = 1; k <= 3; k++){
+      const s = ovAdd(lmp, cyc * k), o = ovAdd(s, cyc - 14);
+      const li = document.createElement('li');
+      li.textContent = (list.dataset.period || 'Period') + ': ' + f2(s) + ' · ' + (list.dataset.fertile || 'Fertile') + ': ' + f2(ovAdd(o, -5)) + ' – ' + f2(ovAdd(o, 1)) + ' · ' + (list.dataset.ov || 'Ovulation') + ': ' + f2(o);
+      list.appendChild(li);
+    }
+  }
+}
+function ovInit(){
+  const el = $('ovLmp'); if(!el) return;
+  if(!el.value){ const t = new Date(); t.setUTCDate(t.getUTCDate() - 10); el.value = t.toISOString().slice(0, 10); }
+  ovulationCalc();
+}
+document.addEventListener('input', ovulationCalc);
+document.addEventListener('change', ovulationCalc);
+document.addEventListener('numera:languagechange', ovulationCalc);
+window.addEventListener('DOMContentLoaded', ovInit);
+
+/* ===== Random number generator + random picker (random-number-generator.html, ids "rng", "pick") — 12 Dec 2026 =====
+   Uses crypto.getRandomValues with rejection sampling (no modulo bias). Runs only when the button is pressed. */
+function rngInt(n){                       // uniform integer in [0, n)
+  const lim = Math.floor(4294967296 / n) * n, a = new Uint32Array(1);
+  do { crypto.getRandomValues(a); } while(a[0] >= lim);
+  return a[0] % n;
+}
+function rngShow(id, text, err){ const o = $(id); if(!o) return; o.textContent = text; o.classList.toggle('rng-err', !!err); }
+function rngGo(){
+  if(!$('rngMin')) return;
+  const lo = Math.ceil(parseFloat($('rngMin').value)), hi = Math.floor(parseFloat($('rngMax').value));
+  const cnt = Math.floor(parseFloat($('rngCount').value)), uniq = $('rngUnique').checked, sort = $('rngSort').checked;
+  const out = $('rngOut'), M = k => (out && out.dataset[k]) || k;
+  if(!isFinite(lo) || !isFinite(hi) || hi < lo || hi - lo > 1e9) return rngShow('rngOut', M('errRange'), true);
+  if(!(cnt >= 1 && cnt <= 1000)) return rngShow('rngOut', M('errCount'), true);
+  const span = hi - lo + 1;
+  if(uniq && cnt > span) return rngShow('rngOut', M('errUnique'), true);
+  let res = [];
+  if(uniq){ const seen = new Set(); while(res.length < cnt){ const x = lo + rngInt(span); if(!seen.has(x)){ seen.add(x); res.push(x); } } }
+  else for(let i = 0; i < cnt; i++) res.push(lo + rngInt(span));
+  if(sort) res.sort((a, b) => a - b);
+  rngShow('rngOut', res.join(', '));
+}
+function pickGo(){
+  if(!$('pickList')) return;
+  const items = $('pickList').value.split(/\r?\n|,|،/).map(s => s.trim()).filter(Boolean);
+  const cnt = Math.floor(parseFloat($('pickCount').value)), out = $('pickOut'), M = k => (out && out.dataset[k]) || k;
+  if(!items.length) return rngShow('pickOut', M('errEmpty'), true);
+  if(!(cnt >= 1) || cnt > items.length) return rngShow('pickOut', M('errCount'), true);
+  const a = items.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = rngInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }   // Fisher–Yates
+  rngShow('pickOut', a.slice(0, cnt).join(' · '));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#rngGo, #pickGo');
+  if(b){ e.preventDefault(); (b.id === 'rngGo' ? rngGo : pickGo)(); }
+});
+window.addEventListener('DOMContentLoaded', () => { if($('rngMin')) rngGo(); if($('pickList')) pickGo(); });
