@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Calculadora de subredes IP — CIDR, máscara, hosts y broadcast | Calcrely</title>
+<meta name="description" content="Calculadora de subredes IPv4 gratis: introduce una IP y un prefijo (por ejemplo 192.168.1.10/24) y obtén la dirección de red, la máscara, la wildcard, el primer y último host, el broadcast y el número de hosts.">
+<link rel="canonical" href="https://calcrely.com/es/ip-subnet-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="Calculadora de subredes IP — CIDR, máscara, hosts y broadcast">
+<meta property="og:description" content="Calculadora de subredes IPv4 gratis: introduce una IP y un prefijo (por ejemplo 192.168.1.10/24) y obtén la dirección de red, la máscara, la wildcard, el primer y último host, el broadcast y el número de hosts.">
+<meta property="og:url" content="https://calcrely.com/es/ip-subnet-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/ip-subnet-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/ip-subnet-calculator.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Inicio de Calcrely" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Navegación principal" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">Inicio</a>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabajo</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanzas</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">Más</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Beneficios y pérdidas</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Oro</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construcción</a>
+          <a href="converters.html" data-i18n="navConverters">Conversores</a>
+          <a href="date-calculators.html" data-i18n="navDate">Fecha y hora</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Salud</a>
+          <a href="math-calculators.html" data-i18n="navMath">Matemáticas</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energía</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Viajes</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Estadística</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Hipoteca</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Criptomonedas</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Educación</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tecnología</a>
+          <a href="guides.html" data-i18n="navArticles">Guías</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">Acerca de</a>
+      <a href="contact.html" data-i18n="navContact">Contacto</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Abrir el menú" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Buscar calculadoras…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Buscar calculadoras" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Español</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es" class="active">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-tech">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
+  <h1>Calculadora de subredes IP (IPv4 / CIDR)</h1>
+  <p>Escribe una dirección IPv4 y la longitud del prefijo, o pégala en notación CIDR como 10.20.30.40/20. La calculadora muestra la red, la máscara, el rango de hosts, el broadcast y si la dirección es privada o pública.</p>
+  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+</div>
+
+<div class="calc" id="ip">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
+  <h2>Calculadora de subredes IPv4</h2></div>
+  <p class="desc">Un «/prefijo» escrito tras la dirección tiene prioridad sobre la casilla del prefijo.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ipAddr">Dirección IP (o dirección/prefijo)</label><input id="ipAddr" type="text" value="192.168.1.10" dir="ltr" autocomplete="off" spellcheck="false" inputmode="decimal"></div>
+    <div class="field"><label for="ipCidr">Longitud del prefijo (/0 – /32)</label><input id="ipCidr" type="number" value="24" min="0" max="32" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Dirección de red</span><b id="ipNet" dir="ltr">—</b></div>
+    <div class="rrow"><span>Máscara de subred</span><b id="ipMask" dir="ltr">—</b></div>
+    <div class="rrow"><span>Primer host utilizable</span><b id="ipFirst" dir="ltr">—</b></div>
+    <div class="rrow"><span>Último host utilizable</span><b id="ipLast" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dirección de broadcast</span><b id="ipBcast" dir="ltr">—</b></div>
+    <div class="rrow"><span>Hosts utilizables / direcciones totales</span><b id="ipHosts" dir="ltr">—</b></div>
+    <div class="rrow"><span>Máscara wildcard</span><b id="ipWild" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tipo de dirección</span><b id="ipType" data-priv="Privada (RFC 1918)" data-pub="Pública" data-loop="Loopback (127/8)" data-link="Enlace local (169.254/16)" data-multi="Multidifusión (224–239)" data-res="Reservada (240+)">—</b></div>
+    <div class="rrow"><span>Máscara en binario</span><b id="ipBin" dir="ltr" style="font-family:monospace;font-size:.85em">—</b></div>
+    <p class="b3-msg" id="ipMsg" aria-live="polite" data-err="Introduce una IPv4 válida (cuatro números de 0 a 255) y un prefijo de 0 a 32."></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Máscara = tantos unos como el prefijo, luego ceros. Red = dirección AND máscara; broadcast = red OR máscara invertida. Hosts utilizables = 2^(32 − prefijo) − 2; una /31 tiene 2 direcciones en enlaces punto a punto (RFC 3021) y una /32 es un solo host.</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>Chuleta de prefijos CIDR</h2>
+  <p>El enrutamiento CIDR (RFC 4632) escribe una red como dirección más longitud de prefijo: los bits iniciales que identifican la red. Una /24 como 192.168.1.0/24 tiene 24 bits de red y 8 de host, es decir 256 direcciones.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Prefijo</th><th>Máscara</th><th>Direcciones</th><th>Hosts utilizables</th></tr></thead><tbody><tr><td>/8</td><td dir="ltr">255.0.0.0</td><td>16,777,216</td><td>16,777,214</td></tr><tr><td>/16</td><td dir="ltr">255.255.0.0</td><td>65,536</td><td>65,534</td></tr><tr><td>/20</td><td dir="ltr">255.255.240.0</td><td>4,096</td><td>4,094</td></tr><tr><td>/22</td><td dir="ltr">255.255.252.0</td><td>1,024</td><td>1,022</td></tr><tr><td>/23</td><td dir="ltr">255.255.254.0</td><td>512</td><td>510</td></tr><tr><td>/24</td><td dir="ltr">255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td dir="ltr">255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td dir="ltr">255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td dir="ltr">255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td dir="ltr">255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td dir="ltr">255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td dir="ltr">255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td dir="ltr">255.255.255.254</td><td>2</td><td>2*</td></tr><tr><td>/32</td><td dir="ltr">255.255.255.255</td><td>1</td><td>1</td></tr></tbody></table></div>
+  <h2>Rangos de direcciones privadas</h2>
+  <p>La RFC 1918 reserva tres bloques para redes privadas como casas y oficinas. Estas direcciones no se enrutan en Internet y normalmente el router las traduce (NAT):</p><ul><li dir="ltr">10.0.0.0 – 10.255.255.255 (10/8)</li><li dir="ltr">172.16.0.0 – 172.31.255.255 (172.16/12)</li><li dir="ltr">192.168.0.0 – 192.168.255.255 (192.168/16)</li></ul>
+  <h2>Red, broadcast y hosts utilizables</h2>
+  <p>En una subred normal la primera dirección es la de red y la última la de broadcast; ninguna se asigna a un equipo, por eso una /24 tiene 254 hosts y no 256. La RFC 3021 permite /31 en enlaces punto a punto, donde se usan ambas direcciones (* en la tabla). La máscara wildcard de las ACL es la máscara invertida.</p><p>Herramientas relacionadas: <a href="number-base-converter.html">conversor binario y hexadecimal</a>, <a href="tech-calculators.html#dl">tiempo de descarga</a> y <a href="tech-calculators.html">calculadoras técnicas</a>.</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Fuentes y revisión</h2>
+  <p class="trust-date"><b>Última revisión:</b> <time datetime="2026-12-11">11 de diciembre de 2026</time> · por el equipo de Calcrely · <a href="about.html#editorial">Cómo revisamos</a></p>
+  <ol class="trust-src"><li><a href="https://www.rfc-editor.org/rfc/rfc4632.txt" target="_blank" rel="noopener">IETF RFC 4632 — Classless Inter-domain Routing (CIDR): notación de prefijo como 192.168.99.0/24, donde la longitud es el número de bits iniciales de red; una /24 tiene 256 direcciones</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1918.txt" target="_blank" rel="noopener">IETF RFC 1918 — Address Allocation for Private Internets: 10.0.0.0–10.255.255.255 (10/8), 172.16.0.0–172.31.255.255 (172.16/12) y 192.168.0.0–192.168.255.255 (192.168/16)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021.txt" target="_blank" rel="noopener">IETF RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links: permite máscaras /31 en enlaces punto a punto, usando ambas direcciones</a></li></ol>
+  <p class="trust-note">Las normas y los importes oficiales pueden cambiar. Si ves un valor desactualizado, avísanos desde la <a href="contact.html">página de contacto</a> y lo corregiremos.</p>
+</section>
+
+<h2 class="section">Preguntas frecuentes sobre subredes IP</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">¿Cuántos hosts tiene una /24?</div><div class="faq-a">256 direcciones y 254 hosts utilizables: la primera (red) y la última (broadcast) están reservadas.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuál es la máscara de una /26?</div><div class="faq-a">255.255.255.192: 64 direcciones y 62 hosts utilizables por subred.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Es 192.168.1.10 una IP pública?</div><div class="faq-a">No. 192.168.0.0/16 es uno de los rangos privados de la RFC 1918.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué es una máscara wildcard?</div><div class="faq-a">La máscara de subred invertida (para /24 es 0.0.0.255); los routers la usan en listas de control de acceso.</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">Calculadoras en línea gratuitas para finanzas, salud, matemáticas, trabajo, construcción, educación y la vida diaria. Rápidas, privadas y precisas.</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">Calculadoras</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabajo</a>
+      <a href="profit-loss.html" data-i18n="navPL">Beneficios y pérdidas</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Oro</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanzas</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construcción</a>
+      <a href="converters.html" data-i18n="navConverters">Conversores</a>
+      <a href="date-calculators.html" data-i18n="navDate">Fecha y hora</a>
+    </div>
+    <div><h3 data-i18n="footerSite">Sitio</h3>
+      <a href="about.html" data-i18n="footerAbout">Acerca de</a>
+      <a href="contact.html" data-i18n="footerContact">Contacto</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">Widgets gratis para tu web (EN)</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Política de privacidad</a>
+      <a href="terms.html" data-i18n="footerTerms">Términos de servicio</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">Aviso legal</a>
+      <a href="how-we-verify.html" class="t2-ft">Cómo comprobamos</a>
+      <a href="faq.html" data-i18n="footerFAQ">Preguntas frecuentes</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely. Todos los derechos reservados. Los resultados de los cálculos son estimaciones y deben verificarse para decisiones importantes.</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de subredes IP (IPv4 / CIDR)","item":"https://calcrely.com/es/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de subredes IP (IPv4 / CIDR)","url":"https://calcrely.com/es/ip-subnet-calculator.html","description":"Calculadora de subredes IPv4 gratis: introduce una IP y un prefijo (por ejemplo 192.168.1.10/24) y obtén la dirección de red, la máscara, la wildcard, el primer y último host, el broadcast y el número de hosts.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos hosts tiene una /24?", "acceptedAnswer": {"@type": "Answer", "text": "256 direcciones y 254 hosts utilizables: la primera (red) y la última (broadcast) están reservadas."}}, {"@type": "Question", "name": "¿Cuál es la máscara de una /26?", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192: 64 direcciones y 62 hosts utilizables por subred."}}, {"@type": "Question", "name": "¿Es 192.168.1.10 una IP pública?", "acceptedAnswer": {"@type": "Answer", "text": "No. 192.168.0.0/16 es uno de los rangos privados de la RFC 1918."}}, {"@type": "Question", "name": "¿Qué es una máscara wildcard?", "acceptedAnswer": {"@type": "Answer", "text": "La máscara de subred invertida (para /24 es 0.0.0.255); los routers la usan en listas de control de acceso."}}]}</script>
+</body>
+</html>
