@@ -4,7 +4,7 @@
 name: Social - publish videos
 on:
   schedule:
-    - cron: '13,43 * * * *'   # every 30 min (off the top of the hour); GitHub often delays/skips scheduled runs
+    - cron: '3,13,23,33,43,53 * * * *'   # every 10 min (off the hour): GitHub delays/skips many scheduled runs, more slots = smaller gaps; concurrency group prevents double posts
   push:                       # also run right away when the queue changes (owner pushes to staging)
     branches: [staging]
     paths: ['.github/social/queue.json', '.github/social/publish.py', '.github/workflows/social-publish.yml']
