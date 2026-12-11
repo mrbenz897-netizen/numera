@@ -3581,3 +3581,166 @@ document.addEventListener('click', e => {
   if(b){ e.preventDefault(); (b.id === 'rngGo' ? rngGo : pickGo)(); }
 });
 window.addEventListener('DOMContentLoaded', () => { if($('rngMin')) rngGo(); if($('pickList')) pickGo(); });
+
+/* ===== Batch: sleep, password, roman numerals, number bases, prime factors, time durations, week number — 12 Dec 2026 =====
+   Each tool listens on its own ids and does nothing on pages that lack them. */
+function nwShow(id, text, err){ const o = $(id); if(!o) return; o.textContent = text; o.classList.toggle('rng-err', !!err); }
+function nwMsg(id, k){ const o = $(id); return (o && o.dataset[k]) || k; }
+function nwLoc(){ return ovLocale(); }
+function nwNum(x, d){ return new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {maximumFractionDigits: d == null ? 2 : d}).format(x); }
+
+/* Sleep cycles (NINDS: first REM about 90 minutes after falling asleep; CDC: adults 18–60 need 7 or more hours). */
+function sleepCalc(){
+  if(!$('sleepTime')) return;
+  const t = $('sleepTime').value, lat = Math.round(get('sleepLatency')), mode = $('sleepMode').value, ul = $('sleepList');
+  const m = /^(\d{1,2}):(\d{2})$/.exec(t);
+  if(!m || !(lat >= 0 && lat <= 120)){ nwShow('sleepBest', nwMsg('sleepBest', 'err'), true); if(ul) ul.innerHTML = ''; return; }
+  const base = (+m[1]) * 60 + (+m[2]);
+  const fmt = mins => { const x = ((mins % 1440) + 1440) % 1440; return new Intl.DateTimeFormat(nwLoc(), {hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone:'UTC'}).format(new Date(Date.UTC(2026, 0, 1, Math.floor(x / 60), x % 60))); };
+  const at = n => mode === 'wake' ? base - lat - n * 90 : base + lat + n * 90;
+  nwShow('sleepBest', fmt(at(6)) + '  ·  ' + fmt(at(5)));
+  if(ul){
+    ul.innerHTML = '';
+    [6, 5, 4, 3].forEach(n => {
+      const li = document.createElement('li');
+      li.textContent = fmt(at(n)) + ' — ' + n + ' ' + (ul.dataset.cycles || 'cycles') + ' · ' + nwNum(n * 1.5, 1) + ' ' + (ul.dataset.h || 'h');
+      if(n >= 5) li.className = 'sleep-best';
+      ul.appendChild(li);
+    });
+  }
+}
+
+/* Password generator: crypto.getRandomValues + rejection sampling (rngInt); every chosen character set appears at least once. */
+const PW_SETS = {pwLower: 'abcdefghijklmnopqrstuvwxyz', pwUpper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', pwDigits: '0123456789', pwSymbols: '!@#$%^&*()-_=+[]{};:,.?/~'};
+function pwGo(){
+  if(!$('pwLen')) return;
+  const len = Math.floor(get('pwLen')), noAmb = $('pwNoAmb').checked;
+  const sets = Object.keys(PW_SETS).filter(k => $(k).checked).map(k => noAmb ? PW_SETS[k].replace(/[0O1lI|]/g, '') : PW_SETS[k]);
+  if(!sets.length){ nwShow('pwOut', nwMsg('pwOut', 'errNone'), true); setT('pwBits', '—'); setT('pwStrength', '—'); return; }
+  if(!(len >= Math.max(4, sets.length) && len <= 128)){ nwShow('pwOut', nwMsg('pwOut', 'errLen'), true); setT('pwBits', '—'); setT('pwStrength', '—'); return; }
+  const pool = sets.join(''); let pw;
+  do { pw = ''; for(let i = 0; i < len; i++) pw += pool[rngInt(pool.length)]; } while(!sets.every(s => [...pw].some(c => s.includes(c))));
+  nwShow('pwOut', pw);
+  const bits = len * Math.log2(pool.length), st = $('pwStrength');
+  setT('pwBits', nwNum(Math.floor(bits), 0));
+  const lv = len < 8 ? 'weak' : (len < 15 || bits < 60) ? 'fair' : bits < 100 ? 'strong' : 'vstrong';
+  if(st){ st.textContent = st.dataset[lv] || lv; st.dataset.level = lv; }
+}
+function pwCopy(){
+  const o = $('pwOut'), b = $('pwCopy'); if(!o || o.classList.contains('rng-err')) return;
+  const done = () => { if(b){ const t = b.textContent; b.textContent = b.dataset.done || '✓'; setTimeout(() => { b.textContent = t; }, 1500); } };
+  if(navigator.clipboard) navigator.clipboard.writeText(o.textContent).then(done, done); else done();
+}
+
+/* Roman numerals (standard subtractive form, 1–3999). */
+const ROM = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+function toRoman(n){ let s = '', parts = []; for(const [v, r] of ROM){ while(n >= v){ s += r; n -= v; parts.push(r + ' = ' + v); } } return [s, parts]; }
+function fromRoman(s){
+  const V = {I:1,V:5,X:10,L:50,C:100,D:500,M:1000}; let n = 0;
+  for(let i = 0; i < s.length; i++){ const a = V[s[i]], b = V[s[i + 1]] || 0; n += a < b ? -a : a; }
+  return toRoman(n)[0] === s ? n : null;             // reject non-standard forms such as IIII or VX
+}
+function romanCalc(){
+  if(!$('romIn')) return;
+  const raw = $('romIn').value.trim().toUpperCase().replace(/\s+/g, '');
+  if(/^\d+$/.test(raw)){
+    const n = parseInt(raw, 10);
+    if(n < 1 || n > 3999){ nwShow('romOut', nwMsg('romOut', 'errRange'), true); setT('romSteps', '—'); return; }
+    const [r, parts] = toRoman(n); nwShow('romOut', r); setT('romSteps', parts.join(' + ').replace(/ = (\d+)/g, ' ($1)')); return;
+  }
+  if(/^[IVXLCDM]+$/.test(raw)){
+    const n = fromRoman(raw);
+    if(n == null){ nwShow('romOut', nwMsg('romOut', 'errForm'), true); setT('romSteps', '—'); return; }
+    nwShow('romOut', String(n)); setT('romSteps', toRoman(n)[1].join(' + ')); return;
+  }
+  nwShow('romOut', nwMsg('romOut', 'errChars'), true); setT('romSteps', '—');
+}
+
+/* Number bases 2–36 with BigInt (any size, negative numbers allowed). */
+const NB_DIG = '0123456789abcdefghijklmnopqrstuvwxyz';
+function nbParse(s, b){
+  s = s.trim().toLowerCase().replace(/[\s_]/g, ''); let neg = false;
+  if(s.startsWith('-')){ neg = true; s = s.slice(1); }
+  if(b === 16) s = s.replace(/^0x/, ''); if(b === 2) s = s.replace(/^0b/, ''); if(b === 8) s = s.replace(/^0o/, '');
+  if(!s) return null; let n = 0n; const B = BigInt(b);
+  for(const c of s){ const d = NB_DIG.indexOf(c); if(d < 0 || d >= b) return null; n = n * B + BigInt(d); }
+  return neg ? -n : n;
+}
+function nbFmt(n, b){ return (n < 0n ? '-' + (-n).toString(b) : n.toString(b)).toUpperCase(); }
+function nbCalc(){
+  if(!$('nbIn')) return;
+  const from = Math.floor(get('nbFrom')), to = Math.floor(get('nbTo'));
+  const ids = ['nbBin', 'nbOct', 'nbDec', 'nbHex', 'nbCustom'];
+  if(!(from >= 2 && from <= 36) || !(to >= 2 && to <= 36)){ nwShow('nbMsg', nwMsg('nbMsg', 'errBase'), true); ids.forEach(i => setT(i, '—')); return; }
+  const n = nbParse($('nbIn').value, from);
+  if(n == null){ nwShow('nbMsg', nwMsg('nbMsg', 'errDigits').replace('{b}', from), true); ids.forEach(i => setT(i, '—')); return; }
+  nwShow('nbMsg', '');
+  setT('nbBin', nbFmt(n, 2)); setT('nbOct', nbFmt(n, 8)); setT('nbDec', n.toString(10)); setT('nbHex', nbFmt(n, 16)); setT('nbCustom', nbFmt(n, to));
+}
+
+/* Prime factorization by trial division (2 … 10^12). */
+function pfCalc(){
+  if(!$('pfIn')) return;
+  const raw = $('pfIn').value.replace(/[\s,٬.]/g, ''), n0 = Number(raw);
+  const ids = ['pfPrime', 'pfFactors', 'pfDivCount', 'pfDivisors'];
+  if(!/^\d+$/.test(raw) || n0 < 2 || n0 > 1e12){ nwShow('pfMsg', nwMsg('pfMsg', 'err'), true); ids.forEach(i => setT(i, '—')); return; }
+  nwShow('pfMsg', '');
+  let n = n0; const f = [];
+  for(let p = 2; p * p <= n; p += (p === 2 ? 1 : 2)){ let k = 0; while(n % p === 0){ n /= p; k++; } if(k) f.push([p, k]); }
+  if(n > 1) f.push([n, 1]);
+  const sup = k => String(k).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  const box = $('pfPrime');
+  if(box) box.textContent = (f.length === 1 && f[0][1] === 1) ? (box.dataset.yes || 'prime') : (box.dataset.no || 'composite');
+  setT('pfFactors', f.map(([p, k]) => p + (k > 1 ? sup(k) : '')).join(' × '));
+  const cnt = f.reduce((a, [, k]) => a * (k + 1), 1); setT('pfDivCount', String(cnt));
+  if(cnt <= 240){
+    let d = [1]; f.forEach(([p, k]) => { const nx = []; d.forEach(x => { let m = 1; for(let i = 0; i <= k; i++){ nx.push(x * m); m *= p; } }); d = nx; });
+    setT('pfDivisors', d.sort((a, b) => a - b).join(', '));
+  } else setT('pfDivisors', nwMsg('pfDivisors', 'many'));
+}
+
+/* Time durations: add / subtract h:m:s, and decimal hours ⇄ hours and minutes. */
+function durCalc(){
+  if(!$('durH1')) return;
+  const s1 = get('durH1') * 3600 + get('durM1') * 60 + get('durS1'), s2 = get('durH2') * 3600 + get('durM2') * 60 + get('durS2');
+  let t = Math.round($('durOp').value === 'sub' ? s1 - s2 : s1 + s2); const neg = t < 0; t = Math.abs(t);
+  const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60, p = x => String(x).padStart(2, '0');
+  setT('durRes', (neg ? '−' : '') + h + ':' + p(m) + ':' + p(s));
+  const dd = Math.floor(h / 24), o = $('durDays');
+  if(o) o.textContent = dd ? (neg ? '−' : '') + dd + ' ' + (o.dataset.d || 'd') + ' ' + (h % 24) + ':' + p(m) + ':' + p(s) : '—';
+  setT('durHours', (neg ? '−' : '') + nwNum(t / 3600, 4)); setT('durMins', (neg ? '−' : '') + nwNum(t / 60, 2)); setT('durSecs', (neg ? '−' : '') + nwNum(t, 0));
+  const dec = get('durDec'), dm = Math.round(Math.abs(dec) * 60), o2 = $('durDecOut');
+  if(o2) o2.textContent = (dec < 0 ? '−' : '') + Math.floor(dm / 60) + ' ' + (o2.dataset.h || 'h') + ' ' + (dm % 60) + ' ' + (o2.dataset.m || 'min') + '  (' + Math.floor(dm / 60) + ':' + p(dm % 60) + ')';
+  setT('durDecMin', nwNum(dm, 0));
+}
+
+/* Week number (ISO 8601: weeks start on Monday; week 1 contains the year's first Thursday) and day of the year. */
+function wkCalc(){
+  if(!$('wkDate')) return;
+  const v = $('wkDate').value, ids = ['wkDay', 'wkIso', 'wkDoy', 'wkLeft', 'wkQ'];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){ ids.forEach(i => setT(i, '—')); return; }
+  const d = new Date(v + 'T00:00:00Z'), y = d.getUTCFullYear(), day = 86400000;
+  const doy = Math.round((d - Date.UTC(y, 0, 1)) / day) + 1, len = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+  const th = new Date(d.getTime() + (3 - (d.getUTCDay() + 6) % 7) * day), wy = th.getUTCFullYear();
+  const week = Math.floor(Math.round((th - Date.UTC(wy, 0, 1)) / day) / 7) + 1;
+  const o = $('wkIso'), oD = $('wkDoy');
+  setT('wkDay', new Intl.DateTimeFormat(nwLoc(), {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'}).format(d));
+  if(o) o.textContent = (o.dataset.tpl || 'Week {w} of {y}').replace('{w}', week).replace('{y}', wy);
+  if(oD) oD.textContent = (oD.dataset.tpl || '{d} of {n}').replace('{d}', doy).replace('{n}', len);
+  setT('wkLeft', String(len - doy)); setT('wkQ', 'Q' + (Math.floor(d.getUTCMonth() / 3) + 1));
+}
+function nwInit(){
+  const w = $('wkDate'); if(w && !w.value) w.value = new Date().toISOString().slice(0, 10);
+  sleepCalc(); romanCalc(); nbCalc(); pfCalc(); durCalc(); wkCalc(); if($('pwLen')) pwGo();
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const id = (e.target && e.target.id) || '';
+  if(/^sleep/.test(id)) sleepCalc(); else if(/^rom/.test(id)) romanCalc(); else if(/^nb/.test(id)) nbCalc();
+  else if(/^pf/.test(id)) pfCalc(); else if(/^dur/.test(id)) durCalc(); else if(/^wk/.test(id)) wkCalc(); else if(/^pw/.test(id) && id !== 'pwOut') pwGo();
+}));
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#pwGo, #pwCopy');
+  if(b){ e.preventDefault(); (b.id === 'pwGo' ? pwGo : pwCopy)(); }
+});
+document.addEventListener('numera:languagechange', () => { sleepCalc(); wkCalc(); durCalc(); });
+window.addEventListener('DOMContentLoaded', nwInit);
