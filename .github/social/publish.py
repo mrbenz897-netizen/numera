@@ -279,10 +279,12 @@ def reminder(it, p, intro=None):
     if not (tok and repo):
         raise Skip('no GITHUB_TOKEN for reminder issue')
     names = {'tiktok': 'تيك توك', 'snapchat': 'سناب شات', 'whatsapp': 'قناة واتساب'}
-    body = (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
+    owner = E('GITHUB_REPOSITORY_OWNER') or repo.split('/')[0]
+    body = f'@{owner} ' + (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
         f'🎬 الفيديو: {it.get("video") or it.get("image", "")}\n\n```\n{text_for(p, it)}\n```'
     _, r, _ = http('POST', f'https://api.github.com/repos/{repo}/issues',
-                   {'title': f'📣 {names.get(p, p)} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body},
+                   {'title': f'📣 {names.get(p, p)} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body,
+                    'assignees': [E('GITHUB_REPOSITORY_OWNER') or repo.split('/')[0]]},  # assigned -> GitHub always e-mails the owner
                    {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json'})
     return r.get('html_url', 'issue')
 
