@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Note: GitHub delays scheduled runs (often 60-90 min); a push touching this file starts a run at once.
 """Social publish guard — posts queued videos to our own accounts (official APIs only).
 
 Queue:  .github/social/queue.json  (list of items, see README.md)
