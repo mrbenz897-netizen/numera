@@ -211,6 +211,29 @@ V = [
  ('log-calculator.html', {'lgX': '1000', 'lgBase': '10'}, {'lgRes': 3, 'lgLog10': 3, 'lgLn': A(math.log(1000), 0.001)}),
  ('log-calculator.html', {'lgX': '1024', 'lgBase': '2'}, {'lgRes': 10, 'lgLog2': 10}),
  ('log-calculator.html', {'lgX': '81', 'lgBase': '3'}, {'lgRes': 4}),
+    # ---------------- batch 4 (12 Dec 2026)
+ ('percent-error-calculator.html', {'pceObs': 9.6, 'pceTrue': 9.81}, {'pceErr': abs(9.6 - 9.81) / 9.81 * 100, 'pceSigned': (9.6 - 9.81) / 9.81 * 100, 'pceAbs': 0.21}),
+ ('percent-error-calculator.html', {'pceObs': 110, 'pceTrue': 100}, {'pceErr': 10, 'pceSigned': 10}),
+ ('half-life-calculator.html', {'hlfN0': 100, 'hlfH': 5730, 'hlfT': 11460, 'hlfPct': 10}, {'hlfN': 25, 'hlfHalves': 2, 'hlfTime': 5730 * math.log2(10), 'hlfLambda': math.log(2) / 5730, 'hlfTau': 5730 / math.log(2)}),
+ ('half-life-calculator.html', {'hlfH': 8, 'hlfT': 24}, {'hlfN': 12.5, 'hlfHalves': 3}),
+ ('rounding-calculator.html', {'rndX': '2.345', 'rndMode': 'dp', 'rndN': '2'}, {'rndHu': 2.35, 'rndHe': 2.34, 'rndUp': 2.35, 'rndDn': 2.34, 'rndTr': 2.34}),   # exact decimal; NIST SP 811 B.7.1 half-even
+ ('rounding-calculator.html', {'rndX': '-2.5', 'rndN': '0'}, {'rndHu': -3, 'rndHe': -2, 'rndUp': -2, 'rndDn': -3, 'rndTr': -2}),
+ ('rounding-calculator.html', {'rndX': '123456', 'rndMode': 'sig', 'rndN': '2'}, {'rndHu': 120000}),
+ ('scientific-notation-calculator.html', {'xpnIn': '0.000345', 'xpnSig': ''}, {'xpnE': T('3.45E-4'), 'xpnMant': 3.45, 'xpnExp': -4, 'xpnDec': T('0.000345')}),
+ ('scientific-notation-calculator.html', {'xpnIn': '6.022e23'}, {'xpnE': T('6.022E23'), 'xpnExp': 23, 'xpnEng': 602.2}),
+ ('dice-roller.html', {'diceCount': 2, 'diceSides': '6', 'diceMod': 0, 'diceTarget': 7}, {'diceMin': 2, 'diceMax': 12, 'diceAvg': 7, 'diceEq': 6 / 36 * 100, 'diceGe': 21 / 36 * 100}),
+ ('dice-roller.html', {'diceCount': 3, 'diceTarget': 15}, {'diceGe': 20 / 216 * 100, 'diceAvg': 10.5}),   # 15..18: 10 + 6 + 3 + 1 of 216
+ ('protein-calculator.html', {'prtW': 70, 'prtUnit': 'kg', 'prtGroup': 'adult', 'prtCal': 2000}, {'prtDay': 56, 'prtPerKg': 0.8, 'prtAmdr': 2000 * 0.10 / 4, 'prtPct': 56 * 4 / 2000 * 100}),   # Health Canada RDA 0.80 g/kg
+ ('protein-calculator.html', {'prtGroup': 'active'}, {'prtDay': 70 * 1.4, 'prtPerKg': 1.4}),   # ISSN 1.4-2.0 g/kg
+ ('protein-calculator.html', {'prtGroup': 'preg', 'prtUnit': 'lb', 'prtW': 150}, {'prtDay': 150 * 0.45359237 * 1.1}),
+ ('pregnancy-weight-gain-calculator.html', {'gwtUnit': 'metric', 'gwtH': 165, 'gwtW': 60, 'gwtNow': 65, 'gwtType': 'single'}, {'gwtBmi': 60 / 1.65 ** 2, 'gwtCat': T('Normal'), 'gwtGain': 25 * 0.45359237, 'gwtTarget': 60 + 25 * 0.45359237, 'gwtSoFar': 5}),   # CDC 25-35 lb
+ ('pregnancy-weight-gain-calculator.html', {'gwtType': 'twins'}, {'gwtGain': 37 * 0.45359237}),   # CDC twins 37-54 lb
+ ('pregnancy-weight-gain-calculator.html', {'gwtType': 'single', 'gwtW': 90}, {'gwtCat': T('Obese'), 'gwtGain': 11 * 0.45359237}),   # BMI 33.1 -> 11-20 lb
+ ('rent-vs-buy-calculator.html', {'rvbPrice': 300000, 'rvbDown': 20, 'rvbRate': 6.5, 'rvbTerm': 30, 'rvbRent': 1500, 'rvbApp': 3, 'rvbRentUp': 3, 'rvbInv': 5, 'rvbOwn': 1.5, 'rvbBuyC': 3, 'rvbSellC': 6, 'rvbYears': 10},
+  {'rvbMonthly': amort(240000, 6.5, 360), 'rvbEquity': A(300000 * 1.03 ** 10 - (240000 * (1 + 6.5 / 1200) ** 120 - amort(240000, 6.5, 360) * ((1 + 6.5 / 1200) ** 120 - 1) / (6.5 / 1200)), 0.5), 'rvbVerdict': T('Buying')}),
+ ('rent-vs-buy-calculator.html', {'rvbYears': 2}, {'rvbVerdict': T('Renting')}),   # 9 % transaction costs not recovered in 2 years
+ ('shoe-size-converter.html', {'shoeSys': 'eu', 'shoeVal': 42}, {'shoeUk': 8, 'shoeUsm': 9, 'shoeUsw': 10, 'shoeCm': 26.5, 'shoeMondo': 265}),   # last 28 cm = 11.02 in -> UK 3 x 11.02 - 25
+ ('shoe-size-converter.html', {'shoeSys': 'cm', 'shoeVal': 25}, {'shoeEu': 40, 'shoeUk': 6.5, 'shoeMondo': 250}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),

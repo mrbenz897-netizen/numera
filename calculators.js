@@ -3897,3 +3897,254 @@ function b3Init(){
 }));
 document.addEventListener('numera:languagechange', () => { btuCalc(); pdCalc(); alCalc(); ipCalc(); tzCalc(); lgCalc(); });
 window.addEventListener('DOMContentLoaded', b3Init);
+
+/* ===== Batch 4: percent error, half-life, rounding, scientific notation, dice, protein, pregnancy weight gain, rent vs buy, shoe size — 12 Dec 2026 ===== */
+const B4P10 = n => 10n ** BigInt(n);
+const B4SUP = s => String(s).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+function b4Dec(){ return nwNum(1.5, 1).replace(/[\d\u200e\u200f\u061c\s]/g, '') || '.'; }
+function b4Fail(ids, msg, k){ ids.forEach(i => setT(i, '—')); if(msg) msg.textContent = (msg.dataset && msg.dataset[k]) || ''; }
+function b4Ok(msg){ if(msg) msg.textContent = ''; }
+function b4Fix(x, d){ return new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: d, maximumFractionDigits: d}).format(x); }
+function b4G(y){
+  if(!isFinite(y)) return '—';
+  const a = Math.abs(y);
+  if(y !== 0 && (a < 1e-6 || a >= 1e15)){ const p = y.toExponential(5).split('e'); return nwNum(+p[0], 5) + ' × 10' + B4SUP(+p[1]); }
+  return nwNum(y, a >= 1000 ? 2 : a >= 1 ? 4 : 8);
+}
+function b4In(id){ const e = $(id); if(!e) return NaN; const s = String(e.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); }
+/* Exact decimal parsing: value = (neg ? -1 : 1) * D * 10^-k, D a BigInt. Accepts 1,5 / 3.45e-4 / 3.45 × 10^-4 / 3.45×10⁻⁴. */
+function b4Parse(s){
+  s = String(s == null ? '' : s).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, c => '0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]);
+  s = s.replace(/[\s\u00a0\u202f']/g, '').replace(/[−–]/g, '-').replace(/[×xX·*]10\^?([+-]?\d+)$/, 'e$1');
+  if(s.includes(',') && !s.includes('.') && (s.match(/,/g) || []).length === 1) s = s.replace(',', '.'); else s = s.replace(/,/g, '');
+  const m = s.match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d{1,4}))?$/);
+  if(!m || ((m[2] || '') + (m[3] || '')) === '') return null;
+  const fp = m[3] || ''; let D = BigInt(((m[2] || '') + fp) || '0'), k = fp.length - parseInt(m[4] || '0', 10);
+  if(k < 0){ D *= B4P10(-k); k = 0; }
+  return {neg: m[1] === '-' && D !== 0n, D, k};
+}
+/* integer quotient of X / div (X >= 0) rounded with mode: hu half away from zero, he half to even (NIST SP 811 B.7.1), up ceiling, dn floor, tr truncate */
+function b4Q(neg, X, div, mode){
+  let Q = X / div; const R = X % div;
+  if(R !== 0n){
+    const t = 2n * R; let inc = false;
+    if(mode === 'hu') inc = t >= div; else if(mode === 'he') inc = t > div || (t === div && Q % 2n === 1n);
+    else if(mode === 'up') inc = !neg; else if(mode === 'dn') inc = neg;
+    if(inc) Q += 1n;
+  }
+  return Q;
+}
+function b4RoundQ(p, q, mode){
+  if(p.k <= q) return {neg: p.neg, D: p.D * B4P10(q - p.k), k: q};
+  const Q = b4Q(p.neg, p.D, B4P10(p.k - q), mode);
+  return {neg: p.neg && Q !== 0n, D: Q, k: q};
+}
+function b4Str(p, dec){
+  let D = p.D, k = p.k; if(k < 0){ D *= B4P10(-k); k = 0; }
+  let s = D.toString(); if(k > 0){ s = s.padStart(k + 1, '0'); s = s.slice(0, -k) + (dec || '.') + s.slice(-k); }
+  return (p.neg && D !== 0n ? '−' : '') + s;
+}
+function b4Lead(p){ return p.D.toString().length - 1 - p.k; }   /* power of ten of the leading digit */
+
+/* Percent error = |measured − accepted| ÷ |accepted| × 100 */
+function pceCalc(){
+  if(!$('pceObs')) return;
+  const ids = ['pceErr', 'pceSigned', 'pceAbs', 'pceRel', 'pceDiff'], msg = $('pceMsg');
+  const o = b4In('pceObs'), t = b4In('pceTrue');
+  if(!isFinite(o) || !isFinite(t)) return b4Fail(ids, msg, 'x');
+  if(t === 0) return b4Fail(ids, msg, 'zero');
+  b4Ok(msg);
+  const d = o - t, pe = Math.abs(d) / Math.abs(t) * 100, avg = Math.abs(o + t) / 2;
+  setT('pceErr', nwNum(pe, 4) + ' %');
+  setT('pceSigned', (d < 0 ? '−' : d > 0 ? '+' : '') + nwNum(pe, 4) + ' %');
+  setT('pceAbs', b4G(Math.abs(d))); setT('pceRel', b4G(Math.abs(d) / Math.abs(t)));
+  setT('pceDiff', avg ? nwNum(Math.abs(d) / avg * 100, 4) + ' %' : '—');
+}
+
+/* Half-life: N = N0 · (1/2)^(t / T½); λ = ln 2 / T½; τ = 1 / λ (NRC glossary: half-life) */
+function hlfCalc(){
+  if(!$('hlfN0')) return;
+  const ids = ['hlfN', 'hlfFrac', 'hlfHalves', 'hlfLambda', 'hlfTau', 'hlfTime'], msg = $('hlfMsg');
+  const N0 = b4In('hlfN0'), H = b4In('hlfH'), t = b4In('hlfT'), pct = b4In('hlfPct');
+  if(!(N0 > 0) || !(H > 0) || !(t >= 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const halves = t / H, frac = Math.pow(0.5, halves), lam = Math.LN2 / H;
+  setT('hlfN', b4G(N0 * frac)); setT('hlfFrac', b4G(frac * 100) + ' %'); setT('hlfHalves', b4G(halves));
+  setT('hlfLambda', b4G(lam)); setT('hlfTau', b4G(1 / lam));
+  setT('hlfTime', pct > 0 && pct < 100 ? b4G(H * Math.log2(100 / pct)) : '—');
+}
+
+/* Rounding with exact decimal arithmetic; all five rules side by side */
+function rndCalc(){
+  if(!$('rndX')) return;
+  const ids = ['rndHu', 'rndHe', 'rndUp', 'rndDn', 'rndTr'], MODES = ['hu', 'he', 'up', 'dn', 'tr'], msg = $('rndMsg');
+  const p = b4Parse($('rndX').value), mode = $('rndMode').value, nraw = $('rndN').value.trim(), dec = b4Dec();
+  if(!p) return b4Fail(ids, msg, 'x');
+  if(mode === 'mult'){
+    const m = b4Parse(nraw); if(!m || m.D === 0n || m.neg) return b4Fail(ids, msg, 'm');
+    const K = Math.max(p.k, m.k), X = p.D * B4P10(K - p.k), M = m.D * B4P10(K - m.k);
+    b4Ok(msg);
+    MODES.forEach((md, i) => { const Q = b4Q(p.neg, X, M, md); setT(ids[i], b4Str({neg: p.neg && Q !== 0n, D: Q * m.D, k: m.k}, dec)); });
+    return;
+  }
+  const n = Number(nraw);
+  if(nraw === '' || !Number.isInteger(n) || (mode === 'sig' ? (n < 1 || n > 30) : (n < -15 || n > 30))) return b4Fail(ids, msg, 'n');
+  b4Ok(msg);
+  if(mode === 'sig' && p.D === 0n){ ids.forEach(i => setT(i, '0')); return; }
+  const q = mode === 'sig' ? n - 1 - b4Lead(p) : n;
+  MODES.forEach((md, i) => setT(ids[i], b4Str(b4RoundQ(p, q, md), dec)));
+}
+
+/* Scientific, E and engineering notation (NIST SP 811 B.2 writes factors as a number ≥ 1 and < 10 followed by E and the power of ten) */
+function xpnCalc(){
+  if(!$('xpnIn')) return;
+  const ids = ['xpnSci', 'xpnE', 'xpnEng', 'xpnDec', 'xpnMant', 'xpnExp'], msg = $('xpnMsg');
+  let p = b4Parse($('xpnIn').value); const sraw = $('xpnSig').value.trim(), dec = b4Dec();
+  if(!p) return b4Fail(ids, msg, 'x');
+  let n = null;
+  if(sraw !== ''){ n = Number(sraw); if(!Number.isInteger(n) || n < 1 || n > 30) return b4Fail(ids, msg, 'n'); }
+  b4Ok(msg);
+  if(p.D === 0n){ ['xpnSci', 'xpnEng', 'xpnDec', 'xpnMant', 'xpnExp'].forEach(i => setT(i, '0')); setT('xpnE', '0E0'); return; }
+  if(n){ p = b4RoundQ(p, n - 1 - b4Lead(p), 'hu'); if(p.k < 0){ p = {neg: p.neg, D: p.D * B4P10(-p.k), k: 0}; } }
+  const E = b4Lead(p), ds = p.D.toString(), sg = p.neg ? '−' : '';
+  let digs = n ? ds.slice(0, n).padEnd(n, '0') : (ds.replace(/0+$/, '') || '0');
+  const mant = (d, sep) => d[0] + (d.length > 1 ? sep + d.slice(1) : '');
+  setT('xpnSci', sg + mant(digs, dec) + ' × 10' + B4SUP(E));
+  setT('xpnE', (p.neg ? '-' : '') + mant(digs, '.') + 'E' + E);
+  const e3 = Math.floor(E / 3) * 3, sh = E - e3, ip = digs.slice(0, sh + 1).padEnd(sh + 1, '0'), fr = digs.slice(sh + 1);
+  setT('xpnEng', sg + ip + (fr ? dec + fr : '') + ' × 10' + B4SUP(e3));
+  setT('xpnDec', Math.abs(E) > 100 ? '—' : b4Str(n ? p : {neg: p.neg, D: BigInt(digs), k: digs.length - 1 - E}, dec));
+  setT('xpnMant', sg + mant(digs, dec)); setT('xpnExp', String(E).replace('-', '−'));
+}
+
+/* Dice: exact distribution of the total by convolution; rolls use crypto.getRandomValues with rejection sampling */
+function diceDist(n, s){
+  let d = [1];
+  for(let i = 0; i < n; i++){ const nd = new Array(d.length + s - 1).fill(0); for(let a = 0; a < d.length; a++){ const v = d[a] / s; if(v) for(let f = 0; f < s; f++) nd[a + f] += v; } d = nd; }
+  return d;   /* index 0 = total n */
+}
+function diceVals(){ return {n: Math.round(b4In('diceCount')), s: parseInt($('diceSides').value, 10), mod: Math.round(b4In('diceMod') || 0), t: Math.round(b4In('diceTarget'))}; }
+function diceCalc(){
+  if(!$('diceCount')) return;
+  const ids = ['diceMin', 'diceMax', 'diceAvg', 'diceMost', 'diceEq', 'diceGe'], msg = $('diceMsg');
+  const {n, s, mod, t} = diceVals();
+  if(!(n >= 1 && n <= 30) || !(s >= 2 && s <= 1000) || !(Math.abs(mod) <= 1000)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const d = diceDist(n, s), mx = Math.max(...d), top = d.map((v, i) => v >= mx * (1 - 1e-9) ? i + n + mod : null).filter(v => v !== null);
+  setT('diceMin', nwNum(n + mod, 0)); setT('diceMax', nwNum(n * s + mod, 0)); setT('diceAvg', nwNum(n * (s + 1) / 2 + mod, 2));
+  setT('diceMost', top.length > 1 ? nwNum(top[0], 0) + '–' + nwNum(top[top.length - 1], 0) : nwNum(top[0], 0));
+  if(!isFinite(t)){ setT('diceEq', '—'); setT('diceGe', '—'); return; }
+  const i = t - n - mod, eq = i >= 0 && i < d.length ? d[i] : 0;
+  let ge = 0; for(let j = Math.max(0, i); j < d.length; j++) ge += d[j]; if(i < 0) ge = 1;
+  const pc = v => (v > 0 && v < 1e-6 ? b4G(v * 100) : nwNum(v * 100, 4)) + ' %';
+  setT('diceEq', pc(eq)); setT('diceGe', pc(Math.min(1, ge)));
+}
+function diceRand(s){ const a = new Uint32Array(1), lim = Math.floor(4294967296 / s) * s; let x; do { crypto.getRandomValues(a); x = a[0]; } while(x >= lim); return x % s + 1; }
+function diceRoll(){
+  const o = $('diceOut'); if(!o) return;
+  const {n, s, mod} = diceVals();
+  if(!(n >= 1 && n <= 30) || !(s >= 2 && s <= 1000)){ o.textContent = '—'; return; }
+  const r = []; for(let i = 0; i < n; i++) r.push(diceRand(s));
+  const tot = r.reduce((a, b) => a + b, 0) + mod;
+  o.textContent = r.join(' + ') + (mod ? (mod > 0 ? ' + ' : ' − ') + Math.abs(mod) : '') + ' = ' + tot;
+}
+
+/* Protein: Health Canada DRI RDA g/kg/day (adults 0.80, 14–18 y 0.85, 4–13 y 0.95, pregnancy 1.1); ISSN 1.4–2.0 g/kg/day for exercising people; AMDR 10–35 % of energy (children and teens 10–30 %) */
+const PRT = {adult: [0.8], teen: [0.85], child: [0.95], preg: [1.1], active: [1.4, 2.0]};
+function prtCalc(){
+  if(!$('prtW')) return;
+  const ids = ['prtDay', 'prtPerKg', 'prtMeal', 'prtAmdr', 'prtPct'], msg = $('prtMsg');
+  const w = b4In('prtW'), kg = $('prtUnit').value === 'lb' ? w * 0.45359237 : w, g = $('prtGroup').value, cal = b4In('prtCal'), f = PRT[g] || PRT.adult;
+  if(!(kg >= 10 && kg <= 300)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const lo = kg * f[0], hi = kg * (f[1] || f[0]), rng = (a, b, d) => Math.abs(a - b) < 1e-9 ? nwNum(a, d) : nwNum(a, d) + '–' + nwNum(b, d);
+  setT('prtDay', rng(lo, hi, 0) + ' g'); setT('prtPerKg', (f[1] ? b4Fix(f[0], 2) + '–' + b4Fix(f[1], 2) : b4Fix(f[0], 2)) + ' g/kg');
+  setT('prtMeal', rng(lo / 3, hi / 3, 0) + ' g');
+  const top = (g === 'teen' || g === 'child') ? 0.30 : 0.35;
+  if(cal >= 800 && cal <= 8000){ setT('prtAmdr', nwNum(cal * 0.10 / 4, 0) + '–' + nwNum(cal * top / 4, 0) + ' g'); setT('prtPct', rng(lo * 4 / cal * 100, hi * 4 / cal * 100, 1) + ' %'); }
+  else { setT('prtAmdr', '—'); setT('prtPct', '—'); }
+}
+
+/* Pregnancy weight gain by pre-pregnancy BMI (CDC / Institute of Medicine, pounds; twins underweight per CDC note) */
+const GWT = {single: [[28, 40], [25, 35], [15, 25], [11, 20]], twins: [[50, 62], [37, 54], [31, 50], [25, 42]]};
+function gwtCalc(){
+  if(!$('gwtH')) return;
+  const ids = ['gwtBmi', 'gwtCat', 'gwtGain', 'gwtTarget', 'gwtSoFar', 'gwtLeft'], msg = $('gwtMsg');
+  const imp = $('gwtUnit').value === 'imperial', h = b4In('gwtH'), w = b4In('gwtW'), now = b4In('gwtNow');
+  const m = imp ? h * 0.0254 : h / 100, kg = imp ? w * 0.45359237 : w;
+  if(!(m >= 1.2 && m <= 2.3) || !(kg >= 30 && kg <= 250)) return b4Fail(ids, msg, 'x');
+  const bmi = kg / (m * m), c = bmi < 18.5 ? 0 : bmi < 25 ? 1 : bmi < 30 ? 2 : 3, tw = $('gwtType').value === 'twins';
+  const r = GWT[tw ? 'twins' : 'single'][c], u = imp ? 'lb' : 'kg', cv = lb => imp ? lb : lb * 0.45359237;
+  const f = x => (imp ? nwNum(x, 1) : b4Fix(x, 1)), lo = cv(r[0]), hi = cv(r[1]), pre = w;
+  const cat = $('gwtCat'); setT('gwtBmi', b4Fix(bmi, 1)); setT('gwtCat', cat ? (cat.dataset['c' + c] || '') : '');
+  setT('gwtGain', f(lo) + '–' + f(hi) + ' ' + u); setT('gwtTarget', f(pre + lo) + '–' + f(pre + hi) + ' ' + u);
+  if(isFinite(now) && now > 0){ const so = now - pre; setT('gwtSoFar', (so < 0 ? '−' : '') + f(Math.abs(so)) + ' ' + u); setT('gwtLeft', f(Math.max(0, lo - so)) + '–' + f(Math.max(0, hi - so)) + ' ' + u); }
+  else { setT('gwtSoFar', '—'); setT('gwtLeft', '—'); }
+  if(msg) msg.textContent = bmi >= 40 ? (msg.dataset.b40 || '') : (tw && c === 0 ? (msg.dataset.tw || '') : '');
+}
+
+/* switching units converts the entered values (cm <-> in, kg <-> lb) */
+function gwtSwap(){
+  const sel = $('gwtUnit'), cur = sel.value, prev = sel.dataset.u || 'metric';
+  if(cur === prev) return;
+  sel.dataset.u = cur; const imp = cur === 'imperial';
+  [['gwtH', 2.54], ['gwtW', 0.45359237], ['gwtNow', 0.45359237]].forEach(([id, k]) => {
+    const el = $(id); if(!el || el.value === '') return; const v = parseFloat(el.value); if(!isFinite(v)) return;
+    el.value = String(Math.round((imp ? v / k : v * k) * 10) / 10);
+  });
+}
+
+/* Rent vs buy: month-by-month net-worth comparison; whoever pays less each month invests the difference */
+function rvbSim(o, Y){
+  const L = o.P * (1 - o.d), r = o.rate / 1200, n = Math.round(o.term * 12);
+  const M = r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n, gi = Math.pow(1 + o.inv / 100, 1 / 12);
+  let bal = L, R = o.P * o.d + o.P * o.bc / 100, Bp = 0, rent = o.rent, V = o.P; const out = [];
+  for(let m = 1; m <= Y * 12; m++){
+    const own = V * o.own / 100 / 12; let pay = 0;
+    if(m <= n){ pay = M; bal = m === n ? 0 : bal * (1 + r) - M; }
+    R *= gi; Bp *= gi;
+    const diff = pay + own - rent; if(diff > 0) R += diff; else Bp -= diff;
+    if(m % 12 === 0){ V *= 1 + o.app / 100; out.push({buy: V * (1 - o.sc / 100) - bal + Bp, rent: R, eq: V - bal}); rent *= 1 + o.ru / 100; }
+  }
+  return {M, out};
+}
+function rvbCalc(){
+  if(!$('rvbPrice')) return;
+  const ids = ['rvbMonthly', 'rvbBuyW', 'rvbRentW', 'rvbDiff', 'rvbVerdict', 'rvbBreak', 'rvbEquity'], msg = $('rvbMsg');
+  const o = {P: b4In('rvbPrice'), d: b4In('rvbDown') / 100, rate: b4In('rvbRate'), term: b4In('rvbTerm'), rent: b4In('rvbRent'), app: b4In('rvbApp'), ru: b4In('rvbRentUp'), inv: b4In('rvbInv'), own: b4In('rvbOwn'), bc: b4In('rvbBuyC'), sc: b4In('rvbSellC')};
+  const Y = Math.round(b4In('rvbYears'));
+  const bad = !(o.P > 0) || !(o.d >= 0 && o.d < 1) || !(o.rate >= 0 && o.rate <= 30) || !(o.term >= 1 && o.term <= 40) || !(o.rent >= 0) || !(Y >= 1 && Y <= 30)
+    || [o.app, o.ru, o.inv].some(v => !(v >= -20 && v <= 30)) || [o.own, o.bc, o.sc].some(v => !(v >= 0 && v <= 20));
+  if(bad) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const s = rvbSim(o, 30), a = s.out[Y - 1], df = a.buy - a.rent, v = $('rvbVerdict');
+  setT('rvbMonthly', money(s.M)); setT('rvbBuyW', money(a.buy)); setT('rvbRentW', money(a.rent)); setT('rvbDiff', money(Math.abs(df)));
+  setT('rvbEquity', money(a.eq));
+  setT('rvbVerdict', v ? (Math.abs(df) < 0.005 * o.P ? v.dataset.tie : df > 0 ? v.dataset.buy : v.dataset.rent) || '' : '');
+  const be = s.out.findIndex(x => x.buy >= x.rent), b = $('rvbBreak');
+  setT('rvbBreak', be < 0 ? ((b && b.dataset.never) || '—') : nwNum(be + 1, 0));
+}
+
+/* Shoe sizes: last length L = foot length + 1.5 cm; EU (Paris point) = 1.5 × L in cm; UK = 3 × L in inches − 25; US men = UK + 1; US women = UK + 2 */
+function shoeCalc(){
+  if(!$('shoeVal')) return;
+  const ids = ['shoeEu', 'shoeUk', 'shoeUsm', 'shoeUsw', 'shoeCm', 'shoeIn', 'shoeMondo'], msg = $('shoeMsg');
+  const sys = $('shoeSys').value, v = b4In('shoeVal');
+  const L = sys === 'eu' ? v / 1.5 : sys === 'uk' ? (v + 25) * 2.54 / 3 : sys === 'usm' ? (v + 24) * 2.54 / 3 : sys === 'usw' ? (v + 23) * 2.54 / 3 : v + 1.5, F = L - 1.5;
+  if(!isFinite(v) || !(F >= 18 && F <= 36)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const h = x => nwNum(Math.round(x * 2) / 2, 1), uk = 3 * L / 2.54 - 25;
+  setT('shoeEu', h(1.5 * L)); setT('shoeUk', h(uk)); setT('shoeUsm', h(uk + 1)); setT('shoeUsw', h(uk + 2));
+  setT('shoeCm', nwNum(F, 1) + ' cm'); setT('shoeIn', nwNum(F / 2.54, 2) + ' in'); setT('shoeMondo', String(Math.round(F * 10)));
+}
+
+function b4All(){ pceCalc(); hlfCalc(); rndCalc(); xpnCalc(); diceCalc(); prtCalc(); gwtCalc(); rvbCalc(); shoeCalc(); }
+function b4Init(){ b4All(); diceRoll(); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const id = (e.target && e.target.id) || '';
+  if(/^pce/.test(id)) pceCalc(); else if(/^hlf/.test(id)) hlfCalc(); else if(/^rnd/.test(id)) rndCalc(); else if(/^xpn/.test(id)) xpnCalc();
+  else if(/^dice/.test(id)) diceCalc(); else if(/^prt/.test(id)) prtCalc(); else if(/^gwt/.test(id)){ if(id === 'gwtUnit' && e.type === 'change') gwtSwap(); gwtCalc(); } else if(/^rvb/.test(id)) rvbCalc(); else if(/^shoe/.test(id)) shoeCalc();
+}));
+document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#diceGo')) diceRoll(); });
+document.addEventListener('numera:languagechange', b4All);
+window.addEventListener('DOMContentLoaded', b4Init);
