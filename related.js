@@ -158,6 +158,13 @@
     const out = [];
     const add = x => { if(x && fileOf(x) !== page && !out.includes(x)) out.push(x); };
     (EXTRA[page] || []).map(byHref).forEach(add);
+    // category hubs list every dedicated page of their category (new pages appear automatically)
+    const isHub = /-calculators\.html$/.test(page) || ['converters.html', 'profit-loss.html', 'gold-calculator.html'].includes(page);
+    const own = isHub && tools.find(x => fileOf(x) === page);
+    if(own){
+      const seen = new Set(out.map(fileOf));
+      tools.forEach(x => { const f = fileOf(x); if(x.category === own.category && f !== page && !seen.has(f) && !/^article-/.test(f)){ seen.add(f); add(x); } });
+    }
     const home = ARTICLE_PAGE[page];
     if(home){
       tools.filter(x => fileOf(x) === home).slice(0, 4).forEach(add);   // tools this guide talks about
@@ -166,7 +173,7 @@
       if(guide) add(byHref(guide));                                      // the guide for this category
     }
     POPULAR.map(byHref).forEach(x => { if(out.length < 8) add(x); });
-    return out.slice(0, 8);
+    return out.slice(0, own ? 32 : 8);
   }
 
   let section = null;
