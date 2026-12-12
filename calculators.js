@@ -4962,3 +4962,144 @@ function ucvSwap(){ /* direction switched: carry the last result over as the new
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const id = (e.target && e.target.id) || ''; if(!/^ucv[A-Z0-9]/.test(id) || (id === 'ucvDir' && ev === 'input')) return; if(id === 'ucvDir') ucvSwap(); ucvCalc(); }));
 document.addEventListener('numera:languagechange', ucvCalc);
 window.addEventListener('DOMContentLoaded', ucvCalc);
+/* ===== Batch 10 (12 Dec 2026): Islamic inheritance (mawarith) — Egyptian Law 77/1943 (Qur'an 4:11, 4:12, 4:176); exact BigInt fractions ===== */
+const IH0 = [0n, 1n], ihF = (n, d) => b7Q(BigInt(n), BigInt(d)), ihPos = q => q[0] > 0n, ihCmp = (a, b) => { const x = a[0] * b[1] - b[0] * a[1]; return x > 0n ? 1 : x < 0n ? -1 : 0; };
+function ihStr(q){ return q[0] === 0n ? '0' : q[1] === 1n ? q[0].toString() : q[0].toString() + '/' + q[1].toString(); }
+function ihSolve(c){
+  /* c: counts {hus, wiv, son, dau, ss, sd, fa, mo, gf, gmm, gmf, fb, fs, pb, ps, mb, ms, nf, np, uf, up, cf, cp}; returns {rows, kind, notes} with exact shares of the net estate */
+  const R = [], add = (k, n, share, basis) => R.push({k, n, share, basis}), notes = [];
+  const maleD = c.son + c.ss > 0, femD = c.dau + c.sd > 0, desc = maleD || femD, sibs = c.fb + c.fs + c.pb + c.ps + c.mb + c.ms;
+  const B = {}; /* blocked flags */
+  if(c.son) B.ss = 1;
+  if(c.son || (c.dau >= 2 && !c.ss)) B.sd = 1;
+  if(c.fa) B.gf = 1;
+  if(c.mo){ B.gmm = 1; B.gmf = 1; }
+  if(c.fa) B.gmf = 1;
+  const gf = c.gf && !B.gf;
+  if(maleD || c.fa){ ['fb', 'fs', 'pb', 'ps'].forEach(k => B[k] = 1); }
+  if(desc || c.fa || gf){ B.mb = 1; B.ms = 1; }
+  const sdLive = c.sd && !B.sd, femDL = c.dau > 0 || sdLive;
+  const fsAsabaG = !B.fs && c.fs && !c.fb && femDL;                  /* full sisters residuary with daughters (Art. 20) */
+  if(!B.pb && (c.fb || fsAsabaG)) B.pb = 1;
+  if(!B.ps && (c.fb || fsAsabaG || (c.fs >= 2 && !c.pb))) B.ps = 1;  /* Art. 29 */
+  const psAsabaG = !B.ps && c.ps && !c.pb && femDL && !c.fs;
+  const sisAsaba = fsAsabaG || psAsabaG;
+  const hiBlock = maleD || c.fa || gf || (c.fb && !B.fb) || (c.pb && !B.pb) || sisAsaba;
+  const chain = ['nf', 'np', 'uf', 'up', 'cf', 'cp'];
+  let prev = hiBlock; chain.forEach(k => { if(prev) B[k] = 1; else if(c[k]) prev = true; });
+  /* fixed shares */
+  if(c.hus) add('hus', 1, desc ? ihF(1, 4) : ihF(1, 2), 'f');
+  if(c.wiv) add('wiv', c.wiv, desc ? ihF(1, 8) : ihF(1, 4), 'f');
+  const res = []; /* residuary groups: {keys:[[k,n,units]], kind} in priority order; first one wins */
+  if(c.son) res.push([['son', c.son, 2], ['dau', c.dau, 1]]);
+  else if(c.dau) add('dau', c.dau, c.dau === 1 ? ihF(1, 2) : ihF(2, 3), 'f');
+  if(c.ss && !B.ss) res.push([['ss', c.ss, 2], ['sd', sdLive ? c.sd : 0, 1]]);
+  else if(sdLive) add('sd', c.sd, c.dau === 1 ? ihF(1, 6) : c.sd === 1 ? ihF(1, 2) : ihF(2, 3), 'f');
+  let umar = false;
+  if(c.fa){ if(desc) add('fa', 1, ihF(1, 6), maleD ? 'f' : 'fa'); if(!maleD) res.push([['fa', 1, 1]]); }
+  if(c.mo){
+    let m = desc || sibs >= 2 ? ihF(1, 6) : ihF(1, 3);
+    if(c.fa && (c.hus || c.wiv) && !desc && sibs < 2){ umar = true; m = b7Mul(ihF(1, 3), b7Sub([1n, 1n], c.hus ? ihF(1, 2) : ihF(1, 4))); notes.push('u'); }
+    add('mo', 1, m, 'f');
+  }
+  const gms = (c.gmm && !B.gmm ? 1 : 0) + (c.gmf && !B.gmf ? 1 : 0);
+  if(c.gmm && !B.gmm) add('gmm', 1, ihF(1, 6 * gms), 'f');
+  if(c.gmf && !B.gmf) add('gmf', 1, ihF(1, 6 * gms), 'f');
+  const mm = (B.mb ? 0 : c.mb) + (B.ms ? 0 : c.ms);
+  if(mm){ const q = mm === 1 ? ihF(1, 6) : ihF(1, 3); if(c.mb && !B.mb) add('mb', c.mb, b7Mul(q, ihF(c.mb, mm)), 'f'); if(c.ms && !B.ms) add('ms', c.ms, b7Mul(q, ihF(c.ms, mm)), 'f'); }
+  if(!B.fs && c.fs && !c.fb && !fsAsabaG) add('fs', c.fs, c.fs === 1 ? ihF(1, 2) : ihF(2, 3), 'f');
+  if(!B.ps && c.ps && !c.pb && !psAsabaG) add('ps', c.ps, c.fs === 1 ? ihF(1, 6) : c.ps === 1 ? ihF(1, 2) : ihF(2, 3), 'f');
+  /* sibling residuary groups */
+  const sibRes = [];
+  if(!B.fb && c.fb) sibRes.push([['fb', c.fb, 2], ['fs', c.fs, 1]]);
+  else if(fsAsabaG) sibRes.push([['fs', c.fs, 1]]);
+  else if(!B.pb && c.pb) sibRes.push([['pb', c.pb, 2], ['ps', B.ps ? 0 : c.ps, 1]]);
+  else if(psAsabaG) sibRes.push([['ps', c.ps, 1]]);
+  /* grandfather (Art. 9, 21, 22) */
+  let gfMode = '';
+  if(gf){
+    if(maleD) add('gf', 1, ihF(1, 6), 'f');
+    else if(sibRes.length) gfMode = 'muq';                                   /* shares with residuary siblings as a brother */
+    else if(!B.fs && c.fs || !B.ps && c.ps) gfMode = 'rest';                 /* sisters with fixed shares: grandfather takes the rest */
+    else { if(femD) add('gf', 1, ihF(1, 6), 'fa'); res.push([['gf', 1, 1]]); }
+  }
+  if(!gfMode) sibRes.forEach(g => res.push(g));
+  chain.forEach(k => { if(c[k] && !B[k]) res.push([[k, c[k], 1]]); });
+  let S = R.reduce((s, r) => b7Add(s, r.share), IH0), rem = b7Sub([1n, 1n], S);
+  if(gfMode){
+    notes.push('g'); const sixth = ihF(1, 6);
+    if(gfMode === 'muq'){
+      const g = sibRes[0], units = g.reduce((s, x) => s + x[1] * x[2], 0) + 2;
+      let gs = ihPos(rem) ? b7Mul(rem, ihF(2, units)) : IH0;
+      if(ihCmp(gs, sixth) < 0){ add('gf', 1, sixth, 'f'); res.push(g); }
+      else { add('gf', 1, gs, 'a'); const left = b7Sub(rem, gs), u = units - 2; g.forEach(x => { if(x[1]) add(x[0], x[1], b7Mul(left, ihF(x[1] * x[2], u)), 'a'); }); }
+    } else {
+      if(ihCmp(rem, sixth) < 0) add('gf', 1, sixth, 'f'); else add('gf', 1, rem, 'a');
+    }
+    S = R.filter(r => r.basis !== 'a').reduce((s, r) => b7Add(s, r.share), IH0); rem = b7Sub([1n, 1n], R.reduce((s, r) => b7Add(s, r.share), IH0));
+  }
+  /* mushtaraka (Art. 10): fixed shares exhaust the estate, full brother(s) would get nothing, 2+ maternal siblings share their third with them */
+  if(mm >= 2 && !B.fb && c.fb && !ihPos(rem) && !gfMode){
+    const heads = mm + c.fb + c.fs, third = ihF(1, 3);
+    for(let i = R.length - 1; i >= 0; i--) if(R[i].k === 'mb' || R[i].k === 'ms') R.splice(i, 1);
+    [['mb', B.mb ? 0 : c.mb], ['ms', B.ms ? 0 : c.ms], ['fb', c.fb], ['fs', c.fs]].forEach(([k, n]) => { if(n) add(k, n, b7Mul(third, ihF(n, heads)), 'm'); });
+    for(let i = res.length - 1; i >= 0; i--) if(res[i][0][0] === 'fb') res.splice(i, 1);
+    notes.push('m');
+  }
+  S = R.reduce((s, r) => b7Add(s, r.share), IH0); rem = b7Sub([1n, 1n], S);
+  let kind = 'n';
+  if(ihCmp(S, [1n, 1n]) > 0){ kind = 'awl'; R.forEach(r => r.share = b7Div(r.share, S)); rem = IH0; }
+  else if(ihPos(rem)){
+    const g = res.find(x => x.some(y => y[1] > 0));
+    if(g){
+      const units = g.reduce((s, x) => s + x[1] * x[2], 0);
+      g.forEach(x => { if(!x[1]) return; const part = b7Mul(rem, ihF(x[1] * x[2], units)), have = R.find(r => r.k === x[0]);
+        if(have){ have.share = b7Add(have.share, part); have.basis = 'fa'; } else add(x[0], x[1], part, 'a'); });
+    } else {
+      const blood = R.filter(r => r.k !== 'hus' && r.k !== 'wiv');
+      if(blood.length){ const bs = blood.reduce((s, r) => b7Add(s, r.share), IH0); blood.forEach(r => { r.share = b7Add(r.share, b7Mul(rem, b7Div(r.share, bs))); r.basis = r.basis + 'r'; }); kind = 'radd'; }
+      else if(R.length){ R.forEach(r => { r.share = b7Add(r.share, rem); r.basis = 'fr'; }); kind = 'sradd'; }
+      else kind = 'none';
+    }
+  }
+  /* blocked heirs that were entered */
+  Object.keys(c).forEach(k => { if(c[k] && !R.some(r => r.k === k) && !['hus', 'wiv'].includes(k)) add(k, c[k], IH0, B[k] || (k === 'gf' && c.fa) ? 'b' : 'z'); });
+  return {rows: R, kind, notes};
+}
+function inhCalc(){
+  const box = $('inh'), tb = $('inhTable'); if(!box || !tb) return;
+  const ids = ['inhNet', 'inhBeqOut', 'inhDist', 'inhCase'], msg = $('inhMsg');
+  const v = id => { const e = $(id); if(!e) return 0; const s = String(e.value).trim(); return s === '' ? 0 : Number(s.replace(',', '.')); };
+  const est = v('inhEstate'), debt = v('inhDebt'), fun = v('inhFuneral'), beq = v('inhBeq');
+  const cnt = id => { const n = v(id); return Number.isInteger(n) && n >= 0 && n <= 99 ? n : NaN; };
+  const sp = $('inhSpouse').value, c = {hus: sp === 'h' ? 1 : 0, wiv: sp === 'w' ? cnt('inhWives') : 0};
+  b7Hide('inhWives', sp !== 'w');
+  [['son', 'inhSons'], ['dau', 'inhDaus'], ['ss', 'inhSS'], ['sd', 'inhSD'], ['fa', 'inhFa'], ['mo', 'inhMo'], ['gf', 'inhGf'], ['gmm', 'inhGmm'], ['gmf', 'inhGmf'],
+   ['fb', 'inhFB'], ['fs', 'inhFS'], ['pb', 'inhPB'], ['ps', 'inhPS'], ['mb', 'inhMB'], ['ms', 'inhMS'], ['nf', 'inhNF'], ['np', 'inhNP'], ['uf', 'inhUF'], ['up', 'inhUP'], ['cf', 'inhCF'], ['cp', 'inhCP']]
+    .forEach(([k, id]) => c[k] = cnt(id));
+  tb.textContent = '';
+  if(![est, debt, fun, beq].every(x => isFinite(x) && x >= 0) || Object.values(c).some(x => !isFinite(x)) || (sp === 'w' && (c.wiv < 1 || c.wiv > 4))) return b4Fail(ids, msg, 'x');
+  const net = est - fun - debt; if(net < 0) return b4Fail(ids, msg, 'd');
+  const cap = $('inhBeqMode').value === 'all' ? net : net / 3, bq = Math.min(beq, cap), dist = net - bq;
+  b4Ok(msg); setT('inhNet', money(net)); setT('inhBeqOut', money(bq) + (beq > cap + 1e-9 ? ' (' + (tb.dataset.cap || '≤ 1/3') + ')' : '')); setT('inhDist', money(dist));
+  const out = ihSolve(c), K = tb.dataset, lab = k => {
+    if(k === 'hus' || k === 'wiv') return $('inhSpouse').selectedOptions[0].textContent;
+    const map = {son: 'inhSons', dau: 'inhDaus', ss: 'inhSS', sd: 'inhSD', fa: 'inhFa', mo: 'inhMo', gf: 'inhGf', gmm: 'inhGmm', gmf: 'inhGmf', fb: 'inhFB', fs: 'inhFS', pb: 'inhPB', ps: 'inhPS', mb: 'inhMB', ms: 'inhMS', nf: 'inhNF', np: 'inhNP', uf: 'inhUF', up: 'inhUP', cf: 'inhCF', cp: 'inhCP'};
+    const l = document.querySelector('label[for="' + map[k] + '"]'); return l ? l.textContent : k; };
+  setT('inhCase', (K['case' + out.kind] || out.kind) + out.notes.map(n => ' · ' + (K['note' + n] || n)).join(''));
+  if(out.kind === 'none'){ msg.textContent = K.none || ''; return; }
+  const lcm = out.rows.reduce((l, r) => { if(!ihPos(r.share)) return l; const d = b7Div(r.share, ihF(r.n, 1))[1]; let a = l, b = d; while(b){ [a, b] = [b, a % b]; } return l / a * d; }, 1n);
+  const cols = (K.cols || 'Heir|No.|Share|Each|Amount|Each (amount)|Basis').split('|'), tbl = document.createElement('table'); tbl.className = 'eng-table';
+  const hr = tbl.createTHead().insertRow(); cols.forEach(t => { const th = document.createElement('th'); th.textContent = t; hr.appendChild(th); });
+  const body = tbl.createTBody(), bas = {f: K.bf, a: K.ba, fa: K.bfa, fr: K.bfr, far: K.bfr, ar: K.ba, m: K.bm, b: K.bb, z: K.bz};
+  out.rows.forEach(r => {
+    const tr = body.insertRow(), each = b7Div(r.share, ihF(r.n, 1)), pct = Number(r.share[0] * 1000000n / r.share[1]) / 10000, amt = dist * Number(r.share[0]) / Number(r.share[1]);
+    [lab(r.k), String(r.n), ihStr(r.share) + (ihPos(r.share) ? ' (' + nwNum(pct, 2) + ' %)' : ''), ihPos(r.share) ? ihStr(each) + ' = ' + (each[0] * (lcm / each[1])).toString() + '/' + lcm.toString() : '0', money(amt), money(amt / r.n), bas[r.basis] || r.basis]
+      .forEach((t, i) => { const td = tr.insertCell(); td.textContent = t; if(i > 0 && i < 6) td.dir = 'ltr'; });
+    if(r.basis === 'b' || r.basis === 'z') tr.style.opacity = '.55';
+  });
+  const wrap = document.createElement('div'); wrap.style.overflowX = 'auto'; wrap.appendChild(tbl); tb.appendChild(wrap);
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(/^inh[A-Z]/.test((e.target && e.target.id) || '')) inhCalc(); }));
+document.addEventListener('numera:languagechange', inhCalc);
+window.addEventListener('DOMContentLoaded', inhCalc);

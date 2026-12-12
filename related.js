@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'inheritance-calculator.html': ['zakat-calculator.html#zakat', 'gold-calculator.html#value', 'percentage-calculator.html#pct', 'hijri-date-converter.html#toHijri'],
     'article-unit-conversion-guide.html': ['cm-to-inches-converter.html#ucv', 'kg-to-lbs-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv'],
     'kmh-to-mph-converter.html': ['km-to-miles-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv', 'converters.html#conv'],
     'liters-to-gallons-converter.html': ['grams-to-ounces-converter.html#ucv', 'km-to-miles-converter.html#ucv', 'converters.html#conv'],
@@ -119,7 +120,7 @@
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],
     'loan-calculator.html': ['car-loan-calculator.html#al', 'finance-calculators.html#am', 'finance-calculators.html#apr', 'finance-calculators.html#dti', 'mortgage-calculator.html#hm', 'article-loan-emi-guide.html', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc'],
     'profit-loss.html': ['accounting-calculator.html#accounting'],
-    'gold-calculator.html': ['zakat-calculator.html#zakat'],
+    'gold-calculator.html': ['zakat-calculator.html#zakat', 'inheritance-calculator.html#inh'],
     'health-calculators.html': ['period-calculator.html#pd', 'sleep-calculator.html#sleep', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'ovulation-calculator.html#ov', 'due-date-calculator.html#hd', 'macro-calculator.html#ms', 'article-calorie-guide.html', 'protein-calculator.html#prt', 'pregnancy-weight-gain-calculator.html#gwt', 'heat-index-calculator.html#hix'],
     'article-bmi-healthy-weight-guide.html': ['bmi-calculator.html#bmi', 'calorie-calculator.html#calories', 'article-calorie-guide.html'],
     'article-calorie-guide.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi'],
@@ -135,8 +136,8 @@
     'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html'],
     'article-gpa-guide.html': ['gpa-calculator.html#uni-gpa'],
     'vat-calculator.html': ['accounting-calculator.html#accounting', 'everyday-calculators.html#tax', 'discount-calculator.html#dc', 'profit-loss.html#margin'],
-    'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav'],
-    'zakat-al-fitr-calculator.html': ['ramadan-countdown.html#ramadan', 'zakat-calculator.html#zakat', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan-dates'],
+    'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav', 'inheritance-calculator.html#inh'],
+    'zakat-al-fitr-calculator.html': ['ramadan-countdown.html#ramadan', 'zakat-calculator.html#zakat', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan-dates', 'inheritance-calculator.html#inh'],
     'ramadan-countdown.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'zakat-al-fitr-calculator.html#fidya', 'hijri-date-converter.html#toHijri', 'zakat-calculator.html#zakat'],
     'end-of-service-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'days-between-dates-calculator.html#diff'],
     'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
