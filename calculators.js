@@ -4928,3 +4928,37 @@ function b8All(){ Object.values(B8).forEach(f => { try { f(); } catch(e) { conso
 }));
 document.addEventListener('numera:languagechange', b8All);
 window.addEventListener('DOMContentLoaded', b8All);
+/* ===== Batch 9 (12 Dec 2026): unit conversion pages — one engine (ucv), config in data-* on #ucv ===== */
+function ucvFmt(x){ const a = Math.abs(x); return a !== 0 && (a < 1e-6 || a >= 1e15) ? b4G(x) : nwNum(x, a >= 1000 ? 3 : a >= 1 ? 4 : 6); }
+function ucvCalc(){
+  const box = $('ucv'); if(!box || !$('ucvVal')) return;
+  const ds = box.dataset, k = +ds.k, off = +(ds.off || 0), rev = $('ucvDir').value === 'ba', x = ds.x || '';
+  const A = ds.a, B = ds.b, ids = ['ucvOut', 'ucvFormula', 'ucvAlt'], msg = $('ucvMsg');
+  const lb = document.querySelector('label[for="ucvVal"]'); if(lb && lb.dataset[rev ? 'b' : 'a']) lb.textContent = lb.dataset[rev ? 'b' : 'a'];
+  b7Hide('ucvIn2', !(x === 'ftin' && rev)); b7Hide('ucvAlt', !x);
+  let v = b4In('ucvVal'); const in2 = x === 'ftin' && rev ? ($('ucvIn2').value.trim() === '' ? 0 : b4In('ucvIn2')) : 0;
+  if(!isFinite(v) || !isFinite(in2) || (!ds.neg && (v < 0 || in2 < 0))){ box.dataset.last = ''; return b4Fail(ids, msg, 'x'); }
+  if(x === 'ftin' && rev) v += in2 / 12;
+  b4Ok(msg);
+  const d = +(ds.d || 0), r = d ? (rev ? v * d : v / d) : rev ? (v - off) / k : v * k + off, from = rev ? B : A, to = rev ? A : B;
+  box.dataset.last = r; setT('ucvOut', ucvFmt(r) + ' ' + to);
+  setT('ucvFormula', d ? ucvFmt(v) + ' ' + from + (rev ? ' × ' : ' ÷ ') + d + ' = ' + ucvFmt(r) + ' ' + to : off ? (rev ? '(' + ucvFmt(v) + ' − ' + off + ') ÷ ' + k + ' = ' + ucvFmt(r) : ucvFmt(v) + ' × ' + k + ' + ' + off + ' = ' + ucvFmt(r))
+                         : ucvFmt(v) + ' ' + from + ' × ' + ucvFmt(rev ? 1 / k : k) + ' = ' + ucvFmt(r) + ' ' + to);
+  let alt = '—';
+  if(x === 'ftin'){ const ft = rev ? v : r, tin = Math.round(ft * 12 * 10) / 10, f = Math.floor(tin / 12 + 1e-9), i = tin - f * 12; alt = f + ' ft ' + nwNum(i, 1) + ' in'; }
+  else if(x === 'lboz'){ const lbs = rev ? v : r, toz = Math.round(lbs * 16 * 10) / 10, p = Math.floor(toz / 16 + 1e-9); alt = p + ' lb ' + nwNum(toz - p * 16, 1) + ' oz'; }
+  else if(x === 'ukgal'){ const L = rev ? r : v; alt = ucvFmt(L / 4.54609) + ' gal (UK)'; }
+  else if(x === 'kelvin'){ const C = rev ? r : v; alt = ucvFmt(C + 273.15) + ' K'; }
+  else if(x === 'knot'){ const kmh = rev ? r : v; alt = ucvFmt(kmh / 1.852) + ' kn · ' + ucvFmt(kmh / 3.6) + ' m/s'; }
+  else if(x === 'm2'){ const m2 = rev ? r : v; alt = ucvFmt(m2 / 10000) + ' ha · ' + ucvFmt(m2 / 4046.8564224) + ' acre'; }
+  setT('ucvAlt', alt);
+}
+function ucvSwap(){ /* direction switched: carry the last result over as the new input */
+  const box = $('ucv'); if(!box) return; const last = box.dataset.last !== undefined && box.dataset.last !== '' ? +box.dataset.last : NaN; if(!isFinite(last)) return;
+  const rev = $('ucvDir').value === 'ba', cur = rev ? 'ba' : 'ab'; if((box.dataset.dir || 'ab') === cur) return; box.dataset.dir = cur;
+  if(box.dataset.x === 'ftin' && rev && $('ucvIn2')){ const tin = Math.round(last * 12 * 10) / 10, f = Math.floor(tin / 12 + 1e-9); $('ucvVal').value = f; $('ucvIn2').value = +(tin - f * 12).toFixed(1); }
+  else { $('ucvVal').value = +last.toFixed(Math.abs(last) >= 1 ? 4 : 6); if($('ucvIn2')) $('ucvIn2').value = 0; }
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const id = (e.target && e.target.id) || ''; if(!/^ucv[A-Z0-9]/.test(id) || (id === 'ucvDir' && ev === 'input')) return; if(id === 'ucvDir') ucvSwap(); ucvCalc(); }));
+document.addEventListener('numera:languagechange', ucvCalc);
+window.addEventListener('DOMContentLoaded', ucvCalc);
