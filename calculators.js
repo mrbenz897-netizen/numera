@@ -5103,3 +5103,69 @@ function inhCalc(){
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(/^inh[A-Z]/.test((e.target && e.target.id) || '')) inhCalc(); }));
 document.addEventListener('numera:languagechange', inhCalc);
 window.addEventListener('DOMContentLoaded', inhCalc);
+
+/* ===== Batch 11 (12 Dec 2026): matrix calculator — exact rational arithmetic (b7Q fractions), up to 5×5 ===== */
+const MX0 = [0n, 1n], MX1 = [1n, 1n];
+const mxZero = (r, c) => Array.from({length: r}, () => Array.from({length: c}, () => MX0));
+const mxId = n => Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => i === j ? MX1 : MX0));
+const mxAdd = (A, B, s) => A.map((r, i) => r.map((x, j) => s ? b7Sub(x, B[i][j]) : b7Add(x, B[i][j])));
+const mxScal = (k, A) => A.map(r => r.map(x => b7Mul(k, x)));
+const mxT = A => A[0].map((_, j) => A.map(r => r[j]));
+function mxMul(A, B){ return A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => b7Add(s, b7Mul(x, B[k][j])), MX0))); }
+/* Gauss–Jordan: returns {R (RREF), rank, det (square only, else null)} */
+function mxRref(A){
+  const R = A.map(r => r.slice()), m = R.length, n = R[0].length; let rank = 0, det = MX1;
+  for(let c = 0; c < n && rank < m; c++){
+    let p = -1; for(let r = rank; r < m; r++) if(R[r][c][0] !== 0n){ p = r; break; }
+    if(p < 0){ det = MX0; continue; }
+    if(p !== rank){ [R[rank], R[p]] = [R[p], R[rank]]; det = b7Mul(det, [-1n, 1n]); }
+    const pv = R[rank][c]; det = b7Mul(det, pv); R[rank] = R[rank].map(x => b7Div(x, pv));
+    for(let r = 0; r < m; r++) if(r !== rank && R[r][c][0] !== 0n){ const f = R[r][c]; R[r] = R[r].map((x, k) => b7Sub(x, b7Mul(f, R[rank][k]))); }
+    rank++;
+  }
+  return {R, rank, det: m === n ? (rank < n ? MX0 : det) : null};
+}
+function mxInv(A){ const n = A.length, g = mxRref(A.map((r, i) => r.concat(mxId(n)[i]))); if(g.R.some((r, i) => r[i][0] !== 1n || r[i][1] !== 1n) || mxRref(A).rank < n) return null; return g.R.map(r => r.slice(n)); }
+function mxPow(A, e){ let R = mxId(A.length), B = A; if(e < 0){ B = mxInv(A); if(!B) return null; e = -e; } while(e){ if(e & 1) R = mxMul(R, B); B = mxMul(B, B); e >>= 1; } return R; }
+const mxTrace = A => A.reduce((s, r, i) => b7Add(s, r[i]), MX0);
+function mxCell(q, fmt){ if(fmt === 'd') return b4G(b7Num(q)); const t = (q[0] < 0n ? '−' : '') + b7Abs(q[0]).toString() + (q[1] === 1n ? '' : '/' + q[1].toString()); return t.length > 40 ? b4G(b7Num(q)) : t; }
+function mxRead(P, r, c){ const M = []; for(let i = 1; i <= r; i++){ const row = []; for(let j = 1; j <= c; j++){ const e = $(P + i + j); const v = e ? String(e.value).trim() : ''; const q = b7Parse(v === '' ? '0' : v); if(!q) return null; row.push(q); } M.push(row); } return M; }
+function mxShape(P, r, c){ const g = $(P + 'grid'); if(g) g.style.gridTemplateColumns = 'repeat(' + c + ', minmax(44px, 72px))';
+  for(let i = 1; i <= 5; i++) for(let j = 1; j <= 5; j++){ const e = $(P + i + j); if(e) e.hidden = i > r || j > c; } }
+function mxRender(M, fmt){ const box = $('mtxOut'); if(!box) return; box.textContent = ''; if(!M) return;
+  const t = document.createElement('table'); t.className = 'mtx-out'; t.dir = 'ltr';
+  M.forEach(r => { const tr = t.insertRow(); r.forEach(q => { const td = tr.insertCell(); td.textContent = mxCell(q, fmt); }); });
+  box.appendChild(t); }
+function mtxCalc(){
+  if(!$('mtx')) return;
+  const op = $('mtxOp').value, fmt = $('mtxFmt').value, ar = +$('mtxAr').value, ac = +$('mtxAc').value, two = op === 'add' || op === 'sub' || op === 'mul';
+  const br = op === 'mul' ? ac : ar, bc = op === 'mul' ? +$('mtxBc').value : ac;
+  mxShape('mtxA', ar, ac); mxShape('mtxB', br, bc);
+  const bb = $('mtxBbox'); if(bb) bb.hidden = !two;
+  b7Hide('mtxBc', op !== 'mul'); b7Hide('mtxK', op !== 'scal'); b7Hide('mtxN', op !== 'pow');
+  const ids = ['mtxDim', 'mtxDet', 'mtxRank', 'mtxTrace'], msg = $('mtxMsg'), fail = k => { mxRender(null); b4Fail(ids, msg, k); };
+  const A = mxRead('mtxA', ar, ac); if(!A) return fail('x');
+  const B = two ? mxRead('mtxB', br, bc) : null; if(two && !B) return fail('x');
+  const sq = ar === ac, g = mxRref(A);
+  let R;
+  if(op === 'add' || op === 'sub') R = mxAdd(A, B, op === 'sub');
+  else if(op === 'mul') R = mxMul(A, B);
+  else if(op === 'scal'){ const k = b7Parse($('mtxK').value); if(!k) return fail('x'); R = mxScal(k, A); }
+  else if(op === 'tr') R = mxT(A);
+  else if(op === 'rref') R = g.R;
+  else if(op === 'inv' || op === 'pow'){
+    if(!sq) return fail('s');
+    if(op === 'inv'){ R = mxInv(A); if(!R) return fail('g'); }
+    else { const e = Number($('mtxN').value); if(!Number.isInteger(e) || Math.abs(e) > 20 || String($('mtxN').value).trim() === '') return fail('n'); R = mxPow(A, e); if(!R) return fail('g'); }
+  }
+  b4Ok(msg);
+  setT('mtxDim', R.length + ' × ' + R[0].length);
+  setT('mtxDet', sq ? mxCell(g.det, fmt) : '—');
+  setT('mtxRank', String(g.rank));
+  setT('mtxTrace', sq ? mxCell(mxTrace(A), fmt) : '—');
+  mxRender(R, fmt);
+}
+document.addEventListener('input', e => { if(e.target && /^mtx[A-Z]/.test(e.target.id || '')) mtxCalc(); });
+document.addEventListener('change', e => { if(e.target && /^mtx[A-Z]/.test(e.target.id || '')) mtxCalc(); });
+document.addEventListener('numera:languagechange', mtxCalc);
+document.addEventListener('DOMContentLoaded', mtxCalc);

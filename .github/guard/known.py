@@ -319,6 +319,8 @@ V = [
  ('inheritance-calculator.html', {'inhEstate': 10000, 'inhFuneral': 500, 'inhDebt': 500, 'inhBeq': 6000, 'inhBeqMode': 'cap'}, {'inhNet': 9000, 'inhBeqOut': 3000, 'inhDist': 6000}),
  ('inheritance-calculator.html', {'inhEstate': 10000, 'inhFuneral': 0, 'inhDebt': 0, 'inhBeq': 6000, 'inhBeqMode': 'all'}, {'inhBeqOut': 6000, 'inhDist': 4000}),
  ('inheritance-calculator.html', {'inhSpouse': 'h', 'inhSons': 0, 'inhDaus': 1, 'inhFa': '1', 'inhMo': '1', 'inhEstate': 130000, 'inhBeq': 0}, {'inhCase': T('Awl')}),
+ ('matrix-calculator.html', {'mtxOp': 'inv', 'mtxAr': '3', 'mtxAc': '3', 'mtxA11': 1, 'mtxA12': 0, 'mtxA13': 2, 'mtxA21': 3, 'mtxA22': 0, 'mtxA23': 0, 'mtxA31': 2, 'mtxA32': 1, 'mtxA33': 4}, {'mtxDet': 6, 'mtxRank': 3, 'mtxTrace': 5}),
+ ('matrix-calculator.html', {'mtxOp': 'rref', 'mtxAr': '3', 'mtxAc': '3', 'mtxA11': 1, 'mtxA12': 2, 'mtxA13': 3, 'mtxA21': 4, 'mtxA22': 5, 'mtxA23': 6, 'mtxA31': 7, 'mtxA32': 8, 'mtxA33': 9}, {'mtxDet': 0, 'mtxRank': 2, 'mtxDim': T('3 × 3')}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),

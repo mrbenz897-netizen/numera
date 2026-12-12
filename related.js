@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'matrix-calculator.html': ['linear-equation-solver.html#les', 'decimal-to-fraction-converter.html#dtf', 'math-calculators.html#mat', 'scientific-calculator.html#scientific'],
     'inheritance-calculator.html': ['zakat-calculator.html#zakat', 'gold-calculator.html#value', 'percentage-calculator.html#pct', 'hijri-date-converter.html#toHijri'],
     'article-unit-conversion-guide.html': ['cm-to-inches-converter.html#ucv', 'kg-to-lbs-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv'],
     'kmh-to-mph-converter.html': ['km-to-miles-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv', 'converters.html#conv'],
@@ -55,7 +56,7 @@
     'salary-increase-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'percentage-calculator.html#pct', 'finance-calculators.html#if'],
     'military-time-converter.html': ['time-calculator.html#dur', 'time-zone-converter.html#tz', 'everyday-calculators.html#tc', 'everyday-calculators.html#tcard'],
     'decimal-to-fraction-converter.html': ['math-calculators.html#mf', 'percentage-calculator.html#pct', 'rounding-calculator.html#rnd', 'linear-equation-solver.html#les'],
-    'linear-equation-solver.html': ['math-calculators.html#mat', 'math-calculators.html#quad', 'decimal-to-fraction-converter.html#dtf', 'scientific-calculator.html#scientific'],
+    'linear-equation-solver.html': ['math-calculators.html#mat', 'math-calculators.html#quad', 'decimal-to-fraction-converter.html#dtf', 'scientific-calculator.html#scientific', 'matrix-calculator.html#mtx'],
     'amps-watts-converter.html': ['voltage-drop-calculator.html#vdr', 'tech-calculators.html#ohm', 'energy-calculators.html#e3', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu'],
     'water-tank-calculator.html': ['construction-calculators.html#volume', 'concrete-mix-calculator.html#concrete-mix', 'converters.html', 'cut-fill-calculator.html#cut-fill'],
     'day-of-the-week-calculator.html': ['week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'day-counter.html#dcn', 'hijri-date-converter.html#toHijri', 'age-calculator.html#age'],
@@ -126,7 +127,7 @@
     'article-calorie-guide.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi'],
     'article-percentage-discount-guide.html': ['discount-calculator.html#dc', 'percentage-calculator.html#pct'],
     'article-date-age-calculation-guide.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age'],
-    'math-calculators.html': ['log-calculator.html#lg', 'roman-numeral-converter.html#rom', 'prime-factorization-calculator.html#pf', 'percentage-calculator.html#pct', 'random-number-generator.html#rng', 'scientific-calculator.html#scientific', 'percent-error-calculator.html#pce', 'rounding-calculator.html#rnd', 'scientific-notation-calculator.html#xpn', 'half-life-calculator.html#hlf', 'dice-roller.html#dice', 'surface-area-calculator.html#sfa', 'number-sequence-calculator.html#seq', 'long-division-calculator.html#ldv', 'linear-equation-solver.html#les', 'decimal-to-fraction-converter.html#dtf'],
+    'math-calculators.html': ['log-calculator.html#lg', 'roman-numeral-converter.html#rom', 'prime-factorization-calculator.html#pf', 'percentage-calculator.html#pct', 'random-number-generator.html#rng', 'scientific-calculator.html#scientific', 'percent-error-calculator.html#pce', 'rounding-calculator.html#rnd', 'scientific-notation-calculator.html#xpn', 'half-life-calculator.html#hlf', 'dice-roller.html#dice', 'surface-area-calculator.html#sfa', 'number-sequence-calculator.html#seq', 'long-division-calculator.html#ldv', 'linear-equation-solver.html#les', 'decimal-to-fraction-converter.html#dtf', 'matrix-calculator.html#mtx'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific', 'p-value-calculator.html#pvl'],
     'date-calculators.html': ['time-zone-converter.html#tz', 'time-calculator.html#dur', 'week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge', 'day-counter.html#dcn', 'day-of-the-week-calculator.html#dow', 'military-time-converter.html#mtc'],
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri'],
