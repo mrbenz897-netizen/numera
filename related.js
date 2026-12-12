@@ -36,6 +36,9 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'day-counter.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'week-number-calculator.html#wk', 'age-calculator.html#age', 'article-date-age-calculation-guide.html'],
+    'url-encoder-decoder.html': ['base64-encoder-decoder.html#b64', 'ip-subnet-calculator.html#ip', 'number-base-converter.html#nb', 'tech-calculators.html#dl'],
+    'base64-encoder-decoder.html': ['url-encoder-decoder.html#uen', 'number-base-converter.html#nb', 'password-generator.html#pw', 'tech-calculators.html#dl'],
     'shoe-size-converter.html': ['converters.html#conv', 'currency-converter.html#fx', 'article-unit-conversion-guide.html'],
     'rent-vs-buy-calculator.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'compound-interest-calculator.html#ci', 'mortgage-calculators.html#mtAfford'],
     'pregnancy-weight-gain-calculator.html': ['due-date-calculator.html#hd', 'ovulation-calculator.html#ov', 'bmi-calculator.html#bmi', 'calorie-calculator.html#calories'],
@@ -49,14 +52,14 @@
     'ac-btu-calculator.html': ['energy-calculators.html#ec', 'construction-calculators.html#area', 'converters.html#conv', 'energy-calculators.html#ek'],
     'period-calculator.html': ['ovulation-calculator.html#ov', 'due-date-calculator.html#hd', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories'],
     'car-loan-calculator.html': ['loan-calculator.html#loan', 'finance-calculators.html#am', 'finance-calculators.html#apr', 'travel-calculators.html#tf'],
-    'ip-subnet-calculator.html': ['number-base-converter.html#nb', 'tech-calculators.html#dl', 'password-generator.html#pw', 'log-calculator.html#lg'],
+    'ip-subnet-calculator.html': ['number-base-converter.html#nb', 'tech-calculators.html#dl', 'password-generator.html#pw', 'log-calculator.html#lg', 'url-encoder-decoder.html#uen'],
     'time-zone-converter.html': ['time-calculator.html#dur', 'date-calculators.html#diff', 'travel-calculators.html#tt', 'week-number-calculator.html#wk'],
     'log-calculator.html': ['scientific-calculator.html#scientific', 'math-calculators.html#mx', 'number-base-converter.html#nb', 'finance-calculators.html#r72', 'scientific-notation-calculator.html#xpn'],
-    'tech-calculators.html': ['ip-subnet-calculator.html#ip', 'number-base-converter.html#nb', 'password-generator.html#pw'],
+    'tech-calculators.html': ['ip-subnet-calculator.html#ip', 'number-base-converter.html#nb', 'password-generator.html#pw', 'base64-encoder-decoder.html#b64', 'url-encoder-decoder.html#uen'],
     'sleep-calculator.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'health-calculators.html#hw', 'age-calculator.html#age'],
-    'password-generator.html': ['random-number-generator.html#rng', 'number-base-converter.html#nb', 'tech-calculators.html#dl'],
+    'password-generator.html': ['random-number-generator.html#rng', 'number-base-converter.html#nb', 'tech-calculators.html#dl', 'base64-encoder-decoder.html#b64'],
     'roman-numeral-converter.html': ['number-base-converter.html#nb', 'prime-factorization-calculator.html#pf', 'scientific-calculator.html#scientific'],
-    'number-base-converter.html': ['roman-numeral-converter.html#rom', 'password-generator.html#pw', 'scientific-calculator.html#scientific'],
+    'number-base-converter.html': ['roman-numeral-converter.html#rom', 'password-generator.html#pw', 'scientific-calculator.html#scientific', 'base64-encoder-decoder.html#b64'],
     'prime-factorization-calculator.html': ['math-calculators.html#gcl', 'math-calculators.html#mf', 'roman-numeral-converter.html#rom', 'percentage-calculator.html#pct'],
     'time-calculator.html': ['time-zone-converter.html#tz', 'everyday-calculators.html#tc', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'week-number-calculator.html#wk'],
     'week-number-calculator.html': ['days-between-dates-calculator.html#diff', 'time-calculator.html#dur', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri'],
@@ -88,7 +91,7 @@
     'article-date-age-calculation-guide.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age'],
     'math-calculators.html': ['log-calculator.html#lg', 'roman-numeral-converter.html#rom', 'prime-factorization-calculator.html#pf', 'percentage-calculator.html#pct', 'random-number-generator.html#rng', 'scientific-calculator.html#scientific', 'percent-error-calculator.html#pce', 'rounding-calculator.html#rnd', 'scientific-notation-calculator.html#xpn', 'half-life-calculator.html#hlf', 'dice-roller.html#dice'],
     'statistics-calculators.html': ['scientific-calculator.html#scientific'],
-    'date-calculators.html': ['time-zone-converter.html#tz', 'time-calculator.html#dur', 'week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge'],
+    'date-calculators.html': ['time-zone-converter.html#tz', 'time-calculator.html#dur', 'week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge', 'day-counter.html#dcn'],
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
@@ -115,7 +118,7 @@
     'net-salary-calculator.html': ['end-of-service-calculator.html#eos', 'overtime-calculator.html#overtime', 'hourly-to-salary-calculator.html#hourly', 'labor-calculators.html#contractor', 'article-pay-time-clock-guide.html'],
     'overtime-calculator.html': ['hourly-to-salary-calculator.html#hourly', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
     'hourly-to-salary-calculator.html': ['overtime-calculator.html#overtime', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
-    'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html']
+    'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html', 'day-counter.html#dcn']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

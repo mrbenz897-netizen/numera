@@ -234,6 +234,24 @@ V = [
  ('rent-vs-buy-calculator.html', {'rvbYears': 2}, {'rvbVerdict': T('Renting')}),   # 9 % transaction costs not recovered in 2 years
  ('shoe-size-converter.html', {'shoeSys': 'eu', 'shoeVal': 42}, {'shoeUk': 8, 'shoeUsm': 9, 'shoeUsw': 10, 'shoeCm': 26.5, 'shoeMondo': 265}),   # last 28 cm = 11.02 in -> UK 3 x 11.02 - 25
  ('shoe-size-converter.html', {'shoeSys': 'cm', 'shoeVal': 25}, {'shoeEu': 40, 'shoeUk': 6.5, 'shoeMondo': 250}),
+    # ---------------- batch 5 (12 Dec 2026): RFC 4648 §10 test vectors, RFC 3986 / MDN percent-encoding, calendar day counts
+ ('base64-encoder-decoder.html', {'b64Mode': 'enc', 'b64Var': 'std', 'b64In': 'f'}, {'b64Out': T('Zg==')}),
+ ('base64-encoder-decoder.html', {'b64In': 'foob'}, {'b64Out': T('Zm9vYg=='), 'b64OutLen': 8}),
+ ('base64-encoder-decoder.html', {'b64In': 'foobar'}, {'b64Out': T('Zm9vYmFy'), 'b64InLen': 6, 'b64OutLen': 8}),
+ ('base64-encoder-decoder.html', {'b64In': 'سلام'}, {'b64Out': T('2LPZhNin2YU='), 'b64InLen': 8}),
+ ('base64-encoder-decoder.html', {'b64Var': 'url', 'b64In': '??>'}, {'b64Out': T('Pz8-')}),
+ ('base64-encoder-decoder.html', {'b64Mode': 'dec', 'b64Var': 'std', 'b64In': 'Zm9vYmE='}, {'b64Out': T('fooba'), 'b64OutLen': 5}),
+ ('url-encoder-decoder.html', {'uenMode': 'enc', 'uenScope': 'comp', 'uenIn': 'шеллы'}, {'uenOut': T('%D1%88%D0%B5%D0%BB%D0%BB%D1%8B'), 'uenCount': 10}),   # MDN example
+ ('url-encoder-decoder.html', {'uenIn': 'a b&c=d/e?'}, {'uenOut': T('a%20b%26c%3Dd%2Fe%3F'), 'uenCount': 5}),
+ ('url-encoder-decoder.html', {'uenScope': 'full'}, {'uenOut': T('a%20b&c=d/e?'), 'uenCount': 1}),
+ ('url-encoder-decoder.html', {'uenScope': 'form'}, {'uenOut': T('a+b%26c%3Dd%2Fe%3F')}),
+ ('url-encoder-decoder.html', {'uenMode': 'dec', 'uenScope': 'comp', 'uenIn': '%D8%B3%D9%84%D8%A7%D9%85'}, {'uenOut': T('سلام'), 'uenOutLen': 4}),
+ ('day-counter.html', {'dcnFrom': '2027-01-01', 'dcnTo': '2027-12-31', 'dcnWeekend': 'satsun'}, {'dcnTotal': 365, 'dcnWork': 261, 'dcnOff': 104, 'dcnHours': 8760}),
+ ('day-counter.html', {'dcnWeekend': 'frisat'}, {'dcnWork': 260, 'dcnOff': 105}),
+ ('day-counter.html', {'dcnFrom': '2028-02-01', 'dcnTo': '2028-02-29', 'dcnWeekend': 'none'}, {'dcnTotal': 29, 'dcnWork': 29}),   # leap February, end day included
+ ('day-counter.html', {'dcaStart': '2027-01-01', 'dcaDir': 'add', 'dcaN': 30, 'dcaMode': 'work', 'dcaWeekend': 'satsun'}, {'dcaIso': T('2027-02-12'), 'dcaCal': 42}),
+ ('day-counter.html', {'dcaWeekend': 'frisat'}, {'dcaIso': T('2027-02-11')}),
+ ('day-counter.html', {'dcaMode': 'cal', 'dcaN': 365}, {'dcaIso': T('2028-01-01'), 'dcaCal': 365}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),

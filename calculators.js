@@ -4148,3 +4148,110 @@ function b4Init(){ b4All(); diceRoll(); }
 document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#diceGo')) diceRoll(); });
 document.addEventListener('numera:languagechange', b4All);
 window.addEventListener('DOMContentLoaded', b4Init);
+
+/* ===== Batch 5 (12 Dec 2026): Base64 (RFC 4648 §4/§5), URL percent-encoding (RFC 3986 §2.1/§2.2), day counter with working days ===== */
+let b5E = null;
+const b5Enc = {encode: s => (b5E || (b5E = new TextEncoder())).encode(s)};
+function b64Calc(){
+  if(!$('b64In')) return;
+  const ids = ['b64Out', 'b64InLen', 'b64OutLen'], msg = $('b64Msg'), dec = $('b64Mode').value === 'dec', url = $('b64Var').value === 'url';
+  const s = $('b64In').value;
+  if(s === ''){ ids.forEach(i => setT(i, '—')); b4Ok(msg); return; }
+  let out;
+  if(!dec){
+    const by = b5Enc.encode(s); let bin = '';
+    for(let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000));
+    out = btoa(bin); if(url) out = out.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    b4Ok(msg); setT('b64Out', out); setT('b64InLen', nwNum(by.length, 0)); setT('b64OutLen', nwNum(out.length, 0)); return;
+  }
+  let t = s.replace(/[\s\r\n]+/g, '');
+  if(url){ if(/[+/]/.test(t)) return b4Fail(ids, msg, 'x'); t = t.replace(/-/g, '+').replace(/_/g, '/'); }
+  else if(/[-_]/.test(t)) return b4Fail(ids, msg, 'x');
+  if(url && t.length % 4) t += '='.repeat(4 - t.length % 4);
+  if(!/^[A-Za-z0-9+/]*={0,2}$/.test(t) || t.length % 4) return b4Fail(ids, msg, 'x');
+  let bin; try { bin = atob(t); } catch(_) { return b4Fail(ids, msg, 'x'); }
+  const by = Uint8Array.from(bin, c => c.charCodeAt(0));
+  try { out = new TextDecoder('utf-8', {fatal: true}).decode(by); b4Ok(msg); }
+  catch(_) { out = Array.from(by, b => b.toString(16).padStart(2, '0')).join(' '); if(msg) msg.textContent = msg.dataset.u || ''; }
+  setT('b64Out', out); setT('b64InLen', nwNum(t.replace(/=+$/, '').length, 0)); setT('b64OutLen', nwNum(by.length, 0));
+}
+const uenStrict = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+function uenCalc(){
+  if(!$('uenIn')) return;
+  const ids = ['uenOut', 'uenInLen', 'uenOutLen', 'uenCount'], msg = $('uenMsg'), dec = $('uenMode').value === 'dec', sc = $('uenScope').value;
+  const s = $('uenIn').value;
+  if(s === ''){ ids.forEach(i => setT(i, '—')); b4Ok(msg); return; }
+  let out;
+  try {
+    if(!dec) out = sc === 'full' ? encodeURI(s) : sc === 'form' ? uenStrict(s).replace(/%20/g, '+') : uenStrict(s);
+    else out = sc === 'full' ? decodeURI(s) : decodeURIComponent(sc === 'form' ? s.replace(/\+/g, ' ') : s);
+  } catch(_) { return b4Fail(ids, msg, 'x'); }
+  b4Ok(msg);
+  const pct = ((dec ? s : out).match(/%[0-9A-Fa-f]{2}/g) || []).length;
+  setT('uenOut', out); setT('uenInLen', nwNum([...s].length, 0)); setT('uenOutLen', nwNum([...out].length, 0)); setT('uenCount', nwNum(pct, 0));
+}
+/* Day counter: calendar days between two dates (UTC, no DST), optional end day, working days for a chosen weekend */
+const DCN_WE = {satsun: [6, 0], frisat: [5, 6], fri: [5], sun: [0], none: []};
+function dcnDate(id){ const v = ($(id) || {}).value || ''; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if(!m) return null; const d = Date.UTC(+m[1], +m[2] - 1, +m[3]); return isFinite(d) ? d : null; }
+function dcnCalc(){
+  if(!$('dcnFrom')) return;
+  const ids = ['dcnTotal', 'dcnWork', 'dcnOff', 'dcnWd', 'dcnYmd', 'dcnHours'], msg = $('dcnMsg');
+  let a = dcnDate('dcnFrom'), b = dcnDate('dcnTo');
+  if(a === null || b === null) return b4Fail(ids, msg, 'x');
+  const rev = b < a; if(rev){ const t = a; a = b; b = t; }
+  const inc = $('dcnEnd').checked, DAY = 86400000, n = Math.round((b - a) / DAY) + (inc ? 1 : 0);
+  if(n > 366 * 400) return b4Fail(ids, msg, 'x');
+  const we = DCN_WE[$('dcnWeekend').value] || DCN_WE.satsun;
+  const full = Math.floor(n / 7), rest = n % 7, d0 = new Date(a).getUTCDay();
+  let off = full * we.length; for(let i = 0; i < rest; i++) if(we.includes((d0 + full * 7 + i) % 7)) off++;
+  const sg = rev ? '−' : '';
+  setT('dcnTotal', sg + nwNum(n, 0)); setT('dcnWork', nwNum(n - off, 0)); setT('dcnOff', nwNum(off, 0));
+  const wd = $('dcnWd'), ym = $('dcnYmd');
+  setT('dcnWd', ((wd && wd.dataset.f) || '{w} w {d} d').replace('{w}', nwNum(full, 0)).replace('{d}', nwNum(rest, 0)));
+  /* calendar difference: whole months from the start date, then remaining days */
+  const A = new Date(a), E = new Date(b + (inc ? DAY : 0));
+  let mo = (E.getUTCFullYear() - A.getUTCFullYear()) * 12 + E.getUTCMonth() - A.getUTCMonth();
+  const add = k => { const y = A.getUTCFullYear(), m = A.getUTCMonth() + k, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); return Date.UTC(y, m, Math.min(A.getUTCDate(), last)); };
+  if(add(mo) > E.getTime()) mo--;
+  const dd = Math.round((E.getTime() - add(mo)) / DAY);
+  setT('dcnYmd', ((ym && ym.dataset.f) || '{y} y {m} m {d} d').replace('{y}', nwNum(Math.floor(mo / 12), 0)).replace('{m}', nwNum(mo % 12, 0)).replace('{d}', nwNum(dd, 0)));
+  setT('dcnHours', nwNum(n * 24, 0));
+  if(msg) msg.textContent = rev ? (msg.dataset.rev || '') : '';
+}
+function b5All(){ b64Calc(); uenCalc(); dcnCalc(); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const id = (e.target && e.target.id) || '';
+  if(/^b64/.test(id)) b64Calc(); else if(/^uen/.test(id)) uenCalc(); else if(/^dcn/.test(id)) dcnCalc();
+}));
+document.addEventListener('click', e => {
+  const sw = e.target && e.target.closest && e.target.closest('[data-b5swap]'); if(!sw) return;
+  const k = sw.dataset.b5swap, mode = $(k + 'Mode'), inp = $(k + 'In'), out = $(k + 'Out');
+  if(!mode || !inp || !out || out.textContent === '—') return;
+  inp.value = out.textContent; mode.value = mode.value === 'enc' ? 'dec' : 'enc';
+  inp.dispatchEvent(new Event('input', {bubbles: true}));
+});
+document.addEventListener('numera:languagechange', b5All);
+window.addEventListener('DOMContentLoaded', b5All);
+/* Add or subtract calendar or working days from a date (weekend set chosen by the user) */
+function dcaCalc(){
+  if(!$('dcaStart')) return;
+  const ids = ['dcaDate', 'dcaIso', 'dcaWeekday', 'dcaCal'], msg = $('dcaMsg');
+  const a = dcnDate('dcaStart'), n = Math.round(+$('dcaN').value), sub = $('dcaDir').value === 'sub', work = $('dcaMode').value === 'work';
+  if(a === null || !isFinite(n) || n < 0 || n > 100000 || $('dcaN').value === '') return b4Fail(ids, msg, 'x');
+  const we = DCN_WE[$('dcaWeekend').value] || DCN_WE.satsun, DAY = 86400000, s = sub ? -1 : 1;
+  let t = a;
+  if(!work || !we.length) t = a + s * n * DAY;
+  else { let left = n; while(left > 0){ t += s * DAY; if(!we.includes(new Date(t).getUTCDay())) left--; } }
+  if(Math.abs(t) > 8.64e15) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const d = new Date(t), l = pageLangCode();
+  let long, wd;
+  try { long = new Intl.DateTimeFormat(l + '-u-nu-latn', {timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric'}).format(d);
+        wd = new Intl.DateTimeFormat(l, {timeZone: 'UTC', weekday: 'long'}).format(d); }
+  catch(_) { long = d.toISOString().slice(0, 10); wd = String(d.getUTCDay()); }
+  setT('dcaDate', long); setT('dcaIso', d.toISOString().slice(0, 10)); setT('dcaWeekday', wd);
+  setT('dcaCal', (sub ? '−' : '') + nwNum(Math.round(Math.abs(t - a) / DAY), 0));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(/^dca/.test((e.target && e.target.id) || '')) dcaCalc(); }));
+document.addEventListener('numera:languagechange', dcaCalc);
+window.addEventListener('DOMContentLoaded', dcaCalc);
