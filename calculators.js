@@ -4255,3 +4255,364 @@ function dcaCalc(){
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(/^dca/.test((e.target && e.target.id) || '')) dcaCalc(); }));
 document.addEventListener('numera:languagechange', dcaCalc);
 window.addEventListener('DOMContentLoaded', dcaCalc);
+
+/* ===== Batch 6 (12 Dec 2026): 15 tools — bhx ldv seq pvl sfa hix rcc vdr mol dil mw tire rfi mpo dcs dow ===== */
+const b6D = (id, k) => { const e = $(id); return (e && e.dataset && e.dataset[k]) || ''; };
+const b6Txt = id => { const e = $(id); return e ? String(e.value).trim() : ''; };
+const b6Ym = (id, m) => { const t = b6D(id, 'f') || '{y} y {m} m'; return t.replace('{y}', nwNum(Math.floor(m / 12), 0)).replace('{m}', nwNum(m % 12, 0)); };
+function b6Pay(P, ratePct, n){ const r = ratePct / 1200; return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n)); }
+/* --- Binary / octal / decimal / hex calculator (exact integers with BigInt) --- */
+function bhxParse(s, base){
+  s = s.replace(/[\s_]/g, ''); let neg = false;
+  if(s[0] === '-'){ neg = true; s = s.slice(1); }
+  const re = {2: /^[01]+$/, 8: /^[0-7]+$/, 10: /^\d+$/, 16: /^[0-9a-f]+$/i}[base];
+  if(!s || !re.test(s) || s.length > 4096) return null;
+  const v = base === 10 ? BigInt(s) : BigInt({2: '0b', 8: '0o', 16: '0x'}[base] + s);
+  return neg ? -v : v;
+}
+const bhxStr = (v, b) => (v < 0n ? '-' + (-v).toString(b) : v.toString(b)).toUpperCase();
+function bhxCalc(){
+  if(!$('bhxA')) return;
+  const ids = ['bhxBin', 'bhxOct', 'bhxDec', 'bhxHex', 'bhxRem'], msg = $('bhxMsg'), base = +$('bhxBase').value, op = $('bhxOp').value;
+  const a = bhxParse(b6Txt('bhxA'), base), b = bhxParse(b6Txt('bhxB'), base);
+  if(a === null || b === null) return b4Fail(ids, msg, 'x');
+  if((op === 'div') && b === 0n) return b4Fail(ids, msg, 'z');
+  let r, rem = null;
+  switch(op){ case 'add': r = a + b; break; case 'sub': r = a - b; break; case 'mul': r = a * b; break;
+    case 'div': r = a / b; rem = a % b; break; case 'and': r = a & b; break; case 'or': r = a | b; break; default: r = a ^ b; }
+  b4Ok(msg);
+  setT('bhxBin', bhxStr(r, 2)); setT('bhxOct', bhxStr(r, 8)); setT('bhxDec', bhxStr(r, 10)); setT('bhxHex', bhxStr(r, 16));
+  setT('bhxRem', rem === null ? '—' : bhxStr(rem, base) + (base === 10 ? '' : ' (' + bhxStr(rem, 10) + ')'));
+}
+/* --- Long division with steps and exact repeating decimal --- */
+function ldvCalc(){
+  if(!$('ldvA')) return;
+  const ids = ['ldvQ', 'ldvR', 'ldvDec', 'ldvRep', 'ldvMixed', 'ldvCheck'], msg = $('ldvMsg'), st = $('ldvSteps');
+  const sa = b6Txt('ldvA'), sb = b6Txt('ldvB'), dp = Math.round(b4In('ldvDp'));
+  if(!/^\d{1,30}$/.test(sa) || !/^\d{1,15}$/.test(sb) || !(dp >= 0 && dp <= 30)){ if(st) st.innerHTML = ''; return b4Fail(ids, msg, 'x'); }
+  const A = BigInt(sa), B = BigInt(sb);
+  if(B === 0n){ if(st) st.innerHTML = ''; return b4Fail(ids, msg, 'z'); }
+  b4Ok(msg);
+  const q = A / B, r = A % B;
+  /* fraction digits with cycle detection */
+  const seen = new Map(); let dig = '', rr = r, start = -1;
+  while(rr !== 0n && dig.length < 2000){ if(seen.has(rr)){ start = seen.get(rr); break; } seen.set(rr, dig.length); rr *= 10n; dig += (rr / B).toString(); rr %= B; }
+  const sep = b4Dec();
+  let rep = q.toString();
+  if(dig) rep += sep + (start >= 0 ? dig.slice(0, start) + '(' + dig.slice(start) + ')' : dig + (rr !== 0n ? '…' : ''));
+  /* rounded to dp (half up) */
+  const S = 10n ** BigInt(dp), scaled = (A * S * 2n + B) / (2n * B), ip = scaled / S, fp = (scaled % S).toString().padStart(dp, '0');
+  setT('ldvQ', q.toString()); setT('ldvR', r.toString()); setT('ldvDec', ip.toString() + (dp ? sep + fp : '')); setT('ldvRep', rep);
+  setT('ldvMixed', r === 0n ? q.toString() : (q === 0n ? '' : q.toString() + ' ') + r.toString() + '/' + B.toString());
+  setT('ldvCheck', B.toString() + ' × ' + q.toString() + ' + ' + r.toString() + ' = ' + A.toString());
+  if(st){
+    const out = []; let cur = 0n, begun = false;
+    for(const ch of sa){
+      cur = cur * 10n + BigInt(ch); const qq = cur / B;
+      if(!begun && qq === 0n && out.length === 0 && sa.length > 1) continue;
+      begun = true; const p = qq * B;
+      out.push(cur + ' ÷ ' + B + ' = ' + qq + '  →  ' + qq + ' × ' + B + ' = ' + p + '  →  ' + cur + ' − ' + p + ' = ' + (cur - p));
+      cur -= p; if(out.length >= 40) break;
+    }
+    st.innerHTML = ''; out.forEach(t => { const li = document.createElement('li'); li.textContent = t; st.appendChild(li); });
+  }
+}
+/* --- Arithmetic / geometric sequences --- */
+function seqCalc(){
+  if(!$('seqA1')) return;
+  const ids = ['seqNth', 'seqSum', 'seqList'], msg = $('seqMsg'), g = $('seqType').value === 'geom';
+  const lb = document.querySelector('label[for="seqD"]'); if(lb && lb.dataset[g ? 'geom' : 'arith']) lb.textContent = lb.dataset[g ? 'geom' : 'arith'];
+  const a = b4In('seqA1'), d = b4In('seqD'), n = b4In('seqN');
+  if(![a, d].every(isFinite) || !(Number.isInteger(n) && n >= 1 && n <= 100000)) return b4Fail(ids, msg, 'x');
+  let an, sn;
+  if(!g){ an = a + (n - 1) * d; sn = n * (a + an) / 2; }
+  else { an = a * Math.pow(d, n - 1); sn = d === 1 ? a * n : a * (1 - Math.pow(d, n)) / (1 - d); }
+  if(!isFinite(an) || !isFinite(sn)) return b4Fail(ids, msg, 'big');
+  b4Ok(msg);
+  const k = Math.min(n, 12), L = [];
+  for(let i = 0; i < k; i++) L.push(b4G(g ? a * Math.pow(d, i) : a + i * d));
+  setT('seqNth', b4G(an)); setT('seqSum', b4G(sn)); setT('seqList', L.join(', ') + (n > k ? ', …' : ''));
+}
+/* --- P-value: normal, Student t, chi-square (regularized gamma / beta, continued fractions) --- */
+function b6LnG(x){ const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if(x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - b6LnG(1 - x);
+  x -= 1; let a = c[0]; const t = x + 7.5; for(let i = 1; i < 9; i++) a += c[i] / (x + i); return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a); }
+function b6GamP(a, x, upper){ /* regularized incomplete gamma: P(a,x), or Q(a,x) = 1 − P when upper */
+  if(x <= 0) return upper ? 1 : 0;
+  const gl = b6LnG(a);
+  if(x < a + 1){ let s = 1 / a, d = s, ap = a; for(let i = 0; i < 1000; i++){ ap++; d *= x / ap; s += d; if(Math.abs(d) < Math.abs(s) * 1e-16) break; } const P = s * Math.exp(-x + a * Math.log(x) - gl); return upper ? 1 - P : P; }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for(let i = 1; i < 1000; i++){ const an = -i * (i - a); b += 2; d = an * d + b; if(Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if(Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if(Math.abs(del - 1) < 1e-16) break; }
+  const Q = Math.exp(-x + a * Math.log(x) - gl) * h; return upper ? Q : 1 - Q;
+}
+function b6BetaCF(a, b, x){ let c = 1, d = 1 - (a + b) * x / (a + 1); if(Math.abs(d) < 1e-300) d = 1e-300; d = 1 / d; let h = d;
+  for(let m = 1; m < 1000; m++){ const m2 = 2 * m; let aa = m * (b - m) * x / ((a + m2 - 1) * (a + m2));
+    d = 1 + aa * d; if(Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if(Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (a + b + m) * x / ((a + m2) * (a + m2 + 1));
+    d = 1 + aa * d; if(Math.abs(d) < 1e-300) d = 1e-300; c = 1 + aa / c; if(Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if(Math.abs(del - 1) < 1e-16) break; }
+  return h; }
+function b6BetaI(a, b, x){ if(x <= 0) return 0; if(x >= 1) return 1;
+  const bt = Math.exp(b6LnG(a + b) - b6LnG(a) - b6LnG(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * b6BetaCF(a, b, x) / a : 1 - bt * b6BetaCF(b, a, 1 - x) / b; }
+function b6Phi(z){ return z >= 0 ? 0.5 + 0.5 * b6GamP(0.5, z * z / 2) : 0.5 * b6GamP(0.5, z * z / 2, true); }
+function b6Tcdf(t, v){ const x = v / (v + t * t), tail = 0.5 * b6BetaI(v / 2, 0.5, x); return t >= 0 ? 1 - tail : tail; }
+function b6Chi(x, k, upper){ return b6GamP(k / 2, Math.max(0, x) / 2, upper); }
+function b6Inv(F, p, lo, hi){ for(let i = 0; i < 200; i++){ const m = (lo + hi) / 2; if(F(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+function pvlCalc(){
+  if(!$('pvlStat')) return;
+  const ids = ['pvlP', 'pvlSig', 'pvlCrit', 'pvlCdf'], msg = $('pvlMsg'), dist = $('pvlDist').value, tail = $('pvlTail').value;
+  const x = b4In('pvlStat'), v = b4In('pvlDf'), al = b4In('pvlAlpha');
+  const needDf = dist !== 'z';
+  const df = $('pvlDf') && $('pvlDf').closest('.field'); if(df) df.hidden = !needDf;
+  if(!isFinite(x) || (needDf && !(v > 0 && v <= 1e6)) || !(al > 0 && al < 1) || (dist === 'chi' && x < 0)) return b4Fail(ids, msg, 'x');
+  const F = dist === 'z' ? b6Phi : dist === 't' ? (u => b6Tcdf(u, v)) : (u => b6Chi(u, v));
+  const c = F(x), up = dist === 'chi' ? b6Chi(x, v, true) : F(-x);
+  let p = tail === 'left' ? c : tail === 'right' ? up : 2 * Math.min(c, up);
+  p = Math.min(1, Math.max(0, p));
+  b4Ok(msg);
+  const big = dist === 'chi' ? Math.max(1000, v * 10 + 1000) : 1e3, lo = dist === 'chi' ? 0 : -big;
+  const inv = q => b6Inv(F, q, lo, big), f3 = u => b4Fix(u, 3);
+  let crit;
+  if(tail === 'left') crit = f3(inv(al));
+  else if(tail === 'right') crit = f3(inv(1 - al));
+  else crit = dist === 'chi' ? f3(inv(al / 2)) + ' / ' + f3(inv(1 - al / 2)) : '±' + f3(inv(1 - al / 2));
+  setT('pvlP', p < 1e-6 ? b4G(p) : b4Fix(p, 6)); setT('pvlCdf', b4Fix(c, 6)); setT('pvlCrit', crit);
+  setT('pvlSig', (p <= al ? b6D('pvlSig', 'yes') : b6D('pvlSig', 'no')).replace('{a}', nwNum(al, 4)));
+}
+/* --- Surface area & volume of common solids --- */
+function sfaCalc(){
+  if(!$('sfaShape')) return;
+  const ids = ['sfaTotal', 'sfaLat', 'sfaBase', 'sfaVol'], msg = $('sfaMsg'), s = $('sfaShape').value;
+  const useW = s === 'box', useH = ['box', 'cyl', 'cone', 'pyr'].includes(s);
+  const fw = $('sfaW').closest('.field'), fh = $('sfaH').closest('.field'), lb = document.querySelector('label[for="sfaL"]');
+  if(fw) fw.hidden = !useW; if(fh) fh.hidden = !useH;
+  if(lb){ const k = s === 'cube' ? 'cube' : s === 'box' ? 'box' : s === 'pyr' ? 'pyr' : 'r'; if(lb.dataset[k]) lb.textContent = lb.dataset[k]; }
+  const L = b4In('sfaL'), W = b4In('sfaW'), H = b4In('sfaH'), pi = Math.PI;
+  if(!(L > 0) || (useW && !(W > 0)) || (useH && !(H > 0))) return b4Fail(ids, msg, 'x');
+  let t, la, ba, vo;
+  if(s === 'cube'){ t = 6 * L * L; la = 4 * L * L; ba = L * L; vo = L * L * L; }
+  else if(s === 'box'){ t = 2 * (L * W + L * H + W * H); la = 2 * H * (L + W); ba = L * W; vo = L * W * H; }
+  else if(s === 'cyl'){ t = 2 * pi * L * (L + H); la = 2 * pi * L * H; ba = pi * L * L; vo = pi * L * L * H; }
+  else if(s === 'cone'){ const sl = Math.hypot(L, H); t = pi * L * (L + sl); la = pi * L * sl; ba = pi * L * L; vo = pi * L * L * H / 3; }
+  else if(s === 'sphere'){ t = 4 * pi * L * L; la = t; ba = NaN; vo = 4 / 3 * pi * L ** 3; }
+  else if(s === 'hemi'){ t = 3 * pi * L * L; la = 2 * pi * L * L; ba = pi * L * L; vo = 2 / 3 * pi * L ** 3; }
+  else { const sl = Math.hypot(H, L / 2); la = 2 * L * sl; ba = L * L; t = la + ba; vo = L * L * H / 3; }
+  b4Ok(msg);
+  const f = u => isFinite(u) ? b4G(Math.round(u * 1e4) / 1e4) : '—';
+  setT('sfaTotal', f(t)); setT('sfaLat', f(la)); setT('sfaBase', f(ba)); setT('sfaVol', f(vo));
+}
+/* --- Heat index (NWS/WPC: Rothfusz regression with Steadman simple formula and adjustments) --- */
+function hixF(T, RH){
+  let hi = 0.5 * (T + 61 + (T - 68) * 1.2 + RH * 0.094);
+  if((hi + T) / 2 < 80) return (hi + T) / 2;
+  hi = -42.379 + 2.04901523 * T + 10.14333127 * RH - 0.22475541 * T * RH - 0.00683783 * T * T - 0.05481717 * RH * RH + 0.00122874 * T * T * RH + 0.00085282 * T * RH * RH - 0.00000199 * T * T * RH * RH;
+  if(RH < 13 && T >= 80 && T <= 112) hi -= (13 - RH) / 4 * Math.sqrt((17 - Math.abs(T - 95)) / 17);
+  else if(RH > 85 && T >= 80 && T <= 87) hi += (RH - 85) / 10 * (87 - T) / 5;
+  return hi;
+}
+function hixCalc(){
+  if(!$('hixT')) return;
+  const ids = ['hixHI', 'hixHIo', 'hixLevel', 'hixSun'], msg = $('hixMsg'), c = $('hixUnit').value === 'c';
+  const t = b4In('hixT'), rh = b4In('hixRH');
+  const T = c ? t * 9 / 5 + 32 : t;
+  if(!isFinite(t) || !(rh >= 0 && rh <= 100) || T < 68 || T > 140) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const H = hixF(T, rh), Hc = (H - 32) * 5 / 9, fc = u => b4Fix(u, 1);
+  setT('hixHI', c ? fc(Hc) + ' °C' : fc(H) + ' °F'); setT('hixHIo', c ? fc(H) + ' °F' : fc(Hc) + ' °C');
+  const lv = H >= 125 ? 'l4' : H >= 103 ? 'l3' : H >= 90 ? 'l2' : H >= 80 ? 'l1' : 'l0';
+  setT('hixLevel', b6D('hixLevel', lv));
+  const s = H + 15; setT('hixSun', c ? fc((s - 32) * 5 / 9) + ' °C' : fc(s) + ' °F');
+}
+/* --- Resistor colour code (IEC 60062:2016 Table 1) --- */
+const RCC = {pink: {m: -3, h: '#f4a6c6'}, silver: {m: -2, t: 10, h: '#c0c0c0'}, gold: {m: -1, t: 5, h: '#d4af37'}, black: {d: 0, m: 0, c: 250, h: '#111'},
+  brown: {d: 1, m: 1, t: 1, c: 100, h: '#7b4a21'}, red: {d: 2, m: 2, t: 2, c: 50, h: '#d22'}, orange: {d: 3, m: 3, t: 0.05, c: 15, h: '#f80'},
+  yellow: {d: 4, m: 4, t: 0.02, c: 25, h: '#fd0'}, green: {d: 5, m: 5, t: 0.5, c: 20, h: '#1a1'}, blue: {d: 6, m: 6, t: 0.25, c: 10, h: '#25d'},
+  violet: {d: 7, m: 7, t: 0.1, c: 5, h: '#83c'}, grey: {d: 8, m: 8, t: 0.01, c: 1, h: '#888'}, white: {d: 9, m: 9, h: '#fff'}};
+function rccOhm(R){ const u = [[1e9, 'GΩ'], [1e6, 'MΩ'], [1e3, 'kΩ']]; for(const [k, s] of u) if(R >= k) return nwNum(+(R / k).toPrecision(6), 4) + ' ' + s; return nwNum(+R.toPrecision(6), 4) + ' Ω'; }
+function rccCalc(){
+  if(!$('rccBands')) return;
+  const ids = ['rccR', 'rccTol', 'rccMin', 'rccMax', 'rccTcr'], msg = $('rccMsg'), n = +$('rccBands').value;
+  const nd = n >= 5 ? 3 : 2, roles = [];
+  for(let i = 0; i < nd; i++) roles.push('d'); roles.push('m'); if(n >= 4) roles.push('t'); if(n === 6) roles.push('c');
+  const col = [], vis = $('rccVis');
+  for(let i = 1; i <= 6; i++){
+    const s = $('rccB' + i); if(!s) continue; const f = s.closest('.field'), lb = document.querySelector('label[for="rccB' + i + '"]'), r = roles[i - 1];
+    if(f) f.hidden = !r; if(r && lb && lb.dataset[r]) lb.textContent = lb.dataset[r].replace('{n}', i); if(r) col.push([r, s.value]);
+  }
+  if(vis){ vis.innerHTML = ''; col.forEach(([r, c]) => { const sp = document.createElement('span'); sp.style.background = (RCC[c] || {}).h || '#ccc'; if(r === 't') sp.className = 'rcc-tol'; vis.appendChild(sp); }); }
+  let digits = '', mult = null, tol = 20, tcr = null;
+  for(const [r, c] of col){ const k = RCC[c] || {};
+    if(r === 'd'){ if(k.d === undefined) return b4Fail(ids, msg, 'd'); digits += k.d; }
+    else if(r === 'm'){ if(k.m === undefined) return b4Fail(ids, msg, 'm'); mult = k.m; }
+    else if(r === 't'){ if(k.t === undefined) return b4Fail(ids, msg, 't'); tol = k.t; }
+    else { if(k.c === undefined) return b4Fail(ids, msg, 'c'); tcr = k.c; } }
+  b4Ok(msg);
+  const R = Number(digits) * Math.pow(10, mult), Rr = +R.toPrecision(12);
+  setT('rccR', rccOhm(Rr)); setT('rccTol', '±' + nwNum(tol, 2) + ' %');
+  setT('rccMin', rccOhm(+(Rr * (1 - tol / 100)).toPrecision(12))); setT('rccMax', rccOhm(+(Rr * (1 + tol / 100)).toPrecision(12)));
+  setT('rccTcr', tcr === null ? (b6D('rccTcr', 'none') || '—') : '±' + tcr + ' ppm/K');
+}
+/* --- Voltage drop (resistive, conductor at 20 °C; IACS copper 1/58 Ω·mm²/m, aluminium 61 % IACS) --- */
+function vdrCalc(){
+  if(!$('vdrV')) return;
+  const ids = ['vdrDrop', 'vdrPct', 'vdrEnd', 'vdrR', 'vdrLoss', 'vdrMax'], msg = $('vdrMsg');
+  const ph = $('vdrPhase').value, rho = $('vdrMat').value === 'al' ? 0.017241 / 0.61 : 0.017241;
+  const V = b4In('vdrV'), I = b4In('vdrI'), A = b4In('vdrA'); let L = b4In('vdrL');
+  if($('vdrLU').value === 'ft') L *= 0.3048;
+  if(!(V > 0) || !(I > 0) || !(L > 0) || !(A > 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const R1 = rho * L / A, k = ph === '3' ? Math.sqrt(3) : 2, dV = k * I * R1, pct = dV / V * 100;
+  const loss = (ph === '3' ? 3 : 2) * I * I * R1;
+  setT('vdrDrop', b4Fix(dV, 2) + ' V'); setT('vdrPct', b4Fix(pct, 2) + ' %'); setT('vdrEnd', b4Fix(V - dV, 1) + ' V');
+  setT('vdrR', b4Fix(R1, 4) + ' Ω'); setT('vdrLoss', b4Fix(loss, 1) + ' W');
+  const mx = 3 / pct * L; setT('vdrMax', $('vdrLU').value === 'ft' ? nwNum(mx / 0.3048, 0) + ' ft' : nwNum(mx, 0) + ' m');
+}
+/* --- Molarity (amount concentration, IUPAC) and dilution C1V1 = C2V2 --- */
+function molCalc(){
+  if(!$('molFind')) return;
+  const ids = ['molC', 'molN', 'molG', 'molV'], msg = $('molMsg'), f = $('molFind').value;
+  const g = b4In('molMass'), mw = b4In('molMw'), v = b4In('molVol'), c = b4In('molConc');
+  ['molMass', 'molVol', 'molConc'].forEach(id => { const e = $(id) && $(id).closest('.field'); if(e) e.hidden = (f === 'mass' && id === 'molMass') || (f === 'conc' && id === 'molConc') || (f === 'vol' && id === 'molVol'); });
+  if(!(mw > 0)) return b4Fail(ids, msg, 'x');
+  let G = g, V = v, C = c;
+  if(f === 'conc'){ if(!(g >= 0) || !(v > 0)) return b4Fail(ids, msg, 'x'); C = g / mw / (v / 1000); }
+  else if(f === 'mass'){ if(!(c >= 0) || !(v > 0)) return b4Fail(ids, msg, 'x'); G = c * (v / 1000) * mw; }
+  else { if(!(g > 0) || !(c > 0)) return b4Fail(ids, msg, 'x'); V = g / mw / c * 1000; }
+  b4Ok(msg);
+  setT('molC', b4G(+C.toPrecision(6)) + ' mol/L'); setT('molN', b4G(+(G / mw).toPrecision(6)) + ' mol'); setT('molG', b4G(+G.toPrecision(6)) + ' g'); setT('molV', b4G(+V.toPrecision(6)) + ' mL');
+}
+function dilCalc(){
+  if(!$('dilC1')) return;
+  const ids = ['dilV2', 'dilAdd', 'dilFactor'], msg = $('dilMsg'), c1 = b4In('dilC1'), v1 = b4In('dilV1'), c2 = b4In('dilC2');
+  if(!(c1 > 0) || !(v1 > 0) || !(c2 > 0)) return b4Fail(ids, msg, 'x');
+  if(c2 > c1) return b4Fail(ids, msg, 'up');
+  b4Ok(msg);
+  const v2 = c1 * v1 / c2;
+  setT('dilV2', b4G(+v2.toPrecision(6)) + ' mL'); setT('dilAdd', b4G(+(v2 - v1).toPrecision(6)) + ' mL'); setT('dilFactor', '1 : ' + b4G(+(c1 / c2).toPrecision(6)));
+}
+/* --- Molar mass from a chemical formula (CIAAW abridged standard atomic weights 2024) --- */
+const MW_AW = {H: 1.0080, He: 4.0026, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Ne: 20.180, Na: 22.990, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, Ar: 39.95,
+  K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996, Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, Ga: 69.723, Ge: 72.630, As: 74.922, Se: 78.971, Br: 79.904, Kr: 83.798,
+  Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.222, Nb: 92.906, Mo: 95.95, Ru: 101.07, Rh: 102.91, Pd: 106.42, Ag: 107.87, Cd: 112.41, In: 114.82, Sn: 118.71, Sb: 121.76, Te: 127.60, I: 126.90, Xe: 131.29,
+  Cs: 132.91, Ba: 137.33, La: 138.91, Ce: 140.12, Pr: 140.91, Nd: 144.24, Sm: 150.36, Eu: 151.96, Gd: 157.25, Tb: 158.93, Dy: 162.50, Ho: 164.93, Er: 167.26, Tm: 168.93, Yb: 173.05, Lu: 174.97,
+  Hf: 178.49, Ta: 180.95, W: 183.84, Re: 186.21, Os: 190.23, Ir: 192.22, Pt: 195.08, Au: 196.97, Hg: 200.59, Tl: 204.38, Pb: 207.2, Bi: 208.98, Th: 232.04, Pa: 231.04, U: 238.03};
+const MW_NONE = ['Tc', 'Pm', 'Po', 'At', 'Rn', 'Fr', 'Ra', 'Ac', 'Np', 'Pu', 'Am', 'Cm', 'Bk', 'Cf', 'Es', 'Fm', 'Md', 'No', 'Lr'];
+function mwParse(s){
+  const parts = s.replace(/\s+/g, '').split(/[·•*.]/); const tot = {};
+  for(let part of parts){
+    if(!part) return {err: 'x'};
+    let mult = 1; const m = /^(\d+)(.*)$/.exec(part); if(m){ mult = +m[1]; part = m[2]; if(!part) return {err: 'x'}; }
+    const stack = [{}]; let i = 0;
+    while(i < part.length){
+      const ch = part[i];
+      if(ch === '(' || ch === '['){ stack.push({}); i++; continue; }
+      if(ch === ')' || ch === ']'){ if(stack.length < 2) return {err: 'x'}; i++; let n = ''; while(/\d/.test(part[i] || '')) n += part[i++]; const g = stack.pop(), k = n ? +n : 1, top = stack[stack.length - 1]; for(const e in g) top[e] = (top[e] || 0) + g[e] * k; continue; }
+      const em = /^([A-Z][a-z]?)(\d*)/.exec(part.slice(i)); if(!em) return {err: 'x'};
+      const sym = em[1]; if(MW_NONE.includes(sym)) return {err: 'r', sym}; if(MW_AW[sym] === undefined) return {err: 'u', sym};
+      const top = stack[stack.length - 1]; top[sym] = (top[sym] || 0) + (em[2] ? +em[2] : 1); i += em[0].length;
+    }
+    if(stack.length !== 1) return {err: 'x'};
+    for(const e in stack[0]) tot[e] = (tot[e] || 0) + stack[0][e] * mult;
+  }
+  return Object.keys(tot).length ? {tot} : {err: 'x'};
+}
+function mwCalc(){
+  if(!$('mwF')) return;
+  const ids = ['mwM', 'mwAtoms', 'mwComp'], msg = $('mwMsg'), r = mwParse(b6Txt('mwF'));
+  if(r.err){ b4Fail(ids, msg, r.err); if(msg && r.sym) msg.textContent = msg.textContent.replace('{s}', r.sym); return; }
+  b4Ok(msg);
+  let M = 0, n = 0; for(const e in r.tot){ M += MW_AW[e] * r.tot[e]; n += r.tot[e]; }
+  setT('mwM', b4Fix(M, 3) + ' g/mol'); setT('mwAtoms', nwNum(n, 0));
+  setT('mwComp', Object.keys(r.tot).map(e => e + ' ' + r.tot[e] + ' × ' + nwNum(MW_AW[e], 4) + ' = ' + b4Fix(MW_AW[e] * r.tot[e], 3) + ' (' + b4Fix(MW_AW[e] * r.tot[e] / M * 100, 2) + ' %)').join('\n'));
+}
+/* --- Tire size: metric size W/AR R rim --- */
+function tireCalc(){
+  if(!$('tireW')) return;
+  const ids = ['tireD', 'tireSW', 'tireCirc', 'tireRev', 'tireD2', 'tireDiff', 'tireSpeed'], msg = $('tireMsg');
+  const v = ['tireW', 'tireAR', 'tireRim', 'tireW2', 'tireAR2', 'tireRim2'].map(b4In);
+  if(!(v[0] >= 100 && v[0] <= 450 && v[1] >= 20 && v[1] <= 100 && v[2] >= 10 && v[2] <= 30 && v[3] >= 100 && v[3] <= 450 && v[4] >= 20 && v[4] <= 100 && v[5] >= 10 && v[5] <= 30)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const sw = v[0] * v[1] / 100, D = v[2] * 25.4 + 2 * sw, D2 = v[5] * 25.4 + 2 * v[3] * v[4] / 100, C = Math.PI * D, d = (D2 / D - 1) * 100;
+  setT('tireD', b4Fix(D, 1) + ' mm (' + b4Fix(D / 25.4, 2) + ' in)'); setT('tireSW', b4Fix(sw, 1) + ' mm'); setT('tireCirc', b4Fix(C, 0) + ' mm');
+  setT('tireRev', nwNum(Math.round(1e6 / C), 0)); setT('tireD2', b4Fix(D2, 1) + ' mm (' + b4Fix(D2 / 25.4, 2) + ' in)');
+  setT('tireDiff', (d > 0 ? '+' : d < 0 ? '−' : '') + b4Fix(Math.abs(d), 2) + ' %'); setT('tireSpeed', b4Fix(100 * D2 / D, 1));
+}
+/* --- Refinance --- */
+function rfiCalc(){
+  if(!$('rfiBal')) return;
+  const ids = ['rfiOldPay', 'rfiNewPay', 'rfiSave', 'rfiBreak', 'rfiOldInt', 'rfiNewInt', 'rfiNet', 'rfiVerdict'], msg = $('rfiMsg');
+  const P = b4In('rfiBal'), r1 = b4In('rfiRate'), y1 = b4In('rfiLeft'), r2 = b4In('rfiNewRate'), y2 = b4In('rfiNewTerm'), cost = b4In('rfiCost');
+  if(!(P > 0) || !(r1 >= 0 && r1 <= 30) || !(r2 >= 0 && r2 <= 30) || !(y1 >= 1 && y1 <= 40) || !(y2 >= 1 && y2 <= 40) || !(cost >= 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const n1 = Math.round(y1 * 12), n2 = Math.round(y2 * 12), p1 = b6Pay(P, r1, n1), p2 = b6Pay(P, r2, n2), s = p1 - p2;
+  const old = p1 * n1, neu = p2 * n2 + cost, net = old - neu;
+  setT('rfiOldPay', money(p1)); setT('rfiNewPay', money(p2)); setT('rfiSave', (s < 0 ? '−' : '') + money(Math.abs(s)));
+  setT('rfiBreak', s > 0 ? nwNum(Math.ceil(cost / s), 0) : b6D('rfiBreak', 'never'));
+  setT('rfiOldInt', money(old - P)); setT('rfiNewInt', money(p2 * n2 - P)); setT('rfiNet', (net < 0 ? '−' : '') + money(Math.abs(net)));
+  setT('rfiVerdict', net > 0 ? b6D('rfiVerdict', 'yes') : b6D('rfiVerdict', 'no'));
+}
+/* --- Mortgage payoff with extra payments --- */
+function b6Amort(P, ratePct, pay, maxN){ const r = ratePct / 1200; let b = P, n = 0, I = 0;
+  while(b > 0.005 && n < maxN){ const i = b * r; I += i; b = b + i - pay; n++; } return {n, I: I + Math.min(0, b), left: b}; }
+function mpoCalc(){
+  if(!$('mpoBal')) return;
+  const ids = ['mpoPay', 'mpoTotal', 'mpoNew', 'mpoSaved', 'mpoIntOld', 'mpoIntNew', 'mpoIntSave'], msg = $('mpoMsg');
+  const P = b4In('mpoBal'), r = b4In('mpoRate'), y = b4In('mpoLeft'), ex = b4In('mpoExtra'), lump = b4In('mpoLump');
+  if(!(P > 0) || !(r >= 0 && r <= 30) || !(y >= 1 && y <= 40) || !(ex >= 0) || !(lump >= 0 && lump < P)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const n = Math.round(y * 12), pay = b6Pay(P, r, n), base = b6Amort(P, r, pay, n + 1), fast = b6Amort(P - lump, r, pay + ex, n + 1);
+  setT('mpoPay', money(pay)); setT('mpoTotal', money(pay + ex)); setT('mpoNew', b6Ym('mpoNew', fast.n)); setT('mpoSaved', b6Ym('mpoSaved', Math.max(0, n - fast.n)));
+  setT('mpoIntOld', money(base.I)); setT('mpoIntNew', money(fast.I)); setT('mpoIntSave', money(Math.max(0, base.I - fast.I)));
+}
+/* --- Debt consolidation --- */
+function dcsCalc(){
+  if(!$('dcsB1')) return;
+  const ids = ['dcsOldPay', 'dcsOldTime', 'dcsOldInt', 'dcsLoan', 'dcsNewPay', 'dcsNewInt', 'dcsSave', 'dcsVerdict'], msg = $('dcsMsg');
+  let sum = 0, pays = 0, I = 0, mx = 0, any = false;
+  for(let i = 1; i <= 3; i++){
+    const b = b4In('dcsB' + i) || 0, r = b4In('dcsR' + i) || 0, p = b4In('dcsP' + i) || 0;
+    if(b < 0 || r < 0 || r > 100 || p < 0) return b4Fail(ids, msg, 'x');
+    if(b === 0) continue; any = true;
+    if(p <= b * r / 1200) return b4Fail(ids, msg, 'pay');
+    const a = b6Amort(b, r, p, 1200); if(a.n >= 1200) return b4Fail(ids, msg, 'pay');
+    sum += b; pays += p; I += a.I; mx = Math.max(mx, a.n);
+  }
+  const nr = b4In('dcsRate'), ny = b4In('dcsTerm'), fee = b4In('dcsFee');
+  if(!any || !(nr >= 0 && nr <= 100) || !(ny >= 0.5 && ny <= 30) || !(fee >= 0 && fee <= 20)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const loan = sum * (1 + fee / 100), n = Math.round(ny * 12), p2 = b6Pay(loan, nr, n), cost2 = p2 * n - sum, sv = I - cost2;
+  setT('dcsOldPay', money(pays)); setT('dcsOldTime', b6Ym('dcsOldTime', mx)); setT('dcsOldInt', money(I)); setT('dcsLoan', money(loan));
+  setT('dcsNewPay', money(p2)); setT('dcsNewInt', money(cost2)); setT('dcsSave', (sv < 0 ? '−' : '') + money(Math.abs(sv)));
+  setT('dcsVerdict', sv > 0 ? b6D('dcsVerdict', 'yes') : b6D('dcsVerdict', 'no'));
+}
+/* --- Day of the week, ISO week, day of year --- */
+function b6Day(v){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if(!m || +m[1] < 1) return null;
+  const d = new Date(Date.UTC(2000, +m[2] - 1, +m[3])); d.setUTCFullYear(+m[1], +m[2] - 1, +m[3]);
+  return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? d.getTime() : null; }
+function dowCalc(){
+  if(!$('dowDate')) return;
+  const de = $('dowDate');
+  if(!de.value && !de.dataset.init){ const n = new Date(); de.value = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  de.dataset.init = '1';
+  const ids = ['dowDay', 'dowLong', 'dowIso', 'dowDoy', 'dowLeft', 'dowLeap'], msg = $('dowMsg'), t = b6Day(de.value);
+  if(t === null) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const d = new Date(t), y = d.getUTCFullYear(), l = pageLangCode();
+  try { setT('dowDay', new Intl.DateTimeFormat(l, {timeZone: 'UTC', weekday: 'long'}).format(d));
+        setT('dowLong', new Intl.DateTimeFormat(l + '-u-nu-latn', {timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric'}).format(d)); }
+  catch(_) { setT('dowDay', String(d.getUTCDay())); setT('dowLong', d.toISOString().slice(0, 10)); }
+  const wd = (d.getUTCDay() + 6) % 7, th = new Date(t + (3 - wd) * 86400000), wy = th.getUTCFullYear();
+  const jan = y0 => { const j = new Date(0); j.setUTCFullYear(y0, 0, 1); return j.getTime(); };
+  const wk = 1 + Math.floor((th - jan(wy)) / 86400000 / 7);
+  setT('dowIso', String(wy).padStart(4, '0') + '-W' + String(wk).padStart(2, '0') + '-' + (wd + 1));
+  const doy = Math.round((t - jan(y)) / 86400000) + 1, leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  setT('dowDoy', nwNum(doy, 0)); setT('dowLeft', nwNum((leap ? 366 : 365) - doy, 0)); setT('dowLeap', leap ? b6D('dowLeap', 'yes') : b6D('dowLeap', 'no'));
+}
+const B6 = {bhx: bhxCalc, ldv: ldvCalc, seq: seqCalc, pvl: pvlCalc, sfa: sfaCalc, hix: hixCalc, rcc: rccCalc, vdr: vdrCalc, mol: molCalc, dil: dilCalc, mw: mwCalc, tire: tireCalc, rfi: rfiCalc, mpo: mpoCalc, dcs: dcsCalc, dow: dowCalc};
+function b6All(){ Object.values(B6).forEach(f => { try { f(); } catch(e) { console.error(e); } }); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const m = /^(bhx|ldv|seq|pvl|sfa|hix|rcc|vdr|mol|dil|mw|tire|rfi|mpo|dcs|dow)[A-Z0-9]/.exec((e.target && e.target.id) || '');
+  if(m) B6[m[1]]();
+}));
+document.addEventListener('numera:languagechange', b6All);
+window.addEventListener('DOMContentLoaded', b6All);

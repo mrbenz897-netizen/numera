@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>P 值计算器 — 由 z、t 或卡方统计量计算 | Calcrely</title>
+<meta name="description" content="免费 P 值计算器：把 z 分数、t 统计量（含自由度）或卡方统计量换算为单尾或双尾 P 值，与显著性水平比较，并给出临界值。">
+<link rel="canonical" href="https://calcrely.com/zh/p-value-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="P 值计算器 — 由 z、t 或卡方统计量计算">
+<meta property="og:description" content="免费 P 值计算器：把 z 分数、t 统计量（含自由度）或卡方统计量换算为单尾或双尾 P 值，与显著性水平比较，并给出临界值。">
+<meta property="og:url" content="https://calcrely.com/zh/p-value-calculator.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/p-value-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/p-value-calculator.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/p-value-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/p-value-calculator.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/p-value-calculator.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/p-value-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/p-value-calculator.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/p-value-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/p-value-calculator.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Calcrely 首页" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="主导航" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">首页</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">更多</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+          <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+          <a href="converters.html" data-i18n="navConverters">换算器</a>
+          <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+          <a href="health-calculators.html" data-i18n="navHealth">健康</a>
+          <a href="math-calculators.html" data-i18n="navMath">数学</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">能源</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">旅行</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">统计</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">房贷</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">营销</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">加密货币</a>
+          <a href="education-calculators.html" data-i18n="navEducation">教育</a>
+          <a href="tech-calculators.html" data-i18n="navTech">科技</a>
+          <a href="guides.html" data-i18n="navArticles">指南</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">关于</a>
+      <a href="contact.html" data-i18n="navContact">联系</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="打开导航" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="搜索计算器…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="搜索计算器" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">中文</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh" class="active">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-stats">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4-13 8-13s5 13 8 13"/><path d="M17 19v-4"/></svg></div>
+  <h1>P 值计算器</h1>
+  <p>把检验统计量换算为 P 值。选择分布（标准正态 z、学生 t 或卡方），输入统计量和自由度，选择单尾或双尾，即可看到结果在所选水平下是否显著，以及对应的临界值。</p>
+  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+</div>
+
+<div class="calc" id="pvl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 19c3 0 4-13 8-13s5 13 8 13"/><path d="M17 19v-4"/></svg></div>
+  <h2>由检验统计量求 P 值</h2></div>
+  <p class="desc">只有 t 分布和卡方分布需要自由度；自由度可以是小数（Welch 检验）。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pvlDist">分布</label><select id="pvlDist"><option value="z">标准正态（z）</option><option value="t" selected>学生 t 分布</option><option value="chi">卡方（χ²）</option></select></div>
+    <div class="field"><label for="pvlStat">检验统计量</label><input id="pvlStat" type="number" step="any" value="2.1" inputmode="decimal"></div>
+    <div class="field"><label for="pvlDf">自由度</label><input id="pvlDf" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="pvlTail">备择假设</label><select id="pvlTail"><option value="two" selected>双尾（≠）</option><option value="left">左尾（&lt;）</option><option value="right">右尾（&gt;）</option></select></div>
+    <div class="field"><label for="pvlAlpha">显著性水平 α</label><input id="pvlAlpha" type="number" step="any" min="0" value="0.05" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>P 值</span><b id="pvlP" dir="ltr">—</b></div>
+    <div class="rrow"><span>在水平 α 下的结论</span><b id="pvlSig" data-yes="显著：p ≤ {a}，拒绝 H₀" data-no="不显著：p &gt; {a}，不拒绝 H₀">—</b></div>
+    <div class="rrow"><span>临界值</span><b id="pvlCrit" dir="ltr">—</b></div>
+    <div class="rrow"><span>累积概率 P(X ≤ x)</span><b id="pvlCdf" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pvlMsg" aria-live="polite" data-x="请输入检验统计量；t 和 χ² 的自由度须大于 0（χ² 统计量不小于 0）；显著性水平介于 0 和 1 之间。"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>P 值是在原假设成立时，得到与你的统计量同样极端或更极端结果的概率。左尾：P(X ≤ x)；右尾：P(X ≥ x)；双尾：较小一侧尾部概率的两倍。正态分布和卡方分布使用正则化不完全伽马函数，t 分布使用正则化不完全贝塔函数，精度约 10 位有效数字；临界值用二分法求得。</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>P 值的含义</h2>
+  <p>假设检验把数据归结为一个检验统计量。P 值回答的是：如果原假设 H₀ 成立，出现至少如此极端的统计量的概率有多大？P 值小说明在 H₀ 下数据不寻常，因此当 p ≤ α（常用 0.05）时拒绝 H₀。以默认值 t = 2.1、自由度 10 为例，双尾 P 值约为 0.0621，在 5 % 水平下不显著，而单尾检验（p ≈ 0.031）则显著。以下参考值与 NIST/SEMATECH 表格一致：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>分布</th><th>检验统计量</th><th>自由度</th><th>单尾 p</th><th>双尾 p</th></tr></thead><tbody><tr><td>z</td><td dir="ltr">1.645</td><td dir="ltr">—</td><td dir="ltr">0.05</td><td dir="ltr">0.10</td></tr><tr><td>z</td><td dir="ltr">1.960</td><td dir="ltr">—</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>z</td><td dir="ltr">2.576</td><td dir="ltr">—</td><td dir="ltr">0.005</td><td dir="ltr">0.01</td></tr><tr><td>t</td><td dir="ltr">12.706</td><td dir="ltr">1</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.228</td><td dir="ltr">10</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.042</td><td dir="ltr">30</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>χ²</td><td dir="ltr">3.841</td><td dir="ltr">1</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr><tr><td>χ²</td><td dir="ltr">18.307</td><td dir="ltr">10</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr></tbody></table></div>
+  <h2>单尾还是双尾？</h2>
+  <p>应在查看数据之前根据备择假设选择单尾或双尾。如果只关心均值是否更大（H₁: μ &gt; μ₀），用右尾检验；更小则用左尾；任何差异都重要（H₁: μ ≠ μ₀）则用双尾。对于对称分布（z 和 t），双尾 P 值正好是单尾的两倍。卡方独立性检验和拟合优度检验几乎总是右尾检验，因为只有较大的值才表示拟合不佳。</p>
+  <h2>常见误读</h2>
+  <p>P 值不是 H₀ 为真的概率，1 − p 也不是你的假设正确的概率。不显著的结果并不能证明 H₀，只说明数据不足以拒绝它。统计显著性也不说明效应的大小或实际意义——还应报告置信区间或效应量，并避免反复检验多个假设直到某个结果低于 0.05。</p><p>相关工具：<a href="statistics-calculators.html#z">z 分数计算器</a>、<a href="statistics-calculators.html#ci">置信区间计算器</a>和<a href="statistics-calculators.html#ss">样本量计算器</a>。</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">资料来源与审核</h2>
+  <p class="trust-date"><b>最近审核:</b> <time datetime="2026-12-11">2026年12月11日</time> · 由 Calcrely 团队审核 · <a href="about.html#editorial">我们的审核方式</a></p>
+  <ol class="trust-src"><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3671.htm" target="_blank" rel="noopener">NIST/SEMATECH 统计方法电子手册 §1.3.6.7.1——标准正态分布的累积分布函数：例如 Φ(1.53) = 0.93699；双侧临界值 1.645（α = 0.10）、1.960（0.05）、2.576（0.01）</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm" target="_blank" rel="noopener">NIST/SEMATECH 电子手册 §1.3.6.7.2——学生 t 分布临界值：0.975（双侧 α = 0.05）时，自由度 1 为 12.706，10 为 2.228，30 为 2.042</a></li><li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3674.htm" target="_blank" rel="noopener">NIST/SEMATECH 电子手册 §1.3.6.7.4——卡方分布上侧临界值：α = 0.05 时，自由度 1 为 3.841，2 为 5.991，10 为 18.307，30 为 43.773</a></li><li>方法说明：p 值由数值累积分布函数计算——正态分布用误差函数，t 分布用正则化不完全贝塔函数，卡方分布用正则化不完全伽马函数——上尾直接计算（而非 1 − CDF），以保证极小 p 值的精度。双侧 p = 2 × 较小一侧尾部。结果与上述 NIST 表一致。</li></ol>
+  <p class="trust-note">规则和官方金额可能会变化。如发现过时的数值，请通过<a href="contact.html">联系页面</a>告诉我们，我们会及时更正。</p>
+</section>
+
+<h2 class="section">P 值常见问题</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">如何由 z 分数求 P 值？</div><div class="faq-a">双尾：p = 2·(1 − Φ(|z|))，其中 Φ 为标准正态分布函数。z = 1.96 时 p ≈ 0.05。</div></div>
+  <div class="faq-item"><div class="faq-q">如何由 t 统计量求 P 值？</div><div class="faq-a">使用相应自由度的 t 分布（单样本检验为 n − 1）。t = 2.228、自由度 10 时，双尾 p = 0.05。</div></div>
+  <div class="faq-item"><div class="faq-q">p &lt; 0.05 是什么意思？</div><div class="faq-a">如果 H₀ 成立，同样或更极端的结果出现的概率不到 5 %，因此称结果在 5 % 水平下统计显著。</div></div>
+  <div class="faq-item"><div class="faq-q">卡方检验的自由度怎么取？</div><div class="faq-a">拟合优度检验：类别数 − 1（再减去估计的参数个数）。独立性检验：(行数 − 1)·(列数 − 1)。</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">免费在线计算器，涵盖理财、健康、数学、工作、建筑、教育和日常生活。快速、私密、准确。</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">计算器</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+      <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+      <a href="converters.html" data-i18n="navConverters">换算器</a>
+      <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+    </div>
+    <div><h3 data-i18n="footerSite">网站</h3>
+      <a href="about.html" data-i18n="footerAbout">关于</a>
+      <a href="contact.html" data-i18n="footerContact">联系</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">免费网站计算器小工具（英文）</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">隐私政策</a>
+      <a href="terms.html" data-i18n="footerTerms">服务条款</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">免责声明</a>
+      <a href="how-we-verify.html" class="t2-ft">我们如何检验</a>
+      <a href="faq.html" data-i18n="footerFAQ">常见问题</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely。保留所有权利。计算结果为估算值，重要决策应予核实。</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"P 值计算器","item":"https://calcrely.com/zh/p-value-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"P 值计算器","url":"https://calcrely.com/zh/p-value-calculator.html","description":"免费 P 值计算器：把 z 分数、t 统计量（含自由度）或卡方统计量换算为单尾或双尾 P 值，与显著性水平比较，并给出临界值。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由 z 分数求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "双尾：p = 2·(1 − Φ(|z|))，其中 Φ 为标准正态分布函数。z = 1.96 时 p ≈ 0.05。"}}, {"@type": "Question", "name": "如何由 t 统计量求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "使用相应自由度的 t 分布（单样本检验为 n − 1）。t = 2.228、自由度 10 时，双尾 p = 0.05。"}}, {"@type": "Question", "name": "p < 0.05 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "如果 H₀ 成立，同样或更极端的结果出现的概率不到 5 %，因此称结果在 5 % 水平下统计显著。"}}, {"@type": "Question", "name": "卡方检验的自由度怎么取？", "acceptedAnswer": {"@type": "Answer", "text": "拟合优度检验：类别数 − 1（再减去估计的参数个数）。独立性检验：(行数 − 1)·(列数 − 1)。"}}]}</script>
+</body>
+</html>

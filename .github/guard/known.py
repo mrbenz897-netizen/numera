@@ -252,6 +252,32 @@ V = [
  ('day-counter.html', {'dcaStart': '2027-01-01', 'dcaDir': 'add', 'dcaN': 30, 'dcaMode': 'work', 'dcaWeekend': 'satsun'}, {'dcaIso': T('2027-02-12'), 'dcaCal': 42}),
  ('day-counter.html', {'dcaWeekend': 'frisat'}, {'dcaIso': T('2027-02-11')}),
  ('day-counter.html', {'dcaMode': 'cal', 'dcaN': 365}, {'dcaIso': T('2028-01-01'), 'dcaCal': 365}),
+ # ---- batch 6 (12 Dec 2026)
+ ('binary-hex-calculator.html', {'bhxBase': '16', 'bhxA': 'FF', 'bhxOp': 'add', 'bhxB': '1'}, {'bhxHex': T('100'), 'bhxBin': T('100000000')}),
+ ('binary-hex-calculator.html', {'bhxBase': '10', 'bhxA': '17', 'bhxOp': 'div', 'bhxB': '5'}, {'bhxDec': 3, 'bhxRem': 2}),
+ ('long-division-calculator.html', {'ldvA': '22', 'ldvB': '7'}, {'ldvRep': T('3.(142857)'), 'ldvQ': 3, 'ldvR': 1}),
+ ('long-division-calculator.html', {'ldvA': '7', 'ldvB': '12'}, {'ldvRep': T('0.58(3)')}),
+ ('number-sequence-calculator.html', {'seqType': 'geom', 'seqA1': 3, 'seqD': 2, 'seqN': 5}, {'seqNth': 48, 'seqSum': 93}),
+ ('surface-area-calculator.html', {'sfaShape': 'cube', 'sfaL': 3}, {'sfaTotal': 54, 'sfaVol': 27}),
+ ('p-value-calculator.html', {'pvlDist': 'z', 'pvlStat': 1.53, 'pvlTail': 'left'}, {'pvlP': A(0.93699, 1e-5)}),   # NIST eda3671
+ ('p-value-calculator.html', {'pvlDist': 't', 'pvlDf': 10, 'pvlStat': 2.228, 'pvlTail': 'two'}, {'pvlP': A(0.05, 1e-4)}),   # NIST eda3672
+ ('p-value-calculator.html', {'pvlDist': 'chi', 'pvlDf': 10, 'pvlStat': 18.307, 'pvlTail': 'right'}, {'pvlP': A(0.05, 1e-4)}),   # NIST eda3674
+ ('heat-index-calculator.html', {'hixUnit': 'f', 'hixT': 100, 'hixRH': 55}, {'hixHI': A(124, 1)}),   # NWS
+ ('heat-index-calculator.html', {'hixRH': 15}, {'hixHI': A(96, 1)}),
+ ('resistor-color-code-calculator.html', {'rccBands': '3', 'rccB1': 'blue', 'rccB2': 'grey', 'rccB3': 'red'}, {'rccR': 6.8, 'rccTol': T('20')}),   # IEC 60062
+ ('resistor-color-code-calculator.html', {'rccBands': '5', 'rccB1': 'red', 'rccB2': 'yellow', 'rccB3': 'white', 'rccB4': 'orange', 'rccB5': 'brown'}, {'rccR': 249, 'rccTol': T('1')}),
+ ('voltage-drop-calculator.html', {'vdrPhase': '1', 'vdrMat': 'cu', 'vdrV': 230, 'vdrI': 16, 'vdrL': 30, 'vdrLU': 'm', 'vdrA': 2.5}, {'vdrDrop': 6.62, 'vdrR': 0.2069}),
+ ('molarity-calculator.html', {'molFind': 'mass', 'molMw': 58.44, 'molVol': 250, 'molConc': 0.5}, {'molG': A(7.305, 1e-3)}),
+ ('molarity-calculator.html', {'dilC1': 1, 'dilV1': 50, 'dilC2': 0.1}, {'dilV2': 500, 'dilAdd': 450}),
+ ('molecular-weight-calculator.html', {'mwF': '(NH4)2SO4'}, {'mwM': A(132.134, 0.002), 'mwAtoms': 15}),   # CIAAW 2024
+ ('molecular-weight-calculator.html', {'mwF': 'CuSO4*5H2O'}, {'mwM': A(249.677, 0.002)}),
+ ('tire-size-calculator.html', {'tireW': 205, 'tireAR': 55, 'tireRim': 16, 'tireW2': 225, 'tireAR2': 45, 'tireRim2': 17}, {'tireD': A(631.9, 0.05), 'tireSW': A(112.8, 0.05), 'tireRev': 504}),
+ ('refinance-calculator.html', {'rfiBal': 250000, 'rfiRate': 6.8, 'rfiLeft': 25, 'rfiNewRate': 6.3, 'rfiNewTerm': 25, 'rfiCost': 4000}, {'rfiOldPay': 1735.18, 'rfiNewPay': 1656.91, 'rfiBreak': 52, 'rfiNet': 19481.49}),
+ ('mortgage-payoff-calculator.html', {'mpoBal': 200000, 'mpoRate': 6, 'mpoLeft': 25, 'mpoExtra': 0, 'mpoLump': 20000}, {'mpoPay': 1288.6, 'mpoIntSave': 57701.05}),
+ ('debt-consolidation-calculator.html', {'dcsRate': 8, 'dcsTerm': 4, 'dcsFee': 0}, {'dcsOldPay': 570, 'dcsNewPay': 366.19, 'dcsSave': 866.44}),
+ ('day-of-the-week-calculator.html', {'dowDate': '2000-01-01'}, {'dowIso': T('1999-W52-6')}),   # ISO 8601
+ ('day-of-the-week-calculator.html', {'dowDate': '2024-12-30'}, {'dowIso': T('2025-W01-1')}),
+ ('day-of-the-week-calculator.html', {'dowDate': '2027-01-01'}, {'dowIso': T('2026-W53-5'), 'dowDoy': 1}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),
