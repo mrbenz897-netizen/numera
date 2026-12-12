@@ -3679,24 +3679,58 @@ function nbCalc(){
 }
 
 /* Prime factorization by trial division (2 … 10^12). */
+/* Prime factorization / factor calculator (upgraded 12 Dec 2026): BigInt, n < 10^20 — trial division + Miller–Rabin + Pollard rho (Brent) */
+function pfPow(b, e, m){ let r = 1n; b %= m; while(e > 0n){ if(e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function pfIsPrime(n){
+  if(n < 2n) return false;
+  for(const p of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]){ if(n === p) return true; if(n % p === 0n) return false; }
+  let d = n - 1n, s = 0; while(!(d & 1n)){ d >>= 1n; s++; }
+  for(const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]){ /* deterministic below 3.3·10^24 */
+    let x = pfPow(a, d, n); if(x === 1n || x === n - 1n) continue; let comp = true;
+    for(let r = 1; r < s; r++){ x = x * x % n; if(x === n - 1n){ comp = false; break; } }
+    if(comp) return false;
+  }
+  return true;
+}
+function pfGcd(a, b){ while(b){ [a, b] = [b, a % b]; } return a < 0n ? -a : a; }
+function pfRho(n){
+  if(n % 2n === 0n) return 2n;
+  for(let c = 1n; ; c++){
+    let y = 2n, x = 2n, g = 1n, q = 1n, ys = 2n, r = 1, m = 64; const f = v => (v * v + c) % n;
+    do { x = y; for(let i = 0; i < r; i++) y = f(y); let k = 0;
+      while(k < r && g === 1n){ ys = y; const lim = Math.min(m, r - k); for(let i = 0; i < lim; i++){ y = f(y); q = q * (x > y ? x - y : y - x) % n; } g = pfGcd(q, n); k += m; }
+      r *= 2; } while(g === 1n && r < (1 << 22));
+    if(g === n){ do { ys = f(ys); g = pfGcd(x > ys ? x - ys : ys - x, n); } while(g === 1n); }
+    if(g !== n && g !== 1n) return g;
+  }
+}
+function pfFactor(n){
+  const F = new Map(), add = (p, k) => F.set(p, (F.get(p) || 0) + k);
+  for(let p = 2n; p < 1000n && p * p <= n; p += (p === 2n ? 1n : 2n)){ let k = 0; while(n % p === 0n){ n /= p; k++; } if(k) add(p, k); }
+  const st = n > 1n ? [n] : [];
+  while(st.length){ const m = st.pop(); if(m === 1n) continue; if(pfIsPrime(m)){ add(m, 1); continue; } const d = pfRho(m); st.push(d, m / d); }
+  return [...F.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+}
 function pfCalc(){
   if(!$('pfIn')) return;
-  const raw = $('pfIn').value.replace(/[\s,٬.]/g, ''), n0 = Number(raw);
-  const ids = ['pfPrime', 'pfFactors', 'pfDivCount', 'pfDivisors'];
-  if(!/^\d+$/.test(raw) || n0 < 2 || n0 > 1e12){ nwShow('pfMsg', nwMsg('pfMsg', 'err'), true); ids.forEach(i => setT(i, '—')); return; }
+  const raw = $('pfIn').value.replace(/[\s,٬.'’\u00a0\u202f]/g, '');
+  const ids = ['pfPrime', 'pfFactors', 'pfDivCount', 'pfDivisors', 'pfSum', 'pfType', 'pfPairs'];
+  if(!/^\d{1,20}$/.test(raw) || BigInt(raw) < 2n){ nwShow('pfMsg', nwMsg('pfMsg', 'err'), true); ids.forEach(i => setT(i, '—')); return; }
   nwShow('pfMsg', '');
-  let n = n0; const f = [];
-  for(let p = 2; p * p <= n; p += (p === 2 ? 1 : 2)){ let k = 0; while(n % p === 0){ n /= p; k++; } if(k) f.push([p, k]); }
-  if(n > 1) f.push([n, 1]);
+  const n0 = BigInt(raw), f = pfFactor(n0);
   const sup = k => String(k).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
   const box = $('pfPrime');
   if(box) box.textContent = (f.length === 1 && f[0][1] === 1) ? (box.dataset.yes || 'prime') : (box.dataset.no || 'composite');
-  setT('pfFactors', f.map(([p, k]) => p + (k > 1 ? sup(k) : '')).join(' × '));
+  setT('pfFactors', f.map(([p, k]) => p.toString() + (k > 1 ? sup(k) : '')).join(' × '));
   const cnt = f.reduce((a, [, k]) => a * (k + 1), 1); setT('pfDivCount', String(cnt));
-  if(cnt <= 240){
-    let d = [1]; f.forEach(([p, k]) => { const nx = []; d.forEach(x => { let m = 1; for(let i = 0; i <= k; i++){ nx.push(x * m); m *= p; } }); d = nx; });
-    setT('pfDivisors', d.sort((a, b) => a - b).join(', '));
-  } else setT('pfDivisors', nwMsg('pfDivisors', 'many'));
+  const sig = f.reduce((a, [p, k]) => a * ((p ** BigInt(k + 1) - 1n) / (p - 1n)), 1n); setT('pfSum', sig.toString());
+  const t = $('pfType'); if(t){ const ex = sig - 2n * n0; t.textContent = (ex === 0n ? t.dataset.p : ex > 0n ? t.dataset.a : t.dataset.d) || ''; }
+  if(cnt <= 1000){
+    let d = [1n]; f.forEach(([p, k]) => { const nx = []; d.forEach(x => { let m = 1n; for(let i = 0; i <= k; i++){ nx.push(x * m); m *= p; } }); d = nx; });
+    d.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    setT('pfDivisors', d.join(', '));
+    setT('pfPairs', d.slice(0, Math.ceil(d.length / 2)).map(x => x.toString() + ' × ' + (n0 / x).toString()).join(', '));
+  } else { setT('pfDivisors', nwMsg('pfDivisors', 'many')); setT('pfPairs', nwMsg('pfPairs', 'many')); }
 }
 
 /* Time durations: add / subtract h:m:s, and decimal hours ⇄ hours and minutes. */

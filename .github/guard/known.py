@@ -188,6 +188,8 @@ V = [
  ('number-base-converter.html', {'nbIn': '255', 'nbFrom': 10, 'nbTo': 36}, {'nbBin': T('11111111'), 'nbHex': T('FF'), 'nbOct': T('377'), 'nbCustom': T('73')}),
  ('prime-factorization-calculator.html', {'pfIn': '360'}, {'pfFactors': T('2³ × 3² × 5'), 'pfDivCount': 24}),
  ('prime-factorization-calculator.html', {'pfIn': '1001'}, {'pfFactors': T('7 × 11 × 13'), 'pfDivCount': 8}),
+ ('prime-factorization-calculator.html', {'pfIn': '28'}, {'pfSum': 56, 'pfDivCount': 6, 'pfPairs': T('4 × 7')}),
+ ('prime-factorization-calculator.html', {'pfIn': '18446744073709551617'}, {'pfFactors': T('274177 × 67280421310721'), 'pfDivCount': 4}),
  ('time-calculator.html', {'durH1': 1, 'durM1': 45, 'durS1': 30, 'durH2': 2, 'durM2': 30, 'durS2': 45}, {'durRes': T('4:16:15'), 'durSecs': 15375}),
  ('time-calculator.html', {'durDec': 7.75}, {'durDecMin': 465}),
  ('week-number-calculator.html', {'wkDate': '2026-12-11'}, {'wkIso': T('50'), 'wkLeft': 20, 'wkQ': T('Q4')}),

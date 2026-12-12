@@ -14,13 +14,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Разложение на простые множители — множители, делители и проверка на простоту | Calcrely</title>
-<meta name="description" content="Бесплатный калькулятор разложения на простые множители: разложите любое число до триллиона, проверьте, простое ли оно, и получите список всех делителей.">
+<title>Калькулятор делителей — разложение на простые множители, все делители и пары | Calcrely</title>
+<meta name="description" content="Бесплатный калькулятор делителей: разложение на простые множители, все делители, пары множителей, количество и сумма делителей и проверка на простоту для чисел до 20 знаков.">
 <link rel="canonical" href="https://calcrely.com/ru/prime-factorization-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Разложение на простые множители — множители, делители и проверка на простоту">
-<meta property="og:description" content="Бесплатный калькулятор разложения на простые множители: разложите любое число до триллиона, проверьте, простое ли оно, и получите список всех делителей.">
+<meta property="og:title" content="Калькулятор делителей — разложение на простые множители, все делители и пары">
+<meta property="og:description" content="Бесплатный калькулятор делителей: разложение на простые множители, все делители, пары множителей, количество и сумма делителей и проверка на простоту для чисел до 20 знаков.">
 <meta property="og:url" content="https://calcrely.com/ru/prime-factorization-calculator.html">
 <meta property="og:image" content="https://calcrely.com/og/ru/prime-factorization-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -97,28 +97,32 @@
 <!--content-->
 <div class="page-head cat-math">
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
-  <h1>Разложение числа на простые множители</h1>
-  <p>Введите целое число, чтобы увидеть его простые множители со степенями, узнать, простое ли оно, сколько у него делителей и их полный список.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <h1>Калькулятор делителей и разложения на простые множители</h1>
+  <p>Введите целое число, чтобы увидеть его разложение на простые множители со степенями, все делители и пары множителей, количество и сумму делителей, а также узнать, простое ли оно, совершенное, избыточное или недостаточное.</p>
+  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="pf">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
-  <h2>Простые множители и делители</h2></div>
-  <p class="desc">Для целых чисел от 2 до 1 000 000 000 000.</p>
+  <h2>Делители, пары множителей и простые множители</h2></div>
+  <p class="desc">Для целых чисел от 2 до 20 знаков (99 999 999 999 999 999 999).</p>
   <div class="calc-grid">
     <div class="field"><label for="pfIn">Целое число</label><input id="pfIn" type="text" inputmode="numeric" value="360" dir="ltr" autocomplete="off"></div>
   </div>
-  <p class="ov-msg" id="pfMsg" role="alert" data-err="Введите целое число от 2 до 1 000 000 000 000."></p>
+  <p class="ov-msg" id="pfMsg" role="alert" data-err="Введите целое число от 2 до 20 знаков."></p>
   <div class="result">
     <div class="rtitle">Результат</div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Разложение</span><span class="big" id="pfFactors" dir="ltr">—</span></div>
     <div class="rrow"><span>Простое или составное?</span><b id="pfPrime" data-yes="Простое число" data-no="Составное число">—</b></div>
     <div class="rrow"><span>Количество делителей</span><b id="pfDivCount">—</b></div>
+    <div class="rrow"><span>Сумма всех делителей</span><b id="pfSum" dir="ltr">—</b></div>
+    <div class="rrow"><span>Тип числа</span><b id="pfType" data-p="Совершенное (собственные делители в сумме дают число)" data-a="Избыточное (сумма собственных делителей больше)" data-d="Недостаточное (сумма собственных делителей меньше)">—</b></div>
     <div class="rtitle" style="margin-top:12px">Все делители</div>
-    <div id="pfDivisors" dir="ltr" class="pf-divs" data-many="Больше 240 делителей — список не показан.">—</div>
+    <div id="pfDivisors" dir="ltr" class="pf-divs" data-many="Больше 1 000 делителей — список не показан.">—</div>
+    <div class="rtitle" style="margin-top:12px">Пары множителей</div>
+    <div id="pfPairs" dir="ltr" class="pf-divs" data-many="Больше 1 000 делителей — список не показан.">—</div>
   </div>
-  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Число делится на 2, затем на 3, 5, 7 … (нечётные), пока квадрат делителя не больше остатка; оставшееся число больше 1 — простое. Если n = p^a × q^b × …, количество делителей равно (a+1)(b+1)….</span></p>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Малые простые множители отделяются пробным делением; остаток проверяется тестом Миллера–Рабина и раскладывается ро-методом Полларда, поэтому даже 20-значные числа раскладываются за доли секунды. Если n = p^a × q^b × …, то делителей (a+1)(b+1)…, а их сумма (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -133,7 +137,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Источники и проверка</h2>
   <p class="trust-date"><b>Последняя проверка:</b> <time datetime="2026-12-11">11 декабря 2026 г.</time> · командой Calcrely · <a href="about.html#editorial">Как мы проверяем</a></p>
-  <ol class="trust-src"><li>Метод: пробное деление на 2 и нечётные числа до квадратного корня из остатка; разложение единственно (основная теорема арифметики). Число делителей = произведение (показатель + 1).</li></ol>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, §2.4 Кратные и делители: делители и пары множителей делением, пока частное не станет меньше делителя (делители 24: 1, 2, 3, 4, 6, 8, 12, 24)</a></li><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, §2.5 Разложение на простые множители: дерево множителей и «лестница»; 36 = 2²·3², 48 = 2⁴·3, 84 = 2²·3·7 (использованы как тесты)</a></li><li>Методическое примечание: малые простые — пробным делением, далее детерминированный тест Миллера–Рабина (12 простых оснований, точен ниже 3,3·10²⁴) и ро-метод Полларда (Брент) на точных целых. Число делителей = Π(aᵢ + 1); сумма σ(n) = Π(pᵢ^(aᵢ+1) − 1)/(pᵢ − 1); совершенное, если σ(n) = 2n.</li></ol>
   <p class="trust-note">Правила и официальные суммы могут меняться. Если вы заметили устаревшее значение, сообщите нам через <a href="contact.html">страницу контактов</a>, и мы его исправим.</p>
 </section>
 
@@ -142,7 +146,9 @@
   <div class="faq-item"><div class="faq-q">Как разложить 100 на простые множители?</div><div class="faq-a">100 = 2² × 5². У него 9 делителей: 1, 2, 4, 5, 10, 20, 25, 50, 100.</div></div>
   <div class="faq-item"><div class="faq-q">Является ли 1 простым числом?</div><div class="faq-a">Нет. У простого числа ровно два разных делителя, а у 1 — только один.</div></div>
   <div class="faq-item"><div class="faq-q">2 — единственное чётное простое число?</div><div class="faq-a">Да. Любое другое чётное число делится на 2 и имеет больше двух делителей.</div></div>
-  <div class="faq-item"><div class="faq-q">Как проверить, простое ли большое число?</div><div class="faq-a">Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до триллиона проверяются мгновенно.</div></div>
+  <div class="faq-item"><div class="faq-q">Как проверить, простое ли большое число?</div><div class="faq-a">Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до 20 знаков проверяются мгновенно.</div></div>
+  <div class="faq-item"><div class="faq-q">Что такое пары множителей?</div><div class="faq-a">Два целых числа, произведение которых равно данному. У 24 пары 1 × 24, 2 × 12, 3 × 8 и 4 × 6; перечисляя пары, пока числа не встретятся, получаем все делители.</div></div>
+  <div class="faq-item"><div class="faq-q">Что такое совершенное число?</div><div class="faq-a">Число, равное сумме своих собственных делителей, например 6 = 1 + 2 + 3 и 28 = 1 + 2 + 4 + 7 + 14. Если сумма больше, число избыточное (12), если меньше — недостаточное (8).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +189,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Разложение числа на простые множители","item":"https://calcrely.com/ru/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Разложение числа на простые множители","url":"https://calcrely.com/ru/prime-factorization-calculator.html","description":"Бесплатный калькулятор разложения на простые множители: разложите любое число до триллиона, проверьте, простое ли оно, и получите список всех делителей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как разложить 100 на простые множители?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². У него 9 делителей: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Является ли 1 простым числом?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. У простого числа ровно два разных делителя, а у 1 — только один."}}, {"@type": "Question", "name": "2 — единственное чётное простое число?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любое другое чётное число делится на 2 и имеет больше двух делителей."}}, {"@type": "Question", "name": "Как проверить, простое ли большое число?", "acceptedAnswer": {"@type": "Answer", "text": "Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до триллиона проверяются мгновенно."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор делителей и разложения на простые множители","item":"https://calcrely.com/ru/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор делителей и разложения на простые множители","url":"https://calcrely.com/ru/prime-factorization-calculator.html","description":"Бесплатный калькулятор делителей: разложение на простые множители, все делители, пары множителей, количество и сумма делителей и проверка на простоту для чисел до 20 знаков.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как разложить 100 на простые множители?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². У него 9 делителей: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Является ли 1 простым числом?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. У простого числа ровно два разных делителя, а у 1 — только один."}}, {"@type": "Question", "name": "2 — единственное чётное простое число?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любое другое чётное число делится на 2 и имеет больше двух делителей."}}, {"@type": "Question", "name": "Как проверить, простое ли большое число?", "acceptedAnswer": {"@type": "Answer", "text": "Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до 20 знаков проверяются мгновенно."}}, {"@type": "Question", "name": "Что такое пары множителей?", "acceptedAnswer": {"@type": "Answer", "text": "Два целых числа, произведение которых равно данному. У 24 пары 1 × 24, 2 × 12, 3 × 8 и 4 × 6; перечисляя пары, пока числа не встретятся, получаем все делители."}}, {"@type": "Question", "name": "Что такое совершенное число?", "acceptedAnswer": {"@type": "Answer", "text": "Число, равное сумме своих собственных делителей, например 6 = 1 + 2 + 3 и 28 = 1 + 2 + 4 + 7 + 14. Если сумма больше, число избыточное (12), если меньше — недостаточное (8)."}}]}</script>
 </body>
 </html>

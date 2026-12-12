@@ -14,13 +14,13 @@
 <meta name="theme-color" content="#0a1f3c">
 <meta name="color-scheme" content="light">
 
-<title>Décomposition en facteurs premiers — facteurs, diviseurs et test de primalité | Calcrely</title>
-<meta name="description" content="Calculateur de décomposition en facteurs premiers gratuit : décomposez tout nombre jusqu’à mille milliards, vérifiez s’il est premier et listez tous ses diviseurs.">
+<title>Calculateur de facteurs — décomposition en facteurs premiers, diviseurs et paires | Calcrely</title>
+<meta name="description" content="Calculateur de facteurs gratuit : décomposition en facteurs premiers, tous les diviseurs, paires de facteurs, nombre et somme des diviseurs et test de primalité jusqu’à 20 chiffres.">
 <link rel="canonical" href="https://calcrely.com/fr/prime-factorization-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
-<meta property="og:title" content="Décomposition en facteurs premiers — facteurs, diviseurs et test de primalité">
-<meta property="og:description" content="Calculateur de décomposition en facteurs premiers gratuit : décomposez tout nombre jusqu’à mille milliards, vérifiez s’il est premier et listez tous ses diviseurs.">
+<meta property="og:title" content="Calculateur de facteurs — décomposition en facteurs premiers, diviseurs et paires">
+<meta property="og:description" content="Calculateur de facteurs gratuit : décomposition en facteurs premiers, tous les diviseurs, paires de facteurs, nombre et somme des diviseurs et test de primalité jusqu’à 20 chiffres.">
 <meta property="og:url" content="https://calcrely.com/fr/prime-factorization-calculator.html">
 <meta property="og:image" content="https://calcrely.com/og/fr/prime-factorization-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -97,28 +97,32 @@
 <!--content-->
 <div class="page-head cat-math">
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
-  <h1>Décomposition en facteurs premiers</h1>
-  <p>Saisissez un nombre entier pour voir ses facteurs premiers avec exposants, savoir s’il est premier, combien il a de diviseurs et la liste complète.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <h1>Calculateur de facteurs et de décomposition en facteurs premiers</h1>
+  <p>Saisissez un nombre entier pour voir sa décomposition en facteurs premiers avec exposants, tous ses diviseurs et paires de facteurs, le nombre et la somme des diviseurs, et s’il est premier, parfait, abondant ou déficient.</p>
+  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="pf">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
-  <h2>Facteurs premiers et diviseurs</h2></div>
-  <p class="desc">Pour les entiers de 2 à 1 000 000 000 000.</p>
+  <h2>Diviseurs, paires de facteurs et facteurs premiers</h2></div>
+  <p class="desc">Pour les entiers de 2 jusqu’à 20 chiffres (99 999 999 999 999 999 999).</p>
   <div class="calc-grid">
     <div class="field"><label for="pfIn">Nombre entier</label><input id="pfIn" type="text" inputmode="numeric" value="360" dir="ltr" autocomplete="off"></div>
   </div>
-  <p class="ov-msg" id="pfMsg" role="alert" data-err="Saisissez un entier de 2 à 1 000 000 000 000."></p>
+  <p class="ov-msg" id="pfMsg" role="alert" data-err="Saisissez un entier de 2 jusqu’à 20 chiffres."></p>
   <div class="result">
     <div class="rtitle">Résultat</div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">Décomposition</span><span class="big" id="pfFactors" dir="ltr">—</span></div>
     <div class="rrow"><span>Premier ou composé ?</span><b id="pfPrime" data-yes="Nombre premier" data-no="Nombre composé">—</b></div>
     <div class="rrow"><span>Nombre de diviseurs</span><b id="pfDivCount">—</b></div>
+    <div class="rrow"><span>Somme des diviseurs</span><b id="pfSum" dir="ltr">—</b></div>
+    <div class="rrow"><span>Type de nombre</span><b id="pfType" data-p="Parfait (ses diviseurs propres ont pour somme le nombre)" data-a="Abondant (somme des diviseurs propres plus grande)" data-d="Déficient (somme des diviseurs propres plus petite)">—</b></div>
     <div class="rtitle" style="margin-top:12px">Tous les diviseurs</div>
-    <div id="pfDivisors" dir="ltr" class="pf-divs" data-many="Plus de 240 diviseurs — liste non affichée.">—</div>
+    <div id="pfDivisors" dir="ltr" class="pf-divs" data-many="Plus de 1 000 diviseurs — liste non affichée.">—</div>
+    <div class="rtitle" style="margin-top:12px">Paires de facteurs</div>
+    <div id="pfPairs" dir="ltr" class="pf-divs" data-many="Plus de 1 000 diviseurs — liste non affichée.">—</div>
   </div>
-  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le nombre est divisé par 2, puis par 3, 5, 7 … (nombres impairs) tant que le carré du diviseur ne dépasse pas le reste ; ce qui reste au-dessus de 1 est premier. Si n = p^a × q^b × …, le nombre de diviseurs vaut (a+1)(b+1)….</span></p>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les petits facteurs premiers sont retirés par divisions successives ; le reste est testé par Miller-Rabin puis scindé par la méthode rho de Pollard, si bien que même un nombre de 20 chiffres se décompose en une fraction de seconde. Si n = p^a × q^b × …, il a (a+1)(b+1)… diviseurs, de somme (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
 <article class="article"><div class="article-body">
@@ -133,7 +137,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Sources et vérification</h2>
   <p class="trust-date"><b>Dernière vérification:</b> <time datetime="2026-12-11">11 décembre 2026</time> · par l’équipe Calcrely · <a href="about.html#editorial">Notre méthode de vérification</a></p>
-  <ol class="trust-src"><li>Méthode : divisions successives par 2 et par les impairs jusqu’à la racine carrée du reste ; la décomposition est unique (théorème fondamental de l’arithmétique). Nombre de diviseurs = produit des (exposant + 1).</li></ol>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-4-find-multiples-and-factors" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, §2.4 Multiples et facteurs : diviseurs et paires obtenus en divisant jusqu’à ce que le quotient soit plus petit que le diviseur (diviseurs de 24 : 1, 2, 3, 4, 6, 8, 12, 24)</a></li><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, §2.5 Décomposition en facteurs premiers : arbre et méthode de l’échelle ; 36 = 2²·3², 48 = 2⁴·3, 84 = 2²·3·7 (utilisés comme tests)</a></li><li>Note de méthode : petits facteurs par divisions successives, puis test de Miller-Rabin déterministe (12 bases premières, exact sous 3,3·10²⁴) et rho de Pollard (Brent) sur entiers exacts. Nombre de diviseurs = Π(aᵢ + 1) ; somme σ(n) = Π(pᵢ^(aᵢ+1) − 1)/(pᵢ − 1) ; parfait si σ(n) = 2n.</li></ol>
   <p class="trust-note">Les règles et les montants officiels peuvent changer. Si vous remarquez une valeur dépassée, signalez-la via la <a href="contact.html">page de contact</a> et nous la corrigerons.</p>
 </section>
 
@@ -142,7 +146,9 @@
   <div class="faq-item"><div class="faq-q">Quelle est la décomposition de 100 ?</div><div class="faq-a">100 = 2² × 5². Il a 9 diviseurs : 1, 2, 4, 5, 10, 20, 25, 50, 100.</div></div>
   <div class="faq-item"><div class="faq-q">1 est-il un nombre premier ?</div><div class="faq-a">Non. Un nombre premier a exactement deux diviseurs distincts ; 1 n’en a qu’un.</div></div>
   <div class="faq-item"><div class="faq-q">2 est-il le seul nombre premier pair ?</div><div class="faq-a">Oui. Tout autre nombre pair est divisible par 2 et a donc plus de deux diviseurs.</div></div>
-  <div class="faq-item"><div class="faq-q">Comment savoir si un grand nombre est premier ?</div><div class="faq-a">Saisissez-le ici : si la décomposition est le nombre lui-même, il est premier. Jusqu’à mille milliards, c’est instantané.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment savoir si un grand nombre est premier ?</div><div class="faq-a">Saisissez-le ici : si la décomposition est le nombre lui-même, il est premier. Les nombres jusqu’à 20 chiffres sont vérifiés instantanément.</div></div>
+  <div class="faq-item"><div class="faq-q">Que sont les paires de facteurs ?</div><div class="faq-a">Deux entiers dont le produit donne le nombre. 24 a les paires 1 × 24, 2 × 12, 3 × 8 et 4 × 6 ; en listant les paires jusqu’à ce que les deux nombres se rejoignent, on obtient tous les diviseurs.</div></div>
+  <div class="faq-item"><div class="faq-q">Qu’est-ce qu’un nombre parfait ?</div><div class="faq-a">Un nombre égal à la somme de ses diviseurs propres, comme 6 = 1 + 2 + 3 et 28 = 1 + 2 + 4 + 7 + 14. Si cette somme est plus grande, le nombre est abondant (12) ; plus petite, il est déficient (8).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +189,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Décomposition en facteurs premiers","item":"https://calcrely.com/fr/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Décomposition en facteurs premiers","url":"https://calcrely.com/fr/prime-factorization-calculator.html","description":"Calculateur de décomposition en facteurs premiers gratuit : décomposez tout nombre jusqu’à mille milliards, vérifiez s’il est premier et listez tous ses diviseurs.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la décomposition de 100 ?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Il a 9 diviseurs : 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "1 est-il un nombre premier ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Un nombre premier a exactement deux diviseurs distincts ; 1 n’en a qu’un."}}, {"@type": "Question", "name": "2 est-il le seul nombre premier pair ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Tout autre nombre pair est divisible par 2 et a donc plus de deux diviseurs."}}, {"@type": "Question", "name": "Comment savoir si un grand nombre est premier ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez-le ici : si la décomposition est le nombre lui-même, il est premier. Jusqu’à mille milliards, c’est instantané."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de facteurs et de décomposition en facteurs premiers","item":"https://calcrely.com/fr/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de facteurs et de décomposition en facteurs premiers","url":"https://calcrely.com/fr/prime-factorization-calculator.html","description":"Calculateur de facteurs gratuit : décomposition en facteurs premiers, tous les diviseurs, paires de facteurs, nombre et somme des diviseurs et test de primalité jusqu’à 20 chiffres.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la décomposition de 100 ?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Il a 9 diviseurs : 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "1 est-il un nombre premier ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Un nombre premier a exactement deux diviseurs distincts ; 1 n’en a qu’un."}}, {"@type": "Question", "name": "2 est-il le seul nombre premier pair ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Tout autre nombre pair est divisible par 2 et a donc plus de deux diviseurs."}}, {"@type": "Question", "name": "Comment savoir si un grand nombre est premier ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez-le ici : si la décomposition est le nombre lui-même, il est premier. Les nombres jusqu’à 20 chiffres sont vérifiés instantanément."}}, {"@type": "Question", "name": "Que sont les paires de facteurs ?", "acceptedAnswer": {"@type": "Answer", "text": "Deux entiers dont le produit donne le nombre. 24 a les paires 1 × 24, 2 × 12, 3 × 8 et 4 × 6 ; en listant les paires jusqu’à ce que les deux nombres se rejoignent, on obtient tous les diviseurs."}}, {"@type": "Question", "name": "Qu’est-ce qu’un nombre parfait ?", "acceptedAnswer": {"@type": "Answer", "text": "Un nombre égal à la somme de ses diviseurs propres, comme 6 = 1 + 2 + 3 et 28 = 1 + 2 + 4 + 7 + 14. Si cette somme est plus grande, le nombre est abondant (12) ; plus petite, il est déficient (8)."}}]}</script>
 </body>
 </html>
