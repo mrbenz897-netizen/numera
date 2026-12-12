@@ -3307,7 +3307,9 @@ const CR_ICON = {
   link: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
   code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
   copyr: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
-  reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+  reset: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h10l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>',
+  star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>'
 };
 function crBar(calc){
   const bar = document.createElement('div'); bar.className = 'cr-share'; bar.dataset.crfor = calc.id;
@@ -3318,6 +3320,7 @@ function crBar(calc){
     + '<button type="button" data-cr="copy">' + CR_ICON.link + '<span>' + crT('copy') + '</span></button>'
     + (calc.id === 'fx' ? '' : '<button type="button" data-cr="embed">' + CR_ICON.code + '<span>' + crT('embed') + '</span></button>')   /* no widget: ExchangeRate-API terms forbid redistribution */
     + '<button type="button" data-cr="print">' + CR_ICON.print + '<span>' + crT('print') + '</span></button>'
+    + (rows ? '<button type="button" data-cr="save">' + CR_ICON.save + '<span>' + crM('save') + '</span></button>' : '')
     + (rows ? '<button type="button" data-cr="reset">' + CR_ICON.reset + '<span>' + crT('reset') + '</span></button>' : '')
     + '<div class="cr-pop" hidden><a data-cr="tg" target="_blank" rel="nofollow noopener">Telegram</a><a data-cr="li" target="_blank" rel="nofollow noopener">LinkedIn</a>'
     + '<a data-cr="fb" target="_blank" rel="nofollow noopener">Facebook</a><a data-cr="x" target="_blank" rel="nofollow noopener">X</a><a data-cr="mail">' + crT('email') + '</a>'
@@ -3326,6 +3329,8 @@ function crBar(calc){
   bar.querySelectorAll('.cr-pop a[data-cr]').forEach(x => { if(sm[x.dataset.cr]) x.href = sm[x.dataset.cr](base); });
   const how = calc.querySelector(':scope > .how');
   if(how) calc.insertBefore(bar, how); else calc.appendChild(bar);
+  crFavBtn(calc);
+  if(rows){ const hp = document.createElement('div'); hp.className = 'cr-hist'; hp.dataset.crfor = calc.id; hp.hidden = true; bar.after(hp); crHistRender(calc); }
 }
 function crEmbedCode(calc){
   const lang = pageLangCode(), page = location.pathname.replace(/^\//, '') || 'index.html';
@@ -3439,6 +3444,7 @@ function crHandle(btn){
   if(k === 'embed'){ crEmbedModal(calc); crTrack('embed_open', calc); return; }
   if(k === 'cres'){ crCopy(crResultText(calc), calc, crT('rcopied')); crTrack('copy_result', calc); return; }
   if(k === 'reset'){ crReset(calc); crTrack('reset', calc); return; }
+  if(k === 'save'){ crHistSave(calc); crTrack('save_result', calc); return; }
   if(k === 'print'){ crPrint(calc); crTrack('print', calc); return; }
   const map = crShareMap(calc, msg);
   if(map[k]){ const u = map[k](crShareUrl(calc, {tg: 'telegram', li: 'linkedin', fb: 'facebook', x: 'x', mail: 'email'}[k])); if(k === 'mail') location.href = u; else crOpen(u); crTrack('share_' + k, calc); pop.hidden = true; }
@@ -3482,6 +3488,98 @@ function crEmbedMode(){
   // no analytics inside embeds (analytics.js does not run with ?embed=)
   return true;
 }
+/* ===== Favourites star + saved results / compare panel (added 13 Dec 2026) =====
+   Kept only in this browser: calcrely-favs (via search.js) and calcrely-history (the field values and result rows you saved).
+   Nothing is sent anywhere. Listed in privacy.html. */
+const CR_MY = {
+  en: {save: 'Save result', saved: 'Result saved — compare below', hist: 'Saved results', load: 'Load', del: 'Delete', clr: 'Clear all', note: 'Saved only in this browser; nothing is sent to us.', fav: 'Add to favourites', unfav: 'Remove from favourites', favd: 'Added to favourites', unfavd: 'Removed from favourites', loaded: 'Values loaded'},
+  ar: {save: 'حفظ النتيجة', saved: 'تم حفظ النتيجة — قارنها بالأسفل', hist: 'النتائج المحفوظة', load: 'تحميل', del: 'حذف', clr: 'مسح الكل', note: 'تُحفظ في هذا المتصفح فقط، ولا يُرسل إلينا شيء.', fav: 'إضافة إلى المفضلة', unfav: 'إزالة من المفضلة', favd: 'أُضيفت إلى المفضلة', unfavd: 'أُزيلت من المفضلة', loaded: 'تم تحميل القيم'},
+  de: {save: 'Ergebnis speichern', saved: 'Ergebnis gespeichert – unten vergleichen', hist: 'Gespeicherte Ergebnisse', load: 'Laden', del: 'Löschen', clr: 'Alle löschen', note: 'Nur in diesem Browser gespeichert; nichts wird an uns gesendet.', fav: 'Zu Favoriten hinzufügen', unfav: 'Aus Favoriten entfernen', favd: 'Zu Favoriten hinzugefügt', unfavd: 'Aus Favoriten entfernt', loaded: 'Werte geladen'},
+  fr: {save: 'Enregistrer le résultat', saved: 'Résultat enregistré — comparez-le ci-dessous', hist: 'Résultats enregistrés', load: 'Charger', del: 'Supprimer', clr: 'Tout effacer', note: 'Enregistré uniquement dans ce navigateur ; rien ne nous est envoyé.', fav: 'Ajouter aux favoris', unfav: 'Retirer des favoris', favd: 'Ajouté aux favoris', unfavd: 'Retiré des favoris', loaded: 'Valeurs chargées'},
+  es: {save: 'Guardar resultado', saved: 'Resultado guardado: compáralo abajo', hist: 'Resultados guardados', load: 'Cargar', del: 'Eliminar', clr: 'Borrar todo', note: 'Se guarda solo en este navegador; no nos llega nada.', fav: 'Añadir a favoritos', unfav: 'Quitar de favoritos', favd: 'Añadido a favoritos', unfavd: 'Quitado de favoritos', loaded: 'Valores cargados'},
+  zh: {save: '保存结果', saved: '结果已保存——可在下方对比', hist: '已保存的结果', load: '载入', del: '删除', clr: '全部清除', note: '仅保存在此浏览器中，不会发送给我们。', fav: '加入收藏', unfav: '取消收藏', favd: '已加入收藏', unfavd: '已取消收藏', loaded: '已载入数值'},
+  pt: {save: 'Salvar resultado', saved: 'Resultado salvo — compare abaixo', hist: 'Resultados salvos', load: 'Carregar', del: 'Excluir', clr: 'Limpar tudo', note: 'Salvo só neste navegador; nada é enviado para nós.', fav: 'Adicionar aos favoritos', unfav: 'Remover dos favoritos', favd: 'Adicionado aos favoritos', unfavd: 'Removido dos favoritos', loaded: 'Valores carregados'},
+  ru: {save: 'Сохранить результат', saved: 'Результат сохранён — сравните ниже', hist: 'Сохранённые результаты', load: 'Загрузить', del: 'Удалить', clr: 'Очистить всё', note: 'Хранится только в этом браузере; нам ничего не отправляется.', fav: 'Добавить в избранное', unfav: 'Убрать из избранного', favd: 'Добавлено в избранное', unfavd: 'Убрано из избранного', loaded: 'Значения загружены'}
+};
+function crM(k){ return (CR_MY[pageLangCode()] || CR_MY.en)[k]; }
+const CR_HK = 'calcrely-history', CR_HMAX = 8, CR_HCALCS = 40;
+function crHref(calc){ return (location.pathname.split('/').pop() || 'index.html') + '#' + calc.id; }
+function crEsc(s){ return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
+function crFavBtn(calc){
+  const my = window.CalcrelyMy, head = calc.querySelector('.calc-head');
+  if(!my || !head || !my.known(crHref(calc))) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'cr-fav'; b.dataset.crfor = calc.id; b.innerHTML = CR_ICON.star;
+  crFavState(b, my.isFav(crHref(calc))); head.appendChild(b);
+}
+function crFavState(b, on){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', crM(on ? 'unfav' : 'fav')); b.title = crM(on ? 'unfav' : 'fav'); }
+function crHistAll(){ try { const o = JSON.parse(localStorage.getItem(CR_HK) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch(_) { return {}; } }
+function crHistPut(o){
+  const keys = Object.keys(o).filter(k => Array.isArray(o[k]) && o[k].length);
+  keys.sort((a, b) => o[b][0].t - o[a][0].t).slice(CR_HCALCS).forEach(k => delete o[k]);   /* keep the 40 calculators used most recently */
+  Object.keys(o).forEach(k => { if(!Array.isArray(o[k]) || !o[k].length) delete o[k]; });
+  try { if(Object.keys(o).length) localStorage.setItem(CR_HK, JSON.stringify(o)); else localStorage.removeItem(CR_HK); return true; } catch(_) { return false; }
+}
+function crRows(calc){
+  const out = [];
+  calc.querySelectorAll('.result .rrow').forEach(r => {
+    if(!crVisible(r) || out.length > 24) return;
+    const kids = [...r.children].filter(crVisible);
+    const lab = kids.length > 1 ? crClean(kids[0].textContent).replace(/[:：]\s*$/, '') : '';
+    const val = crClean(kids.length > 1 ? kids[kids.length - 1].textContent : r.textContent);
+    if(val && val !== '—' && val !== '-') out.push([lab, val]);
+  });
+  return out;
+}
+function crHistSave(calc){
+  const rows = crRows(calc); if(!rows.length) return;
+  const v = {}; crFields(calc).forEach(el => { const x = el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? '1' : '0') : el.value; if(String(x).length < 200) v[el.id] = x; });
+  const o = crHistAll(), k = crHref(calc), list = Array.isArray(o[k]) ? o[k] : [];
+  list.unshift({t: Date.now(), v, r: rows}); o[k] = list.slice(0, CR_HMAX);
+  crHistPut(o); crHistRender(calc); crToast(calc, crM('saved'));
+}
+function crHistLoad(calc, e){
+  const fields = crFields(calc).filter(el => !el.disabled && !el.readOnly);
+  const apply = el => {
+    const has = Object.prototype.hasOwnProperty.call(e.v, el.id), d = crDefault(el);
+    if(el.type === 'checkbox' || el.type === 'radio'){ const want = has ? e.v[el.id] === '1' : d; if(el.checked === want) return; el.checked = want; }
+    else { const want = has ? e.v[el.id] : d; if(el.value === want) return; if(el.tagName === 'SELECT' && ![...el.options].some(o => o.value === want)) return; el.value = want; }
+    el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true}));
+  };
+  fields.filter(el => el.tagName === 'SELECT').forEach(apply);
+  fields.filter(el => el.tagName !== 'SELECT').forEach(apply);
+  fields.filter(el => el.tagName === 'SELECT').forEach(apply);
+  crToast(calc, crM('loaded'));
+}
+function crHistRender(calc){
+  const box = calc.querySelector('.cr-hist'); if(!box) return;
+  const list = crHistAll()[crHref(calc)] || [];
+  if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+  const lang = pageLangCode(), loc = lang === 'en' ? 'en-GB' : (lang === 'ar' ? 'ar-u-nu-latn' : lang);
+  const when = t => { try { return new Intl.DateTimeFormat(loc, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}).format(new Date(t)); } catch(_) { return ''; } };
+  const labels = []; list.forEach(e => (e.r || []).forEach(([l]) => { if(!labels.includes(l)) labels.push(l); }));
+  const val = (e, l) => { const x = (e.r || []).find(r => r[0] === l); return x ? x[1] : '—'; };
+  const dir = s => /[\u0590-\u08ff]/.test(s) ? 'auto' : 'ltr';
+  let h = '<div class="cr-hist-h"><b>' + crEsc(crM('hist')) + ' <span dir="ltr">(' + list.length + ')</span></b><button type="button" data-cr="hclr">' + crEsc(crM('clr')) + '</button></div>'
+    + '<div class="cr-hist-tw"><table class="cr-hist-t"><thead><tr><th scope="col"></th>';
+  list.forEach((e, i) => { h += '<th scope="col"><span class="cr-hist-n" dir="ltr">#' + (list.length - i) + '</span> <span class="cr-hist-d">' + crEsc(when(e.t)) + '</span><span class="cr-hist-a">'
+    + '<button type="button" data-cr="hload" data-i="' + i + '">' + crEsc(crM('load')) + '</button><button type="button" data-cr="hdel" data-i="' + i + '" aria-label="' + crEsc(crM('del')) + '" title="' + crEsc(crM('del')) + '">×</button></span></th>'; });
+  h += '</tr></thead><tbody>';
+  labels.forEach(l => {
+    const first = val(list[0], l);
+    h += '<tr><th scope="row">' + crEsc(l) + '</th>' + list.map((e, i) => { const x = val(e, l); return '<td dir="' + dir(x) + '"' + (i && x !== first ? ' class="cr-diff"' : '') + '>' + crEsc(x) + '</td>'; }).join('') + '</tr>';
+  });
+  h += '</tbody></table></div><p class="cr-hist-note">' + crEsc(crM('note')) + '</p>';
+  box.innerHTML = h; box.hidden = false;
+}
+function crMyHandle(btn){
+  const calc = document.getElementById((btn.closest('[data-crfor]') || {}).dataset.crfor || btn.dataset.crfor); if(!calc) return;
+  if(btn.classList.contains('cr-fav')){ const my = window.CalcrelyMy; if(!my) return; const on = my.toggleFav(crHref(calc)); crFavState(btn, on); crToast(calc, crM(on ? 'favd' : 'unfavd')); crTrack(on ? 'fav_add' : 'fav_remove', calc); return; }
+  const k = btn.dataset.cr, o = crHistAll(), key = crHref(calc), list = o[key] || [], i = Number(btn.dataset.i);
+  if(k === 'hload' && list[i]){ crHistLoad(calc, list[i]); return; }
+  if(k === 'hdel' && list[i]){ list.splice(i, 1); o[key] = list; crHistPut(o); crHistRender(calc); return; }
+  if(k === 'hclr'){ delete o[key]; crHistPut(o); crHistRender(calc); }
+}
+window.addEventListener('storage', e => { if(e.key === CR_HK) document.querySelectorAll('main .calc[id]').forEach(crHistRender); });
 function crInit(){
   const calcs = [...document.querySelectorAll('main .calc[id]')];
   if(!calcs.length) return;
@@ -3490,6 +3588,8 @@ function crInit(){
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.cr-share [data-cr]');
     if(b){ e.preventDefault(); crHandle(b); return; }
+    const m = e.target.closest && e.target.closest('.cr-fav, .cr-hist [data-cr]');
+    if(m){ e.preventDefault(); crMyHandle(m); return; }
     document.querySelectorAll('.cr-pop:not([hidden])').forEach(p => { if(!p.parentElement.contains(e.target)) p.hidden = true; });
   });
 }
@@ -3498,7 +3598,7 @@ window.addEventListener('load', () => setTimeout(() => { crSnap(); crRestore(); 
 window.addEventListener('hashchange', () => { if(/^#[A-Za-z][\w-]*\//.test(location.hash)) crRestore(); });
 document.addEventListener('numera:languagechange', () => {
   if(document.documentElement.classList.contains('cr-embed')) return;
-  document.querySelectorAll('.cr-share').forEach(b => b.remove());
+  document.querySelectorAll('.cr-share, .cr-hist, .cr-fav').forEach(b => b.remove());
   const m = document.getElementById('crEmbed'); if(m) m.remove();
   document.querySelectorAll('main .calc[id]').forEach(crBar);
 });
@@ -5380,3 +5480,379 @@ document.addEventListener('input', e => { if(e.target && /^dst[A-Z]/.test(e.targ
 document.addEventListener('change', e => { if(e.target && /^dst[A-Z]/.test(e.target.id || '')) dstCalc(); });
 document.addEventListener('numera:languagechange', dstCalc);
 document.addEventListener('DOMContentLoaded', dstCalc);
+
+/* ===== Batch 15 (13 Dec 2026): A4 finance — rental yield, bond yield, annuity payout, down payment ===== */
+const fnV = id => { const e = $(id); if(!e) return NaN; const s = String(e.value).trim().replace(',', '.'); return s === '' ? NaN : Number(s); };
+const fnM = (x, d) => !isFinite(x) ? '—' : (d == null && Math.abs(x - Math.round(x)) >= 0.005 ? b4Fix(x, 2) : nwNum(x, d == null ? 2 : d)).replace(/[\u200e\u200f]/g, '').replace(/^-/, '−');
+const fnP = (x, d) => isFinite(x) ? fnM(x, d == null ? 2 : d) + ' %' : '—';
+const fnPmt = (P, r, n, due) => r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n)) / (due ? 1 + r : 1);
+const fnOk = (v, lo, hi) => isFinite(v) && v >= lo && v <= hi;
+function rylCalc(){
+  if(!$('ryl')) return;
+  const ids = ['rylGross', 'rylNet', 'rylCap', 'rylNoi', 'rylPmt', 'rylCf', 'rylCoc', 'rylDscr', 'rylGrm'], msg = $('rylMsg');
+  const price = fnV('rylPrice'), cost = fnV('rylCost'), rent = fnV('rylRent'), other = fnV('rylOther'), vac = fnV('rylVac'), exp = fnV('rylExp'), mg = fnV('rylMgmt'), dn = fnV('rylDown'), rate = fnV('rylRate'), yrs = fnV('rylYears');
+  if(!(price > 0) || !fnOk(cost, 0, 1e13) || !fnOk(rent, 0, 1e12) || !fnOk(other, 0, 1e12) || !fnOk(exp, 0, 1e13)) return b4Fail(ids, msg, 'v');
+  if(!fnOk(vac, 0, 100) || !fnOk(mg, 0, 100) || !fnOk(dn, 0, 100)) return b4Fail(ids, msg, 'p');
+  if(!fnOk(rate, 0, 50) || !fnOk(yrs, 1, 50)) return b4Fail(ids, msg, 'l');
+  b4Ok(msg);
+  const gross = (rent + other) * 12, eff = gross * (1 - vac / 100), opex = exp + eff * mg / 100, noi = eff - opex;
+  const loan = price * (1 - dn / 100), n = Math.round(yrs * 12), pmt = loan > 0 ? fnPmt(loan, rate / 1200, n) : 0, debt = pmt * 12, cf = noi - debt, cash = price * dn / 100 + cost;
+  setT('rylGross', fnP(gross / price * 100)); setT('rylNet', fnP(noi / (price + cost) * 100)); setT('rylCap', fnP(noi / price * 100));
+  setT('rylNoi', fnM(noi)); setT('rylPmt', fnM(pmt)); setT('rylCf', fnM(cf / 12) + ' / ' + fnM(cf));
+  setT('rylCoc', cash > 0 ? fnP(cf / cash * 100) : '—'); setT('rylDscr', debt > 0 ? fnM(noi / debt, 2) : '—'); setT('rylGrm', gross > 0 ? fnM(price / gross, 2) : '—');
+}
+function bdPrice(F, cr, f, n, i){ const C = F * cr / f; if(i === 0) return C * n + F; const v = Math.pow(1 + i, -n); return C * (1 - v) / i + F * v; }
+function bdDur(F, cr, f, n, i){ const C = F * cr / f; let pv = 0, t = 0; for(let k = 1; k <= n; k++){ const c = (k === n ? C + F : C) / Math.pow(1 + i, k); pv += c; t += c * k / f; } return t / pv; }
+function bdyCalc(){
+  if(!$('bdy')) return;
+  const ids = ['bdyYtm', 'bdyEff', 'bdyPrice', 'bdyCur', 'bdyCpn', 'bdyTot', 'bdyMac', 'bdyMod', 'bdyType'], msg = $('bdyMsg');
+  const mode = $('bdyMode').value; b7Hide('bdyPx', mode !== 'ytm'); b7Hide('bdyYld', mode !== 'price');
+  const F = fnV('bdyFace'), cr = fnV('bdyCoupon') / 100, yrs = fnV('bdyYears'), f = +$('bdyFreq').value;
+  if(!(F > 0) || !fnOk(cr, 0, 1) || !fnOk(yrs, 0.01, 100)) return b4Fail(ids, msg, 'v');
+  const n = Math.max(1, Math.round(yrs * f)); let price, i;
+  if(mode === 'ytm'){
+    price = fnV('bdyPx'); if(!(price > 0)) return b4Fail(ids, msg, 'v');
+    let lo = -0.99, hi = 10; if(bdPrice(F, cr, f, n, hi) > price || bdPrice(F, cr, f, n, lo) < price) return b4Fail(ids, msg, 'r');
+    for(let k = 0; k < 300; k++){ const mid = (lo + hi) / 2; if(bdPrice(F, cr, f, n, mid) > price) lo = mid; else hi = mid; } i = (lo + hi) / 2;
+  } else { const y = fnV('bdyYld'); if(!fnOk(y, -50, 100)) return b4Fail(ids, msg, 'v'); i = y / 100 / f; price = bdPrice(F, cr, f, n, i); }
+  b4Ok(msg);
+  const C = F * cr / f, mac = bdDur(F, cr, f, n, i), ty = $('bdyType');
+  setT('bdyYtm', fnP(i * f * 100, 3)); setT('bdyEff', fnP((Math.pow(1 + i, f) - 1) * 100, 3)); setT('bdyPrice', fnM(price));
+  setT('bdyCur', fnP(F * cr / price * 100, 3)); setT('bdyCpn', fnM(C)); setT('bdyTot', fnM(C * n + F - price));
+  setT('bdyMac', fnM(mac, 3)); setT('bdyMod', fnM(mac / (1 + i), 3));
+  setT('bdyType', Math.abs(price - F) < 0.005 ? ty.dataset.par : price < F ? ty.dataset.disc : ty.dataset.prem);
+}
+function anpCalc(){
+  if(!$('anp')) return;
+  const ids = ['anpPay', 'anpN', 'anpTotal', 'anpInt'], msg = $('anpMsg'), sch = $('anpSched');
+  const mode = $('anpMode').value; b7Hide('anpYears', mode !== 'pay'); b7Hide('anpAmt', mode !== 'dur');
+  const fail = k => { if(sch) sch.innerHTML = ''; b4Fail(ids, msg, k); };
+  const P = fnV('anpPrin'), R = fnV('anpRate'), f = +$('anpFreq').value, due = $('anpTime').value === 'b';
+  if(!(P > 0) || !fnOk(R, 0, 50)) return fail('v');
+  const r = R / 100 / f; let n, pmt;
+  if(mode === 'pay'){ const y = fnV('anpYears'); if(!fnOk(y, 1 / f, 100)) return fail('y'); n = Math.round(y * f); pmt = fnPmt(P, r, n, due); }
+  else {
+    pmt = fnV('anpAmt'); if(!(pmt > 0)) return fail('v');
+    const need = due ? P * r / (1 + r) : P * r;   // payment that only covers interest
+    if(r > 0 && pmt <= need + 1e-9) return fail('f');
+    const x = due ? P * r / (pmt * (1 + r)) : P * r / pmt;
+    n = r === 0 ? Math.ceil(P / pmt - 1e-9) : Math.ceil(-Math.log(1 - x) / Math.log(1 + r) - 1e-9);
+  }
+  b4Ok(msg);
+  // simulate to get exact totals (last payment may be smaller in "how long" mode)
+  let bal = P, tot = 0, tint = 0, rows = [], yP = 0, yI = 0;
+  for(let k = 1; k <= n; k++){
+    if(due){ const p = Math.min(pmt, bal); bal -= p; tot += p; yP += p; const it = bal * r; bal += it; tint += it; yI += it; }
+    else { const it = bal * r; bal += it; tint += it; yI += it; const p = Math.min(pmt, bal); bal -= p; tot += p; yP += p; }
+    if(k % f === 0 || k === n){ rows.push([Math.ceil(k / f), yP, yI, Math.max(bal, 0)]); yP = 0; yI = 0; }
+    if(bal <= 1e-9) break;
+  }
+  setT('anpPay', fnM(pmt)); const yrsTxt = (n / f).toFixed(n % f ? 2 : 0);
+  setT('anpN', n + ' (' + nwNum(+yrsTxt, 2) + ' ' + ($('anpN').dataset.y || 'y') + ')'); setT('anpTotal', fnM(tot)); setT('anpInt', fnM(tint));
+  if(sch){ const h = sch.dataset; sch.innerHTML = '<table class="eng-table"><thead><tr><th>' + h.h1 + '</th><th>' + h.h2 + '</th><th>' + h.h3 + '</th><th>' + h.h4 + '</th></tr></thead><tbody>'
+    + rows.slice(0, 100).map(x => '<tr><td>' + x[0] + '</td><td dir="ltr">' + fnM(x[1]) + '</td><td dir="ltr">' + fnM(x[2]) + '</td><td dir="ltr">' + fnM(x[3]) + '</td></tr>').join('') + '</tbody></table>'; }
+}
+function dpmCalc(){
+  if(!$('dpm')) return;
+  const ids = ['dpmDown', 'dpmLoan', 'dpmLtv', 'dpmClose', 'dpmCash', 'dpmPi', 'dpmPmi', 'dpmMonthly', 'dpmTime'], msg = $('dpmMsg');
+  const price = fnV('dpmPrice'), pct = fnV('dpmPct'), cl = fnV('dpmClosePct'), rate = fnV('dpmRate'), yrs = fnV('dpmYears'), pmi = fnV('dpmPmiRate'), have = fnV('dpmHave'), save = fnV('dpmSave');
+  if(!(price > 0) || !fnOk(have, 0, 1e13) || !fnOk(save, 0, 1e12)) return b4Fail(ids, msg, 'v');
+  if(!fnOk(pct, 0, 100) || !fnOk(cl, 0, 20) || !fnOk(pmi, 0, 5)) return b4Fail(ids, msg, 'p');
+  if(!fnOk(rate, 0, 50) || !fnOk(yrs, 1, 50)) return b4Fail(ids, msg, 'l');
+  b4Ok(msg);
+  const down = price * pct / 100, loan = price - down, close = price * cl / 100, cash = down + close;
+  const pi = loan > 0 ? fnPmt(loan, rate / 1200, Math.round(yrs * 12)) : 0, ltv = loan / price * 100, pm = ltv > 80 ? loan * pmi / 100 / 12 : 0;
+  setT('dpmDown', fnM(down)); setT('dpmLoan', fnM(loan)); setT('dpmLtv', fnP(ltv)); setT('dpmClose', fnM(close)); setT('dpmCash', fnM(cash));
+  setT('dpmPi', fnM(pi)); const pe = $('dpmPmi'); setT('dpmPmi', pm > 0 ? fnM(pm) : (pe.dataset.none || '0')); setT('dpmMonthly', fnM(pi + pm));
+  const gap = cash - have, te = $('dpmTime');
+  setT('dpmTime', gap <= 0 ? te.dataset.ready : save > 0 ? te.dataset.m.replace('%n', Math.ceil(gap / save)) : te.dataset.never);
+}
+[['ryl', rylCalc], ['bdy', bdyCalc], ['anp', anpCalc], ['dpm', dpmCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
+
+/* ===== Batch 15b (13 Dec 2026): A5 health — lean body mass, conception date, pregnancy week, eGFR CKD-EPI 2021 ===== */
+const hDay = 864e5;
+const hDate = id => { const e = $(id); if(!e || !e.value) return null; const d = new Date(e.value + 'T12:00:00Z'); return isNaN(d) ? null : d; };
+const hAdd = (d, n) => new Date(d.getTime() + n * hDay);
+const hIso = d => d.toISOString().slice(0, 10);
+function hFillToday(id, offset){ const e = $(id); if(e && !e.value) e.value = hIso(hAdd(todayUTC(), offset || 0)); }
+function lbmCalc(){
+  if(!$('lbm')) return;
+  const ids = ['lbmBoer', 'lbmJames', 'lbmHume', 'lbmPct', 'lbmFat', 'lbmBf'], msg = $('lbmMsg');
+  const m = $('lbmSex').value === 'm', wu = $('lbmWu').value, hu = $('lbmHu').value;
+  let w = fnV('lbmW'), h = fnV('lbmH'), bf = fnV('lbmBfIn');
+  if(wu === 'lb') w *= 0.45359237; if(hu === 'in') h *= 2.54;
+  if(!fnOk(w, 20, 300) || !fnOk(h, 120, 230)) return b4Fail(ids, msg, 'v');
+  if(isFinite(bf) && !fnOk(bf, 2, 70)) return b4Fail(ids, msg, 'b');
+  b4Ok(msg);
+  const boer = m ? 0.407 * w + 0.267 * h - 19.2 : 0.252 * w + 0.473 * h - 48.3;
+  const james = m ? 1.1 * w - 128 * Math.pow(w / h, 2) : 1.07 * w - 148 * Math.pow(w / h, 2);
+  const hume = m ? 0.32810 * w + 0.33929 * h - 29.5336 : 0.29569 * w + 0.41813 * h - 43.2933;
+  const kg = x => { const lb = x / 0.45359237; return fnM(x, 1) + ' kg (' + fnM(lb, 1) + ' lb)'; };
+  setT('lbmBoer', kg(boer)); setT('lbmJames', kg(james)); setT('lbmHume', kg(hume));
+  setT('lbmPct', fnP(boer / w * 100, 1)); setT('lbmFat', kg(w - boer) + ' · ' + fnP((w - boer) / w * 100, 1));
+  setT('lbmBf', isFinite(bf) ? kg(w * (1 - bf / 100)) : ($('lbmBf').dataset.none || '—'));
+}
+function cncCalc(){
+  if(!$('cnc')) return;
+  const ids = ['cncConc', 'cncWin', 'cncLmp', 'cncDue', 'cncGa'], msg = $('cncMsg');
+  const mode = $('cncMode').value; b7Hide('cncCycle', mode !== 'lmp');
+  const cb = $('cnc'); if(cb.dataset.m && cb.dataset.m !== mode) $('cncDate').value = ''; cb.dataset.m = mode;   // new default date when the option changes
+  hFillToday('cncDate', mode === 'lmp' ? -42 : 238);
+  const d = hDate('cncDate'), cyc = fnV('cncCycle');
+  if(!d) return b4Fail(ids, msg, 'd');
+  if(mode === 'lmp' && !(Number.isInteger(cyc) && cyc >= 20 && cyc <= 45)) return b4Fail(ids, msg, 'c');
+  b4Ok(msg);
+  let lmp, conc, due;
+  if(mode === 'lmp'){ lmp = d; conc = hAdd(d, cyc - 14); due = hAdd(d, 280 + cyc - 28); }
+  else { due = d; conc = hAdd(d, -266); lmp = hAdd(d, -280); }
+  setT('cncConc', fmtGreg(conc)); setT('cncWin', fmtGreg(hAdd(conc, -5)) + ' – ' + fmtGreg(conc));
+  setT('cncLmp', fmtGreg(lmp)); setT('cncDue', fmtGreg(due));
+  const ga = Math.round((todayUTC() - lmp) / hDay) - (mode === 'lmp' ? cyc - 28 : 0), e = $('cncGa');
+  setT('cncGa', ga < 0 || ga > 300 ? (e.dataset.na || '—') : e.dataset.f.replace('%w', Math.floor(ga / 7)).replace('%d', ga % 7));
+}
+function pwkCalc(){
+  if(!$('pwk')) return;
+  const ids = ['pwkGa', 'pwkWeek', 'pwkTri', 'pwkDue', 'pwkLeft', 'pwkPct', 'pwkDev'], msg = $('pwkMsg');
+  const mode = $('pwkMode').value; const pb = $('pwk'); if(pb.dataset.m && pb.dataset.m !== mode) $('pwkDate').value = ''; pb.dataset.m = mode; hFillToday('pwkOn'); hFillToday('pwkDate', mode === 'lmp' ? -70 : mode === 'due' ? 210 : -56);
+  const d = hDate('pwkDate'), on = hDate('pwkOn');
+  if(!d || !on) return b4Fail(ids, msg, 'd');
+  const lmp = mode === 'lmp' ? d : mode === 'due' ? hAdd(d, -280) : hAdd(d, -14);
+  const ga = Math.round((on - lmp) / hDay);
+  if(ga < 0 || ga > 300) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const w = Math.floor(ga / 7), dd = ga % 7, ds = $('pwkGa').dataset, due = hAdd(lmp, 280), left = 280 - ga;
+  setT('pwkGa', ds.f.replace('%w', w).replace('%d', dd));
+  setT('pwkWeek', ($('pwkWeek').dataset.f || '%n').replace('%n', Math.min(w + 1, 43)));
+  const td = $('pwkTri').dataset; setT('pwkTri', w < 14 ? td.t1 : w < 28 ? td.t2 : td.t3);
+  setT('pwkDue', fmtGreg(due));
+  const ld = $('pwkLeft').dataset; setT('pwkLeft', left >= 0 ? ld.f.replace('%n', left).replace('%w', Math.floor(left / 7)).replace('%d', left % 7) : ld.past.replace('%n', -left));
+  setT('pwkPct', fnP(Math.min(ga / 280 * 100, 100), 0));
+  const wk = w + 1, b = wk <= 8 ? 1 : wk <= 12 ? 2 : wk <= 16 ? 3 : wk <= 20 ? 4 : wk <= 24 ? 5 : wk <= 28 ? 6 : wk <= 32 ? 7 : wk <= 36 ? 8 : 9;
+  setT('pwkDev', $('pwkDev').dataset['m' + b] || '—');
+}
+function egfCalc(){
+  if(!$('egf')) return;
+  const ids = ['egfVal', 'egfStage', 'egfScr'], msg = $('egfMsg');
+  let s = fnV('egfScr0'); const u = $('egfUnit').value, age = fnV('egfAge'), f = $('egfSex').value === 'f';
+  if(u === 'umol') s /= 88.4;
+  if(!fnOk(s, 0.1, 25)) return b4Fail(ids, msg, 'v');
+  if(!fnOk(age, 18, 120)) return b4Fail(ids, msg, 'a');
+  b4Ok(msg);
+  const K = f ? 0.7 : 0.9, a = f ? -0.241 : -0.302, r = s / K;
+  const g = 142 * Math.pow(Math.min(r, 1), a) * Math.pow(Math.max(r, 1), -1.2) * Math.pow(0.9938, age) * (f ? 1.012 : 1);
+  const st = $('egfStage').dataset, v = Math.round(g);
+  setT('egfVal', nwNum(v, 0) + ' mL/min/1.73 m²');
+  setT('egfStage', v >= 90 ? st.g1 : v >= 60 ? st.g2 : v >= 45 ? st.g3a : v >= 30 ? st.g3b : v >= 15 ? st.g4 : st.g5);
+  setT('egfScr', fnM(s, 2) + ' mg/dL = ' + fnM(s * 88.4, 0) + ' µmol/L');
+}
+
+/* ===== Batch 15c (13 Dec 2026): A6 — gravel, mulch & soil, horsepower ===== */
+// convert field values when the unit system changes (metric → imperial multiplies by f)
+function fnSwap(cid, imp, list){
+  const box = $(cid), was = box.dataset.u || 'met', now = imp ? 'imp' : 'met';
+  if(was === now) return; box.dataset.u = now;
+  list.forEach(([id, f]) => { const e = $(id), v = fnV(id); if(e && isFinite(v)) e.value = +(imp ? v * f : v / f).toPrecision(4); });
+}
+function grvCalc(){
+  if(!$('grv')) return;
+  const ids = ['grvArea', 'grvVol', 'grvWt', 'grvBags', 'grvCost'], msg = $('grvMsg');
+  const imp = $('grvUnits').value === 'imp', shp = $('grvShape').value;
+  fnSwap('grv', imp, [['grvL', 3.280839895], ['grvW', 3.280839895], ['grvD', 0.3937007874], ['grvBag', 2.2046226218], ['grvPrice', 0.90718474]]);
+  b7Hide('grvW', shp === 'circ');
+  const L = fnV('grvL'), W = fnV('grvW'), D = fnV('grvD'), rho = fnV('grvRho'), bag = fnV('grvBag') || 0, pr = fnV('grvPrice') || 0, waste = fnV('grvWaste') || 0;
+  if(!(L > 0) || (shp !== 'circ' && !(W > 0)) || !(D > 0) || !(rho > 0) || !fnOk(waste, 0, 50) || !fnOk(pr, 0, 1e9) || !fnOk(bag, 0, 1e6)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const lm = imp ? L * 0.3048 : L, wm = imp ? W * 0.3048 : W, dm = imp ? D * 0.0254 : D / 100;
+  const area = shp === 'circ' ? Math.PI * lm * lm / 4 : shp === 'tri' ? lm * wm / 2 : lm * wm;
+  const vol = area * dm * (1 + waste / 100), t = vol * rho;   // rho in t/m³ (= g/cm³)
+  const yd3 = vol / 0.764554858, st = t / 0.90718474;
+  setT('grvArea', imp ? fnM(area / 0.09290304) + ' ft²' : fnM(area) + ' m²');
+  setT('grvVol', fnM(vol) + ' m³ · ' + fnM(yd3) + ' yd³');
+  setT('grvWt', imp ? fnM(st) + ' short tons (' + fnM(t * 1000 / 0.45359237, 0) + ' lb)' : fnM(t) + ' t (' + fnM(t * 1000, 0) + ' kg)');
+  setT('grvBags', bag > 0 ? nwNum(Math.ceil((imp ? t * 1000 / 0.45359237 : t * 1000) / bag - 1e-9), 0) : '—');
+  setT('grvCost', pr > 0 ? fnM(pr * (imp ? st : t)) : '—');
+}
+function mlcCalc(){
+  if(!$('mlc')) return;
+  const ids = ['mlcArea', 'mlcVol', 'mlcYd', 'mlcBags', 'mlcCost'], msg = $('mlcMsg');
+  const imp = $('mlcUnits').value === 'imp';
+  fnSwap('mlc', imp, [['mlcA', 10.763910417], ['mlcD', 0.3937007874], ['mlcBag', 0.0353146667]]);
+  const A = fnV('mlcA'), D = fnV('mlcD'), bag = fnV('mlcBag'), pr = fnV('mlcPrice') || 0, ex = fnV('mlcExtra') || 0;
+  if(!(A > 0) || !(D > 0) || !(bag > 0) || !fnOk(pr, 0, 1e9) || !fnOk(ex, 0, 50)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const am = imp ? A * 0.09290304 : A, dm = imp ? D * 0.0254 : D / 100, vol = am * dm * (1 + ex / 100);
+  const bagM3 = imp ? bag * 0.028316846592 : bag / 1000, n = Math.ceil(vol / bagM3 - 1e-9);
+  setT('mlcArea', imp ? fnM(A) + ' ft² = ' + fnM(am) + ' m²' : fnM(A) + ' m² = ' + fnM(A / 0.09290304) + ' ft²');
+  setT('mlcVol', fnM(vol, 3) + ' m³ = ' + fnM(vol * 1000, 0) + ' L');
+  setT('mlcYd', fnM(vol / 0.764554858) + ' yd³ = ' + fnM(vol / 0.028316846592) + ' ft³');
+  setT('mlcBags', nwNum(n, 0)); setT('mlcCost', pr > 0 ? fnM(n * pr) : '—');
+}
+const HP_W = 745.69987158227022, PS_W = 735.49875, EHP_W = 746;
+function hpwCalc(){
+  if(!$('hpw')) return;
+  const ids = ['hpwKw', 'hpwHp', 'hpwPs', 'hpwEhp', 'hpwTq'], msg = $('hpwMsg');
+  const mode = $('hpwMode').value;
+  ['hpwT', 'hpwTu'].forEach(i => b7Hide(i, mode !== 'tq'));
+  ['hpwV', 'hpwI', 'hpwPh', 'hpwPf', 'hpwEff'].forEach(i => b7Hide(i, mode !== 'el'));
+  ['hpwP', 'hpwPu'].forEach(i => b7Hide(i, mode !== 'cv'));
+  let w;
+  if(mode === 'tq'){
+    const T = fnV('hpwT'), rpm = fnV('hpwRpm'), nm = $('hpwTu').value === 'lbft' ? T * 1.3558179483314004 : T;
+    if(!(T > 0) || !(rpm > 0)) return b4Fail(ids, msg, 'v');
+    w = nm * rpm * 2 * Math.PI / 60;
+  } else if(mode === 'el'){
+    const V = fnV('hpwV'), I = fnV('hpwI'), pf = fnV('hpwPf'), eff = fnV('hpwEff'), three = $('hpwPh').value === '3';
+    if(!(V > 0) || !(I > 0) || !fnOk(pf, 0.01, 1) || !fnOk(eff, 1, 100)) return b4Fail(ids, msg, 'v');
+    w = (three ? Math.sqrt(3) : 1) * V * I * pf * eff / 100;
+  } else {
+    const P = fnV('hpwP'), u = $('hpwPu').value;
+    if(!(P > 0)) return b4Fail(ids, msg, 'v');
+    w = P * ({kw: 1000, w: 1, hp: HP_W, ps: PS_W, ehp: EHP_W}[u] || 1);
+  }
+  b4Ok(msg);
+  setT('hpwKw', fnM(w / 1000, 3) + ' kW'); setT('hpwHp', fnM(w / HP_W, 2) + ' hp'); setT('hpwPs', fnM(w / PS_W, 2) + ' PS'); setT('hpwEhp', fnM(w / EHP_W, 2) + ' hp(E)');
+  const rpm = fnV('hpwRpm'); setT('hpwTq', rpm > 0 ? fnM(w * 60 / (2 * Math.PI * rpm), 1) + ' N·m = ' + fnM(w * 60 / (2 * Math.PI * rpm) / 1.3558179483314004, 1) + ' lb·ft' : '—');
+}
+[['lbm', lbmCalc], ['cnc', cncCalc], ['pwk', pwkCalc], ['egf', egfCalc], ['grv', grvCalc], ['mlc', mlcCalc], ['hpw', hpwCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
+/* ===== Batch 15d (13 Dec 2026): Egypt income tax, feddan, square root, Pythagorean, slope, exponent, confidence interval ===== */
+const fnSep = () => fnM(1.5, 1).indexOf(',') >= 0 ? '; ' : ', ';
+const EGT_PE = 20000;   /* Law 91/2005 art. 13(1) as replaced by Law 7/2024 */
+function egtBands(N){   /* Law 91/2005 art. 8 as replaced by Law 7/2024 (the lower bands are lost above 600,000) */
+  const T = N <= 600000 ? [[0, 40000, 0], [40000, 55000, 10], [55000, 70000, 15], [70000, 200000, 20], [200000, 400000, 22.5], [400000, Infinity, 25]]
+    : N <= 700000 ? [[0, 55000, 10], [55000, 70000, 15], [70000, 200000, 20], [200000, 400000, 22.5], [400000, Infinity, 25]]
+    : N <= 800000 ? [[0, 70000, 15], [70000, 200000, 20], [200000, 400000, 22.5], [400000, Infinity, 25]]
+    : N <= 900000 ? [[0, 200000, 20], [200000, 400000, 22.5], [400000, Infinity, 25]]
+    : N <= 1200000 ? [[0, 400000, 22.5], [400000, Infinity, 25]]
+    : [[0, 1200000, 25], [1200000, Infinity, 27.5]];
+  return T.map(([lo, hi, r]) => { const amt = Math.max(0, Math.min(N, hi) - lo); return {lo, hi, r, amt, tax: amt * r / 100}; }).filter((b, i) => b.amt > 0 || i === 0);
+}
+function egtCalc(){
+  if(!$('egt')) return;
+  const ids = ['egtTaxable', 'egtTaxY', 'egtTaxM', 'egtEff', 'egtMarg', 'egtNet'], msg = $('egtMsg'), box = $('egtBands');
+  const per = $('egtPer').value === 'm' ? 12 : 1, g = fnV('egtGross'), si = fnV('egtSi') || 0, ot = fnV('egtOther') || 0;
+  if(!(g > 0) || g > 1e12 || !fnOk(si, 0, 1e12) || !fnOk(ot, 0, 1e12) || si + ot > g){ if(box) box.innerHTML = ''; return b4Fail(ids, msg, 'v'); }
+  b4Ok(msg);
+  const G = g * per, SI = si * per, OT = ot * per, N = Math.floor(Math.max(0, G - SI - OT - EGT_PE) / 10) * 10;
+  const B = egtBands(N), tax = B.reduce((s, b) => s + b.tax, 0);
+  setT('egtTaxable', fnM(N, 0)); setT('egtTaxY', fnM(tax)); setT('egtTaxM', fnM(tax / 12)); setT('egtEff', fnP(tax / G * 100));
+  setT('egtMarg', fnP(N > 0 ? B[B.length - 1].r : 0, 1)); setT('egtNet', fnM((G - SI - tax) / per));
+  if(box){
+    const d = box.dataset, row = b => '<tr><td dir="ltr">' + fnM(b.lo, 0) + (b.hi === Infinity ? '+' : ' – ' + fnM(b.hi, 0)) + '</td><td dir="ltr">' + fnP(b.r, 1) + '</td><td dir="ltr">' + fnM(b.amt, 0) + '</td><td dir="ltr">' + fnM(b.tax) + '</td></tr>';
+    box.innerHTML = N > 0 ? '<div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>' + d.h1 + '</th><th>' + d.h2 + '</th><th>' + d.h3 + '</th><th>' + d.h4 + '</th></tr></thead><tbody>' + B.map(row).join('') + '</tbody></table></div>' : '';
+  }
+}
+const FDN_M2 = {fed: 4200, kir: 175, sahm: 4200 / 576, m2: 1, ha: 10000, acre: 4046.8564224, ft2: 0.09290304};
+function fdnCalc(){
+  if(!$('fdn')) return;
+  const ids = ['fdnFks', 'fdnFed', 'fdnM2', 'fdnHa', 'fdnAc', 'fdnFt2'], msg = $('fdnMsg'), u = $('fdnU').value, fks = u === 'fks';
+  ['fdnF', 'fdnK', 'fdnS'].forEach(i => b7Hide(i, !fks)); b7Hide('fdnV', fks);
+  let m2;
+  if(fks){ const F = fnV('fdnF') || 0, K = fnV('fdnK') || 0, S = fnV('fdnS') || 0; if(!fnOk(F, 0, 1e9) || !fnOk(K, 0, 1e9) || !fnOk(S, 0, 1e9)) return b4Fail(ids, msg, 'v'); m2 = F * 4200 + K * 175 + S * FDN_M2.sahm; }
+  else { const V = fnV('fdnV'); if(!fnOk(V, 0, 1e12)) return b4Fail(ids, msg, 'v'); m2 = V * FDN_M2[u]; }
+  if(!(m2 > 0)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const ts = Math.round(m2 / FDN_M2.sahm * 100) / 100, F = Math.floor(ts / 576 + 1e-9), r = ts - F * 576, K = Math.floor(r / 24 + 1e-9), S = Math.max(0, r - K * 24), d = $('fdnFks').dataset;
+  setT('fdnFks', nwNum(F, 0) + ' ' + d.f + ' · ' + nwNum(K, 0) + ' ' + d.k + ' · ' + fnM(S, 2) + ' ' + d.s);
+  setT('fdnFed', fnM(m2 / 4200, 4)); setT('fdnM2', fnM(m2, 2) + ' m²'); setT('fdnHa', fnM(m2 / 10000, 4) + ' ha');
+  setT('fdnAc', fnM(m2 / FDN_M2.acre, 4)); setT('fdnFt2', fnM(m2 / FDN_M2.ft2, 0) + ' ft²');
+}
+function sqrSimp(n){ let a = 1, b = n; for(let f = 2; f * f <= b; f++){ while(b % (f * f) === 0){ a *= f; b /= f * f; } } return [a, b]; }
+function sqrCalc(){
+  if(!$('sqr')) return;
+  const ids = ['sqrRoot', 'sqrSimp', 'sqrNear', 'sqrCube'], msg = $('sqrMsg'), x = fnV('sqrX');
+  if(!isFinite(x) || Math.abs(x) > 1e15) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const ax = Math.abs(x), r = Math.sqrt(ax), i = x < 0 ? 'i' : '';
+  setT('sqrRoot', (x === 0 ? '0' : fnM(r, 10)) + i);
+  if(Number.isInteger(ax) && ax >= 1 && ax <= 1e12){
+    const [a, b] = sqrSimp(ax), k = Math.floor(Math.sqrt(ax) + 1e-9);
+    setT('sqrSimp', '√' + nwNum(ax, 0) + ' = ' + (b === 1 ? nwNum(a, 0) : (a > 1 ? nwNum(a, 0) : '') + '√' + nwNum(b, 0)) + i);
+    setT('sqrNear', k * k === ax ? nwNum(ax, 0) + ' = ' + nwNum(k, 0) + '²' : nwNum(k, 0) + '² = ' + nwNum(k * k, 0) + ' < ' + nwNum(ax, 0) + ' < ' + nwNum(k + 1, 0) + '² = ' + nwNum((k + 1) * (k + 1), 0));
+  } else { setT('sqrSimp', '—'); setT('sqrNear', '—'); }
+  setT('sqrCube', fnM(Math.cbrt(x), 10));
+}
+function pytCalc(){
+  if(!$('pyt')) return;
+  const ids = ['pytRes', 'pytArea', 'pytPer', 'pytAngA', 'pytAngB', 'pytH'], msg = $('pytMsg'), s = $('pytSolve').value;
+  b7Hide('pytA', s === 'a'); b7Hide('pytB', s === 'b'); b7Hide('pytC', s === 'c');
+  let a = fnV('pytA'), b = fnV('pytB'), c = fnV('pytC');
+  if(s === 'c'){ if(!(a > 0) || !(b > 0)) return b4Fail(ids, msg, 'v'); c = Math.hypot(a, b); }
+  else if(s === 'a'){ if(!(b > 0) || !(c > 0)) return b4Fail(ids, msg, 'v'); if(c <= b) return b4Fail(ids, msg, 'h'); a = Math.sqrt(c * c - b * b); }
+  else { if(!(a > 0) || !(c > 0)) return b4Fail(ids, msg, 'v'); if(c <= a) return b4Fail(ids, msg, 'h'); b = Math.sqrt(c * c - a * a); }
+  b4Ok(msg);
+  const al = Math.atan2(a, b) * 180 / Math.PI;
+  setT('pytRes', s + ' = ' + fnM({a, b, c}[s], 4)); setT('pytArea', fnM(a * b / 2, 4)); setT('pytPer', fnM(a + b + c, 4));
+  setT('pytAngA', 'α = ' + fnM(al, 2) + '°'); setT('pytAngB', 'β = ' + fnM(90 - al, 2) + '°'); setT('pytH', fnM(a * b / c, 4));
+}
+const sloDec = x => { const s = String(x); return s.indexOf('e') >= 0 ? 99 : (s.split('.')[1] || '').length; };
+const sloGcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while(b){ [a, b] = [b, a % b]; } return a; };
+function sloCalc(){
+  if(!$('slo')) return;
+  const ids = ['sloM', 'sloFrac', 'sloAng', 'sloGrade', 'sloDist', 'sloEq', 'sloMid'], msg = $('sloMsg');
+  const x1 = fnV('sloX1'), y1 = fnV('sloY1'), x2 = fnV('sloX2'), y2 = fnV('sloY2');
+  if(![x1, y1, x2, y2].every(isFinite)) return b4Fail(ids, msg, 'v');
+  if(x1 === x2 && y1 === y2) return b4Fail(ids, msg, 's');
+  b4Ok(msg);
+  const dx = x2 - x1, dy = y2 - y1, sep = fnSep();
+  setT('sloDist', fnM(Math.hypot(dx, dy), 4)); setT('sloMid', '(' + fnM((x1 + x2) / 2, 4) + sep + fnM((y1 + y2) / 2, 4) + ')');
+  $('sloM').dir = dx === 0 ? 'auto' : 'ltr';
+  if(dx === 0){ setT('sloM', $('sloM').dataset.u || '—'); setT('sloFrac', '—'); setT('sloAng', '90°'); setT('sloGrade', '—'); setT('sloEq', 'x = ' + fnM(x1, 4)); return; }
+  const m = dy / dx, b = y1 - m * x1, k = Math.max(sloDec(x1), sloDec(x2), sloDec(y1), sloDec(y2));
+  setT('sloM', fnM(m, 6)); setT('sloAng', fnM(Math.atan(m) * 180 / Math.PI, 2) + '°'); setT('sloGrade', fnP(m * 100, 2));
+  if(k <= 6){ const p = Math.pow(10, k), N = Math.round(dy * p), D = Math.round(dx * p), g = sloGcd(N, D) || 1, sg = (N < 0) !== (D < 0) && N !== 0 ? '−' : '';
+    setT('sloFrac', Math.abs(D / g) === 1 ? sg + nwNum(Math.abs(N / g), 0) : sg + nwNum(Math.abs(N / g), 0) + '/' + nwNum(Math.abs(D / g), 0)); }
+  else setT('sloFrac', '—');
+  const mt = m === 0 ? '' : (m === 1 ? '' : m === -1 ? '−' : fnM(m, 4)) + 'x', bt = Math.abs(b) < 1e-12 ? '' : (mt ? (b < 0 ? ' − ' : ' + ') + fnM(Math.abs(b), 4) : fnM(b, 4));
+  setT('sloEq', 'y = ' + (mt + bt || '0'));
+}
+const EXN_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
+const exnSci = (mant, ex) => fnM(mant, 9) + ' × 10' + String(ex).split('').map(ch => EXN_SUP[ch] || ch).join('');
+function exnCalc(){
+  if(!$('exn')) return;
+  const ids = ['exnRes', 'exnSci', 'exnExact', 'exnLog'], msg = $('exnMsg'), b = fnV('exnB'), e = fnV('exnE');
+  if(!isFinite(b) || !isFinite(e) || Math.abs(e) > 1e6) return b4Fail(ids, msg, 'v');
+  if(b === 0 && e < 0) return b4Fail(ids, msg, 'z');
+  if(b < 0 && !Number.isInteger(e)) return b4Fail(ids, msg, 'n');
+  b4Ok(msg);
+  const neg = b < 0 && Math.abs(e % 2) === 1, L = b === 0 ? NaN : e * Math.log10(Math.abs(b)), r = Math.pow(b, e);
+  let ex = Math.floor(L), mant = Math.pow(10, L - ex) * (neg ? -1 : 1);
+  if(Math.abs(mant) >= 9.9999999995){ mant /= 10; ex += 1; }
+  const big = !isFinite(r) || (r === 0 && b !== 0) || L > 15 || L < -6;
+  setT('exnRes', b === 0 ? (e === 0 ? '1' : '0') : big || Math.abs(r) < 1e-6 ? exnSci(mant, ex) : fnM(r, 10));
+  setT('exnSci', b === 0 ? (e === 0 ? '1' : '0') : exnSci(mant, ex));
+  setT('exnLog', isFinite(L) ? fnM(L, 6) : '—');
+  let exact = '—';
+  if(Number.isInteger(b) && Number.isInteger(e) && Math.abs(b) <= 1e15 && b !== 0 && (Math.abs(L) <= 3000)){
+    const p = BigInt(b) ** BigInt(Math.abs(e)), s = (p < 0n ? '−' : '') + (p < 0n ? -p : p).toString();
+    exact = e >= 0 ? s : (p < 0n ? '−1/' + (-p).toString() : '1/' + s);
+  }
+  setT('exnExact', exact);
+}
+function cinCalc(){
+  if(!$('cin')) return;
+  const ids = ['cinInt', 'cinMoe', 'cinSe', 'cinCrit', 'cinLo', 'cinHi'], msg = $('cinMsg'), mode = $('cinMode').value;
+  const mean = fnV('cinMean'), sd = fnV('cinSd'), n = fnV('cinN'), lvl = Number($('cinLvl').value);
+  if(!isFinite(mean) || !(sd > 0) || !Number.isInteger(n) || n < (mode === 't' ? 2 : 1) || n > 1e9 || !fnOk(lvl, 50, 99.99)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const se = sd / Math.sqrt(n), p = 1 - (1 - lvl / 100) / 2;
+  const crit = mode === 'z' ? b6Inv(z => b6Phi(z), p, 0, 40) : b6Inv(t => b6Tcdf(t, n - 1), p, 0, 1e4), moe = crit * se;
+  setT('cinInt', fnM(mean - moe, 4) + ' … ' + fnM(mean + moe, 4)); setT('cinMoe', '± ' + fnM(moe, 4)); setT('cinSe', fnM(se, 4));
+  setT('cinCrit', (mode === 'z' ? 'z* = ' : 't* = ') + fnM(crit, 4) + (mode === 't' ? ' (df = ' + nwNum(n - 1, 0) + ')' : ''));
+  setT('cinLo', fnM(mean - moe, 4)); setT('cinHi', fnM(mean + moe, 4));
+}
+[['egt', egtCalc], ['fdn', fdnCalc], ['sqr', sqrCalc], ['pyt', pytCalc], ['slo', sloCalc], ['exn', exnCalc], ['cin', cinCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

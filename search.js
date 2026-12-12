@@ -159,3 +159,80 @@
     }
   });
 })();
+
+/* ============ Calcrely — "Your tools": favourites + recently used (added 13 Dec 2026) ============
+   Stored only in this browser (localStorage keys calcrely-favs and calcrely-recent, listed in privacy.html):
+   a list of calculator links such as "bmi-calculator.html#bmi" — never the numbers you type.
+   Shown at the top of the "More" menu on every page and as a row on the home page (only when not empty). */
+(function(){
+  "use strict";
+  const FK = 'calcrely-favs', RK = 'calcrely-recent', MAXR = 8, MAXF = 30;
+  const TX = {
+    en: {my: 'Your tools', favs: 'Favourites', rec: 'Recently used', clr: 'Clear', hint: 'Saved in this browser only.'},
+    ar: {my: 'أدواتك', favs: 'المفضلة', rec: 'المستخدمة مؤخرًا', clr: 'مسح', hint: 'محفوظة في هذا المتصفح فقط.'},
+    de: {my: 'Ihre Rechner', favs: 'Favoriten', rec: 'Zuletzt verwendet', clr: 'Leeren', hint: 'Nur in diesem Browser gespeichert.'},
+    fr: {my: 'Vos outils', favs: 'Favoris', rec: 'Utilisés récemment', clr: 'Effacer', hint: 'Enregistré dans ce navigateur uniquement.'},
+    es: {my: 'Tus herramientas', favs: 'Favoritos', rec: 'Usadas recientemente', clr: 'Borrar', hint: 'Guardado solo en este navegador.'},
+    zh: {my: '我的工具', favs: '收藏', rec: '最近使用', clr: '清除', hint: '仅保存在此浏览器中。'},
+    pt: {my: 'Suas ferramentas', favs: 'Favoritos', rec: 'Usadas recentemente', clr: 'Limpar', hint: 'Salvo só neste navegador.'},
+    ru: {my: 'Ваши инструменты', favs: 'Избранное', rec: 'Недавние', clr: 'Очистить', hint: 'Хранится только в этом браузере.'}
+  };
+  const lang = () => (document.documentElement.lang || 'en').slice(0, 2);
+  const tx = k => (TX[lang()] || TX.en)[k];
+  const all = () => Array.isArray(window.NUMERA_TOOLS) ? window.NUMERA_TOOLS : [];
+  const same = () => (window.NumeraSearch && window.NumeraSearch.same) || {};
+  const canon = h => same()[h] || h;
+  const tool = h => all().find(x => x.href === h);
+  const read = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(h => typeof h === 'string' && tool(h)) : []; } catch(_) { return []; } };
+  const write = (k, v) => { try { if(v.length) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch(_) {} };
+  const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return (d.textContent || '').trim(); };
+  const title = h => { const x = tool(h); if(!x) return h; const D = window.I18N && (I18N[lang()] || I18N.en); return plain(D && D[x.key]) || plain(window.I18N && I18N.en && I18N.en[x.key]) || x.title; };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+
+  const api = {
+    favs: () => read(FK), recent: () => read(RK), canon, title,
+    known: h => !!tool(canon(h)),
+    isFav: h => read(FK).includes(canon(h)),
+    toggleFav(h){ h = canon(h); if(!tool(h)) return false; let f = read(FK); const on = !f.includes(h); f = on ? [h, ...f].slice(0, MAXF) : f.filter(x => x !== h); write(FK, f); render(); return on; },
+    use(h){ h = canon(h); if(!tool(h)) return; write(RK, [h, ...read(RK).filter(x => x !== h)].slice(0, MAXR)); render(); },
+    clear(k){ write(k === 'favs' ? FK : RK, []); render(); }
+  };
+  window.CalcrelyMy = api;
+
+  function links(list, cls){ return list.map(h => '<a class="' + cls + '" href="' + esc(h) + '">' + esc(title(h)) + '</a>').join(''); }
+  function render(){
+    const f = api.favs(), r = api.recent().filter(h => !f.includes(h)).slice(0, 5);
+    /* menu: top of the "More" drop-down (desktop and mobile) */
+    document.querySelectorAll('.nav-dd-menu').forEach(m => {
+      let box = m.querySelector('.my-dd');
+      if(!f.length && !r.length){ if(box) box.remove(); return; }
+      if(!box){ box = document.createElement('div'); box.className = 'my-dd'; m.prepend(box); }
+      box.innerHTML = (f.length ? '<span class="my-dd-h">' + STAR + esc(tx('favs')) + '</span>' + links(f.slice(0, 6), 'my-dd-a') : '')
+        + (r.length ? '<span class="my-dd-h">' + CLOCK + esc(tx('rec')) + '</span>' + links(r, 'my-dd-a') : '');
+    });
+    /* home page row, right before the category toolbox */
+    const anchor = document.getElementById('toolbox');
+    if(!anchor) return;
+    let sec = document.getElementById('mytools');
+    if(!f.length && !r.length){ if(sec) sec.remove(); return; }
+    if(!sec){ sec = document.createElement('section'); sec.id = 'mytools'; sec.className = 'container my-tools'; anchor.parentNode.insertBefore(sec, anchor); }
+    const row = (k, list, icon) => list.length ? '<div class="my-row"><span class="my-h">' + icon + esc(tx(k)) + '</span><div class="my-chips">' + links(list, 'my-chip') + '</div>'
+      + '<button type="button" class="my-clr" data-my="' + k + '">' + esc(tx('clr')) + '</button></div>' : '';
+    sec.innerHTML = '<h2 class="my-title">' + esc(tx('my')) + ' <small>' + esc(tx('hint')) + '</small></h2>' + row('favs', f, STAR) + row('rec', api.recent().slice(0, 6), CLOCK);
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.my-clr[data-my]'); if(b){ e.preventDefault(); api.clear(b.dataset.my); } });
+  document.addEventListener('numera:languagechange', render);
+  window.addEventListener('storage', e => { if(e.key === FK || e.key === RK) render(); });
+
+  /* "recently used": a single-calculator page counts on open; on hub pages a calculator counts once you change one of its fields */
+  if(!/[?&]embed=/.test(location.search)){
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    const calcs = [...document.querySelectorAll('main .calc[id]')].filter(c => api.known(page + '#' + c.id));
+    if(calcs.length === 1 && document.querySelectorAll('main .calc[id]').length === 1) api.use(page + '#' + calcs[0].id);
+    else calcs.forEach(c => { const once = () => { api.use(page + '#' + c.id); c.removeEventListener('change', once); c.removeEventListener('input', once); };
+      c.addEventListener('input', once); c.addEventListener('change', once); });
+  }
+  render();
+})();

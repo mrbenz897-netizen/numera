@@ -500,6 +500,85 @@ V += [
  ('cut-fill-calculator.html', {'cfL': 30, 'cfW': 20, 'cfD': 100, 'cfH1': 100.8, 'cfH2': 100.4, 'cfH3': 99.6, 'cfH4': 100.2, 'cfSwell': 25, 'cfComp': 20, 'cfTruck': 10},
   {'cfArea': 600, 'cfCut': (0.8 + 0.4 + 0.2) / 4 * 600, 'cfFill': 0.4 / 4 * 600}),
 ]
+# ---- Batch 15 (13 Dec 2026): expected values computed here from the formulas stated on each page ----
+def _egtax(N):   # Egypt Law 91/2005 art. 8 as replaced by Law 7/2024 (yearly net taxable income N)
+    def prog(N, bands):
+        t, lo = 0.0, 0.0
+        for hi, r in bands:
+            if N > lo: t += (min(N, hi) - lo) * r
+            lo = hi
+        return t
+    inf = float('inf')
+    if N <= 600000: return prog(N, [(40000, 0), (55000, .10), (70000, .15), (200000, .20), (400000, .225), (inf, .25)])
+    if N <= 700000: return prog(N, [(55000, .10), (70000, .15), (200000, .20), (400000, .225), (inf, .25)])
+    if N <= 800000: return prog(N, [(70000, .15), (200000, .20), (400000, .225), (inf, .25)])
+    if N <= 900000: return prog(N, [(200000, .20), (400000, .225), (inf, .25)])
+    if N <= 1200000: return prog(N, [(400000, .225), (inf, .25)])
+    return prog(N, [(1200000, .25), (inf, .275)])
+def _bond_price(F, c, yrs, f, y):
+    C, i, n = F * c / 100 / f, y / 100 / f, int(yrs * f)
+    return sum(C / (1 + i) ** k for k in range(1, n + 1)) + F / (1 + i) ** n
+def _bond_ytm(F, c, yrs, f, P):
+    lo, hi = 0.0, 100.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if _bond_price(F, c, yrs, f, mid) > P: lo = mid
+        else: hi = mid
+    return mid
+def _egfr(scr, age, fem):
+    K, a = (0.7, -0.241) if fem else (0.9, -0.302)
+    return 142 * min(scr / K, 1) ** a * max(scr / K, 1) ** -1.200 * 0.9938 ** age * (1.012 if fem else 1)
+_ryl_pmt = amort(150000, 7, 360)
+_ryl_noi = 18000 * 0.95 - 4000 - 0.08 * 18000 * 0.95
+_hp_w = 300 * 5000 * 2 * math.pi / 60
+V += [
+ ('rental-yield-calculator.html', {'rylPrice': 200000, 'rylCost': 10000, 'rylRent': 1500, 'rylOther': 0, 'rylVac': 5, 'rylExp': 4000, 'rylMgmt': 8, 'rylDown': 25, 'rylRate': 7, 'rylYears': 30},
+  {'rylGross': 9, 'rylNoi': _ryl_noi, 'rylNet': _ryl_noi / 210000 * 100, 'rylCap': _ryl_noi / 200000 * 100, 'rylPmt': _ryl_pmt, 'rylCf': _ryl_noi / 12 - _ryl_pmt, 'rylDscr': _ryl_noi / (12 * _ryl_pmt), 'rylGrm': 200000 / 18000}),
+ ('bond-yield-calculator.html', {'bdyMode': 'ytm', 'bdyFace': 1000, 'bdyCoupon': 5, 'bdyYears': 10, 'bdyFreq': '2', 'bdyPx': 950},
+  {'bdyYtm': _bond_ytm(1000, 5, 10, 2, 950), 'bdyEff': ((1 + _bond_ytm(1000, 5, 10, 2, 950) / 200) ** 2 - 1) * 100, 'bdyCur': 50 / 950 * 100, 'bdyCpn': 25}),
+ ('bond-yield-calculator.html', {'bdyMode': 'price', 'bdyFace': 1000, 'bdyCoupon': 5, 'bdyYears': 10, 'bdyFreq': '2', 'bdyYld': 6}, {'bdyPrice': _bond_price(1000, 5, 10, 2, 6)}),
+ ('annuity-payout-calculator.html', {'anpMode': 'pay', 'anpPrin': 100000, 'anpRate': 6, 'anpFreq': '12', 'anpTime': 'e', 'anpYears': 20}, {'anpPay': amort(100000, 6, 240), 'anpTotal': amort(100000, 6, 240) * 240}),
+ ('annuity-payout-calculator.html', {'anpMode': 'pay', 'anpPrin': 100000, 'anpRate': 6, 'anpFreq': '12', 'anpTime': 'b', 'anpYears': 20}, {'anpPay': amort(100000, 6, 240) / 1.005}),
+ ('down-payment-calculator.html', {'dpmPrice': 300000, 'dpmPct': 10, 'dpmClosePct': 3, 'dpmRate': 6.5, 'dpmYears': 30, 'dpmPmiRate': 0.5, 'dpmHave': 20000, 'dpmSave': 1000},
+  {'dpmDown': 30000, 'dpmLoan': 270000, 'dpmLtv': 90, 'dpmCash': 39000, 'dpmPi': amort(270000, 6.5, 360), 'dpmPmi': 112.5, 'dpmMonthly': amort(270000, 6.5, 360) + 112.5, 'dpmTime': T('19')}),
+ ('lean-body-mass-calculator.html', {'lbmSex': 'm', 'lbmW': 80, 'lbmWu': 'kg', 'lbmH': 180, 'lbmHu': 'cm', 'lbmBfIn': ''},
+  {'lbmBoer': 0.407 * 80 + 0.267 * 180 - 19.2, 'lbmJames': 1.10 * 80 - 128 * (80 / 180) ** 2, 'lbmHume': 0.32810 * 80 + 0.33929 * 180 - 29.5336}),
+ ('lean-body-mass-calculator.html', {'lbmSex': 'f', 'lbmW': 60, 'lbmWu': 'kg', 'lbmH': 165, 'lbmHu': 'cm', 'lbmBfIn': 25},
+  {'lbmBoer': 0.252 * 60 + 0.473 * 165 - 48.3, 'lbmHume': 0.29569 * 60 + 0.41813 * 165 - 43.2933, 'lbmBf': 45}),
+ ('conception-date-calculator.html', {'cncMode': 'lmp', 'cncDate': '2026-01-01', 'cncCycle': 28}, {'cncConc': T('15 January 2026'), 'cncDue': T('8 October 2026')}),
+ ('conception-date-calculator.html', {'cncMode': 'lmp', 'cncDate': '2026-01-01', 'cncCycle': 35}, {'cncConc': T('22 January 2026'), 'cncDue': T('15 October 2026')}),
+ ('conception-date-calculator.html', {'cncMode': 'due', 'cncDate': '2026-10-08'}, {'cncConc': T('15 January 2026'), 'cncLmp': T('1 January 2026')}),
+ ('pregnancy-week-calculator.html', {'pwkMode': 'lmp', 'pwkDate': '2026-01-01', 'pwkOn': '2026-04-01'}, {'pwkGa': T('12 wk + 6 d'), 'pwkWeek': T('13'), 'pwkTri': T('First'), 'pwkDue': T('8 October 2026')}),
+ ('pregnancy-week-calculator.html', {'pwkMode': 'conc', 'pwkDate': '2026-01-15', 'pwkOn': '2026-07-16'}, {'pwkGa': T('28 wk + 0 d'), 'pwkTri': T('Third')}),
+ ('egfr-calculator.html', {'egfScr0': 1.0, 'egfUnit': 'mgdl', 'egfAge': 60, 'egfSex': 'f'}, {'egfVal': _egfr(1.0, 60, True)}),
+ ('egfr-calculator.html', {'egfScr0': 1.2, 'egfUnit': 'mgdl', 'egfAge': 50, 'egfSex': 'm'}, {'egfVal': _egfr(1.2, 50, False), 'egfStage': T('G2')}),
+ ('egfr-calculator.html', {'egfScr0': 221, 'egfUnit': 'umol', 'egfAge': 70, 'egfSex': 'm'}, {'egfVal': _egfr(221 / 88.4, 70, False), 'egfStage': T('G4')}),
+ ('gravel-calculator.html', {'grvUnits': 'met', 'grvShape': 'rect', 'grvL': 5, 'grvW': 3, 'grvD': 5, 'grvRho': 1.6, 'grvWaste': 10, 'grvBag': 25, 'grvPrice': ''},
+  {'grvArea': 15, 'grvVol': 15 * 0.05 * 1.1, 'grvWt': 15 * 0.05 * 1.1 * 1.6, 'grvBags': math.ceil(15 * 0.05 * 1.1 * 1.6 * 1000 / 25)}),
+ ('gravel-calculator.html', {'grvUnits': 'met', 'grvShape': 'circ', 'grvL': 4, 'grvD': 10, 'grvRho': 1.5, 'grvWaste': 0, 'grvBag': 25}, {'grvArea': math.pi * 16 / 4, 'grvWt': math.pi * 4 * 0.1 * 1.5}),
+ ('mulch-soil-calculator.html', {'mlcUnits': 'met', 'mlcA': 20, 'mlcD': 7.5, 'mlcBag': 50, 'mlcExtra': 5, 'mlcPrice': ''}, {'mlcVol': 20 * 0.075 * 1.05, 'mlcYd': 20 * 0.075 * 1.05 / 0.764555, 'mlcBags': math.ceil(1575 / 50)}),
+ ('horsepower-calculator.html', {'hpwMode': 'tq', 'hpwT': 300, 'hpwTu': 'nm', 'hpwRpm': 5000}, {'hpwKw': _hp_w / 1000, 'hpwHp': _hp_w / 745.699872, 'hpwPs': _hp_w / 735.49875, 'hpwEhp': _hp_w / 746}),
+ ('horsepower-calculator.html', {'hpwMode': 'el', 'hpwV': 400, 'hpwI': 20, 'hpwPh': '3', 'hpwPf': 0.85, 'hpwEff': 90}, {'hpwKw': math.sqrt(3) * 400 * 20 * 0.85 * 0.9 / 1000}),
+ ('egypt-income-tax-calculator.html', {'egtPer': 'y', 'egtGross': 180000, 'egtSi': 0, 'egtOther': 0}, {'egtTaxable': 160000, 'egtTaxY': _egtax(160000), 'egtMarg': 20}),
+ ('egypt-income-tax-calculator.html', {'egtPer': 'y', 'egtGross': 620010, 'egtSi': 0, 'egtOther': 0}, {'egtTaxable': 600010, 'egtTaxY': _egtax(600010)}),
+ ('egypt-income-tax-calculator.html', {'egtPer': 'y', 'egtGross': 1220010, 'egtSi': 0, 'egtOther': 0}, {'egtTaxY': _egtax(1200010), 'egtMarg': 27.5}),
+ ('egypt-income-tax-calculator.html', {'egtPer': 'm', 'egtGross': 15000, 'egtSi': 0, 'egtOther': 0}, {'egtTaxable': 160000, 'egtTaxM': _egtax(160000) / 12}),
+ ('egypt-income-tax-calculator.html', {'egtPer': 'y', 'egtGross': 300005, 'egtSi': 20000, 'egtOther': 0}, {'egtTaxable': 260000, 'egtTaxY': _egtax(260000)}),   # rounded down to 10 EGP
+ ('feddan-converter.html', {'fdnU': 'm2', 'fdnV': 10000}, {'fdnFed': 10000 / 4200, 'fdnAc': 10000 / 4046.8564224, 'fdnFks': T('2 feddan'), 'fdnFt2': 10000 / 0.09290304}),
+ ('feddan-converter.html', {'fdnU': 'fks', 'fdnF': 2, 'fdnK': 6, 'fdnS': 0}, {'fdnM2': 2.25 * 4200, 'fdnHa': 2.25 * 0.42}),
+ ('square-root-calculator.html', {'sqrX': 72}, {'sqrRoot': math.sqrt(72), 'sqrSimp': T('6√2'), 'sqrCube': 72 ** (1 / 3)}),
+ ('square-root-calculator.html', {'sqrX': 48}, {'sqrSimp': T('4√3')}),
+ ('exponent-calculator.html', {'exnB': 2, 'exnE': 10}, {'exnRes': 1024}),
+ ('exponent-calculator.html', {'exnB': 2, 'exnE': 100}, {'exnExact': T(str(2 ** 100)), 'exnSci': T('× 10³⁰'), 'exnLog': 100 * math.log10(2)}),
+ ('exponent-calculator.html', {'exnB': 2, 'exnE': -3}, {'exnRes': 0.125, 'exnExact': T('1/8')}),
+ ('pythagorean-theorem-calculator.html', {'pytSolve': 'c', 'pytA': 3, 'pytB': 4}, {'pytRes': 5, 'pytArea': 6, 'pytPer': 12, 'pytAngA': T(f'{math.degrees(math.atan2(3, 4)):.2f}'), 'pytH': 2.4}),
+ ('pythagorean-theorem-calculator.html', {'pytSolve': 'a', 'pytB': 12, 'pytC': 13}, {'pytRes': 5}),
+ ('slope-calculator.html', {'sloX1': 1, 'sloY1': 2, 'sloX2': 3, 'sloY2': 8}, {'sloM': 3, 'sloAng': math.degrees(math.atan(3)), 'sloDist': math.sqrt(40), 'sloEq': T('y = 3x − 1'), 'sloMid': T('(2, 5)')}),
+ ('slope-calculator.html', {'sloX1': 0, 'sloY1': 0, 'sloX2': 3, 'sloY2': 2}, {'sloFrac': T('2/3'), 'sloGrade': 200 / 3}),
+ ('confidence-interval-calculator.html', {'cinMode': 't', 'cinMean': 50, 'cinSd': 10, 'cinN': 25, 'cinLvl': '95'}, {'cinLo': 50 - 2.063899 * 2, 'cinHi': 50 + 2.063899 * 2, 'cinSe': 2}),   # t(0.975, 24) table value
+ ('confidence-interval-calculator.html', {'cinMode': 'z', 'cinMean': 50, 'cinSd': 10, 'cinN': 25, 'cinLvl': '99'}, {'cinLo': 50 - 2.575829 * 2, 'cinHi': 50 + 2.575829 * 2}),
+ ('confidence-interval-calculator.html', {'cinMode': 't', 'cinMean': 50, 'cinSd': 10, 'cinN': 10, 'cinLvl': '95'}, {'cinCrit': T('2.2622')}),
+]
 if _next:
     V.append(('ramadan-countdown.html', {'rdAdjust': '0'}, {'rdStart': T(_next[1]), 'rdEid': T(_next[2])}))
 
