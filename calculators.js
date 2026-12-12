@@ -4826,3 +4826,105 @@ function b7All(){ Object.values(B7).forEach(f => { try { f(); } catch(e) { conso
 }));
 document.addEventListener('numera:languagechange', b7All);
 window.addEventListener('DOMContentLoaded', b7All);
+/* ===== Batch 8 (12 Dec 2026): salary → hourly, significant figures, circle — sth sgf cir ===== */
+/* --- Salary to hourly --- */
+function sthCalc(){
+  if(!$('sthAmt')) return;
+  const ids = ['sthHour', 'sthDay', 'sthWeek', 'sthBi', 'sthMonth', 'sthYear', 'sthEff'], msg = $('sthMsg');
+  const a = b4In('sthAmt'), per = $('sthPer').value, h = b4In('sthHrs'), w = b4In('sthWks'), dw = b4In('sthDays'), off = $('sthOff').value.trim() === '' ? 0 : b4In('sthOff');
+  if(!(a > 0) || !(h > 0 && h <= 168) || !(w > 0 && w <= 53) || !(dw > 0 && dw <= 7) || !(off >= 0)) return b4Fail(ids, msg, 'x');
+  const yr = a * ({year: 1, month: 12, bi: w / 2, week: w, day: w * dw}[per] || 1), hrs = h * w, worked = hrs - off * h / dw;
+  if(!(worked > 0)) return b4Fail(ids, msg, 'off');
+  b4Ok(msg);
+  setT('sthHour', money(yr / hrs)); setT('sthDay', money(yr / w / dw)); setT('sthWeek', money(yr / w)); setT('sthBi', money(yr / w * 2));
+  setT('sthMonth', money(yr / 12)); setT('sthYear', money(yr)); setT('sthEff', money(yr / worked));
+}
+/* --- Significant figures (exact decimal strings, round half away from zero) --- */
+function b8Sig(raw){
+  let s = String(raw == null ? '' : raw).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, c => '0123456789-+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(c)]);
+  s = s.replace(/[\s\u00a0\u202f']/g, '').replace(/[−–]/g, '-').replace(/[×xX·*]10\^?([+-]?\d+)$/, 'e$1');
+  if(s.includes(',') && !s.includes('.') && (s.match(/,/g) || []).length === 1) s = s.replace(',', '.'); else s = s.replace(/,/g, '');
+  const m = s.match(/^([+-]?)(\d*)(\.?)(\d*)(?:[eE]([+-]?\d{1,4}))?$/);
+  if(!m || (m[2] + m[4]) === '') return null;
+  const all = m[2] + m[4], first = all.search(/[1-9]/), k = m[4].length - parseInt(m[5] || '0', 10);
+  if(first < 0) return {zero: true, neg: false, D: 0n, k, n: 0, lsd: -k};
+  let sig = all.slice(first), amb = 0;
+  if(!m[3]){ const t = sig.match(/0*$/)[0].length; amb = t; sig = sig.slice(0, sig.length - t); }
+  const tr = sig.match(/0*$/)[0].length, nz = sig.replace(/0/g, '').length;
+  return {zero: false, neg: m[1] === '-', D: BigInt(all), k, n: sig.length, nz, tr, mid: sig.length - nz - tr, lead: first, amb, lsd: amb - k};
+}
+function b8RoundSig(p, N, md){ /* p {neg, D, k}, D > 0 → {neg, D, k} rounded to N s.f., k may be negative */
+  const len = p.D.toString().length, msd = len - 1 - p.k; let q = N - 1 - msd;
+  let r = p.k <= q ? {neg: p.neg, D: p.D * B4P10(q - p.k), k: q} : {neg: p.neg, D: b4Q(p.neg, p.D, B4P10(p.k - q), md || 'hu'), k: q};
+  if(r.D.toString().length > N){ r = {neg: r.neg, D: r.D / 10n, k: q - 1}; }
+  return r;
+}
+function b8Std(r, dec){ /* plain form that keeps significant trailing zeros */
+  let s = b4Str(r, dec); if(r.k === 0 && /0$/.test(r.D.toString())) s += dec; return s;
+}
+function b8Sci(r, dec){
+  const d = r.D.toString().replace(/^0+(?=\d)/, ''); if(r.D === 0n) return '0';
+  const e = d.length - 1 - r.k;
+  return (r.neg ? '−' : '') + d[0] + (d.length > 1 ? dec + d.slice(1) : '') + ' × 10' + B4SUP(e);
+}
+function sgfCalc(){
+  if(!$('sgfMode')) return;
+  const ids = ['sgfCount', 'sgfDec', 'sgfSci', 'sgfRes', 'sgfResSci', 'sgfRaw', 'sgfRule'], msg = $('sgfMsg'), mode = $('sgfMode').value, dec = b4Dec(), md = $('sgfRnd') && $('sgfRnd').value === 'he' ? 'he' : 'hu';
+  b7Hide('sgfOp', mode !== 'calc'); b7Hide('sgfB', mode !== 'calc'); b7Hide('sgfN', mode !== 'round'); b7Hide('sgfRaw', mode !== 'calc');
+  b7Hide('sgfRnd', mode === 'count'); b7Hide('sgfRes', mode === 'count'); b7Hide('sgfResSci', mode === 'count');
+  const A = b8Sig($('sgfA').value); if(!A) return b4Fail(ids, msg, 'x');
+  if(A.zero && mode !== 'calc') return b4Fail(ids, msg, 'zero');
+  const ruleEl = $('sgfRule'), tpl = k => (ruleEl && ruleEl.dataset[k]) || '';
+  const fill = (t, o) => t.replace(/\{(\w+)\}/g, (_, x) => o[x] != null ? o[x] : '');
+  if(!A.zero){
+    setT('sgfCount', String(A.n)); setT('sgfDec', String(Math.max(0, A.k)));
+    setT('sgfSci', b8Sci(b8RoundSig(A, A.n), dec));
+  } else { setT('sgfCount', '—'); setT('sgfDec', String(Math.max(0, A.k))); setT('sgfSci', '—'); }
+  if(mode === 'count'){
+    b4Ok(msg);
+    setT('sgfRule', fill(tpl('rc'), A) + (A.amb ? ' ' + tpl('amb') : ''));
+    return;
+  }
+  if(mode === 'round'){
+    const N = b4In('sgfN'); if(!(Number.isInteger(N) && N >= 1 && N <= 30)) return b4Fail(ids, msg, 'n');
+    b4Ok(msg); const r = b8RoundSig(A, N, md);
+    setT('sgfRes', b8Std(r, dec)); setT('sgfResSci', b8Sci(r, dec)); setT('sgfRule', fill(tpl('rr'), {n: N})); return;
+  }
+  const B = b8Sig($('sgfB').value), op = $('sgfOp').value; if(!B) return b4Fail(ids, msg, 'x');
+  const sA = A.neg ? -A.D : A.D, sB = B.neg ? -B.D : B.D; let raw, res, rule;
+  if(op === 'add' || op === 'sub'){
+    const k = Math.max(A.k, B.k), X = sA * B4P10(k - A.k) + (op === 'sub' ? -1n : 1n) * sB * B4P10(k - B.k);
+    raw = {neg: X < 0n, D: X < 0n ? -X : X, k};
+    const p = Math.max(A.lsd, B.lsd); res = b4RoundQ(raw, -p, md);
+    rule = fill(tpl('ra'), {u: p >= 0 ? (10n ** BigInt(p)).toString() : '0' + dec + '0'.repeat(-p - 1) + '1'});
+  } else {
+    if(A.zero || B.zero) return b4Fail(ids, msg, 'zero');
+    const N = Math.min(A.n, B.n), X = op === 'mul' ? sA * sB : sA * B4P10(60) / sB, k = op === 'mul' ? A.k + B.k : A.k - B.k + 60;
+    raw = {neg: X < 0n, D: X < 0n ? -X : X, k}; res = b8RoundSig(raw, N, md); rule = fill(tpl('rm'), {n: N});
+  }
+  b4Ok(msg);
+  if(raw.D === 0n){ setT('sgfRaw', '0'); setT('sgfRes', b4Str(res, dec)); setT('sgfResSci', '0'); setT('sgfRule', rule); return; }
+  const r12 = b8RoundSig(raw, 12); let rs = b4Str(r12, dec); if(r12.k > 0) rs = rs.replace(new RegExp('\\' + dec + '?0+$'), '');
+  setT('sgfRaw', rs);
+  if(res.D === 0n){ setT('sgfRes', b4Str(res, dec)); setT('sgfResSci', '0'); }
+  else { const n2 = res.D.toString().length; const rr = b8RoundSig(res, n2); setT('sgfRes', b8Std(res, dec)); setT('sgfResSci', b8Sci(rr, dec)); }
+  setT('sgfRule', rule);
+}
+/* --- Circle: any of radius, diameter, circumference, area --- */
+function cirCalc(){
+  if(!$('cirKnown')) return;
+  const ids = ['cirR', 'cirD', 'cirC', 'cirA'], msg = $('cirMsg'), kn = $('cirKnown').value, v = b4In('cirVal'), u = $('cirUnit').value;
+  if(!(v > 0 && isFinite(v))) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const r = kn === 'd' ? v / 2 : kn === 'c' ? v / (2 * Math.PI) : kn === 'a' ? Math.sqrt(v / Math.PI) : v;
+  const f = x => b4G(x);
+  setT('cirR', f(r) + ' ' + u); setT('cirD', f(2 * r) + ' ' + u); setT('cirC', f(2 * Math.PI * r) + ' ' + u); setT('cirA', f(Math.PI * r * r) + ' ' + u + '²');
+}
+const B8 = {sth: sthCalc, sgf: sgfCalc, cir: cirCalc};
+function b8All(){ Object.values(B8).forEach(f => { try { f(); } catch(e) { console.error(e); } }); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const m = /^(sth|sgf|cir)[A-Z0-9]/.exec((e.target && e.target.id) || '');
+  if(m) B8[m[1]]();
+}));
+document.addEventListener('numera:languagechange', b8All);
+window.addEventListener('DOMContentLoaded', b8All);

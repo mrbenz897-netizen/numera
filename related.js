@@ -36,6 +36,9 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'circle-calculator.html': ['surface-area-calculator.html#sfa', 'construction-calculators.html#area', 'math-calculators.html#pyth', 'scientific-calculator.html#scientific'],
+    'significant-figures-calculator.html': ['rounding-calculator.html#rnd', 'scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce', 'scientific-calculator.html#scientific'],
+    'salary-to-hourly-calculator.html': ['hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'net-salary-calculator.html#np', 'salary-increase-calculator.html#sri', 'labor-calculators.html#contractor'],
     'interest-rate-calculator.html': ['finance-calculators.html#apr', 'loan-calculator.html#loan', 'car-loan-calculator.html#al', 'finance-calculators.html#lp', 'compound-interest-calculator.html#ci'],
     'salary-increase-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'percentage-calculator.html#pct', 'finance-calculators.html#if'],
     'military-time-converter.html': ['time-calculator.html#dur', 'time-zone-converter.html#tz', 'everyday-calculators.html#tc', 'everyday-calculators.html#tcard'],
@@ -54,7 +57,7 @@
     'resistor-color-code-calculator.html': ['tech-calculators.html#ohm', 'voltage-drop-calculator.html#vdr', 'scientific-notation-calculator.html#xpn', 'number-base-converter.html#nb'],
     'heat-index-calculator.html': ['calorie-calculator.html#calories', 'ac-btu-calculator.html#btu', 'tech-calculators.html#dew', 'sleep-calculator.html#sleep'],
     'p-value-calculator.html': ['statistics-calculators.html#z', 'statistics-calculators.html#ci', 'statistics-calculators.html#ss', 'statistics-calculators.html#stStd', 'article-standard-deviation-guide.html'],
-    'surface-area-calculator.html': ['math-calculators.html#sp', 'construction-calculators.html#volume', 'construction-calculators.html#paint', 'land-area-calculator.html#land-coords'],
+    'surface-area-calculator.html': ['math-calculators.html#sp', 'construction-calculators.html#volume', 'construction-calculators.html#paint', 'land-area-calculator.html#land-coords', 'circle-calculator.html#cir'],
     'number-sequence-calculator.html': ['compound-interest-calculator.html#ci', 'scientific-calculator.html#scientific', 'math-calculators.html#mean', 'log-calculator.html#lg'],
     'long-division-calculator.html': ['prime-factorization-calculator.html#pf', 'rounding-calculator.html#rnd', 'math-calculators.html#mf', 'percentage-calculator.html#pct'],
     'binary-hex-calculator.html': ['number-base-converter.html#nb', 'base64-encoder-decoder.html#b64', 'ip-subnet-calculator.html#ip', 'scientific-calculator.html#scientific'],
@@ -66,8 +69,8 @@
     'pregnancy-weight-gain-calculator.html': ['due-date-calculator.html#hd', 'ovulation-calculator.html#ov', 'bmi-calculator.html#bmi', 'calorie-calculator.html#calories'],
     'protein-calculator.html': ['macro-calculator.html#ms', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'health-calculators.html#hw'],
     'dice-roller.html': ['random-number-generator.html#rng', 'statistics-calculators.html#stMean', 'percentage-calculator.html#pct', 'password-generator.html#pw'],
-    'scientific-notation-calculator.html': ['rounding-calculator.html#rnd', 'log-calculator.html#lg', 'scientific-calculator.html#scientific', 'number-base-converter.html#nb'],
-    'rounding-calculator.html': ['scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce', 'percentage-calculator.html#pct', 'scientific-calculator.html#scientific', 'long-division-calculator.html#ldv'],
+    'scientific-notation-calculator.html': ['rounding-calculator.html#rnd', 'log-calculator.html#lg', 'scientific-calculator.html#scientific', 'number-base-converter.html#nb', 'significant-figures-calculator.html#sgf'],
+    'rounding-calculator.html': ['scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce', 'percentage-calculator.html#pct', 'scientific-calculator.html#scientific', 'long-division-calculator.html#ldv', 'significant-figures-calculator.html#sgf'],
     'half-life-calculator.html': ['log-calculator.html#lg', 'scientific-notation-calculator.html#xpn', 'scientific-calculator.html#scientific', 'compound-interest-calculator.html#ci'],
     'percent-error-calculator.html': ['percentage-calculator.html#pct', 'rounding-calculator.html#rnd', 'statistics-calculators.html#stMean', 'scientific-notation-calculator.html#xpn'],
     'energy-calculators.html': ['ac-btu-calculator.html#btu', 'voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc'],
@@ -89,7 +92,7 @@
     'random-number-generator.html': ['math-calculators.html#prob', 'math-calculators.html#perm', 'percentage-calculator.html#pct', 'statistics-calculators.html#stMean', 'dice-roller.html#dice'],
     'land-area-calculator.html': ['surveying-calculator.html#sv-inverse', 'rebar-weight-calculator.html#rebar', 'concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#area', 'construction-calculators.html#cc', 'converters.html#conv'],
     'rebar-weight-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'construction-calculators.html#cc', 'land-area-calculator.html#land-coords', 'construction-calculators.html#volume', 'construction-calculators.html#area'],
-    'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar', 'surveying-calculator.html#sv-inverse', 'cut-fill-calculator.html#cut-fill', 'water-tank-calculator.html#wtk'],
+    'construction-calculators.html': ['concrete-mix-calculator.html#concrete-mix', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster', 'land-area-calculator.html#land-coords', 'rebar-weight-calculator.html#rebar', 'surveying-calculator.html#sv-inverse', 'cut-fill-calculator.html#cut-fill', 'water-tank-calculator.html#wtk', 'circle-calculator.html#cir'],
     'surveying-calculator.html': ['land-area-calculator.html#land-coords', 'cut-fill-calculator.html#cut-fill', 'math-calculators.html#pyth', 'construction-calculators.html#area'],
     'cut-fill-calculator.html': ['surveying-calculator.html#sv-inverse', 'land-area-calculator.html#land-coords', 'concrete-mix-calculator.html#concrete-mix', 'construction-calculators.html#volume'],
     'brick-calculator.html': ['concrete-mix-calculator.html#concrete-mix', 'plaster-tile-calculator.html#plaster', 'rebar-weight-calculator.html#rebar', 'construction-calculators.html#area'],
@@ -138,8 +141,8 @@
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html'],
     'currency-converter.html': ['vat-calculator.html#vat', 'discount-calculator.html#dc', 'loan-calculator.html#loan', 'converters.html#conv'],
     'net-salary-calculator.html': ['end-of-service-calculator.html#eos', 'overtime-calculator.html#overtime', 'hourly-to-salary-calculator.html#hourly', 'labor-calculators.html#contractor', 'article-pay-time-clock-guide.html', 'salary-increase-calculator.html#sri'],
-    'overtime-calculator.html': ['hourly-to-salary-calculator.html#hourly', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
-    'hourly-to-salary-calculator.html': ['overtime-calculator.html#overtime', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html'],
+    'overtime-calculator.html': ['hourly-to-salary-calculator.html#hourly', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html', 'salary-to-hourly-calculator.html#sth'],
+    'hourly-to-salary-calculator.html': ['overtime-calculator.html#overtime', 'net-salary-calculator.html#np', 'labor-calculators.html#contractor', 'end-of-service-calculator.html#eos', 'article-pay-time-clock-guide.html', 'salary-to-hourly-calculator.html#sth'],
     'days-between-dates-calculator.html': ['date-calculators.html#add', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan', 'article-date-age-calculation-guide.html', 'day-counter.html#dcn']
   };
   const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };

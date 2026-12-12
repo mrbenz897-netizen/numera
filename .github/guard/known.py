@@ -291,6 +291,15 @@ V = [
  ('salary-increase-calculator.html', {'sriCur': 8000, 'sriPer': 'month', 'sriType': 'pct', 'sriVal': 10, 'sriInfl': 3, 'sriYears': 5}, {'sriNew': 8800, 'sriYearInc': 9600, 'sriReal': A(6.80, 0.005), 'sriProj': A(12884.08, 0.01)}),
  ('interest-rate-calculator.html', {'ircMode': 'pay', 'ircP': 100000, 'ircN': 60, 'ircPay': 2000, 'ircFee': 0}, {'ircApr': A(7.420, 0.001), 'ircEar': A(7.678, 0.001)}),   # Reg Z App J
  ('interest-rate-calculator.html', {'ircMode': 'flat', 'ircP': 100000, 'ircN': 60, 'ircFlat': 5, 'ircFee': 1000}, {'ircApr': A(9.154, 0.001), 'ircAprFee': A(9.586, 0.001), 'ircPayOut': 2083.33}),
+ ('salary-to-hourly-calculator.html', {'sthAmt': 60000, 'sthPer': 'year', 'sthHrs': 40, 'sthWks': 52, 'sthDays': 5, 'sthOff': 15}, {'sthHour': 28.85, 'sthWeek': 1153.85, 'sthMonth': 5000, 'sthEff': 30.61}),   # OPM: annual ÷ hours
+ ('salary-to-hourly-calculator.html', {'sthAmt': 8000, 'sthPer': 'month', 'sthHrs': 48, 'sthWks': 52, 'sthDays': 6, 'sthOff': 0}, {'sthHour': 38.46, 'sthYear': 96000}),
+ ('significant-figures-calculator.html', {'sgfMode': 'count', 'sgfA': '0.00832407'}, {'sgfCount': T('6')}),   # OpenStax Chem 2e 1.5
+ ('significant-figures-calculator.html', {'sgfMode': 'count', 'sgfA': '70.607'}, {'sgfCount': T('5')}),
+ ('significant-figures-calculator.html', {'sgfMode': 'round', 'sgfA': '0.90275', 'sgfN': 4, 'sgfRnd': 'he'}, {'sgfRes': T('0.9028')}),   # OpenStax ex. 1.3(d)
+ ('significant-figures-calculator.html', {'sgfMode': 'round', 'sgfA': '0.051065', 'sgfN': 4, 'sgfRnd': 'he'}, {'sgfRes': T('0.05106')}),   # OpenStax ex. 1.3(c)
+ ('significant-figures-calculator.html', {'sgfMode': 'calc', 'sgfOp': 'mul', 'sgfA': '4.56', 'sgfB': '1.4', 'sgfRnd': 'hu'}, {'sgfRes': T('6.4')}),
+ ('circle-calculator.html', {'cirKnown': 'a', 'cirVal': 100, 'cirUnit': 'cm'}, {'cirR': A(5.6419, 0.0001), 'cirD': A(11.2838, 0.0001), 'cirC': A(35.4491, 0.0001)}),
+ ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),
