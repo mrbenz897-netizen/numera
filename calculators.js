@@ -5316,3 +5316,67 @@ document.addEventListener('input', e => { if(e.target && /^bn[A-Z]/.test(e.targe
 document.addEventListener('change', e => { if(e.target && /^bn[A-Z]/.test(e.target.id || '')) bnCalc(); });
 document.addEventListener('numera:languagechange', bnCalc);
 document.addEventListener('DOMContentLoaded', bnCalc);
+
+/* ===== Batch 14 (12 Dec 2026): descriptive statistics (all-in-one) — OpenStax Intro Stats 2e §2.3/§2.7, NIST e-Handbook 1.3.5.11 ===== */
+function dsParse(raw, commaDec){
+  let s = String(raw == null ? '' : raw).replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x6F0))
+    .replace(/٫/g, commaDec ? ',' : '.').replace(/[−–]/g, '-').trim();
+  if(!s) return [];
+  let tok = commaDec ? s.split(/[\s;،]+/) : s.split(/[\s,;،]+/);
+  if(commaDec) tok = tok.flatMap(t => (t.match(/,/g) || []).length > 1 ? t.split(',') : [t]);
+  const out = [];
+  for(let t of tok){ if(!t) continue; if(commaDec) t = t.replace(',', '.'); if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return null; const v = Number(t); if(!isFinite(v)) return null; out.push(v); }
+  return out;
+}
+function dsMedian(a, lo, hi){ const n = hi - lo; if(n <= 0) return NaN; const m = lo + (n >> 1); return n % 2 ? a[m] : (a[m - 1] + a[m]) / 2; }
+function dsInterp(a, h){ const n = a.length; if(h <= 0) return a[0]; if(h >= n - 1) return a[n - 1]; const f = Math.floor(h); return a[f] + (h - f) * (a[f + 1] - a[f]); }
+function dsQuart(a, m){ // a sorted; returns [Q1, Q3]
+  const n = a.length; if(n === 1) return [a[0], a[0]];
+  if(m === 'i') return [dsInterp(a, 0.25 * (n - 1)), dsInterp(a, 0.75 * (n - 1))];
+  if(m === 'e') return [dsInterp(a, 0.25 * (n + 1) - 1), dsInterp(a, 0.75 * (n + 1) - 1)];
+  const h = n >> 1; return [dsMedian(a, 0, h), dsMedian(a, n - h, n)];   // Tukey / TI-84: halves exclude the median when n is odd
+}
+function dsStats(x, qm){
+  const n = x.length, a = [...x].sort((p, q) => p - q);
+  let sum = 0; for(const v of x) sum += v; const mean = sum / n;
+  let m2 = 0, m3 = 0, m4 = 0; for(const v of x){ const d = v - mean, d2 = d * d; m2 += d2; m3 += d2 * d; m4 += d2 * d2; }
+  const freq = new Map(); for(const v of a) freq.set(v, (freq.get(v) || 0) + 1);
+  let top = 0; freq.forEach(c => { if(c > top) top = c; });
+  const modes = top > 1 ? [...freq].filter(([, c]) => c === top).map(([v]) => v) : [];
+  const [q1, q3] = dsQuart(a, qm), iqr = q3 - q1, lf = q1 - 1.5 * iqr, uf = q3 + 1.5 * iqr;
+  const pos = a[0] > 0; let lg = 0, inv = 0; if(pos) for(const v of a){ lg += Math.log(v); inv += 1 / v; }
+  const varS = n > 1 ? m2 / (n - 1) : NaN, sdS = Math.sqrt(varS), varP = m2 / n, mp2 = m2 / n;
+  return {n, sum, mean, med: dsMedian(a, 0, n), modes, top, min: a[0], max: a[n - 1], range: a[n - 1] - a[0], q1, q3, iqr, lf, uf,
+    out: a.filter(v => v < lf || v > uf), varS, sdS, varP, sdP: Math.sqrt(varP), se: sdS / Math.sqrt(n), cv: mean !== 0 && n > 1 ? sdS / Math.abs(mean) * 100 : NaN,
+    gm: pos ? Math.exp(lg / n) : NaN, hm: pos ? n / inv : NaN,
+    skew: n > 2 && mp2 > 0 ? Math.sqrt(n * (n - 1)) / (n - 2) * (m3 / n) / Math.pow(mp2, 1.5) : NaN,   // adjusted Fisher–Pearson G1 (NIST)
+    kurt: n > 1 && mp2 > 0 ? (m4 / n) / (mp2 * mp2) - 3 : NaN,                                        // excess kurtosis m4/m2² − 3 (NIST)
+    ss: m2, sorted: a};
+}
+function dstCalc(){
+  const box = $('dst'); if(!box) return;
+  const lang = pageLangCode(), commaDec = ['de', 'fr', 'es', 'pt', 'ru'].includes(lang);
+  const ids = ['dstN', 'dstSum', 'dstMean', 'dstMed', 'dstMode', 'dstMin', 'dstMax', 'dstRange', 'dstQ1', 'dstQ3', 'dstIqr', 'dstFence', 'dstOut', 'dstVarS', 'dstSdS', 'dstVarP', 'dstSdP', 'dstSe', 'dstCv', 'dstGm', 'dstHm', 'dstSkew', 'dstKurt', 'dstSs', 'dstSorted'];
+  const msg = $('dstMsg'), fail = k => b4Fail(ids, msg, k);
+  const dec = Number(String($('dstDec').value).trim()); if(!Number.isInteger(dec) || dec < 0 || dec > 10) return fail('d');
+  const x = dsParse($('dstData').value, commaDec); if(x === null) return fail('x'); if(!x.length) return fail('e'); if(x.length > 100000) return fail('m');
+  const r = dsStats(x, $('dstQm').value); b4Ok(msg);
+  const f = v => isFinite(v) ? nwNum(Math.abs(v) < 1e-12 * Math.max(1, Math.abs(r.mean)) ? 0 : v, dec).replace(/[\u200e\u200f]/g, '').replace(/^-/, '−') : '—';
+  const sep = commaDec ? '; ' : (lang === 'ar' ? '، ' : (lang === 'zh' ? '、' : ', '));
+  const list = arr => arr.map(f).join(sep);
+  const da = (id, k) => { const e = $(id); return (e && e.dataset[k]) || '—'; };
+  setT('dstN', String(r.n)); setT('dstSum', f(r.sum)); setT('dstMean', f(r.mean)); setT('dstMed', f(r.med));
+  setT('dstMode', r.modes.length ? (r.modes.length > 20 ? da('dstMode', 'many') : list(r.modes) + ' (×' + r.top + ')') : da('dstMode', 'none'));
+  setT('dstMin', f(r.min)); setT('dstMax', f(r.max)); setT('dstRange', f(r.range)); setT('dstQ1', f(r.q1)); setT('dstQ3', f(r.q3)); setT('dstIqr', f(r.iqr));
+  setT('dstFence', f(r.lf) + ' … ' + f(r.uf));
+  setT('dstOut', r.out.length ? (r.out.length > 200 ? r.out.length + ' ×' : list(r.out)) : da('dstOut', 'none'));
+  setT('dstVarS', f(r.varS)); setT('dstSdS', f(r.sdS)); setT('dstVarP', f(r.varP)); setT('dstSdP', f(r.sdP)); setT('dstSe', f(r.se));
+  setT('dstCv', isFinite(r.cv) ? f(r.cv) + ' %' : '—');
+  setT('dstGm', isFinite(r.gm) ? f(r.gm) : da('dstGm', 'pos')); setT('dstHm', isFinite(r.hm) ? f(r.hm) : da('dstHm', 'pos'));
+  setT('dstSkew', f(r.skew)); setT('dstKurt', f(r.kurt)); setT('dstSs', f(r.ss));
+  setT('dstSorted', r.n > 1000 ? da('dstSorted', 'many') : list(r.sorted));
+}
+document.addEventListener('input', e => { if(e.target && /^dst[A-Z]/.test(e.target.id || '')) dstCalc(); });
+document.addEventListener('change', e => { if(e.target && /^dst[A-Z]/.test(e.target.id || '')) dstCalc(); });
+document.addEventListener('numera:languagechange', dstCalc);
+document.addEventListener('DOMContentLoaded', dstCalc);

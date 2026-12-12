@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'descriptive-statistics-calculator.html': ['statistics-calculators.html#stStd', 'statistics-calculators.html#z', 'p-value-calculator.html#pvl', 'statistics-calculators.html#ci'],
     'big-number-calculator.html': ['scientific-notation-calculator.html#xpn', 'prime-factorization-calculator.html#pf', 'scientific-calculator.html#scientific', 'math-calculators.html#gcl'],
     'matrix-calculator.html': ['linear-equation-solver.html#les', 'decimal-to-fraction-converter.html#dtf', 'math-calculators.html#mat', 'scientific-calculator.html#scientific'],
     'inheritance-calculator.html': ['zakat-calculator.html#zakat', 'gold-calculator.html#value', 'percentage-calculator.html#pct', 'hijri-date-converter.html#toHijri'],
@@ -70,7 +71,7 @@
     'voltage-drop-calculator.html': ['tech-calculators.html#ohm', 'resistor-color-code-calculator.html#rcc', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'amps-watts-converter.html#awc'],
     'resistor-color-code-calculator.html': ['tech-calculators.html#ohm', 'voltage-drop-calculator.html#vdr', 'scientific-notation-calculator.html#xpn', 'number-base-converter.html#nb'],
     'heat-index-calculator.html': ['calorie-calculator.html#calories', 'ac-btu-calculator.html#btu', 'tech-calculators.html#dew', 'sleep-calculator.html#sleep'],
-    'p-value-calculator.html': ['statistics-calculators.html#z', 'statistics-calculators.html#ci', 'statistics-calculators.html#ss', 'statistics-calculators.html#stStd', 'article-standard-deviation-guide.html'],
+    'p-value-calculator.html': ['statistics-calculators.html#z', 'statistics-calculators.html#ci', 'statistics-calculators.html#ss', 'statistics-calculators.html#stStd', 'article-standard-deviation-guide.html', 'descriptive-statistics-calculator.html#dst'],
     'surface-area-calculator.html': ['math-calculators.html#sp', 'construction-calculators.html#volume', 'construction-calculators.html#paint', 'land-area-calculator.html#land-coords', 'circle-calculator.html#cir'],
     'number-sequence-calculator.html': ['compound-interest-calculator.html#ci', 'scientific-calculator.html#scientific', 'math-calculators.html#mean', 'log-calculator.html#lg'],
     'long-division-calculator.html': ['prime-factorization-calculator.html#pf', 'rounding-calculator.html#rnd', 'math-calculators.html#mf', 'percentage-calculator.html#pct'],
@@ -129,7 +130,7 @@
     'article-percentage-discount-guide.html': ['discount-calculator.html#dc', 'percentage-calculator.html#pct'],
     'article-date-age-calculation-guide.html': ['days-between-dates-calculator.html#diff', 'age-calculator.html#age'],
     'math-calculators.html': ['log-calculator.html#lg', 'roman-numeral-converter.html#rom', 'prime-factorization-calculator.html#pf', 'percentage-calculator.html#pct', 'random-number-generator.html#rng', 'scientific-calculator.html#scientific', 'percent-error-calculator.html#pce', 'rounding-calculator.html#rnd', 'scientific-notation-calculator.html#xpn', 'half-life-calculator.html#hlf', 'dice-roller.html#dice', 'surface-area-calculator.html#sfa', 'number-sequence-calculator.html#seq', 'long-division-calculator.html#ldv', 'linear-equation-solver.html#les', 'decimal-to-fraction-converter.html#dtf', 'matrix-calculator.html#mtx', 'big-number-calculator.html#bn'],
-    'statistics-calculators.html': ['scientific-calculator.html#scientific', 'p-value-calculator.html#pvl'],
+    'statistics-calculators.html': ['scientific-calculator.html#scientific', 'p-value-calculator.html#pvl', 'descriptive-statistics-calculator.html#dst'],
     'date-calculators.html': ['time-zone-converter.html#tz', 'time-calculator.html#dur', 'week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge', 'day-counter.html#dcn', 'day-of-the-week-calculator.html#dow', 'military-time-converter.html#mtc'],
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],

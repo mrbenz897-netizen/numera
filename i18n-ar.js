@@ -2254,6 +2254,7 @@ kmphPageTitle:"تحويل كيلومتر في الساعة إلى ميل في ا
 inhPageTitle:"حاسبة المواريث الشرعية",
 mtxPageTitle:"حاسبة المصفوفات",
 bnPageTitle:"حاسبة الأعداد الكبيرة",
+dstPageTitle:"حاسبة الإحصاء الوصفي",
 wpPageTitle:"حاسبة النسبة الموزونة",
 hTools1:"أداة واحدة",
 hTools2:"أداتان",

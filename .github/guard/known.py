@@ -325,6 +325,8 @@ V = [
  ('matrix-calculator.html', {'mtxOp': 'rref', 'mtxAr': '3', 'mtxAc': '3', 'mtxA11': 1, 'mtxA12': 2, 'mtxA13': 3, 'mtxA21': 4, 'mtxA22': 5, 'mtxA23': 6, 'mtxA31': 7, 'mtxA32': 8, 'mtxA33': 9}, {'mtxDet': 0, 'mtxRank': 2, 'mtxDim': T('3 × 3')}),
  ('big-number-calculator.html', {'bnOp': 'pow', 'bnX': '2', 'bnY': '100'}, {'bnOut': T('1267650600228229401496703205376'), 'bnIntD': 31}),
  ('big-number-calculator.html', {'bnOp': 'div', 'bnX': '22', 'bnY': '7', 'bnP': 10}, {'bnOut': T('3.142857143'), 'bnFracD': 9}),
+ ('descriptive-statistics-calculator.html', {'dstData': '2 4 4 4 5 5 7 9'}, {'dstSdP': 2, 'dstMean': 5, 'dstMode': T('4 (×3)')}),
+ ('descriptive-statistics-calculator.html', {'dstData': '389950; 230500; 158000; 479000; 639000; 114950; 5500000; 387000; 659000; 529000; 575000; 488800; 1095000', 'dstDec': 0}, {'dstQ1': T('308,750'), 'dstQ3': T('649,000'), 'dstOut': T('5,500,000')}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),
