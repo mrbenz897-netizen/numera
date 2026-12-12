@@ -4616,3 +4616,213 @@ function b6All(){ Object.values(B6).forEach(f => { try { f(); } catch(e) { conso
 }));
 document.addEventListener('numera:languagechange', b6All);
 window.addEventListener('DOMContentLoaded', b6All);
+/* ===== Batch 7 (12 Dec 2026): 7 new tools — wtk awc les dtf mtc sri irc ===== */
+const b7Hide = (id, h) => { const e = $(id); const f = e && (e.closest('.field') || e.closest('.rrow')); if(f) f.hidden = !!h; };
+const b7Pct = (x, d) => (x < 0 ? '−' : '') + b4Fix(Math.abs(x), d == null ? 2 : d) + ' %';
+/* --- Water tank capacity --- */
+function b7Seg(r, h){ if(h <= 0) return 0; if(h >= 2 * r) return Math.PI * r * r; return r * r * Math.acos((r - h) / r) - (r - h) * Math.sqrt(2 * r * h - h * h); }
+function wtkCalc(){
+  if(!$('wtkShape')) return;
+  const ids = ['wtkCap', 'wtkM3', 'wtkUs', 'wtkUk', 'wtkNow', 'wtkPct', 'wtkDays'], msg = $('wtkMsg'), s = $('wtkShape').value;
+  const f = {cm: 0.1, m: 10, in: 0.254, ft: 3.048}[$('wtkUnit').value] || 0.1;   /* to decimetres: 1 dm³ = 1 L */
+  b7Hide('wtkL', s === 'vcyl'); b7Hide('wtkW', s !== 'rect'); b7Hide('wtkD', s === 'rect'); b7Hide('wtkH', s === 'hcyl');
+  const L = b4In('wtkL') * f, W = b4In('wtkW') * f, D = b4In('wtkD') * f, H = b4In('wtkH') * f, lvRaw = $('wtkFill').value.trim(), use = b4In('wtkUse');
+  const need = s === 'rect' ? [L, W, H] : s === 'vcyl' ? [D, H] : [D, L];
+  if(!need.every(v => v > 0 && isFinite(v))) return b4Fail(ids, msg, 'x');
+  const top = s === 'hcyl' ? D : H, lv = lvRaw === '' ? top : b4In('wtkFill') * f;
+  if(!(lv >= 0)) return b4Fail(ids, msg, 'x');
+  if(lv > top * (1 + 1e-9)) return b4Fail(ids, msg, 'lvl');
+  b4Ok(msg);
+  const r = D / 2, cap = s === 'rect' ? L * W * H : s === 'vcyl' ? Math.PI * r * r * H : Math.PI * r * r * L;
+  const now = s === 'rect' ? L * W * lv : s === 'vcyl' ? Math.PI * r * r * lv : b7Seg(r, lv) * L;
+  setT('wtkCap', b4Fix(cap, 1) + ' L'); setT('wtkM3', b4Fix(cap / 1000, 3) + ' m³'); setT('wtkUs', b4Fix(cap / 3.785411784, 1) + ' gal');
+  setT('wtkUk', b4Fix(cap / 4.54609, 1) + ' gal'); setT('wtkNow', b4Fix(now, 1) + ' L'); setT('wtkPct', b4Fix(now / cap * 100, 1) + ' %');
+  setT('wtkDays', use > 0 ? b4Fix(now / use, 1) : '—');
+}
+/* --- Amps ↔ watts ↔ kVA --- */
+function awcCalc(){
+  if(!$('awcSys')) return;
+  const ids = ['awcA', 'awcW', 'awcKw', 'awcKva', 'awcHp', 'awcCv', 'awcFormula'], msg = $('awcMsg'), sys = $('awcSys').value, from = $('awcFrom').value;
+  b7Hide('awcPf', sys === 'dc');
+  const v = b4In('awcVal'), V = b4In('awcV'), pf = sys === 'dc' ? 1 : b4In('awcPf');
+  if(!(v > 0) || !(V > 0) || !(pf > 0 && pf <= 1)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const k = sys === 'ac3' ? Math.sqrt(3) : 1;
+  let I;
+  if(from === 'a') I = v; else if(from === 'kva') I = v * 1000 / (k * V);
+  else { const P = from === 'w' ? v : from === 'kw' ? v * 1000 : from === 'hp' ? v * 745.6999 : v * 735.4988; I = P / (k * V * pf); }
+  const S = k * V * I, P = S * pf;
+  setT('awcA', b4Fix(I, 2) + ' A'); setT('awcW', b4Fix(P, 0) + ' W'); setT('awcKw', b4Fix(P / 1000, 3) + ' kW'); setT('awcKva', b4Fix(S / 1000, 3) + ' kVA');
+  setT('awcHp', b4Fix(P / 745.6999, 2) + ' hp'); setT('awcCv', b4Fix(P / 735.4988, 2));
+  setT('awcFormula', sys === 'dc' ? 'P = V × I' : sys === 'ac1' ? 'P = V × I × PF · S = V × I' : 'P = √3 × V(L-L) × I × PF · S = √3 × V × I');
+}
+/* --- Exact rationals (BigInt) for the equation solver and decimal → fraction --- */
+const b7Abs = a => a < 0n ? -a : a;
+function b7Gcd(a, b){ a = b7Abs(a); b = b7Abs(b); while(b){ [a, b] = [b, a % b]; } return a; }
+function b7Q(n, d){ if(d === 0n) throw new Error('div0'); if(d < 0n){ n = -n; d = -d; } const g = b7Gcd(n, d) || 1n; return [n / g, d / g]; }
+const b7Add = (a, b) => b7Q(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+const b7Sub = (a, b) => b7Q(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+const b7Mul = (a, b) => b7Q(a[0] * b[0], a[1] * b[1]);
+const b7Div = (a, b) => b7Q(a[0] * b[1], a[1] * b[0]);
+function b7Dec(s){ const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(s); if(!m || !(m[2] + (m[3] || '')).length) return null;
+  const fr = m[3] || ''; return b7Q(BigInt((m[1] === '-' ? '-' : '') + ((m[2] || '0') + fr)), 10n ** BigInt(fr.length)); }
+function b7Parse(raw){
+  const s = String(raw).trim().replace(/\s+/g, '').replace(/[\u2212\u2013]/g, '-').replace(/,/g, '.');
+  if(!s || s.length > 40) return null;
+  const p = s.split('/'); if(p.length > 2) return null;
+  const a = b7Dec(p[0]); if(!a) return null; if(p.length === 1) return a;
+  const b = b7Dec(p[1]); if(!b || b[0] === 0n) return null; return b7Div(a, b);
+}
+const b7Num = q => Number(q[0]) / Number(q[1]);
+function b7Show(q){ const t = (q[0] < 0n ? '−' : '') + b7Abs(q[0]).toString(); return q[1] === 1n ? t : t + '/' + q[1].toString() + ' ≈ ' + b4G(b7Num(q)); }
+/* --- System of linear equations (2×2, 3×3): exact Gaussian elimination + Cramer determinants --- */
+function b7Det(M){ const n = M.length; if(n === 2) return b7Sub(b7Mul(M[0][0], M[1][1]), b7Mul(M[0][1], M[1][0]));
+  let d = [0n, 1n]; for(let j = 0; j < 3; j++){ const minor = [1, 2].map(i => [0, 1, 2].filter(c => c !== j).map(c => M[i][c])); const t = b7Mul(M[0][j], b7Det(minor)); d = j % 2 ? b7Sub(d, t) : b7Add(d, t); } return d; }
+function lesCalc(){
+  if(!$('lesN')) return;
+  const n = +$('lesN').value, V = ['x', 'y', 'z'];
+  const ids = ['lesX', 'lesY', 'lesZ', 'lesType', 'lesDet', 'lesDets', 'lesSys'], msg = $('lesMsg');
+  for(let i = 1; i <= 3; i++){ for(let j = 1; j <= 3; j++) b7Hide('lesA' + i + j, i > n || j > n); b7Hide('lesB' + i, i > n); }
+  b7Hide('lesZ', n < 3);
+  const A = [], B = [];
+  for(let i = 1; i <= n; i++){ const row = []; for(let j = 1; j <= n; j++){ const q = b7Parse($('lesA' + i + j).value); if(!q) return b4Fail(ids, msg, 'x'); row.push(q); }
+    const b = b7Parse($('lesB' + i).value); if(!b) return b4Fail(ids, msg, 'x'); A.push(row); B.push(b); }
+  b4Ok(msg);
+  const term = (q, v, first) => { if(q[0] === 0n) return ''; const neg = q[0] < 0n, a = [b7Abs(q[0]), q[1]], one = a[0] === a[1];
+    const c = one ? '' : (a[1] === 1n ? a[0].toString() : '(' + a[0] + '/' + a[1] + ')');
+    return (first ? (neg ? '−' : '') : (neg ? ' − ' : ' + ')) + c + v; };
+  setT('lesSys', A.map((row, i) => { let s = ''; row.forEach((q, j) => { const t = term(q, V[j], s === ''); s += t; }); return (s || '0') + ' = ' + b7Show(B[i]).split(' ≈ ')[0]; }).join('\n'));
+  /* elimination on [A|B] */
+  const M = A.map((r, i) => r.concat([B[i]])); let rank = 0; const piv = [];
+  for(let c = 0; c < n && rank < n; c++){
+    let p = -1; for(let r = rank; r < n; r++) if(M[r][c][0] !== 0n){ p = r; break; }
+    if(p < 0) continue; [M[rank], M[p]] = [M[p], M[rank]];
+    const pv = M[rank][c]; M[rank] = M[rank].map(x => b7Div(x, pv));
+    for(let r = 0; r < n; r++) if(r !== rank && M[r][c][0] !== 0n){ const f = M[r][c]; M[r] = M[r].map((x, k) => b7Sub(x, b7Mul(f, M[rank][k]))); }
+    piv.push(c); rank++;
+  }
+  const incons = M.some(r => r.slice(0, n).every(x => x[0] === 0n) && r[n][0] !== 0n);
+  const D = b7Det(A); setT('lesDet', b7Show(D));
+  ['lesX', 'lesY', 'lesZ'].forEach(id => setT(id, '—'));
+  if(incons){ setT('lesType', b6D('lesType', 'n')); setT('lesDets', '—'); return; }
+  if(rank < n){ setT('lesType', b6D('lesType', 'i')); setT('lesDets', '—'); return; }
+  setT('lesType', b6D('lesType', 'u'));
+  const sol = new Array(n); piv.forEach((c, r) => { sol[c] = M[r][n]; });
+  sol.forEach((q, j) => setT(['lesX', 'lesY', 'lesZ'][j], b7Show(q)));
+  setT('lesDets', V.slice(0, n).map((v, j) => 'D' + v + ' = ' + b7Show(b7Det(A.map((r, i) => r.map((x, k) => k === j ? B[i] : x)))).split(' ≈ ')[0]).join(' · '));
+}
+/* --- Decimal → fraction (terminating or repeating), best approximation with a denominator limit --- */
+function dtfParse(raw){
+  const s = String(raw).trim().replace(/\s+/g, '').replace(/[\u2212\u2013]/g, '-').replace(/,/g, '.');
+  const m = /^([+-]?)(\d*)(?:\.(\d*)(?:\((\d+)\))?)?$/.exec(s);
+  if(!m || s.length > 60 || !((m[2] || '') + (m[3] || '') + (m[4] || '')).length) return null;
+  const neg = m[1] === '-', I = m[2] || '0', N = m[3] || '', R = m[4] || '';
+  let q;
+  if(!R) q = b7Q(BigInt(I + N), 10n ** BigInt(N.length));
+  else q = b7Q(BigInt(I + N + R) - BigInt(I + N), 10n ** BigInt(N.length) * (10n ** BigInt(R.length) - 1n));
+  return {q: neg ? [-q[0], q[1]] : q, I, N, R, neg};
+}
+function b7Limit(q, max){ /* best rational approximation with denominator ≤ max (as Python's Fraction.limit_denominator) */
+  if(q[1] <= max) return q;
+  const neg = q[0] < 0n; let n = b7Abs(q[0]), d = q[1], p0 = 0n, q0 = 1n, p1 = 1n, q1 = 0n;
+  while(true){ const a = n / d, q2 = q0 + a * q1; if(q2 > max) break; [p0, q0, p1, q1] = [p1, q1, p0 + a * p1, q2]; [n, d] = [d, n - a * d]; if(d === 0n) break; }
+  const k = (max - q0) / q1, b1 = b7Q(p0 + k * p1, q0 + k * q1), b2 = b7Q(p1, q1), x = [b7Abs(q[0]), q[1]];
+  const e1 = b7Abs(b7Sub(b1, x)[0]) * b2[1], e2 = b7Abs(b7Sub(b2, x)[0]) * b1[1];   /* compare |b1−x| and |b2−x| exactly */
+  const r = e2 <= e1 ? b2 : b1; return neg ? [-r[0], r[1]] : r;
+}
+function dtfCalc(){
+  if(!$('dtfIn')) return;
+  const ids = ['dtfFrac', 'dtfMixed', 'dtfPct', 'dtfSteps', 'dtfApprox', 'dtfErr'], msg = $('dtfMsg'), p = dtfParse($('dtfIn').value), mx = b4In('dtfMax');
+  if(!p || !(Number.isInteger(mx) && mx >= 1 && mx <= 1e9)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const q = p.q, sg = q[0] < 0n ? '−' : '', A = b7Abs(q[0]), fr = q[1] === 1n ? sg + A : sg + A + '/' + q[1];
+  setT('dtfFrac', fr);
+  const W = A / q[1], Rm = A % q[1]; setT('dtfMixed', Rm === 0n ? sg + W : sg + (W ? W + ' ' : '') + Rm + '/' + q[1]);
+  setT('dtfPct', b4G(b7Num(q) * 100) + ' %');
+  let st;
+  if(!p.R){ const n0 = BigInt(p.I + p.N), d0 = 10n ** BigInt(p.N.length), g = b7Gcd(n0, d0) || 1n;
+    st = (p.neg ? '−' : '') + p.I + (p.N ? '.' + p.N : '') + ' = ' + sg + n0 + '/' + d0 + (g > 1n ? ' = ' + sg + '(' + n0 + ' ÷ ' + g + ')/(' + d0 + ' ÷ ' + g + ')' : '') + ' = ' + fr; }
+  else { const a = BigInt(p.I + p.N + p.R), b = BigInt(p.I + p.N), den = 10n ** BigInt(p.N.length) * (10n ** BigInt(p.R.length) - 1n);
+    st = (p.neg ? '−' : '') + p.I + '.' + p.N + '(' + p.R + ') = ' + sg + '(' + a + ' − ' + b + ')/' + den + ' = ' + sg + (a - b) + '/' + den + ' = ' + fr; }
+  setT('dtfSteps', st);
+  const ap = b7Limit(q, BigInt(mx)); setT('dtfApprox', (ap[0] < 0n ? '−' : '') + b7Abs(ap[0]) + (ap[1] === 1n ? '' : '/' + ap[1]));
+  const e = Math.abs(b7Num(b7Sub(ap, q))); setT('dtfErr', e === 0 ? '0' : b4G(e));
+}
+/* --- 24-hour (military) time converter --- */
+function mtcParse(raw){
+  let s = String(raw).trim().toLowerCase().replace(/\s+/g, ' ').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  let ap = null;
+  const sm = /\s*(a\.?\s?m\.?|p\.?\s?m\.?|ص|م|上午|下午)\s*$/.exec(s), pm0 = /^(上午|下午)\s*/.exec(s);
+  if(sm){ ap = /^(a|ص|上)/.test(sm[1]) ? 'am' : 'pm'; s = s.slice(0, sm.index).trim(); }
+  else if(pm0){ ap = pm0[1] === '上午' ? 'am' : 'pm'; s = s.slice(pm0[0].length).trim(); }
+  s = s.replace(/\s*(hours|hrs|h)$/, '');
+  let h, m = 0, sec = 0, mm;
+  if((mm = /^(\d{1,2})(?:[:.h](\d{2}))?(?:[:.](\d{2}))?$/.exec(s))){ h = +mm[1]; m = mm[2] ? +mm[2] : 0; sec = mm[3] ? +mm[3] : 0; }
+  else if(!ap && (mm = /^(\d{2})(\d{2})$/.exec(s))){ h = +mm[1]; m = +mm[2]; }
+  else return null;
+  if(m > 59 || sec > 59) return null;
+  if(ap){ if(h < 1 || h > 12) return null; h = (h % 12) + (ap === 'pm' ? 12 : 0); }
+  else if(h > 24 || (h === 24 && (m || sec))) return null;
+  return {h, m, sec};
+}
+function mtcCalc(){
+  if(!$('mtcIn')) return;
+  const ids = ['mtc24', 'mtc12', 'mtcMil', 'mtcMin', 'mtcNote'], msg = $('mtcMsg'), t = mtcParse($('mtcIn').value);
+  if(!t) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const p2 = x => String(x).padStart(2, '0'), ss = t.sec ? ':' + p2(t.sec) : '';
+  setT('mtc24', p2(t.h) + ':' + p2(t.m) + ss);
+  const h12 = t.h % 12 === 0 ? 12 : t.h % 12, sfx = b6D('mtc12', t.h % 24 < 12 ? 'am' : 'pm') || (t.h % 24 < 12 ? 'AM' : 'PM');
+  setT('mtc12', (b6D('mtc12', 'f') || '{t} {s}').replace('{t}', h12 + ':' + p2(t.m) + ss).replace('{s}', sfx));
+  setT('mtcMil', (b6D('mtcMil', 'f') || '{t}').replace('{t}', p2(t.h) + p2(t.m)));
+  setT('mtcMin', nwNum(t.h * 60 + t.m, 0));
+  const note = t.h === 24 ? 'end' : (t.h === 0 && !t.m && !t.sec) ? 'mid' : (t.h === 12 && !t.m && !t.sec) ? 'noon' : 'none';
+  setT('mtcNote', b6D('mtcNote', note) || '—');
+}
+/* --- Salary increase --- */
+function sriCalc(){
+  if(!$('sriCur')) return;
+  const ids = ['sriNew', 'sriInc', 'sriPct', 'sriYearInc', 'sriNewYear', 'sriReal', 'sriProj'], msg = $('sriMsg');
+  const cur = b4In('sriCur'), per = $('sriPer').value === 'year' ? 1 : 12, ty = $('sriType').value, v = b4In('sriVal'), inf = b4In('sriInfl'), yrs = b4In('sriYears');
+  const lb = document.querySelector('label[for="sriVal"]'); if(lb && lb.dataset[ty]) lb.textContent = lb.dataset[ty];
+  if(!(cur > 0) || !isFinite(v) || !(inf > -100 && inf <= 1000) || !(Number.isInteger(yrs) && yrs >= 1 && yrs <= 50)) return b4Fail(ids, msg, 'x');
+  const nw = ty === 'pct' ? cur * (1 + v / 100) : ty === 'amt' ? cur + v : v;
+  if(!(nw > 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const inc = nw - cur, pct = inc / cur * 100, real = ((1 + pct / 100) / (1 + inf / 100) - 1) * 100;
+  const sm = x => (x < 0 ? '−' : '') + money(Math.abs(x));
+  setT('sriNew', money(nw)); setT('sriInc', sm(inc)); setT('sriPct', b7Pct(pct)); setT('sriYearInc', sm(inc * per)); setT('sriNewYear', money(nw * per));
+  setT('sriReal', b7Pct(real)); setT('sriProj', money(cur * Math.pow(1 + pct / 100, yrs)));
+}
+/* --- Interest rate from a payment or from a flat rate (actuarial method, monthly unit-period) --- */
+function b7Rate(P, pay, n){ /* monthly rate r with P = pay × (1 − (1 + r)^−n) / r */
+  if(pay * n <= P * (1 + 1e-12)) return pay * n >= P * (1 - 1e-12) ? 0 : NaN;
+  let lo = 0, hi = 1; const pv = r => pay * (1 - Math.pow(1 + r, -n)) / r;
+  while(pv(hi) > P && hi < 1e6) hi *= 2;
+  for(let i = 0; i < 200; i++){ const m = (lo + hi) / 2; if(m === 0 || pv(m) > P) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+function ircCalc(){
+  if(!$('ircMode')) return;
+  const ids = ['ircApr', 'ircEar', 'ircPayOut', 'ircTot', 'ircInt', 'ircFlatOut', 'ircAprFee'], msg = $('ircMsg'), mode = $('ircMode').value;
+  b7Hide('ircPay', mode !== 'pay'); b7Hide('ircFlat', mode !== 'flat');
+  const P = b4In('ircP'), n = b4In('ircN'), fee = $('ircFee').value.trim() === '' ? 0 : b4In('ircFee');
+  if(!(P > 0) || !(Number.isInteger(n) && n >= 1 && n <= 600) || !(fee >= 0 && fee < P)) return b4Fail(ids, msg, 'x');
+  let pay;
+  if(mode === 'flat'){ const f = b4In('ircFlat'); if(!(f >= 0 && f <= 100)) return b4Fail(ids, msg, 'x'); pay = P * (1 + f / 100 * n / 12) / n; }
+  else { pay = b4In('ircPay'); if(!(pay > 0)) return b4Fail(ids, msg, 'x'); }
+  const r = b7Rate(P, pay, n); if(!isFinite(r)) return b4Fail(ids, msg, 'low');
+  b4Ok(msg);
+  const rf = b7Rate(P - fee, pay, n), tot = pay * n;
+  setT('ircApr', b7Pct(r * 1200, 3)); setT('ircEar', b7Pct((Math.pow(1 + r, 12) - 1) * 100, 3)); setT('ircPayOut', money(pay));
+  setT('ircTot', money(tot)); setT('ircInt', money(tot - P)); setT('ircFlatOut', b7Pct((tot - P) / P / (n / 12) * 100, 3));
+  setT('ircAprFee', isFinite(rf) ? b7Pct(rf * 1200, 3) : '—');
+}
+const B7 = {wtk: wtkCalc, awc: awcCalc, les: lesCalc, dtf: dtfCalc, mtc: mtcCalc, sri: sriCalc, irc: ircCalc};
+function b7All(){ Object.values(B7).forEach(f => { try { f(); } catch(e) { console.error(e); } }); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  const m = /^(wtk|awc|les|dtf|mtc|sri|irc)[A-Z0-9]/.exec((e.target && e.target.id) || '');
+  if(m) B7[m[1]]();
+}));
+document.addEventListener('numera:languagechange', b7All);
+window.addEventListener('DOMContentLoaded', b7All);

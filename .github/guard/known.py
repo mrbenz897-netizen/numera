@@ -278,6 +278,19 @@ V = [
  ('day-of-the-week-calculator.html', {'dowDate': '2000-01-01'}, {'dowIso': T('1999-W52-6')}),   # ISO 8601
  ('day-of-the-week-calculator.html', {'dowDate': '2024-12-30'}, {'dowIso': T('2025-W01-1')}),
  ('day-of-the-week-calculator.html', {'dowDate': '2027-01-01'}, {'dowIso': T('2026-W53-5'), 'dowDoy': 1}),
+ ('water-tank-calculator.html', {'wtkShape': 'rect', 'wtkUnit': 'cm', 'wtkL': 200, 'wtkW': 100, 'wtkH': 150, 'wtkFill': 100, 'wtkUse': 500}, {'wtkCap': A(3000, 0.5), 'wtkUs': A(792.5, 0.1), 'wtkUk': A(659.9, 0.1), 'wtkNow': A(2000, 0.5), 'wtkDays': A(4.0, 0.05)}),   # NIST SP 811 B.9 gallons
+ ('water-tank-calculator.html', {'wtkShape': 'hcyl', 'wtkUnit': 'cm', 'wtkL': 200, 'wtkD': 100, 'wtkFill': 25}, {'wtkCap': A(1570.8, 0.1), 'wtkNow': A(307.1, 0.1)}),
+ ('amps-watts-converter.html', {'awcSys': 'ac1', 'awcFrom': 'a', 'awcVal': 16, 'awcV': 230, 'awcPf': 0.9}, {'awcW': A(3312, 0.5), 'awcKva': A(3.68, 0.001)}),
+ ('amps-watts-converter.html', {'awcSys': 'ac3', 'awcFrom': 'kw', 'awcVal': 10, 'awcV': 400, 'awcPf': 0.85}, {'awcA': A(16.98, 0.01), 'awcKva': A(11.765, 0.001)}),
+ ('linear-equation-solver.html', {'lesN': '2', 'lesA11': '12', 'lesA12': '3', 'lesB1': '15', 'lesA21': '2', 'lesA22': '-3', 'lesB2': '13'}, {'lesX': T('2'), 'lesY': T('−3'), 'lesDet': T('−42')}),   # OpenStax 7.8
+ ('linear-equation-solver.html', {'lesN': '3', 'lesA11': '1', 'lesA12': '1', 'lesA13': '1', 'lesB1': '6', 'lesA21': '0', 'lesA22': '2', 'lesA23': '5', 'lesB2': '-4', 'lesA31': '2', 'lesA32': '5', 'lesA33': '-1', 'lesB3': '27'}, {'lesX': T('5'), 'lesY': T('3'), 'lesZ': T('−2'), 'lesDet': T('−21')}),
+ ('decimal-to-fraction-converter.html', {'dtfIn': '1.2(45)', 'dtfMax': 100}, {'dtfFrac': T('137/110'), 'dtfApprox': T('71/57')}),
+ ('decimal-to-fraction-converter.html', {'dtfIn': '3.14159', 'dtfMax': 1000}, {'dtfApprox': T('355/113')}),
+ ('military-time-converter.html', {'mtcIn': '3:30 pm'}, {'mtc24': T('15:30'), 'mtcMin': 930}),
+ ('military-time-converter.html', {'mtcIn': '12:00 am'}, {'mtc24': T('00:00')}),   # NIST times of day
+ ('salary-increase-calculator.html', {'sriCur': 8000, 'sriPer': 'month', 'sriType': 'pct', 'sriVal': 10, 'sriInfl': 3, 'sriYears': 5}, {'sriNew': 8800, 'sriYearInc': 9600, 'sriReal': A(6.80, 0.005), 'sriProj': A(12884.08, 0.01)}),
+ ('interest-rate-calculator.html', {'ircMode': 'pay', 'ircP': 100000, 'ircN': 60, 'ircPay': 2000, 'ircFee': 0}, {'ircApr': A(7.420, 0.001), 'ircEar': A(7.678, 0.001)}),   # Reg Z App J
+ ('interest-rate-calculator.html', {'ircMode': 'flat', 'ircP': 100000, 'ircN': 60, 'ircFlat': 5, 'ircFee': 1000}, {'ircApr': A(9.154, 0.001), 'ircAprFee': A(9.586, 0.001), 'ircPayOut': 2083.33}),
  ('everyday-calculators.html', {'tcStart': '22:00', 'tcEnd': '06:00'}, {'tcHoursOut': T('8')}),
  ('everyday-calculators.html', {'tipBill': 50, 'tipPct': 15, 'tipPeople': 2}, {'tipAmount': 7.5, 'tipTotal': 57.5, 'tipPer': 28.75}),
  ('everyday-calculators.html', {'tcHours': 8, 'tcOt': 2, 'tcRate': 15}, {'tcReg': 120, 'tcOtp': 45, 'tcTotal': 165}),

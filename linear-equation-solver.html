@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script id="langRedirect">try{var l=localStorage.getItem("numera-lang");if(/^(ar|de|fr|es|zh|pt|ru)$/.test(l)){var f=location.pathname.replace(/^\//,"");if(f==="index.html")f="";location.replace("/"+l+"/"+f+location.search+location.hash)}}catch(e){}</script>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>System of Linear Equations Solver — 2×2 and 3×3 with Exact Fractions | Calcrely</title>
+<meta name="description" content="Free system of linear equations solver: solve 2×2 and 3×3 systems exactly with fractions, see the determinant and Cramer’s rule determinants, and find out whether the system has one solution, none or infinitely many.">
+<link rel="canonical" href="https://calcrely.com/linear-equation-solver.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="System of Linear Equations Solver — 2×2 and 3×3 with Exact Fractions">
+<meta property="og:description" content="Free system of linear equations solver: solve 2×2 and 3×3 systems exactly with fractions, see the determinant and Cramer’s rule determinants, and find out whether the system has one solution, none or infinitely many.">
+<meta property="og:url" content="https://calcrely.com/linear-equation-solver.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="styles.css" as="style">
+<link rel="stylesheet" href="styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/linear-equation-solver.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/linear-equation-solver.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/linear-equation-solver.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/linear-equation-solver.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/linear-equation-solver.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/linear-equation-solver.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/linear-equation-solver.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/linear-equation-solver.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/linear-equation-solver.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html" dir="ltr" aria-label="Calcrely home" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Main navigation" data-i18n-aria="hdrNavAria">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">More</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Profit & Loss</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Gold</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+          <a href="converters.html" data-i18n="navConverters">Converters</a>
+          <a href="date-calculators.html" data-i18n="navDate">Date & Time</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Health</a>
+          <a href="math-calculators.html" data-i18n="navMath">Math</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energy</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Travel</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Statistics</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Mortgage</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Crypto</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Education</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tech</a>
+          <a href="guides.html" data-i18n="navArticles">Guides</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">About</a>
+      <a href="contact.html" data-i18n="navContact">Contact</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Search calculators…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Search calculators" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">English</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en" class="active">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-math">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M4 12h7M4 17h7M15 9l5 6M20 9l-5 6"/></svg></div>
+  <h1>System of Linear Equations Solver</h1>
+  <p>Solve two equations in two unknowns or three equations in three unknowns. Coefficients can be whole numbers, decimals or fractions such as 3/4; the answer is exact, with the determinant and Cramer’s rule shown for checking.</p>
+  <p class="t2-upd"><time datetime="2026-12-12">Last updated: December 12, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+</div>
+
+<div class="calc" id="les">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M4 12h7M4 17h7M15 9l5 6M20 9l-5 6"/></svg></div>
+  <h2>Solve a 2×2 or 3×3 System</h2></div>
+  <p class="desc">Write each equation as a·x + b·y + c·z = d and enter the numbers. Use 0 for a missing variable and a minus sign for negative values.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lesN">Number of equations</label><select id="lesN"><option value="2">2 equations, 2 unknowns (x, y)</option><option value="3" selected>3 equations, 3 unknowns (x, y, z)</option></select></div>
+    <div class="field"><label for="lesA11">Equation 1: coefficient of x</label><input id="lesA11" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA12">Equation 1: coefficient of y</label><input id="lesA12" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA13">Equation 1: coefficient of z</label><input id="lesA13" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB1">Equation 1: right-hand side</label><input id="lesB1" type="text" value="6" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA21">Equation 2: coefficient of x</label><input id="lesA21" type="text" value="0" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA22">Equation 2: coefficient of y</label><input id="lesA22" type="text" value="2" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA23">Equation 2: coefficient of z</label><input id="lesA23" type="text" value="5" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB2">Equation 2: right-hand side</label><input id="lesB2" type="text" value="-4" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA31">Equation 3: coefficient of x</label><input id="lesA31" type="text" value="2" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA32">Equation 3: coefficient of y</label><input id="lesA32" type="text" value="5" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA33">Equation 3: coefficient of z</label><input id="lesA33" type="text" value="-1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB3">Equation 3: right-hand side</label><input id="lesB3" type="text" value="27" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow rrow-stack"><span>Your system</span><b id="lesSys" dir="ltr" style="white-space:pre-line">—</b></div>
+    <div class="rrow"><span>Type of solution</span><b id="lesType" data-u="One unique solution" data-n="No solution (the equations contradict each other)" data-i="Infinitely many solutions (the equations are dependent)">—</b></div>
+    <div class="rrow"><span>x</span><b id="lesX" dir="ltr">—</b></div>
+    <div class="rrow"><span>y</span><b id="lesY" dir="ltr">—</b></div>
+    <div class="rrow"><span>z</span><b id="lesZ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Determinant D</span><b id="lesDet" dir="ltr">—</b></div>
+    <div class="rrow rrow-stack"><span>Cramer’s rule determinants</span><b id="lesDets" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lesMsg" aria-live="polite" data-x="Every coefficient must be a number, a decimal or a fraction like 3/4."></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The system is solved exactly with rational arithmetic: Gauss–Jordan elimination on the augmented matrix [A | b]. If a row becomes 0 = nonzero, there is no solution; if fewer pivots than unknowns remain, there are infinitely many. Otherwise x = Dx ÷ D, y = Dy ÷ D (and z = Dz ÷ D), where Dx is the determinant with the x column replaced by the constants (Cramer’s rule).</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>Worked examples</h2>
+  <p>The first example is the 2×2 system from OpenStax College Algebra (section 7.8); the others show a 3×3 system, a fractional answer and the two special cases:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>System</th><th>Solution</th><th>Determinant D</th><th>Type of solution</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>One unique solution</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>One unique solution</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>One unique solution</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>No solution (the equations contradict each other)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Infinitely many solutions (the equations are dependent)</td></tr></tbody></table></div>
+  <h2>What the determinant tells you</h2>
+  <p>When D ≠ 0 the coefficient matrix is invertible and the system has exactly one solution. When D = 0 the equations are not independent: either they contradict each other (parallel lines or planes) or one is a combination of the others, which leaves a whole line or plane of solutions. The solver checks this by elimination rather than by D alone, so it also handles cases like 0 = 0 rows correctly.</p>
+  <h2>Tips for entering equations</h2>
+  <p>Move every variable to the left side and the constant to the right first: 3x = 2y + 7 becomes 3x − 2y = 7. Fractions stay exact — enter 1/3 rather than 0.333 to avoid rounding. To check a result, substitute it back into each original equation.</p><p>Related tools: <a href="math-calculators.html#mat">2×2 matrix calculator</a>, <a href="math-calculators.html#quad">quadratic equation solver</a>, <a href="decimal-to-fraction-converter.html">decimal to fraction converter</a>.</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Sources and review</h2>
+  <p class="trust-date"><b>Last reviewed:</b> <time datetime="2026-12-11">11 December 2026</time> · by the Calcrely team · <a href="about.html#editorial">How we review</a></p>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule" target="_blank" rel="noopener">OpenStax, College Algebra 2e, §7.8 “Solving Systems with Cramer’s Rule” — x = Dx ÷ D and y = Dy ÷ D when D ≠ 0; worked example 12x + 3y = 15, 2x − 3y = 13 with D = −42, x = 2, y = −3</a></li><li>Method note: exact rational arithmetic (JavaScript BigInt) with Gauss–Jordan elimination on the augmented matrix decides whether the system has one, no or infinitely many solutions; determinants are shown for Cramer’s rule.</li></ol>
+  <p class="trust-note">Rules and official amounts can change. If you notice an outdated value, please tell us through the <a href="contact.html">contact page</a> and we will correct it.</p>
+</section>
+
+<h2 class="section">Linear Equations Solver FAQ</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">Can I enter fractions and decimals?</div><div class="faq-a">Yes. Coefficients like 3/4, −2.5 or 1/3 are converted to exact fractions, so the answer has no rounding error.</div></div>
+  <div class="faq-item"><div class="faq-q">What does “no solution” mean?</div><div class="faq-a">The equations contradict each other, for example x + 2y = 3 and 2x + 4y = 7: the lines are parallel and never meet.</div></div>
+  <div class="faq-item"><div class="faq-q">What does “infinitely many solutions” mean?</div><div class="faq-a">At least one equation is a multiple or combination of the others, so they describe the same line or plane.</div></div>
+  <div class="faq-item"><div class="faq-q">What is Cramer’s rule?</div><div class="faq-a">For D ≠ 0, each unknown equals a determinant with its column replaced by the constants, divided by D.</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">Free online calculators for finance, health, math, work, construction, education and everyday life. Fast, private and accurate.</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">Calculators</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">AI Calculators</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Labor</a>
+      <a href="profit-loss.html" data-i18n="navPL">Profit & Loss</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Gold</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finance</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Everyday</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construction</a>
+      <a href="converters.html" data-i18n="navConverters">Converters</a>
+      <a href="date-calculators.html" data-i18n="navDate">Date & Time</a>
+    </div>
+    <div><h3 data-i18n="footerSite">Site</h3>
+      <a href="about.html" data-i18n="footerAbout">About</a>
+      <a href="contact.html" data-i18n="footerContact">Contact</a>
+      <a href="widgets.html" class="t2-fw">Free widgets for your site</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+      <a href="terms.html" data-i18n="footerTerms">Terms of Service</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">Disclaimer</a>
+      <a href="how-we-verify.html" class="t2-ft">How we check calculators</a>
+      <a href="faq.html" data-i18n="footerFAQ">FAQ</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely. All rights reserved. Calculation results are estimates and should be verified for critical decisions.</div>
+</footer>
+
+<script defer src="calculators.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="search-data.js"></script>
+<script defer src="search.js"></script>
+<script defer src="related.js"></script>
+<script defer src="analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"System of Linear Equations Solver","item":"https://calcrely.com/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"System of Linear Equations Solver","url":"https://calcrely.com/linear-equation-solver.html","description":"Free system of linear equations solver: solve 2×2 and 3×3 systems exactly with fractions, see the determinant and Cramer’s rule determinants, and find out whether the system has one solution, none or infinitely many.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I enter fractions and decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coefficients like 3/4, −2.5 or 1/3 are converted to exact fractions, so the answer has no rounding error."}}, {"@type": "Question", "name": "What does “no solution” mean?", "acceptedAnswer": {"@type": "Answer", "text": "The equations contradict each other, for example x + 2y = 3 and 2x + 4y = 7: the lines are parallel and never meet."}}, {"@type": "Question", "name": "What does “infinitely many solutions” mean?", "acceptedAnswer": {"@type": "Answer", "text": "At least one equation is a multiple or combination of the others, so they describe the same line or plane."}}, {"@type": "Question", "name": "What is Cramer’s rule?", "acceptedAnswer": {"@type": "Answer", "text": "For D ≠ 0, each unknown equals a determinant with its column replaced by the constants, divided by D."}}]}</script>
+</body>
+</html>

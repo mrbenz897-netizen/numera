@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%234d61df'/%3E%3Cpath d='M19 18h26v28H19z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M25 32h3m8 0h3m-14 7h3m8 0h3' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>线性方程组求解器 — 2×2 与 3×3 精确分数解 | Calcrely</title>
+<meta name="description" content="免费线性方程组求解器：用分数精确求解 2×2 和 3×3 方程组，显示行列式和克莱姆法则行列式，并判断方程组有唯一解、无解还是无穷多解。">
+<link rel="canonical" href="https://calcrely.com/zh/linear-equation-solver.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="线性方程组求解器 — 2×2 与 3×3 精确分数解">
+<meta property="og:description" content="免费线性方程组求解器：用分数精确求解 2×2 和 3×3 方程组，显示行列式和克莱姆法则行列式，并判断方程组有唯一解、无解还是无穷多解。">
+<meta property="og:url" content="https://calcrely.com/zh/linear-equation-solver.html">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/linear-equation-solver.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/linear-equation-solver.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/linear-equation-solver.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/linear-equation-solver.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/linear-equation-solver.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/linear-equation-solver.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/linear-equation-solver.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/linear-equation-solver.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/linear-equation-solver.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Calcrely 首页" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="主导航" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">首页</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">更多</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+          <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+          <a href="converters.html" data-i18n="navConverters">换算器</a>
+          <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+          <a href="health-calculators.html" data-i18n="navHealth">健康</a>
+          <a href="math-calculators.html" data-i18n="navMath">数学</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">能源</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">旅行</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">统计</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">房贷</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">营销</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">加密货币</a>
+          <a href="education-calculators.html" data-i18n="navEducation">教育</a>
+          <a href="tech-calculators.html" data-i18n="navTech">科技</a>
+          <a href="guides.html" data-i18n="navArticles">指南</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">关于</a>
+      <a href="contact.html" data-i18n="navContact">联系</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="打开导航" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="搜索计算器…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="搜索计算器" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">中文</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh" class="active">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-math">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M4 12h7M4 17h7M15 9l5 6M20 9l-5 6"/></svg></div>
+  <h1>线性方程组求解器</h1>
+  <p>求解二元一次方程组或三元一次方程组。系数可以是整数、小数或 3/4 这样的分数；结果为精确值，并显示行列式和克莱姆法则以便核对。</p>
+  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+</div>
+
+<div class="calc" id="les">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h7M4 12h7M4 17h7M15 9l5 6M20 9l-5 6"/></svg></div>
+  <h2>求解 2×2 或 3×3 方程组</h2></div>
+  <p class="desc">把每个方程写成 a·x + b·y + c·z = d 的形式后输入数字。缺少的未知数填 0，负数加负号。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lesN">方程个数</label><select id="lesN"><option value="2">2 个方程，2 个未知数 (x, y)</option><option value="3" selected>3 个方程，3 个未知数 (x, y, z)</option></select></div>
+    <div class="field"><label for="lesA11">方程 1：x 的系数</label><input id="lesA11" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA12">方程 1：y 的系数</label><input id="lesA12" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA13">方程 1：z 的系数</label><input id="lesA13" type="text" value="1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB1">方程 1：右边常数</label><input id="lesB1" type="text" value="6" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA21">方程 2：x 的系数</label><input id="lesA21" type="text" value="0" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA22">方程 2：y 的系数</label><input id="lesA22" type="text" value="2" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA23">方程 2：z 的系数</label><input id="lesA23" type="text" value="5" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB2">方程 2：右边常数</label><input id="lesB2" type="text" value="-4" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA31">方程 3：x 的系数</label><input id="lesA31" type="text" value="2" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA32">方程 3：y 的系数</label><input id="lesA32" type="text" value="5" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesA33">方程 3：z 的系数</label><input id="lesA33" type="text" value="-1" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="lesB3">方程 3：右边常数</label><input id="lesB3" type="text" value="27" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow rrow-stack"><span>你的方程组</span><b id="lesSys" dir="ltr" style="white-space:pre-line">—</b></div>
+    <div class="rrow"><span>解的情况</span><b id="lesType" data-u="唯一解" data-n="无解（方程互相矛盾）" data-i="无穷多解（方程线性相关）">—</b></div>
+    <div class="rrow"><span>x</span><b id="lesX" dir="ltr">—</b></div>
+    <div class="rrow"><span>y</span><b id="lesY" dir="ltr">—</b></div>
+    <div class="rrow"><span>z</span><b id="lesZ" dir="ltr">—</b></div>
+    <div class="rrow"><span>行列式 D</span><b id="lesDet" dir="ltr">—</b></div>
+    <div class="rrow rrow-stack"><span>克莱姆法则行列式</span><b id="lesDets" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lesMsg" aria-live="polite" data-x="每个系数必须是数字、小数或 3/4 这样的分数。"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>用有理数精确运算求解：对增广矩阵 [A | b] 做高斯-约当消元。若出现 0 = 非零 的行则无解；若主元个数少于未知数个数则有无穷多解。否则 x = Dx ÷ D，y = Dy ÷ D（以及 z = Dz ÷ D），其中 Dx 是把 x 列换成常数列后的行列式（克莱姆法则）。</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>例题</h2>
+  <p>第一个例子是 OpenStax《College Algebra》7.8 节中的 2×2 方程组；其余为 3×3 方程组、分数解以及两种特殊情况：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>方程组</th><th>解</th><th>行列式 D</th><th>解的情况</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>唯一解</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>唯一解</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>唯一解</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>无解（方程互相矛盾）</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>无穷多解（方程线性相关）</td></tr></tbody></table></div>
+  <h2>行列式说明了什么</h2>
+  <p>D ≠ 0 时系数矩阵可逆，方程组有唯一解。D = 0 时方程不独立：要么互相矛盾（平行的直线或平面），要么某个方程是其他方程的组合，从而有一整条直线或一个平面的解。本工具通过消元判断，而不只看 D。</p>
+  <h2>输入技巧</h2>
+  <p>先把所有未知数移到左边、常数移到右边：3x = 2y + 7 变为 3x − 2y = 7。分数保持精确——输入 1/3 而不是 0.333。验算时把解代回每个原方程。</p><p>相关工具：<a href="math-calculators.html#mat">2×2 矩阵计算器</a>, <a href="math-calculators.html#quad">一元二次方程求解</a>, <a href="decimal-to-fraction-converter.html">小数转分数</a>。</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">资料来源与审核</h2>
+  <p class="trust-date"><b>最近审核:</b> <time datetime="2026-12-11">2026年12月11日</time> · 由 Calcrely 团队审核 · <a href="about.html#editorial">我们的审核方式</a></p>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule" target="_blank" rel="noopener">OpenStax《College Algebra 2e》7.8 节“用克莱姆法则解方程组”——D ≠ 0 时 x = Dx ÷ D，y = Dy ÷ D；例题 12x + 3y = 15，2x − 3y = 13，D = −42，x = 2，y = −3</a></li><li>方法说明：使用精确有理数运算（JavaScript BigInt）对增广矩阵做高斯-约当消元，判断唯一解、无解或无穷多解，并显示克莱姆法则行列式。</li></ol>
+  <p class="trust-note">规则和官方金额可能会变化。如发现过时的数值，请通过<a href="contact.html">联系页面</a>告诉我们，我们会及时更正。</p>
+</section>
+
+<h2 class="section">线性方程组常见问题</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">可以输入分数和小数吗？</div><div class="faq-a">可以。3/4、−2.5、1/3 等会转换为精确分数，结果没有舍入误差。</div></div>
+  <div class="faq-item"><div class="faq-q">“无解”是什么意思？</div><div class="faq-a">方程互相矛盾，例如 x + 2y = 3 与 2x + 4y = 7：两条平行线永不相交。</div></div>
+  <div class="faq-item"><div class="faq-q">“无穷多解”是什么意思？</div><div class="faq-a">至少有一个方程是其他方程的倍数或组合，描述的是同一条直线或平面。</div></div>
+  <div class="faq-item"><div class="faq-q">什么是克莱姆法则？</div><div class="faq-a">当 D ≠ 0 时，每个未知数等于把其所在列换成常数列后的行列式除以 D。</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
+</main>
+
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">免费在线计算器，涵盖理财、健康、数学、工作、建筑、教育和日常生活。快速、私密、准确。</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">计算器</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+      <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+      <a href="converters.html" data-i18n="navConverters">换算器</a>
+      <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+    </div>
+    <div><h3 data-i18n="footerSite">网站</h3>
+      <a href="about.html" data-i18n="footerAbout">关于</a>
+      <a href="contact.html" data-i18n="footerContact">联系</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">免费网站计算器小工具（英文）</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">隐私政策</a>
+      <a href="terms.html" data-i18n="footerTerms">服务条款</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">免责声明</a>
+      <a href="how-we-verify.html" class="t2-ft">我们如何检验</a>
+      <a href="faq.html" data-i18n="footerFAQ">常见问题</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely。保留所有权利。计算结果为估算值，重要决策应予核实。</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"线性方程组求解器","item":"https://calcrely.com/zh/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"线性方程组求解器","url":"https://calcrely.com/zh/linear-equation-solver.html","description":"免费线性方程组求解器：用分数精确求解 2×2 和 3×3 方程组，显示行列式和克莱姆法则行列式，并判断方程组有唯一解、无解还是无穷多解。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可以输入分数和小数吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。3/4、−2.5、1/3 等会转换为精确分数，结果没有舍入误差。"}}, {"@type": "Question", "name": "“无解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "方程互相矛盾，例如 x + 2y = 3 与 2x + 4y = 7：两条平行线永不相交。"}}, {"@type": "Question", "name": "“无穷多解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "至少有一个方程是其他方程的倍数或组合，描述的是同一条直线或平面。"}}, {"@type": "Question", "name": "什么是克莱姆法则？", "acceptedAnswer": {"@type": "Answer", "text": "当 D ≠ 0 时，每个未知数等于把其所在列换成常数列后的行列式除以 D。"}}]}</script>
+</body>
+</html>
