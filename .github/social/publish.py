@@ -22,17 +22,18 @@ WINDOW_H = 48
 GAP_H = 14  # max hours without a YouTube upload per channel (only for channels outside PLAN)
 # Fixed daily plan (KSA): same times every day, 2 h between platforms, videos and image posts mixed.
 # Each slot posts the next unposted item for that platform: newest trend videos (auto-*) first, then the pool by date.
-PLAN = {   # AR: one post every 2 h round the clock, each platform twice a day, 12 h apart
-    ('ar', 'youtube'): [('00:00', 'video'), ('12:00', 'video')],
-    ('ar', 'telegram'): [('02:00', 'any'), ('14:00', 'any')],
-    ('ar', 'threads'): [('04:00', 'any'), ('16:00', 'any')],
-    ('ar', 'facebook'): [('06:00', 'video'), ('18:00', 'image')],
-    ('ar', 'instagram'): [('08:00', 'video'), ('20:00', 'image')],
-    ('ar', 'tiktok'): [('10:00', 'video'), ('22:00', 'video')],
-    ('en', 'youtube'): [('03:00', 'video'), ('17:00', 'video')],   # 7 pm / 9 am New York
+PLAN = {   # AR: only 09:00-23:00 KSA (when the Arab audience is awake), a post every 75 min, each platform twice a day
+    ('ar', 'facebook'): [('09:00', 'video'), ('16:30', 'image')],
+    ('ar', 'instagram'): [('10:15', 'video'), ('17:45', 'image')],
+    ('ar', 'tiktok'): [('11:30', 'video'), ('19:00', 'video')],
+    ('ar', 'youtube'): [('12:45', 'video'), ('20:15', 'video')],
+    ('ar', 'telegram'): [('14:00', 'any'), ('21:30', 'any')],
+    ('ar', 'threads'): [('15:15', 'any'), ('22:45', 'any')],
+    # foreign channels in THEIR daytime (= night in Saudi)
+    ('en', 'youtube'): [('17:00', 'video'), ('03:00', 'video')],   # 9 am / 7 pm New York
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
 }
-SLOT_WIN_H = 2      # a slot can still be served up to 2 h late (GitHub delays scheduled runs)
+SLOT_WIN_H = 1.25   # a slot can still be served up to 75 min late (GitHub delays scheduled runs)
 POOL_ALIAS = {'telegram': 'facebook'}  # Telegram also uses every AR item made for Facebook
 POOL_FROM = '2026-12-13 00:00'  # older queue items were handled by the old date rule
 PLAN_FROM = '2026-12-13 21:30'  # first slot of the plan
