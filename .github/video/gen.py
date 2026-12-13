@@ -130,7 +130,7 @@ def make(t, vi, lang):
     if len(w['texts']) != len(scenes):
         raise RuntimeError('scene/text count mismatch')
     for tx in w['texts'] + [w['title']]:
-        if re.search(r'nan|inf\b|None', tx):
+        if re.search(r'\bnan\b|\binf\b|None|NaN', tx):
             raise RuntimeError(f'bad text: {tx}')
     for s, tx in zip(spec['segments'], w['texts']):
         s['text'] = tx

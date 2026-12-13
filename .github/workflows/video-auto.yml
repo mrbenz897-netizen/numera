@@ -64,7 +64,8 @@ jobs:
         run: |
           if git diff --quiet -- .github/social/queue.json .github/video/made.json; then echo "nothing new"; exit 0; fi
           python -c "import json; json.load(open('.github/social/queue.json')); print('queue is valid JSON')"
-          git -c user.name="Calcrely" -c user.email="calcrely@local" commit -q -m "Auto videos: queue $(date -u +%F)" -- .github/social/queue.json .github/video/made.json
+          git add .github/social/queue.json .github/video/made.json
+          git -c user.name="Calcrely" -c user.email="calcrely@local" commit -q -m "Auto videos: queue $(date -u +%F)"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push origin HEAD:main && break
             sleep 5
