@@ -76,21 +76,9 @@ def load_json(p, d):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
 
 
-SLOTS = {'ar': ['09:00', '18:00'], 'en': ['03:00', '17:00'], 'de': ['10:00', '20:00']}  # KSA; morning + evening of each audience
-
-
 def next_slot(queue, lang, now):
-    """Two uploads a day per channel at fixed morning/evening slots, never a week-long backlog."""
-    ats = [datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA) for it in queue
-           if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
-    lo = max([now + timedelta(minutes=20)] + [a + timedelta(hours=6) for a in ats])
-    d = lo.date()
-    while True:
-        for hm in SLOTS.get(lang, ['09:00', '18:00']):
-            t = datetime.strptime(f'{d} {hm}', '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
-            if t >= lo:
-                return f'{t:%Y-%m-%d %H:%M}'
-        d += timedelta(days=1)
+    """Posting times come from PLAN in publish.py; 'at' only orders the pool (new trend videos go first)."""
+    return f'{now:%Y-%m-%d %H:%M}'
 
 
 def future_count(queue, lang, now):
@@ -181,7 +169,7 @@ def make(t, vi, lang):
     return slug, mp4, w, d
 
 
-def upload(path, name):
+def upload(path, name, ctype='video/mp4'):
     tok = os.environ['GH_TOKEN']
     h = {'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'}
     # remove an older asset with the same name (re-run)
@@ -196,7 +184,7 @@ def upload(path, name):
             break
     data = open(path, 'rb').read()
     req = urllib.request.Request(f'https://uploads.github.com/repos/{REPO}/releases/{RELEASE_ID}/assets?name={name}',
-                                 data=data, method='POST', headers=dict(h, **{'Content-Type': 'video/mp4'}))
+                                 data=data, method='POST', headers=dict(h, **{'Content-Type': ctype}))
     r = json.load(urllib.request.urlopen(req, timeout=300))
     if r.get('size') != len(data):
         raise RuntimeError('upload size mismatch')
@@ -250,6 +238,16 @@ def main():
                     'youtube_description': w['desc'] + '\n\n' + topics.CTA[lang] + '\n' + link + '\n\n' + ' '.join(w['tags']),
                     'link': link, 'hashtags': w['tags'], 'platforms': topics.PLATFORMS[lang], 'ai': True}
             queue.append(item)
+            if 'facebook' in item['platforms']:  # same trend as an image post (frame with the result) + text
+                try:
+                    png = mp4[:-4] + '.png'
+                    subprocess.run([ff(), '-y', '-loglevel', 'error', '-ss', f'{d * 0.62:.2f}', '-i', mp4, '-frames:v', '1', png], check=True)
+                    img = upload(png, slug + '.png', 'image/png')
+                    queue.append({'id': slug + '-img', 'at': at, 'lang': lang, 'image': img, 'title': item['title'],
+                                  'caption': w['desc'] + '\n\n' + topics.CTA[lang] + ' ' + link, 'link': link,
+                                  'hashtags': w['tags'], 'platforms': ['facebook', 'instagram', 'threads'], 'ai': True})
+                except Exception as e:  # noqa: BLE001
+                    print('image post not made:', str(e)[:200])
             made[sid] = {'at': at, 'sec': round(d, 1)}
             done.append((lang, slug))
             need -= 1

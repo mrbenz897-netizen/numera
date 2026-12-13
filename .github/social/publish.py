@@ -18,7 +18,49 @@ KSA = timezone(timedelta(hours=3))
 GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
 THREADS = 'https://graph.threads.net/v1.0'
 WINDOW_H = 48
-GAP_H = 14  # max hours without a YouTube upload per channel
+GAP_H = 14  # max hours without a YouTube upload per channel (only for channels outside PLAN)
+# Fixed daily plan (KSA): same times every day, 2 h between platforms, videos and image posts mixed.
+# Each slot posts the next unposted item for that platform: newest trend videos (auto-*) first, then the pool by date.
+PLAN = {
+    ('ar', 'facebook'): [('08:00', 'video'), ('18:00', 'image')],
+    ('ar', 'instagram'): [('10:00', 'video'), ('20:00', 'image')],
+    ('ar', 'tiktok'): [('12:00', 'video'), ('22:00', 'video')],
+    ('ar', 'youtube'): [('14:00', 'video'), ('00:00', 'video')],
+    ('ar', 'threads'): [('16:00', 'any')],
+    ('en', 'youtube'): [('03:00', 'video'), ('17:00', 'video')],   # 7 pm / 9 am New York
+    ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
+}
+SLOT_WIN_H = 2      # a slot can still be served up to 2 h late (GitHub delays scheduled runs)
+POOL_FROM = '2026-12-13 00:00'  # older queue items were handled by the old date rule
+PLAN_FROM = '2026-12-13 21:30'  # first slot of the plan
+
+
+def plan_slots(items, state, now):
+    """(item id, platform) pairs to post now according to PLAN; records the slot in state['_slots']."""
+    slots, out = state.setdefault('_slots', {}), set()
+    for (lang, p), plan in PLAN.items():
+        for hm, kind in plan:
+            for back in (0, 1):
+                t = datetime.strptime(f'{(now - timedelta(days=back)).date()} {hm}', '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
+                key = f'{lang}:{p}:{t:%Y-%m-%d %H:%M}'
+                if not (t <= now <= t + timedelta(hours=SLOT_WIN_H)) or f'{t:%Y-%m-%d %H:%M}' < PLAN_FROM:
+                    continue
+                if key in slots:
+                    if not state.get(slots[key], {}).get(p, {}).get('ok') and state.get(slots[key], {}).get(p, {}).get('tries', 0) < MAX_TRIES:
+                        out.add((slots[key], p))   # retry the same item inside its slot
+                    continue
+                pool = [it for it in items if it.get('lang') == lang and p in it['platforms'] and it['at'] >= POOL_FROM
+                        and not state.get(it['id'], {}).get(p, {}).get('ok')
+                        and state.get(it['id'], {}).get(p, {}).get('tries', 0) < MAX_TRIES
+                        and (it['id'], p) not in out
+                        and (kind == 'any' or (kind == 'video') == bool(it.get('video')))]
+                pool.sort(key=lambda it: (0 if it['id'].startswith('auto-') else 1, it['at']))
+                if pool:
+                    slots[key] = pool[0]['id']; out.add((pool[0]['id'], p))
+                    print(f'SLOT {key} -> {pool[0]["id"]}')
+                else:
+                    print(f'SLOT {key}: nothing left in the pool')
+    return out
 MAX_TRIES = 3
 ACCOUNTS = {  # platform -> languages we have accounts for
     'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
@@ -476,7 +518,7 @@ def main():
     now = datetime.strptime(a.now, '%Y-%m-%d %H:%M').replace(tzinfo=KSA) if a.now else datetime.now(KSA)
     changed, failed, summary = False, [], []
     # Gap guard: if a channel had no YouTube upload for GAP_H hours and nothing is due, its next queued video goes out now.
-    for lang in ACCOUNTS['youtube']:
+    for lang in [x for x in ACCOUNTS['youtube'] if (x, 'youtube') not in PLAN]:
         mine = [it for it in items if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
         last = max([datetime.fromisoformat(state[it['id']]['youtube']['at']) for it in mine
                     if state.get(it['id'], {}).get('youtube', {}).get('ok')] or [now - timedelta(days=99)])
@@ -487,12 +529,24 @@ def main():
             print(f'GAP GUARD {lang}: last upload {last:%Y-%m-%d %H:%M}, moving {future[0]["id"]} from {future[0]["at"]} to now')
             future[0]['at'] = now.strftime('%Y-%m-%d %H:%M')
 
+    chosen = plan_slots(items, state, now)
+    changed = changed or bool(chosen)
     for it in items:
         at = datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
-        if not (at <= now <= at + timedelta(hours=WINDOW_H)):
+        in_window = at <= now <= at + timedelta(hours=WINDOW_H)
+        todo = []
+        for p in it['platforms']:
+            s0 = state.get(it['id'], {}).get(p, {})
+            if (it['lang'], p) in PLAN:
+                recent = s0.get('ok') and (now - datetime.fromisoformat(s0['at'])) <= timedelta(hours=WINDOW_H)
+                if (it['id'], p) in chosen or recent:
+                    todo.append(p)
+            elif in_window:
+                todo.append(p)
+        if not todo:
             continue
         st = state.setdefault(it['id'], {})
-        for p in it['platforms']:
+        for p in todo:
             s = st.get(p, {})
             if (p == 'youtube' and s.get('ok') and it.get('youtube_thumbnail') and not s.get('thumb')
                     and s.get('thumb_tries', 0) < MAX_TRIES and not a.dry_run):
