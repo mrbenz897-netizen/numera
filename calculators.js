@@ -6695,3 +6695,113 @@ function frcCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 22 (14 Dec 2026): business days, cat age, mortgage points, EV charging cost, blood pressure, roof pitch ===== */
+const b22M = x => !isFinite(x) ? '—' : b4Fix(x, 2).replace(/[\u200e\u200f]/g, '').replace(/^[-\u2212]/, '−');
+const B22WE = {satsun: [6, 0], frisat: [5, 6], fri: [5], sun: [0], none: []};
+function b22Hol(s){
+  const out = new Set(), parts = String(s || '').split(/[\s,;،]+/).filter(Boolean);
+  for(const p of parts){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(p)) return null;
+    const d = new Date(p + 'T12:00:00Z');
+    if(isNaN(d) || hIso(d) !== p) return null;
+    out.add(p);
+  }
+  return out;
+}
+function bdcCalc(){
+  if(!$('bdc')) return;
+  const ids = ['bdcBiz', 'bdcCal', 'bdcWkd', 'bdcHolN', 'bdcWeeks', 'bdcPlus'], msg = $('bdcMsg');
+  const a = hDate('bdcStart'), b = hDate('bdcEnd'), we = B22WE[$('bdcWe').value], inc = $('bdcInc').value === 'y';
+  if(!a || !b || !we) return b4Fail(ids, msg, 'd');
+  const span = Math.round((b - a) / hDay);
+  if(span < 0 || span > 36525) return b4Fail(ids, msg, 'r');
+  const hol = b22Hol($('bdcHol').value);
+  if(!hol) return b4Fail(ids, msg, 'h');
+  b4Ok(msg);
+  const cal = inc ? span + 1 : span; let wkd = 0, hn = 0;
+  for(let i = 0; i < cal; i++){
+    const d = hAdd(a, i);
+    if(we.includes(d.getUTCDay())) wkd++; else if(hol.has(hIso(d))) hn++;
+  }
+  const biz = cal - wkd - hn;
+  setT('bdcBiz', nwNum(biz, 0)); setT('bdcCal', nwNum(cal, 0)); setT('bdcWkd', nwNum(wkd, 0)); setT('bdcHolN', nwNum(hn, 0)); setT('bdcWeeks', fnM(biz / 5, 1));
+  const n = fnV('bdcAdd');
+  if(!(Number.isInteger(n) && n >= 0 && n <= 20000)){ setT('bdcPlus', '—'); return; }
+  let d = a, k = 0;
+  while(k < n){ d = hAdd(d, 1); if(!we.includes(d.getUTCDay()) && !hol.has(hIso(d))) k++; }
+  setT('bdcPlus', fmtGreg(d) + ' · ' + hIso(d));
+}
+const B22CAT = [[1, 1], [3, 4], [6, 10], [12, 15], [24, 24]];
+function b22CatH(t){
+  if(t >= 24) return 24 + 4 * (t / 12 - 2);
+  for(let i = 1; i < B22CAT.length; i++){
+    const [x0, y0] = B22CAT[i - 1], [x1, y1] = B22CAT[i];
+    if(t <= x1) return y0 + (y1 - y0) * (t - x0) / (x1 - x0);
+  }
+  return NaN;
+}
+function cagCalc(){
+  if(!$('cag')) return;
+  const ids = ['cagHuman', 'cagStage', 'cagVet', 'cagNext'], msg = $('cagMsg');
+  const y = fnV('cagY'), mRaw = $('cagM') && String($('cagM').value).trim(), m = mRaw === '' ? 0 : fnV('cagM');
+  if(!fnOk(y, 0, 30) || !fnOk(m, 0, 11)) return b4Fail(ids, msg, 'v');
+  const t = y * 12 + m;
+  if(!fnOk(t, 1, 360)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const st = t < 12 ? 'k' : t < 84 ? 'y' : t <= 120 ? 'm' : 's', ds = $('cagStage').dataset, dv = $('cagVet').dataset;
+  setT('cagHuman', fnM(b22CatH(t), 1)); setT('cagStage', ds[st] || st); setT('cagVet', st === 's' ? (dv.b || '') : (dv.a || ''));
+  setT('cagNext', fnM(b22CatH((Math.floor(t / 12) + 1) * 12), 1));
+}
+const b22Pay = (L, r, n) => { const i = r / 1200; return i === 0 ? L / n : L * i / (1 - Math.pow(1 + i, -n)); };
+function mptCalc(){
+  if(!$('mpt')) return;
+  const ids = ['mptCost', 'mptPay0', 'mptPay1', 'mptSave', 'mptBe', 'mptNet', 'mptLife'], msg = $('mptMsg');
+  const L = fnV('mptLoan'), yr = fnV('mptTerm'), r0 = fnV('mptRate'), pt = fnV('mptPts'), r1 = fnV('mptNew'), kp = fnV('mptKeep');
+  if(!fnOk(L, 1, 1e10) || !fnOk(yr, 1, 50) || !Number.isInteger(yr) || !fnOk(r0, 0, 30) || !fnOk(pt, 0, 10) || !fnOk(r1, 0, 30) || !fnOk(kp, 0, 50)) return b4Fail(ids, msg, 'v');
+  if(r1 >= r0) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const n = yr * 12, cost = L * pt / 100, p0 = b22Pay(L, r0, n), p1 = b22Pay(L, r1, n), sv = p0 - p1, be = cost / sv, km = Math.min(kp * 12, n);
+  setT('mptCost', b22M(cost)); setT('mptPay0', b22M(p0)); setT('mptPay1', b22M(p1)); setT('mptSave', b22M(sv));
+  setT('mptBe', ($('mptBe').dataset.f || '%m (%y)').replace('%m', fnM(be, 1)).replace('%y', fnM(be / 12, 1)));
+  setT('mptNet', b22M(sv * km - cost)); setT('mptLife', b22M(sv * n - cost));
+}
+function evcCalc(){
+  if(!$('evc')) return;
+  const ids = ['evcKwh', 'evcCost', 'evcYear', 'evcPer', 'evcGas', 'evcSave'], msg = $('evcMsg');
+  const sys = $('evcSys').value, c = fnV('evcCons'), d = fnV('evcDist'), p = fnV('evcPrice'), ls = b20Z('evcLoss'), ge = fnV('evcGasEff'), gp = fnV('evcGasPrice');
+  if((sys !== 'km' && sys !== 'mi') || !fnOk(c, 1e-6, 500) || !fnOk(d, 1e-6, 1e7) || !fnOk(p, 0, 1e4) || !fnOk(ls, 0, 50) || !fnOk(ge, 1e-6, 1000) || !fnOk(gp, 0, 1e4)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const f = 1 + ls / 100, kwh = d * c / 100 * f, cost = kwh * p, gas = sys === 'km' ? d * ge / 100 * gp : d / ge * gp;
+  setT('evcKwh', fnM(kwh, 1) + ' kWh'); setT('evcCost', b22M(cost)); setT('evcYear', b22M(cost * 12)); setT('evcPer', b22M(c * f * p));
+  setT('evcGas', b22M(gas)); setT('evcSave', b22M(gas - cost));
+}
+const B22BP = ['n', 'e', 'one', 'two', 'sev'];
+function bpcCalc(){
+  if(!$('bpc')) return;
+  const ids = ['bpcCat', 'bpcBy', 'bpcAdv', 'bpcPP'], msg = $('bpcMsg');
+  const s = fnV('bpcSys'), d = fnV('bpcDia');
+  if(!fnOk(s, 50, 300) || !fnOk(d, 30, 200)) return b4Fail(ids, msg, 'v');
+  if(s <= d) return b4Fail(ids, msg, 'o');
+  b4Ok(msg);
+  const ls = s > 180 ? 4 : s >= 140 ? 3 : s >= 130 ? 2 : s >= 120 ? 1 : 0, ld = d > 120 ? 4 : d >= 90 ? 3 : d >= 80 ? 2 : 0, lv = Math.max(ls, ld), k = B22BP[lv];
+  const by = ls > ld ? 's' : ld > ls ? 'd' : 'b';
+  setT('bpcCat', $('bpcCat').dataset[k] || k); setT('bpcBy', $('bpcBy').dataset[by] || by); setT('bpcAdv', $('bpcAdv').dataset[k] || '');
+  setT('bpcPP', fnM(s - d, 0) + ' mm Hg');
+}
+function rptCalc(){
+  if(!$('rpt')) return;
+  const ids = ['rptPitch', 'rptAng', 'rptPct', 'rptMul', 'rptRaf', 'rptSurf'], msg = $('rptMsg');
+  const ri = fnV('rptRise'), ru = fnV('rptRun'), ln = fnV('rptLen'), ar = b20Z('rptArea');
+  if(!fnOk(ri, 1e-9, 1e7) || !fnOk(ru, 1e-9, 1e7) || !fnOk(ln, 1e-9, 1e7) || !fnOk(ar, 0, 1e10)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const k = ri / ru, mul = Math.hypot(ri, ru) / ru;
+  setT('rptPitch', fnM(k * 12, 2) + '/12'); setT('rptAng', fnM(Math.atan(k) * 180 / Math.PI, 2) + '°'); setT('rptPct', fnM(k * 100, 1) + ' %');
+  setT('rptMul', fnM(mul, 3)); setT('rptRaf', fnM(ln * mul, 2)); setT('rptSurf', ar > 0 ? fnM(ar * mul, 1) : '—');
+}
+[['bdc', bdcCalc], ['cag', cagCalc], ['mpt', mptCalc], ['evc', evcCalc], ['bpc', bpcCalc], ['rpt', rptCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

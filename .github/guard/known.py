@@ -766,6 +766,26 @@ V += [
 ]
 
 
+# Batch 22 (14 Dec 2026): business days, cat age, mortgage points, EV charging cost, blood pressure, roof pitch.
+V += [
+ ('business-days-calculator.html', {'bdcStart': '2026-12-14', 'bdcEnd': '2026-12-31', 'bdcWe': 'satsun', 'bdcInc': 'y', 'bdcHol': '', 'bdcAdd': 10}, {'bdcBiz': 14, 'bdcCal': 18, 'bdcWkd': 4, 'bdcHolN': 0, 'bdcPlus': T('2026-12-28')}),
+ ('business-days-calculator.html', {'bdcStart': '2026-12-14', 'bdcEnd': '2026-12-31', 'bdcWe': 'satsun', 'bdcInc': 'y', 'bdcHol': '2026-12-25', 'bdcAdd': 10}, {'bdcBiz': 13, 'bdcHolN': 1, 'bdcPlus': T('2026-12-29')}),
+ ('business-days-calculator.html', {'bdcStart': '2027-01-01', 'bdcEnd': '2027-12-31', 'bdcWe': 'frisat', 'bdcInc': 'y', 'bdcHol': '', 'bdcAdd': 0}, {'bdcBiz': 260, 'bdcCal': 365, 'bdcPlus': T('2027-01-01')}),
+ ('cat-age-calculator.html', {'cagY': 10, 'cagM': 0}, {'cagHuman': 56, 'cagStage': T('Mature'), 'cagNext': 60}),
+ ('cat-age-calculator.html', {'cagY': 0, 'cagM': 6}, {'cagHuman': 10, 'cagStage': T('Kitten'), 'cagNext': 15}),
+ ('cat-age-calculator.html', {'cagY': 15, 'cagM': 0}, {'cagHuman': 76, 'cagStage': T('Senior'), 'cagVet': T('6 months')}),
+ ('mortgage-points-calculator.html', {'mptLoan': 180000, 'mptTerm': 30, 'mptRate': 5, 'mptPts': 0.375, 'mptNew': 4.875, 'mptKeep': 10}, {'mptCost': A(675, 0.01), 'mptPay0': A(966.28, 0.01), 'mptPay1': A(952.57, 0.01), 'mptSave': A(13.70, 0.01), 'mptBe': A(49.3, 0.05), 'mptNet': A(969.49, 0.02), 'mptLife': A(4258.48, 0.05)}),
+ ('mortgage-points-calculator.html', {'mptLoan': 300000, 'mptTerm': 30, 'mptRate': 7, 'mptPts': 1, 'mptNew': 6.75, 'mptKeep': 7}, {'mptCost': A(3000, 0.01), 'mptSave': A(50.11, 0.01), 'mptBe': A(59.9, 0.05), 'mptNet': A(1209.51, 0.05)}),
+ ('ev-charging-cost-calculator.html', {'evcSys': 'km', 'evcCons': 18, 'evcDist': 1500, 'evcPrice': 0.18, 'evcLoss': 0, 'evcGasEff': 7, 'evcGasPrice': 1.6}, {'evcKwh': 270, 'evcCost': A(48.60, 0.005), 'evcYear': A(583.20, 0.005), 'evcPer': A(3.24, 0.005), 'evcGas': A(168, 0.005), 'evcSave': A(119.40, 0.005)}),
+ ('ev-charging-cost-calculator.html', {'evcSys': 'mi', 'evcCons': 30, 'evcDist': 1000, 'evcPrice': 0.16, 'evcLoss': 10, 'evcGasEff': 30, 'evcGasPrice': 3.2}, {'evcKwh': 330, 'evcCost': A(52.80, 0.005), 'evcGas': A(106.67, 0.005)}),
+ ('blood-pressure-calculator.html', {'bpcSys': 118, 'bpcDia': 76}, {'bpcCat': T('Normal'), 'bpcPP': 42}),
+ ('blood-pressure-calculator.html', {'bpcSys': 128, 'bpcDia': 85}, {'bpcCat': T('Stage 1'), 'bpcBy': T('Diastolic')}),
+ ('blood-pressure-calculator.html', {'bpcSys': 142, 'bpcDia': 88}, {'bpcCat': T('Stage 2'), 'bpcBy': T('Systolic')}),
+ ('blood-pressure-calculator.html', {'bpcSys': 185, 'bpcDia': 100}, {'bpcCat': T('Severe')}),
+ ('roof-pitch-calculator.html', {'rptRise': 6, 'rptRun': 12, 'rptLen': 12, 'rptArea': 1500}, {'rptAng': A(26.57, 0.005), 'rptPct': 50, 'rptMul': A(1.118, 0.0005), 'rptRaf': A(13.42, 0.005), 'rptSurf': A(1677.1, 0.05)}),
+ ('roof-pitch-calculator.html', {'rptRise': 9, 'rptRun': 12, 'rptLen': 10, 'rptArea': 0}, {'rptAng': A(36.87, 0.005), 'rptPct': 75, 'rptMul': 1.25, 'rptRaf': 12.5}),
+]
+
 
 def parse_num(t):
     if t is None:
