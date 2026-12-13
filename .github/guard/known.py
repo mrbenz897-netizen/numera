@@ -714,6 +714,40 @@ V += [
  ('board-foot-calculator.html', {'bftT': 0.75, 'bftW': 6, 'bftL': 8, 'bftQty': 1, 'bftRule': 'n'}, {'bftEach': 3}),
 ]
 
+# Batch 20 (13 Dec 2026): closing costs, Social Security, carbs, pressure, torque, trig, birthday, bandwidth.
+V += [
+ ('closing-cost-calculator.html', {'ccsPrice': 400000, 'ccsDown': 20, 'ccsOrig': 1, 'ccsPts': 0, 'ccsAppr': 600, 'ccsTitle': 2000, 'ccsTax': 1500, 'ccsOther': 1000, 'ccsPre': 3000, 'ccsCred': 0},
+  {'ccsLoan': 320000, 'ccsLender': 3200, 'ccsThird': 5100, 'ccsTotal': 11300, 'ccsPct': A(2.83, 0.01), 'ccsCash': 91300}),
+ ('closing-cost-calculator.html', {'ccsPrice': 400000, 'ccsDown': 20, 'ccsOrig': 1, 'ccsPts': 1, 'ccsAppr': 600, 'ccsTitle': 2000, 'ccsTax': 1500, 'ccsOther': 1000, 'ccsPre': 3000, 'ccsCred': 5000},
+  {'ccsLender': 6400, 'ccsTotal': 14500, 'ccsNet': 9500, 'ccsCash': 89500}),
+ ('social-security-calculator.html', {'ssbAime': 5000, 'ssbBp': '2026', 'ssbBirth': 1964, 'ssbAgeY': 62, 'ssbAgeM': 0},
+  {'ssbPia': A(2345.80, 0.001), 'ssbFra': T('67'), 'ssbBen': A(1642.06, 0.001), 'ssbPct': A(70, 0.001), 'ssbYear': A(19704.72, 0.001), 'ssbSpouse': A(1172.90, 0.001)}),
+ ('social-security-calculator.html', {'ssbAime': 5000, 'ssbBp': '2026', 'ssbBirth': 1964, 'ssbAgeY': 70, 'ssbAgeM': 0}, {'ssbBen': A(2908.79, 0.001), 'ssbPct': A(124, 0.001)}),
+ ('social-security-calculator.html', {'ssbAime': 5000, 'ssbBp': '2026', 'ssbBirth': 1964, 'ssbAgeY': 64, 'ssbAgeM': 1}, {'ssbBen': A(1889.67, 0.001), 'ssbPct': A(80.56, 0.001)}),
+ ('social-security-calculator.html', {'ssbAime': 9000, 'ssbBp': '2026', 'ssbBirth': 1957, 'ssbAgeY': 62, 'ssbAgeM': 0}, {'ssbPia': A(3413.20, 0.001), 'ssbFra': T('66'), 'ssbBen': A(2474.57, 0.001), 'ssbPct': A(72.5, 0.001)}),
+ ('carb-calculator.html', {'crbCal': 2000, 'crbPct': 50, 'crbMeals': 3},
+  {'crbG': 250, 'crbKcal': 1000, 'crbRange': T('225'), 'crbMeal': A(83.3, 0.05), 'crbDv': A(90.9, 0.05), 'crbRda': T('Yes')}),
+ ('pressure-converter.html', {'prsVal': 1, 'prsFrom': 'bar'},
+  {'prsPa': 100000, 'prsPsi': A(14.5038, 0.0001), 'prsAtm': A(0.986923, 0.000001), 'prsMmhg': A(750.062, 0.001), 'prsInhg': A(29.53, 0.01), 'prsKgf': A(1.01972, 0.00001)}),
+ ('pressure-converter.html', {'prsVal': 1, 'prsFrom': 'atm'}, {'prsPsi': A(14.6959, 0.0001), 'prsMmhg': A(760, 0.001), 'prsTorr': A(760, 0.001), 'prsInhg': A(29.9213, 0.0001)}),
+ ('torque-converter.html', {'trqVal': 100, 'trqFrom': 'Nm'},
+  {'trqLbfft': A(73.7562, 0.0001), 'trqLbfin': A(885.075, 0.001), 'trqOzfin': A(14161.2, 0.1), 'trqKgfm': A(10.1972, 0.0001), 'trqKgfcm': A(1019.72, 0.01)}),
+ ('trig-calculator.html', {'trgAng': 30, 'trgUnit': 'deg', 'trgX': 0.5},
+  {'trgSin': A(0.5, 1e-6), 'trgCos': A(0.866025, 1e-6), 'trgTan': A(0.57735, 1e-6), 'trgCsc': A(2, 1e-6), 'trgSec': A(1.154701, 1e-6), 'trgCot': A(1.732051, 1e-6), 'trgRad': A(0.523599, 1e-6),
+   'trgAsin': T('30'), 'trgAcos': T('60'), 'trgAtan': T('26.5651')}),
+ ('trig-calculator.html', {'trgAng': 90, 'trgUnit': 'deg', 'trgX': 0.5}, {'trgTan': T('undefined'), 'trgSec': T('undefined'), 'trgCot': A(0, 1e-9)}),
+ ('trig-calculator.html', {'trgAng': -180, 'trgUnit': 'deg', 'trgX': 0.5}, {'trgSin': A(0, 1e-9), 'trgTan': A(0, 1e-9), 'trgCsc': T('undefined'), 'trgCot': T('undefined')}),
+ ('trig-calculator.html', {'trgAng': 1, 'trgUnit': 'rad', 'trgX': 0.5}, {'trgSin': A(0.841471, 1e-6), 'trgDeg': A(57.29578, 1e-5)}),
+ ('trig-calculator.html', {'trgAng': 100, 'trgUnit': 'grad', 'trgX': 0.5}, {'trgDeg': A(90, 1e-6), 'trgSin': A(1, 1e-6)}),
+ ('birthday-calculator.html', {'bthDob': '2000-02-29', 'bthOn': '2026-12-13'},
+  {'bthAge': T('26'), 'bthWd': T('Tuesday'), 'bthNext': T('28'), 'bthDays': 77, 'bthTurn': 27, 'bthLived': 9784}),
+ ('birthday-calculator.html', {'bthDob': '1990-06-15', 'bthOn': '2026-06-15'}, {'bthDays': T('Today'), 'bthTurn': 36, 'bthLived': 13149}),
+ ('birthday-calculator.html', {'bthDob': '1990-06-15', 'bthOn': '2026-06-16'}, {'bthDays': 364, 'bthTurn': 37}),
+ ('bandwidth-converter.html', {'bwcVal': 100, 'bwcFrom': 'Mbps'},
+  {'bwcByte': 12500000, 'bwcMB': A(12.5, 0.001), 'bwcGB': A(0.0125, 0.00001), 'bwcKiB': A(12207, 1), 'bwcMiB': A(11.9209, 0.0001), 'bwcHour': A(45, 0.01), 'bwcDay': A(1080, 0.1), 'bwcMonth': A(32.4, 0.01)}),
+]
+
+
 def parse_num(t):
     if t is None:
         return None
