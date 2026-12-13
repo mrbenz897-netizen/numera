@@ -29,6 +29,9 @@ PLAN = {   # AR: only 09:00-23:00 KSA (when the Arab audience is awake), a post 
     ('ar', 'youtube'): [('12:45', 'video'), ('20:15', 'video')],
     ('ar', 'telegram'): [('14:00', 'any'), ('21:30', 'any')],
     ('ar', 'threads'): [('15:15', 'any'), ('22:45', 'any')],
+    # no public API: the guard DMs the owner on Telegram (video + text with a copy button) at these times
+    ('ar', 'whatsapp'): [('12:00', 'video'), ('21:00', 'video')],
+    ('ar', 'snapchat'): [('13:30', 'video'), ('18:30', 'video')],
     # foreign channels in THEIR daytime (= night in Saudi)
     ('en', 'youtube'): [('17:00', 'video'), ('03:00', 'video')],   # 9 am / 7 pm New York
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
@@ -195,6 +198,12 @@ def text_for(p, it):
     if p == 'threads':
         t = '\n\n'.join(x for x in [cap, link] if x)
         return t if len(t) <= 500 else cap[:500 - len(link) - 3].rstrip() + '…\n\n' + link
+    if p == 'whatsapp':   # status: short, link is clickable
+        return '\n'.join(x for x in [it.get('title', ''), link and '👈 ' + link, tags(it, 3)] if x)
+    if p == 'snapchat':   # Spotlight: no links, short
+        return '\n'.join(x for x in [it.get('title', ''), tags(it, 3)] if x)
+    if p == 'tiktok':
+        return '\n\n'.join(x for x in [cap or it.get('title', ''), tags(it)] if x)
     return '\n\n'.join(x for x in [it.get('title', ''), cap, link, tags(it)] if x)
 
 
@@ -320,22 +329,82 @@ def p_tiktok(it, tk):
     with open(path, 'rb') as f:
         http('PUT', r['data']['upload_url'], raw=f.read(),
              headers={'Content-Type': 'video/mp4', 'Content-Range': f'bytes 0-{size - 1}/{size}'}, timeout=900)
-    reminder(it, 'tiktok', 'الفيديو وصل صندوق تيك توك: افتح التطبيق ← الإشعارات ← كمّل النشر، والصق الكلام ده:')
+    reminder(it, 'tiktok', 'الفيديو وصل صندوق تيك توك: افتح التطبيق ← الإشعارات ← كمّل النشر، والصق الوصف اللي تحت 👇')
     return 'tiktok-inbox:' + r['data']['publish_id']
 
 
+LABEL = {'whatsapp': '🟢 وتس', 'snapchat': '👻 سناب', 'tiktok': '🎵 تيك توك'}
+TK = {}   # token store of this run (set in main) - remembers the owner's Telegram chat
+
+
+def tg_call(method, data, files=None):
+    tok = (E('TELEGRAM_BOT_TOKEN') or '').strip()
+    if not tok:
+        raise Skip('missing TELEGRAM_BOT_TOKEN')
+    url = f'https://api.telegram.org/bot{tok}/{method}'
+    if files:
+        b = uuid.uuid4().hex
+        body = b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in data.items())
+        for k, (fn, path, mime) in files.items():
+            body += (f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{fn}"\r\nContent-Type: {mime}\r\n\r\n'.encode()
+                     + open(path, 'rb').read() + b'\r\n')
+        req = urllib.request.Request(url, body + f'--{b}--\r\n'.encode(), {'Content-Type': f'multipart/form-data; boundary={b}'})
+    else:
+        req = urllib.request.Request(url, json.dumps(data).encode(), {'Content-Type': 'application/json'})
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=300))
+    except urllib.error.HTTPError as e:
+        r = json.load(e)
+    if not r.get('ok'):
+        raise RuntimeError(f'telegram {method}: ' + str(r.get('description'))[:300])
+    return r['result']
+
+
+def tg_owner():
+    """Owner's private chat with the bot: secret TELEGRAM_OWNER_CHAT, else remembered, else found in getUpdates (owner pressed Start)."""
+    cid = (E('TELEGRAM_OWNER_CHAT') or '').strip() or (TK.get('tk').get('TG_OWNER_CHAT') if TK.get('tk') else None)
+    if cid:
+        return str(cid)
+    try:
+        ups = tg_call('getUpdates', {'limit': 100, 'allowed_updates': ['message']})
+    except (Skip, RuntimeError):
+        return None
+    chats = [u['message']['chat'] for u in ups if u.get('message', {}).get('chat', {}).get('type') == 'private']
+    if not chats:
+        return None
+    cid = str(chats[-1]['id'])
+    if TK.get('tk'):
+        TK['tk'].put('TG_OWNER_CHAT', cid)
+    return cid
+
+
 def reminder(it, p, intro=None):
-    """Owner reminder as a GitHub issue (GitHub notifies by e-mail / app)."""
+    """Owner reminder: Telegram DM (label وتس/سناب/تيك توك + video + text in a copy box with a copy button); GitHub issue if no chat."""
+    names = {'tiktok': 'تيك توك', 'snapchat': 'سناب شات', 'whatsapp': 'حالة / قناة واتساب'}
+    text, lab = text_for(p, it), LABEL.get(p, p)
+    cid = tg_owner()
+    if cid:
+        esc = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        head = f'<b>{lab}</b>\n' + esc(intro or f'انشر الفيديو ده على {names.get(p, p)} 👇 والوصف في الرسالة اللي تحت')
+        if it.get('video') and p != 'tiktok':   # TikTok already has the video in its inbox
+            tg_call('sendVideo', {'chat_id': cid, 'caption': head, 'parse_mode': 'HTML', 'supports_streaming': 'true'},
+                    {'video': ('calcrely.mp4', video_file(it), 'video/mp4')})
+        else:
+            tg_call('sendMessage', {'chat_id': cid, 'text': head, 'parse_mode': 'HTML'})
+        msg = {'chat_id': cid, 'parse_mode': 'HTML', 'text': f'<b>{lab} • الوصف</b> (دوس على المربع أو زرار النسخ)\n<pre>{esc(text)}</pre>'}
+        if len(text) <= 256:   # Telegram copy button limit
+            msg['reply_markup'] = {'inline_keyboard': [[{'text': f'📋 انسخ وصف {lab.split()[-1]}', 'copy_text': {'text': text}}]]}
+        m = tg_call('sendMessage', msg)
+        return f'tg-dm:{m["message_id"]}'
     tok, repo = E('GITHUB_TOKEN'), E('GITHUB_REPOSITORY')
     if not (tok and repo):
-        raise Skip('no GITHUB_TOKEN for reminder issue')
-    names = {'tiktok': 'تيك توك', 'snapchat': 'سناب شات', 'whatsapp': 'قناة واتساب'}
+        raise Skip('no owner Telegram chat and no GITHUB_TOKEN for reminder issue')
     owner = E('GITHUB_REPOSITORY_OWNER') or repo.split('/')[0]
-    body = f'@{owner} ' + (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
-        f'🎬 الفيديو: {it.get("video") or it.get("image", "")}\n\n```\n{text_for(p, it)}\n```'
+    body = f'@{owner} {lab}: ' + (intro or f'انشر الفيديو ده على {names.get(p, p)} بإيدك:') + '\n\n' + \
+        f'🎬 الفيديو: {it.get("video") or it.get("image", "")}\n\n```\n{text}\n```'
     _, r, _ = http('POST', f'https://api.github.com/repos/{repo}/issues',
-                   {'title': f'📣 {names.get(p, p)} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body,
-                    'assignees': [E('GITHUB_REPOSITORY_OWNER') or repo.split('/')[0]]},  # assigned -> GitHub always e-mails the owner
+                   {'title': f'📣 {lab} ({it["lang"]}): {it.get("title", it["id"])}'[:120], 'body': body,
+                    'assignees': [owner]},  # assigned -> GitHub always e-mails the owner
                    {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json'})
     return r.get('html_url', 'issue')
 
@@ -556,6 +625,12 @@ def main():
         sys.exit(2)
     state = json.load(open(a.state)) if os.path.exists(a.state) and os.path.getsize(a.state) else {}
     tk = Tokens(a.tokens)
+    TK['tk'] = tk
+    if E('TELEGRAM_BOT_TOKEN') and not a.dry_run:
+        try:
+            print('TG bot @' + tg_call('getMe', {})['username'], '| owner chat:', 'found' if tg_owner() else 'NONE (owner must press Start on the bot once)')
+        except Exception as e:  # noqa: BLE001
+            print('TG check failed:', str(e)[:200])
     now = datetime.strptime(a.now, '%Y-%m-%d %H:%M').replace(tzinfo=KSA) if a.now else datetime.now(KSA)
     changed, failed, summary = False, [], []
     # Gap guard: if a channel had no YouTube upload for GAP_H hours and nothing is due, its next queued video goes out now.
