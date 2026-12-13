@@ -662,6 +662,28 @@ V += [
   {'wedPerGuest': 250, 'wedBuffer': 3000, 'wedSpend': 27000, 'wedVenue': 13500, 'wedPhoto': 3510, 'wedOther': 2160}),
 ]
 
+# Batch 18 (13 Dec 2026): RMD, HSA, mileage, A1C, WHR, WHtR, pace, Unix time, contrast.
+V += [
+ ('rmd-calculator.html', {'rmdBal': 500000, 'rmdAge': 75, 'rmdGrow': 5},
+  {'rmdDiv': 24.6, 'rmdAmt': A(20325.20, 0.01), 'rmdPct': A(4.07, 0.01), 'rmdMonthly': A(1693.77, 0.01), 'rmdLeft': A(503658.54, 0.02), 'rmdNext': A(21251.42, 0.02)}),
+ ('hsa-calculator.html', {'hsaCov': 's', 'hsaAge': 'y', 'hsaMonths': 12, 'hsaEmp': 500, 'hsaRate': 22},
+  {'hsaLimit': 5400, 'hsaRoom': 4900, 'hsaMonthly': A(408.33, 0.01), 'hsaSave': 1078}),
+ ('mileage-reimbursement-calculator.html', {'mlgYear': '2026b', 'mlgUnit': 'mi', 'mlgBiz': 1000, 'mlgMed': 200, 'mlgChar': 100},
+  {'mlgBizAmt': 760, 'mlgMedAmt': 47, 'mlgChAmt': 14, 'mlgTotal': 821}),
+ ('a1c-calculator.html', {'a1cMode': 'a', 'a1cGu': 'mg', 'a1cVal': 7},
+  {'a1cMg': 154, 'a1cMmol': 8.6}),
+ ('waist-to-hip-ratio-calculator.html', {'whrSex': 'm', 'whrUnit': 'cm', 'whrWaist': 96, 'whrHip': 100},
+  {'whrRatio': 0.96, 'whrTarget': 90}),
+ ('waist-to-height-ratio-calculator.html', {'whtUnit': 'cm', 'whtWaist': 96.5, 'whtH': 170},
+  {'whtRatio': 0.57, 'whtHalf': 85, 'whtDiff': 11.5}),
+ ('pace-calculator.html', {'pacDist': 10, 'pacU': 'km', 'pacH': 0, 'pacM': 50, 'pacS': 0},
+  {'pacKm': T('5:00'), 'pacKmh': 12, 'pacMph': A(7.46, 0.01), 'pacHalf': T('1:45:29'), 'pacFull': T('3:30:59')}),
+ ('unix-timestamp-converter.html', {'unxTs': '1798761600', 'unxUnit': 'auto', 'unxD': '2027-01-01', 'unxTime': '00:00:00'},
+  {'unxIso': T('2027-01-01T00:00:00.000Z'), 'unxBack': 1798761600}),
+ ('color-contrast-checker.html', {'ccrFg': '#767676', 'ccrBg': '#FFFFFF'}, {'ccrRatio': T('4.54')}),
+ ('color-contrast-checker.html', {'ccrFg': '#777777', 'ccrBg': '#FFFFFF'}, {'ccrRatio': T('4.47')}),
+]
+
 def parse_num(t):
     if t is None:
         return None
