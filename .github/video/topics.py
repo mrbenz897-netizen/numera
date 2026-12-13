@@ -37,8 +37,8 @@ def n(x, lang, dec=0):
     return s.replace(',', 'X').replace('.', ',').replace('X', '.') if lang == 'de' else s
 
 
-END_EN = lambda tool, follow='Follow for more money tricks': ['Try it free:', 'Search: ' + tool, 'No sign-up \u00b7 Free forever', follow]
-END_DE = lambda tool: ['Kostenlos testen:', 'Suche: ' + tool, 'Ohne Anmeldung \u00b7 Kostenlos', 'Folge für mehr Spar-Tipps']
+END_EN = lambda tool, follow='Like \u00b7 Share \u00b7 Follow for more': ['Try it free:', 'Search: ' + tool, 'No sign-up \u00b7 Free forever', follow]
+END_DE = lambda tool: ['Kostenlos testen:', 'Suche: ' + tool, 'Ohne Anmeldung \u00b7 Kostenlos', 'Like \u00b7 Teilen \u00b7 Folgen']
 
 T = {}   # (lang, key) -> topic dict
 
@@ -63,7 +63,7 @@ topic('en', 'mortgage', url='/mortgage-calculator.html', card='hm', tool='Mortga
                  f'At 6%, principal and interest is {money(a, L)} a month.',
                  f'At 7%, it is {money(b, L)} a month.',
                  f'That is about {money(b - a, L)} more every month, and about {money((b - a) * 360, L)} over 30 years.',
-                 'Check your own numbers free on calcrely.com. Follow for more money tricks!'],
+                 'Check your own numbers free on calcrely.com. Like, share, and follow for more money tricks!'],
           title=f'{money(P, L)} house: 6% vs 7%… one point costs {money((b - a) * 360, L)} 😳 #shorts',
           desc=f'A {money(P, L)} house, 20% down, 30 years.\n6% = {money(a, L, 2)} a month. 7% = {money(b, L, 2)} a month.\nAbout {money((b - a) * 360, L)} more over the loan.',
           tags=['#mortgage', '#homebuying', '#realestate', '#money', '#calcrely']))(num(R(2, 'hmPI'), L), num(R(3, 'hmPI'), L)))
@@ -83,7 +83,7 @@ topic('en', 'downpay', url='/down-payment-calculator.html', card='dpm', tool='Do
                  f'That is {money(pi, L)} a month, plus {money(pmi, L)} of mortgage insurance. {money(m10, L)} total.',
                  f'Now 20% down: {money(m20, L)} a month, and no mortgage insurance.',
                  f'About {money(m10 - m20, L)} less every month. But you need {money(c20, L)} in cash instead of {money(c10, L)}.',
-                 'Check your own numbers free on calcrely.com. Follow for more money tricks!'],
+                 'Check your own numbers free on calcrely.com. Like, share, and follow for more money tricks!'],
           title=f'{money(P, L)} home: 10% or 20% down? The difference is {money(m10 - m20, L)} a month 😳 #shorts',
           desc=f'A {money(P, L)} home at 6.5% for 30 years.\n10% down: {money(m10, L, 2)} a month (incl. PMI), {money(c10, L)} cash needed.\n20% down: {money(m20, L, 2)} a month, no PMI, {money(c20, L)} cash needed.',
           tags=['#downpayment', '#homebuying', '#mortgage', '#firsttimehomebuyer', '#calcrely']))(
@@ -104,7 +104,7 @@ topic('en', 'carloan', url='/car-loan-calculator.html', card='al', tool='Car Loa
                  f'Total interest: {money(i5, L)}.',
                  f'Stretch it to 7 years, and the payment drops to {money(m7, L)}. Feels cheaper.',
                  f'But the interest jumps to {money(i7, L)}. The lower payment costs you about {money(i7 - i5, L)} more.',
-                 'Check your loan free on calcrely.com. Follow for more money tricks!'],
+                 'Check your loan free on calcrely.com. Like, share, and follow for more money tricks!'],
           title=f'{money(P - 5000, L)} car loan: 5 or 7 years? The lower payment costs {money(i7 - i5, L)} more 🚗 #shorts',
           desc=f'{money(P - 5000, L)} financed at 7%.\n5 years: {money(m5, L, 2)} a month, {money(i5, L, 2)} interest.\n7 years: {money(m7, L, 2)} a month, {money(i7, L, 2)} interest.',
           tags=['#carloan', '#carbuying', '#personalfinance', '#money', '#calcrely']))(
@@ -125,13 +125,13 @@ topic('en', 'compound', url='/compound-interest-calculator.html', card='ci', too
                  f'Start at 25, and by 65 you have about {money(f40, L)}. You only put in {money(c40, L)}.',
                  f'Wait until 35, and you end up with about {money(f30, L)}.',
                  f'Waiting 10 years costs you about {money(f40 - f30, L)}. This is an example, not investment advice.',
-                 'Run your own numbers free on calcrely.com. Follow for more money tricks!'],
+                 'Run your own numbers free on calcrely.com. Like, share, and follow for more money tricks!'],
           title=f'{money(M, L)} a month: start at 25 or 35? The difference is {money(f40 - f30, L)} 🤯 #shorts',
           desc=f'{money(M, L)} a month at an assumed 7% a year.\n40 years: {money(f40, L)} (you put in {money(c40, L)}).\n30 years: {money(f30, L)}.\nExample only, not investment advice.',
           tags=['#compoundinterest', '#investing', '#personalfinance', '#money', '#calcrely']))(
           num(R(2, 'ciFuture'), L), num(R(2, 'ciContribs'), L), num(R(3, 'ciFuture'), L)))
 
-topic('en', 'bmi', url='/bmi-calculator.html', card='bmi', tool='BMI Calculator', follow='Follow for more quick checks',
+topic('en', 'bmi', url='/bmi-calculator.html', card='bmi', tool='BMI Calculator', follow='Like \u00b7 Share \u00b7 Follow for more',
       variants=[(5, 4, 170), (5, 6, 180), (5, 8, 190), (5, 10, 210), (5, 11, 220), (6, 0, 230), (6, 1, 200), (5, 3, 150), (6, 2, 250), (5, 7, 160)],
       scenes=lambda v: [
           {'set': {'bpUnit': 'imperial'}, 'focus': []},
@@ -146,7 +146,7 @@ topic('en', 'bmi', url='/bmi-calculator.html', card='bmi', tool='BMI Calculator'
                  f'The BMI is {b}. That is in the {cat.lower()} range.',
                  f'A healthy BMI at this height is about {rg[0]} to {rg[1]} pounds.',
                  'BMI is a rough screening number, not a diagnosis. Talk to your doctor about your own health.',
-                 'Check yours free on calcrely.com. Follow for more quick checks!'],
+                 'Check yours free on calcrely.com. Like, share, and follow for more quick checks!'],
           title=f'{v[0]}\'{v[1]}" and {v[2]} lb: what\'s your BMI? ⚖️ #shorts',
           desc=f'{v[0]} ft {v[1]} in, {v[2]} lb → BMI {b} ({cat}, WHO categories).\nHealthy-BMI weight for this height: about {rg[0]}–{rg[1]} lb.\nBMI is a screening number, not a diagnosis.',
           tags=['#bmi', '#health', '#fitness', '#weightloss', '#calcrely']))(
@@ -167,7 +167,7 @@ topic('en', 'rental', url='/rental-yield-calculator.html', card='ryl', tool='Ren
                  f'Now add real life: 5% vacancy, {money(round(v[0] * 0.02), L)} a year in costs, and an 8% management fee.',
                  f'The net yield drops to {n(net, L, 2)}%.',
                  f'And with a 7% mortgage on 75% of the price, the cash flow is about {money(cf, L)} a month.',
-                 'Run the numbers before you buy, free on calcrely.com. Follow for more money tricks!'],
+                 'Run the numbers before you buy, free on calcrely.com. Like, share, and follow for more money tricks!'],
           title=f'{money(v[1], L)} rent on a {money(v[0], L)} house: the real return is {n(net, L, 1)}% 😬 #shorts',
           desc=f'Gross yield {n(g, L, 2)}%. After 5% vacancy, costs and an 8% management fee: net yield {n(net, L, 2)}%.\nWith 25% down and a 7% 30-year mortgage: cash flow about {money(cf, L)} a month.',
           tags=['#realestateinvesting', '#rentalproperty', '#landlord', '#passiveincome', '#calcrely']))(
@@ -189,7 +189,7 @@ topic('de', 'zins', url='/de/compound-interest-calculator.html', card='ci', tool
                  f'Start mit 25: Mit 65 hast du etwa {money(f40, L)}. Eingezahlt hast du nur {money(c40, L)}.',
                  f'Start mit 35: Am Ende sind es etwa {money(f30, L)}.',
                  f'Die 10 Jahre Warten kosten dich etwa {money(f40 - f30, L)}. Ein Beispiel, keine Anlageberatung.',
-                 'Rechne es kostenlos selbst auf calcrely.com. Folge für mehr Spar-Tipps!'],
+                 'Rechne es kostenlos selbst auf calcrely.com. Like, teile und folge für mehr Spar-Tipps!'],
           title=f'{money(M, L)} im Monat: mit 25 oder 35 anfangen? {money(f40 - f30, L)} Unterschied 🤯 #shorts',
           desc=f'{money(M, L)} im Monat bei angenommenen 7 % pro Jahr.\n40 Jahre: {money(f40, L)} (eingezahlt {money(c40, L)}).\n30 Jahre: {money(f30, L)}.\nNur ein Beispiel, keine Anlageberatung.',
           tags=['#zinseszins', '#sparen', '#etf', '#finanzen', '#calcrely']))(
@@ -210,7 +210,7 @@ topic('de', 'auto', url='/de/car-loan-calculator.html', card='al', tool='Autokre
                  f'Zinsen insgesamt: {money(i4, L)}.',
                  f'Über 7 Jahre sinkt die Rate auf {money(m7, L)}. Klingt günstiger.',
                  f'Aber die Zinsen steigen auf {money(i7, L)}. Die kleine Rate kostet dich etwa {money(i7 - i4, L)} mehr.',
-                 'Rechne deinen Kredit kostenlos auf calcrely.com. Folge für mehr Spar-Tipps!'],
+                 'Rechne deinen Kredit kostenlos auf calcrely.com. Like, teile und folge für mehr Spar-Tipps!'],
           title=f'Autokredit {money(P - 3000, L)}: 4 oder 7 Jahre? Die kleine Rate kostet {money(i7 - i4, L)} mehr 🚗 #shorts',
           desc=f'{money(P - 3000, L)} Kredit zu 6 %.\n4 Jahre: {money(m4, L, 2)} im Monat, {money(i4, L, 2)} Zinsen.\n7 Jahre: {money(m7, L, 2)} im Monat, {money(i7, L, 2)} Zinsen.',
           tags=['#autokredit', '#auto', '#finanzen', '#sparen', '#calcrely']))(
@@ -231,7 +231,7 @@ topic('de', 'bmi', url='/de/bmi-calculator.html', card='bmi', tool='BMI-Rechner'
                  f'Der BMI ist {b}. Kategorie: {cat}.',
                  f'Ein gesunder BMI entspricht bei dieser Größe etwa {rg[0]} bis {rg[1]} Kilo.',
                  'Der BMI ist nur ein grober Richtwert, keine Diagnose. Sprich mit deinem Arzt über deine Gesundheit.',
-                 'Teste deinen BMI kostenlos auf calcrely.com. Folge für mehr schnelle Checks!'],
+                 'Teste deinen BMI kostenlos auf calcrely.com. Like, teile und folge für mehr schnelle Checks!'],
           title=f'{v[0]} cm und {v[1]} kg: Wie hoch ist dein BMI? ⚖️ #shorts',
           desc=f'{v[0]} cm, {v[1]} kg → BMI {b} ({cat}, WHO).\nGesundes Gewicht bei dieser Größe: etwa {rg[0]}–{rg[1]} kg.\nDer BMI ist ein Richtwert, keine Diagnose.',
           tags=['#bmi', '#gesundheit', '#abnehmen', '#fitness', '#calcrely']))(
@@ -252,7 +252,7 @@ topic('de', 'miete', url='/de/rental-yield-calculator.html', card='ryl', tool='M
                  f'Jetzt kommen Kaufnebenkosten von 10 Prozent, 3 Prozent Leerstand, Instandhaltung und Verwaltung dazu.',
                  f'Die Nettorendite fällt auf {n(net, L, 2)} Prozent.',
                  f'Mit 20 Prozent Eigenkapital und 4 Prozent Zinsen bleibt ein Cashflow von etwa {money(cf, L)} im Monat.',
-                 'Rechne vor dem Kauf kostenlos auf calcrely.com. Folge für mehr Spar-Tipps!'],
+                 'Rechne vor dem Kauf kostenlos auf calcrely.com. Like, teile und folge für mehr Spar-Tipps!'],
           title=f'{money(v[1], L)} Miete, {money(v[0], L)} Kaufpreis: echte Rendite nur {n(net, L, 1)} % 😬 #shorts',
           desc=f'Bruttorendite {n(g, L, 2)} %. Nach 10 % Kaufnebenkosten, 3 % Leerstand, Instandhaltung und 5 % Verwaltung: Nettorendite {n(net, L, 2)} %.\nMit 20 % Eigenkapital und 4 % Zinsen (30 Jahre): Cashflow etwa {money(cf, L)} im Monat.',
           tags=['#immobilien', '#mietrendite', '#kapitalanlage', '#finanzen', '#calcrely']))(
