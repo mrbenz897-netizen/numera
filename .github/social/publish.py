@@ -18,7 +18,7 @@ KSA = timezone(timedelta(hours=3))
 GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
 THREADS = 'https://graph.threads.net/v1.0'
 WINDOW_H = 48
-GAP_H = 20  # max hours without a YouTube upload per channel
+GAP_H = 14  # max hours without a YouTube upload per channel
 MAX_TRIES = 3
 ACCOUNTS = {  # platform -> languages we have accounts for
     'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],

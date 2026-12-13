@@ -76,12 +76,21 @@ def load_json(p, d):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else d
 
 
+SLOTS = {'ar': ['09:00', '18:00'], 'en': ['03:00', '17:00'], 'de': ['10:00', '20:00']}  # KSA; morning + evening of each audience
+
+
 def next_slot(queue, lang, now):
-    """Every 12 h per channel, starting 30 min from now (no more week-long backlogs)."""
+    """Two uploads a day per channel at fixed morning/evening slots, never a week-long backlog."""
     ats = [datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA) for it in queue
            if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
-    t = max([now + timedelta(minutes=30)] + [a + timedelta(hours=12) for a in ats])
-    return f'{t:%Y-%m-%d %H:%M}'
+    lo = max([now + timedelta(minutes=20)] + [a + timedelta(hours=6) for a in ats])
+    d = lo.date()
+    while True:
+        for hm in SLOTS.get(lang, ['09:00', '18:00']):
+            t = datetime.strptime(f'{d} {hm}', '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
+            if t >= lo:
+                return f'{t:%Y-%m-%d %H:%M}'
+        d += timedelta(days=1)
 
 
 def future_count(queue, lang, now):
