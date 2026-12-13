@@ -6271,8 +6271,8 @@ function whrCalc(){
   if(!fnOk(W, lo, hi) || !fnOk(H, lo, hi)) return b4Fail(ids, msg, 'v');
   b4Ok(msg);
   const rr = Math.round(W / H * 100) / 100, cut = m ? 0.90 : 0.85, wc = inch ? W * 2.54 : W, e = $('whrRisk'), w = $('whrWaistR'), [a, b] = m ? [94, 102] : [80, 88];
-  setT('whrRatio', fnM(rr, 2));
-  setT('whrRisk', (rr >= cut ? e.dataset.hi : e.dataset.lo).replace('%c', fnM(cut, 2)));
+  setT('whrRatio', b4Fix(rr, 2));
+  setT('whrRisk', (rr >= cut ? e.dataset.hi : e.dataset.lo).replace('%c', b4Fix(cut, 2)));
   setT('whrWaistR', wc > b ? w.dataset.s : wc > a ? w.dataset.i : w.dataset.n);
   setT('whrTarget', fnM(cut * H, 1) + (inch ? ' in' : ' cm'));
 }
@@ -6283,7 +6283,7 @@ function whtCalc(){
   if(!fnOk(W, inch ? 12 : 30, inch ? 100 : 250) || !fnOk(Hh, inch ? 40 : 100, inch ? 100 : 250)) return b4Fail(ids, msg, 'v');
   b4Ok(msg);
   const rr = Math.round(W / Hh * 100) / 100, e = $('whtBand'), half = Hh / 2, d = Math.round((W - half) * 10) / 10;
-  setT('whtRatio', fnM(rr, 2));
+  setT('whtRatio', b4Fix(rr, 2));
   setT('whtBand', rr < 0.4 ? e.dataset.lo : rr < 0.5 ? e.dataset.h : rr < 0.6 ? e.dataset.i : e.dataset.hi);
   setT('whtHalf', fnM(half, 1) + u); setT('whtDiff', (d > 0 ? '+' : '') + fnM(d, 1) + u);
 }
