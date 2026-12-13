@@ -747,6 +747,25 @@ V += [
   {'bwcByte': 12500000, 'bwcMB': A(12.5, 0.001), 'bwcGB': A(0.0125, 0.00001), 'bwcKiB': A(12207, 1), 'bwcMiB': A(11.9209, 0.0001), 'bwcHour': A(45, 0.01), 'bwcDay': A(1080, 0.1), 'bwcMonth': A(32.4, 0.01)}),
 ]
 
+# Batch 21 (13 Dec 2026): energy, fuel economy, wind chill, auto lease, rent affordability, fractions.
+V += [
+ ('energy-converter.html', {'encVal': 1, 'encFrom': 'kWh'}, {'encJ': A(3600000, 1), 'encKj': A(3600, 0.01), 'encKcal': A(860.421, 0.001), 'encBtu': A(3412.14, 0.01), 'encWh': A(1000, 0.001)}),
+ ('energy-converter.html', {'encVal': 2000, 'encFrom': 'kcal'}, {'encKj': A(8368, 0.01), 'encKwh': A(2.32444, 0.00001), 'encCal': A(2000000, 1)}),
+ ('fuel-economy-converter.html', {'fecVal': 30, 'fecFrom': 'mpgus'}, {'fecMpgUk': A(36.03, 0.01), 'fecL100': A(7.84, 0.01), 'fecKml': A(12.75, 0.01), 'fecGal': A(3.33, 0.01)}),
+ ('fuel-economy-converter.html', {'fecVal': 8, 'fecFrom': 'l100'}, {'fecMpgUs': A(29.4, 0.01), 'fecKml': A(12.5, 0.001)}),
+ ('wind-chill-calculator.html', {'wchTu': 'f', 'wchT': 0, 'wchVu': 'mph', 'wchV': 15}, {'wchWc': A(-19.4, 0.05), 'wchWc2': A(-28.6, 0.05)}),
+ ('wind-chill-calculator.html', {'wchTu': 'c', 'wchT': -5, 'wchVu': 'kmh', 'wchV': 30}, {'wchWc': A(-13, 0.05), 'wchWc2': A(8.6, 0.05)}),
+ ('auto-lease-calculator.html', {'lsePrice': 35000, 'lseFees': 700, 'lseDown': 2000, 'lseMsrp': 38000, 'lseRes': 58, 'lseTerm': 36, 'lseMf': 0.0025, 'lseTax': 0},
+  {'lseAdj': 33700, 'lseResV': 22040, 'lseDep': A(323.89, 0.001), 'lseRent': A(139.35, 0.001), 'lseBase': A(463.24, 0.001), 'lseTotal': A(18676.6, 0.01), 'lseApr': A(6, 0.001)}),
+ ('auto-lease-calculator.html', {'lsePrice': 18800, 'lseFees': 0, 'lseDown': 0, 'lseMsrp': 12350, 'lseRes': 100, 'lseTerm': 24, 'lseMf': 0.00354, 'lseTax': 0}, {'lseRent': A(110.27, 0.001)}),   # Federal Reserve example
+ ('rent-affordability-calculator.html', {'rnaInc': 60000, 'rnaPer': 'y', 'rnaPct': 30, 'rnaUtil': 150, 'rnaDebt': 300},
+  {'rnaMonthly': 5000, 'rnaMax': 1500, 'rnaRent': 1350, 'rnaYear': 16200, 'rnaSevere': 2500, 'rnaLeft': 3200}),
+ ('fraction-calculator.html', {'frcA': '3/4', 'frcOp': 'add', 'frcB': '1 1/2'}, {'frcRes': T('9/4'), 'frcMix': T('2 1/4'), 'frcDec': A(2.25, 1e-6)}),
+ ('fraction-calculator.html', {'frcA': '5/8', 'frcOp': 'div', 'frcB': '1/4'}, {'frcRes': T('5/2'), 'frcMix': T('2 1/2')}),
+ ('fraction-calculator.html', {'frcA': '1/2', 'frcOp': 'sub', 'frcB': '3/4'}, {'frcRes': T('−1/4'), 'frcDec': A(-0.25, 1e-6)}),
+]
+
+
 
 def parse_num(t):
     if t is None:
