@@ -200,3 +200,7 @@ topic('en', 'rental', url='/rental-yield-calculator.html', card='ryl', tool='Ren
 
 from topics2 import VOICE, LOCALE, HOUR, GEO, PLATFORMS, CTA, ORDER, SEASON  # noqa: E402,F401
 LINK = 'https://calcrely.com'
+from topics3 import ORDER_EN  # noqa: E402
+ORDER['en'] = ORDER_EN
+SEASON[12]['en'] = ['discount', 'heater', 'calories', 'compound']
+SEASON[1]['en'] = ['calories', 'debtcons', 'bmi', 'compound']
