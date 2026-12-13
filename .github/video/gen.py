@@ -43,34 +43,33 @@ async def tts(text, voice, path):
     await edge_tts.Communicate(text, voice, rate='+6%').save(path)
 
 
-def voice_over(texts, lang, base):
-    """One clip per scene, joined with short gaps -> mp3 + exact scene times."""
-    parts, times, t = [], [], 0.0
-    for i, tx in enumerate(texts):
-        p = f'{base}_{i:02d}.mp3'
-        for attempt in range(3):
-            try:
-                asyncio.run(tts(tx, topics.VOICE[lang], p))
+def tts_clip(text, lang, base):
+    """edge-tts with word timings -> (float32 mono 44.1k, [(start, end, word)])."""
+    import edge_tts
+    import numpy as np
+
+    async def go():
+        c = edge_tts.Communicate(text, topics.VOICE[lang], rate='+8%', boundary='WordBoundary')
+        audio, words = bytearray(), []
+        async for ch in c.stream():
+            if ch['type'] == 'audio':
+                audio += ch['data']
+            elif ch['type'] == 'WordBoundary':
+                words.append((ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7, ch['text']))
+        return bytes(audio), words
+    for attempt in range(3):
+        try:
+            mp3, words = asyncio.run(go())
+            if mp3 and words:
                 break
-            except Exception as e:  # network hiccup
-                if attempt == 2:
-                    raise
-                print('tts retry', e)
-        d = duration(p)
-        parts.append(p)
-        times.append([t, t + d + GAP])
-        t += d + GAP
-    inputs, filt = [], ''
-    for i, p in enumerate(parts):
-        inputs += ['-i', p]
-        filt += f'[{i}:a]aresample=24000,apad=pad_dur={GAP}[a{i}];'
-    filt += ''.join(f'[a{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1[out]'
-    out = base + '.mp3'
-    subprocess.run([ff(), '-y', '-loglevel', 'error', *inputs, '-filter_complex', filt, '-map', '[out]',
-                    '-c:a', 'libmp3lame', '-b:a', '160k', out], check=True)
-    times[-1][1] = duration(out)
-    json.dump(times, open(base + '.times.json', 'w'))
-    return out
+        except Exception as e:  # network hiccup
+            print('tts retry', e)
+    else:
+        raise RuntimeError('tts failed')
+    open(base + '.mp3', 'wb').write(mp3)
+    raw = subprocess.run([ff(), '-loglevel', 'error', '-i', base + '.mp3', '-f', 'f32le', '-ac', '1', '-ar', '44100', '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy(), words
 
 
 def load_json(p, d):
@@ -91,30 +90,56 @@ def future_count(queue, lang, now):
     return sum(1 for it in queue if it.get('lang') == lang and 'youtube' in it.get('platforms', []) and it['at'] > n)
 
 
+_TRENDS = {}
+
+
+def trending(lang):
+    """Today's Google Trends searches for the country of this language (lower case titles)."""
+    if lang not in _TRENDS:
+        try:
+            x = urllib.request.urlopen(f'https://trends.google.com/trending/rss?geo={topics.GEO[lang]}', timeout=20).read().decode()
+            _TRENDS[lang] = [t.lower() for t in re.findall(r'<title>([^<]+)</title>', x)[1:]]
+        except Exception as e:
+            print('trends unavailable', e)
+            _TRENDS[lang] = []
+    return _TRENDS[lang]
+
+
 def pick(lang, made):
-    order = topics.ORDER[lang]
-    for vi in range(10):                       # round-robin: topic A v0, topic B v0, ... then v1
-        for key in order:
-            t = topics.T[(lang, key)]
-            if vi < len(t['variants']) and f'auto-{lang}-{key}-{vi:02d}' not in made:
+    """Next topic: today's trending searches first, then the season, then the normal rotation."""
+    def free(key):
+        t = topics.T[(lang, key)]
+        for vi in range(len(t['variants'])):
+            if f'auto-{lang}-{key}-{vi:02d}' not in made:
                 return t, vi
+        return None, None
+    tr = ' | '.join(trending(lang))
+    hot = [k for k in topics.ORDER[lang] if any(re.search(r'(?<!\w)' + re.escape(w) + r'(?!\w)', tr) for w in topics.T[(lang, k)].get('kw', []))]
+    season = topics.SEASON.get(datetime.now(KSA).month, {}).get(lang, [])
+    last = [k.split('-')[2] for k in list(made)[-2:] if k.startswith(f'auto-{lang}-')]
+    for key in hot + season:
+        if key not in last:                  # no same topic twice in a row
+            t, vi = free(key)
+            if t:
+                print(lang, 'picked', key, '(trending)' if key in hot else '(season)')
+                return t, vi
+    counts = {k: sum(1 for m in made if m.startswith(f'auto-{lang}-{k}-')) for k in topics.ORDER[lang]}
+    for key in sorted(topics.ORDER[lang], key=lambda k: (counts[k], k in last)):
+        t, vi = free(key)
+        if t:
+            return t, vi
     return None, None
 
 
 def make(t, vi, lang):
+    import trend
     v = t['variants'][vi]
     slug = f'auto-{lang}-{t["key"]}-{vi:02d}'
-    sdir = os.path.join(WORK, 'specs')
-    os.makedirs(sdir, exist_ok=True)
-    os.makedirs(os.path.join(WORK, 'audio'), exist_ok=True)
-    scenes = t['scenes'](v)
+    for d in ('specs', 'audio', 'videos'):
+        os.makedirs(os.path.join(WORK, d), exist_ok=True)
     loc, tz = topics.LOCALE[lang]
-    end = (topics.END_EN(t['tool'], t['follow']) if t.get('follow') else topics.END_EN(t['tool'])) if lang == 'en' \
-        else topics.END_DE(t['tool'])
-    spec = {'slug': slug, 'url': t['url'], 'card': t['card'], 'title': topics.HEAD[(lang, t['key'])](v),
-            'tool': t['tool'], 'end_lines': end, 'locale': loc, 'tz': tz,
-            'segments': [dict(s, text='.') for s in scenes]}
-    sp = os.path.join(sdir, slug + '.json')
+    spec = {'slug': slug, 'url': t['url'], 'card': t['card'], 'locale': loc, 'tz': tz, 'segments': t['scenes'](v)}
+    sp = os.path.join(WORK, 'specs', slug + '.json')
     json.dump(spec, open(sp, 'w'), ensure_ascii=False, indent=1)
     subprocess.run([sys.executable, os.path.join(HERE, 'capture.py'), sp], check=True)
     cap = json.load(open(os.path.join(WORK, 'build', slug, 'capture.json'), encoding='utf-8'))
@@ -123,21 +148,24 @@ def make(t, vi, lang):
 
     def R(i, fid):
         val = cap['segments'][i]['read'].get(fid, '')
-        if not val or val in ('—', '-', 'NaN'):
-            raise RuntimeError(f'{slug}: empty result {fid} in scene {i}')
+        if not val or val.strip() in ('—', '-', 'NaN', '0'):
+            raise RuntimeError(f'{slug}: empty result {fid} in scene {i}: {val!r}')
         return val
-    w = t['words'](v, R, lang)
-    if len(w['texts']) != len(scenes):
-        raise RuntimeError('scene/text count mismatch')
-    for tx in w['texts'] + [w['title']]:
-        if re.search(r'\bnan\b|\binf\b|None|NaN', tx):
-            raise RuntimeError(f'bad text: {tx}')
-    for s, tx in zip(spec['segments'], w['texts']):
-        s['text'] = tx
-    json.dump(spec, open(sp, 'w'), ensure_ascii=False, indent=1)
-    audio = voice_over(w['texts'], lang, os.path.join(WORK, 'audio', slug))
-    subprocess.run([sys.executable, os.path.join(HERE, 'render.py'), sp, audio], check=True)
+    w = t['beats'](v, R, lang)
+    for b in w['beats']:
+        for tx in [b['say'], json.dumps(b['show'], ensure_ascii=False), w['title']]:
+            if re.search(r'\bnan\b|\binf\b|None|NaN', tx):
+                raise RuntimeError(f'bad text: {tx}')
+        if b['show']['kind'] == 'proof':
+            bx = cap['segments'][b['show']['shot']]['boxes']
+            if b['show']['focus'] not in bx:
+                raise RuntimeError(f'proof box {b["show"]["focus"]} missing')
+    clips = []
+    for i, b in enumerate(w['beats']):
+        wav, words = tts_clip(b['say'], lang, os.path.join(WORK, 'audio', f'{slug}_{i:02d}'))
+        clips.append({'wav': wav, 'words': words})
     mp4 = os.path.join(WORK, 'videos', slug + '.mp4')
+    trend.render(w['beats'], clips, lang, cap, mp4, t.get('music', 'upbeat'), ff(), seed=vi)
     d = duration(mp4)
     if not (12 <= d <= 59) or os.path.getsize(mp4) < 300_000:
         raise RuntimeError(f'{slug}: bad video {d:.1f}s {os.path.getsize(mp4)} bytes')
@@ -169,7 +197,7 @@ def upload(path, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--langs', default='en,de')
+    ap.add_argument('--langs', default='ar,en,de')
     ap.add_argument('--buffer', type=int, default=6)
     ap.add_argument('--max', type=int, default=3)
     ap.add_argument('--dry', action='store_true', help='make the videos, no upload / queue change')
@@ -208,11 +236,11 @@ def main():
                 need -= 1
                 continue
             url = upload(mp4, slug + '.mp4')
-            link = topics.LINK[lang] + t['url']
+            link = topics.LINK + t['url']
             at = next_slot(queue, lang, now)
             item = {'id': slug, 'at': at, 'lang': lang, 'video': url, 'title': w['title'][:100],
                     'youtube_description': w['desc'] + '\n\n' + topics.CTA[lang] + '\n' + link + '\n\n' + ' '.join(w['tags']),
-                    'link': link, 'hashtags': w['tags'], 'platforms': ['youtube'], 'ai': True}
+                    'link': link, 'hashtags': w['tags'], 'platforms': topics.PLATFORMS[lang], 'ai': True}
             queue.append(item)
             made[sid] = {'at': at, 'sec': round(d, 1)}
             done.append((lang, slug))

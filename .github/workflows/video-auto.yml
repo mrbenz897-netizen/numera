@@ -1,4 +1,4 @@
-# حارس الفيديو: يصنع فيديوهات Shorts جديدة لوحده كل يوم (إنجليزي + ألماني) ويحطها في طابور النشر.
+# حارس الفيديو: يصنع فيديوهات Shorts ترند جديدة لوحده كل يوم (عربي + إنجليزي + ألماني) ويحطها في طابور النشر.
 # Opens the live calculator pages, types the inputs, reads the real results, voices them (edge-tts),
 # renders the video, uploads it to the release `branding` and appends it to .github/social/queue.json.
 # social-publish (every 10 min, reads main) then posts it on its day. Keeps ~7 days queued per language.
@@ -10,7 +10,7 @@ on:
     inputs:
       langs:
         description: 'languages (comma separated)'
-        default: 'en,de'
+        default: 'ar,en,de'
       buffer:
         description: 'days to keep queued per language'
         default: '7'
@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
-          pip install -q playwright edge-tts imageio-ffmpeg pillow
+          pip install -q playwright edge-tts imageio-ffmpeg pillow numpy
           python -m playwright install --with-deps chromium
       - name: Make videos
         env:
@@ -49,7 +49,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           DRY=""; [ "${{ github.event.inputs.dry }}" = "true" ] && DRY="--dry"
-          python .github/video/gen.py --langs "${{ github.event.inputs.langs || 'en,de' }}" \
+          python .github/video/gen.py --langs "${{ github.event.inputs.langs || 'ar,en,de' }}" \
             --buffer "${{ github.event.inputs.buffer || '7' }}" --max "${{ github.event.inputs.max || '3' }}" $DRY
       - name: Keep the videos as a download (7 days)
         if: always()
