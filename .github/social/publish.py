@@ -34,6 +34,7 @@ PLAN = {   # AR: only 09:00-23:00 KSA (when the Arab audience is awake), a post 
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
 }
 SLOT_WIN_H = 1.25   # a slot can still be served up to 75 min late (GitHub delays scheduled runs)
+DIALECT = {('ar', 'facebook'): 'eg'}  # Facebook audience = Egyptians: only Egyptian-dialect items (dialect='eg'); all others get Saudi/Gulf items
 POOL_ALIAS = {'telegram': 'facebook'}  # Telegram also uses every AR item made for Facebook
 POOL_FROM = '2026-12-13 00:00'  # older queue items were handled by the old date rule
 PLAN_FROM = '2026-12-13 21:30'  # first slot of the plan
@@ -58,7 +59,8 @@ def plan_slots(items, state, now):
                         and not state.get(it['id'], {}).get(p, {}).get('ok')
                         and state.get(it['id'], {}).get(p, {}).get('tries', 0) < MAX_TRIES
                         and (it['id'], p) not in out
-                        and (kind == 'any' or (kind == 'video') == bool(it.get('video')))]
+                        and (kind == 'any' or (kind == 'video') == bool(it.get('video')))
+                        and it.get('dialect', 'sa') == DIALECT.get((lang, p), 'sa')]
                 pool.sort(key=lambda it: (0 if it['id'].startswith('auto-') else 1, it['at']))
                 if pool:
                     slots[key] = pool[0]['id']; out.add((pool[0]['id'], p))
