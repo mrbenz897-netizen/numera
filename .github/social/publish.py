@@ -362,7 +362,8 @@ def tg_call(method, data, files=None):
 
 def tg_owner():
     """Owner's private chat with the bot: secret TELEGRAM_OWNER_CHAT, else remembered, else found in getUpdates (owner pressed Start)."""
-    cid = (E('TELEGRAM_OWNER_CHAT') or '').strip() or (TK.get('tk').get('TG_OWNER_CHAT') if TK.get('tk') else None)
+    cid = (E('TELEGRAM_OWNER_CHAT') or '').strip() or (TK.get('tk').get('TG_OWNER_CHAT') if TK.get('tk') else None) \
+        or TK.get('state', {}).get('_tg_owner')
     if cid:
         return str(cid)
     try:
@@ -375,6 +376,12 @@ def tg_owner():
     cid = str(chats[-1]['id'])
     if TK.get('tk'):
         TK['tk'].put('TG_OWNER_CHAT', cid)
+    if 'state' in TK:   # backup in posted.json (a chat id alone cannot send anything)
+        TK['state']['_tg_owner'] = cid
+    try:
+        tg_call('sendMessage', {'chat_id': cid, 'text': '✅ تمام! من دلوقتي فيديوهات وتس (12:00 و9:00 م) وسناب (1:30 و6:30 م) ووصف تيك توك هيوصلوك هنا كل يوم، والوصف في مربع جنبه زرار نسخ 📋'})
+    except (Skip, RuntimeError):
+        pass
     return cid
 
 
@@ -626,6 +633,8 @@ def main():
     state = json.load(open(a.state)) if os.path.exists(a.state) and os.path.getsize(a.state) else {}
     tk = Tokens(a.tokens)
     TK['tk'] = tk
+    TK['state'] = state
+    owner0 = state.get('_tg_owner')
     if E('TELEGRAM_BOT_TOKEN') and not a.dry_run:
         try:
             print('TG bot @' + tg_call('getMe', {})['username'], '| owner chat:', 'found' if tg_owner() else 'NONE (owner must press Start on the bot once)')
@@ -717,6 +726,7 @@ def main():
 
     print('\n'.join(summary) or 'nothing due')
     if not a.dry_run:
+        changed = changed or state.get('_tg_owner') != owner0
         if changed:
             json.dump(state, open(a.state, 'w'), ensure_ascii=False, indent=1)
         if tk.save():
