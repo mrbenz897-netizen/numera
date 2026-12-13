@@ -633,6 +633,35 @@ V += [
   {'sqfM': 20, 'sqfFt': 20 / 0.09290304, 'sqfCost': 600}),
 ]
 
+# Batch 17 (13 Dec 2026): personal loan, HELOC, capital gains, fence, deck, cubic yard, cooking, dog age, height, wedding.
+_b17p = 10000 * (0.115 / 12) / (1 - (1 + 0.115 / 12) ** -36)
+V += [
+ ('personal-loan-calculator.html', {'plnAmt': 10000, 'plnRate': 11.5, 'plnTerm': 36, 'plnFee': 5, 'plnFeeMode': 'deduct'},
+  {'plnPay': _b17p, 'plnRecv': 9500, 'plnInt': _b17p * 36 - 10000, 'plnCost': _b17p * 36 - 9500, 'plnApr': A(15.09, 0.01)}),
+ ('heloc-calculator.html', {'hlcHome': 450000, 'hlcMort': 250000, 'hlcCltv': 85, 'hlcDraw': 50000, 'hlcRate': 8.5, 'hlcDrawYrs': 10, 'hlcRepYrs': 20},
+  {'hlcEq': 200000, 'hlcLine': 132500, 'hlcIo': 50000 * 0.085 / 12, 'hlcRep': 50000 * (0.085 / 12) / (1 - (1 + 0.085 / 12) ** -240)}),
+ ('capital-gains-tax-calculator.html', {'cgtYear': '2026', 'cgtStatus': 's', 'cgtTerm': 'long', 'cgtInc': 80000, 'cgtBuy': 20000, 'cgtSell': 50000, 'cgtCost': 0, 'cgtMagi': ''},
+  {'cgtGain': 30000, 'cgtTax': 4500, 'cgtNiit': 0, 'cgtEff': 15}),
+ ('capital-gains-tax-calculator.html', {'cgtYear': '2026', 'cgtStatus': 'j', 'cgtTerm': 'long', 'cgtInc': 60000, 'cgtBuy': 0, 'cgtSell': 300000, 'cgtCost': 0, 'cgtMagi': ''},
+  {'cgtTax': (300000 - 38900) * 0.15, 'cgtNiit': 5403.60}),   # MAGI blank → taxable income + gain + 32,200 std deduction
+ ('capital-gains-tax-calculator.html', {'cgtYear': '2027', 'cgtStatus': 'm', 'cgtTerm': 'long', 'cgtInc': 40000, 'cgtBuy': 0, 'cgtSell': 200000, 'cgtCost': 0, 'cgtMagi': ''},
+  {'cgtTax': (240000 - 51050) * 0.15, 'cgtNiit': 5000.80}),
+ ('fence-calculator.html', {'fncUnit': 'ft', 'fncLen': 150, 'fncSpace': 8, 'fncGates': 1, 'fncGateW': 4, 'fncRailN': 2, 'fncPicketW': 5.5, 'fncGap': 0.5, 'fncPrice': 25},
+  {'fncNet': 146, 'fncSec': 19, 'fncPosts': 21, 'fncRails': 38, 'fncPickets': 292, 'fncCost': 3750}),
+ ('deck-calculator.html', {'dckSys': 'imp', 'dckL': 16, 'dckW': 12, 'dckBoardW': 5.5, 'dckGap': 0.125, 'dckBoardLen': 16, 'dckJoist': 16, 'dckWaste': 10, 'dckPrice': 30},
+  {'dckArea': 192, 'dckRows': 26, 'dckBoards': 29, 'dckJoists': 13, 'dckScrews': 676, 'dckCost': 870}),
+ ('cubic-yard-calculator.html', {'cydShape': 'rect', 'cydUnit': 'ft', 'cydL': 10, 'cydW': 10, 'cydDu': 'in', 'cydD': 4, 'cydQty': 1, 'cydWaste': 10, 'cydPrice': 150, 'cydPu': 'yd3'},
+  {'cydYd': 100 / 3 / 27, 'cydFt': 100 / 3, 'cydM': 100 / 3 * 0.028316846592, 'cydCost': 100 / 3 / 27 * 1.1 * 150}),
+ ('cooking-measurement-converter.html', {'ckcSys': 'us', 'ckcVal': 1, 'ckcFrom': 'cup', 'ckcSf': 4, 'ckcSt': 6},
+  {'ckcMl': A(354.9, 0.1), 'ckcTsp': 72, 'ckcCup': 1.5}),
+ ('dog-age-calculator.html', {'dgaYears': 4, 'dgaMonths': 0, 'dgaSize': 'l'},
+  {'dgaEpi': A(16 * math.log(4) + 31, 0.6), 'dgaAvma': 34, 'dga7': 28}),
+ ('height-calculator.html', {'hgtUnit': 'cm', 'hgtMcm': 165, 'hgtFcm': 178},
+  {'hgtBoy': 178.0, 'hgtGirl': 165.0, 'hgtBoyR': T('169.5'), 'hgtGirlR': T('173.5'), 'hgtBoyP': T('z 0.16'), 'hgtGirlP': T('z 0.26')}),
+ ('wedding-budget-calculator.html', {'wedBudget': 30000, 'wedGuests': 120, 'wedBuf': 10},
+  {'wedPerGuest': 250, 'wedBuffer': 3000, 'wedSpend': 27000, 'wedVenue': 13500, 'wedPhoto': 3510, 'wedOther': 2160}),
+]
+
 def parse_num(t):
     if t is None:
         return None
