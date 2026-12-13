@@ -785,6 +785,21 @@ V += [
  ('roof-pitch-calculator.html', {'rptRise': 6, 'rptRun': 12, 'rptLen': 12, 'rptArea': 1500}, {'rptAng': A(26.57, 0.005), 'rptPct': 50, 'rptMul': A(1.118, 0.0005), 'rptRaf': A(13.42, 0.005), 'rptSurf': A(1677.1, 0.05)}),
  ('roof-pitch-calculator.html', {'rptRise': 9, 'rptRun': 12, 'rptLen': 10, 'rptArea': 0}, {'rptAng': A(36.87, 0.005), 'rptPct': 75, 'rptMul': 1.25, 'rptRaf': 12.5}),
 ]
+# Batch 23 (14 Dec 2026): pool volume, paver, wallpaper, dividend yield.
+V += [
+ ('pool-volume-calculator.html', {'plvShape': 'rect', 'plvSys': 'ft', 'plvL': 32, 'plvW': 16, 'plvD1': 3.5, 'plvD2': 8, 'plvFlow': 10}, {'plvArea': A(512, 0.01), 'plvVol': A(2944, 0.01), 'plvGal': A(22022.65, 0.01), 'plvLit': A(83364.80, 0.01), 'plvFill': A(36.70, 0.01)}),
+ ('pool-volume-calculator.html', {'plvShape': 'round', 'plvSys': 'ft', 'plvL': 24, 'plvW': 16, 'plvD1': 4, 'plvD2': 4, 'plvFlow': 0}, {'plvArea': A(452.39, 0.01), 'plvGal': A(13536.43, 0.01)}),
+ ('pool-volume-calculator.html', {'plvShape': 'oval', 'plvSys': 'ft', 'plvL': 30, 'plvW': 15, 'plvD1': 4.5, 'plvD2': 4.5, 'plvFlow': 0}, {'plvArea': A(353.43, 0.01), 'plvGal': A(11897.25, 0.01)}),
+ ('pool-volume-calculator.html', {'plvShape': 'rect', 'plvSys': 'm', 'plvL': 8, 'plvW': 4, 'plvD1': 1.5, 'plvD2': 1.5, 'plvFlow': 40}, {'plvVol': A(48, 0.01), 'plvLit': A(48000, 0.01), 'plvGal': A(12680.26, 0.01), 'plvFill': A(20, 0.01)}),
+ ('paver-calculator.html', {'pvrSys': 'ft', 'pvrL': 12, 'pvrW': 10, 'pvrPL': 8, 'pvrPW': 4, 'pvrWaste': 10, 'pvrBase': 4, 'pvrSand': 1, 'pvrPrice': 0.6}, {'pvrArea': A(120, 0.01), 'pvrPer': A(4.5, 0.01), 'pvrNeed': 540, 'pvrBuy': 594, 'pvrBaseV': T('1.48 yd³'), 'pvrSandV': T('0.37 yd³'), 'pvrCost': A(356.40, 0.01)}),
+ ('paver-calculator.html', {'pvrSys': 'm', 'pvrL': 4, 'pvrW': 3, 'pvrPL': 20, 'pvrPW': 10, 'pvrWaste': 10, 'pvrBase': 15, 'pvrSand': 3, 'pvrPrice': 0}, {'pvrPer': A(50, 0.01), 'pvrNeed': 600, 'pvrBuy': 660, 'pvrBaseV': A(1.8, 0.01), 'pvrSandV': A(0.36, 0.01)}),
+ ('paver-calculator.html', {'pvrSys': 'ft', 'pvrL': 12, 'pvrW': 12, 'pvrPL': 8, 'pvrPW': 4, 'pvrWaste': 10, 'pvrBase': 0, 'pvrSand': 0, 'pvrPrice': 0}, {'pvrNeed': 648, 'pvrBuy': 713}),
+ ('wallpaper-calculator.html', {'wlpSys': 'ft', 'wlpL': 12, 'wlpW': 10, 'wlpH': 8, 'wlpOpen': 36, 'wlpRw': 20.5, 'wlpRl': 33, 'wlpRep': 0, 'wlpPrice': 30}, {'wlpArea': A(316, 0.01), 'wlpStrips': 24, 'wlpDrops': 4, 'wlpRolls': 6, 'wlpRollsA': 6, 'wlpCost': A(180, 0.01)}),
+ ('wallpaper-calculator.html', {'wlpSys': 'm', 'wlpL': 4, 'wlpW': 3.5, 'wlpH': 2.5, 'wlpOpen': 3.5, 'wlpRw': 53, 'wlpRl': 10.05, 'wlpRep': 0, 'wlpPrice': 0}, {'wlpArea': A(34, 0.01), 'wlpStrips': 26, 'wlpDrops': 4, 'wlpRolls': 7, 'wlpRollsA': 7}),
+ ('wallpaper-calculator.html', {'wlpSys': 'm', 'wlpL': 4, 'wlpW': 3.5, 'wlpH': 2.5, 'wlpOpen': 3.5, 'wlpRw': 53, 'wlpRl': 10.05, 'wlpRep': 64, 'wlpPrice': 0}, {'wlpDrops': 3, 'wlpRolls': 9}),
+ ('dividend-yield-calculator.html', {'dvyPrice': 50, 'dvyDiv': 0.5, 'dvyFreq': '4', 'dvyShares': 100, 'dvyCost': 40}, {'dvyAnnual': A(2, 0.001), 'dvyYield': A(4, 0.001), 'dvyIncome': A(200, 0.001), 'dvyMonthly': A(16.67, 0.001), 'dvyYoc': A(5, 0.001)}),
+ ('dividend-yield-calculator.html', {'dvyPrice': 20, 'dvyDiv': 0.1, 'dvyFreq': '12', 'dvyShares': 0, 'dvyCost': 0}, {'dvyAnnual': A(1.2, 0.001), 'dvyYield': A(6, 0.001)}),
+]
 
 
 def parse_num(t):

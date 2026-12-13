@@ -6805,3 +6805,65 @@ function rptCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 23 (14 Dec 2026): pool volume, paver, wallpaper, dividend yield ===== */
+const b23C = x => Math.ceil(Math.round(x * 1e6) / 1e6);
+const b23F = x => Math.floor(Math.round(x * 1e6) / 1e6);
+const b23I = x => nwNum(x, 0);
+function plvCalc(){
+  if(!$('plv')) return;
+  const ids = ['plvArea', 'plvAvg', 'plvVol', 'plvGal', 'plvLit', 'plvFill'], msg = $('plvMsg');
+  const sh = $('plvShape').value, m = $('plvSys').value === 'm';
+  const L = fnV('plvL'), W = sh === 'round' ? 1 : fnV('plvW'), d1 = fnV('plvD1'), d2 = fnV('plvD2'), fl = b20Z('plvFlow');
+  if(!fnOk(L, 1e-9, 1e5) || !fnOk(W, 1e-9, 1e5) || !fnOk(d1, 1e-9, 1e3) || !fnOk(d2, 1e-9, 1e3) || !fnOk(fl, 0, 1e7)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const area = sh === 'round' ? Math.PI * L * L / 4 : sh === 'oval' ? Math.PI * L * W / 4 : L * W;
+  const avg = (d1 + d2) / 2, vol = area * avg;
+  const lit = m ? vol * 1000 : vol * 28.316846592, gal = lit / 3.785411784, u = m ? 'm' : 'ft';
+  setT('plvArea', b22M(area) + ' ' + u + '²'); setT('plvAvg', b22M(avg) + ' ' + u); setT('plvVol', b22M(vol) + ' ' + u + '³');
+  setT('plvGal', b22M(gal) + ' gal'); setT('plvLit', b22M(lit) + ' L');
+  setT('plvFill', fl > 0 ? b22M((m ? lit : gal) / fl / 60) + ' h' : '—');
+}
+function pvrCalc(){
+  if(!$('pvr')) return;
+  const ids = ['pvrArea', 'pvrPer', 'pvrNeed', 'pvrBuy', 'pvrBaseV', 'pvrSandV', 'pvrCost'], msg = $('pvrMsg');
+  const m = $('pvrSys').value === 'm';
+  const L = fnV('pvrL'), W = fnV('pvrW'), pl = fnV('pvrPL'), pw = fnV('pvrPW'), w = b20Z('pvrWaste'), bs = b20Z('pvrBase'), sd = b20Z('pvrSand'), pr = b20Z('pvrPrice');
+  if(!fnOk(L, 1e-9, 1e5) || !fnOk(W, 1e-9, 1e5) || !fnOk(pl, 1e-9, 1e4) || !fnOk(pw, 1e-9, 1e4) || !fnOk(w, 0, 50) || !fnOk(bs, 0, 1e3) || !fnOk(sd, 0, 1e3) || !fnOk(pr, 0, 1e7)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const area = L * W, face = m ? pl * pw / 10000 : pl * pw / 144, need = b23C(area / face), buy = b23C(area / face * (1 + w / 100));
+  const vol = d => { if(!(d > 0)) return '—'; const v = m ? area * d / 100 : area * d / 12; return m ? b22M(v) + ' m³' : b22M(v) + ' ft³ · ' + b22M(v / 27) + ' yd³'; };
+  setT('pvrArea', b22M(area) + (m ? ' m²' : ' ft²')); setT('pvrPer', b22M(1 / face)); setT('pvrNeed', b23I(need)); setT('pvrBuy', b23I(buy));
+  setT('pvrBaseV', vol(bs)); setT('pvrSandV', vol(sd)); setT('pvrCost', pr > 0 ? b22M(buy * pr) : '—');
+}
+function wlpCalc(){
+  if(!$('wlp')) return;
+  const ids = ['wlpArea', 'wlpStrips', 'wlpDrops', 'wlpRolls', 'wlpRollsA', 'wlpCost'], msg = $('wlpMsg');
+  const m = $('wlpSys').value === 'm', k = m ? 100 : 12;
+  const L = fnV('wlpL'), W = fnV('wlpW'), H = fnV('wlpH'), op = b20Z('wlpOpen'), rw = fnV('wlpRw'), rl = fnV('wlpRl'), rep = b20Z('wlpRep'), pr = b20Z('wlpPrice');
+  if(!fnOk(L, 1e-9, 1e4) || !fnOk(W, 1e-9, 1e4) || !fnOk(H, 1e-9, 1e3) || !fnOk(op, 0, 1e7) || !fnOk(rw, 1e-9, 1e4) || !fnOk(rl, 1e-9, 1e4) || !fnOk(rep, 0, 1e4) || !fnOk(pr, 0, 1e7)) return b4Fail(ids, msg, 'v');
+  const per = 2 * (L + W), net = per * H - op, width = (per - op / H) * k;
+  if(!(net > 0)) return b4Fail(ids, msg, 'v');
+  const drops = b23F(rl * k / (H * k + rep));
+  if(drops < 1) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const strips = b23C(width / rw), rolls = Math.ceil(strips / drops), rollsA = b23C(net / (rw / k * rl));
+  setT('wlpArea', b22M(net) + (m ? ' m²' : ' ft²')); setT('wlpStrips', b23I(strips)); setT('wlpDrops', b23I(drops));
+  setT('wlpRolls', b23I(rolls)); setT('wlpRollsA', b23I(rollsA)); setT('wlpCost', pr > 0 ? b22M(rolls * pr) : '—');
+}
+function dvyCalc(){
+  if(!$('dvy')) return;
+  const ids = ['dvyAnnual', 'dvyYield', 'dvyIncome', 'dvyMonthly', 'dvyYoc'], msg = $('dvyMsg');
+  const p = fnV('dvyPrice'), d = fnV('dvyDiv'), f = +$('dvyFreq').value, sh = b20Z('dvyShares'), c = b20Z('dvyCost');
+  if(!fnOk(p, 1e-9, 1e9) || !fnOk(d, 0, 1e9) || ![1, 2, 4, 12].includes(f) || !fnOk(sh, 0, 1e12) || !fnOk(c, 0, 1e9)) return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const a = d * f, inc = a * sh;
+  setT('dvyAnnual', b22M(a)); setT('dvyYield', b22M(a / p * 100) + ' %');
+  setT('dvyIncome', sh > 0 ? b22M(inc) : '—'); setT('dvyMonthly', sh > 0 ? b22M(inc / 12) : '—'); setT('dvyYoc', c > 0 ? b22M(a / c * 100) + ' %' : '—');
+}
+[['plv', plvCalc], ['pvr', pvrCalc], ['wlp', wlpCalc], ['dvy', dvyCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
