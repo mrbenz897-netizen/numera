@@ -22,13 +22,13 @@ WINDOW_H = 48
 GAP_H = 14  # max hours without a YouTube upload per channel (only for channels outside PLAN)
 # Fixed daily plan (KSA): same times every day, 2 h between platforms, videos and image posts mixed.
 # Each slot posts the next unposted item for that platform: newest trend videos (auto-*) first, then the pool by date.
-PLAN = {
-    ('ar', 'facebook'): [('08:00', 'video'), ('18:00', 'image')],
-    ('ar', 'instagram'): [('10:00', 'video'), ('20:00', 'image')],
-    ('ar', 'tiktok'): [('12:00', 'video'), ('22:00', 'video')],
-    ('ar', 'youtube'): [('14:00', 'video'), ('00:00', 'video')],
-    ('ar', 'telegram'): [('16:00', 'any')],
-    ('ar', 'threads'): [('06:00', 'any')],
+PLAN = {   # AR: one post every 2 h round the clock, each platform twice a day, 12 h apart
+    ('ar', 'youtube'): [('00:00', 'video'), ('12:00', 'video')],
+    ('ar', 'telegram'): [('02:00', 'any'), ('14:00', 'any')],
+    ('ar', 'threads'): [('04:00', 'any'), ('16:00', 'any')],
+    ('ar', 'facebook'): [('06:00', 'video'), ('18:00', 'image')],
+    ('ar', 'instagram'): [('08:00', 'video'), ('20:00', 'image')],
+    ('ar', 'tiktok'): [('10:00', 'video'), ('22:00', 'video')],
     ('en', 'youtube'): [('03:00', 'video'), ('17:00', 'video')],   # 7 pm / 9 am New York
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
 }
