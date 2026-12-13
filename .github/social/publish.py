@@ -18,6 +18,7 @@ KSA = timezone(timedelta(hours=3))
 GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
 THREADS = 'https://graph.threads.net/v1.0'
 WINDOW_H = 48
+GAP_H = 20  # max hours without a YouTube upload per channel
 MAX_TRIES = 3
 ACCOUNTS = {  # platform -> languages we have accounts for
     'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
@@ -474,6 +475,17 @@ def main():
     tk = Tokens(a.tokens)
     now = datetime.strptime(a.now, '%Y-%m-%d %H:%M').replace(tzinfo=KSA) if a.now else datetime.now(KSA)
     changed, failed, summary = False, [], []
+    # Gap guard: if a channel had no YouTube upload for GAP_H hours and nothing is due, its next queued video goes out now.
+    for lang in ACCOUNTS['youtube']:
+        mine = [it for it in items if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
+        last = max([datetime.fromisoformat(state[it['id']]['youtube']['at']) for it in mine
+                    if state.get(it['id'], {}).get('youtube', {}).get('ok')] or [now - timedelta(days=99)])
+        due = [it for it in mine if not state.get(it['id'], {}).get('youtube', {}).get('ok')
+               and datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA) <= now]
+        future = sorted([it for it in mine if datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA) > now], key=lambda it: it['at'])
+        if (now - last).total_seconds() > GAP_H * 3600 and not due and future:
+            print(f'GAP GUARD {lang}: last upload {last:%Y-%m-%d %H:%M}, moving {future[0]["id"]} from {future[0]["at"]} to now')
+            future[0]['at'] = now.strftime('%Y-%m-%d %H:%M')
 
     for it in items:
         at = datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA)

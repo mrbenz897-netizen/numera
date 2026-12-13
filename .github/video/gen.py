@@ -77,12 +77,11 @@ def load_json(p, d):
 
 
 def next_slot(queue, lang, now):
-    days = [datetime.strptime(it['at'], '%Y-%m-%d %H:%M').date() for it in queue
-            if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
-    first = (now + timedelta(days=1)).date()
-    last = max(days) if days else first - timedelta(days=1)
-    d = max(first, last + timedelta(days=1))
-    return f'{d:%Y-%m-%d} {topics.HOUR[lang]}'
+    """Every 12 h per channel, starting 30 min from now (no more week-long backlogs)."""
+    ats = [datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA) for it in queue
+           if it.get('lang') == lang and 'youtube' in it.get('platforms', [])]
+    t = max([now + timedelta(minutes=30)] + [a + timedelta(hours=12) for a in ats])
+    return f'{t:%Y-%m-%d %H:%M}'
 
 
 def future_count(queue, lang, now):
