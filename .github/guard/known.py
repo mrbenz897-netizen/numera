@@ -583,6 +583,56 @@ if _next:
     V.append(('ramadan-countdown.html', {'rdAdjust': '0'}, {'rdStart': T(_next[1]), 'rdEid': T(_next[2])}))
 
 
+# Batch 16 (13 Dec 2026): US tax / retirement / budgeting / health / area — expected values computed here.
+def _b16_tax26s(ti):   # 2026 single brackets (Rev. Proc. 2025-32 §4.01)
+    tops, rates, t, lo = [12400, 50400, 105700, 201775, 256225, 640600, 1e18], [.10, .12, .22, .24, .32, .35, .37], 0.0, 0
+    for hi, r in zip(tops, rates):
+        if ti > lo: t += (min(ti, hi) - lo) * r
+        lo = hi
+    return t
+def _b16_roth(magi, lo, w, lim):
+    if magi <= lo: return lim
+    if magi >= lo + w: return 0
+    x = math.ceil(lim * (lo + w - magi) / w / 10) * 10
+    return max(x, 200)
+_cdfB = 10 * 90 + 6.25 * 178 - 5 * 35 + 5
+V += [
+ ('federal-income-tax-calculator.html', {'fitYear': '2026', 'fitStatus': 's', 'fitGross': 85000, 'fitPre': 5000, 'fitItem': 0, 'fitCredits': 0, 'fitWith': 9000},
+  {'fitTi': 85000 - 5000 - 16100, 'fitTax': _b16_tax26s(63900), 'fitEff': _b16_tax26s(63900) / 85000 * 100, 'fitBal': T('230')}),
+ ('federal-income-tax-calculator.html', {'fitYear': '2026', 'fitStatus': 's', 'fitGross': 250000, 'fitPre': 0, 'fitItem': 0, 'fitCredits': 0, 'fitWith': 0},
+  {'fitTi': 250000 - 16100, 'fitTax': _b16_tax26s(233900)}),
+ ('401k-calculator.html', {'fokSalary': 60000, 'fokPct': 4, 'fokMatch': 50, 'fokMatchUp': 6, 'fokRaise': 2, 'fokBal': 20000, 'fokRet': 7, 'fokAge': 30, 'fokRetAge': 67},
+  {'fokMiss': T('600')}),
+ ('roth-ira-calculator.html', {'rthYear': '2026', 'rthStatus': 's', 'rthMagi': 160000, 'rthComp': 160000, 'rthAge': 35, 'rthWant': 7500, 'rthBal': 0, 'rthRet': 7, 'rthRetAge': 65},
+  {'rthMax': _b16_roth(160000, 153000, 15000, 7500)}),
+ ('roth-ira-calculator.html', {'rthYear': '2026', 'rthStatus': 's', 'rthMagi': 167950, 'rthComp': 167950, 'rthAge': 35, 'rthWant': 7500},
+  {'rthMax': _b16_roth(167950, 153000, 15000, 7500)}),
+ ('roth-ira-calculator.html', {'rthYear': '2027', 'rthStatus': 'j', 'rthMagi': 255000, 'rthComp': 255000, 'rthAge': 52, 'rthWant': 8600},
+  {'rthMax': _b16_roth(255000, 250000, 10000, 8600)}),
+ ('roth-ira-calculator.html', {'rthYear': '2026', 'rthStatus': 's', 'rthMagi': 120000, 'rthComp': 120000, 'rthAge': 35, 'rthWant': 7500},
+  {'rthMax': 7500}),
+ ('cd-calculator.html', {'cdcDep': 10000, 'cdcRate': 4.25, 'cdcType': 'apy', 'cdcComp': '365', 'cdcTerm': 12, 'cdcTax': 22},
+  {'cdcValue': 10425, 'cdcInt': 425, 'cdcAfter': 425 * 0.78}),
+ ('cd-calculator.html', {'cdcDep': 10000, 'cdcRate': 4.25, 'cdcType': 'apr', 'cdcComp': '12', 'cdcTerm': 18, 'cdcTax': 0},
+  {'cdcValue': 10000 * (1 + 0.0425 / 12) ** 18, 'cdcApy': ((1 + 0.0425 / 12) ** 12 - 1) * 100}),
+ ('net-worth-calculator.html', {'nwtCash': 15000, 'nwtInv': 25000, 'nwtRet': 60000, 'nwtHome': 350000, 'nwtCar': 18000, 'nwtOther': 5000,
+   'nwtMort': 240000, 'nwtCarLoan': 12000, 'nwtStud': 20000, 'nwtCc': 3500, 'nwtDebt': 0},
+  {'nwtAssets': 473000, 'nwtLiab': 275500, 'nwtNet': 197500, 'nwtEquity': 110000, 'nwtLiquid': 36500, 'nwtRatio': 275500 / 473000 * 100}),
+ ('emergency-fund-calculator.html', {'efcHousing': 1500, 'efcUtil': 250, 'efcFood': 500, 'efcTrans': 350, 'efcIns': 300, 'efcDebt': 200, 'efcOther': 150,
+   'efcMonths': 6, 'efcHave': 3000, 'efcSave': 400},
+  {'efcMonthly': 3250, 'efcTarget': 19500, 'efcGap': 16500, 'efcCover': 3000 / 3250, 'efcTime': T(str(math.ceil(16500 / 400)))}),
+ ('budget-calculator.html', {'bgtIncome': 4000, 'bgtNeedsPct': 50, 'bgtWantsPct': 30, 'bgtSavePct': 20, 'bgtNeeds': 2300, 'bgtWants': 1100, 'bgtSave': 600},
+  {'bgtN': 2000, 'bgtW': 1200, 'bgtS': 800, 'bgtYear': 9600, 'bgtDN': T('300'), 'bgtDW': T('100'), 'bgtDS': T('200'), 'bgtLeft': 0}),
+ ('credit-utilization-calculator.html', {'cruB1': 1200, 'cruL1': 5000, 'cruB2': 800, 'cruL2': 3000, 'cruB3': 0, 'cruL3': 2000, 'cruB4': '', 'cruL4': '', 'cruTarget': 10},
+  {'cruBal': 2000, 'cruLim': 10000, 'cruUtil': 20.0, 'cruMax': T('2'), 'cruAvail': 8000, 'cruPay': 1000}),
+ ('calorie-deficit-calculator.html', {'cdfSex': 'm', 'cdfAge': 35, 'cdfWu': 'kg', 'cdfW': 90, 'cdfGoal': 80, 'cdfHu': 'cm', 'cdfH': 178, 'cdfAct': '1.375', 'cdfDef': 500},
+  {'cdfBmr': A(_cdfB, 1), 'cdfTdee': A(_cdfB * 1.375, 1), 'cdfIntake': A(_cdfB * 1.375 - 500, 1), 'cdfWeek': 500 * 7 / 7700, 'cdfWeeks': 10 / (500 * 7 / 7700)}),
+ ('square-footage-calculator.html', {'sqfUnit': 'ft', 'sqfL1': 12, 'sqfW1': 10, 'sqfL2': 8, 'sqfW2': 6, 'sqfL3': '', 'sqfW3': '', 'sqfWaste': 10, 'sqfPrice': 4.5, 'sqfPu': 'ft2'},
+  {'sqfFt': 168, 'sqfM': 168 * 0.09290304, 'sqfYd': 168 / 9, 'sqfCost': 168 * 1.1 * 4.5}),
+ ('square-footage-calculator.html', {'sqfUnit': 'm', 'sqfL1': 5, 'sqfW1': 4, 'sqfL2': '', 'sqfW2': '', 'sqfWaste': 0, 'sqfPrice': 30, 'sqfPu': 'm2'},
+  {'sqfM': 20, 'sqfFt': 20 / 0.09290304, 'sqfCost': 600}),
+]
+
 def parse_num(t):
     if t is None:
         return None
