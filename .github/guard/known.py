@@ -684,6 +684,36 @@ V += [
  ('color-contrast-checker.html', {'ccrFg': '#777777', 'ccrBg': '#FFFFFF'}, {'ccrRatio': T('4.47')}),
 ]
 
+# Batch 19 (13 Dec 2026): CAGR, APY, stock average, steps, HEX/RGB/HSL, data storage, aspect ratio, PPI, board feet.
+V += [
+ ('cagr-calculator.html', {'cgrStart': 10000, 'cgrEnd': 20000, 'cgrYears': 5},
+  {'cgrRate': A(14.87, 0.01), 'cgrTotal': 100, 'cgrMult': 2, 'cgrNext': A(22973.97, 0.01)}),
+ ('apy-calculator.html', {'apyRate': 5, 'apyComp': '12', 'apyDep': 10000, 'apyDays': 365},
+  {'apyApy': T('5.12'), 'apyInt': A(511.62, 0.001), 'apyBal': A(10511.62, 0.001), 'apyPer': A(0.4167, 0.0001)}),
+ ('apy-calculator.html', {'apyRate': 6, 'apyComp': '365', 'apyDep': 1000, 'apyDays': 365},
+  {'apyApy': T('6.18'), 'apyInt': A(61.83, 0.001)}),
+ ('stock-average-calculator.html', {'stkS1': 100, 'stkP1': 50, 'stkS2': 100, 'stkP2': 30, 'stkFee': 0, 'stkNow': 35},
+  {'stkShares': 200, 'stkCost': 8000, 'stkAvg': 40, 'stkValue': 7000, 'stkPl': -1000, 'stkPlPct': A(-12.5, 0.001)}),
+ ('steps-to-distance-calculator.html', {'stpSteps': 10000, 'stpStride': 76.2, 'stpSu': 'cm'},
+  {'stpKm': A(7.62, 0.001), 'stpMi': A(4.73, 0.001), 'stpPerKm': 1312, 'stpPerMi': 2112}),
+ ('steps-to-distance-calculator.html', {'stpSteps': 10000, 'stpStride': 30, 'stpSu': 'in'}, {'stpKm': A(7.62, 0.001)}),
+ ('hex-to-rgb-converter.html', {'hxcIn': '#1E90FF'},
+  {'hxcHexO': T('#1E90FF'), 'hxcRgb': T('rgb(30, 144, 255)'), 'hxcHsl': T('hsl(210, 100%, 56%)'), 'hxcLum': A(0.2744, 0.0001)}),
+ ('hex-to-rgb-converter.html', {'hxcIn': 'hsl(120, 100%, 25%)'}, {'hxcHexO': T('#008000')}),
+ ('hex-to-rgb-converter.html', {'hxcIn': '#abc'}, {'hxcHexO': T('#AABBCC'), 'hxcHsl': T('hsl(210, 25%, 73%)')}),
+ ('data-storage-converter.html', {'dscVal': 1, 'dscFrom': 'GB'},
+  {'dscBit': 8000000000, 'dscKiB': 976563, 'dscMiB': A(953.674, 0.001), 'dscGiB': A(0.931323, 0.000001)}),
+ ('data-storage-converter.html', {'dscVal': 500, 'dscFrom': 'GB'}, {'dscGiB': A(465.661, 0.001)}),
+ ('aspect-ratio-calculator.html', {'asrW': 1920, 'asrH': 1080, 'asrNW': 1280, 'asrNH': 2160},
+  {'asrRatio': T('16:9'), 'asrDec': T('1.778:1'), 'asrNewH': 720, 'asrNewW': 3840}),
+ ('ppi-calculator.html', {'ppiW': 1920, 'ppiH': 1080, 'ppiD': 24},
+  {'ppiPpi': A(91.79, 0.01), 'ppiDiagPx': A(2202.91, 0.01), 'ppiDot': A(0.2767, 0.0001), 'ppiCm': A(60.96, 0.01)}),
+ ('board-foot-calculator.html', {'bftT': 2, 'bftW': 6, 'bftL': 8, 'bftQty': 10, 'bftRule': 'y', 'bftPrice': 1.5},
+  {'bftEach': 8, 'bftTotal': 80, 'bftCost': 120, 'bftM3': A(0.1888, 0.0001)}),
+ ('board-foot-calculator.html', {'bftT': 0.75, 'bftW': 6, 'bftL': 8, 'bftQty': 1, 'bftRule': 'y'}, {'bftEach': 4}),
+ ('board-foot-calculator.html', {'bftT': 0.75, 'bftW': 6, 'bftL': 8, 'bftQty': 1, 'bftRule': 'n'}, {'bftEach': 3}),
+]
+
 def parse_num(t):
     if t is None:
         return None
