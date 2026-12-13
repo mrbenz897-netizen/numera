@@ -11,10 +11,11 @@ Rules:
   * TikTok = upload to the TikTok inbox (owner finishes in the app); Snapchat/WhatsApp = reminder issue (no public API)
 Stdlib only. `--dry-run` prints the plan and calls nothing.
 """
-import argparse, base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, uuid, base64, hashlib, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 KSA = timezone(timedelta(hours=3))
+TG_CHAT = '@calcrely_ar'
 GRAPH = 'https://graph.facebook.com/' + os.environ.get('GRAPH_VERSION', 'v25.0')
 THREADS = 'https://graph.threads.net/v1.0'
 WINDOW_H = 48
@@ -26,11 +27,13 @@ PLAN = {
     ('ar', 'instagram'): [('10:00', 'video'), ('20:00', 'image')],
     ('ar', 'tiktok'): [('12:00', 'video'), ('22:00', 'video')],
     ('ar', 'youtube'): [('14:00', 'video'), ('00:00', 'video')],
-    ('ar', 'threads'): [('16:00', 'any')],
+    ('ar', 'telegram'): [('16:00', 'any')],
+    ('ar', 'threads'): [('06:00', 'any')],
     ('en', 'youtube'): [('03:00', 'video'), ('17:00', 'video')],   # 7 pm / 9 am New York
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
 }
 SLOT_WIN_H = 2      # a slot can still be served up to 2 h late (GitHub delays scheduled runs)
+POOL_ALIAS = {'telegram': 'facebook'}  # Telegram also uses every AR item made for Facebook
 POOL_FROM = '2026-12-13 00:00'  # older queue items were handled by the old date rule
 PLAN_FROM = '2026-12-13 21:30'  # first slot of the plan
 
@@ -49,7 +52,8 @@ def plan_slots(items, state, now):
                     if not state.get(slots[key], {}).get(p, {}).get('ok') and state.get(slots[key], {}).get(p, {}).get('tries', 0) < MAX_TRIES:
                         out.add((slots[key], p))   # retry the same item inside its slot
                     continue
-                pool = [it for it in items if it.get('lang') == lang and p in it['platforms'] and it['at'] >= POOL_FROM
+                pool = [it for it in items if it.get('lang') == lang and it['at'] >= POOL_FROM
+                        and (p in it['platforms'] or POOL_ALIAS.get(p) in it['platforms'])
                         and not state.get(it['id'], {}).get(p, {}).get('ok')
                         and state.get(it['id'], {}).get(p, {}).get('tries', 0) < MAX_TRIES
                         and (it['id'], p) not in out
@@ -63,7 +67,7 @@ def plan_slots(items, state, now):
     return out
 MAX_TRIES = 3
 ACCOUNTS = {  # platform -> languages we have accounts for
-    'youtube': ['ar', 'de', 'en'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
+    'youtube': ['ar', 'de', 'en'], 'telegram': ['ar'], 'facebook': ['ar', 'de'], 'instagram': ['ar', 'de'],
     'threads': ['ar', 'de'], 'tiktok': ['ar', 'de'], 'snapchat': ['ar'], 'whatsapp': ['ar']}
 BIO = {'ar': '🔗 الحاسبة ببلاش على calcrely.com', 'de': '🔗 Link in der Bio', 'en': '🔗 Link in bio'}
 E = os.environ.get
@@ -441,7 +445,41 @@ def via_buffer(p, native):
     return run
 
 
-PLAT = {'youtube': p_youtube, 'facebook': via_buffer('facebook', p_facebook), 'instagram': via_buffer('instagram', p_instagram),
+def p_telegram(it, tk):
+    """Channel @calcrely_ar via the bot (secret TELEGRAM_BOT_TOKEN): video / photo / text with the post text."""
+    tok = (E('TELEGRAM_BOT_TOKEN') or '').strip()
+    if not tok:
+        raise Skip('missing TELEGRAM_BOT_TOKEN')
+    if it.get('tg_html'):
+        text = it['caption']
+    else:
+        esc = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+        text = '\n\n'.join(x for x in [f'<b>{esc(it.get("title", ""))}</b>', esc(it.get('caption', '').strip()),
+                                         it.get('link') and '👈 ' + it['link'], '🔔 فعّل الإشعارات وشارك القناة مع اللي يحتاجها'] if x)
+    url = f'https://api.telegram.org/bot{tok}/'
+    if it.get('video'):
+        b = uuid.uuid4().hex
+        fields = {'chat_id': TG_CHAT, 'caption': text[:1024], 'parse_mode': 'HTML', 'supports_streaming': 'true'}
+        body = b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+        body += (f'--{b}\r\nContent-Disposition: form-data; name="video"; filename="v.mp4"\r\nContent-Type: video/mp4\r\n\r\n'.encode()
+                 + open(video_file(it), 'rb').read() + f'\r\n--{b}--\r\n'.encode())
+        req = urllib.request.Request(url + 'sendVideo', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
+    elif it.get('image'):
+        req = urllib.request.Request(url + 'sendPhoto', urllib.parse.urlencode(
+            {'chat_id': TG_CHAT, 'photo': it['image'], 'caption': text[:1024], 'parse_mode': 'HTML'}).encode())
+    else:
+        req = urllib.request.Request(url + 'sendMessage', urllib.parse.urlencode(
+            {'chat_id': TG_CHAT, 'text': text[:4096], 'parse_mode': 'HTML'}).encode())
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=300))
+    except urllib.error.HTTPError as e:
+        r = json.load(e)
+    if not r.get('ok'):
+        raise RuntimeError('telegram: ' + str(r.get('description'))[:300])
+    return f'https://t.me/{TG_CHAT.lstrip("@")}/{r["result"]["message_id"]}'
+
+
+PLAT = {'youtube': p_youtube, 'telegram': p_telegram, 'facebook': via_buffer('facebook', p_facebook), 'instagram': via_buffer('instagram', p_instagram),
         'threads': via_buffer('threads', p_threads), 'tiktok': p_tiktok,
         'snapchat': lambda it, tk: reminder(it, 'snapchat'), 'whatsapp': lambda it, tk: reminder(it, 'whatsapp')}
 
@@ -455,7 +493,7 @@ def validate(items):
             if not it.get(k):
                 errs.append(f'{w}: missing {k}')
         media = it.get('video') or it.get('image')
-        if not media and not set(it.get('platforms', [])) <= {'facebook', 'threads'}:
+        if not media and not set(it.get('platforms', [])) <= {'facebook', 'threads', 'telegram'}:
             errs.append(f'{w}: needs video or image (text-only works for facebook/threads only)')
         if not it.get('video') and set(it.get('platforms', [])) & {'youtube', 'tiktok', 'snapchat', 'whatsapp'}:
             errs.append(f'{w}: youtube/tiktok/snapchat/whatsapp need a video')
@@ -535,7 +573,7 @@ def main():
         at = datetime.strptime(it['at'], '%Y-%m-%d %H:%M').replace(tzinfo=KSA)
         in_window = at <= now <= at + timedelta(hours=WINDOW_H)
         todo = []
-        for p in it['platforms']:
+        for p in list(it['platforms']) + [a for a, b in POOL_ALIAS.items() if b in it['platforms'] and a not in it['platforms']]:
             s0 = state.get(it['id'], {}).get(p, {})
             if (it['lang'], p) in PLAN:
                 recent = s0.get('ok') and (now - datetime.fromisoformat(s0['at'])) <= timedelta(hours=WINDOW_H)
