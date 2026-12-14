@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'dni-letter-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'discount-calculator.html#dc', 'everyday-calculators.html#tax'],
     'density-calculator.html': ['molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'kg-to-lbs-converter.html#ucv', 'liters-to-gallons-converter.html#ucv'],
     'grade-average-calculator.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'education-calculators.html#gp'],
     'dividend-yield-calculator.html': ['stock-average-calculator.html#stk', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'bond-yield-calculator.html#bdy'],
@@ -216,7 +217,7 @@
     'statistics-calculators.html': ['scientific-calculator.html#scientific', 'p-value-calculator.html#pvl', 'descriptive-statistics-calculator.html#dst', 'confidence-interval-calculator.html#cin'],
     'date-calculators.html': ['time-zone-converter.html#tz', 'time-calculator.html#dur', 'week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'age-calculator.html#age', 'hijri-date-converter.html#toHijri', 'hijri-date-converter.html#hijriAge', 'day-counter.html#dcn', 'day-of-the-week-calculator.html#dow', 'military-time-converter.html#mtc'],
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri'],
-    'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
+    'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct', 'dni-letter-calculator.html#dni'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
     'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav', 'density-calculator.html#dns'],
     'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html', 'grade-average-calculator.html#gav'],

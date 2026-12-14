@@ -6929,3 +6929,23 @@ function dnsCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 27 (14 Dec 2026): Spanish DNI / NIE letter ===== */
+function dniCalc(){
+  if(!$('dniNum')) return;
+  const ids = ['dniLetter', 'dniFull', 'dniType', 'dniRest', 'dniValid'], msg = $('dniMsg'), L = 'TRWAGMYFPDXBNJZSQVHLCKE';
+  const s = String($('dniNum').value).toUpperCase().replace(/[\s.\-]/g, '');
+  const m = s.match(/^([XYZ])?(\d+)([A-Z])?$/);
+  if(!m || (m[1] ? m[2].length !== 7 : m[2].length > 8)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const body = m[1] ? m[1] + m[2] : m[2].padStart(8, '0'), n = Number((m[1] ? String('XYZ'.indexOf(m[1])) : '') + m[2]), r = n % 23, k = L[r];
+  const da = (id, a) => { const e = $(id); return (e && e.dataset[a]) || ''; };
+  setT('dniLetter', k); setT('dniFull', body + k); setT('dniType', da('dniType', m[1] ? 'n' : 'd')); setT('dniRest', String(r));
+  setT('dniValid', !m[3] ? da('dniValid', 'none') : m[3] === k ? da('dniValid', 'ok') : da('dniValid', 'bad').replace('%l', k));
+}
+[['dni', dniCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

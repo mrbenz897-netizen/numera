@@ -806,6 +806,8 @@ V += [
  ('density-calculator.html', {'dnsFind': 'd', 'dnsMass': 500, 'dnsMu': 'g', 'dnsVol': 200, 'dnsVu': 'cm3'}, {'dnsKgm3': A(2500, 0.01), 'dnsGcm3': A(2.5, 0.0001), 'dnsLbft3': A(156.0699, 0.001)}),   # NIST B.9 16.01846
  ('density-calculator.html', {'dnsFind': 'v', 'dnsMass': 10, 'dnsMu': 'kg', 'dnsDen': 800, 'dnsDu': 'kgm3'}, {'dnsVolO': T('12.5 L')}),
  ('density-calculator.html', {'dnsFind': 'm', 'dnsVol': 3, 'dnsVu': 'l', 'dnsDen': 1.2, 'dnsDu': 'gcm3'}, {'dnsMassO': T('3.6 kg')}),
+ ('dni-letter-calculator.html', {'dniNum': '12345678'}, {'dniLetter': T('Z'), 'dniRest': 14}),   # Ministerio del Interior example
+ ('dni-letter-calculator.html', {'dniNum': 'X1234567'}, {'dniLetter': T('L'), 'dniFull': T('X1234567L')}),
 ]
 
 
