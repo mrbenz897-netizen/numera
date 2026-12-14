@@ -544,8 +544,15 @@ def p_telegram(it, tk):
                  + open(video_file(it), 'rb').read() + f'\r\n--{b}--\r\n'.encode())
         req = urllib.request.Request(url + 'sendVideo', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
     elif it.get('image'):
-        req = urllib.request.Request(url + 'sendPhoto', urllib.parse.urlencode(
-            {'chat_id': TG_CHAT, 'photo': it['image'], 'caption': text[:1024], 'parse_mode': 'HTML'}).encode())
+        # upload the bytes: GitHub release assets are served as application/octet-stream, which Telegram
+        # refuses to fetch by URL ("failed to get HTTP URL content")
+        img = urllib.request.urlopen(urllib.request.Request(it['image'], headers={'User-Agent': 'calcrely-bot'}), timeout=120).read()
+        b = uuid.uuid4().hex
+        fields = {'chat_id': TG_CHAT, 'caption': text[:1024], 'parse_mode': 'HTML'}
+        body = b''.join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
+        body += (f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="p.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode()
+                 + img + f'\r\n--{b}--\r\n'.encode())
+        req = urllib.request.Request(url + 'sendPhoto', body, {'Content-Type': f'multipart/form-data; boundary={b}'})
     else:
         req = urllib.request.Request(url + 'sendMessage', urllib.parse.urlencode(
             {'chat_id': TG_CHAT, 'text': text[:4096], 'parse_mode': 'HTML'}).encode())
