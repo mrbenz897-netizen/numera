@@ -2659,7 +2659,7 @@ function rebarCalc(){
 }
 
 // ===== BATCH 21 (engineers: bricks/blocks, concrete mix, plaster, tiles) =====
-const BK_PRESET = {eg: [25, 12, 6], blk20: [40, 20, 20], blk15: [40, 20, 15], blk10: [40, 20, 10], nf: [24, 11.5, 7.1], us: [19.4, 9.2, 5.7]};
+const BK_PRESET = {eg: [25, 12, 6], blk20: [40, 20, 20], blk15: [40, 15, 20], blk10: [40, 10, 20], nf: [24, 11.5, 7.1], us: [19.4, 9.2, 5.7]};
 function btWhole(v){ return isFinite(v) && v > 0 ? Math.ceil(v - 1e-9) : 0; }
 document.addEventListener('change', e => {
   if(!e.target || e.target.id !== 'bkPreset') return;
