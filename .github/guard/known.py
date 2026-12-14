@@ -855,6 +855,10 @@ V += [
     ('army-body-fat-calculator.html', {'abfSex': 'f', 'abfU': 'us', 'abfAge': 25, 'abfW': 165, 'abfA': 30, 'abfX': 'n'}, {'abfPct': A(26, 0), 'abfRaw': A(26.475, 0.001), 'abfMax': A(32, 0)}),   # women 30 in / 165 lb -> 26 %; AR 600-9 Table B-2 21-27 = 32 %
     ('army-body-fat-calculator.html', {'abfSex': 'm', 'abfU': 'us', 'abfAge': 45, 'abfW': 180, 'abfA': 40, 'abfX': 'n'}, {'abfPct': A(31, 0), 'abfMax': A(26, 0)}),   # 40+ male max 26 %; 31.03 -> 31
     ('army-body-fat-calculator.html', {'abfSex': 'f', 'abfU': 'm', 'abfAge': 19, 'abfW': 74.84, 'abfA': 76.2, 'abfX': 'n'}, {'abfPct': A(26, 0), 'abfMax': A(30, 0)}),   # metric = 165 lb / 30 in; 17-20 female 30 %
+    ('drywall-calculator.html', {'dwlU': 'ft', 'dwlL': 14, 'dwlW': 12, 'dwlH': 8, 'dwlO': 41, 'dwlC': 'y', 'dwlS': '4x8', 'dwlF': '16', 'dwlWs': 10, 'dwlPr': 15}, {'dwlWa': A(375, 0), 'dwlCa': A(168, 0), 'dwlSw': A(13, 0), 'dwlSc': A(6, 0), 'dwlSt': A(19, 0), 'dwlScr': A(574, 0), 'dwlCost': A(285, 0.001)}),   # 4x8: 28/wall sheet, 35/ceiling sheet (IRC R702.3.5)
+    ('drywall-calculator.html', {'dwlU': 'ft', 'dwlL': 14, 'dwlW': 12, 'dwlH': 8, 'dwlO': 41, 'dwlC': 'y', 'dwlS': '4x8', 'dwlF': '24', 'dwlWs': 10, 'dwlPr': 15}, {'dwlScr': A(501, 0)}),   # 24 in framing: 27 wall, 25 ceiling
+    ('drywall-calculator.html', {'dwlU': 'm', 'dwlL': 4, 'dwlW': 3, 'dwlH': 2.5, 'dwlO': 3.5, 'dwlC': 'y', 'dwlS': '1.2x2.5', 'dwlF': '16', 'dwlWs': 10, 'dwlPr': 15}, {'dwlWa': A(31.5, 0.001), 'dwlSw': A(12, 0), 'dwlSc': A(5, 0), 'dwlSt': A(17, 0), 'dwlScr': A(584, 0)}),   # metric 1.2x2.5
+    ('drywall-calculator.html', {'dwlU': 'ft', 'dwlL': 14, 'dwlW': 12, 'dwlH': 8, 'dwlO': 41, 'dwlC': 'y', 'dwlS': '4x12', 'dwlF': '16', 'dwlWs': 10, 'dwlPr': 15}, {'dwlSw': A(9, 0), 'dwlSc': A(4, 0), 'dwlScr': A(560, 0)}),   # 4x12: 40 wall, 50 ceiling
 ]
 
 

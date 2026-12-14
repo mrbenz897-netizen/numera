@@ -7421,3 +7421,35 @@ function abfCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 44 (15 Dec 2026): drywall calculator (sheets, screws, cost); screw spacing from IRC 2021 Table R702.3.5 (walls 16 in on 16 in framing, 12 in on 24 in framing; ceilings 12 in) ===== */
+const DWL_S = {'4x8': [1.2192, 2.4384, 0], '4x10': [1.2192, 3.048, 0], '4x12': [1.2192, 3.6576, 0], '1.2x2.4': [1.2, 2.4, 1], '1.2x2.5': [1.2, 2.5, 1], '1.2x2.6': [1.2, 2.6, 1]};
+function dwlCnt(len, sp){ return Math.ceil(Math.round(len / sp * 1e6) / 1e6) + 1; }
+function dwlScrews(sz, f24, ceil){
+  const s = DWL_S[sz], w = s[0], h = s[1], fr = s[2] ? (f24 ? 0.6 : 0.4) : (f24 ? 0.6096 : 0.4064);
+  if(ceil) return dwlCnt(h, fr) * dwlCnt(w, 0.3048);          // long side across joists, screws 12 in along each joist
+  return dwlCnt(w, fr) * dwlCnt(h, f24 ? 0.3048 : 0.4064);    // vertical on studs, screws 16 in (16 in framing) or 12 in (24 in framing)
+}
+function dwlCalc(){
+  if(!$('dwlL')) return;
+  const ids = ['dwlWa', 'dwlCa', 'dwlTa', 'dwlSw', 'dwlSc', 'dwlSt', 'dwlScr', 'dwlCost'], msg = $('dwlMsg');
+  const ft = $('dwlU').value !== 'm', k = ft ? 0.3048 : 1, k2 = k * k;
+  const L = b4In('dwlL'), W = b4In('dwlW'), H = b4In('dwlH'), O = b4In('dwlO'), wst = b4In('dwlWs'), pr = b4In('dwlPr');
+  if(!(L > 0) || !(W > 0) || !(H > 0) || !(O >= 0) || !(pr >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(wst >= 0 && wst <= 50)) return b4Fail(ids, msg, 'w');
+  const wallG = 2 * (L + W) * H; if(O >= wallG) return b4Fail(ids, msg, 'o');
+  b4Ok(msg);
+  const wall = wallG - O, ceil = $('dwlC').value === 'y' ? L * W : 0, sz = $('dwlS').value, f24 = $('dwlF').value === '24';
+  const sa = DWL_S[sz][0] * DWL_S[sz][1] / k2, m = 1 + wst / 100;
+  const sw = Math.ceil(Math.round(wall * m / sa * 1e6) / 1e6), sc = ceil > 0 ? Math.ceil(Math.round(ceil * m / sa * 1e6) / 1e6) : 0, st = sw + sc;
+  const scr = sw * dwlScrews(sz, f24, false) + sc * dwlScrews(sz, f24, true);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x), u = ft ? '\u00a0ft²' : '\u00a0m²';
+  setT('dwlWa', F(wall, ft ? 0 : 2) + u); setT('dwlCa', F(ceil, ft ? 0 : 2) + u); setT('dwlTa', F(wall + ceil, ft ? 0 : 2) + u);
+  setT('dwlSw', F(sw, 0)); setT('dwlSc', F(sc, 0)); setT('dwlSt', F(st, 0)); setT('dwlScr', F(scr, 0)); setT('dwlCost', F(st * pr, 2));
+}
+[['dwl', dwlCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
