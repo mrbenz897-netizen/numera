@@ -2358,6 +2358,7 @@ abfPageTitle:"حاسبة نسبة الدهون في الجيش الأمريكي"
 dwlPageTitle:"حاسبة ألواح الجبس بورد",
 hmaPageTitle:"حاسبة الأسفلت",
 cptPageTitle:"حاسبة الموكيت",
+sodPageTitle:"حاسبة الثيل",
 wpPageTitle:"حاسبة النسبة الموزونة",
 hTools1:"أداة واحدة",
 hTools2:"أداتان",

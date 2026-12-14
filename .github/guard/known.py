@@ -867,6 +867,10 @@ V += [
     ('carpet-calculator.html', {'cptU': 'ft', 'cptL': 15, 'cptW': 13, 'cptR': '12ft', 'cptWs': 0, 'cptPr': 30}, {'cptLen': A(26, 0.001), 'cptBuy': A(312, 0.5), 'cptWst': A(37.5, 0.05), 'cptCost': A(1040, 0.01)}),   # 34.67 yd2 x 30
     ('carpet-calculator.html', {'cptU': 'm', 'cptL': 5, 'cptW': 3.6, 'cptR': '4m', 'cptWs': 0, 'cptPr': 30}, {'cptA': A(18, 0.001), 'cptDir': A(1, 0), 'cptSeam': A(0, 0), 'cptLen': A(5, 0.001), 'cptBuy': A(20, 0.001), 'cptWst': A(10, 0.05), 'cptCost': A(600, 0.01)}),   # metric 4 m roll, one strip
     ('carpet-calculator.html', {'cptU': 'm', 'cptL': 5, 'cptW': 4.5, 'cptR': '5m', 'cptWs': 0, 'cptPr': 0}, {'cptDir': A(1, 0), 'cptLen': A(4.5, 0.001), 'cptBuy': A(22.5, 0.001), 'cptWst': A(0, 0.05)}),   # rotated: 5 m roll across 5 m side
+    ('sod-calculator.html', {'sodU': 'ft', 'sodL': 30, 'sodW': 20, 'sodP': 'slab', 'sodWs': 5, 'sodPl': 450, 'sodPr': 0.5}, {'sodA': A(600, 0), 'sodN': A(630, 0), 'sodPc': A(237, 0), 'sodPal': A(2, 0), 'sodCost': A(315, 0.01)}),   # 630 / 2.667 = 236.25 -> 237; 630 / 450 = 1.4 -> 2
+    ('sod-calculator.html', {'sodU': 'ft', 'sodL': 30, 'sodW': 20, 'sodP': 'roll10', 'sodWs': 5, 'sodPl': 450, 'sodPr': 0}, {'sodPc': A(63, 0)}),   # 2 x 5 ft rolls
+    ('sod-calculator.html', {'sodU': 'm', 'sodL': 10, 'sodW': 6, 'sodP': 'roll1m', 'sodWs': 5, 'sodPl': 50, 'sodPr': 0}, {'sodA': A(60, 0.001), 'sodN': A(63, 0.001), 'sodPc': A(63, 0), 'sodPal': A(2, 0)}),   # metric 1 m2 rolls
+    ('sod-calculator.html', {'sodU': 'm', 'sodL': 100, 'sodW': 1, 'sodP': 'slab', 'sodWs': 5, 'sodPl': 50, 'sodPr': 0}, {'sodPc': A(424, 0), 'sodPal': A(3, 0)}),   # 105 m2 / 0.2477 = 423.8 -> 424; 2.1 -> 3
 ]
 
 

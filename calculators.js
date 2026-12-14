@@ -7515,3 +7515,34 @@ function cptCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 47 (15 Dec 2026): sod / turf calculator (area + extra -> pieces of the chosen size, pallets, cost) - method note ===== */
+const SOD_P = {'slab': 8 / 3, 'roll10': 10, 'roll1m': 1 / 0.09290304};   // piece area in ft²
+let SOD_LASTU = null;
+function sodPieces(area, piece){ return Math.ceil(Math.round(area / piece * 1e6) / 1e6); }
+function sodCalc(){
+  if(!$('sodL')) return;
+  const ids = ['sodA', 'sodN', 'sodPc', 'sodPal', 'sodCost'], msg = $('sodMsg');
+  if(SOD_LASTU === null && pageLangCode() !== 'en' && $('sodU').value === 'ft' && $('sodL').value === '30' && $('sodW').value === '20'){
+    $('sodU').value = 'm'; $('sodL').value = '10'; $('sodW').value = '6'; $('sodP').value = 'roll1m'; $('sodPl').value = '50'; SOD_LASTU = false;   // metric markets open in m²
+  }
+  const ft = $('sodU').value !== 'm', pl = $('sodPl');
+  if(SOD_LASTU !== null && SOD_LASTU !== ft){ if(ft && pl.value === '50') pl.value = '450'; else if(!ft && pl.value === '450') pl.value = '50'; }
+  SOD_LASTU = ft;
+  const L = b4In('sodL'), W = b4In('sodW'), al = b4In('sodWs'), pal = b4In('sodPl'), pr = b4In('sodPr');
+  if(!(L > 0) || !(W > 0) || !(pr >= 0) || !(pal >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(al >= 0 && al <= 50)) return b4Fail(ids, msg, 'w');
+  b4Ok(msg);
+  const SQ = 0.09290304, A = L * W, N = A * (1 + al / 100), piece = SOD_P[$('sodP').value] * (ft ? 1 : SQ);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  const area = x => ft ? F(x, 0) + '\u00a0ft² (' + F(x * SQ, 2) + '\u00a0m²)' : F(x, 2) + '\u00a0m² (' + F(x / SQ, 0) + '\u00a0ft²)';
+  setT('sodA', area(A)); setT('sodN', area(N)); setT('sodPc', F(sodPieces(N, piece), 0));
+  setT('sodPal', pal > 0 ? F(sodPieces(N, pal), 0) + ' (' + F(N / pal, 2) + ')' : '—');
+  setT('sodCost', pr > 0 ? F(N * pr, 2) : '—');
+}
+[['sod', sodCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
