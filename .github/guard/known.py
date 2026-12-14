@@ -800,6 +800,8 @@ V += [
  ('wallpaper-calculator.html', {'wlpSys': 'm', 'wlpL': 4, 'wlpW': 3.5, 'wlpH': 2.5, 'wlpOpen': 3.5, 'wlpRw': 53, 'wlpRl': 10.05, 'wlpRep': 64, 'wlpPrice': 0}, {'wlpDrops': 3, 'wlpRolls': 9}),
  ('dividend-yield-calculator.html', {'dvyPrice': 50, 'dvyDiv': 0.5, 'dvyFreq': '4', 'dvyShares': 100, 'dvyCost': 40}, {'dvyAnnual': A(2, 0.001), 'dvyYield': A(4, 0.001), 'dvyIncome': A(200, 0.001), 'dvyMonthly': A(16.67, 0.001), 'dvyYoc': A(5, 0.001)}),
  ('dividend-yield-calculator.html', {'dvyPrice': 20, 'dvyDiv': 0.1, 'dvyFreq': '12', 'dvyShares': 0, 'dvyCost': 0}, {'dvyAnnual': A(1.2, 0.001), 'dvyYield': A(6, 0.001)}),
+ ('grade-average-calculator.html', {'gavGrades': '88 92 75 95 81', 'gavWeights': '', 'gavTarget': 90, 'gavNext': 100, 'gavDec': 2}, {'gavAvg': A(86.2, 0.001), 'gavCount': 5, 'gavSum': 431, 'gavRound': 86}),
+ ('grade-average-calculator.html', {'gavGrades': '80 90', 'gavWeights': '1 3', 'gavTarget': 90, 'gavNext': 100, 'gavDec': 2}, {'gavAvg': A(87.5, 0.001), 'gavSum': 350}),
 ]
 
 

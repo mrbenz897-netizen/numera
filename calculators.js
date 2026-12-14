@@ -6870,3 +6870,33 @@ function dvyCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 24 (14 Dec 2026): grade average ===== */
+function gavCalc(){
+  const box = $('gav'); if(!box) return;
+  const lang = pageLangCode(), commaDec = ['de', 'fr', 'es', 'pt', 'ru'].includes(lang);
+  const ids = ['gavAvg', 'gavCount', 'gavSum', 'gavRound', 'gavNeed'], msg = $('gavMsg'), fail = k => b4Fail(ids, msg, k);
+  const dec = Number(String($('gavDec').value).trim()); if(!Number.isInteger(dec) || dec < 0 || dec > 10) return fail('x');
+  const g = dsParse($('gavGrades').value, commaDec); if(g === null) return fail('x'); if(!g.length) return fail('e'); if(g.length > 10000) return fail('x');
+  let w = dsParse($('gavWeights').value, commaDec); if(w === null) return fail('w');
+  if(!w.length) w = g.map(() => 1); else if(w.length !== g.length || w.some(v => !(v > 0))) return fail('w');
+  let S = 0, W = 0; g.forEach((v, i) => { S += v * w[i]; W += w[i]; });
+  const avg = S / W; b4Ok(msg);
+  const f = v => nwNum(v, dec).replace(/[\u200e\u200f]/g, '').replace(/^-/, '−');
+  setT('gavAvg', f(avg)); setT('gavCount', String(g.length)); setT('gavSum', f(S)); setT('gavRound', f(Math.round(avg + 1e-9)));
+  const nd = $('gavNeed'), d = k => (nd && nd.dataset[k]) || '—';
+  const t = Number($('gavTarget').value), x = Number($('gavNext').value), low = $('gavDir').value === 'l';
+  if(String($('gavTarget').value).trim() === '' || String($('gavNext').value).trim() === '' || !isFinite(t) || !isFinite(x)) return setT('gavNeed', '—');
+  const eps = 1e-9 * Math.max(1, Math.abs(t));
+  if(low ? avg <= t + eps : avg >= t - eps) return setT('gavNeed', d('ok'));
+  if(low ? !(x < t) : !(x > t)) return setT('gavNeed', d('no').replace('%g', f(x)));
+  const k = Math.max(1, Math.ceil(Math.round((t * W - S) / (x - t) * 1e6) / 1e6));
+  if(!isFinite(k) || k > 1e6) return setT('gavNeed', d('no').replace('%g', f(x)));
+  setT('gavNeed', d('n').replace('%n', String(k)).replace('%g', f(x)));
+}
+[['gav', gavCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

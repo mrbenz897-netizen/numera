@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'grade-average-calculator.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'education-calculators.html#gp'],
     'dividend-yield-calculator.html': ['stock-average-calculator.html#stk', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'bond-yield-calculator.html#bdy'],
     'wallpaper-calculator.html': ['construction-calculators.html#paint', 'construction-calculators.html#tiles', 'square-footage-calculator.html#sqf', 'construction-calculators.html#area'],
     'paver-calculator.html': ['gravel-calculator.html#grv', 'square-footage-calculator.html#sqf', 'cubic-yard-calculator.html#cyd', 'construction-calculators.html#area'],
@@ -216,8 +217,8 @@
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
-    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw'],
-    'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html'],
+    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav'],
+    'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html', 'grade-average-calculator.html#gav'],
     'article-gpa-guide.html': ['gpa-calculator.html#uni-gpa'],
     'vat-calculator.html': ['accounting-calculator.html#accounting', 'everyday-calculators.html#tax', 'discount-calculator.html#dc', 'profit-loss.html#margin'],
     'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav', 'inheritance-calculator.html#inh'],
@@ -225,7 +226,7 @@
     'ramadan-countdown.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'zakat-al-fitr-calculator.html#fidya', 'hijri-date-converter.html#toHijri', 'zakat-calculator.html#zakat'],
     'end-of-service-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'days-between-dates-calculator.html#diff'],
     'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
-    'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct'],
+    'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct', 'grade-average-calculator.html#gav'],
     'calorie-calculator.html': ['bmi-calculator.html#bmi', 'macro-calculator.html#ms', 'health-calculators.html#cb', 'article-calorie-guide.html', 'calorie-deficit-calculator.html#cdf'],
     'mortgage-calculator.html': ['mortgage-calculators.html#mtAfford', 'loan-calculator.html#loan', 'mortgage-calculators.html#mtTax', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html', 'rent-vs-buy-calculator.html#rvb', 'refinance-calculator.html#rfi', 'mortgage-payoff-calculator.html#mpo', 'down-payment-calculator.html#dpm', 'rental-yield-calculator.html#ryl', 'closing-cost-calculator.html#ccs'],
     'mortgage-calculators.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'finance-calculators.html#dti', 'article-mortgage-payment-guide.html', 'rent-vs-buy-calculator.html#rvb', 'refinance-calculator.html#rfi', 'mortgage-payoff-calculator.html#mpo'],
