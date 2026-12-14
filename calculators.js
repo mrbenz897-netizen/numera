@@ -7020,3 +7020,28 @@ function vpyCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 31 (14 Dec 2026): Brazil vacation pay (férias, CLT arts. 130/142/143/146) ===== */
+function frsCalc(){
+  if(!$('frsSal')) return;
+  const ids = ['frsDays', 'frsPay', 'frsThird', 'frsAb', 'frsAbT', 'frsTotal'], msg = $('frsMsg');
+  const sal = b4In('frsSal'), vr = b4In('frsVar'), ab = b4In('frsAbs'), mon = b4In('frsMon'), sell = $('frsSell').value;
+  const int = x => isFinite(x) && x >= 0 && Math.abs(x - Math.round(x)) < 1e-9;
+  if(!(sal > 0) || !(isFinite(vr) && vr >= 0) || !int(ab) || !int(mon) || mon < 1 || mon > 12) return b4Fail(ids, msg, 'x');
+  const ent = ab <= 5 ? 30 : ab <= 14 ? 24 : ab <= 23 ? 18 : ab <= 32 ? 12 : 0;
+  if(!ent) return b4Fail(ids, msg, 'n');
+  b4Ok(msg);
+  const days = ent * mon / 12, sold = sell === 'no' ? 0 : days / 3, rest = days - sold, dv = (sal + vr) / 30;
+  const r2 = x => Math.round(x * 100) / 100;
+  const pay = r2(dv * rest), third = r2(pay / 3), abn = r2(dv * sold), abt = sell === 'y1' ? r2(abn / 3) : 0;
+  const brl = x => 'R$\u00a0' + new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100);
+  const dd = x => nwNum(Math.round(x * 100) / 100, 2);
+  setT('frsDays', sold ? dd(rest) + ' + ' + dd(sold) : dd(days));
+  setT('frsPay', brl(pay)); setT('frsThird', brl(third)); setT('frsAb', brl(abn)); setT('frsAbT', brl(abt)); setT('frsTotal', brl(pay + third + abn + abt));
+}
+[['frs', frsCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

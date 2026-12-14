@@ -815,6 +815,9 @@ V += [
  ('debt-to-income-ratio-calculator.html', {'tedInc': 3800, 'tedOld': 150, 'tedNew': 1000, 'tedIns': 55, 'tedLim': 35, 'tedRate': 0, 'tedYears': 25}, {'tedRatio': A(31.71, 0.01), 'tedCap': A(337500, 1)}),
  ('vacation-pay-calculator.html', {'vpyPay': 720000, 'vpyFull': 12, 'vpyD1': 0, 'vpyD2': 0, 'vpyDays': 14}, {'vpyAvg': A(2047.78, 0.01), 'vpyOut': A(28668.94, 0.01), 'vpy28': A(57337.88, 0.01)}),   # TK RF art. 139: 720000/12/29.3
  ('vacation-pay-calculator.html', {'vpyPay': 700000, 'vpyFull': 11, 'vpyD1': 20, 'vpyK1': 31, 'vpyD2': 0, 'vpyDays': 28}, {'vpyCal': A(341.2, 0.01), 'vpyAvg': A(2051.56, 0.01), 'vpyOut': A(57443.77, 0.01)}),   # partial month 29.3/31*20
+ ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 0, 'frsMon': 12, 'frsSell': 'y1'}, {'frsPay': A(2000, 0.01), 'frsThird': A(666.67, 0.01), 'frsAb': A(1000, 0.01), 'frsAbT': A(333.33, 0.01), 'frsTotal': A(4000, 0.01)}),   # CLT art. 143 sell 10 days
+ ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 10, 'frsMon': 12, 'frsSell': 'no'}, {'frsDays': A(24, 0.01), 'frsPay': A(2400, 0.01), 'frsTotal': A(3200, 0.01)}),   # CLT art. 130: 6-14 absences -> 24 days
+ ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 0, 'frsMon': 7, 'frsSell': 'no'}, {'frsTotal': A(2333.33, 0.01)}),
 ]
 
 
