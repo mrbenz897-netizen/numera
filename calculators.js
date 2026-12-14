@@ -6997,3 +6997,26 @@ function tedCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 30 (14 Dec 2026): Russian vacation pay (ТК РФ ст. 139) ===== */
+function vpyCalc(){
+  if(!$('vpyPay')) return;
+  const ids = ['vpyCal', 'vpyAvg', 'vpyOut', 'vpy28'], msg = $('vpyMsg');
+  const pay = b4In('vpyPay'), full = b4In('vpyFull'), dd = [b4In('vpyD1'), b4In('vpyD2')], kk = [b4In('vpyK1'), b4In('vpyK2')], days = b4In('vpyDays');
+  const int = x => isFinite(x) && x >= 0 && Math.abs(x - Math.round(x)) < 1e-9;
+  let bad = !(pay > 0) || !int(full) || full > 12 || !(days > 0), parts = 0, cal = full * 29.3;
+  for(let i = 0; i < 2; i++){
+    if(!int(dd[i]) || !int(kk[i]) || kk[i] < 28 || kk[i] > 31 || dd[i] > kk[i]) bad = true;
+    else if(dd[i] > 0){ parts++; cal += 29.3 / kk[i] * dd[i]; }
+  }
+  if(bad || full + parts > 12 || !(cal > 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const avg = pay / cal, rub = x => nwNum(Math.round(x * 100) / 100, 2) + '\u00a0₽';
+  setT('vpyCal', nwNum(Math.round(cal * 100) / 100, 2)); setT('vpyAvg', rub(avg)); setT('vpyOut', rub(avg * days)); setT('vpy28', rub(avg * 28));
+}
+[['vpy', vpyCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

@@ -813,6 +813,8 @@ V += [
  ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 600, 'dctStart': '2026-01-15', 'dctEnd': '2026-12-31'}, {'dctAvos': T('12/12'), 'dctFull': A(3600, 0.01), 'dctP1': A(1800, 0.01)}),
  ('debt-to-income-ratio-calculator.html', {'tedInc': 3800, 'tedOld': 150, 'tedNew': 1150, 'tedIns': 55, 'tedLim': 35, 'tedRate': 3.3, 'tedYears': 25}, {'tedRatio': A(35.66, 0.01), 'tedMax': A(1330, 0.01), 'tedRoom': A(1125, 0.01), 'tedCap': A(229610, 1), 'tedLeft': A(2445, 0.01)}),   # HCSF 35 % worked example
  ('debt-to-income-ratio-calculator.html', {'tedInc': 3800, 'tedOld': 150, 'tedNew': 1000, 'tedIns': 55, 'tedLim': 35, 'tedRate': 0, 'tedYears': 25}, {'tedRatio': A(31.71, 0.01), 'tedCap': A(337500, 1)}),
+ ('vacation-pay-calculator.html', {'vpyPay': 720000, 'vpyFull': 12, 'vpyD1': 0, 'vpyD2': 0, 'vpyDays': 14}, {'vpyAvg': A(2047.78, 0.01), 'vpyOut': A(28668.94, 0.01), 'vpy28': A(57337.88, 0.01)}),   # TK RF art. 139: 720000/12/29.3
+ ('vacation-pay-calculator.html', {'vpyPay': 700000, 'vpyFull': 11, 'vpyD1': 20, 'vpyK1': 31, 'vpyD2': 0, 'vpyDays': 28}, {'vpyCal': A(341.2, 0.01), 'vpyAvg': A(2051.56, 0.01), 'vpyOut': A(57443.77, 0.01)}),   # partial month 29.3/31*20
 ]
 
 
