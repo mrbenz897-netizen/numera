@@ -428,6 +428,7 @@ V = [
  ('gold-calculator.html', {'gvPrice': 3745.80, 'gvBasis': 'oz', 'gvWeight': 10, 'gvUnit': 'g', 'gvPurity': '100'}, {'gvPerGram': gram, 'gvValue': gram * 10}),
  ('gold-calculator.html', {'gvPrice': 3745.80, 'gvBasis': 'oz', 'gvWeight': 10, 'gvUnit': 'g', 'gvPurity': '87.5'}, {'gvValue': gram * 10 * 0.875}),
  ('gold-calculator.html', {'guPrice': 3745.80}, {'guGram': gram, 'guKg': A(gram * 1000, 0.6)}),
+ ('gold-calculator.html', {'gvPrice': 3745.80, 'gvBasis': 'oz', 'gvWeight': 10, 'gvUnit': 'dwt', 'gvPurity': '37.5'}, {'gvValue': gram * 10 * 1.55517384 * 0.375}),
  ('zakat-calculator.html', {'zkCash': 20000, 'zkGoldG': 50, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 2000, 'zkNisab': 'gold'},
   {'zkTotal': 20000 + 50 * 21 / 24 * 120.43 - 2000, 'zkDue': (20000 + 50 * 21 / 24 * 120.43 - 2000) * 0.025, 'zkNisabVal': 85 * 120.43}),
  ('zakat-calculator.html', {'zkCash': 5000, 'zkGoldG': 0, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'gold'},

@@ -150,7 +150,8 @@ const OZ_TO_G = 31.1034768;
 function goldValue(){
   if(!$('gvPrice')) return;
   const unit = $('gvUnit').value;
-  const grams = get('gvWeight') * (unit === 'oz' ? OZ_TO_G : (unit === 'kg' ? 1000 : 1));
+  /* NIST SP 811 B.8: 1 pennyweight = 1.555 174 g, 1 grain = 64.798 91 mg */
+  const grams = get('gvWeight') * ({oz: OZ_TO_G, kg: 1000, mg: 0.001, dwt: 1.55517384, gr: 0.06479891}[unit] || 1);
   const purity = parseFloat($('gvPurity').value) / 100;
   // price basis: per troy ounce of 24K, per gram of 24K, or per gram of the chosen karat
   const basis = $('gvBasis') ? $('gvBasis').value : 'oz', price = get('gvPrice');
@@ -169,7 +170,7 @@ function goldUnits(){
   setT('guGram', money(perGram));
   setT('guKg', money(perGram * 1000));
   setT('guTola', money(perGram * 11.6638));
-  setT('guPenny', money(perGram * 1.55517));
+  setT('guPenny', money(perGram * 1.55517384));
 }
 
 function compoundInterest(){
