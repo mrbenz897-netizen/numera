@@ -845,6 +845,8 @@ V += [
     ('debt-snowball-calculator.html', {'dsnB1': 6000, 'dsnR1': 24, 'dsnM1': 180, 'dsnB2': 3000, 'dsnR2': 9, 'dsnM2': 100, 'dsnB3': 900, 'dsnR3': 19, 'dsnM3': 35, 'dsnX': 200, 'dsnMeth': 'aval'}, {'dsnMonths': A(23, 0), 'dsnInt': A(1855.05, 0.01), 'dsnTot': A(11755.05, 0.01), 'dsnAlt': A(2262.04, 0.01)}),   # avalanche; independent python sim
     ('debt-snowball-calculator.html', {'dsnB1': 6000, 'dsnR1': 24, 'dsnM1': 180, 'dsnB2': 3000, 'dsnR2': 9, 'dsnM2': 100, 'dsnB3': 900, 'dsnR3': 19, 'dsnM3': 35, 'dsnX': 200, 'dsnMeth': 'snow'}, {'dsnMonths': A(24, 0), 'dsnInt': A(2262.04, 0.01), 'dsnTot': A(12162.04, 0.01)}),   # snowball
     ('debt-snowball-calculator.html', {'dsnB1': 1000, 'dsnR1': 12, 'dsnM1': 100, 'dsnB2': 0, 'dsnB3': 0, 'dsnX': 0, 'dsnMeth': 'aval'}, {'dsnMonths': A(11, 0), 'dsnInt': A(58.98, 0.01)}),   # annuity check n=10.59
+    ('loan-comparison-calculator.html', {'lcmAmt': 20000, 'lcmRA': 6.5, 'lcmYA': 5, 'lcmFA': 0, 'lcmRB': 5.9, 'lcmYB': 5, 'lcmFB': 750}, {'lcmPA': A(391.32, 0.01), 'lcmPB': A(385.73, 0.01), 'lcmCA': A(3479.38, 0.01), 'lcmCB': A(3893.60, 0.01), 'lcmEB': A(7.50, 0.01), 'lcmSave': A(414.22, 0.01)}),   # annuity + IRR (Newton cross-check 7.4996)
+    ('loan-comparison-calculator.html', {'lcmAmt': 20000, 'lcmRA': 0, 'lcmYA': 5, 'lcmFA': 0, 'lcmRB': 6.5, 'lcmYB': 3, 'lcmFB': 0}, {'lcmPA': A(333.33, 0.01), 'lcmPB': A(612.98, 0.01), 'lcmIB': A(2067.28, 0.01), 'lcmSave': A(2067.28, 0.01)}),   # 0 % and 36-month term
 ]
 
 

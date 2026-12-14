@@ -7321,3 +7321,37 @@ function dsnCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 41 (15 Dec 2026): Loan comparison calculator (two loans, fees, effective rate) ===== */
+function lcmPay(L, ar, n){ const r = ar / 1200; return r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n; }
+function lcmApr(net, P, n){
+  if(!(net > 0) || P * n <= net) return 0;
+  const pv = i => P * (1 - Math.pow(1 + i, -n)) / i;
+  let lo = 1e-9, hi = 1;
+  for(let k = 0; k < 200; k++){ const m = (lo + hi) / 2; if(pv(m) > net) lo = m; else hi = m; }
+  return (lo + hi) / 2 * 1200;
+}
+function lcmCalc(){
+  if(!$('lcmAmt')) return;
+  const ids = ['lcmPA', 'lcmPB', 'lcmIA', 'lcmIB', 'lcmCA', 'lcmCB', 'lcmEA', 'lcmEB', 'lcmBest', 'lcmSave'], msg = $('lcmMsg');
+  const L = b4In('lcmAmt'), v = k => b4In(k), R = {};
+  for(const s of ['A', 'B']){
+    const ar = v('lcmR' + s), y = v('lcmY' + s), f = v('lcmF' + s) || 0;
+    if(!(L > 0) || !(ar >= 0) || ar > 100 || !(y > 0) || y > 50 || f < 0 || f >= L) return b4Fail(ids, msg, 'x');
+    const n = Math.round(y * 12), P = lcmPay(L, ar, n), I = P * n - L;
+    R[s] = {P, I, C: I + f, E: lcmApr(L - f, P, n)};
+  }
+  b4Ok(msg);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), r2 = x => Math.round(x * 100 + 1e-9) / 100;
+  const f2 = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(r2(x));
+  const pc = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(r2(x)) + '\u00a0%';
+  ['A', 'B'].forEach(s => { setT('lcmP' + s, f2(R[s].P)); setT('lcmI' + s, f2(R[s].I)); setT('lcmC' + s, f2(R[s].C)); setT('lcmE' + s, pc(R[s].E)); });
+  const d = r2(R.B.C) - r2(R.A.C), key = Math.abs(d) < 0.005 ? 'eq' : d > 0 ? 'a' : 'b', bb = $('lcmBest');
+  setT('lcmBest', bb.dataset[key] || key); setT('lcmSave', f2(Math.abs(d)));
+}
+[['lcm', lcmCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
