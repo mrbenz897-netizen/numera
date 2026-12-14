@@ -1,0 +1,34 @@
+# منبّه النشر: GitHub بيأخّر/بيتخطى المواعيد المجدولة (الفعلي ~مرة كل ساعة)، فده بيشغّل "Social - publish videos"
+# كل 10 دقايق بالظبط علشان كل منشور ينزل في ميعاده. هو نفسه ما بينشرش حاجة (مفيش خطر نشر مكرر):
+# كل النشر بيعدي من social-publish.yml وجروب الـ concurrency بتاعه. بيشتغل ~5:40 ساعة وبعدين يشغّل نفسه تاني.
+# Keeper: dispatches social-publish every 10 min (GITHUB_TOKEN may trigger workflow_dispatch), then re-dispatches itself.
+name: Social - keeper (10-min trigger)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'   # backup restart if the chain ever breaks
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: social-keeper
+  cancel-in-progress: false
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Trigger publisher every 10 minutes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in $(seq 1 34); do
+            gh workflow run social-publish.yml -R "$REPO" --ref main || echo "dispatch failed (will retry next round)"
+            sleep 600
+          done
+      - name: Restart the keeper
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run social-keeper.yml -R "$REPO" --ref main
