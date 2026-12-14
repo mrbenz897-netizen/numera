@@ -7390,3 +7390,34 @@ function awgCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 43 (15 Dec 2026): US Army body fat calculator, one-site abdominal tape (AD 2023-11 equations; AR 600-9 Table B-2 maximums; AD 2025-17 AFT 465 exemption) ===== */
+function abfPctOf(sex, w, a){ const r = sex === 'f' ? -9.15 - 0.015 * w + 1.27 * a : -26.97 - 0.12 * w + 1.99 * a; return Math.round(r * 1e6) / 1e6; }
+function abfMaxOf(sex, age){ return (sex === 'f' ? 30 : 20) + 2 * (age <= 20 ? 0 : age <= 27 ? 1 : age <= 39 ? 2 : 3); }
+function abfCalc(){
+  if(!$('abfW')) return;
+  const ids = ['abfPct', 'abfRaw', 'abfMax', 'abfRes', 'abfMxA', 'abfEx'], msg = $('abfMsg');
+  const sex = $('abfSex').value, met = $('abfU').value === 'm', age = b4In('abfAge');
+  let w = b4In('abfW'), a = b4In('abfA');
+  if(!(age >= 17 && age <= 80)) return b4Fail(ids, msg, 'g');
+  if(!(w > 0) || !(a > 0)) return b4Fail(ids, msg, 'x');
+  if(met){ w = w / 0.45359237; a = a / 2.54; }
+  w = Math.round(w);
+  if(w < 80 || w > 450 || a < 18 || a > 70) return b4Fail(ids, msg, 'r');
+  const raw = abfPctOf(sex, w, a), pct = Math.round(raw);
+  if(pct < 2) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const mx = abfMaxOf(sex, age);
+  let amax = null; for(let x = 70; x >= 18; x -= 0.5){ if(Math.round(abfPctOf(sex, w, x)) <= mx){ amax = x; break; } }
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x), P = '\u00a0%';
+  setT('abfPct', F(pct, 0) + P); setT('abfRaw', F(raw, 3) + P); setT('abfMax', F(mx, 0) + P);
+  const rs = $('abfRes'), k = pct <= mx ? 'ok' : 'no'; setT('abfRes', rs.dataset[k] || k);
+  setT('abfMxA', amax === null ? '—' : F(amax, 1) + '\u00a0in (' + F(amax * 2.54, 1) + '\u00a0cm)');
+  const ex = $('abfEx'), ek = $('abfX').value === 'y' ? 'y' : 'n'; setT('abfEx', ex.dataset[ek] || ek);
+}
+[['abf', abfCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

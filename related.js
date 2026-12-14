@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'army-body-fat-calculator.html': ['waist-to-height-ratio-calculator.html#wht', 'lean-body-mass-calculator.html#lbm', 'bmi-calculator.html#bmi', 'kg-to-lbs-converter.html#ucv'],
     'wire-gauge-calculator.html': ['voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'resistor-color-code-calculator.html#rcc'],
     'loan-comparison-calculator.html': ['loan-calculator.html#loan', 'personal-loan-calculator.html#pln', 'debt-snowball-calculator.html#dsn', 'debt-consolidation-calculator.html#dcs'],
     'debt-snowball-calculator.html': ['debt-consolidation-calculator.html#dcs', 'debt-to-income-ratio-calculator.html#ted', 'personal-loan-calculator.html#pln', 'loan-calculator.html#loan'],
@@ -90,7 +91,7 @@
     'color-contrast-checker.html': ['binary-hex-calculator.html#bhx', 'number-base-converter.html#nb', 'password-generator.html#pw', 'unix-timestamp-converter.html#unx', 'hex-to-rgb-converter.html#hxc'],
     'unix-timestamp-converter.html': ['time-zone-converter.html#tz', 'day-of-the-week-calculator.html#dow', 'base64-encoder-decoder.html#b64', 'number-base-converter.html#nb'],
     'pace-calculator.html': ['km-to-miles-converter.html#ucv', 'calorie-calculator.html#calories', 'time-calculator.html#dur', 'health-calculators.html#thr', 'steps-to-distance-calculator.html#stp'],
-    'waist-to-height-ratio-calculator.html': ['waist-to-hip-ratio-calculator.html#whr', 'bmi-calculator.html#bmi', 'a1c-calculator.html#a1c', 'health-calculators.html#bf'],
+    'waist-to-height-ratio-calculator.html': ['waist-to-hip-ratio-calculator.html#whr', 'bmi-calculator.html#bmi', 'a1c-calculator.html#a1c', 'health-calculators.html#bf', 'army-body-fat-calculator.html#abf'],
     'waist-to-hip-ratio-calculator.html': ['waist-to-height-ratio-calculator.html#wht', 'bmi-calculator.html#bmi', 'lean-body-mass-calculator.html#lbm', 'health-calculators.html#bf'],
     'a1c-calculator.html': ['bmi-calculator.html#bmi', 'egfr-calculator.html#egf', 'waist-to-height-ratio-calculator.html#wht', 'health-calculators.html#bmr', 'blood-pressure-calculator.html#bpc'],
     'mileage-reimbursement-calculator.html': ['travel-calculators.html#tf', 'travel-calculators.html#mg', 'km-to-miles-converter.html#ucv', 'federal-income-tax-calculator.html#fit'],
@@ -129,7 +130,7 @@
     'egfr-calculator.html': ['bmi-calculator.html#bmi', 'lean-body-mass-calculator.html#lbm', 'health-calculators.html#bmr', 'health-calculators.html#hw'],
     'pregnancy-week-calculator.html': ['due-date-calculator.html#hd', 'conception-date-calculator.html#cnc', 'pregnancy-weight-gain-calculator.html#gwt', 'ovulation-calculator.html#ov', 'germany-maternity-leave-calculator.html#msc'],
     'conception-date-calculator.html': ['due-date-calculator.html#hd', 'ovulation-calculator.html#ov', 'pregnancy-week-calculator.html#pwk', 'pregnancy-weight-gain-calculator.html#gwt'],
-    'lean-body-mass-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#bf', 'protein-calculator.html#prt', 'health-calculators.html#bmr'],
+    'lean-body-mass-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#bf', 'protein-calculator.html#prt', 'health-calculators.html#bmr', 'army-body-fat-calculator.html#abf'],
     'egypt-income-tax-calculator.html': ['net-salary-calculator.html#np', 'zakat-calculator.html#zakat', 'salary-increase-calculator.html#sri', 'end-of-service-calculator.html#eos'],
     'annuity-payout-calculator.html': ['compound-interest-calculator.html#ci', 'finance-calculators.html#rt', 'bond-yield-calculator.html#bdy', 'loan-calculator.html#loan'],
     'bond-yield-calculator.html': ['compound-interest-calculator.html#ci', 'interest-rate-calculator.html#irc', 'annuity-payout-calculator.html#anp', 'finance-calculators.html#sav'],

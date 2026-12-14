@@ -851,6 +851,10 @@ V += [
     ('wire-gauge-calculator.html', {'awgMode': 'gauge', 'awgG': '4/0', 'awgL': 10, 'awgT': 20}, {'awgDmm': A(11.684, 0.001), 'awgMm2': A(107.219, 0.001), 'awgOft': A(0.0490, 0.0001)}),   # 0000 = 0.46 in
     ('wire-gauge-calculator.html', {'awgMode': 'gauge', 'awgG': '12', 'awgL': 10, 'awgT': 75}, {'awgOkm': A(6.3371, 0.0001)}),   # alpha20 0.00393
     ('wire-gauge-calculator.html', {'awgMode': 'area', 'awgA': 2.5, 'awgL': 10, 'awgT': 20}, {'awgMm2': A(2.624, 0.001)}),   # 2.5 mm2 -> 13 AWG
+    ('army-body-fat-calculator.html', {'abfSex': 'm', 'abfU': 'us', 'abfAge': 30, 'abfW': 210, 'abfA': 35, 'abfX': 'n'}, {'abfPct': A(17, 0), 'abfRaw': A(17.48, 0.001), 'abfMax': A(24, 0)}),   # AD 2023-11 sample: men 35 in / 210 lb -> 17 %
+    ('army-body-fat-calculator.html', {'abfSex': 'f', 'abfU': 'us', 'abfAge': 25, 'abfW': 165, 'abfA': 30, 'abfX': 'n'}, {'abfPct': A(26, 0), 'abfRaw': A(26.475, 0.001), 'abfMax': A(32, 0)}),   # women 30 in / 165 lb -> 26 %; AR 600-9 Table B-2 21-27 = 32 %
+    ('army-body-fat-calculator.html', {'abfSex': 'm', 'abfU': 'us', 'abfAge': 45, 'abfW': 180, 'abfA': 40, 'abfX': 'n'}, {'abfPct': A(31, 0), 'abfMax': A(26, 0)}),   # 40+ male max 26 %; 31.03 -> 31
+    ('army-body-fat-calculator.html', {'abfSex': 'f', 'abfU': 'm', 'abfAge': 19, 'abfW': 74.84, 'abfA': 76.2, 'abfX': 'n'}, {'abfPct': A(26, 0), 'abfMax': A(30, 0)}),   # metric = 165 lb / 30 in; 17-20 female 30 %
 ]
 
 
