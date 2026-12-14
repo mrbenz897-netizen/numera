@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'density-calculator.html': ['molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'kg-to-lbs-converter.html#ucv', 'liters-to-gallons-converter.html#ucv'],
     'grade-average-calculator.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'education-calculators.html#gp'],
     'dividend-yield-calculator.html': ['stock-average-calculator.html#stk', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'bond-yield-calculator.html#bdy'],
     'wallpaper-calculator.html': ['construction-calculators.html#paint', 'construction-calculators.html#tiles', 'square-footage-calculator.html#sqf', 'construction-calculators.html#area'],
@@ -149,7 +150,7 @@
     'refinance-calculator.html': ['mortgage-calculator.html#hm', 'mortgage-payoff-calculator.html#mpo', 'finance-calculators.html#am', 'finance-calculators.html#apr', 'article-mortgage-payment-guide.html', 'mortgage-points-calculator.html#mpt'],
     'tire-size-calculator.html': ['travel-calculators.html#ts', 'travel-calculators.html#tf', 'car-loan-calculator.html#al', 'converters.html#conv'],
     'molecular-weight-calculator.html': ['molarity-calculator.html#mol', 'molarity-calculator.html#dil', 'scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce'],
-    'molarity-calculator.html': ['molecular-weight-calculator.html#mw', 'scientific-notation-calculator.html#xpn', 'percentage-calculator.html#pct', 'half-life-calculator.html#hlf'],
+    'molarity-calculator.html': ['molecular-weight-calculator.html#mw', 'scientific-notation-calculator.html#xpn', 'percentage-calculator.html#pct', 'half-life-calculator.html#hlf', 'density-calculator.html#dns'],
     'voltage-drop-calculator.html': ['tech-calculators.html#ohm', 'resistor-color-code-calculator.html#rcc', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'amps-watts-converter.html#awc'],
     'resistor-color-code-calculator.html': ['tech-calculators.html#ohm', 'voltage-drop-calculator.html#vdr', 'scientific-notation-calculator.html#xpn', 'number-base-converter.html#nb'],
     'heat-index-calculator.html': ['calorie-calculator.html#calories', 'ac-btu-calculator.html#btu', 'tech-calculators.html#dew', 'sleep-calculator.html#sleep', 'wind-chill-calculator.html#wch'],
@@ -217,7 +218,7 @@
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
-    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav'],
+    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav', 'density-calculator.html#dns'],
     'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html', 'grade-average-calculator.html#gav'],
     'article-gpa-guide.html': ['gpa-calculator.html#uni-gpa'],
     'vat-calculator.html': ['accounting-calculator.html#accounting', 'everyday-calculators.html#tax', 'discount-calculator.html#dc', 'profit-loss.html#margin'],

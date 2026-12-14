@@ -6901,3 +6901,31 @@ function gavCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 26 (14 Dec 2026): density ===== */
+const DNS_M = {kg: 1, g: 0.001, lb: 0.45359237}, DNS_V = {m3: 1, l: 0.001, cm3: 1e-6, ft3: 0.028316846592, in3: 1.6387064e-5, gal: 0.003785411784};
+const DNS_D = {kgm3: 1, gcm3: 1000, lbft3: 0.45359237 / 0.028316846592, lbin3: 0.45359237 / 1.6387064e-5, lbgal: 0.45359237 / 0.003785411784};
+function dnsCalc(){
+  if(!$('dnsFind')) return;
+  const ids = ['dnsKgm3', 'dnsGcm3', 'dnsLbft3', 'dnsLbgal', 'dnsRel', 'dnsMassO', 'dnsVolO'], msg = $('dnsMsg'), f = $('dnsFind').value;
+  const hide = {m: ['dnsMass', 'dnsMu'], v: ['dnsVol', 'dnsVu'], d: ['dnsDen', 'dnsDu']};
+  ['dnsMass', 'dnsMu', 'dnsVol', 'dnsVu', 'dnsDen', 'dnsDu'].forEach(id => { const e = $(id) && $(id).closest('.field'); if(e) e.hidden = hide[f].includes(id); });
+  const m0 = b4In('dnsMass') * (DNS_M[$('dnsMu').value] || NaN), v0 = b4In('dnsVol') * (DNS_V[$('dnsVu').value] || NaN), d0 = b4In('dnsDen') * (DNS_D[$('dnsDu').value] || NaN);
+  let m = m0, v = v0, d = d0;
+  const ok = x => isFinite(x) && x > 0;
+  if(f === 'd'){ if(!ok(m) || !ok(v)) return b4Fail(ids, msg, 'x'); d = m / v; }
+  else if(f === 'm'){ if(!ok(d) || !ok(v)) return b4Fail(ids, msg, 'x'); m = d * v; }
+  else { if(!ok(m) || !ok(d)) return b4Fail(ids, msg, 'x'); v = m / d; }
+  if(!ok(m) || !ok(v) || !ok(d)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const g = x => b4G(+x.toPrecision(6));
+  setT('dnsKgm3', g(d)); setT('dnsGcm3', g(d / 1000)); setT('dnsLbft3', g(d / DNS_D.lbft3)); setT('dnsLbgal', g(d / DNS_D.lbgal)); setT('dnsRel', g(d / 1000));
+  setT('dnsMassO', g(m) + ' kg · ' + g(m / DNS_M.lb) + ' lb');
+  setT('dnsVolO', g(v * 1000) + ' L · ' + g(v / DNS_V.ft3) + ' ft³');
+}
+[['dns', dnsCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

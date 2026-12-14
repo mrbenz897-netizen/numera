@@ -803,6 +803,9 @@ V += [
  ('dividend-yield-calculator.html', {'dvyPrice': 20, 'dvyDiv': 0.1, 'dvyFreq': '12', 'dvyShares': 0, 'dvyCost': 0}, {'dvyAnnual': A(1.2, 0.001), 'dvyYield': A(6, 0.001)}),
  ('grade-average-calculator.html', {'gavGrades': '88 92 75 95 81', 'gavWeights': '', 'gavTarget': 90, 'gavNext': 100, 'gavDec': 2}, {'gavAvg': A(86.2, 0.001), 'gavCount': 5, 'gavSum': 431, 'gavRound': 86}),
  ('grade-average-calculator.html', {'gavGrades': '80 90', 'gavWeights': '1 3', 'gavTarget': 90, 'gavNext': 100, 'gavDec': 2}, {'gavAvg': A(87.5, 0.001), 'gavSum': 350}),
+ ('density-calculator.html', {'dnsFind': 'd', 'dnsMass': 500, 'dnsMu': 'g', 'dnsVol': 200, 'dnsVu': 'cm3'}, {'dnsKgm3': A(2500, 0.01), 'dnsGcm3': A(2.5, 0.0001), 'dnsLbft3': A(156.0699, 0.001)}),   # NIST B.9 16.01846
+ ('density-calculator.html', {'dnsFind': 'v', 'dnsMass': 10, 'dnsMu': 'kg', 'dnsDen': 800, 'dnsDu': 'kgm3'}, {'dnsVolO': T('12.5 L')}),
+ ('density-calculator.html', {'dnsFind': 'm', 'dnsVol': 3, 'dnsVu': 'l', 'dnsDen': 1.2, 'dnsDu': 'gcm3'}, {'dnsMassO': T('3.6 kg')}),
 ]
 
 
