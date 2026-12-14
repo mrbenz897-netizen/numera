@@ -811,6 +811,8 @@ V += [
  ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 0, 'dctStart': '2026-05-10', 'dctEnd': '2026-12-31'}, {'dctAvos': T('8/12'), 'dctFull': A(2000, 0.01)}),   # MTE example: 10 May -> 8/12
  ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 0, 'dctStart': '2026-03-20', 'dctEnd': '2026-12-31'}, {'dctAvos': T('9/12'), 'dctFull': A(2250, 0.01)}),
  ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 600, 'dctStart': '2026-01-15', 'dctEnd': '2026-12-31'}, {'dctAvos': T('12/12'), 'dctFull': A(3600, 0.01), 'dctP1': A(1800, 0.01)}),
+ ('debt-to-income-ratio-calculator.html', {'tedInc': 3800, 'tedOld': 150, 'tedNew': 1150, 'tedIns': 55, 'tedLim': 35, 'tedRate': 3.3, 'tedYears': 25}, {'tedRatio': A(35.66, 0.01), 'tedMax': A(1330, 0.01), 'tedRoom': A(1125, 0.01), 'tedCap': A(229610, 1), 'tedLeft': A(2445, 0.01)}),   # HCSF 35 % worked example
+ ('debt-to-income-ratio-calculator.html', {'tedInc': 3800, 'tedOld': 150, 'tedNew': 1000, 'tedIns': 55, 'tedLim': 35, 'tedRate': 0, 'tedYears': 25}, {'tedRatio': A(31.71, 0.01), 'tedCap': A(337500, 1)}),
 ]
 
 
