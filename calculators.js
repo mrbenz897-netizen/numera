@@ -7061,7 +7061,7 @@ function sdlCalc(){
     room45 = tmi * 0.45 - ded - cards;
     roomTot = tmi * (tmi <= 15000 ? (hous ? 0.65 : 0.55) : 0.65) - ded - cards - re;
   }
-  const mx = Math.min(roomDed, room45, roomTot), sar = x => nwNum(r2(x), 2), d45 = $('sdl45').dataset, dT = $('sdlTot').dataset;
+  const mx = Math.min(roomDed, room45, roomTot), sar = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100), d45 = $('sdl45').dataset, dT = $('sdlTot').dataset;
   setT('sdlGross', sar(gross)); setT('sdlTmi', sar(tmi)); setT('sdlCap', sar(cap));
   setT('sdl45', isFinite(room45) ? sar(room45) : (d45.na || '—')); setT('sdlTot', isFinite(roomTot) ? sar(roomTot) : (dT.na || '—'));
   if(!(mx > 0)){ setT('sdlMax', sar(0)); setT('sdlAmt', sar(0)); if(msg) msg.textContent = msg.dataset.z || ''; return; }
@@ -7096,6 +7096,66 @@ function rscCalc(){
   setT('rscFv', brl(fv)); setT('rscFp', brl(fp)); setT('rscTot', brl(saldo + avVal + t13 + fv + fp)); setT('rscMulta', brl(multa)); setT('rscSaque', brl(saque));
 }
 [['rsc', rscCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
+
+/* ===== Batch 34 (14 Dec 2026): France statutory severance (Code du travail L1234-9, R1234-1/2/4) ===== */
+function ilcCalc(){
+  if(!$('ilcAvg12')) return;
+  const ids = ['ilcRef', 'ilcSen', 'ilcP1', 'ilcP2', 'ilcTot', 'ilcMonths'], msg = $('ilcMsg');
+  const a12 = b4In('ilcAvg12'), a3 = b4In('ilcAvg3'), yrs = b4In('ilcYrs'), mon = b4In('ilcMon');
+  const int = x => isFinite(x) && x >= 0 && Math.abs(x - Math.round(x)) < 1e-9;
+  if(!(isFinite(a12) && isFinite(a3) && a12 >= 0 && a3 >= 0 && (a12 > 0 || a3 > 0)) || !int(yrs) || !int(mon) || mon > 11) return b4Fail(ids, msg, 'x');
+  if($('ilcFault').value === 'grave') return b4Fail(ids, msg, 'f');
+  if(yrs * 12 + mon < 8) return b4Fail(ids, msg, 's');
+  b4Ok(msg);
+  const eur = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100) + '\u00a0€';
+  const ref = Math.max(a12, a3), t = yrs + mon / 12, p1 = ref * Math.min(t, 10) / 4, p2 = ref * Math.max(t - 10, 0) / 3;
+  setT('ilcRef', eur(ref)); setT('ilcSen', nwNum(Math.round(t * 100) / 100, 2)); setT('ilcP1', eur(p1)); setT('ilcP2', eur(p2));
+  setT('ilcTot', eur(p1 + p2)); setT('ilcMonths', nwNum(Math.round((p1 + p2) / ref * 100) / 100, 2));
+}
+[['ilc', ilcCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
+
+/* ===== Batch 35 (14 Dec 2026): Spain severance (Estatuto de los Trabajadores arts. 49.1.c, 53.1.b, 56.1, DT 11ª) ===== */
+function isvMonths(s, e){
+  const n = new Date(e.getTime() + 86400000);
+  let m = (n.getUTCFullYear() - s.getUTCFullYear()) * 12 + (n.getUTCMonth() - s.getUTCMonth());
+  if(n.getUTCDate() < s.getUTCDate()) m--;
+  const t = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth() + m, s.getUTCDate(), 12));
+  if(t < n) m++;
+  return Math.max(m, 0);
+}
+function isvCalc(){
+  if(!$('isvSal')) return;
+  const ids = ['isvDaily', 'isvMonths', 'isvPre', 'isvPost', 'isvDays', 'isvAmt', 'isvMens'], msg = $('isvMsg');
+  const sal = b4In('isvSal'), s = hDate('isvStart'), e = hDate('isvEnd'), type = $('isvType').value;
+  if(!(sal > 0) || !s || !e || e < s) return b4Fail(ids, msg, 'x');
+  if(type === 'dis') return b4Fail(ids, msg, 'd');
+  b4Ok(msg);
+  const daily = sal / 365, cut = new Date(Date.UTC(2012, 1, 12, 12)), pre0 = new Date(Date.UTC(2012, 1, 11, 12));
+  let months = isvMonths(s, e), days, preD = 0, postD = 0;
+  if(type === 'imp'){
+    const pm = s < cut ? isvMonths(s, e < cut ? e : pre0) : 0, qm = e >= cut ? isvMonths(s > cut ? s : cut, e) : 0;
+    if(s < cut) months = pm + qm;
+    preD = 45 * pm / 12; postD = 33 * qm / 12;
+    const cap = preD > 720 ? Math.min(preD, 1260) : 720;
+    days = Math.min(preD + postD, cap);
+  } else if(type === 'obj') days = Math.min(20 * months / 12, 360);
+  else days = 12 * months / 12;
+  const eur = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100) + '\u00a0€', d2 = x => nwNum(Math.round(x * 100) / 100, 2);
+  setT('isvDaily', eur(daily)); setT('isvMonths', String(months));
+  setT('isvPre', type === 'imp' ? d2(preD) : '—'); setT('isvPost', type === 'imp' ? d2(postD) : '—');
+  setT('isvDays', d2(days)); setT('isvAmt', eur(days * daily)); setT('isvMens', d2(days / 30));
+}
+[['isv', isvCalc]].forEach(([p, fn]) => {
   const re = new RegExp('^' + p + '[A-Z0-9]');
   document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });

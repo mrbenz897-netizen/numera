@@ -823,6 +823,12 @@ V += [
     ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'sjc'}, {'rscSaldo': A(1500, 0.01), 'rscAvVal': A(3600, 0.01), 'rscT13': A(1750, 0.01), 'rscFp': A(2333.33, 0.01), 'rscTot': A(9183.33, 0.01), 'rscMulta': A(3200, 0.01), 'rscSaque': A(11200, 0.01)}),   # Lei 12.506 36 days, art. 487 §1 projection, Lei 8.036 art. 18 §1 40 %
     ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'acd'}, {'rscAvVal': A(1800, 0.01), 'rscTot': A(6800, 0.01), 'rscMulta': A(1600, 0.01), 'rscSaque': A(8000, 0.01)}),   # CLT art. 484-A
     ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'jc'}, {'rscTot': A(1500, 0.01), 'rscMulta': A(0, 0.01)}),
+    ('france-severance-pay-calculator.html', {'ilcAvg12': 2800, 'ilcAvg3': 3000, 'ilcYrs': 12, 'ilcMon': 6, 'ilcFault': 'no'}, {'ilcRef': A(3000, 0.01), 'ilcP1': A(7500, 0.01), 'ilcP2': A(2500, 0.01), 'ilcTot': A(10000, 0.01)}),   # R1234-2: 1/4 to 10 y, 1/3 beyond
+    ('france-severance-pay-calculator.html', {'ilcAvg12': 3000, 'ilcAvg3': 2000, 'ilcYrs': 0, 'ilcMon': 8, 'ilcFault': 'no'}, {'ilcTot': A(500, 0.01)}),   # L1234-9 8-month threshold
+    ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '2015-03-01', 'isvEnd': '2026-12-15', 'isvType': 'imp'}, {'isvDays': A(390.5, 0.01), 'isvAmt': A(32095.89, 0.01)}),   # ET art. 56.1: 33 days/year
+    ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '2015-03-01', 'isvEnd': '2026-12-15', 'isvType': 'obj'}, {'isvDays': A(236.67, 0.01), 'isvAmt': A(19452.05, 0.01)}),   # ET art. 53.1.b: 20 days/year
+    ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '2000-01-01', 'isvEnd': '2026-12-15', 'isvType': 'imp'}, {'isvPre': A(547.5, 0.01), 'isvDays': A(720, 0.01), 'isvAmt': A(59178.08, 0.01)}),   # DT 11a: 45/33, 720-day cap
+    ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '1990-01-01', 'isvEnd': '2026-12-15', 'isvType': 'imp'}, {'isvDays': A(997.5, 0.01), 'isvAmt': A(81986.30, 0.01)}),   # DT 11a: pre-2012 days above 720 become the cap
 ]
 
 
