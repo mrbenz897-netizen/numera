@@ -875,6 +875,10 @@ V += [
     ('siding-calculator.html', {'sdgU': 'ft', 'sdgL': 40, 'sdgW': 30, 'sdgH': 9, 'sdgG': '1', 'sdgGr': 6, 'sdgO': 150, 'sdgWs': 10, 'sdgPr': 0}, {'sdgGa': A(90, 0), 'sdgOrd': A(1320, 0), 'sdgSq': A(14, 0)}),   # one gable: 13.2 -> 14
     ('siding-calculator.html', {'sdgU': 'ft', 'sdgL': 50, 'sdgW': 25, 'sdgH': 8, 'sdgG': '0', 'sdgGr': 0, 'sdgO': 100, 'sdgWs': 0, 'sdgPr': 0}, {'sdgNet': A(1100, 0), 'sdgSq': A(11, 0)}),   # exactly 11.00 squares stays 11
     ('siding-calculator.html', {'sdgU': 'm', 'sdgL': 12, 'sdgW': 9, 'sdgH': 2.8, 'sdgG': '2', 'sdgGr': 2, 'sdgO': 15, 'sdgWs': 10, 'sdgPr': 20}, {'sdgWa': A(117.6, 0.001), 'sdgGa': A(18, 0.001), 'sdgNet': A(120.6, 0.001), 'sdgOrd': A(132.66, 0.001), 'sdgSq': A(15, 0), 'sdgCost': A(2653.2, 0.01)}),   # metric: 14.28 squares
+    ('grout-calculator.html', {'grtU': 'mm', 'grtA': 300, 'grtB': 300, 'grtC': 8, 'grtD': 3, 'grtS': 12, 'grtK': 1.6, 'grtWs': 10, 'grtBag': 5, 'grtPr': 0}, {'grtQ': A(0.256, 0.0005), 'grtNet': A(3.07, 0.005), 'grtTot': A(3.38, 0.005), 'grtBags': A(1, 0), 'grtCov': A(19.53, 0.005)}),   # Mapei formula (A+B)/(AxB) x C x D x 1.6
+    ('grout-calculator.html', {'grtU': 'mm', 'grtA': 300, 'grtB': 300, 'grtC': 10, 'grtD': 3, 'grtS': 1, 'grtK': 1.6, 'grtWs': 0, 'grtBag': 5, 'grtPr': 0}, {'grtQ': A(0.32, 0.0005)}),   # Mapei TDS table 300x300x10 @3 mm = 0.3
+    ('grout-calculator.html', {'grtU': 'mm', 'grtA': 600, 'grtB': 600, 'grtC': 10, 'grtD': 3, 'grtS': 40, 'grtK': 1.6, 'grtWs': 10, 'grtBag': 5, 'grtPr': 12}, {'grtQ': A(0.16, 0.0005), 'grtTot': A(7.04, 0.005), 'grtBags': A(2, 0), 'grtCost': A(24, 0.01)}),   # 7.04 kg -> 2 bags x 12
+    ('grout-calculator.html', {'grtU': 'in', 'grtA': 12, 'grtB': 12, 'grtC': 0.375, 'grtD': 0.125, 'grtS': 100, 'grtK': 1.6, 'grtWs': 10, 'grtBag': 10, 'grtPr': 0}, {'grtQ': A(6.50, 0.005), 'grtNet': A(6.50, 0.005), 'grtTot': A(7.15, 0.005), 'grtBags': A(1, 0), 'grtCov': A(153.8, 0.05)}),   # US 12x12x3/8 in, 1/8 in joint, 100 ft2
 ]
 
 
