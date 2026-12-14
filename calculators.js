@@ -7355,3 +7355,38 @@ function lcmCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 42 (15 Dec 2026): AWG wire gauge calculator (NBS Handbook 100: 0000 = 0.46 in, 36 = 0.005 in, ratio 92^(1/39); IACS 58 m/(ohm mm2), alpha20 0.00393) ===== */
+function awgN(s){
+  s = String(s || '').trim().toUpperCase().replace(/\s*AWG$/, '').replace(/\s+/g, '');
+  const m = s.match(/^([1-4])\/0$/); if(m) return 1 - +m[1];
+  if(/^0{1,4}$/.test(s)) return 1 - s.length;
+  if(/^\d{1,2}$/.test(s) && +s >= 1 && +s <= 40) return +s;
+  return null;
+}
+function awgD(n){ return 0.005 * Math.pow(92, (36 - n) / 39); }
+function awgName(n){ return n <= 0 ? (n === 0 ? '0 (1/0)' : '0'.repeat(1 - n) + ' (' + (1 - n) + '/0)') : String(n); }
+function awgCalc(){
+  if(!$('awgG')) return;
+  const ids = ['awgNo', 'awgDin', 'awgDmm', 'awgMm2', 'awgCm', 'awgOkm', 'awgOft', 'awgR'], msg = $('awgMsg');
+  const mode = $('awgMode').value, t = b4In('awgT'), len = b4In('awgL');
+  if(!(t >= -100 && t <= 300) || !(len >= 0)) return b4Fail(ids, msg, 'x');
+  let n;
+  if(mode === 'area'){
+    const a = b4In('awgA'); if(!(a > 0)) return b4Fail(ids, msg, 'a');
+    n = null; for(let k = 40; k >= -3; k--){ const d = awgD(k) * 25.4; if(Math.round(Math.PI / 4 * d * d * 1000) / 1000 >= a - 1e-9){ n = k; break; } }
+    if(n === null) return b4Fail(ids, msg, 'b');
+  } else { n = awgN($('awgG').value); if(n === null) return b4Fail(ids, msg, 'g'); }
+  b4Ok(msg);
+  const din = awgD(n), dmm = din * 25.4, mm2 = Math.PI / 4 * dmm * dmm, cm = Math.pow(din * 1000, 2);
+  const okm = 1000 / (58 * mm2) * (1 + 0.00393 * (t - 20)), oft = okm * 0.3048;
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  setT('awgNo', awgName(n)); setT('awgDin', F(din, 4) + ' in'); setT('awgDmm', F(dmm, 3) + ' mm'); setT('awgMm2', F(mm2, 3) + ' mm²');
+  setT('awgCm', F(Math.round(cm), 0) + ' cmil'); setT('awgOkm', F(okm, 4) + ' Ω/km'); setT('awgOft', F(oft, 4) + ' Ω/1000 ft'); setT('awgR', F(okm * len / 1000, 4) + ' Ω');
+}
+[['awg', awgCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

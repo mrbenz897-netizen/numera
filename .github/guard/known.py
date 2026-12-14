@@ -847,6 +847,10 @@ V += [
     ('debt-snowball-calculator.html', {'dsnB1': 1000, 'dsnR1': 12, 'dsnM1': 100, 'dsnB2': 0, 'dsnB3': 0, 'dsnX': 0, 'dsnMeth': 'aval'}, {'dsnMonths': A(11, 0), 'dsnInt': A(58.98, 0.01)}),   # annuity check n=10.59
     ('loan-comparison-calculator.html', {'lcmAmt': 20000, 'lcmRA': 6.5, 'lcmYA': 5, 'lcmFA': 0, 'lcmRB': 5.9, 'lcmYB': 5, 'lcmFB': 750}, {'lcmPA': A(391.32, 0.01), 'lcmPB': A(385.73, 0.01), 'lcmCA': A(3479.38, 0.01), 'lcmCB': A(3893.60, 0.01), 'lcmEB': A(7.50, 0.01), 'lcmSave': A(414.22, 0.01)}),   # annuity + IRR (Newton cross-check 7.4996)
     ('loan-comparison-calculator.html', {'lcmAmt': 20000, 'lcmRA': 0, 'lcmYA': 5, 'lcmFA': 0, 'lcmRB': 6.5, 'lcmYB': 3, 'lcmFB': 0}, {'lcmPA': A(333.33, 0.01), 'lcmPB': A(612.98, 0.01), 'lcmIB': A(2067.28, 0.01), 'lcmSave': A(2067.28, 0.01)}),   # 0 % and 36-month term
+    ('wire-gauge-calculator.html', {'awgMode': 'gauge', 'awgG': '12', 'awgL': 10, 'awgT': 20}, {'awgDmm': A(2.053, 0.001), 'awgMm2': A(3.309, 0.001), 'awgOkm': A(5.2108, 0.0001), 'awgOft': A(1.5883, 0.0001), 'awgR': A(0.0521, 0.0001)}),   # NBS HB100: 12 AWG 1.588 ohm/1000 ft
+    ('wire-gauge-calculator.html', {'awgMode': 'gauge', 'awgG': '4/0', 'awgL': 10, 'awgT': 20}, {'awgDmm': A(11.684, 0.001), 'awgMm2': A(107.219, 0.001), 'awgOft': A(0.0490, 0.0001)}),   # 0000 = 0.46 in
+    ('wire-gauge-calculator.html', {'awgMode': 'gauge', 'awgG': '12', 'awgL': 10, 'awgT': 75}, {'awgOkm': A(6.3371, 0.0001)}),   # alpha20 0.00393
+    ('wire-gauge-calculator.html', {'awgMode': 'area', 'awgA': 2.5, 'awgL': 10, 'awgT': 20}, {'awgMm2': A(2.624, 0.001)}),   # 2.5 mm2 -> 13 AWG
 ]
 
 

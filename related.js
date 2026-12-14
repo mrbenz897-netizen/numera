@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'wire-gauge-calculator.html': ['voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'resistor-color-code-calculator.html#rcc'],
     'loan-comparison-calculator.html': ['loan-calculator.html#loan', 'personal-loan-calculator.html#pln', 'debt-snowball-calculator.html#dsn', 'debt-consolidation-calculator.html#dcs'],
     'debt-snowball-calculator.html': ['debt-consolidation-calculator.html#dcs', 'debt-to-income-ratio-calculator.html#ted', 'personal-loan-calculator.html#pln', 'loan-calculator.html#loan'],
     'spain-unemployment-benefit-calculator.html': ['spain-severance-pay-calculator.html#isv', 'days-between-dates-calculator.html#diff', 'dni-letter-calculator.html#dni', 'net-salary-calculator.html#np'],
@@ -166,7 +167,7 @@
     'tire-size-calculator.html': ['travel-calculators.html#ts', 'travel-calculators.html#tf', 'car-loan-calculator.html#al', 'converters.html#conv'],
     'molecular-weight-calculator.html': ['molarity-calculator.html#mol', 'molarity-calculator.html#dil', 'scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce'],
     'molarity-calculator.html': ['molecular-weight-calculator.html#mw', 'scientific-notation-calculator.html#xpn', 'percentage-calculator.html#pct', 'half-life-calculator.html#hlf', 'density-calculator.html#dns'],
-    'voltage-drop-calculator.html': ['tech-calculators.html#ohm', 'resistor-color-code-calculator.html#rcc', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'amps-watts-converter.html#awc'],
+    'voltage-drop-calculator.html': ['tech-calculators.html#ohm', 'resistor-color-code-calculator.html#rcc', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'amps-watts-converter.html#awc', 'wire-gauge-calculator.html#awg'],
     'resistor-color-code-calculator.html': ['tech-calculators.html#ohm', 'voltage-drop-calculator.html#vdr', 'scientific-notation-calculator.html#xpn', 'number-base-converter.html#nb'],
     'heat-index-calculator.html': ['calorie-calculator.html#calories', 'ac-btu-calculator.html#btu', 'tech-calculators.html#dew', 'sleep-calculator.html#sleep', 'wind-chill-calculator.html#wch'],
     'p-value-calculator.html': ['statistics-calculators.html#z', 'statistics-calculators.html#ci', 'statistics-calculators.html#ss', 'statistics-calculators.html#stStd', 'article-standard-deviation-guide.html', 'descriptive-statistics-calculator.html#dst', 'confidence-interval-calculator.html#cin'],
@@ -186,7 +187,7 @@
     'rounding-calculator.html': ['scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce', 'percentage-calculator.html#pct', 'scientific-calculator.html#scientific', 'long-division-calculator.html#ldv', 'significant-figures-calculator.html#sgf'],
     'half-life-calculator.html': ['log-calculator.html#lg', 'scientific-notation-calculator.html#xpn', 'scientific-calculator.html#scientific', 'compound-interest-calculator.html#ci'],
     'percent-error-calculator.html': ['percentage-calculator.html#pct', 'rounding-calculator.html#rnd', 'statistics-calculators.html#stMean', 'scientific-notation-calculator.html#xpn'],
-    'energy-calculators.html': ['ac-btu-calculator.html#btu', 'voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'ev-charging-cost-calculator.html#evc'],
+    'energy-calculators.html': ['ac-btu-calculator.html#btu', 'voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'ev-charging-cost-calculator.html#evc', 'wire-gauge-calculator.html#awg'],
     'ac-btu-calculator.html': ['energy-calculators.html#ec', 'construction-calculators.html#area', 'converters.html#conv', 'energy-calculators.html#ek'],
     'period-calculator.html': ['ovulation-calculator.html#ov', 'due-date-calculator.html#hd', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories'],
     'car-loan-calculator.html': ['loan-calculator.html#loan', 'finance-calculators.html#am', 'finance-calculators.html#apr', 'travel-calculators.html#tf', 'interest-rate-calculator.html#irc', 'auto-lease-calculator.html#lse'],
