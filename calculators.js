@@ -2229,13 +2229,15 @@ function spBody(p){
 function calPageCalc(){
   if(!$('clAge')) return;
   const b = spBody('cl'), age = get('clAge'), male = $('clSex').value === 'm', act = parseFloat($('clAct').value) || 1.2;
-  const ids = ['clBmr','clKeep','clMild','clLose','clGain'];
+  const ids = ['clBmr','clKeep','clMild','clLose','clGain','clMac'];
   const note = $('clNote');
   if(!(b.cm > 50 && b.cm < 260 && b.kg > 20 && b.kg < 400 && age >= 15 && age <= 100)){ ids.forEach(id => setT(id, '—')); if(note) note.hidden = true; return; }
   const bmr = 10 * b.kg + 6.25 * b.cm - 5 * age + (male ? 5 : -161);
   const keep = bmr * act, floor = male ? 1500 : 1200;
   const k = v => Math.round(v).toLocaleString(curLocale()) + ' kcal';
   setT('clBmr', k(bmr)); setT('clKeep', k(keep)); setT('clMild', k(keep - 250)); setT('clLose', k(keep - 500)); setT('clGain', k(keep + 300));
+  /* protein / fat / carbs for maintenance, 25/30/45 % of kcal (inside the adult AMDR), Atwater 4/9/4 kcal per g */
+  if($('clMac')){ const r = v => Math.round(v).toLocaleString(curLocale()); setT('clMac', r(keep * 0.25 / 4) + ' / ' + r(keep * 0.30 / 9) + ' / ' + r(keep * 0.45 / 4) + ' ' + tr('unitG')); }
   if(note) note.hidden = keep - 500 >= floor;
 }
 /* BMI calculator with WHO category, healthy weight range and BMI Prime */
