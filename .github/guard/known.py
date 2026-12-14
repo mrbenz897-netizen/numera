@@ -871,6 +871,10 @@ V += [
     ('sod-calculator.html', {'sodU': 'ft', 'sodL': 30, 'sodW': 20, 'sodP': 'roll10', 'sodWs': 5, 'sodPl': 450, 'sodPr': 0}, {'sodPc': A(63, 0)}),   # 2 x 5 ft rolls
     ('sod-calculator.html', {'sodU': 'm', 'sodL': 10, 'sodW': 6, 'sodP': 'roll1m', 'sodWs': 5, 'sodPl': 50, 'sodPr': 0}, {'sodA': A(60, 0.001), 'sodN': A(63, 0.001), 'sodPc': A(63, 0), 'sodPal': A(2, 0)}),   # metric 1 m2 rolls
     ('sod-calculator.html', {'sodU': 'm', 'sodL': 100, 'sodW': 1, 'sodP': 'slab', 'sodWs': 5, 'sodPl': 50, 'sodPr': 0}, {'sodPc': A(424, 0), 'sodPal': A(3, 0)}),   # 105 m2 / 0.2477 = 423.8 -> 424; 2.1 -> 3
+    ('siding-calculator.html', {'sdgU': 'ft', 'sdgL': 40, 'sdgW': 30, 'sdgH': 9, 'sdgG': '2', 'sdgGr': 6, 'sdgO': 150, 'sdgWs': 10, 'sdgPr': 120}, {'sdgWa': A(1260, 0), 'sdgGa': A(180, 0), 'sdgNet': A(1290, 0), 'sdgOrd': A(1419, 0), 'sdgSq': A(15, 0), 'sdgCost': A(1702.8, 0.01)}),   # 14.19 squares x 120
+    ('siding-calculator.html', {'sdgU': 'ft', 'sdgL': 40, 'sdgW': 30, 'sdgH': 9, 'sdgG': '1', 'sdgGr': 6, 'sdgO': 150, 'sdgWs': 10, 'sdgPr': 0}, {'sdgGa': A(90, 0), 'sdgOrd': A(1320, 0), 'sdgSq': A(14, 0)}),   # one gable: 13.2 -> 14
+    ('siding-calculator.html', {'sdgU': 'ft', 'sdgL': 50, 'sdgW': 25, 'sdgH': 8, 'sdgG': '0', 'sdgGr': 0, 'sdgO': 100, 'sdgWs': 0, 'sdgPr': 0}, {'sdgNet': A(1100, 0), 'sdgSq': A(11, 0)}),   # exactly 11.00 squares stays 11
+    ('siding-calculator.html', {'sdgU': 'm', 'sdgL': 12, 'sdgW': 9, 'sdgH': 2.8, 'sdgG': '2', 'sdgGr': 2, 'sdgO': 15, 'sdgWs': 10, 'sdgPr': 20}, {'sdgWa': A(117.6, 0.001), 'sdgGa': A(18, 0.001), 'sdgNet': A(120.6, 0.001), 'sdgOrd': A(132.66, 0.001), 'sdgSq': A(15, 0), 'sdgCost': A(2653.2, 0.01)}),   # metric: 14.28 squares
 ]
 
 

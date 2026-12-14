@@ -7546,3 +7546,34 @@ function sodCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 48 (15 Dec 2026): siding calculator (walls + gable triangles - openings, + waste -> ft²/m² and squares of 100 ft²) - method note ===== */
+let SDG_INIT = false;
+function sdgCalc(){
+  if(!$('sdgL')) return;
+  if(!SDG_INIT){
+    SDG_INIT = true;
+    if(pageLangCode() !== 'en' && $('sdgU').value === 'ft' && $('sdgL').value === '40' && $('sdgW').value === '30' && $('sdgH').value === '9'){
+      $('sdgU').value = 'm'; $('sdgL').value = '12'; $('sdgW').value = '9'; $('sdgH').value = '2.8'; $('sdgGr').value = '2'; $('sdgO').value = '15';   // metric markets open in m
+    }
+  }
+  const ids = ['sdgWa', 'sdgGa', 'sdgNet', 'sdgOrd', 'sdgSq', 'sdgCost'], msg = $('sdgMsg');
+  const ft = $('sdgU').value !== 'm', L = b4In('sdgL'), W = b4In('sdgW'), H = b4In('sdgH'), g = +$('sdgG').value, rise = b4In('sdgGr'), op = b4In('sdgO'), al = b4In('sdgWs'), pr = b4In('sdgPr');
+  if(!(L > 0) || !(W > 0) || !(H > 0) || !(rise >= 0) || !(op >= 0) || !(pr >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(al >= 0 && al <= 50)) return b4Fail(ids, msg, 'w');
+  const wall = 2 * (L + W) * H, gab = g * W * rise / 2, net = wall + gab - op;
+  if(!(net > 0)) return b4Fail(ids, msg, 'o');
+  b4Ok(msg);
+  const SQ = 0.09290304, ord = net * (1 + al / 100), sq = ft ? ord / 100 : ord / (100 * SQ);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  const area = x => ft ? F(x, 0) + '\u00a0ft² (' + F(x * SQ, 2) + '\u00a0m²)' : F(x, 2) + '\u00a0m² (' + F(x / SQ, 0) + '\u00a0ft²)';
+  setT('sdgWa', area(wall)); setT('sdgGa', area(gab)); setT('sdgNet', area(net)); setT('sdgOrd', area(ord));
+  setT('sdgSq', F(Math.ceil(Math.round(sq * 1e6) / 1e6), 0) + ' (' + F(sq, 2) + ')');
+  setT('sdgCost', pr > 0 ? F(ft ? sq * pr : ord * pr, 2) : '—');
+}
+[['sdg', sdgCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
