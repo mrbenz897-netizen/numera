@@ -7074,3 +7074,30 @@ function sdlCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 33 (14 Dec 2026): Brazil termination pay (rescisão: CLT arts. 146/147/477/484-A/487, Lei 12.506/2011, Lei 8.036/1990 art. 18) ===== */
+function rscCalc(){
+  if(!$('rscSal')) return;
+  const ids = ['rscSaldo', 'rscAvDays', 'rscAvVal', 'rscT13', 'rscFv', 'rscFp', 'rscTot', 'rscMulta', 'rscSaque'], msg = $('rscMsg');
+  const sal = b4In('rscSal'), yrs = b4In('rscYrs'), days = b4In('rscDays'), m13 = b4In('rscM13'), venc = b4In('rscVenc'), mf = b4In('rscMf'), fgts = b4In('rscFgts');
+  const int = x => isFinite(x) && x >= 0 && Math.abs(x - Math.round(x)) < 1e-9;
+  if(!(sal > 0) || ![yrs, days, m13, venc, mf].every(int) || days > 31 || m13 > 12 || mf > 12 || !(isFinite(fgts) && fgts >= 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const type = $('rscType').value, ind = $('rscNotice').value === 'ind', jc = type === 'jc';
+  const brl = x => 'R$\u00a0' + new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100);
+  const avDays = (type === 'sjc' || type === 'acd') ? Math.min(30 + 3 * yrs, 90) : 0;
+  const avVal = ind ? sal / 30 * avDays * (type === 'acd' ? 0.5 : 1) : 0;
+  const proj = (type === 'sjc' && ind) ? Math.floor(avDays / 30) + (avDays % 30 >= 15 ? 1 : 0) : 0;
+  const saldo = sal / 30 * days, t13 = jc ? 0 : sal / 12 * Math.min(12, m13 + proj);
+  const fv = sal * 4 / 3 * venc, fp = jc ? 0 : sal / 12 * Math.min(12, mf + proj) * 4 / 3;
+  const multa = type === 'sjc' ? fgts * 0.4 : type === 'acd' ? fgts * 0.2 : 0;
+  const saque = type === 'sjc' ? fgts + multa : type === 'acd' ? fgts * 0.8 + multa : 0;
+  setT('rscSaldo', brl(saldo)); setT('rscAvDays', String(avDays)); setT('rscAvVal', brl(avVal)); setT('rscT13', brl(t13));
+  setT('rscFv', brl(fv)); setT('rscFp', brl(fp)); setT('rscTot', brl(saldo + avVal + t13 + fv + fp)); setT('rscMulta', brl(multa)); setT('rscSaque', brl(saque));
+}
+[['rsc', rscCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

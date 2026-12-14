@@ -820,6 +820,9 @@ V += [
  ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 0, 'frsMon': 7, 'frsSell': 'no'}, {'frsTotal': A(2333.33, 0.01)}),
     ('salary-deduction-limit-calculator.html', {'sdlBasic': 8000, 'sdlAllow': 3500, 'sdlPens': 1000, 'sdlOther': 0, 'sdlDed': 1000, 'sdlCards': 0, 'sdlRe': 0, 'sdlRate': 5, 'sdlMon': 60, 'sdlStat': 'emp'}, {'sdlGross': A(10500, 0.01), 'sdlCap': A(3499.65, 0.01), 'sdl45': A(3725, 0.01), 'sdlTot': A(4775, 0.01), 'sdlMax': A(2499.65, 0.01), 'sdlAmt': A(119983, 1)}),   # SAMA RLP 15: 33.33 %, 45 %, 55 %
     ('salary-deduction-limit-calculator.html', {'sdlBasic': 8000, 'sdlAllow': 3500, 'sdlPens': 1000, 'sdlOther': 0, 'sdlDed': 1000, 'sdlCards': 0, 'sdlRe': 0, 'sdlRate': 5, 'sdlMon': 60, 'sdlStat': 'ret'}, {'sdlCap': A(2625, 0.01), 'sdlMax': A(1625, 0.01), 'sdlAmt': A(78000, 1)}),   # retirees 25 %
+    ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'sjc'}, {'rscSaldo': A(1500, 0.01), 'rscAvVal': A(3600, 0.01), 'rscT13': A(1750, 0.01), 'rscFp': A(2333.33, 0.01), 'rscTot': A(9183.33, 0.01), 'rscMulta': A(3200, 0.01), 'rscSaque': A(11200, 0.01)}),   # Lei 12.506 36 days, art. 487 §1 projection, Lei 8.036 art. 18 §1 40 %
+    ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'acd'}, {'rscAvVal': A(1800, 0.01), 'rscTot': A(6800, 0.01), 'rscMulta': A(1600, 0.01), 'rscSaque': A(8000, 0.01)}),   # CLT art. 484-A
+    ('brazil-termination-pay-calculator.html', {'rscSal': 3000, 'rscYrs': 2, 'rscDays': 15, 'rscM13': 6, 'rscVenc': 0, 'rscMf': 6, 'rscFgts': 8000, 'rscNotice': 'ind', 'rscType': 'jc'}, {'rscTot': A(1500, 0.01), 'rscMulta': A(0, 0.01)}),
 ]
 
 
