@@ -7193,3 +7193,28 @@ function skpCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 37 (15 Dec 2026): Germany maternity protection periods (MuSchG § 3) ===== */
+function mscCalc(){
+  if(!$('mscDue')) return;
+  const ids = ['mscStart', 'mscBirthD', 'mscEnd', 'mscBack', 'mscPre', 'mscPost', 'mscExtra', 'mscTot'], msg = $('mscMsg');
+  const due = hDate('mscDue'), bIn = $('mscBirth').value ? hDate('mscBirth') : null, type = $('mscType').value;
+  if(!due || ($('mscBirth').value && !bIn)) return b4Fail(ids, msg, 'x');
+  const D = 86400000, birth = bIn || due, gap = Math.round((due - birth) / D);
+  if(gap > 140 || gap < -42) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const add = (d, n) => new Date(d.getTime() + n * D);
+  let start = add(due, -42); if(birth < start) start = birth;
+  const extra = gap > 0 ? Math.min(gap, 42) : 0, weeks = type === 'n' ? 56 : 84;
+  const end = add(birth, weeks + extra);
+  const f = d => new Intl.DateTimeFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC'}).format(d);
+  const pre = Math.round((birth - start) / D), post = weeks + extra;
+  setT('mscStart', f(start)); setT('mscBirthD', f(birth)); setT('mscEnd', f(end)); setT('mscBack', f(add(end, 1)));
+  setT('mscPre', String(pre)); setT('mscPost', String(post)); setT('mscExtra', String(extra)); setT('mscTot', String(pre + 1 + post));
+}
+[['msc', mscCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

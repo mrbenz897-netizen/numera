@@ -833,6 +833,9 @@ V += [
     ('russia-sick-pay-calculator.html', {'skpStart': '2026-12-10', 'skpE1': 900000, 'skpE2': 1100000, 'skpStaz': '0', 'skpType': 'ill', 'skpDays': 10}, {'skpDaily': A(1643.84, 0.01), 'skpTot': A(16438.40, 0.01)}),   # 255-FZ art. 7: 60% under 5 years
     ('russia-sick-pay-calculator.html', {'skpStart': '2026-12-10', 'skpE1': 5000000, 'skpE2': 5000000, 'skpStaz': '8', 'skpType': 'ill', 'skpDays': 10}, {'skpAvg': A(6827.40, 0.01), 'skpTot': A(68274.00, 0.01)}),   # caps 2024 2,225,000 + 2025 2,759,000
     ('russia-sick-pay-calculator.html', {'skpStart': '2027-03-01', 'skpE1': 0, 'skpE2': 0, 'skpStaz': '8', 'skpType': 'ill', 'skpDays': 10}, {'skpAvg': A(951.29, 0.01), 'skpTot': A(9512.90, 0.01)}),   # MROT 2027 28,935 x 24 / 730 floor
+    ('germany-maternity-leave-calculator.html', {'mscDue': '2026-11-02', 'mscBirth': '2026-10-31', 'mscType': 'n'}, {'mscPre': A(40, 0), 'mscPost': A(58, 0), 'mscTot': A(99, 0)}),   # AOK example: 21.9.-28.12. = 99 days (MuSchG 3(2) s.3)
+    ('germany-maternity-leave-calculator.html', {'mscDue': '2026-11-01', 'mscBirth': '2026-11-04', 'mscType': 'n'}, {'mscPre': A(45, 0), 'mscTot': A(102, 0)}),   # AOK example: late birth 20.9.-30.12. = 102 days
+    ('germany-maternity-leave-calculator.html', {'mscDue': '2026-03-15', 'mscBirth': '2026-03-01', 'mscType': 'p'}, {'mscExtra': A(14, 0), 'mscPost': A(98, 0), 'mscTot': A(127, 0)}),   # premature: 12 weeks + 14 unused days
 ]
 
 
