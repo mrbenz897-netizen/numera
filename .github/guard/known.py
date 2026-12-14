@@ -829,6 +829,10 @@ V += [
     ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '2015-03-01', 'isvEnd': '2026-12-15', 'isvType': 'obj'}, {'isvDays': A(236.67, 0.01), 'isvAmt': A(19452.05, 0.01)}),   # ET art. 53.1.b: 20 days/year
     ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '2000-01-01', 'isvEnd': '2026-12-15', 'isvType': 'imp'}, {'isvPre': A(547.5, 0.01), 'isvDays': A(720, 0.01), 'isvAmt': A(59178.08, 0.01)}),   # DT 11a: 45/33, 720-day cap
     ('spain-severance-pay-calculator.html', {'isvSal': 30000, 'isvStart': '1990-01-01', 'isvEnd': '2026-12-15', 'isvType': 'imp'}, {'isvDays': A(997.5, 0.01), 'isvAmt': A(81986.30, 0.01)}),   # DT 11a: pre-2012 days above 720 become the cap
+    ('russia-sick-pay-calculator.html', {'skpStart': '2026-12-10', 'skpE1': 900000, 'skpE2': 1100000, 'skpStaz': '8', 'skpType': 'ill', 'skpDays': 10}, {'skpAvg': A(2739.73, 0.01), 'skpEmp': A(8219.19, 0.01), 'skpTot': A(27397.30, 0.01)}),   # 255-FZ art. 14: 2 years / 730; art. 3: employer days 1-3
+    ('russia-sick-pay-calculator.html', {'skpStart': '2026-12-10', 'skpE1': 900000, 'skpE2': 1100000, 'skpStaz': '0', 'skpType': 'ill', 'skpDays': 10}, {'skpDaily': A(1643.84, 0.01), 'skpTot': A(16438.40, 0.01)}),   # 255-FZ art. 7: 60% under 5 years
+    ('russia-sick-pay-calculator.html', {'skpStart': '2026-12-10', 'skpE1': 5000000, 'skpE2': 5000000, 'skpStaz': '8', 'skpType': 'ill', 'skpDays': 10}, {'skpAvg': A(6827.40, 0.01), 'skpTot': A(68274.00, 0.01)}),   # caps 2024 2,225,000 + 2025 2,759,000
+    ('russia-sick-pay-calculator.html', {'skpStart': '2027-03-01', 'skpE1': 0, 'skpE2': 0, 'skpStaz': '8', 'skpType': 'ill', 'skpDays': 10}, {'skpAvg': A(951.29, 0.01), 'skpTot': A(9512.90, 0.01)}),   # MROT 2027 28,935 x 24 / 730 floor
 ]
 
 

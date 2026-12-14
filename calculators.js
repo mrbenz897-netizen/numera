@@ -7161,3 +7161,35 @@ function isvCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 36 (15 Dec 2026): Russia sick pay (255-ФЗ arts. 3, 7, 14; МРОТ; insurance-base caps) ===== */
+const SKP_Y = {2026: {b1: 2225000, b2: 2759000, m: 27093}, 2027: {b1: 2759000, b2: 2979000, m: 28935}};
+function skpCalc(){
+  if(!$('skpE1')) return;
+  const ids = ['skpYears', 'skpAvg', 'skpPct', 'skpDaily', 'skpEmp', 'skpSfr', 'skpTot'], msg = $('skpMsg');
+  const s = hDate('skpStart'), e1 = b4In('skpE1'), e2 = b4In('skpE2'), days = b4In('skpDays'), st = $('skpStaz').value, type = $('skpType').value;
+  if(!s || !(e1 >= 0) || !(e2 >= 0) || !(days >= 1) || Math.round(days) !== days) return b4Fail(ids, msg, 'x');
+  const y = s.getUTCFullYear(), P = SKP_Y[y];
+  if(!P) return b4Fail(ids, msg, 'y');
+  b4Ok(msg);
+  const r2 = x => Math.round(x * 100 + 1e-9) / 100;
+  let avg = r2((Math.min(e1, P.b1) + Math.min(e2, P.b2)) / 730);
+  const mn = r2(P.m * 24 / 730);
+  if(avg < mn) avg = mn;
+  const pct = type === 'dis' ? 60 : (st === '8' ? 100 : st === '5' ? 80 : 60);
+  let daily = r2(avg * pct / 100);
+  if(st === 'h' && type !== 'dis'){
+    const dim = new Date(Date.UTC(y, s.getUTCMonth() + 1, 0)).getUTCDate();
+    daily = Math.min(daily, r2(P.m / dim));
+  }
+  const tot = r2(daily * days), emp = type === 'dis' ? null : r2(daily * Math.min(days, 3));
+  const rub = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x) + '\u00a0₽';
+  setT('skpYears', (y - 2) + '–' + (y - 1)); setT('skpAvg', rub(avg)); setT('skpPct', pct + '\u00a0%');
+  setT('skpDaily', rub(daily)); setT('skpEmp', emp === null ? '—' : rub(emp)); setT('skpSfr', emp === null ? rub(tot) : rub(r2(tot - emp))); setT('skpTot', rub(tot));
+}
+[['skp', skpCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
