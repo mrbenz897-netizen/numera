@@ -7218,3 +7218,36 @@ function mscCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 38 (15 Dec 2026): Germany holiday entitlement and payout (BUrlG §§ 3, 4, 5, 7, 11) ===== */
+function ulaAddM(d, m){
+  const y = d.getUTCFullYear(), mo = d.getUTCMonth() + m, dim = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(y, mo, Math.min(d.getUTCDate(), dim), 12));
+}
+function ulaCalc(){
+  if(!$('ulaStart')) return;
+  const ids = ['ulaMin', 'ulaRule', 'ulaMonths', 'ulaEnt', 'ulaRest', 'ulaDaily', 'ulaPayout'], msg = $('ulaMsg'), D = 86400000;
+  const s = hDate('ulaStart'), e = hDate('ulaEnd'), mode = $('ulaMode').value, wk = b4In('ulaWeek'), days = b4In('ulaDays'), taken = b4In('ulaTaken'), pay = b4In('ulaPay');
+  if(!s || !e || !(days >= 0) || !(taken >= 0) || !(pay >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(wk >= 1 && wk <= 6) || Math.round(wk) !== wk) return b4Fail(ids, msg, 'w');
+  const y = e.getUTCFullYear(), end = mode === 'year' ? new Date(Date.UTC(y, 11, 31, 12)) : e;
+  if(end < s) return b4Fail(ids, msg, 'd');
+  b4Ok(msg);
+  const yS = new Date(Date.UTC(y, 0, 1, 12)), p0 = s > yS ? s : yS;
+  let months = 0; while(months < 12 && ulaAddM(p0, months + 1).getTime() - D <= end.getTime()) months++;
+  const waitDone = ulaAddM(s, 6).getTime() - D <= end.getTime();
+  const rule = !waitDone ? (mode === 'exit' ? 'b' : 'a') : (mode === 'exit' && end < new Date(Date.UTC(y, 6, 1, 12)) ? 'c' : 'full');
+  const minL = 24 * wk / 6, annual = Math.max(days, minL);
+  let ent = annual;
+  if(rule !== 'full'){ ent = annual * months / 12; const fr = ent - Math.floor(ent + 1e-9); if(fr >= 0.5 - 1e-9) ent = Math.ceil(ent - 1e-9); }
+  const r2 = x => Math.round(x * 100 + 1e-9) / 100, rest = Math.max(r2(ent) - taken, 0), daily = r2(pay / (13 * wk));
+  const eur = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x) + '\u00a0€';
+  const rb = $('ulaRule'); setT('ulaMin', nwNum(r2(minL), 2)); setT('ulaRule', rb.dataset[rule] || rule); setT('ulaMonths', rule === 'full' ? '12' : String(months));
+  setT('ulaEnt', nwNum(r2(ent), 2)); setT('ulaRest', nwNum(r2(rest), 2)); setT('ulaDaily', eur(daily)); setT('ulaPayout', mode === 'exit' ? eur(r2(daily * rest)) : '—');
+}
+[['ula', ulaCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

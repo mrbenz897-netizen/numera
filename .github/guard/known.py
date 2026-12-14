@@ -836,6 +836,9 @@ V += [
     ('germany-maternity-leave-calculator.html', {'mscDue': '2026-11-02', 'mscBirth': '2026-10-31', 'mscType': 'n'}, {'mscPre': A(40, 0), 'mscPost': A(58, 0), 'mscTot': A(99, 0)}),   # AOK example: 21.9.-28.12. = 99 days (MuSchG 3(2) s.3)
     ('germany-maternity-leave-calculator.html', {'mscDue': '2026-11-01', 'mscBirth': '2026-11-04', 'mscType': 'n'}, {'mscPre': A(45, 0), 'mscTot': A(102, 0)}),   # AOK example: late birth 20.9.-30.12. = 102 days
     ('germany-maternity-leave-calculator.html', {'mscDue': '2026-03-15', 'mscBirth': '2026-03-01', 'mscType': 'p'}, {'mscExtra': A(14, 0), 'mscPost': A(98, 0), 'mscTot': A(127, 0)}),   # premature: 12 weeks + 14 unused days
+    ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2020-03-01', 'ulaEnd': '2027-04-15', 'ulaMode': 'exit', 'ulaWeek': 5, 'ulaDays': 30, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaMonths': A(3, 0), 'ulaEnt': A(8, 0), 'ulaDaily': A(161.54, 0.01), 'ulaPayout': A(1292.32, 0.01)}),   # BUrlG 5(1)c + 5(2) round-up, 11: 13 weeks / 65
+    ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2020-03-01', 'ulaEnd': '2027-09-30', 'ulaMode': 'exit', 'ulaWeek': 5, 'ulaDays': 30, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaEnt': A(30, 0), 'ulaPayout': A(4846.20, 0.01)}),   # second half: full leave, 7(4) payout
+    ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2026-11-01', 'ulaEnd': '2027-02-28', 'ulaMode': 'exit', 'ulaWeek': 6, 'ulaDays': 20, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaMin': A(24, 0), 'ulaEnt': A(4, 0), 'ulaPayout': A(538.48, 0.01)}),   # 3: 24 Werktage floor; 5(1)b
 ]
 
 
