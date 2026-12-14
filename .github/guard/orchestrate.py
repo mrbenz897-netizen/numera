@@ -210,6 +210,18 @@ def gate():
             sys.exit(1)
         sh('git', 'fetch', 'origin', 'main')
         if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', sha]).returncode != 0:
+            # main moved after this push (e.g. the daily video bot commits its queue to main). Those main-only
+            # commits are already live and were checked by their own run, so merge them in instead of blocking.
+            m = subprocess.run(['git', 'merge', '--no-edit', '-q', 'origin/main'], capture_output=True, text=True)
+            if m.returncode == 0:
+                sha = sh('git', 'rev-parse', 'HEAD')
+                print('main moved: merged origin/main ->', sha[:7])
+                sh('git', 'fetch', 'origin', 'staging', check=False)
+                if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/staging', sha]).returncode == 0:
+                    sh('git', 'push', 'origin', f'{sha}:refs/heads/staging', check=False)
+            else:
+                subprocess.run(['git', 'merge', '--abort'])
+        if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', sha]).returncode != 0:
             issue('gate', 'لم يتم النشر: التعديل مبني على نسخة أقدم من الموقع المنشور',
                   report.simple('متوسطة 🟡', 'التعديلات الجديدة مبنية على نسخة أقدم من الموقع المنشور، فلم ننشرها حتى لا تضيع تعديلات أحدث.',
                                 'لا يوجد أي خطر: الموقع المنشور لم يتغير.', 'لم يتم النشر. سيتم تجهيز التعديل من جديد.', sha, RUN_URL))
