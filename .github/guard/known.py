@@ -859,6 +859,10 @@ V += [
     ('drywall-calculator.html', {'dwlU': 'ft', 'dwlL': 14, 'dwlW': 12, 'dwlH': 8, 'dwlO': 41, 'dwlC': 'y', 'dwlS': '4x8', 'dwlF': '24', 'dwlWs': 10, 'dwlPr': 15}, {'dwlScr': A(501, 0)}),   # 24 in framing: 27 wall, 25 ceiling
     ('drywall-calculator.html', {'dwlU': 'm', 'dwlL': 4, 'dwlW': 3, 'dwlH': 2.5, 'dwlO': 3.5, 'dwlC': 'y', 'dwlS': '1.2x2.5', 'dwlF': '16', 'dwlWs': 10, 'dwlPr': 15}, {'dwlWa': A(31.5, 0.001), 'dwlSw': A(12, 0), 'dwlSc': A(5, 0), 'dwlSt': A(17, 0), 'dwlScr': A(584, 0)}),   # metric 1.2x2.5
     ('drywall-calculator.html', {'dwlU': 'ft', 'dwlL': 14, 'dwlW': 12, 'dwlH': 8, 'dwlO': 41, 'dwlC': 'y', 'dwlS': '4x12', 'dwlF': '16', 'dwlWs': 10, 'dwlPr': 15}, {'dwlSw': A(9, 0), 'dwlSc': A(4, 0), 'dwlScr': A(560, 0)}),   # 4x12: 40 wall, 50 ceiling
+    ('asphalt-calculator.html', {'hmaU': 'ft', 'hmaL': 60, 'hmaW': 12, 'hmaT': 2, 'hmaR': '110', 'hmaC': 110, 'hmaWs': 5, 'hmaPr': 0}, {'hmaN': A(8.8, 0.001), 'hmaTon': A(9.24, 0.001), 'hmaTm': A(8.38, 0.005), 'hmaCov': A(9.09, 0.005), 'hmaScr': A(2.5, 0.001)}),   # 80 yd2 x 2 in x 110 / 2000
+    ('asphalt-calculator.html', {'hmaU': 'ft', 'hmaL': 10560, 'hmaW': 24, 'hmaT': 2.5, 'hmaR': '110', 'hmaC': 110, 'hmaWs': 0, 'hmaPr': 0}, {'hmaN': A(3872, 0.01)}),   # Asphalt Institute example: 28,160 yd2 at 2.5 in = 3,872 tons
+    ('asphalt-calculator.html', {'hmaU': 'ft', 'hmaL': 10560, 'hmaW': 24, 'hmaT': 2.5, 'hmaR': '88', 'hmaC': 110, 'hmaWs': 0, 'hmaPr': 0}, {'hmaN': A(3097.6, 0.01), 'hmaScr': A(2.88, 0.005)}),   # TDOT OGFC 88; screed 1.15x
+    ('asphalt-calculator.html', {'hmaU': 'm', 'hmaL': 20, 'hmaW': 4, 'hmaT': 5, 'hmaR': '110', 'hmaC': 110, 'hmaWs': 5, 'hmaPr': 80}, {'hmaV': A(4.0, 0.005), 'hmaTm': A(9.87, 0.005), 'hmaCov': A(8.51, 0.005), 'hmaCost': A(789.39, 0.01)}),   # metric 80 m2 x 5 cm
 ]
 
 

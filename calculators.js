@@ -7453,3 +7453,35 @@ function dwlCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 45 (15 Dec 2026): asphalt calculator (tons = yd2 x in x lb/yd2/in / 2000, TDOT IB 19-19; 110 typical, 112 IDOT, 106 TDOT dense, 88 OGFC; screed 1.25x dense, 1.15x open-graded, Asphalt Institute) ===== */
+function hmaTons(yd2, inch, rate){ return yd2 * inch * rate / 2000; }
+function hmaCalc(){
+  if(!$('hmaL')) return;
+  const ids = ['hmaA', 'hmaV', 'hmaN', 'hmaTon', 'hmaTm', 'hmaCov', 'hmaScr', 'hmaCost'], msg = $('hmaMsg');
+  const ft = $('hmaU').value !== 'm', L = b4In('hmaL'), W = b4In('hmaW'), T = b4In('hmaT'), w = b4In('hmaWs'), pr = b4In('hmaPr');
+  if(!(L > 0) || !(W > 0) || !(T > 0) || !(pr >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(w >= 0 && w <= 50)) return b4Fail(ids, msg, 'w');
+  const sel = $('hmaR').value, rate = sel === 'c' ? b4In('hmaC') : +sel;
+  if(!(rate >= 50 && rate <= 200)) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const ft2 = ft ? L * W : L * W / 0.09290304, yd2 = ft2 / 9, inch = ft ? T : T / 2.54;
+  const net = hmaTons(yd2, inch, rate), tons = net * (1 + w / 100), tm = tons * 0.90718474, yd3 = yd2 * inch / 36;
+  const scr = T * (sel === '88' ? 1.15 : 1.25);
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  if(ft){
+    setT('hmaA', F(ft2, 0) + '\u00a0ft² (' + F(yd2, 2) + '\u00a0yd²)'); setT('hmaV', F(yd3, 2) + '\u00a0yd³');
+    setT('hmaCov', F(2000 / (rate * inch), 2) + '\u00a0yd² / ton'); setT('hmaScr', F(scr, 2) + '\u00a0in');
+  } else {
+    setT('hmaA', F(L * W, 2) + '\u00a0m²'); setT('hmaV', F(yd3 * 0.764554857984, 2) + '\u00a0m³');
+    setT('hmaCov', F(2204.62262185 / (rate * inch) * 0.83612736, 2) + '\u00a0m² / t'); setT('hmaScr', F(scr, 1) + '\u00a0cm');
+  }
+  setT('hmaN', F(net, 2) + ' US tons'); setT('hmaTon', F(tons, 2) + ' US tons'); setT('hmaTm', F(tm, 2) + '\u00a0t');
+  setT('hmaCost', pr > 0 ? F((ft ? tons : tm) * pr, 2) : '—');
+}
+[['hma', hmaCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
