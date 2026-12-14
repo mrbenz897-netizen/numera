@@ -863,6 +863,10 @@ V += [
     ('asphalt-calculator.html', {'hmaU': 'ft', 'hmaL': 10560, 'hmaW': 24, 'hmaT': 2.5, 'hmaR': '110', 'hmaC': 110, 'hmaWs': 0, 'hmaPr': 0}, {'hmaN': A(3872, 0.01)}),   # Asphalt Institute example: 28,160 yd2 at 2.5 in = 3,872 tons
     ('asphalt-calculator.html', {'hmaU': 'ft', 'hmaL': 10560, 'hmaW': 24, 'hmaT': 2.5, 'hmaR': '88', 'hmaC': 110, 'hmaWs': 0, 'hmaPr': 0}, {'hmaN': A(3097.6, 0.01), 'hmaScr': A(2.88, 0.005)}),   # TDOT OGFC 88; screed 1.15x
     ('asphalt-calculator.html', {'hmaU': 'm', 'hmaL': 20, 'hmaW': 4, 'hmaT': 5, 'hmaR': '110', 'hmaC': 110, 'hmaWs': 5, 'hmaPr': 80}, {'hmaV': A(4.0, 0.005), 'hmaTm': A(9.87, 0.005), 'hmaCov': A(8.51, 0.005), 'hmaCost': A(789.39, 0.01)}),   # metric 80 m2 x 5 cm
+    ('carpet-calculator.html', {'cptU': 'ft', 'cptL': 15, 'cptW': 13, 'cptR': '12ft', 'cptWs': 5, 'cptPr': 0}, {'cptA': A(195, 0), 'cptDir': A(2, 0), 'cptSeam': A(1, 0), 'cptLen': A(27.3, 0.001), 'cptBuy': A(328, 0.5), 'cptWst': A(40.5, 0.05)}),   # 2 strips x 13 ft of 12 ft roll, +5 %
+    ('carpet-calculator.html', {'cptU': 'ft', 'cptL': 15, 'cptW': 13, 'cptR': '12ft', 'cptWs': 0, 'cptPr': 30}, {'cptLen': A(26, 0.001), 'cptBuy': A(312, 0.5), 'cptWst': A(37.5, 0.05), 'cptCost': A(1040, 0.01)}),   # 34.67 yd2 x 30
+    ('carpet-calculator.html', {'cptU': 'm', 'cptL': 5, 'cptW': 3.6, 'cptR': '4m', 'cptWs': 0, 'cptPr': 30}, {'cptA': A(18, 0.001), 'cptDir': A(1, 0), 'cptSeam': A(0, 0), 'cptLen': A(5, 0.001), 'cptBuy': A(20, 0.001), 'cptWst': A(10, 0.05), 'cptCost': A(600, 0.01)}),   # metric 4 m roll, one strip
+    ('carpet-calculator.html', {'cptU': 'm', 'cptL': 5, 'cptW': 4.5, 'cptR': '5m', 'cptWs': 0, 'cptPr': 0}, {'cptDir': A(1, 0), 'cptLen': A(4.5, 0.001), 'cptBuy': A(22.5, 0.001), 'cptWst': A(0, 0.05)}),   # rotated: 5 m roll across 5 m side
 ]
 
 

@@ -7485,3 +7485,33 @@ function hmaCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 46 (15 Dec 2026): carpet calculator (roll-width strip layout: both directions tried, fewest roll length wins; seams, offcut, cost, underlay) - method note ===== */
+const CPT_R = {'12ft': 3.6576, '13.5ft': 4.1148, '15ft': 4.572, '4m': 4, '5m': 5};
+function cptLay(L, W, R){   // strips run along L and cover W; metres
+  const n = Math.ceil(Math.round(W / R * 1e6) / 1e6);
+  return {n: n, run: L, len: n * L};
+}
+function cptCalc(){
+  if(!$('cptL')) return;
+  const ids = ['cptA', 'cptDir', 'cptSeam', 'cptLen', 'cptBuy', 'cptWst', 'cptCost', 'cptPad'], msg = $('cptMsg');
+  const ft = $('cptU').value !== 'm', k = ft ? 0.3048 : 1, Li = b4In('cptL'), Wi = b4In('cptW'), al = b4In('cptWs'), pr = b4In('cptPr');
+  if(!(Li > 0) || !(Wi > 0) || !(pr >= 0)) return b4Fail(ids, msg, 'x');
+  if(!(al >= 0 && al <= 50)) return b4Fail(ids, msg, 'w');
+  b4Ok(msg);
+  const L = Li * k, W = Wi * k, R = CPT_R[$('cptR').value];
+  const a = cptLay(L, W, R), b = cptLay(W, L, R), best = (b.len < a.len - 1e-9) ? b : a;
+  const len = best.len * (1 + al / 100), buy = len * R, floor = L * W;
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  const YD = 0.83612736, area = x => ft ? F(x / 0.09290304, 0) + '\u00a0ft² (' + F(x / YD, 2) + '\u00a0yd²)' : F(x, 2) + '\u00a0m²';
+  const lin = x => ft ? F(x / 0.3048, 2) + '\u00a0ft' : F(x, 2) + '\u00a0m';
+  setT('cptA', area(floor)); setT('cptDir', F(best.n, 0) + ' × ' + lin(best.run)); setT('cptSeam', F(best.n - 1, 0));
+  setT('cptLen', lin(len)); setT('cptBuy', area(buy)); setT('cptWst', F((buy - floor) / buy * 100, 1) + '\u00a0%');
+  setT('cptCost', pr > 0 ? F((ft ? buy / YD : buy) * pr, 2) : '—'); setT('cptPad', area(floor * (1 + al / 100)));
+}
+[['cpt', cptCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
