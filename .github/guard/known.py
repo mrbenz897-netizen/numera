@@ -808,6 +808,9 @@ V += [
  ('density-calculator.html', {'dnsFind': 'm', 'dnsVol': 3, 'dnsVu': 'l', 'dnsDen': 1.2, 'dnsDu': 'gcm3'}, {'dnsMassO': T('3.6 kg')}),
  ('dni-letter-calculator.html', {'dniNum': '12345678'}, {'dniLetter': T('Z'), 'dniRest': 14}),   # Ministerio del Interior example
  ('dni-letter-calculator.html', {'dniNum': 'X1234567'}, {'dniLetter': T('L'), 'dniFull': T('X1234567L')}),
+ ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 0, 'dctStart': '2026-05-10', 'dctEnd': '2026-12-31'}, {'dctAvos': T('8/12'), 'dctFull': A(2000, 0.01)}),   # MTE example: 10 May -> 8/12
+ ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 0, 'dctStart': '2026-03-20', 'dctEnd': '2026-12-31'}, {'dctAvos': T('9/12'), 'dctFull': A(2250, 0.01)}),
+ ('thirteenth-salary-calculator.html', {'dctSal': 3000, 'dctVar': 600, 'dctStart': '2026-01-15', 'dctEnd': '2026-12-31'}, {'dctAvos': T('12/12'), 'dctFull': A(3600, 0.01), 'dctP1': A(1800, 0.01)}),
 ]
 
 

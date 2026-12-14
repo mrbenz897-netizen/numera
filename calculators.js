@@ -6949,3 +6949,28 @@ function dniCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 28 (14 Dec 2026): Brazil 13th salary (décimo terceiro) ===== */
+function dctCalc(){
+  if(!$('dctSal')) return;
+  const ids = ['dctAvos', 'dctFull', 'dctAvo', 'dctP1', 'dctP2'], msg = $('dctMsg');
+  const sal = b4In('dctSal'), vr = String($('dctVar').value).trim() === '' ? 0 : b4In('dctVar');
+  if(!(sal >= 0) || !(vr >= 0) || !isFinite(sal + vr) || sal + vr > 1e9) return b4Fail(ids, msg, 'x');
+  const pd = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+  const a = pd($('dctStart').value), b = pd($('dctEnd').value);
+  if(!isFinite(a) || !isFinite(b) || b < a) return b4Fail(ids, msg, 'd');
+  b4Ok(msg);
+  const y = new Date(b).getUTCFullYear(), D = 86400000; let n = 0;
+  for(let m = 0; m < 12; m++){
+    const s = Math.max(a, Date.UTC(y, m, 1)), e = Math.min(b, Date.UTC(y, m + 1, 0));
+    if(e >= s && Math.round((e - s) / D) + 1 >= 15) n++;
+  }
+  const base = sal + vr, full = base / 12 * n, r = x => 'R$\u00a0' + new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100) / 100);
+  setT('dctAvos', n + '/12'); setT('dctFull', r(full)); setT('dctAvo', r(base / 12)); setT('dctP1', r(full / 2)); setT('dctP2', r(full - Math.round(full / 2 * 100) / 100));
+}
+[['dct', dctCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
