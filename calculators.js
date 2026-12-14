@@ -7045,3 +7045,32 @@ function frsCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 32 (14 Dec 2026): Saudi salary deduction limit (SAMA Responsible Lending Principles §§14-18) ===== */
+function sdlCalc(){
+  if(!$('sdlBasic')) return;
+  const ids = ['sdlGross', 'sdlTmi', 'sdlCap', 'sdl45', 'sdlTot', 'sdlMax', 'sdlAmt'], msg = $('sdlMsg');
+  const v = id => b4In(id), basic = v('sdlBasic'), allow = v('sdlAllow'), pens = v('sdlPens'), other = v('sdlOther'), ded = v('sdlDed'), cards = v('sdlCards'), re = v('sdlRe'), rate = v('sdlRate'), mon = v('sdlMon');
+  const nn = x => isFinite(x) && x >= 0;
+  if(!(basic > 0) || ![allow, pens, other, ded, cards, re, rate].every(nn) || !(mon >= 1 && mon <= 60) || pens >= basic + allow) return b4Fail(ids, msg, 'x');
+  const ret = $('sdlStat').value === 'ret', reDed = $('sdlReDed').value === 'yes', hous = $('sdlHous').value === 'yes';
+  const gross = basic - pens + allow, tmi = gross + other / 2, r2 = x => Math.round(x * 100) / 100;
+  const cap = gross * (ret ? 0.25 : 0.3333), roomDed = cap - ded - (reDed ? re : 0);
+  let room45 = Infinity, roomTot = Infinity;
+  if(tmi < 25000){
+    room45 = tmi * 0.45 - ded - cards;
+    roomTot = tmi * (tmi <= 15000 ? (hous ? 0.65 : 0.55) : 0.65) - ded - cards - re;
+  }
+  const mx = Math.min(roomDed, room45, roomTot), sar = x => nwNum(r2(x), 2), d45 = $('sdl45').dataset, dT = $('sdlTot').dataset;
+  setT('sdlGross', sar(gross)); setT('sdlTmi', sar(tmi)); setT('sdlCap', sar(cap));
+  setT('sdl45', isFinite(room45) ? sar(room45) : (d45.na || '—')); setT('sdlTot', isFinite(roomTot) ? sar(roomTot) : (dT.na || '—'));
+  if(!(mx > 0)){ setT('sdlMax', sar(0)); setT('sdlAmt', sar(0)); if(msg) msg.textContent = msg.dataset.z || ''; return; }
+  b4Ok(msg);
+  setT('sdlMax', sar(mx)); setT('sdlAmt', nwNum(Math.round(mx * mon / (1 + rate / 100 * mon / 12)), 0));
+}
+[['sdl', sdlCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

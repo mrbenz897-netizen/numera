@@ -36,9 +36,10 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'salary-deduction-limit-calculator.html': ['debt-to-income-ratio-calculator.html#ted', 'loan-calculator.html#loan', 'end-of-service-calculator.html#eos', 'net-salary-calculator.html#np'],
     'brazil-vacation-pay-calculator.html': ['thirteenth-salary-calculator.html#dct', 'overtime-calculator.html#overtime', 'hourly-to-salary-calculator.html#hourly', 'vacation-pay-calculator.html#vpy'],
     'vacation-pay-calculator.html': ['net-salary-calculator.html#np', 'overtime-calculator.html#overtime', 'thirteenth-salary-calculator.html#dct', 'days-between-dates-calculator.html#diff'],
-    'debt-to-income-ratio-calculator.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'rent-affordability-calculator.html#rna', 'debt-consolidation-calculator.html#dcs'],
+    'debt-to-income-ratio-calculator.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'rent-affordability-calculator.html#rna', 'debt-consolidation-calculator.html#dcs', 'salary-deduction-limit-calculator.html#sdl'],
     'thirteenth-salary-calculator.html': ['overtime-calculator.html#overtime', 'salary-increase-calculator.html#sri', 'net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'vacation-pay-calculator.html#vpy', 'brazil-vacation-pay-calculator.html#frs'],
     'dni-letter-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'discount-calculator.html#dc', 'everyday-calculators.html#tax'],
     'density-calculator.html': ['molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'kg-to-lbs-converter.html#ucv', 'liters-to-gallons-converter.html#ucv'],
@@ -205,7 +206,7 @@
     'travel-calculators.html': ['currency-converter.html#fx', 'tire-size-calculator.html#tire', 'mileage-reimbursement-calculator.html#mlg'],
     'converters.html': ['currency-converter.html#fx', 'land-area-calculator.html#land-coords', 'shoe-size-converter.html#shoe', 'cm-to-inches-converter.html#ucv', 'kg-to-lbs-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv', 'km-to-miles-converter.html#ucv', 'cooking-measurement-converter.html#ckc'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted'],
+    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted', 'salary-deduction-limit-calculator.html#sdl'],
     'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
     'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html', '401k-calculator.html#fok', 'roth-ira-calculator.html#rth', 'cd-calculator.html#cdc', 'cagr-calculator.html#cgr', 'apy-calculator.html#apy'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],

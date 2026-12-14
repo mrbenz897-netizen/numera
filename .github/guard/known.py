@@ -818,6 +818,8 @@ V += [
  ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 0, 'frsMon': 12, 'frsSell': 'y1'}, {'frsPay': A(2000, 0.01), 'frsThird': A(666.67, 0.01), 'frsAb': A(1000, 0.01), 'frsAbT': A(333.33, 0.01), 'frsTotal': A(4000, 0.01)}),   # CLT art. 143 sell 10 days
  ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 10, 'frsMon': 12, 'frsSell': 'no'}, {'frsDays': A(24, 0.01), 'frsPay': A(2400, 0.01), 'frsTotal': A(3200, 0.01)}),   # CLT art. 130: 6-14 absences -> 24 days
  ('brazil-vacation-pay-calculator.html', {'frsSal': 3000, 'frsVar': 0, 'frsAbs': 0, 'frsMon': 7, 'frsSell': 'no'}, {'frsTotal': A(2333.33, 0.01)}),
+    ('salary-deduction-limit-calculator.html', {'sdlBasic': 8000, 'sdlAllow': 3500, 'sdlPens': 1000, 'sdlOther': 0, 'sdlDed': 1000, 'sdlCards': 0, 'sdlRe': 0, 'sdlRate': 5, 'sdlMon': 60, 'sdlStat': 'emp'}, {'sdlGross': A(10500, 0.01), 'sdlCap': A(3499.65, 0.01), 'sdl45': A(3725, 0.01), 'sdlTot': A(4775, 0.01), 'sdlMax': A(2499.65, 0.01), 'sdlAmt': A(119983, 1)}),   # SAMA RLP 15: 33.33 %, 45 %, 55 %
+    ('salary-deduction-limit-calculator.html', {'sdlBasic': 8000, 'sdlAllow': 3500, 'sdlPens': 1000, 'sdlOther': 0, 'sdlDed': 1000, 'sdlCards': 0, 'sdlRe': 0, 'sdlRate': 5, 'sdlMon': 60, 'sdlStat': 'ret'}, {'sdlCap': A(2625, 0.01), 'sdlMax': A(1625, 0.01), 'sdlAmt': A(78000, 1)}),   # retirees 25 %
 ]
 
 
