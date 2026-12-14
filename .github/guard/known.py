@@ -842,6 +842,9 @@ V += [
     ('spain-unemployment-benefit-calculator.html', {'uprBase': 2000, 'uprDays': 1800, 'uprKids': '0'}, {'uprDur': A(600, 0), 'uprP1': A(1225, 0.01), 'uprP2': A(1200, 0.01), 'uprTot': A(24150, 0.01)}),   # LGSS 269 scale; 270.3 max 175% x 700
     ('spain-unemployment-benefit-calculator.html', {'uprBase': 1000, 'uprDays': 900, 'uprKids': '1'}, {'uprDur': A(300, 0), 'uprP1': A(749, 0.01), 'uprP2': A(749, 0.01), 'uprTot': A(7490, 0.01)}),   # 270.3 min 107% x 700 = SEPE 749
     ('spain-unemployment-benefit-calculator.html', {'uprBase': 1500, 'uprDays': 2160, 'uprKids': '2'}, {'uprDur': A(720, 0), 'uprP1': A(1050, 0.01), 'uprP2': A(900, 0.01), 'uprTot': A(22500, 0.01), 'uprMax': A(1575, 0.01)}),   # 270.2 70/60; max 225%
+    ('debt-snowball-calculator.html', {'dsnB1': 6000, 'dsnR1': 24, 'dsnM1': 180, 'dsnB2': 3000, 'dsnR2': 9, 'dsnM2': 100, 'dsnB3': 900, 'dsnR3': 19, 'dsnM3': 35, 'dsnX': 200, 'dsnMeth': 'aval'}, {'dsnMonths': A(23, 0), 'dsnInt': A(1855.05, 0.01), 'dsnTot': A(11755.05, 0.01), 'dsnAlt': A(2262.04, 0.01)}),   # avalanche; independent python sim
+    ('debt-snowball-calculator.html', {'dsnB1': 6000, 'dsnR1': 24, 'dsnM1': 180, 'dsnB2': 3000, 'dsnR2': 9, 'dsnM2': 100, 'dsnB3': 900, 'dsnR3': 19, 'dsnM3': 35, 'dsnX': 200, 'dsnMeth': 'snow'}, {'dsnMonths': A(24, 0), 'dsnInt': A(2262.04, 0.01), 'dsnTot': A(12162.04, 0.01)}),   # snowball
+    ('debt-snowball-calculator.html', {'dsnB1': 1000, 'dsnR1': 12, 'dsnM1': 100, 'dsnB2': 0, 'dsnB3': 0, 'dsnX': 0, 'dsnMeth': 'aval'}, {'dsnMonths': A(11, 0), 'dsnInt': A(58.98, 0.01)}),   # annuity check n=10.59
 ]
 
 

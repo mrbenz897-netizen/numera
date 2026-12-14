@@ -7277,3 +7277,47 @@ function uprCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 40 (15 Dec 2026): Debt snowball / avalanche payoff calculator ===== */
+function dsnSim(debts, extra, meth){
+  const d = debts.map((x, i) => ({n: i + 1, b: x.b, r: x.r / 1200, m: x.m}));
+  const ord = d.slice().sort(meth === 'snow' ? (a, b) => a.b - b.b || b.r - a.r : (a, b) => b.r - a.r || a.b - b.b);
+  const budget = d.reduce((s, x) => s + x.m, 0) + extra, done = [];
+  let mo = 0, int = 0, paid = 0;
+  while(d.some(x => x.b > 0.005)){
+    if(++mo > 600) return null;
+    let left = budget;
+    d.forEach(x => { if(x.b > 0.005){ const i = x.b * x.r; x.b += i; int += i; } });
+    d.forEach(x => { if(x.b > 0.005){ const p = Math.min(x.m, x.b, left); x.b -= p; left -= p; } });
+    for(const x of ord){ if(left <= 0) break; if(x.b > 0.005){ const p = Math.min(x.b, left); x.b -= p; left -= p; } }
+    paid += budget - left;
+    d.forEach(x => { if(x.b <= 0.005 && !done.includes(x.n)){ x.b = 0; done.push(x.n); } });
+  }
+  return {mo, int, paid, done};
+}
+function dsnCalc(){
+  if(!$('dsnB1')) return;
+  const ids = ['dsnMonths', 'dsnYears', 'dsnInt', 'dsnTot', 'dsnOrder', 'dsnAlt', 'dsnDiff'], msg = $('dsnMsg');
+  const debts = [];
+  for(let i = 1; i <= 3; i++){
+    const b = b4In('dsnB' + i) || 0, r = b4In('dsnR' + i) || 0, m = b4In('dsnM' + i) || 0;
+    if(b < 0 || r < 0 || m < 0 || r > 100) return b4Fail(ids, msg, 'x');
+    if(b > 0){ if(!(m > 0)) return b4Fail(ids, msg, 'm'); debts.push({b, r, m}); }
+  }
+  const extra = b4In('dsnX') || 0, meth = $('dsnMeth').value;
+  if(!debts.length || extra < 0) return b4Fail(ids, msg, 'x');
+  const a = dsnSim(debts, extra, meth), o = dsnSim(debts, extra, meth === 'snow' ? 'aval' : 'snow');
+  if(!a || !o) return b4Fail(ids, msg, 'g');
+  b4Ok(msg);
+  const L = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), f2 = x => new Intl.NumberFormat(L, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(Math.round(x * 100 + 1e-9) / 100);
+  const ai = Math.round(a.int * 100) / 100, oi = Math.round(o.int * 100) / 100;
+  setT('dsnMonths', String(a.mo)); setT('dsnYears', new Intl.NumberFormat(L, {maximumFractionDigits: 1}).format(a.mo / 12));
+  setT('dsnInt', f2(ai)); setT('dsnTot', f2(a.paid)); setT('dsnOrder', a.done.join(' → '));
+  setT('dsnAlt', f2(oi)); setT('dsnDiff', f2(oi - ai));
+}
+[['dsn', dsnCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
