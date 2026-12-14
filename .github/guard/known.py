@@ -839,6 +839,9 @@ V += [
     ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2020-03-01', 'ulaEnd': '2027-04-15', 'ulaMode': 'exit', 'ulaWeek': 5, 'ulaDays': 30, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaMonths': A(3, 0), 'ulaEnt': A(8, 0), 'ulaDaily': A(161.54, 0.01), 'ulaPayout': A(1292.32, 0.01)}),   # BUrlG 5(1)c + 5(2) round-up, 11: 13 weeks / 65
     ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2020-03-01', 'ulaEnd': '2027-09-30', 'ulaMode': 'exit', 'ulaWeek': 5, 'ulaDays': 30, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaEnt': A(30, 0), 'ulaPayout': A(4846.20, 0.01)}),   # second half: full leave, 7(4) payout
     ('germany-holiday-entitlement-calculator.html', {'ulaStart': '2026-11-01', 'ulaEnd': '2027-02-28', 'ulaMode': 'exit', 'ulaWeek': 6, 'ulaDays': 20, 'ulaTaken': 0, 'ulaPay': 10500}, {'ulaMin': A(24, 0), 'ulaEnt': A(4, 0), 'ulaPayout': A(538.48, 0.01)}),   # 3: 24 Werktage floor; 5(1)b
+    ('spain-unemployment-benefit-calculator.html', {'uprBase': 2000, 'uprDays': 1800, 'uprKids': '0'}, {'uprDur': A(600, 0), 'uprP1': A(1225, 0.01), 'uprP2': A(1200, 0.01), 'uprTot': A(24150, 0.01)}),   # LGSS 269 scale; 270.3 max 175% x 700
+    ('spain-unemployment-benefit-calculator.html', {'uprBase': 1000, 'uprDays': 900, 'uprKids': '1'}, {'uprDur': A(300, 0), 'uprP1': A(749, 0.01), 'uprP2': A(749, 0.01), 'uprTot': A(7490, 0.01)}),   # 270.3 min 107% x 700 = SEPE 749
+    ('spain-unemployment-benefit-calculator.html', {'uprBase': 1500, 'uprDays': 2160, 'uprKids': '2'}, {'uprDur': A(720, 0), 'uprP1': A(1050, 0.01), 'uprP2': A(900, 0.01), 'uprTot': A(22500, 0.01), 'uprMax': A(1575, 0.01)}),   # 270.2 70/60; max 225%
 ]
 
 

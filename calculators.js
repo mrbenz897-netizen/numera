@@ -7251,3 +7251,29 @@ function ulaCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 39 (15 Dec 2026): Spain contributory unemployment benefit (LGSS arts. 269-270; SEPE 2026 amounts) ===== */
+const UPR_I = 700; /* IPREM 600 €/month (Ley 31/2022, prorrogada) + one sixth, art. 270.3 LGSS */
+const UPR_D = [[2160, 720], [1980, 660], [1800, 600], [1620, 540], [1440, 480], [1260, 420], [1080, 360], [900, 300], [720, 240], [540, 180], [360, 120]];
+function uprCalc(){
+  if(!$('uprBase')) return;
+  const ids = ['uprDur', 'uprMonths', 'uprBR', 'uprP1', 'uprP2', 'uprTot', 'uprMin', 'uprMax'], msg = $('uprMsg');
+  const base = b4In('uprBase'), days = b4In('uprDays'), kids = $('uprKids').value;
+  if(!(base > 0) || !(days >= 0)) return b4Fail(ids, msg, 'x');
+  const row = UPR_D.find(r => days >= r[0]);
+  if(!row) return b4Fail(ids, msg, 'n');
+  b4Ok(msg);
+  const r2 = x => Math.round(x * 100 + 1e-9) / 100, dur = row[1];
+  const mx = UPR_I * (kids === '0' ? 1.75 : kids === '1' ? 2 : 2.25), mn = UPR_I * (kids === '0' ? 0.8 : 1.07);
+  const lim = x => Math.min(Math.max(x, mn), mx), p1 = r2(lim(base * 0.7)), p2 = r2(lim(base * 0.6));
+  const tot = r2(p1 * Math.min(dur, 180) / 30 + p2 * Math.max(dur - 180, 0) / 30);
+  const eur = x => new Intl.NumberFormat(pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x) + '\u00a0€';
+  setT('uprDur', String(dur)); setT('uprMonths', String(dur / 30)); setT('uprBR', eur(r2(base)));
+  setT('uprP1', eur(p1)); setT('uprP2', eur(p2)); setT('uprTot', eur(tot)); setT('uprMin', eur(r2(mn))); setT('uprMax', eur(r2(mx)));
+}
+[['upr', uprCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
