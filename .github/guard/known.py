@@ -780,6 +780,7 @@ V += [
  ('ev-charging-cost-calculator.html', {'evcSys': 'km', 'evcCons': 18, 'evcDist': 1500, 'evcPrice': 0.18, 'evcLoss': 0, 'evcGasEff': 7, 'evcGasPrice': 1.6}, {'evcKwh': 270, 'evcCost': A(48.60, 0.005), 'evcYear': A(583.20, 0.005), 'evcPer': A(3.24, 0.005), 'evcGas': A(168, 0.005), 'evcSave': A(119.40, 0.005)}),
  ('ev-charging-cost-calculator.html', {'evcSys': 'mi', 'evcCons': 30, 'evcDist': 1000, 'evcPrice': 0.16, 'evcLoss': 10, 'evcGasEff': 30, 'evcGasPrice': 3.2}, {'evcKwh': 330, 'evcCost': A(52.80, 0.005), 'evcGas': A(106.67, 0.005)}),
  ('blood-pressure-calculator.html', {'bpcSys': 118, 'bpcDia': 76}, {'bpcCat': T('Normal'), 'bpcPP': 42}),
+ ('blood-pressure-calculator.html', {'bpcSys': 118, 'bpcDia': 76}, {'bpcMap': T('90 mm Hg'), 'bpcPP': T('42 mm Hg')}),   # StatPearls NBK538226
  ('blood-pressure-calculator.html', {'bpcSys': 128, 'bpcDia': 85}, {'bpcCat': T('Stage 1'), 'bpcBy': T('Diastolic')}),
  ('blood-pressure-calculator.html', {'bpcSys': 142, 'bpcDia': 88}, {'bpcCat': T('Stage 2'), 'bpcBy': T('Systolic')}),
  ('blood-pressure-calculator.html', {'bpcSys': 185, 'bpcDia': 100}, {'bpcCat': T('Severe')}),

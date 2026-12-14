@@ -6782,7 +6782,7 @@ function evcCalc(){
 const B22BP = ['n', 'e', 'one', 'two', 'sev'];
 function bpcCalc(){
   if(!$('bpc')) return;
-  const ids = ['bpcCat', 'bpcBy', 'bpcAdv', 'bpcPP'], msg = $('bpcMsg');
+  const ids = ['bpcCat', 'bpcBy', 'bpcAdv', 'bpcPP', 'bpcMap'], msg = $('bpcMsg');
   const s = fnV('bpcSys'), d = fnV('bpcDia');
   if(!fnOk(s, 50, 300) || !fnOk(d, 30, 200)) return b4Fail(ids, msg, 'v');
   if(s <= d) return b4Fail(ids, msg, 'o');
@@ -6791,6 +6791,7 @@ function bpcCalc(){
   const by = ls > ld ? 's' : ld > ls ? 'd' : 'b';
   setT('bpcCat', $('bpcCat').dataset[k] || k); setT('bpcBy', $('bpcBy').dataset[by] || by); setT('bpcAdv', $('bpcAdv').dataset[k] || '');
   setT('bpcPP', fnM(s - d, 0) + ' mm Hg');
+  setT('bpcMap', fnM(d + (s - d) / 3, 0) + ' mm Hg');
 }
 function rptCalc(){
   if(!$('rpt')) return;
