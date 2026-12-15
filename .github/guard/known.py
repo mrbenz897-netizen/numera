@@ -884,6 +884,9 @@ V += [
     ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': '2', 'insE': 'some', 'insRc': 6, 'insM': 'rw', 'insA': 100, 'insBc': 0}, {'insR': A(38, 0), 'insD': A(29, 0), 'insI': A(30, 0), 'insFl': A(13, 0)}),   # zone 2 with 3-4 in: R38; rock wool 3.3/in -> 29 cm (PNNL R-38: 29-33 cm)
     ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': 'c', 'insE': 'none', 'insRc': 6, 'insM': 'cel', 'insA': 80, 'insBc': 10}, {'insR': A(34.1, 0.05), 'insD': A(23, 0), 'insI': A(28, 0), 'insBags': A(8, 0)}),   # custom RSI 6 = R 34.07
     ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '78', 'insE': 'some', 'insRc': 6, 'insM': 'cel', 'insA': 1500, 'insBc': 45}, {'insR': A(49, 0), 'insD': A(12.9, 0.05), 'insI': A(16.1, 0.05), 'insBags': A(34, 0), 'insFl': A(38, 0)}),   # zone 7-8 with 3-4 in: R49; floor R38
+    ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'meas', 'insXt': 'lfg', 'insXd': 4, 'insM': 'cel', 'insA': 1000, 'insBc': 0, 'insPr': 0}, {'insEx': A(10, 0), 'insR': A(50, 0), 'insD': A(13.2, 0.05), 'insI': A(16.4, 0.05)}),   # ENERGY STAR DIY checks: 4 in loose fiberglass x 2.5 = R10; add 60 - 10
+    ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': '78', 'insE': 'rv', 'insXr': 2, 'insM': 'fg', 'insA': 100, 'insBc': 0, 'insPr': 0}, {'insEx': A(11.4, 0.05), 'insR': A(48.6, 0.05), 'insD': A(46, 0), 'insI': A(48, 0)}),   # label RSI 2 = R11.36; add 60 - 11.36
+    ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'none', 'insM': 'fg', 'insA': 1000, 'insBc': 40, 'insPr': 35.5}, {'insBags': A(25, 0), 'insCost': A(887.5, 0.005)}),   # 25 bags x 35.50
 ]
 
 

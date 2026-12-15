@@ -7616,27 +7616,41 @@ function grtCalc(){
 const INS_T = {'1': [30, 25, 13], '2': [49, 38, 13], '3': [49, 38, 19], '4ab': [60, 49, 19], '4c56': [60, 49, 30], '78': [60, 49, 38]};   // [uninsulated attic, attic with 3-4 in, floor]
 const INS_M = {'cel': [3.2, 3.8, 0.20], 'fg': [2.2, 2.7, 0.04], 'rw': [3.0, 3.3, 0.04]};   // settled R per inch min, max; settling (upper)
 const INS_RSI = 0.1761;
+const INS_X = {'lfg': 2.5, 'rw': 2.8, 'cel': 3.7, 'ver': 2.7, 'bat': 3.2};   // ENERGY STAR DIY checks: existing insulation R per inch by type
 let INS_INIT = false;
 function insCalc(){
   if(!$('insA')) return;
   if(!INS_INIT){
     INS_INIT = true;
-    if(pageLangCode() !== 'en' && $('insU').value === 'ft' && $('insA').value === '1000'){ $('insU').value = 'm'; $('insA').value = '100'; }   // metric markets
+    if(pageLangCode() !== 'en' && $('insU').value === 'ft' && $('insA').value === '1000'){ $('insU').value = 'm'; $('insA').value = '100'; if($('insXd').value === '4') $('insXd').value = '10'; if($('insXr').value === '11') $('insXr').value = '1.9'; }   // metric markets
   }
-  const ids = ['insR', 'insD', 'insI', 'insBags', 'insFl'], msg = $('insMsg');
-  const m = $('insU').value === 'm', z = $('insZ').value, A = b4In('insA'), bc = b4In('insBc'), rc = b4In('insRc');
-  if(!(A > 0) || !(bc >= 0)) return b4Fail(ids, msg, 'x');
+  const ids = ['insEx', 'insR', 'insD', 'insI', 'insBags', 'insCost', 'insFl'], msg = $('insMsg');
+  const m = $('insU').value === 'm', z = $('insZ').value, e = $('insE').value, A = b4In('insA'), bc = b4In('insBc'), rc = b4In('insRc'), pr = b4In('insPr');
+  if(!(A > 0) || !(bc >= 0) || !(pr >= 0)) return b4Fail(ids, msg, 'x');
+  let ex = 0;   // existing R (US units)
+  if(e === 'meas'){ const d = b4In('insXd'); if(!(d >= 0)) return b4Fail(ids, msg, 'm'); ex = (m ? d / 2.54 : d) * INS_X[$('insXt').value]; }
+  else if(e === 'rv'){ const r = b4In('insXr'); if(!(r > 0)) return b4Fail(ids, msg, 'r'); ex = m ? r / INS_RSI : r; }
   let R, fl = null;
-  if(z === 'c'){ if(!(rc > 0)) return b4Fail(ids, msg, 'c'); R = m ? rc / INS_RSI : rc; }
-  else { const t = INS_T[z]; R = $('insE').value === 'some' ? t[1] : t[0]; fl = t[2]; }
-  b4Ok(msg);
-  const mt = INS_M[$('insM').value], loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  if(z === 'c'){
+    if(!(rc > 0)) return b4Fail(ids, msg, 'c');
+    if(e === 'some') return b4Fail(ids, msg, 'e');
+    R = (m ? rc / INS_RSI : rc) - ex;
+  } else {
+    const t = INS_T[z]; fl = t[2];
+    R = e === 'some' ? t[1] : t[0] - ex;
+  }
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
   const rv = r => 'R\u2011' + F(r, Number.isInteger(Math.round(r * 100) / 100) ? 0 : 1) + ' (RSI ' + F(r * INS_RSI, 2) + ')';
-  const dep = (a, b) => m ? F(a * 2.54, 0) + '–' + F(b * 2.54, 0) + (pageLangCode() === 'ru' ? '\u00a0см' : '\u00a0cm') : F(a, 1) + '–' + F(b, 1) + '\u00a0in';
-  const lo = R / mt[1], hi = R / mt[0];
-  setT('insR', rv(R)); setT('insD', dep(lo, hi)); setT('insI', dep(lo / (1 - mt[2]), hi / (1 - mt[2])));
-  setT('insBags', bc > 0 ? F(Math.ceil(Math.round(A / bc * 1e6) / 1e6), 0) : '—');
+  setT('insEx', e === 'meas' || e === 'rv' ? rv(ex) : '—');
   setT('insFl', fl ? rv(fl) : '—');
+  if(!(R > 0.05)) return b4Fail(['insR', 'insD', 'insI', 'insBags', 'insCost'], msg, 'done');
+  b4Ok(msg);
+  const mt = INS_M[$('insM').value];
+  const dep = (a, b) => m ? F(a * 2.54, 0) + '–' + F(b * 2.54, 0) + (pageLangCode() === 'ru' ? '\u00a0см' : '\u00a0cm') : F(a, 1) + '–' + F(b, 1) + '\u00a0in';
+  const lo = R / mt[1], hi = R / mt[0], bags = bc > 0 ? Math.ceil(Math.round(A / bc * 1e6) / 1e6) : 0;
+  setT('insR', rv(R)); setT('insD', dep(lo, hi)); setT('insI', dep(lo / (1 - mt[2]), hi / (1 - mt[2])));
+  setT('insBags', bags ? F(bags, 0) : '—');
+  setT('insCost', bags && pr > 0 ? F(bags * pr, 2) : '—');
 }
 [['ins', insCalc]].forEach(([p, fn]) => {
   const re = new RegExp('^' + p + '[A-Z0-9]');
