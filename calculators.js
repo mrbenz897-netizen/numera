@@ -7726,3 +7726,23 @@ function sipCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 53 (15 Dec 2026): India GST calculator (CBIC Notification 9/2025-Central Tax (Rate), in force 22 Sep 2025: central tax 2.5 / 9 / 20 / 1.5 % on intra-State supplies = half of the 5 / 18 / 40 / 3 % GST, matching state tax; IGST = CGST + SGST on inter-State supplies; add GST to a net price or extract it from an inclusive price) ===== */
+function gstCalc(){
+  if(!$('gstA')) return;
+  const ids = ['gstN', 'gstG', 'gstCg', 'gstSg', 'gstIg', 'gstTot'], msg = $('gstMsg');
+  const A = b4In('gstA'), sel = $('gstR').value, r = sel === 'c' ? b4In('gstC') : parseFloat(sel), mode = $('gstM').value, inter = $('gstT').value === 'inter';
+  if(!(A >= 0) || !(r >= 0 && r <= 100)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const N = mode === 'rem' ? A / (1 + r / 100) : A, G = N * r / 100, T = N + G;
+  const lc = pageLangCode(), loc = lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc());
+  const F = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x);
+  setT('gstN', F(N)); setT('gstG', F(G)); setT('gstTot', F(T));
+  setT('gstCg', inter ? '—' : F(G / 2)); setT('gstSg', inter ? '—' : F(G / 2)); setT('gstIg', inter ? F(G) : '—');
+}
+[['gst', gstCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

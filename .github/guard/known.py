@@ -899,6 +899,12 @@ V += [
     ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 0, 'sipL': 0, 'sipN': 6}, {'sipReal': A(648685, 0.5)}),   # 11,61,695 / 1.06^10
     ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 10, 'sipL': 50000, 'sipN': 0}, {'sipI': A(1006245, 0.5), 'sipV': A(1842456, 0.5)}),   # step-up + lumpsum 50000 x 1.12^10
     ('sip-calculator.html', {'sipP': 1000, 'sipR': 0, 'sipY': 2, 'sipS': 0, 'sipL': 0, 'sipN': 0}, {'sipV': A(24000, 0.5), 'sipG': A(0, 0.5)}),   # zero return
+    ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': '18', 'gstT': 'intra'}, {'gstN': A(1000, 0.005), 'gstG': A(180, 0.005), 'gstCg': A(90, 0.005), 'gstSg': A(90, 0.005), 'gstTot': A(1180, 0.005)}),   # CBIC 9/2025-CTR: 9% CGST + 9% SGST
+    ('gst-calculator.html', {'gstA': 1180, 'gstM': 'rem', 'gstR': '18', 'gstT': 'intra'}, {'gstN': A(1000, 0.005), 'gstG': A(180, 0.005)}),   # 1180 / 1.18
+    ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': '18', 'gstT': 'inter'}, {'gstIg': A(180, 0.005), 'gstTot': A(1180, 0.005)}),   # IGST = CGST + SGST
+    ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': '3', 'gstT': 'intra'}, {'gstG': A(30, 0.005), 'gstCg': A(15, 0.005)}),   # Schedule IV 1.5% + 1.5%
+    ('gst-calculator.html', {'gstA': 1050, 'gstM': 'rem', 'gstR': '5', 'gstT': 'intra'}, {'gstN': A(1000, 0.005), 'gstSg': A(25, 0.005)}),   # 2.5% + 2.5%
+    ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': 'c', 'gstC': 12, 'gstT': 'intra'}, {'gstG': A(120, 0.005), 'gstTot': A(1120, 0.005)}),   # custom rate
 ]
 
 
