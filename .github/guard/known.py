@@ -909,6 +909,9 @@ async def main():
     results, fails = [], 0
     async with async_playwright() as p:
         br = await p.chromium.launch(); pg = await br.new_page()
+        # Freeze the page clock at noon of the day the expectations were computed (_today): a run that crosses
+        # midnight must not compare a 'today'-based answer from two different days (guard run 07545a7, ageDays +1).
+        await pg.clock.set_fixed_time(_dt.datetime.combine(_today, _dt.time(12, 0)))
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         cur = None
