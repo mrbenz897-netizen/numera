@@ -298,13 +298,14 @@
       if(guide) add(byHref(guide));                                      // the guide for this category
     }
     POPULAR.map(byHref).forEach(x => { if(out.length < 8) add(x); });
-    return out.slice(0, own ? 32 : 8);
+    return out.slice(0, own ? 120 : 8);   // hubs: every dedicated page of the category
   }
 
   let section = null;
   function render(){
     const list = picks();
     if(!list.length) return;
+    if(!section) section = document.querySelector('section.related-section');   // static copy pre-rendered by qa/static_related.js
     if(!section){
       section = document.createElement('section');
       section.className = 'related-section';
