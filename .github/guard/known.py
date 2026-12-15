@@ -893,6 +893,12 @@ V += [
     ('saudi-electricity-bill-calculator.html', {'sebC': 'ind', 'sebK': 10000, 'sebB': '3', 'sebD': 30, 'sebM': 0}, {'sebE': A(2300, 0.005), 'sebF': A(700, 0.005), 'sebT': A(3450, 0.005)}),   # industrial single rate 23
     ('saudi-electricity-bill-calculator.html', {'sebC': 'cha', 'sebK': 6500, 'sebB': '4', 'sebD': 31, 'sebM': 0}, {'sebE': A(1125, 0.005), 'sebF': A(206.67, 0.005), 'sebT': A(1531.42, 0.005)}),   # charitable 17/21; 200 x 31 / 30
     ('saudi-electricity-bill-calculator.html', {'sebC': 'res', 'sebK': 1000, 'sebB': '1', 'sebD': 30, 'sebM': 10}, {'sebO': A(218.5, 0.005), 'sebT': A(322, 0.005)}),   # current bill (180 + meter 10) x 1.15
+    ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 0, 'sipL': 0, 'sipN': 0}, {'sipI': A(600000, 0.5), 'sipV': A(1161695, 0.5), 'sipG': A(561695, 0.5), 'sipX': A(1.94, 0.005)}),   # AMFI SIP formula: 5000 x [(1.01)^120 - 1]/0.01 x 1.01 = 11,61,695
+    ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 10, 'sipL': 0, 'sipN': 0}, {'sipI': A(956245, 0.5), 'sipV': A(1687163, 0.5), 'sipF': A(1161695, 0.5), 'sipD': A(525468, 0.5)}),   # AMFI step-up example: invested 9,56,245, total 16,87,163
+    ('sip-calculator.html', {'sipP': 0, 'sipR': 10, 'sipY': 5, 'sipS': 0, 'sipL': 100000, 'sipN': 0}, {'sipI': A(100000, 0.5), 'sipV': A(161051, 0.5)}),   # AMFI lumpsum PV(1+r)^n
+    ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 0, 'sipL': 0, 'sipN': 6}, {'sipReal': A(648685, 0.5)}),   # 11,61,695 / 1.06^10
+    ('sip-calculator.html', {'sipP': 5000, 'sipR': 12, 'sipY': 10, 'sipS': 10, 'sipL': 50000, 'sipN': 0}, {'sipI': A(1006245, 0.5), 'sipV': A(1842456, 0.5)}),   # step-up + lumpsum 50000 x 1.12^10
+    ('sip-calculator.html', {'sipP': 1000, 'sipR': 0, 'sipY': 2, 'sipS': 0, 'sipL': 0, 'sipN': 0}, {'sipV': A(24000, 0.5), 'sipG': A(0, 0.5)}),   # zero return
 ]
 
 

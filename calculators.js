@@ -7693,3 +7693,36 @@ function sebCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 52 (15 Dec 2026): SIP calculator (AMFI Mutual Funds Sahi Hai method: SIP FV = P[(1+i)^n-1](1+i)/i with i = annual rate / 12, instalment at the start of each month; step-up raises the monthly SIP once a year; lumpsum FV = L(1+r)^years; optional inflation discount) ===== */
+function sipFV(P, i, months, step){
+  let fv = 0, inv = 0;
+  for(let m = 0; m < months; m++){
+    const a = P * Math.pow(1 + step, Math.floor(m / 12));
+    inv += a; fv += a * Math.pow(1 + i, months - m);
+  }
+  return [fv, inv];
+}
+function sipCalc(){
+  if(!$('sipP')) return;
+  const ids = ['sipI', 'sipG', 'sipV', 'sipF', 'sipD', 'sipReal', 'sipX'], msg = $('sipMsg');
+  const P = b4In('sipP'), r = b4In('sipR'), y = b4In('sipY'), s = b4In('sipS'), L = b4In('sipL'), inf = b4In('sipN');
+  if(!(P >= 0) || !(L >= 0) || !(P + L > 0) || !(r >= 0 && r <= 100) || !(y >= 1 && y <= 60 && Math.round(y) === y) || !(s >= 0 && s <= 100) || !(inf >= 0 && inf <= 50)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const n = y * 12, i = r / 1200;
+  const [fv, inv] = sipFV(P, i, n, s / 100), [fv0] = sipFV(P, i, n, 0);
+  const lump = L * Math.pow(1 + r / 100, y);
+  const V = fv + lump, I = inv + L, V0 = fv0 + lump;
+  const lc = pageLangCode(), loc = lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc());
+  const F = (x, d) => new Intl.NumberFormat(loc, {minimumFractionDigits: d, maximumFractionDigits: d}).format(x);
+  setT('sipI', F(I, 0)); setT('sipG', F(V - I, 0)); setT('sipV', F(V, 0));
+  setT('sipF', s > 0 ? F(V0, 0) : '—'); setT('sipD', s > 0 ? '+' + F(V - V0, 0) : '—');
+  setT('sipReal', inf > 0 ? F(V / Math.pow(1 + inf / 100, y), 0) : '—');
+  setT('sipX', I > 0 ? F(V / I, 2) + '×' : '—');
+}
+[['sip', sipCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
