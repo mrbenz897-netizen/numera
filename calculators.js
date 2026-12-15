@@ -7788,3 +7788,44 @@ function emiCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 55 (15 Dec 2026): India income tax calculator, tax year 2026-27 (FY 2026-27): new regime s.202 Income-tax Act 2025 slabs 0/5/10/15/20/25/30 % at 4/8/12/16/20/24 lakh, standard deduction 75,000 (salaried), rebate up to 60,000 for residents with total income ≤ 12 lakh plus marginal relief; old regime 2.5/3/5 lakh basic exemption by age, 5/20/30 %, standard deduction 50,000, rebate 12,500 ≤ 5 lakh; surcharge 10/15/25 % (old 37 % above 5 crore) with marginal relief; cess 4 % — Finance Bill 2026 memorandum, incometax.gov.in, PIB 2024/2025 ===== */
+function itxSlab(ti, sl){ let t = 0, lo = 0; for(const [up, r] of sl){ if(ti > lo) t += (Math.min(ti, up) - lo) * r; lo = up; } return t; }
+function itxSur(ti, tax, sl, old){
+  const steps = [[5e6, 0.10], [1e7, 0.15], [2e7, 0.25]].concat(old ? [[5e7, 0.37]] : []);
+  let rate = 0, th = 0, rPrev = 0;
+  for(const [t, r] of steps){ if(ti > t){ rPrev = rate; rate = r; th = t; } }
+  if(!rate) return 0;
+  const s = tax * rate, base = itxSlab(th, sl), cap = base * (1 + rPrev) + (ti - th);
+  return Math.max(0, Math.min(s, cap - tax));
+}
+function itxCalc(){
+  if(!$('itxG')) return;
+  const ids = ['itxNT', 'itxNX', 'itxOT', 'itxOX', 'itxBest', 'itxMo', 'itxEr'], msg = $('itxMsg');
+  const G = b4In('itxG'), D = b4In('itxD'), sal = $('itxS').value === 'sal', age = $('itxA').value, res = $('itxR').value === 'res';
+  if(!(G >= 0) || !(D >= 0) || G > 1e10) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const NEW = [[4e5, 0], [8e5, 0.05], [12e5, 0.10], [16e5, 0.15], [20e5, 0.20], [24e5, 0.25], [Infinity, 0.30]];
+  const ex = !res ? 25e4 : (age === '80' ? 5e5 : (age === '60' ? 3e5 : 25e4));
+  const OLD = ex === 5e5 ? [[5e5, 0], [10e5, 0.20], [Infinity, 0.30]] : [[ex, 0], [5e5, 0.05], [10e5, 0.20], [Infinity, 0.30]];
+  const tN = Math.max(0, G - (sal ? Math.min(75000, G) : 0)), tO = Math.max(0, G - (sal ? Math.min(50000, G) : 0) - D);
+  const sN = itxSlab(tN, NEW); let xN = sN;
+  if(res){ if(tN <= 12e5) xN = Math.max(0, sN - 60000); else xN = Math.min(sN, tN - 12e5); }
+  xN = (xN + itxSur(tN, xN, NEW, false)) * 1.04;
+  let xO = itxSlab(tO, OLD);
+  if(res && tO <= 5e5) xO = Math.max(0, xO - 12500);
+  xO = (xO + itxSur(tO, xO, OLD, true)) * 1.04;
+  const lc = pageLangCode(), loc = lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc());
+  const f0 = x => new Intl.NumberFormat(loc, {maximumFractionDigits: 0}).format(Math.round(x));
+  setT('itxNT', f0(tN)); setT('itxNX', f0(xN)); setT('itxOT', f0(tO)); setT('itxOX', f0(xO));
+  const b = $('itxBest'), d = Math.abs(Math.round(xN) - Math.round(xO));
+  setT('itxBest', d < 1 ? (b.dataset.eq || '=') : ((xN < xO ? b.dataset.n : b.dataset.o) || '').replace('#X#', f0(d)));
+  setT('itxMo', f0(Math.min(xN, xO) / 12));
+  setT('itxEr', G > 0 ? new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 2}).format(Math.min(xN, xO) / G) : '—');
+}
+[['itx', itxCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

@@ -36,8 +36,9 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'income-tax-calculator-india.html': ['gst-calculator.html#gst', 'emi-calculator.html#emi', 'sip-calculator.html#sip', 'net-salary-calculator.html#np'],
     'emi-calculator.html': ['loan-calculator.html#loan', 'mortgage-payoff-calculator.html#mpo', 'car-loan-calculator.html#al', 'sip-calculator.html#sip'],
-    'gst-calculator.html': ['vat-calculator.html#vat', 'sip-calculator.html#sip', 'percentage-calculator.html#pct', 'finance-calculators.html#if'],
+    'gst-calculator.html': ['vat-calculator.html#vat', 'sip-calculator.html#sip', 'percentage-calculator.html#pct', 'finance-calculators.html#if', 'income-tax-calculator-india.html#itx'],
     'crypto-calculators.html': ['sip-calculator.html#sip'],
     'sip-calculator.html': ['compound-interest-calculator.html#ci', 'finance-calculators.html#if', 'finance-calculators.html#fv', '401k-calculator.html#fok'],
     'saudi-electricity-bill-calculator.html': ['energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'vat-calculator.html#vat', 'ev-charging-cost-calculator.html#evc'],
@@ -143,7 +144,7 @@
     'pregnancy-week-calculator.html': ['due-date-calculator.html#hd', 'conception-date-calculator.html#cnc', 'pregnancy-weight-gain-calculator.html#gwt', 'ovulation-calculator.html#ov', 'germany-maternity-leave-calculator.html#msc'],
     'conception-date-calculator.html': ['due-date-calculator.html#hd', 'ovulation-calculator.html#ov', 'pregnancy-week-calculator.html#pwk', 'pregnancy-weight-gain-calculator.html#gwt'],
     'lean-body-mass-calculator.html': ['bmi-calculator.html#bmi', 'health-calculators.html#bf', 'protein-calculator.html#prt', 'health-calculators.html#bmr', 'army-body-fat-calculator.html#abf'],
-    'egypt-income-tax-calculator.html': ['net-salary-calculator.html#np', 'zakat-calculator.html#zakat', 'salary-increase-calculator.html#sri', 'end-of-service-calculator.html#eos'],
+    'egypt-income-tax-calculator.html': ['net-salary-calculator.html#np', 'zakat-calculator.html#zakat', 'salary-increase-calculator.html#sri', 'end-of-service-calculator.html#eos', 'income-tax-calculator-india.html#itx'],
     'annuity-payout-calculator.html': ['compound-interest-calculator.html#ci', 'finance-calculators.html#rt', 'bond-yield-calculator.html#bdy', 'loan-calculator.html#loan'],
     'bond-yield-calculator.html': ['compound-interest-calculator.html#ci', 'interest-rate-calculator.html#irc', 'annuity-payout-calculator.html#anp', 'finance-calculators.html#sav'],
     'down-payment-calculator.html': ['mortgage-calculator.html#hm', 'mortgage-calculators.html#mtAfford', 'mortgage-calculators.html#mtLtv', 'rental-yield-calculator.html#ryl', 'closing-cost-calculator.html#ccs'],
@@ -229,7 +230,7 @@
     'travel-calculators.html': ['currency-converter.html#fx', 'tire-size-calculator.html#tire', 'mileage-reimbursement-calculator.html#mlg'],
     'converters.html': ['currency-converter.html#fx', 'land-area-calculator.html#land-coords', 'shoe-size-converter.html#shoe', 'cm-to-inches-converter.html#ucv', 'kg-to-lbs-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv', 'km-to-miles-converter.html#ucv', 'cooking-measurement-converter.html#ckc'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted', 'salary-deduction-limit-calculator.html#sdl', 'debt-snowball-calculator.html#dsn', 'loan-comparison-calculator.html#lcm', 'sip-calculator.html#sip', 'gst-calculator.html#gst', 'emi-calculator.html#emi'],
+    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted', 'salary-deduction-limit-calculator.html#sdl', 'debt-snowball-calculator.html#dsn', 'loan-comparison-calculator.html#lcm', 'sip-calculator.html#sip', 'gst-calculator.html#gst', 'emi-calculator.html#emi', 'income-tax-calculator-india.html#itx'],
     'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
     'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html', '401k-calculator.html#fok', 'roth-ira-calculator.html#rth', 'cd-calculator.html#cdc', 'cagr-calculator.html#cgr', 'apy-calculator.html#apy', 'sip-calculator.html#sip'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],

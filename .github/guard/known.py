@@ -911,6 +911,13 @@ V += [
     ('emi-calculator.html', {'emiP': 2500000, 'emiR': 8.5, 'emiY': 20, 'emiMo': 0, 'emiX': 100000, 'emiF': 'y', 'emiS': 12, 'emiO': 'e'}, {'emiE2': A(20810, 0.5)}),   # reduce EMI after first part payment
     ('emi-calculator.html', {'emiP': 120000, 'emiR': 0, 'emiY': 1, 'emiMo': 0, 'emiX': 0, 'emiF': 'y', 'emiS': 12, 'emiO': 't'}, {'emiE': A(10000, 0.5), 'emiI': A(0, 0.5)}),   # zero rate
     ('emi-calculator.html', {'emiP': 500000, 'emiR': 12, 'emiY': 5, 'emiMo': 0, 'emiX': 5000, 'emiF': 'm', 'emiS': 1, 'emiO': 't'}, {'emiIP': A(101548, 1)}),   # monthly part payment
+    ('income-tax-calculator-india.html', {'itxG': 1500000, 'itxS': 'sal', 'itxD': 150000, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(97500, 1), 'itxOX': A(210600, 1), 'itxMo': A(8125, 1)}),   # FY 2026-27 new slabs + 4% cess; old 50k std + deductions
+    ('income-tax-calculator-india.html', {'itxG': 1275000, 'itxS': 'sal', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(0, 0.5)}),   # rebate up to 12L taxable
+    ('income-tax-calculator-india.html', {'itxG': 1300000, 'itxS': 'sal', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(26000, 1)}),   # marginal relief above 12L
+    ('income-tax-calculator-india.html', {'itxG': 1275000, 'itxS': 'sal', 'itxD': 0, 'itxA': 'u60', 'itxR': 'nr'}, {'itxNX': A(62400, 1)}),   # NRI: no rebate
+    ('income-tax-calculator-india.html', {'itxG': 800000, 'itxS': 'oth', 'itxD': 0, 'itxA': '80', 'itxR': 'res'}, {'itxNX': A(0, 0.5), 'itxOX': A(62400, 1)}),   # super senior 5L exemption old regime
+    ('income-tax-calculator-india.html', {'itxG': 6000000, 'itxS': 'oth', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(1578720, 1), 'itxOX': A(1844700, 1)}),   # 10% surcharge
+    ('income-tax-calculator-india.html', {'itxG': 5100000, 'itxS': 'oth', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(1227200, 1), 'itxOX': A(1469000, 1)}),   # surcharge marginal relief
 ]
 
 
