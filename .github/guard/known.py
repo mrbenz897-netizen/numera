@@ -887,6 +887,12 @@ V += [
     ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'meas', 'insXt': 'lfg', 'insXd': 4, 'insM': 'cel', 'insA': 1000, 'insBc': 0, 'insPr': 0}, {'insEx': A(10, 0), 'insR': A(50, 0), 'insD': A(13.2, 0.05), 'insI': A(16.4, 0.05)}),   # ENERGY STAR DIY checks: 4 in loose fiberglass x 2.5 = R10; add 60 - 10
     ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': '78', 'insE': 'rv', 'insXr': 2, 'insM': 'fg', 'insA': 100, 'insBc': 0, 'insPr': 0}, {'insEx': A(11.4, 0.05), 'insR': A(48.6, 0.05), 'insD': A(46, 0), 'insI': A(48, 0)}),   # label RSI 2 = R11.36; add 60 - 11.36
     ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'none', 'insM': 'fg', 'insA': 1000, 'insBc': 40, 'insPr': 35.5}, {'insBags': A(25, 0), 'insCost': A(887.5, 0.005)}),   # 25 bags x 35.50
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'res', 'sebK': 1000, 'sebB': '1', 'sebD': 30, 'sebM': 0}, {'sebE': A(210, 0.005), 'sebF': A(70, 0.005), 'sebV': A(42, 0.005), 'sebT': A(322, 0.005), 'sebPk': A(32.2, 0.05), 'sebO': A(207, 0.005)}),   # Saudi Energy 2027: 1000 x 0.21 + 70 fixed, +15 % VAT = 322; current 18 halalas x 1.15 = 207
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'res', 'sebK': 7000, 'sebB': '2', 'sebD': 30, 'sebM': 0}, {'sebE': A(1590, 0.005), 'sebF': A(80, 0.005), 'sebV': A(250.5, 0.005), 'sebT': A(1920.5, 0.005)}),   # 6000 x 0.21 + 1000 x 0.33; 100-<200 A band 80
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'com', 'sebK': 8000, 'sebB': '1', 'sebD': 15, 'sebM': 0}, {'sebE': A(2200, 0.005), 'sebF': A(175, 0.005), 'sebV': A(356.25, 0.005), 'sebT': A(2731.25, 0.005)}),   # commercial 25/35; fixed 350 x 15 / 30 (guide p.8 pro-rata)
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'ind', 'sebK': 10000, 'sebB': '3', 'sebD': 30, 'sebM': 0}, {'sebE': A(2300, 0.005), 'sebF': A(700, 0.005), 'sebT': A(3450, 0.005)}),   # industrial single rate 23
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'cha', 'sebK': 6500, 'sebB': '4', 'sebD': 31, 'sebM': 0}, {'sebE': A(1125, 0.005), 'sebF': A(206.67, 0.005), 'sebT': A(1531.42, 0.005)}),   # charitable 17/21; 200 x 31 / 30
+    ('saudi-electricity-bill-calculator.html', {'sebC': 'res', 'sebK': 1000, 'sebB': '1', 'sebD': 30, 'sebM': 10}, {'sebO': A(218.5, 0.005), 'sebT': A(322, 0.005)}),   # current bill (180 + meter 10) x 1.15
 ]
 
 

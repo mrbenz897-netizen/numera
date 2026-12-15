@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'saudi-electricity-bill-calculator.html': ['energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'vat-calculator.html#vat', 'ev-charging-cost-calculator.html#evc'],
     'attic-insulation-calculator.html': ['roof-pitch-calculator.html#rpt', 'ac-btu-calculator.html#btu', 'drywall-calculator.html#dwl', 'square-footage-calculator.html#sqf'],
     'grout-calculator.html': ['plaster-tile-calculator.html#plaster', 'construction-calculators.html#tiles', 'square-footage-calculator.html#sqf', 'construction-calculators.html#fl'],
     'siding-calculator.html': ['square-footage-calculator.html#sqf', 'construction-calculators.html#paint', 'construction-calculators.html#rc', 'drywall-calculator.html#dwl'],
@@ -68,7 +69,7 @@
     'pool-volume-calculator.html': ['water-tank-calculator.html#wtk', 'cubic-yard-calculator.html#cyd', 'liters-to-gallons-converter.html#ucv', 'construction-calculators.html#volume'],
     'roof-pitch-calculator.html': ['construction-calculators.html#rc', 'deck-calculator.html#dck', 'math-calculators.html#pyth', 'square-footage-calculator.html#sqf', 'siding-calculator.html#sdg', 'attic-insulation-calculator.html#ins'],
     'blood-pressure-calculator.html': ['health-calculators.html#thr', 'bmi-calculator.html#bmi', 'a1c-calculator.html#a1c', 'egfr-calculator.html#egf'],
-    'ev-charging-cost-calculator.html': ['energy-calculators.html#ec', 'fuel-economy-converter.html#fec', 'car-loan-calculator.html#al', 'energy-converter.html#enc'],
+    'ev-charging-cost-calculator.html': ['energy-calculators.html#ec', 'fuel-economy-converter.html#fec', 'car-loan-calculator.html#al', 'energy-converter.html#enc', 'saudi-electricity-bill-calculator.html#seb'],
     'mortgage-points-calculator.html': ['closing-cost-calculator.html#ccs', 'refinance-calculator.html#rfi', 'mortgage-calculator.html#hm', 'mortgage-payoff-calculator.html#mpo'],
     'cat-age-calculator.html': ['dog-age-calculator.html#dga', 'age-calculator.html#age', 'birthday-calculator.html#bth', 'days-between-dates-calculator.html#diff'],
     'business-days-calculator.html': ['days-between-dates-calculator.html#diff', 'day-counter.html#dcn', 'week-number-calculator.html#wk', 'countdown-calculator.html#cdn'],
@@ -195,8 +196,8 @@
     'rounding-calculator.html': ['scientific-notation-calculator.html#xpn', 'percent-error-calculator.html#pce', 'percentage-calculator.html#pct', 'scientific-calculator.html#scientific', 'long-division-calculator.html#ldv', 'significant-figures-calculator.html#sgf'],
     'half-life-calculator.html': ['log-calculator.html#lg', 'scientific-notation-calculator.html#xpn', 'scientific-calculator.html#scientific', 'compound-interest-calculator.html#ci'],
     'percent-error-calculator.html': ['percentage-calculator.html#pct', 'rounding-calculator.html#rnd', 'statistics-calculators.html#stMean', 'scientific-notation-calculator.html#xpn'],
-    'energy-calculators.html': ['ac-btu-calculator.html#btu', 'voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'ev-charging-cost-calculator.html#evc', 'wire-gauge-calculator.html#awg'],
-    'ac-btu-calculator.html': ['energy-calculators.html#ec', 'construction-calculators.html#area', 'converters.html#conv', 'energy-calculators.html#ek'],
+    'energy-calculators.html': ['ac-btu-calculator.html#btu', 'voltage-drop-calculator.html#vdr', 'amps-watts-converter.html#awc', 'ev-charging-cost-calculator.html#evc', 'wire-gauge-calculator.html#awg', 'saudi-electricity-bill-calculator.html#seb'],
+    'ac-btu-calculator.html': ['energy-calculators.html#ec', 'construction-calculators.html#area', 'converters.html#conv', 'energy-calculators.html#ek', 'saudi-electricity-bill-calculator.html#seb'],
     'period-calculator.html': ['ovulation-calculator.html#ov', 'due-date-calculator.html#hd', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories'],
     'car-loan-calculator.html': ['loan-calculator.html#loan', 'finance-calculators.html#am', 'finance-calculators.html#apr', 'travel-calculators.html#tf', 'interest-rate-calculator.html#irc', 'auto-lease-calculator.html#lse'],
     'ip-subnet-calculator.html': ['number-base-converter.html#nb', 'tech-calculators.html#dl', 'password-generator.html#pw', 'log-calculator.html#lg', 'url-encoder-decoder.html#uen'],

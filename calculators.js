@@ -7658,3 +7658,38 @@ function insCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 51 (15 Dec 2026): Saudi electricity bill calculator (Saudi Energy adjusted tariff from 1 Jan 2027: consumption tariff by category + fixed tariff by breaker capacity, pro-rated fixed × days ÷ 30, prices exclude 15 % VAT; current residential tariff 18 / 30 halalas for comparison) ===== */
+const SEB_R = {   // [halalas/kWh up to the threshold, halalas/kWh above, threshold kWh/month (0 = single slab), fixed SAR/month by breaker band]
+  'res': [21, 33, 6000, [70, 80, 90, 100]],
+  'com': [25, 35, 6000, [350, 500, 700, 900]],
+  'ind': [23, 23, 0, [350, 500, 700, 900]],
+  'agr': [19, 23, 6000, [140, 160, 180, 200]],
+  'cha': [17, 21, 6000, [140, 160, 180, 200]],
+  'gov': [35, 35, 0, [350, 500, 700, 900]]
+};
+const SEB_OLD = [18, 30, 6000];   // current residential consumption tariff (halalas/kWh), Saudi Energy CT1
+const SEB_VAT = 0.15;
+function sebSlab(k, a, b, t){ return (t > 0 && k > t ? t * a + (k - t) * b : k * a) / 100; }
+function sebCalc(){
+  if(!$('sebK')) return;
+  const ids = ['sebE', 'sebF', 'sebV', 'sebT', 'sebPk', 'sebO', 'sebI'], msg = $('sebMsg');
+  const c = $('sebC').value, k = b4In('sebK'), d = b4In('sebD'), mf = b4In('sebM'), band = parseInt($('sebB').value, 10) - 1;
+  if(!(k >= 0) || !(d > 0) || !(mf >= 0) || !SEB_R[c]) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const r = SEB_R[c];
+  const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : nwLoc(), F = (x, n) => new Intl.NumberFormat(loc, {minimumFractionDigits: n, maximumFractionDigits: n}).format(x);
+  const E = sebSlab(k, r[0], r[1], r[2]), Fx = r[3][band] * d / 30, V = (E + Fx) * SEB_VAT, T = E + Fx + V;
+  setT('sebE', F(E, 2)); setT('sebF', F(Fx, 2)); setT('sebV', F(V, 2)); setT('sebT', F(T, 2));
+  setT('sebPk', k > 0 ? F(T / k * 100, 1) : '—');
+  if(c === 'res'){
+    const O = (sebSlab(k, SEB_OLD[0], SEB_OLD[1], SEB_OLD[2]) + mf) * (1 + SEB_VAT);
+    setT('sebO', F(O, 2)); setT('sebI', (T - O >= 0 ? '+' : '−') + F(Math.abs(T - O), 2));
+  } else { setT('sebO', '—'); setT('sebI', '—'); }
+}
+[['seb', sebCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
