@@ -7906,3 +7906,45 @@ function gtyCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 59 (16 Dec 2026): FD (fixed / term deposit) and RD (recurring deposit) calculators — compounding per period with simple interest for the part period (SBI Reinvestment Plan: compounded quarterly; India Post RD 6.7% quarterly compounded); payout options pay simple interest (RBI deposit directions 2025: interest rounded to the nearest rupee) ===== */
+function dpLoc(){ const lc = pageLangCode(); return lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc()); }
+function dpDec(){ const lc = pageLangCode(); return lc === 'en' || lc === 'ar' ? 0 : 2; }
+function dpF(x, d){ return new Intl.NumberFormat(dpLoc(), {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}).format(x); }
+function fdcCalc(){
+  if(!$('fdcP')) return;
+  const ids = ['fdcA', 'fdcI', 'fdcE', 'fdcQ'], msg = $('fdcMsg');
+  const P = b4In('fdcP'), r = b4In('fdcR') / 100, Y = b4In('fdcY'), M = b4In('fdcM'), D = b4In('fdcD'), C = $('fdcC').value;
+  const t = Y + M / 12 + D / 365;
+  if(!(P > 0) || !(r >= 0) || r > 1 || !(Y >= 0) || !(M >= 0) || !(D >= 0) || Y > 50 || M > 11 || D > 365 || !(t > 0) || P > 1e12) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const K = {m: 12, q: 4, h: 2, y: 1}[C];
+  let A, per = '—', eff;
+  if(K){ const n = Math.floor(t * K + 1e-9); A = P * Math.pow(1 + r / K, n) * (1 + r * (t - n / K)); eff = Math.pow(1 + r / K, K) - 1; }
+  else { A = P * (1 + r * t); eff = r; if(C === 'pq') per = dpF(P * r / 4, 2); if(C === 'pm') per = dpF(P * r / 12, 2); }
+  const I = A - P;
+  const q = dpDec(), rd = x => q ? Math.round(x * 100) / 100 : Math.round(x);
+  setT('fdcA', dpF(C === 'pq' || C === 'pm' ? P : rd(A), q)); setT('fdcI', dpF(rd(I), q));
+  setT('fdcE', new Intl.NumberFormat(dpLoc(), {style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2}).format(eff));
+  setT('fdcQ', per);
+}
+function rdcCalc(){
+  if(!$('rdcP')) return;
+  const ids = ['rdcA', 'rdcI', 'rdcD'], msg = $('rdcMsg');
+  const P = b4In('rdcP'), r = b4In('rdcR') / 100, Y = b4In('rdcY'), M = b4In('rdcM'), C = $('rdcC').value;
+  const N = Math.round(Y * 12 + M);
+  if(!(P > 0) || !(r >= 0) || r > 1 || !(Y >= 0) || !(M >= 0) || Y > 50 || M > 11 || !(N >= 1) || P > 1e10) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const step = {m: 1, q: 3, y: 12}[C] || 3;
+  let bal = 0, acc = 0;
+  for(let k = 1; k <= N; k++){ bal += P; acc += bal * r / 12; if(k % step === 0){ bal += acc; acc = 0; } }
+  bal += acc;
+  const q = dpDec(), rd = x => q ? Math.round(x * 100) / 100 : Math.round(x);
+  setT('rdcA', dpF(rd(bal), q)); setT('rdcI', dpF(rd(bal - P * N), q)); setT('rdcD', dpF(P * N, q));
+}
+[['fdc', fdcCalc], ['rdc', rdcCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

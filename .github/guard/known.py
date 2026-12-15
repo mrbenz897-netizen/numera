@@ -939,6 +939,17 @@ V += [
     ('gratuity-calculator-india.html', {'gtyB': 20000, 'gtyX': 0, 'gtyY': 1, 'gtyM': 7, 'gtyT': 'fte'}, {'gtyG': A(23077, 0.5)}),   # fixed-term after 1 year (FAQ 25.10.2026)
     ('gratuity-calculator-india.html', {'gtyB': 30000, 'gtyX': 50000, 'gtyY': 10, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyW': A(40000, 0), 'gtyG': A(230769, 0.5)}),   # s.2(88) 50% add-back
     ('gratuity-calculator-india.html', {'gtyB': 200000, 'gtyX': 0, 'gtyY': 30, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyG': A(2000000, 0)}),   # Rs 20 lakh ceiling
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 5, 'fdcM': 0, 'fdcD': 0, 'fdcC': 'q'}, {'fdcA': A(141478, 0.5), 'fdcI': A(41478, 0.5)}),   # quarterly compounding (SBI reinvestment plan)
+    ('fd-calculator.html', {'fdcP': 10000, 'fdcR': 7.5, 'fdcY': 1, 'fdcM': 0, 'fdcD': 0, 'fdcC': 'q'}, {'fdcI': A(771, 0.5)}),   # India Post TD: Rs 771 a year per Rs 10,000 at 7.5%
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 1, 'fdcM': 6, 'fdcD': 0, 'fdcC': 'q'}, {'fdcA': A(110970, 0.5)}),
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 0, 'fdcM': 0, 'fdcD': 45, 'fdcC': 'q'}, {'fdcI': A(863, 0.5)}),   # part period simple
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 1, 'fdcM': 0, 'fdcD': 0, 'fdcC': 'pm'}, {'fdcQ': A(583.33, 0.005), 'fdcA': A(100000, 0)}),   # monthly payout before discount
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 2, 'fdcM': 0, 'fdcD': 0, 'fdcC': 'm'}, {'fdcA': A(114981, 0.5)}),
+    ('fd-calculator.html', {'fdcP': 100000, 'fdcR': 7, 'fdcY': 1, 'fdcM': 0, 'fdcD': 0, 'fdcC': 's'}, {'fdcI': A(7000, 0)}),
+    ('rd-calculator.html', {'rdcP': 100, 'rdcR': 6.7, 'rdcY': 5, 'rdcM': 0, 'rdcC': 'q'}, {'rdcA': A(7137, 0.5), 'rdcD': A(6000, 0)}),   # India Post RD 6.7% quarterly compounded
+    ('rd-calculator.html', {'rdcP': 5000, 'rdcR': 6.7, 'rdcY': 5, 'rdcM': 0, 'rdcC': 'q'}, {'rdcA': A(356836, 0.5), 'rdcI': A(56836, 0.5)}),
+    ('rd-calculator.html', {'rdcP': 10000, 'rdcR': 7, 'rdcY': 1, 'rdcM': 0, 'rdcC': 'm'}, {'rdcA': A(124649, 0.5)}),
+    ('rd-calculator.html', {'rdcP': 10000, 'rdcR': 7, 'rdcY': 1, 'rdcM': 0, 'rdcC': 'y'}, {'rdcA': A(124550, 0.5)}),
 ]
 
 
