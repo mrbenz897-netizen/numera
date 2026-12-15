@@ -879,6 +879,11 @@ V += [
     ('grout-calculator.html', {'grtU': 'mm', 'grtA': 300, 'grtB': 300, 'grtC': 10, 'grtD': 3, 'grtS': 1, 'grtK': 1.6, 'grtWs': 0, 'grtBag': 5, 'grtPr': 0}, {'grtQ': A(0.32, 0.0005)}),   # Mapei TDS table 300x300x10 @3 mm = 0.3
     ('grout-calculator.html', {'grtU': 'mm', 'grtA': 600, 'grtB': 600, 'grtC': 10, 'grtD': 3, 'grtS': 40, 'grtK': 1.6, 'grtWs': 10, 'grtBag': 5, 'grtPr': 12}, {'grtQ': A(0.16, 0.0005), 'grtTot': A(7.04, 0.005), 'grtBags': A(2, 0), 'grtCost': A(24, 0.01)}),   # 7.04 kg -> 2 bags x 12
     ('grout-calculator.html', {'grtU': 'in', 'grtA': 12, 'grtB': 12, 'grtC': 0.375, 'grtD': 0.125, 'grtS': 100, 'grtK': 1.6, 'grtWs': 10, 'grtBag': 10, 'grtPr': 0}, {'grtQ': A(6.50, 0.005), 'grtNet': A(6.50, 0.005), 'grtTot': A(7.15, 0.005), 'grtBags': A(1, 0), 'grtCov': A(153.8, 0.05)}),   # US 12x12x3/8 in, 1/8 in joint, 100 ft2
+    ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'none', 'insRc': 6, 'insM': 'cel', 'insA': 1000, 'insBc': 0}, {'insR': A(60, 0), 'insD': A(15.8, 0.05), 'insI': A(19.7, 0.05), 'insFl': A(19, 0)}),   # ENERGY STAR zone 4A uninsulated attic R60; PNNL cellulose 3.8/in, 20 % settling
+    ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '4ab', 'insE': 'none', 'insRc': 6, 'insM': 'fg', 'insA': 1000, 'insBc': 40}, {'insR': A(60, 0), 'insD': A(22.2, 0.05), 'insI': A(23.1, 0.05), 'insBags': A(25, 0)}),   # fiberglass 2.7/in, 4 % settling; 1000/40 bags
+    ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': '2', 'insE': 'some', 'insRc': 6, 'insM': 'rw', 'insA': 100, 'insBc': 0}, {'insR': A(38, 0), 'insD': A(29, 0), 'insI': A(30, 0), 'insFl': A(13, 0)}),   # zone 2 with 3-4 in: R38; rock wool 3.3/in -> 29 cm (PNNL R-38: 29-33 cm)
+    ('attic-insulation-calculator.html', {'insU': 'm', 'insZ': 'c', 'insE': 'none', 'insRc': 6, 'insM': 'cel', 'insA': 80, 'insBc': 10}, {'insR': A(34.1, 0.05), 'insD': A(23, 0), 'insI': A(28, 0), 'insBags': A(8, 0)}),   # custom RSI 6 = R 34.07
+    ('attic-insulation-calculator.html', {'insU': 'ft', 'insZ': '78', 'insE': 'some', 'insRc': 6, 'insM': 'cel', 'insA': 1500, 'insBc': 45}, {'insR': A(49, 0), 'insD': A(12.9, 0.05), 'insI': A(16.1, 0.05), 'insBags': A(34, 0), 'insFl': A(38, 0)}),   # zone 7-8 with 3-4 in: R49; floor R38
 ]
 
 
