@@ -11,7 +11,7 @@ Safety rules:
   * Only rolls back if the site changed since the last version that passed every check.
   * Every action is reported in an Arabic GitHub issue (GitHub e-mails the repository owner).
 """
-import json, os, subprocess, sys, time, urllib.request, urllib.error
+import json, os, subprocess, sys, time, urllib.request, urllib.error, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import report
@@ -168,6 +168,35 @@ def merged(*results):
     return out
 
 
+INDEXNOW_KEY = '455c3232c71da05335fbc0c11dc6b703'
+def notify_search_engines(prev, sha):
+    """After a verified publish: tell search engines what changed. Owner rule (15 Dec): everything gets sent,
+    automatically, without him asking. IndexNow reaches Bing (+Yahoo/DuckDuckGo/Copilot), Yandex, Naver, Seznam, Yep;
+    the WebSub ping makes Google re-read feed.xml. Never fails the gate and never opens an issue."""
+    try:
+        if not prev or prev == sha: return
+        subprocess.run(['git', 'fetch', '-q', 'origin', prev], capture_output=True)
+        names = subprocess.run(['git', 'diff', '--name-only', prev, sha, '--', '*.html'], capture_output=True, text=True).stdout.split()
+        skip = ('404.html', 'tiktok', 'guide/', '.github/')
+        urls = []
+        for n in names:
+            if not os.path.exists(n) or any(n.startswith(x) or n.endswith(x) for x in skip): continue
+            urls.append('https://calcrely.com/' + (n[:-10] if n.endswith('index.html') else n))
+        urls = sorted(set(urls))[:10000]
+        if urls:
+            body = json.dumps({'host': 'calcrely.com', 'key': INDEXNOW_KEY,
+                               'keyLocation': f'https://calcrely.com/{INDEXNOW_KEY}.txt', 'urlList': urls}).encode()
+            req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                         headers={'Content-Type': 'application/json; charset=utf-8'})
+            try: print('indexnow:', len(urls), 'urls ->', urllib.request.urlopen(req, timeout=30).status)
+            except urllib.error.HTTPError as e: print('indexnow: HTTP', e.code)
+        data = urllib.parse.urlencode({'hub.mode': 'publish', 'hub.url': 'https://calcrely.com/feed.xml'}).encode()
+        try: print('websub:', urllib.request.urlopen(urllib.request.Request('https://pubsubhubbub.appspot.com/', data=data), timeout=30).status)
+        except urllib.error.HTTPError as e: print('websub: HTTP', e.code)
+    except Exception as e:
+        print('notify skipped:', str(e)[:200])
+
+
 # ------------------------------------------------------------------ gate (after a push)
 def verify_live(sha):
     ok_build = request_pages_build(sha)
@@ -237,6 +266,7 @@ def gate():
         roll_and_report(live, sha, good)
         sys.exit(1)
     set_last_good(sha)
+    notify_search_engines(good, sha)
     close_kind('rollback', '✅ تم نشر نسخة جديدة سليمة بعد هذه المشكلة، وكل الفحوصات نجحت على الموقع المنشور. أغلقنا التقرير تلقائيًا.')
     close_kind('gate', '✅ تم نشر نسخة جديدة سليمة بعد هذا التنبيه، وكل الفحوصات نجحت. أغلقنا التنبيه تلقائيًا.')
     print('published and verified', sha[:7])
