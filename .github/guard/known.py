@@ -931,6 +931,14 @@ V += [
     ('morocco-income-tax-calculator.html', {'mirG': 3500, 'mirP': 'm', 'mirK': 0}, {'mirIr': A(0, 0.005), 'mirNet': A(3264.1, 0.01)}),
     ('morocco-income-tax-calculator.html', {'mirG': 40000, 'mirP': 'm', 'mirK': 7}, {'mirFp': A(2916.67, 0.01), 'mirIr': A(10703.56, 0.01)}),   # cap 35,000/yr, family cap 3,600
     ('morocco-income-tax-calculator.html', {'mirG': 120000, 'mirP': 'y', 'mirK': 0}, {'mirIr': A(7218.72, 0.01)}),   # yearly input
+    ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 10, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyG': A(288462, 0.5)}),   # Code on Social Security 2020 s.53 Expl.3: wages / 26 x 15 x years
+    ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 5, 'gtyM': 7, 'gtyT': 'reg'}, {'gtyYc': A(6, 0), 'gtyG': A(173077, 0.5)}),   # part over six months = full year
+    ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 5, 'gtyM': 6, 'gtyT': 'reg'}, {'gtyYc': A(5, 0), 'gtyG': A(144231, 0.5)}),
+    ('gratuity-calculator-india.html', {'gtyB': 30000, 'gtyX': 0, 'gtyY': 4, 'gtyM': 11, 'gtyT': 'reg'}, {'gtyG': A(0, 0)}),   # 5 years needed
+    ('gratuity-calculator-india.html', {'gtyB': 30000, 'gtyX': 0, 'gtyY': 4, 'gtyM': 11, 'gtyT': 'dth'}, {'gtyG': A(86538, 0.5)}),   # death/disablement: no minimum
+    ('gratuity-calculator-india.html', {'gtyB': 20000, 'gtyX': 0, 'gtyY': 1, 'gtyM': 7, 'gtyT': 'fte'}, {'gtyG': A(23077, 0.5)}),   # fixed-term after 1 year (FAQ 25.10.2026)
+    ('gratuity-calculator-india.html', {'gtyB': 30000, 'gtyX': 50000, 'gtyY': 10, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyW': A(40000, 0), 'gtyG': A(230769, 0.5)}),   # s.2(88) 50% add-back
+    ('gratuity-calculator-india.html', {'gtyB': 200000, 'gtyX': 0, 'gtyY': 30, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyG': A(2000000, 0)}),   # Rs 20 lakh ceiling
 ]
 
 

@@ -36,9 +36,10 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'gratuity-calculator-india.html': ['income-tax-calculator-india.html#itx', 'emi-calculator.html#emi', 'end-of-service-calculator.html#eos'],
     'morocco-income-tax-calculator.html': ['net-salary-calculator.html#np', 'jordan-income-tax-calculator.html#jot', 'egypt-income-tax-calculator.html#egt'],
     'jordan-income-tax-calculator.html': ['egypt-income-tax-calculator.html#egt', 'net-salary-calculator.html#np', 'income-tax-calculator-india.html#itx', 'morocco-income-tax-calculator.html#mir'],
-    'income-tax-calculator-india.html': ['gst-calculator.html#gst', 'emi-calculator.html#emi', 'sip-calculator.html#sip', 'net-salary-calculator.html#np'],
+    'income-tax-calculator-india.html': ['gst-calculator.html#gst', 'emi-calculator.html#emi', 'sip-calculator.html#sip', 'net-salary-calculator.html#np', 'gratuity-calculator-india.html#gty'],
     'emi-calculator.html': ['loan-calculator.html#loan', 'mortgage-payoff-calculator.html#mpo', 'car-loan-calculator.html#al', 'sip-calculator.html#sip'],
     'gst-calculator.html': ['vat-calculator.html#vat', 'sip-calculator.html#sip', 'percentage-calculator.html#pct', 'finance-calculators.html#if', 'income-tax-calculator-india.html#itx'],
     'crypto-calculators.html': ['sip-calculator.html#sip'],
@@ -232,7 +233,7 @@
     'travel-calculators.html': ['currency-converter.html#fx', 'tire-size-calculator.html#tire', 'mileage-reimbursement-calculator.html#mlg'],
     'converters.html': ['currency-converter.html#fx', 'land-area-calculator.html#land-coords', 'shoe-size-converter.html#shoe', 'cm-to-inches-converter.html#ucv', 'kg-to-lbs-converter.html#ucv', 'celsius-to-fahrenheit-converter.html#ucv', 'km-to-miles-converter.html#ucv', 'cooking-measurement-converter.html#ckc'],
     'accounting-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'profit-loss.html#margin', 'scientific-calculator.html#scientific'],
-    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted', 'salary-deduction-limit-calculator.html#sdl', 'debt-snowball-calculator.html#dsn', 'loan-comparison-calculator.html#lcm', 'sip-calculator.html#sip', 'gst-calculator.html#gst', 'emi-calculator.html#emi', 'income-tax-calculator-india.html#itx', 'jordan-income-tax-calculator.html#jot', 'morocco-income-tax-calculator.html#mir'],
+    'finance-calculators.html': ['car-loan-calculator.html#al', 'loan-calculator.html#loan', 'mortgage-calculator.html#hm', 'compound-interest-calculator.html#ci', 'accounting-calculator.html#accounting', 'currency-converter.html#fx', 'rent-vs-buy-calculator.html#rvb', 'debt-consolidation-calculator.html#dcs', 'interest-rate-calculator.html#irc', 'net-worth-calculator.html#nwt', 'emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'credit-utilization-calculator.html#cru', 'dividend-yield-calculator.html#dvy', 'debt-to-income-ratio-calculator.html#ted', 'salary-deduction-limit-calculator.html#sdl', 'debt-snowball-calculator.html#dsn', 'loan-comparison-calculator.html#lcm', 'sip-calculator.html#sip', 'gst-calculator.html#gst', 'emi-calculator.html#emi', 'income-tax-calculator-india.html#itx', 'jordan-income-tax-calculator.html#jot', 'morocco-income-tax-calculator.html#mir', 'gratuity-calculator-india.html#gty'],
     'article-compound-interest.html': ['compound-interest-calculator.html#ci'],
     'compound-interest-calculator.html': ['finance-calculators.html#sav', 'finance-calculators.html#r72', 'finance-calculators.html#si', 'finance-calculators.html#rt', 'article-compound-interest.html', '401k-calculator.html#fok', 'roth-ira-calculator.html#rth', 'cd-calculator.html#cdc', 'cagr-calculator.html#cgr', 'apy-calculator.html#apy', 'sip-calculator.html#sip'],
     'article-loan-emi-guide.html': ['loan-calculator.html#loan'],
@@ -257,7 +258,7 @@
     'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav', 'inheritance-calculator.html#inh'],
     'zakat-al-fitr-calculator.html': ['ramadan-countdown.html#ramadan', 'zakat-calculator.html#zakat', 'hijri-date-converter.html#toHijri', 'ramadan-countdown.html#ramadan-dates', 'inheritance-calculator.html#inh'],
     'ramadan-countdown.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'zakat-al-fitr-calculator.html#fidya', 'hijri-date-converter.html#toHijri', 'zakat-calculator.html#zakat'],
-    'end-of-service-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'days-between-dates-calculator.html#diff'],
+    'end-of-service-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'days-between-dates-calculator.html#diff', 'gratuity-calculator-india.html#gty'],
     'hijri-date-converter.html': ['ramadan-countdown.html#ramadan', 'date-calculators.html#age', 'days-between-dates-calculator.html#diff', 'zakat-calculator.html#zakat'],
     'weighted-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'education-calculators.html#gp', 'education-calculators.html#gr', 'percentage-calculator.html#pct', 'grade-average-calculator.html#gav'],
     'calorie-calculator.html': ['bmi-calculator.html#bmi', 'macro-calculator.html#ms', 'health-calculators.html#cb', 'article-calorie-guide.html', 'calorie-deficit-calculator.html#cdf'],

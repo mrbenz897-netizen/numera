@@ -7881,3 +7881,28 @@ function mirCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 58 (16 Dec 2026): India gratuity calculator — Code on Social Security 2020 s.53 (in force 21 Nov 2025): 15 days' wages per completed year or part over six months, monthly rate ÷ 26 × 15; 5 years' continuous service (not needed on death/disablement or end of fixed term); s.2(88) wages = basic + DA + retaining allowance, excluded allowances above one-half of all remuneration added back; Ministry of Labour FAQs (25.10.2026): fixed-term employees after one year, ceiling ₹20 lakh ===== */
+function gtyCalc(){
+  if(!$('gtyB')) return;
+  const ids = ['gtyW', 'gtyYc', 'gtyG', 'gtySt'], msg = $('gtyMsg');
+  const B = b4In('gtyB'), X = b4In('gtyX'), Y = b4In('gtyY'), M = b4In('gtyM'), T = $('gtyT').value;
+  if(!(B >= 0) || !(X >= 0) || !(Y >= 0) || !(M >= 0) || M > 11 || Y > 60 || B > 1e9 || X > 1e9) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const W = B + Math.max(0, X - 0.5 * (B + X));
+  const svc = Math.floor(Y) + Math.floor(M) / 12;
+  const yc = Math.floor(Y) + (Math.floor(M) > 6 ? 1 : 0);
+  const ok = T === 'dth' ? svc > 0 : (T === 'fte' ? svc >= 1 : svc >= 5);
+  const raw = W / 26 * 15 * yc, g = ok ? Math.min(raw, 2e6) : 0;
+  const lc = pageLangCode(), loc = lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc());
+  const f0 = x => new Intl.NumberFormat(loc, {maximumFractionDigits: 0}).format(Math.round(x));
+  setT('gtyW', f0(W)); setT('gtyYc', new Intl.NumberFormat(loc).format(yc)); setT('gtyG', f0(g));
+  const s = $('gtySt');
+  setT('gtySt', (!ok ? (T === 'fte' ? s.dataset.n1 : s.dataset.n5) : (raw > 2e6 ? s.dataset.cap : s.dataset.ok)) || '');
+}
+[['gty', gtyCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
