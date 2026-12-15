@@ -925,6 +925,12 @@ V += [
     ('jordan-income-tax-calculator.html', {'jotG': 40000, 'jotP': 'y', 'jotD': 'y', 'jotE': 9999}, {'jotT': A(17000, 0.5), 'jotTot': A(1900, 0.5)}),   # bills capped 5,000, total cap 23,000
     ('jordan-income-tax-calculator.html', {'jotG': 300000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(70250, 0.5), 'jotNC': A(910, 0.5), 'jotTot': A(71160, 0.5)}),   # national contribution 1% > 200,000
     ('jordan-income-tax-calculator.html', {'jotG': 1500000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(394800, 0.5), 'jotNC': A(12910, 0.5)}),   # 30% above 1,000,000
+    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 0}, {'mirSni': A(7005.2, 0.01), 'mirIr': A(601.56, 0.01), 'mirNet': A(8903.64, 0.01)}),   # LF 2025 barème, art. 59 CGI 25% (cap 35,000), CNSS 4.48% cap 6,000, AMO 2.26%
+    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 2}, {'mirIr': A(501.56, 0.01)}),   # LF 2026 family reduction 600/yr
+    ('morocco-income-tax-calculator.html', {'mirG': 6000, 'mirP': 'm', 'mirK': 0}, {'mirFp': A(2100, 0.01), 'mirIr': A(16.23, 0.01)}),   # 35% professional expenses (gross <= 78,000/yr)
+    ('morocco-income-tax-calculator.html', {'mirG': 3500, 'mirP': 'm', 'mirK': 0}, {'mirIr': A(0, 0.005), 'mirNet': A(3264.1, 0.01)}),
+    ('morocco-income-tax-calculator.html', {'mirG': 40000, 'mirP': 'm', 'mirK': 7}, {'mirFp': A(2916.67, 0.01), 'mirIr': A(10703.56, 0.01)}),   # cap 35,000/yr, family cap 3,600
+    ('morocco-income-tax-calculator.html', {'mirG': 120000, 'mirP': 'y', 'mirK': 0}, {'mirIr': A(7218.72, 0.01)}),   # yearly input
 ]
 
 

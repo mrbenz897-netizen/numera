@@ -7855,3 +7855,29 @@ function jotCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 57 (16 Dec 2026): Morocco income tax (IR) on salaries — LF 2025 barème (0 % to 40,000; 10/20/30/34 %; 37 % above 180,000; Note synthétique LF 2025, finances.gov.ma), family reduction 600 MAD per person up to 3,600 (LF 2026, Note circulaire 737), professional expenses 35 % if gross ≤ 78,000 else 25 % capped at 35,000 (LF 2023, art. 59 CGI), CNSS employee 4.48 % capped at 6,000 MAD/month and AMO 2.26 % (CLEISS, rates at 1 Jan 2024) ===== */
+function mirBareme(n){ const b = [[40000, 0, 0], [60000, 0.10, 4000], [80000, 0.20, 10000], [100000, 0.30, 18000], [180000, 0.34, 22000], [Infinity, 0.37, 27400]]; for(const [up, r, d] of b){ if(n <= up) return Math.max(0, n * r - d); } return 0; }
+function mirCalc(){
+  if(!$('mirG')) return;
+  const ids = ['mirCn', 'mirAm', 'mirFp', 'mirSni', 'mirIr', 'mirNet', 'mirEr'], msg = $('mirMsg');
+  const g = b4In('mirG'), n = Math.round(b4In('mirK')), per = $('mirP').value === 'y' ? 1 : 12;
+  if(!(g >= 0) || !(n >= 0) || n > 20 || g > 1e9) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const G = g * per, mo = G / 12;
+  const cn = Math.min(mo, 6000) * 0.0448 * 12, am = G * 0.0226;
+  const fp = G <= 78000 ? G * 0.35 : Math.min(G * 0.25, 35000);
+  const sni = Math.max(0, G - fp - cn - am);
+  const ir = Math.max(0, mirBareme(sni) - Math.min(600 * n, 3600));
+  const lc = pageLangCode(), loc = lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' ? 'en-US' : nwLoc());
+  const d = per === 12 ? 12 : 1;
+  const f2 = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / d);
+  setT('mirCn', f2(cn)); setT('mirAm', f2(am)); setT('mirFp', f2(fp)); setT('mirSni', f2(sni)); setT('mirIr', f2(ir)); setT('mirNet', f2(G - cn - am - ir));
+  setT('mirEr', G > 0 ? new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 2}).format(ir / G) : '—');
+}
+[['mir', mirCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
