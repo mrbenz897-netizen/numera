@@ -7829,3 +7829,29 @@ function itxCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 56 (16 Dec 2026): Jordan income tax calculator — Income Tax Law No. 34 of 2014 as amended by Law No. 38 of 2018 (ISTD English text): art. 9 personal exemption 9,000 + dependants 9,000 + documented expenses (1,000 taxpayer, 1,000 spouse, 1,000 per child up to 3,000), total cap 23,000; art. 11(A) 5/10/15/20 % per 5,000, 25 % to 1,000,000, 30 % above; art. 11(E) amounts reduced to the nearest dinar; art. 11(F)(1)(f) national contribution 1 % of taxable income above 200,000 ===== */
+function jotSlab(ti){ const sl = [[5000, 0.05], [10000, 0.10], [15000, 0.15], [20000, 0.20], [1e6, 0.25], [Infinity, 0.30]]; let t = 0, lo = 0; for(const [up, r] of sl){ if(ti > lo) t += (Math.min(ti, up) - lo) * r; lo = up; } return t; }
+function jotCalc(){
+  if(!$('jotG')) return;
+  const ids = ['jotT', 'jotX', 'jotNC', 'jotTot', 'jotM', 'jotNet', 'jotEr'], msg = $('jotMsg');
+  const g = b4In('jotG'), E = b4In('jotE'), per = $('jotP').value === 'm' ? 12 : 1, dep = $('jotD').value === 'y';
+  if(!(g >= 0) || !(E >= 0) || g > 1e9) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const G = g * per, eMax = dep ? 5000 : 1000;
+  const ex = Math.min(23000, 9000 + (dep ? 9000 : 0) + Math.min(E, eMax));
+  const T = Math.floor(Math.max(0, G - ex));
+  const X = Math.floor(jotSlab(T)), NC = Math.floor(Math.max(0, T - 200000) * 0.01), tot = X + NC;
+  const lc = pageLangCode(), loc = lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' ? 'en-US' : nwLoc());
+  const f0 = x => new Intl.NumberFormat(loc, {maximumFractionDigits: 0}).format(x);
+  const f2 = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x);
+  setT('jotT', f0(T)); setT('jotX', f0(X)); setT('jotNC', f0(NC)); setT('jotTot', f0(tot));
+  setT('jotM', f2(tot / 12)); setT('jotNet', f0(G - tot));
+  setT('jotEr', G > 0 ? new Intl.NumberFormat(loc, {style: 'percent', maximumFractionDigits: 2}).format(tot / G) : '—');
+}
+[['jot', jotCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});

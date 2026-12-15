@@ -918,6 +918,13 @@ V += [
     ('income-tax-calculator-india.html', {'itxG': 800000, 'itxS': 'oth', 'itxD': 0, 'itxA': '80', 'itxR': 'res'}, {'itxNX': A(0, 0.5), 'itxOX': A(62400, 1)}),   # super senior 5L exemption old regime
     ('income-tax-calculator-india.html', {'itxG': 6000000, 'itxS': 'oth', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(1578720, 1), 'itxOX': A(1844700, 1)}),   # 10% surcharge
     ('income-tax-calculator-india.html', {'itxG': 5100000, 'itxS': 'oth', 'itxD': 0, 'itxA': 'u60', 'itxR': 'res'}, {'itxNX': A(1227200, 1), 'itxOX': A(1469000, 1)}),   # surcharge marginal relief
+    ('jordan-income-tax-calculator.html', {'jotG': 12000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotT': A(3000, 0.5), 'jotTot': A(150, 0.5)}),   # Jordan ITL 34/2014 as amended 38/2018 art. 9 + 11(A)
+    ('jordan-income-tax-calculator.html', {'jotG': 1000, 'jotP': 'm', 'jotD': 'n', 'jotE': 0}, {'jotTot': A(150, 0.5), 'jotM': A(12.5, 0.01)}),   # monthly input
+    ('jordan-income-tax-calculator.html', {'jotG': 30000, 'jotP': 'y', 'jotD': 'y', 'jotE': 0}, {'jotT': A(12000, 0.5), 'jotTot': A(1050, 0.5)}),   # family exemption 18,000
+    ('jordan-income-tax-calculator.html', {'jotG': 17000, 'jotP': 'y', 'jotD': 'y', 'jotE': 0}, {'jotTot': A(0, 0.5)}),
+    ('jordan-income-tax-calculator.html', {'jotG': 40000, 'jotP': 'y', 'jotD': 'y', 'jotE': 9999}, {'jotT': A(17000, 0.5), 'jotTot': A(1900, 0.5)}),   # bills capped 5,000, total cap 23,000
+    ('jordan-income-tax-calculator.html', {'jotG': 300000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(70250, 0.5), 'jotNC': A(910, 0.5), 'jotTot': A(71160, 0.5)}),   # national contribution 1% > 200,000
+    ('jordan-income-tax-calculator.html', {'jotG': 1500000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(394800, 0.5), 'jotNC': A(12910, 0.5)}),   # 30% above 1,000,000
 ]
 
 
