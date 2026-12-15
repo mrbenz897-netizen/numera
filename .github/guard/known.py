@@ -905,6 +905,12 @@ V += [
     ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': '3', 'gstT': 'intra'}, {'gstG': A(30, 0.005), 'gstCg': A(15, 0.005)}),   # Schedule IV 1.5% + 1.5%
     ('gst-calculator.html', {'gstA': 1050, 'gstM': 'rem', 'gstR': '5', 'gstT': 'intra'}, {'gstN': A(1000, 0.005), 'gstSg': A(25, 0.005)}),   # 2.5% + 2.5%
     ('gst-calculator.html', {'gstA': 1000, 'gstM': 'add', 'gstR': 'c', 'gstC': 12, 'gstT': 'intra'}, {'gstG': A(120, 0.005), 'gstTot': A(1120, 0.005)}),   # custom rate
+    ('emi-calculator.html', {'emiP': 2500000, 'emiR': 8.5, 'emiY': 20, 'emiMo': 0, 'emiX': 0, 'emiF': 'y', 'emiS': 12, 'emiO': 't'}, {'emiE': A(21696, 0.5), 'emiI': A(2706939, 1), 'emiT': A(5206939, 1)}),   # EMI = P r (1+r)^n / ((1+r)^n - 1)
+    ('emi-calculator.html', {'emiP': 1000000, 'emiR': 10, 'emiY': 10, 'emiMo': 0, 'emiX': 0, 'emiF': 'y', 'emiS': 12, 'emiO': 't'}, {'emiE': A(13215, 0.5), 'emiI': A(585809, 1)}),
+    ('emi-calculator.html', {'emiP': 2500000, 'emiR': 8.5, 'emiY': 20, 'emiMo': 0, 'emiX': 100000, 'emiF': 'y', 'emiS': 12, 'emiO': 't'}, {'emiIP': A(1356661, 1), 'emiSv': A(1350279, 1), 'emiN': A(11, 0.001)}),   # yearly part payment, reduce tenure -> 132 months
+    ('emi-calculator.html', {'emiP': 2500000, 'emiR': 8.5, 'emiY': 20, 'emiMo': 0, 'emiX': 100000, 'emiF': 'y', 'emiS': 12, 'emiO': 'e'}, {'emiE2': A(20810, 0.5)}),   # reduce EMI after first part payment
+    ('emi-calculator.html', {'emiP': 120000, 'emiR': 0, 'emiY': 1, 'emiMo': 0, 'emiX': 0, 'emiF': 'y', 'emiS': 12, 'emiO': 't'}, {'emiE': A(10000, 0.5), 'emiI': A(0, 0.5)}),   # zero rate
+    ('emi-calculator.html', {'emiP': 500000, 'emiR': 12, 'emiY': 5, 'emiMo': 0, 'emiX': 5000, 'emiF': 'm', 'emiS': 1, 'emiO': 't'}, {'emiIP': A(101548, 1)}),   # monthly part payment
 ]
 
 

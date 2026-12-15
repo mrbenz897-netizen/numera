@@ -7746,3 +7746,45 @@ function gstCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 54 (15 Dec 2026): EMI calculator with prepayment and yearly repayment schedule (equated monthly instalment, reducing balance: EMI = P·r·(1+r)^n / ((1+r)^n − 1), r = annual rate ÷ 12 ÷ 100; part-payments one-time / monthly / yearly reduce the tenure or the EMI; RBI KFS circular 15 Apr 2024 defines EMI; RBI Pre-payment Charges Directions 2025: no charge on floating-rate non-business loans to individuals sanctioned from 1 Jan 2026) ===== */
+function emiCalc(){
+  if(!$('emiP')) return;
+  const ids = ['emiE', 'emiI', 'emiT', 'emiIP', 'emiSv', 'emiN', 'emiE2'], msg = $('emiMsg'), body = $('emiSchB');
+  const P = b4In('emiP'), R = b4In('emiR'), Y = b4In('emiY'), Mo = b4In('emiMo'), X = b4In('emiX'), S = b4In('emiS');
+  const F = $('emiF').value, O = $('emiO').value, n = Math.round(Y * 12 + Mo);
+  if(!(P > 0) || !(R >= 0 && R <= 50) || !(Y >= 0 && Y <= 40 && Mo >= 0 && Mo <= 11) || !(n >= 1) || !(X >= 0) || !(S >= 1 && S <= 480 && Number.isInteger(S))){
+    if(body) body.innerHTML = '';
+    return b4Fail(ids, msg, 'x');
+  }
+  b4Ok(msg);
+  const r = R / 1200, emiOf = (b, k) => r === 0 ? b / k : b * r * Math.pow(1 + r, k) / (Math.pow(1 + r, k) - 1);
+  const E = emiOf(P, n), I0 = E * n - P;
+  let bal = P, e = E, I = 0, m = 0, e1 = null, yP = 0, yI = 0, yX = 0;
+  const rows = [];
+  while(bal > 1e-6 && m < n){
+    m++;
+    const i = bal * r; let p = e - i; if(p > bal) p = bal;
+    bal -= p; I += i; yP += p; yI += i;
+    if(X > 0 && bal > 1e-6 && ((F === 'o' && m === S) || (F === 'm' && m >= S) || (F === 'y' && m >= S && (m - S) % 12 === 0))){
+      const pp = Math.min(X, bal); bal -= pp; yX += pp;
+      if(O === 'e' && bal > 1e-6 && n - m > 0){ e = emiOf(bal, n - m); if(e1 === null) e1 = e; }
+    }
+    if(m % 12 === 0 || bal <= 1e-6 || m === n){ rows.push([Math.ceil(m / 12), yP, yI, yX, Math.max(bal, 0)]); yP = yI = yX = 0; }
+  }
+  const lc = pageLangCode(), loc = lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc());
+  const f0 = x => new Intl.NumberFormat(loc, {maximumFractionDigits: 0}).format(Math.round(x));
+  const out = $('emiN'), pr = new Intl.PluralRules(lc === 'ar' ? 'ar' : lc);
+  const word = (spec, k) => { const m = {}; (spec || '').split('|').forEach(x => { const j = x.indexOf(':'); if(j > 0) m[x.slice(0, j)] = x.slice(j + 1); else m.other = x; }); return m[pr.select(k)] || m.other || ''; };
+  const dur = k => { const a = Math.floor(k / 12), b = k % 12; return (a ? a + ' ' + word(out.dataset.y, a) : '') + (a && b ? ' ' : '') + (b ? b + ' ' + word(out.dataset.m, b) : '') || '0 ' + word(out.dataset.m, 0); };
+  setT('emiE', f0(E)); setT('emiI', f0(I0)); setT('emiT', f0(P + I0));
+  setT('emiIP', f0(I)); setT('emiSv', f0(Math.max(I0 - I, 0))); setT('emiN', dur(m));
+  setT('emiE2', f0(e1 === null ? E : e1));
+  if(body) body.innerHTML = rows.map(w => '<tr><td>' + w[0] + '</td>' + w.slice(1).map(v => '<td dir="ltr">' + f0(v) + '</td>').join('') + '</tr>').join('');
+}
+[['emi', emiCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
