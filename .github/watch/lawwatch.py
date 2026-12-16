@@ -53,6 +53,8 @@ def main():
                 if t2:
                     m2 = [m for m in f['must'] if m.lower() not in t2.lower()]
                     if len(m2) < len(miss): miss, t, via = m2, t2, via2
+            if miss and len(miss) == len(f['must']) and len(t) < 3000:   # shell/blocked page, not a real change
+                rep['unreachable'].append({'url': u, 'pages': pages, 'shell': True}); continue
             if miss: rep['facts'].append({'url': u, 'pages': f.get('pages', pages), 'missing': miss, 'why': f.get('why', ''), 'archive': via})
         H = lambda x: hashlib.sha256(norm(x).encode()).hexdigest()[:16]
         h = H(t); e = BASE.get(u) or {}; e = e if isinstance(e, dict) else {'h': e}; old = e.get('h')
