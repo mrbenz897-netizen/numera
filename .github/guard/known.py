@@ -950,6 +950,17 @@ V += [
     ('rd-calculator.html', {'rdcP': 5000, 'rdcR': 6.7, 'rdcY': 5, 'rdcM': 0, 'rdcC': 'q'}, {'rdcA': A(356836, 0.5), 'rdcI': A(56836, 0.5)}),
     ('rd-calculator.html', {'rdcP': 10000, 'rdcR': 7, 'rdcY': 1, 'rdcM': 0, 'rdcC': 'm'}, {'rdcA': A(124649, 0.5)}),
     ('rd-calculator.html', {'rdcP': 10000, 'rdcR': 7, 'rdcY': 1, 'rdcM': 0, 'rdcC': 'y'}, {'rdcA': A(124550, 0.5)}),
+    ('ppf-calculator.html', {'ppfA': 150000, 'ppfF': 'y', 'ppfR': 7.1, 'ppfN': 15}, {'ppfM': A(4068209, 0.5), 'ppfD': A(2250000, 0)}),   # PPF Scheme 2019 para 7: monthly interest on lowest balance after the 5th, credited yearly
+    ('ppf-calculator.html', {'ppfA': 12500, 'ppfF': 'm', 'ppfR': 7.1, 'ppfN': 15}, {'ppfM': A(3944599, 0.5)}),
+    ('ppf-calculator.html', {'ppfA': 1000, 'ppfF': 'm', 'ppfR': 7.1, 'ppfN': 15}, {'ppfM': A(315568, 0.5), 'ppfI': A(135568, 0.5)}),
+    ('ppf-calculator.html', {'ppfA': 150000, 'ppfF': 'y', 'ppfR': 7.1, 'ppfN': 20}, {'ppfM': A(6658288, 0.5)}),   # one 5-year extension with deposits
+    ('sukanya-samriddhi-yojana-calculator.html', {'ssyA': 150000, 'ssyF': 'y', 'ssyR': 8.2, 'ssyG': 5}, {'ssyM': A(7182127, 0.5), 'ssyD': A(2250000, 0), 'ssyAge': A(26, 0)}),   # SSA Scheme 2019: 15 years of deposits, maturity at 21 years, yearly interest rounded to the rupee
+    ('sukanya-samriddhi-yojana-calculator.html', {'ssyA': 1000, 'ssyF': 'm', 'ssyR': 8.2, 'ssyG': 0}, {'ssyM': A(554613, 0.5)}),
+    ('sukanya-samriddhi-yojana-calculator.html', {'ssyA': 250, 'ssyF': 'y', 'ssyR': 8.2, 'ssyG': 0}, {'ssyM': A(11974, 0.5)}),
+    ('hra-calculator.html', {'hraB': 60000, 'hraD': 0, 'hraH': 30000, 'hraR': 40000, 'hraC': 'blr', 'hraN': 12}, {'hraE': A(360000, 0), 'hraT': A(0, 0), 'hraXb': A(408000, 0)}),   # Income-tax Rules 2026 r.279: Bengaluru 50% from 1 April 2026
+    ('hra-calculator.html', {'hraB': 60000, 'hraD': 0, 'hraH': 30000, 'hraR': 40000, 'hraC': 'oth', 'hraN': 12}, {'hraE': A(288000, 0), 'hraT': A(72000, 0)}),   # 40% elsewhere
+    ('hra-calculator.html', {'hraB': 50000, 'hraD': 0, 'hraH': 20000, 'hraR': 4000, 'hraC': 'del', 'hraN': 12}, {'hraE': A(0, 0), 'hraT': A(240000, 0)}),   # rent below 10% of salary: nothing exempt
+    ('hra-calculator.html', {'hraB': 40000, 'hraD': 5000, 'hraH': 16000, 'hraR': 20000, 'hraC': 'mum', 'hraN': 7}, {'hraE': A(108500, 0), 'hraEm': A(15500, 0)}),   # DA counts as salary; 7 months of rent
 ]
 
 

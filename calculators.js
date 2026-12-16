@@ -7948,3 +7948,61 @@ function rdcCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
+
+/* ===== Batch 60 (16 Dec 2026): PPF and Sukanya Samriddhi (SSY) calculators — PPF Scheme 2019 (G.S.R. 915(E)) para 3, 7, 11: ₹500–₹1.5 lakh a year, interest each month on the lowest balance after the 5th, credited at year end, 15-year term; SSA Scheme 2019: girl under 10, ₹250–₹1.5 lakh a year, deposits for 15 years, maturity at 21 years, yearly interest rounded to the rupee; rates from India Post (PPF 7.1%, SSA 8.2%) ===== */
+function ssvSim(P, freq, r, depYears, totYears, roundYr){
+  let bal = 0, dep = 0;
+  for(let y = 1; y <= totYears; y++){
+    let acc = 0;
+    for(let m = 1; m <= 12; m++){
+      if(y <= depYears && (freq === 'm' || m === 1)){ bal += P; dep += P; }
+      acc += bal * r / 12;
+    }
+    bal += roundYr ? Math.round(acc) : acc;
+  }
+  return [bal, dep];
+}
+function ppfCalc(){
+  if(!$('ppfA')) return;
+  const ids = ['ppfM', 'ppfD', 'ppfI'], msg = $('ppfMsg');
+  const P = b4In('ppfA'), F = $('ppfF').value, r = b4In('ppfR') / 100, N = b4In('ppfN');
+  const yr = F === 'm' ? P * 12 : P;
+  if(!(P > 0) || !(r >= 0) || r > 0.5 || !(N >= 15) || N > 50 || (N - 15) % 5 !== 0) return b4Fail(ids, msg, 'x');
+  if(yr < 500 || yr > 150000) return b4Fail(ids, msg, 'lim');
+  b4Ok(msg);
+  const [M, D] = ssvSim(P, F, r, N, N, false);
+  setT('ppfM', dpF(Math.round(M))); setT('ppfD', dpF(D)); setT('ppfI', dpF(Math.round(M - D)));
+}
+function ssyCalc(){
+  if(!$('ssyA')) return;
+  const ids = ['ssyM', 'ssyD', 'ssyI', 'ssyAge'], msg = $('ssyMsg');
+  const P = b4In('ssyA'), F = $('ssyF').value, r = b4In('ssyR') / 100, G = b4In('ssyG');
+  const yr = F === 'm' ? P * 12 : P;
+  if(!(P > 0) || !(r >= 0) || r > 0.5 || !(G >= 0) || G > 9 || G !== Math.floor(G)) return b4Fail(ids, msg, 'x');
+  if(yr < 250 || yr > 150000) return b4Fail(ids, msg, 'lim');
+  b4Ok(msg);
+  const [M, D] = ssvSim(P, F, r, 15, 21, true);
+  setT('ssyM', dpF(Math.round(M))); setT('ssyD', dpF(D)); setT('ssyI', dpF(Math.round(M - D))); setT('ssyAge', dpF(G + 21));
+}
+[['ppf', ppfCalc], ['ssy', ssyCalc]].forEach(([p, fn]) => {
+  const re = new RegExp('^' + p + '[A-Z0-9]');
+  document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
+  document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
+});
+
+/* ===== Batch 61 (16 Dec 2026): HRA exemption calculator (India) — Income-tax Rules 2026 rule 279 (G.S.R. 198(E), in force 1 April 2026): least of HRA received, rent paid minus one-tenth of salary, and 50% of salary in Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad and Bengaluru (40% elsewhere); salary = basic + DA forming part of salary; old regime only (Income Tax Department FAQ) ===== */
+const HRA50 = ['mum', 'del', 'kol', 'che', 'hyd', 'pun', 'amd', 'blr'];
+function hraCalc(){
+  if(!$('hraB')) return;
+  const ids = ['hraXa', 'hraXb', 'hraXc', 'hraE', 'hraT', 'hraEm'], msg = $('hraMsg');
+  const B = b4In('hraB'), Dv = b4In('hraD'), H = b4In('hraH'), R = b4In('hraR'), N = b4In('hraN'), C = $('hraC').value;
+  if(!(B >= 0) || !(Dv >= 0) || !(H >= 0) || !(R >= 0) || !(B + Dv > 0) || !(N >= 1) || N > 12 || N !== Math.floor(N)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const S = B + Dv, pc = HRA50.includes(C) ? 0.5 : 0.4;
+  const a = H * N, b = Math.max(0, R - S / 10) * N, c = pc * S * N, E = Math.min(a, b, c);
+  setT('hraXa', dpF(Math.round(a))); setT('hraXb', dpF(Math.round(b))); setT('hraXc', dpF(Math.round(c)));
+  setT('hraE', dpF(Math.round(E))); setT('hraT', dpF(Math.round(a - E))); setT('hraEm', dpF(Math.round(E / N)));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^hra[A-Z]/.test(e.target.id || '')) hraCalc(); }));
+document.addEventListener('numera:languagechange', hraCalc); document.addEventListener('DOMContentLoaded', hraCalc);
