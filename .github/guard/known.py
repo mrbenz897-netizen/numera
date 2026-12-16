@@ -1006,6 +1006,11 @@ V += [
     ('lakh-to-crore-converter.html', {'lkcN': 12.5, 'lkcU': 'lakh'}, {'lkcC': A(0.125, 0), 'lkcM': A(1.25, 0), 'lkcI': A(1250000, 0)}),   # 12.5 lakh
     ('lakh-to-crore-converter.html', {'lkcN': 5, 'lkcU': 'mn'}, {'lkcL': A(50, 0), 'lkcC': A(0.5, 0)}),   # 5 million = 50 lakh
     ('lakh-to-crore-converter.html', {'lkcN': 1, 'lkcU': 'arab'}, {'lkcC': A(100, 0), 'lkcB': A(1, 0)}),   # 1 arab = 100 crore = 1 billion
+    ('cgpa-to-percentage-calculator.html', {'cgpC': 8.6, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 4}, {'cgpP': A(81.7, 0), 'cgpR': A(7.89, 0), 'cgpD': A(1.7, 0)}),   # default: CBSE 9.5 x CGPA (Circular 24/2010); KMK Bavarian formula
+    ('cgpa-to-percentage-calculator.html', {'cgpC': 9, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 90, 'cgpN': 4}, {'cgpP': A(85.5, 0), 'cgpR': A(9.47, 0), 'cgpD': A(1.5, 0)}),   # CGPA 9
+    ('cgpa-to-percentage-calculator.html', {'cgpC': 7.2, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 4}, {'cgpP': A(68.4, 0), 'cgpD': A(2.4, 0)}),   # CGPA 7.2
+    ('cgpa-to-percentage-calculator.html', {'cgpC': 8, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 4, 'cgpG1': '10', 'cgpG2': '9', 'cgpG3': '9', 'cgpG4': '8', 'cgpG5': '10'}, {'cgpA': A(9.2, 0), 'cgpAP': A(87.4, 0)}),   # grades A1 A2 A2 B1 A1
+    ('cgpa-to-percentage-calculator.html', {'cgpC': 3.2, 'cgpS': 4, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 1}, {'cgpD': A(1.8, 0)}),   # 4-point scale, pass 1: German grade only
 ]
 
 

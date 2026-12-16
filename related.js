@@ -36,6 +36,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'cgpa-to-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'grade-average-calculator.html#gav', 'percentage-calculator.html#pct'],
     'lakh-to-crore-converter.html': ['big-number-calculator.html#bn', 'number-base-converter.html#nb', 'sip-calculator.html#sip'],
     'swp-calculator.html': ['sip-calculator.html#sip', 'annuity-payout-calculator.html#anp', 'scss-calculator.html#scs'],
     'progress-payment-calculator.html': ['vat-calculator.html#vat', 'brick-calculator.html#bricks', 'plaster-tile-calculator.html#plaster'],
@@ -86,7 +87,7 @@
     'thirteenth-salary-calculator.html': ['overtime-calculator.html#overtime', 'salary-increase-calculator.html#sri', 'net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'vacation-pay-calculator.html#vpy', 'brazil-vacation-pay-calculator.html#frs', 'brazil-termination-pay-calculator.html#rsc'],
     'dni-letter-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'discount-calculator.html#dc', 'everyday-calculators.html#tax', 'spain-severance-pay-calculator.html#isv'],
     'density-calculator.html': ['molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'kg-to-lbs-converter.html#ucv', 'liters-to-gallons-converter.html#ucv'],
-    'grade-average-calculator.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'education-calculators.html#gp'],
+    'grade-average-calculator.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'education-calculators.html#gp', 'cgpa-to-percentage-calculator.html#cgp'],
     'dividend-yield-calculator.html': ['stock-average-calculator.html#stk', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'bond-yield-calculator.html#bdy'],
     'wallpaper-calculator.html': ['construction-calculators.html#paint', 'construction-calculators.html#tiles', 'square-footage-calculator.html#sqf', 'construction-calculators.html#area'],
     'paver-calculator.html': ['gravel-calculator.html#grv', 'square-footage-calculator.html#sqf', 'cubic-yard-calculator.html#cyd', 'construction-calculators.html#area'],
@@ -267,8 +268,8 @@
     'labor-calculators.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'overtime-calculator.html#overtime', 'end-of-service-calculator.html#eos', 'salary-increase-calculator.html#sri', 'thirteenth-salary-calculator.html#dct', 'vacation-pay-calculator.html#vpy', 'brazil-vacation-pay-calculator.html#frs', 'brazil-termination-pay-calculator.html#rsc', 'france-severance-pay-calculator.html#ilc', 'spain-severance-pay-calculator.html#isv', 'russia-sick-pay-calculator.html#skp', 'germany-maternity-leave-calculator.html#msc', 'germany-holiday-entitlement-calculator.html#ula', 'spain-unemployment-benefit-calculator.html#upr'],
     'everyday-calculators.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'bmi-calculator.html#bmi', 'percentage-calculator.html#pct', 'dni-letter-calculator.html#dni', 'gst-calculator.html#gst'],
     'discount-calculator.html': ['percentage-calculator.html#pct', 'vat-calculator.html#vat', 'everyday-calculators.html#tax', 'profit-loss.html#margin', 'article-percentage-discount-guide.html'],
-    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav', 'density-calculator.html#dns'],
-    'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html', 'grade-average-calculator.html#gav'],
+    'education-calculators.html': ['gpa-calculator.html#uni-gpa', 'weighted-percentage-calculator.html#weighted', 'molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'grade-average-calculator.html#gav', 'density-calculator.html#dns', 'cgpa-to-percentage-calculator.html#cgp'],
+    'gpa-calculator.html': ['education-calculators.html#gp', 'education-calculators.html#gr', 'weighted-percentage-calculator.html#weighted', 'percentage-calculator.html#pct', 'article-gpa-guide.html', 'grade-average-calculator.html#gav', 'cgpa-to-percentage-calculator.html#cgp'],
     'article-gpa-guide.html': ['gpa-calculator.html#uni-gpa'],
     'vat-calculator.html': ['accounting-calculator.html#accounting', 'everyday-calculators.html#tax', 'discount-calculator.html#dc', 'profit-loss.html#margin', 'gst-calculator.html#gst', 'progress-payment-calculator.html#prg'],
     'zakat-calculator.html': ['zakat-al-fitr-calculator.html#zakat-fitr', 'gold-calculator.html#value', 'hijri-date-converter.html#toHijri', 'finance-calculators.html#sav', 'inheritance-calculator.html#inh'],
@@ -283,7 +284,7 @@
     'macro-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bmr', 'bmi-calculator.html#bmi', 'health-calculators.html#hw', 'article-calorie-guide.html', 'protein-calculator.html#prt', 'carb-calculator.html#crb'],
     'due-date-calculator.html': ['ovulation-calculator.html#ov', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'hijri-date-converter.html#toHijri', 'article-health-metrics.html', 'pregnancy-weight-gain-calculator.html#gwt', 'pregnancy-week-calculator.html#pwk', 'conception-date-calculator.html#cnc'],
     'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html', 'kg-to-lbs-converter.html#ucv', 'cm-to-feet-converter.html#ucv', 'waist-to-hip-ratio-calculator.html#whr', 'waist-to-height-ratio-calculator.html#wht'],
-    'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific'],
+    'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific', 'cgpa-to-percentage-calculator.html#cgp'],
     'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html', 'dog-age-calculator.html#dga', 'height-calculator.html#hgt', 'birthday-calculator.html#bth'],
     'currency-converter.html': ['vat-calculator.html#vat', 'discount-calculator.html#dc', 'loan-calculator.html#loan', 'converters.html#conv'],

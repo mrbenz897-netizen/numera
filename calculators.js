@@ -8245,3 +8245,25 @@ function lkcCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^lkc[A-Z]/.test(e.target.id || '')) lkcCalc(); }));
 document.addEventListener('numera:languagechange', lkcCalc); document.addEventListener('DOMContentLoaded', lkcCalc);
+
+/* ===== Batch 71 (16 Dec 2026): CGPA to percentage — CBSE indicative percentage = 9.5 × CGPA (Circular No. 24, 28 May 2010, s. 1.3), grade points A1 10 … D 4 (Circular No. 40, 29 Sep 2009, s. 2.3), reverse (CGPA for a target %), and German grade by the modified Bavarian formula X = 1 + 3 (Nmax − Nd)/(Nmax − Nmin), one decimal, not rounded (KMK agreement 15.03.1991 as amended 12.09.2013). Sources opened 16 Dec 2026 ===== */
+function cgpLoc(){ const lc = pageLangCode(); return lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' || lc === 'hi' ? 'en-IN' : nwLoc()); }
+function cgpN(x, d){ return new Intl.NumberFormat(cgpLoc(), {minimumFractionDigits: 0, maximumFractionDigits: d}).format(x); }
+function cgpPct(x){ return new Intl.NumberFormat(cgpLoc(), {style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 2}).format(Math.round(x * 100) / 10000); }
+function cgpCalc(){
+  if(!$('cgpC')) return;
+  const ids = ['cgpP', 'cgpD', 'cgpR', 'cgpA', 'cgpAP'], msg = $('cgpMsg'), ds = (msg && msg.dataset) || {};
+  const c = b4In('cgpC'), s = b4In('cgpS'), n = b4In('cgpN'), f = b4In('cgpF'), t = b4In('cgpT');
+  if(!(s > 0 && s <= 100) || !(n >= 0 && n < s) || !(c >= 0 && c <= s) || !(f > 0 && f <= 20)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const ten = s === 10;
+  setT('cgpP', ten ? cgpPct(c * f) : '—');
+  if(c < n) setT('cgpD', ds.f || '—');
+  else { const X = 1 + 3 * (s - c) / (s - n); setT('cgpD', cgpN(Math.floor(X * 10 + 1e-9) / 10, 1)); }
+  setT('cgpR', ten && t >= 0 && t <= 100 ? cgpN(Math.round(t / f * 100) / 100, 2) : '—');
+  const gp = [1, 2, 3, 4, 5, 6].map(i => $('cgpG' + i)).filter(e => e && e.value !== '').map(e => Number(e.value));
+  if(gp.length){ const a = gp.reduce((x, y) => x + y, 0) / gp.length; setT('cgpA', cgpN(Math.round(a * 100) / 100, 2)); setT('cgpAP', cgpPct(a * 9.5)); }
+  else { setT('cgpA', '—'); setT('cgpAP', '—'); }
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^cgp[A-Z]/.test(e.target.id || '')) cgpCalc(); }));
+document.addEventListener('numera:languagechange', cgpCalc); document.addEventListener('DOMContentLoaded', cgpCalc);
