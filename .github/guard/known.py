@@ -979,6 +979,12 @@ V += [
     ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 14, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 0, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(27351904, 1), 'npsP': A(54704, 0), 'npsM1': A(12000, 0)}),   # no yearly increase
     ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 10, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 5, 'npsRt': 10, 'npsS': 'n', 'npsL': 80, 'npsAn': 6}, {'npsC': A(35930210, 1), 'npsP': A(35930, 0), 'npsM1': A(10000, 0)}),   # corporate 10% + 10%, 80/20
     ('nps-calculator.html', {'npsB': 0, 'npsE': 0, 'npsG': 0, 'npsO': 1000, 'npsA': 50, 'npsR': 60, 'npsX': 0, 'npsI': 0, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(206552, 1), 'npsP': A(413, 0), 'npsM1': A(1000, 0)}),   # small corpus (<= Rs 8 lakh)
+    ('atal-pension-yojana-calculator.html', {'atlA': 30, 'atlS': '5', 'atlF': 'm'}, {'atlC': A(577, 0), 'atlN': A(360, 0), 'atlT': A(207720, 0), 'atlP': A(5000, 0), 'atlR': A(850000, 0), 'atlM': A(577, 0)}),   # default: 30, Rs 5,000, monthly 577 (APY Annex-1)
+    ('atal-pension-yojana-calculator.html', {'atlA': 18, 'atlS': '1', 'atlF': 'm'}, {'atlC': A(42, 0), 'atlN': A(504, 0), 'atlT': A(21168, 0), 'atlP': A(1000, 0), 'atlR': A(170000, 0), 'atlM': A(42, 0)}),   # 18, Rs 1,000: 42 a month
+    ('atal-pension-yojana-calculator.html', {'atlA': 40, 'atlS': '5', 'atlF': 'q'}, {'atlC': A(4333, 0), 'atlN': A(80, 0), 'atlT': A(346640, 0), 'atlP': A(5000, 0), 'atlR': A(850000, 0), 'atlM': A(1454, 0)}),   # 40, Rs 5,000 quarterly 4,333
+    ('atal-pension-yojana-calculator.html', {'atlA': 40, 'atlS': '5', 'atlF': 'h'}, {'atlC': A(8581, 0), 'atlN': A(40, 0), 'atlT': A(343240, 0), 'atlP': A(5000, 0), 'atlR': A(850000, 0), 'atlM': A(1454, 0)}),   # 40, Rs 5,000 half-yearly 8,581
+    ('atal-pension-yojana-calculator.html', {'atlA': 32, 'atlS': '3', 'atlF': 'm'}, {'atlC': A(414, 0), 'atlN': A(336, 0), 'atlT': A(139104, 0), 'atlP': A(3000, 0), 'atlR': A(510000, 0), 'atlM': A(414, 0)}),   # 32, Rs 3,000: 414
+    ('atal-pension-yojana-calculator.html', {'atlA': 25, 'atlS': '2', 'atlF': 'h'}, {'atlC': A(891, 0), 'atlN': A(70, 0), 'atlT': A(62370, 0), 'atlP': A(2000, 0), 'atlR': A(340000, 0), 'atlM': A(151, 0)}),   # 25, Rs 2,000 half-yearly 891
 ]
 
 

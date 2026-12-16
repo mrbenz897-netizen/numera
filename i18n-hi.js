@@ -57,5 +57,5 @@ hraPageTitle:"एचआरए कैलकुलेटर",
 emiPageTitle:"ईएमआई कैलकुलेटर",
 sipPageTitle:"एसआईपी कैलकुलेटर",
 gstPageTitle:"जीएसटी कैलकुलेटर",
-ctcPageTitle:"इन हैंड सैलरी कैलकुलेटर",epfPageTitle:"पीएफ कैलकुलेटर",npsPageTitle:"एनपीएस कैलकुलेटर"
+ctcPageTitle:"इन हैंड सैलरी कैलकुलेटर",epfPageTitle:"पीएफ कैलकुलेटर",npsPageTitle:"एनपीएस कैलकुलेटर",atlPageTitle:"अटल पेंशन योजना कैलकुलेटर"
 };
