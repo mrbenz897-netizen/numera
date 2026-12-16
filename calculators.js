@@ -2217,13 +2217,14 @@ function weightedCalc(){
 /* show/hide fields marked data-unit="<selectId>:<value>" */
 function spUnitFields(selId){
   const sel = $(selId); if(!sel) return 'metric';
-  document.querySelectorAll('[data-unit^="' + selId + ':"]').forEach(el => { el.hidden = el.dataset.unit.split(':')[1] !== sel.value; });
+  document.querySelectorAll('[data-unit^="' + selId + ':"]').forEach(el => { el.hidden = el.dataset.unit.split(':')[1].split('|').indexOf(sel.value) < 0; });
   return sel.value;
 }
 /* height in cm and weight in kg from metric or imperial (ft + in, lb) inputs */
 function spBody(p){
   const u = spUnitFields(p + 'Unit');
   if(u === 'imperial') return { u, cm: (get(p + 'Ft') * 12 + get(p + 'In')) * 2.54, kg: get(p + 'Lb') * 0.45359237 };
+  if(u === 'ftkg') return { u, cm: (get(p + 'Ft') * 12 + get(p + 'In')) * 2.54, kg: get(p + 'Kg') };
   return { u, cm: get(p + 'Cm'), kg: get(p + 'Kg') };
 }
 /* Calorie calculator (Mifflin-St Jeor BMR x activity factor) */

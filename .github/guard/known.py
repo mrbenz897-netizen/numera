@@ -170,6 +170,7 @@ V = [
  ('health-calculators.html', {'bsaHeight': 175, 'bsaWeight': 70}, {'bsaValue': math.sqrt(175 * 70 / 3600)}),
  ('bmi-calculator.html', {'bpUnit': 'metric', 'bpCm': 175, 'bpKg': 70}, {'bpBmi': bmi}),
  ('bmi-calculator.html', {'bpUnit': 'imperial', 'bpFt': 5, 'bpIn': 9, 'bpLb': 165}, {'bpBmi': 703 * 165 / 69 ** 2}),
+ ('bmi-calculator.html', {'bpUnit': 'ftkg', 'bpFt': 5, 'bpIn': 7, 'bpKg': 70}, {'bpBmi': 70 / (67 * 0.0254) ** 2}),   # feet/inches + kg (India)
  ('calorie-calculator.html', {'clSex': 'm', 'clAge': 30, 'clUnit': 'metric', 'clCm': 175, 'clKg': 70, 'clAct': '1.55'}, {'clBmr': A(bmr_m, 1), 'clKeep': A(bmr_m * 1.55, 1)}),
  ('everyday-calculators.html', {'bmiHeight': 170, 'bmiWeight': 70}, {'bmiValue': 70 / 1.7 ** 2}),
  # ---------------- everyday / percentage / math
