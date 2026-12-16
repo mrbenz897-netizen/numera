@@ -1012,6 +1012,9 @@ V += [
     ('cgpa-to-percentage-calculator.html', {'cgpC': 7.2, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 4}, {'cgpP': A(68.4, 0), 'cgpD': A(2.4, 0)}),   # CGPA 7.2
     ('cgpa-to-percentage-calculator.html', {'cgpC': 8, 'cgpS': 10, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 4, 'cgpG1': '10', 'cgpG2': '9', 'cgpG3': '9', 'cgpG4': '8', 'cgpG5': '10'}, {'cgpA': A(9.2, 0), 'cgpAP': A(87.4, 0)}),   # grades A1 A2 A2 B1 A1
     ('cgpa-to-percentage-calculator.html', {'cgpC': 3.2, 'cgpS': 4, 'cgpF': 9.5, 'cgpT': 75, 'cgpN': 1}, {'cgpD': A(1.8, 0)}),   # 4-point scale, pass 1: German grade only
+    ('marks-percentage-calculator.html', {'mkpO1': 85, 'mkpO2': 78, 'mkpO3': 92, 'mkpO4': 66, 'mkpO5': 74}, {'mkpP': A(79, 0), 'mkpH': A(92, 0), 'mkpL': A(66, 0)}),   # default: 395 / 500 = 79% (OpenStax 6.1)
+    ('marks-percentage-calculator.html', {'mkpO1': 85, 'mkpO2': 78, 'mkpO3': 92, 'mkpO4': 66, 'mkpO5': 74, 'mkpN': 4}, {'mkpB': A(82.25, 0)}),   # best 4 subjects 329 / 400
+    ('marks-percentage-calculator.html', {'mkpO1': 37, 'mkpM1': 40, 'mkpO2': 45, 'mkpM2': 50, 'mkpO3': '', 'mkpO4': '', 'mkpO5': ''}, {'mkpP': A(91.11, 0)}),   # different maxima: 82 / 90
 ]
 
 

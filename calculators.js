@@ -8268,3 +8268,31 @@ function cgpCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^cgp[A-Z]/.test(e.target.id || '')) cgpCalc(); }));
 document.addEventListener('numera:languagechange', cgpCalc); document.addEventListener('DOMContentLoaded', cgpCalc);
+
+/* ===== Batch 73 (16 Dec 2026): Marks percentage calculator — percentage = marks obtained ÷ maximum marks × 100 (OpenStax Contemporary Mathematics 6.1: part = percent × total), up to 8 subjects or tests, best-N subjects, highest and lowest subject ===== */
+function mkpLoc(){ const lc = pageLangCode(); return lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' || lc === 'hi' ? 'en-IN' : nwLoc()); }
+function mkpN(x){ return new Intl.NumberFormat(mkpLoc(), {maximumFractionDigits: 2}).format(x); }
+function mkpPct(x){ return new Intl.NumberFormat(mkpLoc(), {style: 'percent', maximumFractionDigits: 2}).format(Math.round(x * 100) / 10000); }
+function mkpCalc(){
+  if(!$('mkpO1')) return;
+  const ids = ['mkpT', 'mkpP', 'mkpB', 'mkpH', 'mkpL'], msg = $('mkpMsg'), rows = [];
+  for(let i = 1; i <= 8; i++){
+    if(!$('mkpO' + i)) continue;
+    const o = b4In('mkpO' + i), m = b4In('mkpM' + i);
+    if(isNaN(o)) continue;
+    if(!(m > 0) || !(o >= 0) || o > m) return b4Fail(ids, msg, 'x');
+    rows.push([o, m]);
+  }
+  if(!rows.length) return b4Fail(ids, msg, 'e');
+  b4Ok(msg);
+  const so = rows.reduce((a, r) => a + r[0], 0), sm = rows.reduce((a, r) => a + r[1], 0), p = rows.map(r => r[0] / r[1] * 100);
+  setT('mkpT', '\u2066' + mkpN(so) + ' / ' + mkpN(sm) + '\u2069'); setT('mkpP', mkpPct(so / sm * 100));
+  setT('mkpH', mkpPct(Math.max(...p))); setT('mkpL', mkpPct(Math.min(...p)));
+  const n = b4In('mkpN');
+  if(n >= 1 && n < rows.length && Math.floor(n) === n){
+    const top = rows.slice().sort((a, b) => b[0] / b[1] - a[0] / a[1]).slice(0, n);
+    setT('mkpB', mkpPct(top.reduce((a, r) => a + r[0], 0) / top.reduce((a, r) => a + r[1], 0) * 100));
+  } else setT('mkpB', '—');
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^mkp[A-Z]/.test(e.target.id || '')) mkpCalc(); }));
+document.addEventListener('numera:languagechange', mkpCalc); document.addEventListener('DOMContentLoaded', mkpCalc);
