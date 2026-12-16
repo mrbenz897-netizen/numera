@@ -8159,3 +8159,22 @@ function scsCalc(){
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const id = (e.target && e.target.id) || '';
   if(/^pom[A-Z]/.test(id)) pomCalc(); else if(/^nsc[A-Z]/.test(id)) nscCalc(); else if(/^kvp[A-Z]/.test(id)) kvpCalc(); else if(/^scs[A-Z]/.test(id)) scsCalc(); }));
 ['numera:languagechange', 'DOMContentLoaded'].forEach(ev => document.addEventListener(ev, () => { pomCalc(); nscCalc(); kvpCalc(); scsCalc(); }));
+
+/* ===== Batch 68 (16 Dec 2026): Progress payment (interim certificate / مستخلص) calculator — this period = cumulative works + paid share of materials on site − previously certified; retention, advance recovery and other deductions as % of this period; VAT added on this period. Sources: Egypt Law 182/2018 arts 44-45 (advance recovered from payments; payments on account within 60 days of the mostakhlas), France loi 71-584 art. 1 (retenue ≤ 5% of each acompte), Germany BGB § 632a (Abschlagszahlung = value of work performed) — opened 16 Dec 2026 ===== */
+function prgCalc(){
+  if(!$('prgC')) return;
+  const ids = ['prgG', 'prgRt', 'prgAd', 'prgOt', 'prgVt', 'prgN', 'prgK'], msg = $('prgMsg');
+  const C = b4In('prgC'), M = $('prgM').value === '' ? 0 : b4In('prgM'), Mp = b4In('prgMp'), P = $('prgP').value === '' ? 0 : b4In('prgP');
+  const R = b4In('prgR'), A = b4In('prgA'), D = b4In('prgD'), V = b4In('prgV');
+  const pc = x => x >= 0 && x <= 100;
+  if(!(C >= 0) || !(M >= 0) || !(P >= 0) || !pc(Mp) || !pc(R) || !pc(A) || !pc(D) || !pc(V) || C > 1e13 || M > 1e13 || P > 1e13) return b4Fail(ids, msg, 'x');
+  const T = C + M * Mp / 100, G = T - P;
+  if(!(G > 0)) return b4Fail(ids, msg, 'p');
+  b4Ok(msg);
+  const r2 = x => Math.round(x * 100) / 100;
+  const rt = r2(G * R / 100), ad = r2(G * A / 100), ot = r2(G * D / 100), vt = r2(G * V / 100), g = r2(G);
+  setT('prgG', b4Fix(g, 2)); setT('prgRt', b4Fix(rt, 2)); setT('prgAd', b4Fix(ad, 2)); setT('prgOt', b4Fix(ot, 2)); setT('prgVt', b4Fix(vt, 2));
+  setT('prgN', b4Fix(r2(g - rt - ad - ot + vt), 2)); setT('prgK', b4Fix(r2(T * R / 100), 2));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^prg[A-Z]/.test(e.target.id || '')) prgCalc(); }));
+document.addEventListener('numera:languagechange', prgCalc); document.addEventListener('DOMContentLoaded', prgCalc);

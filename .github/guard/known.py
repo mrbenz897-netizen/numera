@@ -995,6 +995,9 @@ V += [
     ('nsc-calculator.html', {'nscP': 25000, 'nscR': 7.7}, {'nscA': A(36226, 0), 'nscI': A(11226, 0), 'nscY1': A(1925, 0), 'nscY5': A(2590, 0)}),   # Rs 25,000
     ('kvp-calculator.html', {'kvpP': 100000}, {'kvpA': A(200000, 0), 'kvpI': A(100000, 0)}),   # default: Rs 1 lakh doubles in 115 months
     ('kvp-calculator.html', {'kvpP': 50000}, {'kvpA': A(100000, 0), 'kvpI': A(50000, 0)}),   # Rs 50,000
+    ('progress-payment-calculator.html', {'prgC': 1000000, 'prgP': 400000, 'prgM': 0, 'prgMp': 75, 'prgR': 5, 'prgA': 10, 'prgD': 0, 'prgV': 0}, {'prgG': A(600000, 2), 'prgRt': A(30000, 2), 'prgAd': A(60000, 2), 'prgN': A(510000, 2), 'prgK': A(50000, 2)}),   # default: 2nd certificate, 5% retention, 10% advance
+    ('progress-payment-calculator.html', {'prgC': 1000000, 'prgP': 0, 'prgM': 0, 'prgMp': 75, 'prgR': 5, 'prgA': 10, 'prgD': 1, 'prgV': 14}, {'prgG': A(1000000, 2), 'prgVt': A(140000, 2), 'prgN': A(980000, 2)}),   # article example with VAT 14% and 1% other deduction
+    ('progress-payment-calculator.html', {'prgC': 500000, 'prgP': 300000, 'prgM': 200000, 'prgMp': 75, 'prgR': 10, 'prgA': 0, 'prgD': 0, 'prgV': 15}, {'prgG': A(350000, 2), 'prgRt': A(35000, 2), 'prgN': A(367500, 2), 'prgK': A(65000, 2)}),   # materials on site paid at 75%
 ]
 
 
