@@ -961,6 +961,11 @@ V += [
     ('hra-calculator.html', {'hraB': 60000, 'hraD': 0, 'hraH': 30000, 'hraR': 40000, 'hraC': 'oth', 'hraN': 12}, {'hraE': A(288000, 0), 'hraT': A(72000, 0)}),   # 40% elsewhere
     ('hra-calculator.html', {'hraB': 50000, 'hraD': 0, 'hraH': 20000, 'hraR': 4000, 'hraC': 'del', 'hraN': 12}, {'hraE': A(0, 0), 'hraT': A(240000, 0)}),   # rent below 10% of salary: nothing exempt
     ('hra-calculator.html', {'hraB': 40000, 'hraD': 5000, 'hraH': 16000, 'hraR': 20000, 'hraC': 'mum', 'hraN': 7}, {'hraE': A(108500, 0), 'hraEm': A(15500, 0)}),   # DA counts as salary; 7 months of rent
+    ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1200000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(91396, 0), 'ctcMO': A(80431, 0), 'ctcTN': A(0, 0), 'ctcTO': A(131587, 0), 'ctcGS': A(1135154, 0)}),   # 12 LPA, PF capped at the Rs 25,000 EPF ceiling (17 Sep 2026)
+    ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1200000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'full', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(85396, 0), 'ctcPF': A(72000, 0)}),   # PF on full basic
+    ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 2500000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(172666, 0), 'ctcTN': A(293515, 0)}),   # 25 LPA, new-regime slabs s.202(1)
+    ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1500000, 'ctcV': 100000, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(102866, 0), 'ctcYN': A(1305312, 0), 'ctcTN': A(86634, 0)}),   # variable pay: monthly from fixed part only
+    ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1200000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 100000, 'ctcO': 200000}, {'ctcTO': A(64325, 0), 'ctcMO': A(86036, 0), 'ctcMN': A(91396, 0)}),   # old-regime deductions do not touch the new regime
 ]
 
 

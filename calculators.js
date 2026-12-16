@@ -8011,3 +8011,36 @@ function hraCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^hra[A-Z]/.test(e.target.id || '')) hraCalc(); }));
 document.addEventListener('numera:languagechange', hraCalc); document.addEventListener('DOMContentLoaded', hraCalc);
+
+/* ===== Batch 63 (16 Dec 2026): CTC to in-hand salary calculator (India, tax year 2026-27) — employer + employee PF 12% (Code on Social Security 2020 s.16) on basic + DA, optional cap at the EPF wage ceiling Rs 25,000 a month (from 17 Sep 2026, PIB/Labour Ministry 16 Sep 2026); gratuity provision 15/26 of a month's wages a year (s.53); professional tax <= Rs 2,500 a year (Constitution art. 276(2)), deductible only in the old regime (Income-tax Act 2025 s.19(1) Table Sl.1, s.202(2)(a)(iv)); standard deduction 75,000 new / 50,000 old (s.19); s.123 limit 1,50,000 (old); tax = itxSlab/itxSur (Batch 55) ===== */
+function ctcTax(ti, nw){
+  const NEW = [[4e5, 0], [8e5, 0.05], [12e5, 0.10], [16e5, 0.15], [20e5, 0.20], [24e5, 0.25], [Infinity, 0.30]];
+  const OLD = [[25e4, 0], [5e5, 0.05], [10e5, 0.20], [Infinity, 0.30]];
+  const sl = nw ? NEW : OLD, s = itxSlab(ti, sl);
+  let x = s;
+  if(nw){ x = ti <= 12e5 ? Math.max(0, s - 60000) : Math.min(s, ti - 12e5); }
+  else if(ti <= 5e5) x = Math.max(0, s - 12500);
+  return (x + itxSur(ti, x, sl, !nw)) * 1.04;
+}
+function ctcCalc(){
+  if(!$('ctcC')) return;
+  const ids = ['ctcGS', 'ctcEP', 'ctcGr', 'ctcPF', 'ctcTN', 'ctcTO', 'ctcMN', 'ctcMO', 'ctcYN', 'ctcBest'], msg = $('ctcMsg');
+  const C = b4In('ctcC'), V = b4In('ctcV'), bp = b4In('ctcB'), T = b4In('ctcT'), I = b4In('ctcI'), O = b4In('ctcO');
+  const pm = $('ctcP').value, gi = $('ctcG').value === 'y';
+  if(!(C > 0) || C > 1e10 || !(V >= 0) || !(V < C) || !(bp > 0) || bp > 100 || !(T >= 0) || T > 2500 || !(I >= 0) || !(O >= 0)) return b4Fail(ids, msg, 'x');
+  const B = bp / 100 * (C - V), w = B / 12;
+  const pf = pm === 'none' ? 0 : Math.round(0.12 * (pm === 'cap' ? Math.min(w, 25000) : w)) * 12;
+  const gr = gi ? B * 15 / 312 : 0, G = C - pf - gr, Gf = G - V;
+  if(!(Gf - pf - T > 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const tn = g => ctcTax(Math.max(0, g - Math.min(75000, g)), true);
+  const to = g => ctcTax(Math.max(0, g - Math.min(50000, g) - T - Math.min(150000, pf + I) - O), false);
+  const TN = tn(G), TO = to(G), MN = (Gf - pf - T - tn(Gf)) / 12, MO = (Gf - pf - T - to(Gf)) / 12;
+  const r = x => dpF(Math.round(x));
+  setT('ctcGS', r(G)); setT('ctcEP', r(pf)); setT('ctcGr', r(gr)); setT('ctcPF', r(pf));
+  setT('ctcTN', r(TN)); setT('ctcTO', r(TO)); setT('ctcMN', r(MN)); setT('ctcMO', r(MO)); setT('ctcYN', r(G - pf - T - TN));
+  const b = $('ctcBest'), d = Math.abs(Math.round(MN) - Math.round(MO));
+  setT('ctcBest', d < 1 ? (b.dataset.eq || '=') : ((MN > MO ? b.dataset.n : b.dataset.o) || '').replace('#X#', r(d)));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^ctc[A-Z]/.test(e.target.id || '')) ctcCalc(); }));
+document.addEventListener('numera:languagechange', ctcCalc); document.addEventListener('DOMContentLoaded', ctcCalc);

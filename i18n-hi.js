@@ -56,5 +56,6 @@ ssyPageTitle:"सुकन्या समृद्धि योजना कै
 hraPageTitle:"एचआरए कैलकुलेटर",
 emiPageTitle:"ईएमआई कैलकुलेटर",
 sipPageTitle:"एसआईपी कैलकुलेटर",
-gstPageTitle:"जीएसटी कैलकुलेटर"
+gstPageTitle:"जीएसटी कैलकुलेटर",
+ctcPageTitle:"इन हैंड सैलरी कैलकुलेटर"
 };
