@@ -1,0 +1,42 @@
+# حارس القوانين والأسعار: كل يوم يفتح كل المصادر الرسمية المذكورة في الصفحات، ويتأكد إن الأرقام اللي الحاسبات بتستخدمها لسه موجودة،
+# ويبلغ لو مصدر اتغير أو قرب ميعاد تغيير معروف (الميزانية، فوايد البريد كل ربع سنة، تعريفة الكهربا...).
+# Never fails, never alerts the owner; the report lives on the orphan branch `watch-state` (report.md / report.json) and is read by qa/health.py.
+name: Law watch - daily source check
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: calcrely-law-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Load state
+        run: |
+          mkdir -p /tmp/ws
+          if git fetch -q origin watch-state 2>/dev/null; then git show FETCH_HEAD:baseline.json > /tmp/ws/baseline.json 2>/dev/null || true; fi
+      - name: Check sources
+        continue-on-error: true
+        env:
+          WATCH_DIR: /tmp/ws
+        run: |
+          pip install -q pypdf || true
+          python3 .github/watch/lawwatch.py . || true
+      - name: Save state
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -s /tmp/ws/report.json ] || exit 0
+          cd /tmp/ws && git init -q && git checkout -q -b watch-state
+          git add -A && git -c user.name="Calcrely" -c user.email="calcrely@local" commit -qm "law watch $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" watch-state || true
