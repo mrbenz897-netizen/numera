@@ -8222,3 +8222,26 @@ function swpCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^swp[A-Z]/.test(e.target.id || '')) swpCalc(); }));
 document.addEventListener('numera:languagechange', swpCalc); document.addEventListener('DOMContentLoaded', swpCalc);
+
+/* ===== Batch 70 (16 Dec 2026): Lakh / crore converter — Indian system (thousand, lakh = 1,00,000, crore = 100 lakh, arab = 100 crore) ⇄ international (million, billion, trillion); Indian 3-2-2 comma grouping vs 3-3-3; number in words both systems. NCERT Ganita Prakash Grade 7, ch. 1 "Large Numbers Around Us" (Indian vs American system table) opened 16 Dec 2026 ===== */
+const LKC_U = {one: 1, th: 1e3, lakh: 1e5, crore: 1e7, arab: 1e9, lcr: 1e12, mn: 1e6, bn: 1e9, tn: 1e12};
+function lkcLoc(){ const lc = pageLangCode(); return lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' || lc === 'hi' ? 'en-IN' : nwLoc()); }
+function lkcF(x, loc){ return new Intl.NumberFormat(loc || lkcLoc(), {maximumFractionDigits: Math.abs(x) >= 1 ? 4 : 8}).format(Math.round(x * 1e8) / 1e8); }
+function lkcCalc(){
+  if(!$('lkcN')) return;
+  const ids = ['lkcV', 'lkcI', 'lkcL', 'lkcC', 'lkcM', 'lkcB', 'lkcW', 'lkcW2'], msg = $('lkcMsg');
+  const n = b4In('lkcN'), u = LKC_U[$('lkcU').value];
+  if(!(n >= 0) || !u || n * u > 1e18) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const v = n * u, ds = (msg && msg.dataset) || {};
+  setT('lkcV', lkcF(v, 'en-IN')); setT('lkcI', lkcF(v, 'en-US'));
+  setT('lkcL', lkcF(v / 1e5)); setT('lkcC', lkcF(v / 1e7)); setT('lkcM', lkcF(v / 1e6)); setT('lkcB', lkcF(v / 1e9));
+  const w = Math.round(v), cr = Math.floor(w / 1e7), lk = Math.floor(w % 1e7 / 1e5), th = Math.floor(w % 1e5 / 1e3), rest = w % 1e3, parts = [];
+  const nm = k => ds[k] || k;
+  if(cr) parts.push(lkcF(cr) + ' ' + nm('c')); if(lk) parts.push(lk + ' ' + nm('l')); if(th) parts.push(th + ' ' + nm('t')); if(rest || !parts.length) parts.push(String(rest));
+  setT('lkcW', parts.join(' '));
+  const big = v >= 1e12 ? [1e12, 'tn'] : v >= 1e9 ? [1e9, 'b'] : v >= 1e6 ? [1e6, 'm'] : v >= 1e3 ? [1e3, 't'] : [1, ''];
+  setT('lkcW2', lkcF(v / big[0]) + (big[1] ? ' ' + nm(big[1]) : ''));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^lkc[A-Z]/.test(e.target.id || '')) lkcCalc(); }));
+document.addEventListener('numera:languagechange', lkcCalc); document.addEventListener('DOMContentLoaded', lkcCalc);

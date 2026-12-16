@@ -57,5 +57,5 @@ hraPageTitle:"एचआरए कैलकुलेटर",
 emiPageTitle:"ईएमआई कैलकुलेटर",
 sipPageTitle:"एसआईपी कैलकुलेटर",
 gstPageTitle:"जीएसटी कैलकुलेटर",
-ctcPageTitle:"इन हैंड सैलरी कैलकुलेटर",epfPageTitle:"पीएफ कैलकुलेटर",npsPageTitle:"एनपीएस कैलकुलेटर",atlPageTitle:"अटल पेंशन योजना कैलकुलेटर",pomPageTitle:"पोस्ट ऑफिस मंथली इनकम स्कीम कैलकुलेटर",scsPageTitle:"सीनियर सिटीजन सेविंग स्कीम कैलकुलेटर",nscPageTitle:"एनएससी कैलकुलेटर",swpPageTitle:"एसडब्ल्यूपी कैलकुलेटर",kvpPageTitle:"किसान विकास पत्र कैलकुलेटर"
+ctcPageTitle:"इन हैंड सैलरी कैलकुलेटर",epfPageTitle:"पीएफ कैलकुलेटर",npsPageTitle:"एनपीएस कैलकुलेटर",atlPageTitle:"अटल पेंशन योजना कैलकुलेटर",pomPageTitle:"पोस्ट ऑफिस मंथली इनकम स्कीम कैलकुलेटर",scsPageTitle:"सीनियर सिटीजन सेविंग स्कीम कैलकुलेटर",nscPageTitle:"एनएससी कैलकुलेटर",swpPageTitle:"एसडब्ल्यूपी कैलकुलेटर",lkcPageTitle:"लाख करोड़ कन्वर्टर",kvpPageTitle:"किसान विकास पत्र कैलकुलेटर"
 };

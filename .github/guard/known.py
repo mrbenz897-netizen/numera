@@ -1002,6 +1002,10 @@ V += [
     ('swp-calculator.html', {'swpC': 500000, 'swpW0': 10000, 'swpR': 8, 'swpY': 5, 'swpU': 0, 'swpM': 'e'}, {'swpB': A(10154, 0), 'swpW': A(600000, 0)}),   # 5 lakh, end of month
     ('swp-calculator.html', {'swpC': 500000, 'swpW0': 10000, 'swpR': 8, 'swpY': 5, 'swpU': 0, 'swpM': 'b'}, {'swpB': A(5256, 0)}),   # 5 lakh, start of month
     ('swp-calculator.html', {'swpC': 1000000, 'swpW0': 10000, 'swpR': 8, 'swpY': 10, 'swpU': 6, 'swpM': 'e'}, {'swpB': A(0, 0), 'swpW': A(1481879, 0), 'swpS': A(9563, 0)}),   # 6% yearly step-up runs out in year 10
+    ('lakh-to-crore-converter.html', {'lkcN': 1, 'lkcU': 'crore'}, {'lkcL': A(100, 0), 'lkcC': A(1, 0), 'lkcM': A(10, 0), 'lkcB': A(0.01, 0)}),   # default: 1 crore = 100 lakh = 10 million (NCERT Grade 7 ch. 1)
+    ('lakh-to-crore-converter.html', {'lkcN': 12.5, 'lkcU': 'lakh'}, {'lkcC': A(0.125, 0), 'lkcM': A(1.25, 0), 'lkcI': A(1250000, 0)}),   # 12.5 lakh
+    ('lakh-to-crore-converter.html', {'lkcN': 5, 'lkcU': 'mn'}, {'lkcL': A(50, 0), 'lkcC': A(0.5, 0)}),   # 5 million = 50 lakh
+    ('lakh-to-crore-converter.html', {'lkcN': 1, 'lkcU': 'arab'}, {'lkcC': A(100, 0), 'lkcB': A(1, 0)}),   # 1 arab = 100 crore = 1 billion
 ]
 
 
