@@ -8044,3 +8044,30 @@ function ctcCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^ctc[A-Z]/.test(e.target.id || '')) ctcCalc(); }));
 document.addEventListener('numera:languagechange', ctcCalc); document.addEventListener('DOMContentLoaded', ctcCalc);
+
+/* ===== Batch 64 (16 Dec 2026): EPF calculator (India) — employee 12% of PF wages + optional VPF; employer 12% of which 8.33% of wages up to the ceiling goes to EPS (PIB 23 Sep 2026: max Rs 2,083 a month at the Rs 25,000 pensionable ceiling; ceiling Rs 25,000 from 17 Sep 2026, PIB 16 Sep 2026); no EPS from age 58; interest = opening balance of each month x rate/12, credited once a year (rate 8.25% for 2025-26, PIB 2 Mar 2026) ===== */
+function epfRun(B, A, R, X, I, rt, V, cap, S){
+  let bal = X, acc = 0, own = 0, er = 0, eps = 0, int = 0, m1 = null;
+  const n = Math.round((R - A) * 12);
+  for(let m = 0; m < n; m++){
+    if(m > 0 && m % 12 === 0) B = B * (1 + I / 100);
+    const w = cap ? Math.min(B, 25000) : B, e = Math.round(0.12 * w), v = Math.round(V / 100 * B);
+    const p = (S && A + m / 12 < 58) ? Math.round(0.0833 * Math.min(B, 25000)) : 0, r = e - p;
+    if(!m1) m1 = [e + v, r, p];
+    acc += bal * rt / 1200; bal += e + v + r; own += e + v; er += r; eps += p;
+    if((m + 1) % 12 === 0 || m === n - 1){ bal += acc; int += acc; acc = 0; }
+  }
+  return {bal, own, er, eps, int, m1};
+}
+function epfCalc(){
+  if(!$('epfB')) return;
+  const ids = ['epfC', 'epfOwn', 'epfEr', 'epfInt', 'epfEPS', 'epfMe', 'epfMr', 'epfMs'], msg = $('epfMsg');
+  const B = b4In('epfB'), A = b4In('epfA'), R = b4In('epfR'), X = b4In('epfX'), I = b4In('epfI'), rt = b4In('epfRt'), V = b4In('epfV');
+  if(!(B > 0) || B > 1e8 || !(A >= 15) || !(R > A) || R > 70 || !(X >= 0) || !(I >= 0) || I > 50 || !(rt >= 0) || rt > 20 || !(V >= 0) || V > 88) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const o = epfRun(B, A, R, X, I, rt, V, $('epfP').value === 'cap', $('epfS').value === 'y'), r = x => dpF(Math.round(x));
+  setT('epfC', r(o.bal)); setT('epfOwn', r(o.own)); setT('epfEr', r(o.er)); setT('epfInt', r(o.int)); setT('epfEPS', r(o.eps));
+  setT('epfMe', r(o.m1[0])); setT('epfMr', r(o.m1[1])); setT('epfMs', r(o.m1[2]));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^epf[A-Z]/.test(e.target.id || '')) epfCalc(); }));
+document.addEventListener('numera:languagechange', epfCalc); document.addEventListener('DOMContentLoaded', epfCalc);

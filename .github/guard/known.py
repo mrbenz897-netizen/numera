@@ -966,6 +966,13 @@ V += [
     ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 2500000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(172666, 0), 'ctcTN': A(293515, 0)}),   # 25 LPA, new-regime slabs s.202(1)
     ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1500000, 'ctcV': 100000, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 0, 'ctcO': 0}, {'ctcMN': A(102866, 0), 'ctcYN': A(1305312, 0), 'ctcTN': A(86634, 0)}),   # variable pay: monthly from fixed part only
     ('ctc-to-in-hand-salary-calculator.html', {'ctcC': 1200000, 'ctcV': 0, 'ctcB': 50, 'ctcP': 'cap', 'ctcG': 'y', 'ctcT': 2400, 'ctcI': 100000, 'ctcO': 200000}, {'ctcTO': A(64325, 0), 'ctcMO': A(86036, 0), 'ctcMN': A(91396, 0)}),   # old-regime deductions do not touch the new regime
+    ('epf-calculator.html', {'epfB': 30000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 5, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'full', 'epfS': 'y'}, {'epfC': A(11998636, 1), 'epfOwn': A(2522964, 0), 'epfEr': A(1823076, 0), 'epfInt': A(7652596, 1), 'epfEPS': A(699888, 0), 'epfMe': A(3600, 0), 'epfMr': A(1517, 0), 'epfMs': A(2083, 0)}),   # EPS 8.33% of up to Rs 25,000 = 2,083 (PIB 23 Sep 2026)
+    ('epf-calculator.html', {'epfB': 30000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 5, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'cap', 'epfS': 'y'}, {'epfC': A(4850994, 1), 'epfMe': A(3000, 0), 'epfMr': A(917, 0)}),   # PF capped at the Rs 25,000 ceiling
+    ('epf-calculator.html', {'epfB': 30000, 'epfA': 30, 'epfR': 58, 'epfX': 500000, 'epfI': 5, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'full', 'epfS': 'y'}, {'epfC': A(16600687, 1)}),   # existing balance
+    ('epf-calculator.html', {'epfB': 30000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 5, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'full', 'epfS': 'n'}, {'epfC': A(14578320, 1), 'epfMr': A(3600, 0), 'epfMs': A(0, 0)}),   # not an EPS member
+    ('epf-calculator.html', {'epfB': 15000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 0, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'cap', 'epfS': 'y'}, {'epfC': A(2910349, 1), 'epfMe': A(1800, 0), 'epfMr': A(550, 0), 'epfMs': A(1250, 0)}),   # 15,000 wages: 1,800 / 550 / 1,250
+    ('epf-calculator.html', {'epfB': 50000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 5, 'epfRt': 8.25, 'epfV': 10, 'epfP': 'full', 'epfS': 'y'}, {'epfC': A(31841819, 1), 'epfMe': A(11000, 0)}),   # VPF 10%
+    ('epf-calculator.html', {'epfB': 10000, 'epfA': 30, 'epfR': 31, 'epfX': 0, 'epfI': 0, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'full', 'epfS': 'n'}, {'epfC': A(29889, 0), 'epfInt': A(1089, 0)}),   # year 1: opening balance x 8.25%/12, no interest in month 1
 ]
 
 
