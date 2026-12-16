@@ -985,6 +985,16 @@ V += [
     ('atal-pension-yojana-calculator.html', {'atlA': 40, 'atlS': '5', 'atlF': 'h'}, {'atlC': A(8581, 0), 'atlN': A(40, 0), 'atlT': A(343240, 0), 'atlP': A(5000, 0), 'atlR': A(850000, 0), 'atlM': A(1454, 0)}),   # 40, Rs 5,000 half-yearly 8,581
     ('atal-pension-yojana-calculator.html', {'atlA': 32, 'atlS': '3', 'atlF': 'm'}, {'atlC': A(414, 0), 'atlN': A(336, 0), 'atlT': A(139104, 0), 'atlP': A(3000, 0), 'atlR': A(510000, 0), 'atlM': A(414, 0)}),   # 32, Rs 3,000: 414
     ('atal-pension-yojana-calculator.html', {'atlA': 25, 'atlS': '2', 'atlF': 'h'}, {'atlC': A(891, 0), 'atlN': A(70, 0), 'atlT': A(62370, 0), 'atlP': A(2000, 0), 'atlR': A(340000, 0), 'atlM': A(151, 0)}),   # 25, Rs 2,000 half-yearly 891
+    ('post-office-mis-calculator.html', {'pomP': 500000, 'pomJ': 's', 'pomR': 7.4}, {'pomM': A(3083, 0), 'pomY': A(36996, 0), 'pomT': A(184980, 0), 'pomB': A(684980, 0)}),   # default: Rs 5 lakh MIS at 7.4% (India Post)
+    ('post-office-mis-calculator.html', {'pomP': 900000, 'pomJ': 's', 'pomR': 7.4}, {'pomM': A(5550, 0), 'pomY': A(66600, 0), 'pomT': A(333000, 0), 'pomB': A(1233000, 0)}),   # single cap 9 lakh
+    ('post-office-mis-calculator.html', {'pomP': 1500000, 'pomJ': 'j', 'pomR': 7.4}, {'pomM': A(9250, 0), 'pomY': A(111000, 0), 'pomT': A(555000, 0), 'pomB': A(2055000, 0)}),   # joint cap 15 lakh
+    ('scss-calculator.html', {'scsP': 1000000, 'scsR': 8.2}, {'scsQ': A(20500, 0), 'scsM': A(6833, 0), 'scsY': A(82000, 0), 'scsT': A(410000, 0), 'scsB': A(1410000, 0)}),   # default: Rs 10 lakh SCSS at 8.2%
+    ('scss-calculator.html', {'scsP': 3000000, 'scsR': 8.2}, {'scsQ': A(61500, 0), 'scsM': A(20500, 0), 'scsY': A(246000, 0), 'scsT': A(1230000, 0), 'scsB': A(4230000, 0)}),   # cap 30 lakh
+    ('nsc-calculator.html', {'nscP': 100000, 'nscR': 7.7}, {'nscA': A(144903, 0), 'nscI': A(44903, 0), 'nscY1': A(7700, 0), 'nscY5': A(10360, 0)}),   # default: Rs 1 lakh NSC at 7.7%
+    ('nsc-calculator.html', {'nscP': 1000000, 'nscR': 7.7}, {'nscA': A(1449034, 0), 'nscI': A(449034, 0), 'nscY1': A(77000, 0), 'nscY5': A(103599, 0)}),   # Rs 10 lakh
+    ('nsc-calculator.html', {'nscP': 25000, 'nscR': 7.7}, {'nscA': A(36226, 0), 'nscI': A(11226, 0), 'nscY1': A(1925, 0), 'nscY5': A(2590, 0)}),   # Rs 25,000
+    ('kvp-calculator.html', {'kvpP': 100000}, {'kvpA': A(200000, 0), 'kvpI': A(100000, 0)}),   # default: Rs 1 lakh doubles in 115 months
+    ('kvp-calculator.html', {'kvpP': 50000}, {'kvpA': A(100000, 0), 'kvpI': A(50000, 0)}),   # Rs 50,000
 ]
 
 

@@ -8113,3 +8113,49 @@ function atlCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^atl[A-Z]/.test(e.target.id || '')) atlCalc(); }));
 document.addEventListener('numera:languagechange', atlCalc); document.addEventListener('DOMContentLoaded', atlCalc);
+
+/* ===== Batch 67 (16 Dec 2026): India Post small savings — MIS (7.4% a year paid monthly, 5 years, max Rs 9 lakh single / 15 lakh joint), NSC VIII (7.7% compounded yearly, paid at maturity after 5 years), KVP (7.5% compounded yearly, doubles in 115 months), SCSS (8.2% a year paid quarterly, 5 years, max Rs 30 lakh); rates: India Post savings schemes page, limits/tenures: India Post (Karnataka Circle) small savings e-book — opened 16 Dec 2026 ===== */
+function pomCalc(){
+  if(!$('pomP')) return;
+  const ids = ['pomM', 'pomY', 'pomT', 'pomB'], msg = $('pomMsg');
+  const P = b4In('pomP'), r = b4In('pomR'), mx = $('pomJ').value === 'j' ? 15e5 : 9e5;
+  if(!(P >= 1000) || P % 1000 !== 0 || !(r > 0) || r > 20) return b4Fail(ids, msg, 'x');
+  if(P > mx) return b4Fail(ids, msg, mx === 9e5 ? 'ms' : 'mj');
+  b4Ok(msg);
+  const m = Math.round(P * r / 1200);
+  setT('pomM', dpF(m)); setT('pomY', dpF(m * 12)); setT('pomT', dpF(m * 60)); setT('pomB', dpF(P + m * 60));
+}
+function nscCalc(){
+  if(!$('nscP')) return;
+  const ids = ['nscA', 'nscI', 'nscY1', 'nscY5'], msg = $('nscMsg');
+  const P = b4In('nscP'), r = b4In('nscR');
+  if(!(P >= 1000) || P % 100 !== 0 || P > 1e10 || !(r > 0) || r > 20) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const A = P * Math.pow(1 + r / 100, 5), y1 = P * r / 100, y5 = P * Math.pow(1 + r / 100, 4) * r / 100;
+  setT('nscA', dpF(Math.round(A))); setT('nscI', dpF(Math.round(A - P))); setT('nscY1', dpF(Math.round(y1))); setT('nscY5', dpF(Math.round(y5)));
+}
+function kvpCalc(){
+  if(!$('kvpP')) return;
+  const ids = ['kvpA', 'kvpI', 'kvpD'], msg = $('kvpMsg');
+  if(!$('kvpS').value && !$('kvpS').dataset.t){ $('kvpS').dataset.t = 1; $('kvpS').value = new Date().toISOString().slice(0, 10); }
+  const P = b4In('kvpP'), d = $('kvpS').value;
+  if(!(P >= 1000) || P % 100 !== 0 || P > 1e10 || !/^\d{4}-\d{2}-\d{2}$/.test(d || '')) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const t = new Date(d + 'T00:00:00Z'); const day = t.getUTCDate(); t.setUTCDate(1); t.setUTCMonth(t.getUTCMonth() + 115);
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); t.setUTCDate(Math.min(day, last));
+  setT('kvpA', dpF(P * 2)); setT('kvpI', dpF(P));
+  setT('kvpD', new Intl.DateTimeFormat(dpLoc(), {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'}).format(t));
+}
+function scsCalc(){
+  if(!$('scsP')) return;
+  const ids = ['scsQ', 'scsM', 'scsY', 'scsT', 'scsB'], msg = $('scsMsg');
+  const P = b4In('scsP'), r = b4In('scsR');
+  if(!(P >= 1000) || P % 1000 !== 0 || !(r > 0) || r > 20) return b4Fail(ids, msg, 'x');
+  if(P > 3e6) return b4Fail(ids, msg, 'mx');
+  b4Ok(msg);
+  const q = Math.round(P * r / 400);
+  setT('scsQ', dpF(q)); setT('scsM', dpF(Math.round(q / 3))); setT('scsY', dpF(q * 4)); setT('scsT', dpF(q * 20)); setT('scsB', dpF(P + q * 20));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const id = (e.target && e.target.id) || '';
+  if(/^pom[A-Z]/.test(id)) pomCalc(); else if(/^nsc[A-Z]/.test(id)) nscCalc(); else if(/^kvp[A-Z]/.test(id)) kvpCalc(); else if(/^scs[A-Z]/.test(id)) scsCalc(); }));
+['numera:languagechange', 'DOMContentLoaded'].forEach(ev => document.addEventListener(ev, () => { pomCalc(); nscCalc(); kvpCalc(); scsCalc(); }));
