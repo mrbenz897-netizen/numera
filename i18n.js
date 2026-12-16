@@ -6,20 +6,21 @@ window.I18N = {};
 var SAVE_KEY = 'numera-lang';
 /* Each language has its own URL: / (English), /ar/, /de/ ... The page language comes from the URL. */
 var SITE_LANGS = ['en','ar','de','fr','es','zh','pt','ru'];
-var PAGE_LANG = (function(){ var m = /^\/(ar|de|fr|es|zh|pt|ru)(\/|$)/.exec(location.pathname); return m ? m[1] : 'en'; })();
+var PART_LANGS = ['hi'];   /* only on the pages that list it in calcrely-langs (India pages) */
+var PAGE_LANG = (function(){ var m = /^\/(ar|de|fr|es|zh|pt|ru|hi)(\/|$)/.exec(location.pathname); return m ? m[1] : 'en'; })();
 function pageLangs(){
   var m = document.querySelector('meta[name="calcrely-langs"]');
   return m ? m.getAttribute('content').split(',') : SITE_LANGS;
 }
 function langUrl(lang){
-  var file = location.pathname.replace(/^\/(ar|de|fr|es|zh|pt|ru)(?=\/|$)/, '').replace(/^\//, '');
+  var file = location.pathname.replace(/^\/(ar|de|fr|es|zh|pt|ru|hi)(?=\/|$)/, '').replace(/^\//, '');
   if(file === 'index.html') file = '';
-  if(pageLangs().indexOf(lang) === -1) return lang === 'en' ? '/' : '/' + lang + '/';
+  if(pageLangs().indexOf(lang) === -1) return (lang === 'en' || PART_LANGS.indexOf(lang) !== -1) ? '/' : '/' + lang + '/';
   return (lang === 'en' ? '/' : '/' + lang + '/') + file + location.search + location.hash;
 }
 window.numeraLangUrl = langUrl;
 /* link to a tool that may not exist in the current language -> fall back to its English page */
-window.numeraToolHref = function(t){ return (t && t.l && t.l.indexOf(PAGE_LANG) === -1) ? '/' + t.href : t.href; };
+window.numeraToolHref = function(t){ var ls = (t && t.l) || (PART_LANGS.indexOf(PAGE_LANG) !== -1 ? [] : null); return (ls && ls.indexOf(PAGE_LANG) === -1) ? '/' + t.href : t.href; };
 /* ---- Currency (label only, no conversion) ---- */
 var CUR_KEY = 'numera-currency';
 var CUR_LIST = ['USD','EUR','GBP','SAR','AED','EGP','KWD','QAR','BHD','OMR','JOD','IQD','LBP','SYP','YER','SDG','LYD','TND','DZD','MAD','MRU','TRY','INR','PKR','BDT','IDR','MYR','PHP','NGN','KES','ZAR','CNY','JPY','KRW','RUB','UAH','KZT','BRL','MXN','ARS','COP','CLP','PEN','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON'];
@@ -105,7 +106,7 @@ function fillCurrencySelect(lang){
 window.numeraCurrency = numeraCurrency;
 window.numeraCurLabel = numeraCurLabel;
 
-var langNames = {en:"English",ar:"العربية",de:"Deutsch",fr:"Français",es:"Español",zh:"中文",pt:"Português",ru:"Русский"};
+var langNames = {en:"English",ar:"العربية",de:"Deutsch",fr:"Français",es:"Español",zh:"中文",pt:"Português",ru:"Русский",hi:"हिन्दी"};
 
 function applyLang(lang){
   const dict = I18N[lang] || I18N.en;
@@ -153,7 +154,7 @@ function initLangSwitcher(){
     b.addEventListener('click', () => {
       const lang = b.dataset.lang;
       menu.classList.remove('open');
-      if(SITE_LANGS.indexOf(lang) === -1) return;
+      if(SITE_LANGS.indexOf(lang) === -1 && PART_LANGS.indexOf(lang) === -1) return;
       try { localStorage.setItem(SAVE_KEY, lang); } catch (_) {}
       if(lang !== PAGE_LANG) location.href = langUrl(lang);
     });

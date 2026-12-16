@@ -201,7 +201,7 @@
   };
   window.CalcrelyMy = api;
 
-  function links(list, cls){ return list.map(h => '<a class="' + cls + '" href="' + esc(h) + '">' + esc(title(h)) + '</a>').join(''); }
+  function links(list, cls){ return list.map(h => '<a class="' + cls + '" href="' + esc(window.numeraToolHref && tool(h) ? numeraToolHref(tool(h)) : h) + '">' + esc(title(h)) + '</a>').join(''); }   /* saved/recent tools: English page when the tool is not in this language */
   function render(){
     const f = api.favs(), r = api.recent().filter(h => !f.includes(h)).slice(0, 5);
     /* menu: top of the "More" drop-down (desktop and mobile) */

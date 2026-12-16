@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 
-const NUMERA_LOCALES = {en:'en-US', ar:'en-US', de:'de-DE', fr:'fr-FR', es:'es-ES', zh:'zh-CN', pt:'pt-BR', ru:'ru-RU'};
+const NUMERA_LOCALES = {en:'en-US', ar:'en-US', de:'de-DE', fr:'fr-FR', es:'es-ES', zh:'zh-CN', pt:'pt-BR', ru:'ru-RU', hi:'en-IN'};
 function curLocale(){ const l = (document.documentElement && document.documentElement.lang) || 'en'; return NUMERA_LOCALES[l] || 'en-US'; }
 function money(n){
   n = Number(n); if(!isFinite(n)) return '—';
@@ -2569,7 +2569,7 @@ function acInit(){
   const standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
   const inst = $('acInstall');
   if(standalone && inst) inst.hidden = true;
-  if(!document.querySelector('link[rel="manifest"]')){ const m = document.createElement('link'); m.rel = 'manifest'; m.href = '/manifest-' + lang + '.webmanifest'; document.head.appendChild(m); }
+  if(!document.querySelector('link[rel="manifest"]')){ const m = document.createElement('link'); m.rel = 'manifest'; m.href = '/manifest-' + (lang === 'hi' ? 'en' : lang) + '.webmanifest'; document.head.appendChild(m); }
   if(!document.querySelector('link[rel="apple-touch-icon"]')){ const m = document.createElement('link'); m.rel = 'apple-touch-icon'; m.href = '/assets/icons/icon-180.png'; document.head.appendChild(m); }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); acInit.prompt = e; });
   if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -3259,6 +3259,10 @@ const CR_SH = {
        msg: 'Calculei no Calcrely — {t}: {r}. Experimente grátis:', msg0: '{t} grátis no Calcrely:', priv: 'O link contém apenas os números que você digitou. Não guardamos nada.',
        recv: 'Alguém compartilhou este resultado com você. Mude os números para fazer o seu cálculo.', eh: 'Adicione esta calculadora ao seu site', ep: 'Grátis para escolas, universidades, empresas e lojas. Copie o código e cole na sua página (bloco HTML). Mantenha o link do Calcrely abaixo da calculadora.',
        ecopy: 'Copiar código', eterms: 'Termos de uso', ewall: 'Ver todos os widgets prontos (em inglês) →', close: 'Fechar', by: 'Calculadora do Calcrely', of: 'do'},
+  hi: {cres: 'नतीजा कॉपी करें', reset: 'रीसेट करें', rcopied: 'नतीजा कॉपी हो गया', rdone: 'शुरुआती मान वापस आ गए', print: 'प्रिंट / PDF', pfoot: '{d} को Calcrely पर कैलकुलेट किया गया (केवल अनुमान, मार्गदर्शन के लिए):', share: 'नतीजा शेयर करें', wa: 'WhatsApp', copy: 'लिंक कॉपी करें', embed: 'अपनी वेबसाइट पर लगाएँ', copied: 'लिंक कॉपी हो गया', more: 'और विकल्प', email: 'ईमेल',
+       msg: 'मैंने Calcrely पर कैलकुलेट किया — {t}: {r}. आप भी मुफ़्त में आज़माएँ:', msg0: 'Calcrely पर मुफ़्त {t}:', priv: 'लिंक में सिर्फ़ आपके डाले गए नंबर होते हैं। हम कुछ भी सेव नहीं करते।',
+       recv: 'किसी ने यह नतीजा आपके साथ शेयर किया है। अपना हिसाब लगाने के लिए नंबर बदलें।', eh: 'यह कैलकुलेटर अपनी वेबसाइट पर लगाएँ', ep: 'स्कूल, कॉलेज, कंपनियों और दुकानों के लिए मुफ़्त। कोड कॉपी करके अपने पेज (HTML ब्लॉक) में पेस्ट करें। कैलकुलेटर के नीचे Calcrely का लिंक रहने दें।',
+       ecopy: 'कोड कॉपी करें', eterms: 'इस्तेमाल की शर्तें', ewall: 'सभी तैयार विजेट देखें (अंग्रेज़ी में) →', close: 'बंद करें', by: 'कैलकुलेटर: Calcrely', of: 'में से'},
   ru: {cres: 'Копировать результат', reset: 'Сбросить', rcopied: 'Результат скопирован', rdone: 'Значения по умолчанию восстановлены', print: 'Печать / PDF', pfoot: 'Рассчитано {d} на Calcrely (ориентировочная оценка):', share: 'Поделиться', wa: 'WhatsApp', copy: 'Копировать ссылку', embed: 'Добавить на свой сайт', copied: 'Ссылка скопирована', more: 'Другие варианты', email: 'E-mail',
        msg: 'Посчитал на Calcrely — {t}: {r}. Попробуйте бесплатно:', msg0: '{t} бесплатно на Calcrely:', priv: 'Ссылка содержит только введённые вами числа. Мы ничего не сохраняем.',
        recv: 'Этим результатом с вами поделились. Измените числа, чтобы посчитать своё.', eh: 'Добавьте этот калькулятор на свой сайт', ep: 'Бесплатно для школ, вузов, компаний и магазинов. Скопируйте код и вставьте на свою страницу (HTML-блок). Ссылка на Calcrely под калькулятором должна остаться.',
@@ -3502,6 +3506,7 @@ const CR_MY = {
   es: {save: 'Guardar resultado', saved: 'Resultado guardado: compáralo abajo', hist: 'Resultados guardados', load: 'Cargar', del: 'Eliminar', clr: 'Borrar todo', note: 'Se guarda solo en este navegador; no nos llega nada.', fav: 'Añadir a favoritos', unfav: 'Quitar de favoritos', favd: 'Añadido a favoritos', unfavd: 'Quitado de favoritos', loaded: 'Valores cargados'},
   zh: {save: '保存结果', saved: '结果已保存——可在下方对比', hist: '已保存的结果', load: '载入', del: '删除', clr: '全部清除', note: '仅保存在此浏览器中，不会发送给我们。', fav: '加入收藏', unfav: '取消收藏', favd: '已加入收藏', unfavd: '已取消收藏', loaded: '已载入数值'},
   pt: {save: 'Salvar resultado', saved: 'Resultado salvo — compare abaixo', hist: 'Resultados salvos', load: 'Carregar', del: 'Excluir', clr: 'Limpar tudo', note: 'Salvo só neste navegador; nada é enviado para nós.', fav: 'Adicionar aos favoritos', unfav: 'Remover dos favoritos', favd: 'Adicionado aos favoritos', unfavd: 'Removido dos favoritos', loaded: 'Valores carregados'},
+  hi: {save: 'नतीजा सेव करें', saved: 'नतीजा सेव हो गया — नीचे तुलना करें', hist: 'सेव किए गए नतीजे', load: 'लोड करें', del: 'हटाएँ', clr: 'सब हटाएँ', note: 'सिर्फ़ इसी ब्राउज़र में सेव होता है; हमें कुछ नहीं भेजा जाता।', fav: 'पसंदीदा में जोड़ें', unfav: 'पसंदीदा से हटाएँ', favd: 'पसंदीदा में जुड़ गया', unfavd: 'पसंदीदा से हट गया', loaded: 'मान लोड हो गए'},
   ru: {save: 'Сохранить результат', saved: 'Результат сохранён — сравните ниже', hist: 'Сохранённые результаты', load: 'Загрузить', del: 'Удалить', clr: 'Очистить всё', note: 'Хранится только в этом браузере; нам ничего не отправляется.', fav: 'Добавить в избранное', unfav: 'Убрать из избранного', favd: 'Добавлено в избранное', unfavd: 'Убрано из избранного', loaded: 'Значения загружены'}
 };
 function crM(k){ return (CR_MY[pageLangCode()] || CR_MY.en)[k]; }
@@ -7909,7 +7914,7 @@ function gtyCalc(){
 
 /* ===== Batch 59 (16 Dec 2026): FD (fixed / term deposit) and RD (recurring deposit) calculators — compounding per period with simple interest for the part period (SBI Reinvestment Plan: compounded quarterly; India Post RD 6.7% quarterly compounded); payout options pay simple interest (RBI deposit directions 2025: interest rounded to the nearest rupee) ===== */
 function dpLoc(){ const lc = pageLangCode(); return lc === 'en' ? 'en-IN' : (lc === 'ar' ? 'ar-u-nu-latn' : nwLoc()); }
-function dpDec(){ const lc = pageLangCode(); return lc === 'en' || lc === 'ar' ? 0 : 2; }
+function dpDec(){ const lc = pageLangCode(); return lc === 'en' || lc === 'ar' || lc === 'hi' ? 0 : 2; }
 function dpF(x, d){ return new Intl.NumberFormat(dpLoc(), {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0}).format(x); }
 function fdcCalc(){
   if(!$('fdcP')) return;

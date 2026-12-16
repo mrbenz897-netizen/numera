@@ -38,7 +38,7 @@ check(not re.search(r'(?im)^\s*Disallow:\s*/\s*$', robots), 'critical', 'robots_
 check(os.path.isfile(os.path.join(SITE, '404.html')), 'medium', 'no404', '404.html missing')
 
 # 2) Every HTML page: lang, title, canonical, no noindex (except 404)
-pages = sorted(glob.glob(os.path.join(SITE, '*.html')) + [p for l in LANGS for p in glob.glob(os.path.join(SITE, l, '*.html'))])
+pages = sorted(glob.glob(os.path.join(SITE, '*.html')) + [p for l in LANGS + ['hi'] for p in glob.glob(os.path.join(SITE, l, '*.html'))])   # hi: India pages only
 pages = [p for p in pages if not os.path.basename(p).startswith(('yandex_', 'google'))]
 check(len(pages) >= 400, 'critical', 'page_count', f'only {len(pages)} HTML pages found (expected 400+)')
 for p in pages:
