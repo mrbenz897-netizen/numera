@@ -8071,3 +8071,30 @@ function epfCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^epf[A-Z]/.test(e.target.id || '')) epfCalc(); }));
 document.addEventListener('numera:languagechange', epfCalc); document.addEventListener('DOMContentLoaded', epfCalc);
+
+/* ===== Batch 65 (16 Dec 2026): NPS calculator (India) — contributions as % of basic + DA (central government: employee 10%, Government 14%, PFRDA "NPS for Central Government") plus any extra own amount, rising yearly; monthly compounding at return/12 with contributions at the start of each month (same as the SIP calculator); exit split per PFRDA exit amendment 19 Dec 2025: government up to 60% lump sum / at least 40% annuity, non-government up to 80% / at least 20%; small-corpus bands <= Rs 8 lakh and Rs 8-12 lakh; monthly pension = annuity amount x annuity rate / 12 ===== */
+function npsRun(B, E, G, O, A, R, X, I, rt){
+  const n = Math.round((R - A) * 12), i = rt / 1200;
+  let fv = X * Math.pow(1 + i, n), inv = 0;
+  for(let m = 0; m < n; m++){
+    const a = (B * (E + G) / 100 + O) * Math.pow(1 + I / 100, Math.floor(m / 12));
+    inv += a; fv += a * Math.pow(1 + i, n - m);
+  }
+  return {fv, inv, first: B * (E + G) / 100 + O};
+}
+function npsCalc(){
+  if(!$('npsB')) return;
+  const ids = ['npsC', 'npsInv', 'npsGain', 'npsLS', 'npsAP', 'npsP', 'npsM1', 'npsRule'], msg = $('npsMsg');
+  const B = b4In('npsB'), E = b4In('npsE'), G = b4In('npsG'), O = b4In('npsO'), A = b4In('npsA'), R = b4In('npsR'), X = b4In('npsX'),
+        I = b4In('npsI'), rt = b4In('npsRt'), L = b4In('npsL'), an = b4In('npsAn'), mx = $('npsS').value === 'g' ? 60 : 80;
+  if(!(B >= 0) || B > 1e8 || !(E >= 0) || E > 100 || !(G >= 0) || G > 100 || !(O >= 0) || !(B * (E + G) / 100 + O > 0) || !(A >= 18) || !(R > A) || R > 85 ||
+     !(X >= 0) || !(I >= 0) || I > 50 || !(rt >= 0) || rt > 30 || !(L >= 0) || !(an >= 0) || an > 20) return b4Fail(ids, msg, 'x');
+  if(L > mx) return b4Fail(ids, msg, mx === 60 ? 'lg' : 'ln');
+  b4Ok(msg);
+  const o = npsRun(B, E, G, O, A, R, X, I, rt), C = o.fv, LS = C * L / 100, AP = C - LS, r = x => dpF(Math.round(x));
+  setT('npsC', r(C)); setT('npsInv', r(o.inv)); setT('npsGain', r(C - o.inv - X)); setT('npsLS', r(LS)); setT('npsAP', r(AP));
+  setT('npsP', r(AP * an / 1200)); setT('npsM1', r(o.first));
+  const el = $('npsRule'); setT('npsRule', (C <= 8e5 ? el.dataset.s : (C <= 12e5 ? el.dataset.m : (mx === 60 ? el.dataset.g : el.dataset.n))) || '');
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^nps[A-Z]/.test(e.target.id || '')) npsCalc(); }));
+document.addEventListener('numera:languagechange', npsCalc); document.addEventListener('DOMContentLoaded', npsCalc);

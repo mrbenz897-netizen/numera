@@ -973,6 +973,12 @@ V += [
     ('epf-calculator.html', {'epfB': 15000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 0, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'cap', 'epfS': 'y'}, {'epfC': A(2910349, 1), 'epfMe': A(1800, 0), 'epfMr': A(550, 0), 'epfMs': A(1250, 0)}),   # 15,000 wages: 1,800 / 550 / 1,250
     ('epf-calculator.html', {'epfB': 50000, 'epfA': 30, 'epfR': 58, 'epfX': 0, 'epfI': 5, 'epfRt': 8.25, 'epfV': 10, 'epfP': 'full', 'epfS': 'y'}, {'epfC': A(31841819, 1), 'epfMe': A(11000, 0)}),   # VPF 10%
     ('epf-calculator.html', {'epfB': 10000, 'epfA': 30, 'epfR': 31, 'epfX': 0, 'epfI': 0, 'epfRt': 8.25, 'epfV': 0, 'epfP': 'full', 'epfS': 'n'}, {'epfC': A(29889, 0), 'epfInt': A(1089, 0)}),   # year 1: opening balance x 8.25%/12, no interest in month 1
+    ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 14, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 5, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(43116252, 1), 'npsP': A(86233, 0), 'npsM1': A(12000, 0), 'npsInv': A(9567194, 1), 'npsLS': A(25869751, 1), 'npsAP': A(17246501, 1)}),   # defaults: central govt 10% + 14% of basic + DA (PFRDA), 60% lump sum
+    ('nps-calculator.html', {'npsB': 0, 'npsE': 0, 'npsG': 0, 'npsO': 5000, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 5, 'npsRt': 10, 'npsS': 'n', 'npsL': 80, 'npsAn': 6}, {'npsC': A(17965105, 1), 'npsP': A(17965, 0), 'npsM1': A(5000, 0)}),   # private: own Rs 5,000 a month, 80% lump sum (PFRDA 19 Dec 2025)
+    ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 14, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 500000, 'npsI': 5, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(53034952, 1), 'npsP': A(106070, 0), 'npsM1': A(12000, 0)}),   # existing corpus
+    ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 14, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 0, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(27351904, 1), 'npsP': A(54704, 0), 'npsM1': A(12000, 0)}),   # no yearly increase
+    ('nps-calculator.html', {'npsB': 50000, 'npsE': 10, 'npsG': 10, 'npsO': 0, 'npsA': 30, 'npsR': 60, 'npsX': 0, 'npsI': 5, 'npsRt': 10, 'npsS': 'n', 'npsL': 80, 'npsAn': 6}, {'npsC': A(35930210, 1), 'npsP': A(35930, 0), 'npsM1': A(10000, 0)}),   # corporate 10% + 10%, 80/20
+    ('nps-calculator.html', {'npsB': 0, 'npsE': 0, 'npsG': 0, 'npsO': 1000, 'npsA': 50, 'npsR': 60, 'npsX': 0, 'npsI': 0, 'npsRt': 10, 'npsS': 'g', 'npsL': 60, 'npsAn': 6}, {'npsC': A(206552, 1), 'npsP': A(413, 0), 'npsM1': A(1000, 0)}),   # small corpus (<= Rs 8 lakh)
 ]
 
 
