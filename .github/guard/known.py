@@ -998,6 +998,10 @@ V += [
     ('progress-payment-calculator.html', {'prgC': 1000000, 'prgP': 400000, 'prgM': 0, 'prgMp': 75, 'prgR': 5, 'prgA': 10, 'prgD': 0, 'prgV': 0}, {'prgG': A(600000, 2), 'prgRt': A(30000, 2), 'prgAd': A(60000, 2), 'prgN': A(510000, 2), 'prgK': A(50000, 2)}),   # default: 2nd certificate, 5% retention, 10% advance
     ('progress-payment-calculator.html', {'prgC': 1000000, 'prgP': 0, 'prgM': 0, 'prgMp': 75, 'prgR': 5, 'prgA': 10, 'prgD': 1, 'prgV': 14}, {'prgG': A(1000000, 2), 'prgVt': A(140000, 2), 'prgN': A(980000, 2)}),   # article example with VAT 14% and 1% other deduction
     ('progress-payment-calculator.html', {'prgC': 500000, 'prgP': 300000, 'prgM': 200000, 'prgMp': 75, 'prgR': 10, 'prgA': 0, 'prgD': 0, 'prgV': 15}, {'prgG': A(350000, 2), 'prgRt': A(35000, 2), 'prgN': A(367500, 2), 'prgK': A(65000, 2)}),   # materials on site paid at 75%
+    ('swp-calculator.html', {'swpC': 1000000, 'swpW0': 10000, 'swpR': 8, 'swpY': 10, 'swpU': 0, 'swpM': 'e'}, {'swpB': A(390180, 0), 'swpW': A(1200000, 0), 'swpG': A(590180, 0), 'swpS': A(12133, 0), 'swpK': A(6667, 0)}),   # default: Rs 10 lakh, Rs 10,000 a month, 8%, 10 years
+    ('swp-calculator.html', {'swpC': 500000, 'swpW0': 10000, 'swpR': 8, 'swpY': 5, 'swpU': 0, 'swpM': 'e'}, {'swpB': A(10154, 0), 'swpW': A(600000, 0)}),   # 5 lakh, end of month
+    ('swp-calculator.html', {'swpC': 500000, 'swpW0': 10000, 'swpR': 8, 'swpY': 5, 'swpU': 0, 'swpM': 'b'}, {'swpB': A(5256, 0)}),   # 5 lakh, start of month
+    ('swp-calculator.html', {'swpC': 1000000, 'swpW0': 10000, 'swpR': 8, 'swpY': 10, 'swpU': 6, 'swpM': 'e'}, {'swpB': A(0, 0), 'swpW': A(1481879, 0), 'swpS': A(9563, 0)}),   # 6% yearly step-up runs out in year 10
 ]
 
 

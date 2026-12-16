@@ -8178,3 +8178,47 @@ function prgCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^prg[A-Z]/.test(e.target.id || '')) prgCalc(); }));
 document.addEventListener('numera:languagechange', prgCalc); document.addEventListener('DOMContentLoaded', prgCalc);
+
+/* ===== Batch 69 (16 Dec 2026): SWP calculator (systematic withdrawal plan) — fixed monthly withdrawal from a corpus earning an expected yearly return (monthly rate = yearly ÷ 12), withdrawal at the end or start of each month, optional yearly step-up of the withdrawal (inflation); balance after N years, total withdrawn, returns earned, how long the money lasts, withdrawal that lasts exactly N years, withdrawal that keeps the capital; year-wise table. AMFI investor education (SWP definition) opened 16 Dec 2026 ===== */
+function swpSim(C, W, i, s, beg, months){
+  let b = C, w = W, tot = 0, full = 0, out = false; const yr = [];
+  let yw = 0, yi = 0;
+  for(let m = 1; m <= months; m++){
+    if(m > 1 && (m - 1) % 12 === 0) w *= 1 + s;
+    let take = 0;
+    if(!out){
+      if(beg){ take = Math.min(w, b); b -= take; const it = b * i; b += it; yi += it; }
+      else { const it = b * i; b += it; yi += it; take = Math.min(w, b); b -= take; }
+      if(take >= w - 1e-9) full++; else out = true;
+      if(b < 1e-6){ b = 0; if(take >= w - 1e-9 && !out){ out = true; } }
+    }
+    tot += take; yw += take;
+    if(m % 12 === 0){ yr.push([m / 12, yw, yi, b]); yw = 0; yi = 0; }
+  }
+  return {b, tot, full, yr};
+}
+function swpCalc(){
+  if(!$('swpC')) return;
+  const ids = ['swpB', 'swpW', 'swpG', 'swpL', 'swpS', 'swpK'], msg = $('swpMsg');
+  const C = b4In('swpC'), W = b4In('swpW0'), R = b4In('swpR'), Y = b4In('swpY'), S = $('swpU').value === '' ? 0 : b4In('swpU'), beg = $('swpM').value === 'b';
+  if(!(C > 0) || !(W > 0) || !(R >= 0) || !(Y >= 1) || !(S >= 0) || C > 1e12 || W > 1e12 || R > 30 || Y > 50 || S > 20 || Y % 1){ if($('swpT')) $('swpT').innerHTML = ''; return b4Fail(ids, msg, 'x'); }
+  b4Ok(msg);
+  const i = R / 1200, s = S / 100, n = Y * 12, d = dpDec();
+  const r = swpSim(C, W, i, s, beg, n);
+  setT('swpB', dpF(r.b, d)); setT('swpW', dpF(r.tot, d)); setT('swpG', dpF(r.tot + r.b - C, d));
+  const L = swpSim(C, W, i, s, beg, 1200).full;
+  const ds = (msg && msg.dataset) || {};
+  setT('swpL', L >= 1200 ? (ds.n || '∞') : (ds.y || '@y y @m m').replace('@y', Math.floor(L / 12)).replace('@m', L % 12));
+  let fv = 0, w = 1;   // future value at month n of a unit withdrawal stream with step-up
+  for(let m = 1; m <= n; m++){ if(m > 1 && (m - 1) % 12 === 0) w *= 1 + s; fv += w * Math.pow(1 + i, n - m + (beg ? 1 : 0)); }
+  setT('swpS', dpF(C * Math.pow(1 + i, n) / fv, d));
+  setT('swpK', dpF(beg ? C * i / (1 + i) : C * i, d));
+  const T = $('swpT');
+  if(T){
+    const h = (T.dataset.h || 'Year|Withdrawn|Returns|Balance').split('|');
+    T.innerHTML = '<div style="overflow-x:auto"><table class="eng-table"><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+      r.yr.map(y => '<tr><td>' + y[0] + '</td><td dir="ltr">' + dpF(y[1], d) + '</td><td dir="ltr">' + dpF(y[2], d) + '</td><td dir="ltr">' + dpF(y[3], d) + '</td></tr>').join('') + '</tbody></table></div>';
+  }
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^swp[A-Z]/.test(e.target.id || '')) swpCalc(); }));
+document.addEventListener('numera:languagechange', swpCalc); document.addEventListener('DOMContentLoaded', swpCalc);
