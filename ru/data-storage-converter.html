@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
   <h1>Конвертер единиц хранения данных</h1>
   <p>Объёмы памяти записывают с двумя системами приставок: десятичной (кБ, МБ, ГБ — степени 1000) и двоичной (КиБ, МиБ, ГиБ — степени 1024). Конвертер показывает значение сразу в обеих.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="dsc">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Десятичные приставки (СИ): 1 kB = 1 000 байт, 1 MB = 1 000² байт, 1 GB = 1 000³ байт. Двоичные (МЭК): 1 KiB = 1 024 байт, 1 MiB = 1 024² байт, 1 GiB = 1 024³ байт. 1 байт = 8 бит. Результаты — шесть значащих цифр.</span></p>
 </div>
 
+<!--dlt-->
+<div class="calc" id="dlt">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Время скачивания и загрузки</h2></div>
+  <p class="desc">Сколько качается игра на 50 ГБ, фильм на 4 ГБ или резервная копия на 1 ТБ? Введите размер файла и скорость соединения: скорость интернета измеряют в битах, размер файлов — в байтах, а инструмент учитывает множитель 8.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dltS">Размер файла</label><input id="dltS" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="dltSU">Единица размера</label><select id="dltSU"><option value="MB">мегабайты (МБ)</option><option value="GB" selected>гигабайты (ГБ)</option><option value="TB">терабайты (ТБ)</option></select></div>
+    <div class="field"><label for="dltV">Скорость соединения</label><input id="dltV" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dltVU">Единица скорости</label><select id="dltVU"><option value="mbps" selected>Мбит/с</option><option value="gbps">Гбит/с</option><option value="mbs">МБ/с (мегабайт в секунду)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Время (ч:мм:сс)</span><span class="big" id="dltT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Секунды</span><b id="dltSec" dir="ltr">—</b></div>
+    <div class="rrow"><span>Объём в мегабитах</span><b id="dltMb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dltMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Время = размер × 8 ÷ скорость, в десятичных единицах (1 ГБ = 1000 МБ, 1 байт = 8 бит). Это идеальное время на полной скорости; реальная передача медленнее из-за протоколов, Wi-Fi и ограничений сервера.</span></p>
+</div>
+<!--/dlt-->
+
 <article class="article"><div class="article-body">
   <h2>Почему диск на 1 ТБ показывает меньше</h2>
   <p>Производители считают в десятичных единицах: 1 ТБ = 10¹² байт. Многие ОС делят на степени 1024, но пишут «ГБ» или «ТБ». 10¹² байт — это 931,3 ГиБ, поэтому новому диску «1 ТБ» будто не хватает места. Таблица показывает эффект.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Заявлено</th><th>Показывают многие ОС</th><th>Разница</th></tr></thead><tbody><tr><td>128 GB</td><td dir="ltr">119,21 GiB</td><td dir="ltr">число меньше на 6,9 %</td></tr><tr><td>256 GB</td><td dir="ltr">238,42 GiB</td><td dir="ltr">число меньше на 6,9 %</td></tr><tr><td>500 GB</td><td dir="ltr">465,66 GiB</td><td dir="ltr">число меньше на 6,9 %</td></tr><tr><td>1 000 GB</td><td dir="ltr">931,32 GiB</td><td dir="ltr">число меньше на 6,9 %</td></tr><tr><td>2 000 GB</td><td dir="ltr">1 862,65 GiB</td><td dir="ltr">число меньше на 6,9 %</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Сколько ГиБ в 1 ТБ?</div><div class="faq-a">1 ТБ = 10¹² байт ≈ 931,32 ГиБ.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько бит в байте?</div><div class="faq-a">Восемь.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько МБ в ГБ?</div><div class="faq-a">1 000 МБ в ГБ или 1 024 МиБ в ГиБ.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько скачивать 50 ГБ на скорости 100 Мбит/с?</div><div class="faq-a">50 ГБ = 50 000 МБ = 400 000 мегабит (× 8). При 100 Мбит/с это 400 000 ÷ 100 = 4000 секунд ≈ 1 ч 7 мин (1:06:40). При 1 Гбит/с — 6 мин 40 с. Скорость интернета указывают в мегабитах в секунду, и если забыть множитель 8, оценка окажется в 8 раз оптимистичнее.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер единиц хранения данных","item":"https://calcrely.com/ru/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Конвертер единиц хранения данных","url":"https://calcrely.com/ru/data-storage-converter.html","description":"Бесплатный конвертер единиц хранения данных: биты, байты, килобайты, мегабайты, гигабайты, терабайты и двоичные КиБ, МиБ, ГиБ. Почему диск на 1 ТБ показывает около 931 ГиБ?","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 КБ — это 1000 или 1024 байта?", "acceptedAnswer": {"@type": "Answer", "text": "По СИ и МЭК: 1 кБ = 1 000 байт, 1 КиБ = 1 024 байта. Некоторые программы всё ещё пишут «КБ» для 1 024 байт."}}, {"@type": "Question", "name": "Сколько ГиБ в 1 ТБ?", "acceptedAnswer": {"@type": "Answer", "text": "1 ТБ = 10¹² байт ≈ 931,32 ГиБ."}}, {"@type": "Question", "name": "Сколько бит в байте?", "acceptedAnswer": {"@type": "Answer", "text": "Восемь."}}, {"@type": "Question", "name": "Сколько МБ в ГБ?", "acceptedAnswer": {"@type": "Answer", "text": "1 000 МБ в ГБ или 1 024 МиБ в ГиБ."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер единиц хранения данных","item":"https://calcrely.com/ru/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер единиц хранения данных","url":"https://calcrely.com/ru/data-storage-converter.html","description":"Бесплатный конвертер единиц хранения данных: биты, байты, килобайты, мегабайты, гигабайты, терабайты и двоичные КиБ, МиБ, ГиБ. Почему диск на 1 ТБ показывает около 931 ГиБ?","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 КБ — это 1000 или 1024 байта?", "acceptedAnswer": {"@type": "Answer", "text": "По СИ и МЭК: 1 кБ = 1 000 байт, 1 КиБ = 1 024 байта. Некоторые программы всё ещё пишут «КБ» для 1 024 байт."}}, {"@type": "Question", "name": "Сколько ГиБ в 1 ТБ?", "acceptedAnswer": {"@type": "Answer", "text": "1 ТБ = 10¹² байт ≈ 931,32 ГиБ."}}, {"@type": "Question", "name": "Сколько бит в байте?", "acceptedAnswer": {"@type": "Answer", "text": "Восемь."}}, {"@type": "Question", "name": "Сколько МБ в ГБ?", "acceptedAnswer": {"@type": "Answer", "text": "1 000 МБ в ГБ или 1 024 МиБ в ГиБ."}}, {"@type": "Question", "name": "Сколько скачивать 50 ГБ на скорости 100 Мбит/с?", "acceptedAnswer": {"@type": "Answer", "text": "50 ГБ = 50 000 МБ = 400 000 мегабит (× 8). При 100 Мбит/с это 400 000 ÷ 100 = 4000 секунд ≈ 1 ч 7 мин (1:06:40). При 1 Гбит/с — 6 мин 40 с. Скорость интернета указывают в мегабитах в секунду, и если забыть множитель 8, оценка окажется в 8 раз оптимистичнее."}}]}</script>
 </body>
 </html>

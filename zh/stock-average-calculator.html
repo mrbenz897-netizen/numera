@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>股票平均成本计算器</h1>
   <p>以不同价格多次买入同一股票或基金时，每股平均成本就是你的保本价。本计算器可合并最多四次买入，并与当前价格比较。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>平均成本 =（Σ 股数 × 价格 + 费用）÷ Σ 股数。市值 = 总股数 × 当前价格；盈亏 = 市值 − 总成本。结果为税前，不含分红和拆股。</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>要买多少股才能把均价摊到目标价</h2></div>
+  <p class="desc">想补仓摊低成本？输入持股数、平均成本、现价和目标均价，即可看到需要买多少股以及花费多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">持有股数</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">你的每股平均成本</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">当前每股价格</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">目标平均成本</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">需买入股数</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>买入花费</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>买入后持股数</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>买入后总投入</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>新买股数 = 持股数 × (平均成本 − 目标) ÷ (目标 − 现价)。目标必须介于现价和当前均价之间；越接近现价，需要的股数越多。未计手续费；这只是计算，不构成投资建议。</span></p>
+  <div hidden><span data-tr="staErr">目标均价必须介于现价和你的平均成本之间。</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>补仓摊低成本的算术</h2>
   <p>以 50 美元买入 100 股，再以 30 美元买入 100 股，共 200 股、成本 8,000 美元，平均 40 美元。股价只需回到 40 美元（而非 50 美元）即可保本。上表展示该例子。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>买入</th><th>股数</th><th>价格</th><th>成本</th></tr></thead><tbody><tr><td>买入 1</td><td dir="ltr">100</td><td dir="ltr">50.00</td><td dir="ltr">5,000.00</td></tr><tr><td>买入 2</td><td dir="ltr">100</td><td dir="ltr">30.00</td><td dir="ltr">3,000.00</td></tr><tr><td>合计 / 平均</td><td dir="ltr">200</td><td dir="ltr">40.00</td><td dir="ltr">8,000.00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">什么是补仓摊低成本？</div><div class="faq-a">股价下跌后加仓买入，从而降低每股平均成本。</div></div>
   <div class="faq-item"><div class="faq-q">要计入佣金吗？</div><div class="faq-a">要。费用属于成本基础，会提高保本价。</div></div>
   <div class="faq-item"><div class="faq-q">适用于加密货币和 ETF 吗？</div><div class="faq-a">适用。任何按单位买入的资产计算方法相同，可输入小数数量。</div></div>
+  <div class="faq-item"><div class="faq-q">要买多少股才能降低持仓均价？</div><div class="faq-a">用 持股数 × (平均成本 − 目标) ÷ (目标 − 现价)。持有 100 股、均价 50、现价 30、目标 40 时：100 × (50 − 40) ÷ (40 − 30) = 100 股，花费 3,000，之后共 200 股、总投入 8,000。目标若为 35，则需 300 股——越接近市价，代价越高。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"股票平均成本计算器","item":"https://calcrely.com/zh/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"股票平均成本计算器","url":"https://calcrely.com/zh/stock-average-calculator.html","description":"免费股票平均成本计算器：输入最多四次买入，即可得到每股平均成本、含费用总成本，以及按当前价格计算的浮动盈亏——适合补仓摊低成本。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算持股均价？", "acceptedAnswer": {"@type": "Answer", "text": "把每次买入的成本（股数 × 价格加费用）相加，再除以总股数。"}}, {"@type": "Question", "name": "什么是补仓摊低成本？", "acceptedAnswer": {"@type": "Answer", "text": "股价下跌后加仓买入，从而降低每股平均成本。"}}, {"@type": "Question", "name": "要计入佣金吗？", "acceptedAnswer": {"@type": "Answer", "text": "要。费用属于成本基础，会提高保本价。"}}, {"@type": "Question", "name": "适用于加密货币和 ETF 吗？", "acceptedAnswer": {"@type": "Answer", "text": "适用。任何按单位买入的资产计算方法相同，可输入小数数量。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"股票平均成本计算器","item":"https://calcrely.com/zh/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"股票平均成本计算器","url":"https://calcrely.com/zh/stock-average-calculator.html","description":"免费股票平均成本计算器：输入最多四次买入，即可得到每股平均成本、含费用总成本，以及按当前价格计算的浮动盈亏——适合补仓摊低成本。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算持股均价？", "acceptedAnswer": {"@type": "Answer", "text": "把每次买入的成本（股数 × 价格加费用）相加，再除以总股数。"}}, {"@type": "Question", "name": "什么是补仓摊低成本？", "acceptedAnswer": {"@type": "Answer", "text": "股价下跌后加仓买入，从而降低每股平均成本。"}}, {"@type": "Question", "name": "要计入佣金吗？", "acceptedAnswer": {"@type": "Answer", "text": "要。费用属于成本基础，会提高保本价。"}}, {"@type": "Question", "name": "适用于加密货币和 ETF 吗？", "acceptedAnswer": {"@type": "Answer", "text": "适用。任何按单位买入的资产计算方法相同，可输入小数数量。"}}, {"@type": "Question", "name": "要买多少股才能降低持仓均价？", "acceptedAnswer": {"@type": "Answer", "text": "用 持股数 × (平均成本 − 目标) ÷ (目标 − 现价)。持有 100 股、均价 50、现价 30、目标 40 时：100 × (50 − 40) ÷ (40 − 30) = 100 股，花费 3,000，之后共 200 股、总投入 8,000。目标若为 35，则需 300 股——越接近市价，代价越高。"}}]}</script>
 </body>
 </html>

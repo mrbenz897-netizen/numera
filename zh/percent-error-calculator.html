@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>百分比误差计算器</h1>
   <p>输入测量值（实验值）和公认值（真值或理论值）。计算器显示百分比误差及其符号，让你知道测量偏高还是偏低。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>百分比误差 = |测量值 − 公认值| ÷ |公认值| × 100。带符号误差保留“测量值 − 公认值”的符号。百分比差异用于比较两个地位相同的数值。</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>百分比变化与百分比差异</h2></div>
+  <p class="desc">百分比误差是把测量值和真实值比较。若要比较两个数值，请用百分比变化（旧 → 新）或百分比差异（两者都不是基准）。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">第一个值（旧）</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">第二个值（新）</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">百分比变化（旧 → 新）</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>反向变化（新 → 旧）</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>百分比差异</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>绝对差</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>百分比变化 = (新 − 旧) ÷ |旧| × 100。百分比差异 = |a − b| ÷ ((a + b) ÷ 2) × 100，与顺序无关。百分比误差 = |测量值 − 真实值| ÷ |真实值| × 100。</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>百分比误差公式</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">百分比误差可以是负数吗？</div><div class="faq-a">百分比误差取绝对值，不会为负；带符号误差在偏高时显示 +，偏低时显示 −。</div></div>
   <div class="faq-item"><div class="faq-q">百分比误差和百分比差异有什么区别？</div><div class="faq-a">百分比误差与已知参考值比较；百分比差异比较两个地位相同的值，并除以它们的平均数。</div></div>
   <div class="faq-item"><div class="faq-q">为什么公认值不能为零？</div><div class="faq-a">因为公式要除以它。这种情况下应报告绝对误差。</div></div>
+  <div class="faq-item"><div class="faq-q">百分比变化、百分比差异和百分比误差有什么区别？</div><div class="faq-a">百分比变化有方向：从 50 到 75 是 +50%，但从 75 回到 50 是 −33.33%。百分比差异平等对待两个值：|50 − 75| ÷ 62.5 = 40%。百分比误差用于其中一个值是公认真实值的情况，例如实验测量与参考值比较。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"百分比误差计算器","item":"https://calcrely.com/zh/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"百分比误差计算器","url":"https://calcrely.com/zh/percent-error-calculator.html","description":"免费百分比误差计算器：将测量值与公认值（真值）比较，得到百分比误差、带符号误差、绝对误差、相对误差和百分比差异，并附公式与示例。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算百分比误差？", "acceptedAnswer": {"@type": "Answer", "text": "用测量值与公认值之差的绝对值除以公认值再乘以 100：|9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %。"}}, {"@type": "Question", "name": "百分比误差可以是负数吗？", "acceptedAnswer": {"@type": "Answer", "text": "百分比误差取绝对值，不会为负；带符号误差在偏高时显示 +，偏低时显示 −。"}}, {"@type": "Question", "name": "百分比误差和百分比差异有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "百分比误差与已知参考值比较；百分比差异比较两个地位相同的值，并除以它们的平均数。"}}, {"@type": "Question", "name": "为什么公认值不能为零？", "acceptedAnswer": {"@type": "Answer", "text": "因为公式要除以它。这种情况下应报告绝对误差。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"百分比误差计算器","item":"https://calcrely.com/zh/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"百分比误差计算器","url":"https://calcrely.com/zh/percent-error-calculator.html","description":"免费百分比误差计算器：将测量值与公认值（真值）比较，得到百分比误差、带符号误差、绝对误差、相对误差和百分比差异，并附公式与示例。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算百分比误差？", "acceptedAnswer": {"@type": "Answer", "text": "用测量值与公认值之差的绝对值除以公认值再乘以 100：|9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %。"}}, {"@type": "Question", "name": "百分比误差可以是负数吗？", "acceptedAnswer": {"@type": "Answer", "text": "百分比误差取绝对值，不会为负；带符号误差在偏高时显示 +，偏低时显示 −。"}}, {"@type": "Question", "name": "百分比误差和百分比差异有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "百分比误差与已知参考值比较；百分比差异比较两个地位相同的值，并除以它们的平均数。"}}, {"@type": "Question", "name": "为什么公认值不能为零？", "acceptedAnswer": {"@type": "Answer", "text": "因为公式要除以它。这种情况下应报告绝对误差。"}}, {"@type": "Question", "name": "百分比变化、百分比差异和百分比误差有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "百分比变化有方向：从 50 到 75 是 +50%，但从 75 回到 50 是 −33.33%。百分比差异平等对待两个值：|50 − 75| ÷ 62.5 = 40%。百分比误差用于其中一个值是公认真实值的情况，例如实验测量与参考值比较。"}}]}</script>
 </body>
 </html>

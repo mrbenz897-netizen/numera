@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Calculadora de porcentaje de error</h1>
   <p>Introduce el valor medido (experimental) y el valor aceptado (real o teórico). Verás el porcentaje de error y su signo, para saber si mediste por encima o por debajo.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Error % = |medido − aceptado| ÷ |aceptado| × 100. El error con signo conserva el signo de medido − aceptado. La diferencia porcentual compara dos valores del mismo rango.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Variación porcentual vs diferencia porcentual</h2></div>
+  <p class="desc">El error porcentual compara una medida con el valor real. Para comparar dos valores, usa la variación porcentual (anterior → nuevo) o la diferencia porcentual (ninguno es la referencia).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">Primer valor (anterior)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Segundo valor (nuevo)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Variación (anterior → nuevo)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Vuelta (nuevo → anterior)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diferencia porcentual</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diferencia absoluta</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Variación porcentual = (nuevo − anterior) ÷ |anterior| × 100. Diferencia porcentual = |a − b| ÷ ((a + b) ÷ 2) × 100, igual sea cual sea el orden. Error porcentual = |medido − real| ÷ |real| × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>La fórmula del porcentaje de error</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">¿Puede ser negativo el porcentaje de error?</div><div class="faq-a">No, usa el valor absoluto. El error con signo muestra + si la medición es alta y − si es baja.</div></div>
   <div class="faq-item"><div class="faq-q">¿En qué se diferencia de la diferencia porcentual?</div><div class="faq-a">El porcentaje de error compara con una referencia conocida; la diferencia porcentual compara dos valores equivalentes y divide entre su promedio.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué el valor aceptado no puede ser cero?</div><div class="faq-a">Porque la fórmula divide entre él. En ese caso indica el error absoluto.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué diferencia hay entre variación, diferencia y error porcentual?</div><div class="faq-a">La variación tiene dirección: de 50 a 75 es +50 %, pero de 75 a 50 es −33,33 %. La diferencia porcentual trata igual ambos valores: |50 − 75| ÷ 62,5 = 40 %. El error porcentual se usa cuando un valor es el valor real aceptado, como una medida de laboratorio frente a una referencia.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de porcentaje de error","item":"https://calcrely.com/es/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de porcentaje de error","url":"https://calcrely.com/es/percent-error-calculator.html","description":"Calculadora gratuita de porcentaje de error: compara un valor medido con el valor aceptado (real) y obtén el error porcentual, el error con signo.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el porcentaje de error?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la diferencia absoluta entre el valor medido y el aceptado entre el aceptado y multiplica por 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "¿Puede ser negativo el porcentaje de error?", "acceptedAnswer": {"@type": "Answer", "text": "No, usa el valor absoluto. El error con signo muestra + si la medición es alta y − si es baja."}}, {"@type": "Question", "name": "¿En qué se diferencia de la diferencia porcentual?", "acceptedAnswer": {"@type": "Answer", "text": "El porcentaje de error compara con una referencia conocida; la diferencia porcentual compara dos valores equivalentes y divide entre su promedio."}}, {"@type": "Question", "name": "¿Por qué el valor aceptado no puede ser cero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la fórmula divide entre él. En ese caso indica el error absoluto."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de porcentaje de error","item":"https://calcrely.com/es/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de porcentaje de error","url":"https://calcrely.com/es/percent-error-calculator.html","description":"Calculadora gratuita de porcentaje de error: compara un valor medido con el valor aceptado (real) y obtén el error porcentual, el error con signo.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el porcentaje de error?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la diferencia absoluta entre el valor medido y el aceptado entre el aceptado y multiplica por 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "¿Puede ser negativo el porcentaje de error?", "acceptedAnswer": {"@type": "Answer", "text": "No, usa el valor absoluto. El error con signo muestra + si la medición es alta y − si es baja."}}, {"@type": "Question", "name": "¿En qué se diferencia de la diferencia porcentual?", "acceptedAnswer": {"@type": "Answer", "text": "El porcentaje de error compara con una referencia conocida; la diferencia porcentual compara dos valores equivalentes y divide entre su promedio."}}, {"@type": "Question", "name": "¿Por qué el valor aceptado no puede ser cero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la fórmula divide entre él. En ese caso indica el error absoluto."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre variación, diferencia y error porcentual?", "acceptedAnswer": {"@type": "Answer", "text": "La variación tiene dirección: de 50 a 75 es +50 %, pero de 75 a 50 es −33,33 %. La diferencia porcentual trata igual ambos valores: |50 − 75| ÷ 62,5 = 40 %. El error porcentual se usa cuando un valor es el valor real aceptado, como una medida de laboratorio frente a una referencia."}}]}</script>
 </body>
 </html>

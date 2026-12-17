@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>حاسبة متوسط سعر السهم</h1>
   <p>عندما تشتري السهم أو الصندوق نفسه عدة مرات بأسعار مختلفة، يحدد متوسط تكلفة السهم سعر التعادل. تجمع هذه الحاسبة حتى أربع عمليات شراء وتقارنها بالسعر الحالي.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -132,6 +132,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>متوسط التكلفة = (مجموع الأسهم × السعر + الرسوم) ÷ مجموع الأسهم. القيمة السوقية = إجمالي الأسهم × السعر الحالي؛ والربح أو الخسارة = القيمة السوقية − إجمالي التكلفة. النتائج قبل الضرائب ولا تشمل التوزيعات أو تجزئة الأسهم.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>عدد الأسهم المطلوب شراؤها للوصول إلى متوسط سعر مستهدف</h2></div>
+  <p class="desc">تريد تعديل متوسط سعرك؟ أدخل عدد أسهمك ومتوسط تكلفتها والسعر الحالي والمتوسط الذي تريده، لتعرف كم سهمًا تشتري وكم يكلّف ذلك.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">عدد الأسهم التي تملكها</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="staA">متوسط تكلفة السهم لديك</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="staP">السعر الحالي للسهم</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="staT">المتوسط المستهدف</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الأسهم المطلوب شراؤها</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>تكلفة الشراء</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>عدد الأسهم بعد الشراء</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>إجمالي المبلغ المستثمر بعد الشراء</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الأسهم الجديدة = عدد الأسهم × الفرق بين المتوسط الحالي والمستهدف ÷ الفرق بين المستهدف والسعر الحالي. ويجب أن يقع المستهدف بين السعر الحالي ومتوسطك، وكلما اقترب من السعر احتجت أسهمًا أكثر. العمولات غير محسوبة، وهذه عملية حسابية وليست نصيحة استثمارية.</span></p>
+  <div hidden><span data-tr="staErr">يجب أن يكون المتوسط المستهدف بين السعر الحالي ومتوسط تكلفتك.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>تعديل المتوسط بالأرقام</h2>
   <p>شراء 100 سهم بسعر 50 دولارًا ثم 100 أخرى بسعر 30 دولارًا يعطي 200 سهم بتكلفة 8,000 دولار — بمتوسط 40 دولارًا. يكفي أن يعود السعر إلى 40 دولارًا لا 50 لتتعادل. يعرض الجدول المثال.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الشراء</th><th>الأسهم</th><th>السعر</th><th>التكلفة</th></tr></thead><tbody><tr><td>الشراء 1</td><td dir="ltr">100</td><td dir="ltr">50.00</td><td dir="ltr">5,000.00</td></tr><tr><td>الشراء 2</td><td dir="ltr">100</td><td dir="ltr">30.00</td><td dir="ltr">3,000.00</td></tr><tr><td>الإجمالي / المتوسط</td><td dir="ltr">200</td><td dir="ltr">40.00</td><td dir="ltr">8,000.00</td></tr></tbody></table></div>
@@ -154,6 +177,7 @@
   <div class="faq-item"><div class="faq-q">ما تعديل المتوسط؟</div><div class="faq-a">شراء أسهم إضافية بعد هبوط السعر، مما يخفض متوسط تكلفة السهم.</div></div>
   <div class="faq-item"><div class="faq-q">هل أضيف العمولات؟</div><div class="faq-a">نعم، فالرسوم جزء من أساس التكلفة وترفع سعر التعادل.</div></div>
   <div class="faq-item"><div class="faq-q">هل تصلح للعملات الرقمية وصناديق ETF؟</div><div class="faq-a">نعم، فالحساب واحد لأي أصل يُشترى بوحدات، ويمكن إدخال كميات كسرية.</div></div>
+  <div class="faq-item"><div class="faq-q">كم سهمًا أشتري لتخفيض متوسط سعري؟</div><div class="faq-a">اضرب عدد أسهمك في الفرق بين متوسطك والمستهدف، ثم اقسم على الفرق بين المستهدف والسعر الحالي. مع 100 سهم بمتوسط 50 وسعر حالي 30 ومستهدف 40: 100 × 10 ÷ 10 = 100 سهم بتكلفة 3000، فيصبح لديك 200 سهم بإجمالي 8000. ولو كان المستهدف 35 لاحتجت 300 سهم، أي أن الاقتراب من سعر السوق يصبح مكلفًا جدًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -195,7 +219,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة متوسط سعر السهم","item":"https://calcrely.com/ar/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة متوسط سعر السهم","url":"https://calcrely.com/ar/stock-average-calculator.html","description":"حاسبة متوسط سعر السهم مجانًا: أدخل حتى أربع عمليات شراء لتعرف متوسط تكلفة السهم وإجمالي التكلفة مع الرسوم والربح أو الخسارة غير المحققة بالسعر الحالي.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب متوسط سعر السهم؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع تكلفة كل عملية شراء (الأسهم × السعر مع الرسوم) واقسمها على إجمالي عدد الأسهم."}}, {"@type": "Question", "name": "ما تعديل المتوسط؟", "acceptedAnswer": {"@type": "Answer", "text": "شراء أسهم إضافية بعد هبوط السعر، مما يخفض متوسط تكلفة السهم."}}, {"@type": "Question", "name": "هل أضيف العمولات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فالرسوم جزء من أساس التكلفة وترفع سعر التعادل."}}, {"@type": "Question", "name": "هل تصلح للعملات الرقمية وصناديق ETF؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فالحساب واحد لأي أصل يُشترى بوحدات، ويمكن إدخال كميات كسرية."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة متوسط سعر السهم","item":"https://calcrely.com/ar/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة متوسط سعر السهم","url":"https://calcrely.com/ar/stock-average-calculator.html","description":"حاسبة متوسط سعر السهم مجانًا: أدخل حتى أربع عمليات شراء لتعرف متوسط تكلفة السهم وإجمالي التكلفة مع الرسوم والربح أو الخسارة غير المحققة بالسعر الحالي.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب متوسط سعر السهم؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع تكلفة كل عملية شراء (الأسهم × السعر مع الرسوم) واقسمها على إجمالي عدد الأسهم."}}, {"@type": "Question", "name": "ما تعديل المتوسط؟", "acceptedAnswer": {"@type": "Answer", "text": "شراء أسهم إضافية بعد هبوط السعر، مما يخفض متوسط تكلفة السهم."}}, {"@type": "Question", "name": "هل أضيف العمولات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فالرسوم جزء من أساس التكلفة وترفع سعر التعادل."}}, {"@type": "Question", "name": "هل تصلح للعملات الرقمية وصناديق ETF؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فالحساب واحد لأي أصل يُشترى بوحدات، ويمكن إدخال كميات كسرية."}}, {"@type": "Question", "name": "كم سهمًا أشتري لتخفيض متوسط سعري؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب عدد أسهمك في الفرق بين متوسطك والمستهدف، ثم اقسم على الفرق بين المستهدف والسعر الحالي. مع 100 سهم بمتوسط 50 وسعر حالي 30 ومستهدف 40: 100 × 10 ÷ 10 = 100 سهم بتكلفة 3000، فيصبح لديك 200 سهم بإجمالي 8000. ولو كان المستهدف 35 لاحتجت 300 سهم، أي أن الاقتراب من سعر السوق يصبح مكلفًا جدًا."}}]}</script>
 </body>
 </html>

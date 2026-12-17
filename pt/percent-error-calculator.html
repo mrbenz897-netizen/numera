@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Calculadora de erro percentual</h1>
   <p>Digite o valor medido (experimental) e o valor aceito (verdadeiro ou teórico). A calculadora mostra o erro percentual e o sinal, para você saber se a medida ficou acima ou abaixo.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Erro % = |medido − aceito| ÷ |aceito| × 100. O erro com sinal mantém o sinal de medido − aceito. A diferença percentual compara dois valores de mesmo peso.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Variação percentual vs diferença percentual</h2></div>
+  <p class="desc">O erro percentual compara uma medição com o valor verdadeiro. Para comparar dois valores, use a variação percentual (antigo → novo) ou a diferença percentual (nenhum é a referência).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">Primeiro valor (antigo)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Segundo valor (novo)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Variação (antigo → novo)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Volta (novo → antigo)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diferença percentual</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diferença absoluta</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Variação percentual = (novo − antigo) ÷ |antigo| × 100. Diferença percentual = |a − b| ÷ ((a + b) ÷ 2) × 100, independente da ordem. Erro percentual = |medido − verdadeiro| ÷ |verdadeiro| × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>A fórmula do erro percentual</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">O erro percentual pode ser negativo?</div><div class="faq-a">Não, ele usa o valor absoluto. O erro com sinal mostra + quando a medida está acima e − quando está abaixo.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença para a diferença percentual?</div><div class="faq-a">O erro percentual compara com uma referência conhecida; a diferença percentual compara dois valores equivalentes dividindo pela média.</div></div>
   <div class="faq-item"><div class="faq-q">Por que o valor aceito não pode ser zero?</div><div class="faq-a">Porque a fórmula divide por ele. Nesse caso informe o erro absoluto.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual a diferença entre variação, diferença e erro percentual?</div><div class="faq-a">A variação tem direção: de 50 para 75 é +50%, mas de 75 para 50 é −33,33%. A diferença percentual trata os dois valores igualmente: |50 − 75| ÷ 62,5 = 40%. O erro percentual é usado quando um valor é o verdadeiro aceito, como uma medição de laboratório comparada a uma referência.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de erro percentual","item":"https://calcrely.com/pt/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de erro percentual","url":"https://calcrely.com/pt/percent-error-calculator.html","description":"Calculadora grátis de erro percentual: compare um valor medido com o valor aceito (verdadeiro) e veja o erro percentual, o erro com sinal.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o erro percentual?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a diferença absoluta entre o valor medido e o aceito pelo valor aceito e multiplique por 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "O erro percentual pode ser negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Não, ele usa o valor absoluto. O erro com sinal mostra + quando a medida está acima e − quando está abaixo."}}, {"@type": "Question", "name": "Qual a diferença para a diferença percentual?", "acceptedAnswer": {"@type": "Answer", "text": "O erro percentual compara com uma referência conhecida; a diferença percentual compara dois valores equivalentes dividindo pela média."}}, {"@type": "Question", "name": "Por que o valor aceito não pode ser zero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque a fórmula divide por ele. Nesse caso informe o erro absoluto."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de erro percentual","item":"https://calcrely.com/pt/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de erro percentual","url":"https://calcrely.com/pt/percent-error-calculator.html","description":"Calculadora grátis de erro percentual: compare um valor medido com o valor aceito (verdadeiro) e veja o erro percentual, o erro com sinal.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o erro percentual?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a diferença absoluta entre o valor medido e o aceito pelo valor aceito e multiplique por 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "O erro percentual pode ser negativo?", "acceptedAnswer": {"@type": "Answer", "text": "Não, ele usa o valor absoluto. O erro com sinal mostra + quando a medida está acima e − quando está abaixo."}}, {"@type": "Question", "name": "Qual a diferença para a diferença percentual?", "acceptedAnswer": {"@type": "Answer", "text": "O erro percentual compara com uma referência conhecida; a diferença percentual compara dois valores equivalentes dividindo pela média."}}, {"@type": "Question", "name": "Por que o valor aceito não pode ser zero?", "acceptedAnswer": {"@type": "Answer", "text": "Porque a fórmula divide por ele. Nesse caso informe o erro absoluto."}}, {"@type": "Question", "name": "Qual a diferença entre variação, diferença e erro percentual?", "acceptedAnswer": {"@type": "Answer", "text": "A variação tem direção: de 50 para 75 é +50%, mas de 75 para 50 é −33,33%. A diferença percentual trata os dois valores igualmente: |50 − 75| ÷ 62,5 = 40%. O erro percentual é usado quando um valor é o verdadeiro aceito, como uma medição de laboratório comparada a uma referência."}}]}</script>
 </body>
 </html>

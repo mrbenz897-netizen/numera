@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13M4 9h9"/><path d="M14 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
   <h1>محول استهلاك الوقود</h1>
   <p>تُقيَّم السيارات في أمريكا بالميل لكل غالون أمريكي، وفي بريطانيا بالميل لكل غالون إمبراطوري، وفي أوروبا باللتر لكل 100 كم، وفي الخليج ومعظم آسيا بالكيلومتر لكل لتر. أدخل رقمًا واحدًا لتراها كلها.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="fec">
@@ -121,6 +121,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>كم/لتر = mpg (أمريكي) × ‏0.4251437 ‏(1.609344 كم ÷ 3.785412 لتر)؛ كم/لتر = mpg (بريطاني) × ‏0.3540060 ‏(1.609344 ÷ 4.54609)؛ لتر/100 كم = 100 ÷ كم/لتر (= 235.215 ÷ mpg أمريكي)؛ غالون أمريكي لكل 100 ميل = 100 ÷ mpg.</span></p>
 </div>
+
+<!--ftc-->
+<div class="calc" id="ftc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حساب تكلفة وقود الرحلة</h2></div>
+  <p class="desc">خطّط لرحلتك بالسيارة: أدخل المسافة واستهلاك سيارتك باللتر لكل 100 كم أو الكيلومتر لكل لتر أو الميل لكل جالون، وسعر الوقود للتر أو الجالون، لتعرف كمية الوقود والتكلفة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ftcD">مسافة الرحلة</label><input id="ftcD" type="number" step="any" min="0" value="500" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ftcDU">وحدة المسافة</label><select id="ftcDU"><option value="km" selected>كيلومتر</option><option value="mi">ميل</option></select></div>
+    <div class="field"><label for="ftcC">استهلاك الوقود</label><input id="ftcC" type="number" step="any" min="0" value="7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ftcCU">وحدة الاستهلاك</label><select id="ftcCU"><option value="l100" selected>لتر لكل 100 كم</option><option value="mpgus">ميل لكل جالون أمريكي</option><option value="mpguk">ميل لكل جالون بريطاني</option><option value="kml">كيلومتر لكل لتر</option></select></div>
+    <div class="field"><label for="ftcP">سعر الوقود</label><input id="ftcP" type="number" step="any" min="0" value="1.8" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ftcPU">السعر لكل</label><select id="ftcPU"><option value="l" selected>لتر</option><option value="usg">جالون أمريكي</option><option value="ukg">جالون بريطاني</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">تكلفة الوقود</span><span class="big" id="ftcCost" dir="ltr">—</span></div>
+    <div class="rrow"><span>كمية الوقود</span><b id="ftcL" dir="ltr">—</b></div>
+    <div class="rrow"><span>بالجالون</span><b id="ftcGal" dir="ltr">—</b></div>
+    <div class="rrow"><span>التكلفة حسب المسافة</span><b id="ftcPer" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ftcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الوقود = المسافة × الاستهلاك بعد تحويل كل شيء إلى كيلومتر ولتر، فالميل = 1.609344 كم، والجالون الأمريكي = 3.785411784 لتر، والبريطاني = 4.54609 لتر. والتكلفة = الوقود × سعر اللتر. ولرحلة الذهاب والعودة ضاعف المسافة.</span></p>
+</div>
+<!--/ftc-->
 
 <article class="article"><div class="article-body">
   <h2>لماذا يسير لتر/100 كم بالعكس؟</h2>
@@ -144,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل لتر/100 كم إلى ميل لكل غالون؟</div><div class="faq-a">اقسم 235.215 على القيمة للحصول على mpg الأمريكي، أو 282.481 للبريطاني.</div></div>
   <div class="faq-item"><div class="faq-q">كم يساوي 15 كم/لتر بالميل لكل غالون؟</div><div class="faq-a">نحو 35.3 mpg أمريكي أو 42.4 mpg بريطاني.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا mpg البريطاني أعلى من الأمريكي؟</div><div class="faq-a">لأن الغالون الإمبراطوري أكبر من الأمريكي بنحو 20 %.</div></div>
+  <div class="faq-item"><div class="faq-q">كم وقودًا وكم تكلفة لرحلة 500 كم باستهلاك 7 لترات لكل 100 كم؟</div><div class="faq-a">500 × 7 ÷ 100 = 35 لترًا، وبسعر 1.80 للتر تكون التكلفة 63.00، أي 12.60 لكل 100 كم. وبالوحدات الأمريكية، 300 ميل باستهلاك 30 ميلًا للجالون تحتاج 10 جالونات، تكلفتها 35.00 بسعر 3.50 للجالون. أداة تكلفة وقود الرحلة أعلاه تقبل كل هذه الوحدات.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول استهلاك الوقود","item":"https://calcrely.com/ar/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"محول استهلاك الوقود","url":"https://calcrely.com/ar/fuel-economy-converter.html","description":"محول استهلاك الوقود مجانًا: حوّل الميل لكل غالون (أمريكي وبريطاني) إلى لتر لكل 100 كم وكيلومتر لكل لتر وغالون لكل 100 ميل بمعاملات NIST.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يساوي 30 ميل لكل غالون باللتر لكل 100 كم؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 7.84 لتر/100 كم (غالون أمريكي)."}}, {"@type": "Question", "name": "كيف أحوّل لتر/100 كم إلى ميل لكل غالون؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم 235.215 على القيمة للحصول على mpg الأمريكي، أو 282.481 للبريطاني."}}, {"@type": "Question", "name": "كم يساوي 15 كم/لتر بالميل لكل غالون؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 35.3 mpg أمريكي أو 42.4 mpg بريطاني."}}, {"@type": "Question", "name": "لماذا mpg البريطاني أعلى من الأمريكي؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الغالون الإمبراطوري أكبر من الأمريكي بنحو 20 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول استهلاك الوقود","item":"https://calcrely.com/ar/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"محول استهلاك الوقود","url":"https://calcrely.com/ar/fuel-economy-converter.html","description":"محول استهلاك الوقود مجانًا: حوّل الميل لكل غالون (أمريكي وبريطاني) إلى لتر لكل 100 كم وكيلومتر لكل لتر وغالون لكل 100 ميل بمعاملات NIST.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يساوي 30 ميل لكل غالون باللتر لكل 100 كم؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 7.84 لتر/100 كم (غالون أمريكي)."}}, {"@type": "Question", "name": "كيف أحوّل لتر/100 كم إلى ميل لكل غالون؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم 235.215 على القيمة للحصول على mpg الأمريكي، أو 282.481 للبريطاني."}}, {"@type": "Question", "name": "كم يساوي 15 كم/لتر بالميل لكل غالون؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 35.3 mpg أمريكي أو 42.4 mpg بريطاني."}}, {"@type": "Question", "name": "لماذا mpg البريطاني أعلى من الأمريكي؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الغالون الإمبراطوري أكبر من الأمريكي بنحو 20 %."}}, {"@type": "Question", "name": "كم وقودًا وكم تكلفة لرحلة 500 كم باستهلاك 7 لترات لكل 100 كم؟", "acceptedAnswer": {"@type": "Answer", "text": "500 × 7 ÷ 100 = 35 لترًا، وبسعر 1.80 للتر تكون التكلفة 63.00، أي 12.60 لكل 100 كم. وبالوحدات الأمريكية، 300 ميل باستهلاك 30 ميلًا للجالون تحتاج 10 جالونات، تكلفتها 35.00 بسعر 3.50 للجالون. أداة تكلفة وقود الرحلة أعلاه تقبل كل هذه الوحدات."}}]}</script>
 </body>
 </html>

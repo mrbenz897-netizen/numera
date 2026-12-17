@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Calculateur de pourcentage d’erreur</h1>
   <p>Saisissez la valeur mesurée (expérimentale) et la valeur de référence (vraie ou théorique). Le calcul donne le pourcentage d’erreur et son signe, pour savoir si la mesure est trop haute ou trop basse.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Erreur en % = |mesurée − référence| ÷ |référence| × 100. L’erreur signée garde le signe de mesurée − référence. L’écart en pourcentage compare deux valeurs de même statut.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Variation en pourcentage vs écart en pourcentage</h2></div>
+  <p class="desc">L’erreur relative compare une mesure à une valeur vraie. Pour comparer deux valeurs, utilisez la variation en pourcentage (ancienne → nouvelle) ou l’écart en pourcentage (aucune n’est la référence).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">Première valeur (ancienne)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Deuxième valeur (nouvelle)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Variation (ancienne → nouvelle)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Retour (nouvelle → ancienne)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Écart en pourcentage</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Écart absolu</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Variation = (nouvelle − ancienne) ÷ |ancienne| × 100. Écart en pourcentage = |a − b| ÷ ((a + b) ÷ 2) × 100, quel que soit l’ordre des valeurs. Erreur relative = |mesure − valeur vraie| ÷ |valeur vraie| × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>La formule</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Un pourcentage d’erreur peut-il être négatif ?</div><div class="faq-a">Non, il utilise la valeur absolue. L’erreur signée affiche + si la mesure est trop haute et − si elle est trop basse.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence avec l’écart en pourcentage ?</div><div class="faq-a">Le pourcentage d’erreur compare à une référence connue ; l’écart en pourcentage compare deux valeurs équivalentes en divisant par leur moyenne.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi la référence ne peut-elle pas être nulle ?</div><div class="faq-a">Parce que la formule divise par elle. Indiquez alors l’erreur absolue.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle différence entre variation, écart et erreur en pourcentage ?</div><div class="faq-a">La variation a un sens : de 50 à 75, c’est +50 %, mais de 75 à 50, c’est −33,33 %. L’écart en pourcentage traite les deux valeurs de la même façon : |50 − 75| ÷ 62,5 = 40 %. L’erreur relative s’utilise quand une valeur est la valeur vraie acceptée, comme une mesure de laboratoire face à une référence.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de pourcentage d’erreur","item":"https://calcrely.com/fr/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculateur de pourcentage d’erreur","url":"https://calcrely.com/fr/percent-error-calculator.html","description":"Calculateur gratuit de pourcentage d’erreur : comparez une valeur mesurée à la valeur de référence et obtenez l’erreur en %, l’erreur signée.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer un pourcentage d’erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez l’écart absolu entre la mesure et la référence par la référence, puis multipliez par 100 : |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Un pourcentage d’erreur peut-il être négatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il utilise la valeur absolue. L’erreur signée affiche + si la mesure est trop haute et − si elle est trop basse."}}, {"@type": "Question", "name": "Quelle différence avec l’écart en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Le pourcentage d’erreur compare à une référence connue ; l’écart en pourcentage compare deux valeurs équivalentes en divisant par leur moyenne."}}, {"@type": "Question", "name": "Pourquoi la référence ne peut-elle pas être nulle ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la formule divise par elle. Indiquez alors l’erreur absolue."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de pourcentage d’erreur","item":"https://calcrely.com/fr/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de pourcentage d’erreur","url":"https://calcrely.com/fr/percent-error-calculator.html","description":"Calculateur gratuit de pourcentage d’erreur : comparez une valeur mesurée à la valeur de référence et obtenez l’erreur en %, l’erreur signée.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer un pourcentage d’erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez l’écart absolu entre la mesure et la référence par la référence, puis multipliez par 100 : |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Un pourcentage d’erreur peut-il être négatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il utilise la valeur absolue. L’erreur signée affiche + si la mesure est trop haute et − si elle est trop basse."}}, {"@type": "Question", "name": "Quelle différence avec l’écart en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Le pourcentage d’erreur compare à une référence connue ; l’écart en pourcentage compare deux valeurs équivalentes en divisant par leur moyenne."}}, {"@type": "Question", "name": "Pourquoi la référence ne peut-elle pas être nulle ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la formule divise par elle. Indiquez alors l’erreur absolue."}}, {"@type": "Question", "name": "Quelle différence entre variation, écart et erreur en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "La variation a un sens : de 50 à 75, c’est +50 %, mais de 75 à 50, c’est −33,33 %. L’écart en pourcentage traite les deux valeurs de la même façon : |50 − 75| ÷ 62,5 = 40 %. L’erreur relative s’utilise quand une valeur est la valeur vraie acceptée, comme une mesure de laboratoire face à une référence."}}]}</script>
 </body>
 </html>

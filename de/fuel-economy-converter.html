@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13M4 9h9"/><path d="M14 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
   <h1>Kraftstoffverbrauch umrechnen</h1>
   <p>In den USA wird der Verbrauch in Meilen pro US-Gallone angegeben, in Großbritannien pro imperialer Gallone, in Europa in Litern pro 100 km und in Asien oft in Kilometern pro Liter. Einen Wert eingeben und alle sehen.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="fec">
@@ -119,6 +119,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>km/l = mpg (US) × 0,4251437 (1,609344 km ÷ 3,785412 l); km/l = mpg (UK) × 0,3540060 (1,609344 ÷ 4,54609); l/100 km = 100 ÷ km/l (= 235,215 ÷ mpg US); US-Gallonen pro 100 Meilen = 100 ÷ mpg (US).</span></p>
 </div>
+
+<!--ftc-->
+<div class="calc" id="ftc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Spritkosten für eine Fahrt berechnen (l/100 km oder mpg)</h2></div>
+  <p class="desc">Plane deine Fahrt: Gib Strecke, Verbrauch in l/100 km, km/l oder mpg (US oder UK) und den Spritpreis pro Liter oder Gallone ein – du erhältst die benötigte Menge und die Kosten.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ftcD">Strecke</label><input id="ftcD" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="ftcDU">Einheit der Strecke</label><select id="ftcDU"><option value="km" selected>Kilometer (km)</option><option value="mi">Meilen (mi)</option></select></div>
+    <div class="field"><label for="ftcC">Verbrauch</label><input id="ftcC" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="ftcCU">Einheit des Verbrauchs</label><select id="ftcCU"><option value="l100" selected>l/100 km</option><option value="mpgus">mpg (US)</option><option value="mpguk">mpg (UK)</option><option value="kml">km/l</option></select></div>
+    <div class="field"><label for="ftcP">Spritpreis</label><input id="ftcP" type="number" step="any" min="0" value="1.8" inputmode="decimal"></div>
+    <div class="field"><label for="ftcPU">Preis pro</label><select id="ftcPU"><option value="l" selected>Liter</option><option value="usg">US-Gallone</option><option value="ukg">britische Gallone</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Spritkosten</span><span class="big" id="ftcCost" dir="ltr">—</span></div>
+    <div class="rrow"><span>Benötigter Kraftstoff</span><b id="ftcL" dir="ltr">—</b></div>
+    <div class="rrow"><span>In Gallonen</span><b id="ftcGal" dir="ltr">—</b></div>
+    <div class="rrow"><span>Kosten pro Strecke</span><b id="ftcPer" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ftcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kraftstoff = Strecke × Verbrauch, nachdem alles in Kilometer und Liter umgerechnet wurde (1 Meile = 1,609344 km, 1 US-Gallone = 3,785411784 l, 1 britische Gallone = 4,54609 l). Kosten = Kraftstoff × Literpreis. Hin und zurück? Strecke verdoppeln.</span></p>
+</div>
+<!--/ftc-->
 
 <article class="article"><div class="article-body">
   <h2>Warum l/100 km umgekehrt läuft</h2>
@@ -142,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechne ich l/100 km in mpg um?</div><div class="faq-a">235,215 durch den l/100-km-Wert teilen (US-mpg) bzw. 282,481 (UK-mpg).</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel mpg sind 15 km/l?</div><div class="faq-a">Etwa 35,3 mpg (US) oder 42,4 mpg (UK).</div></div>
   <div class="faq-item"><div class="faq-q">Warum ist UK-mpg höher als US-mpg?</div><div class="faq-a">Weil die imperiale Gallone rund 20 % größer ist.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viel Sprit und Geld braucht eine 500-km-Fahrt bei 7 l/100 km?</div><div class="faq-a">500 × 7 ÷ 100 = 35 Liter; bei 1,80 pro Liter sind das 63,00, also 12,60 pro 100 km. In US-Einheiten verbrauchen 300 Meilen bei 30 mpg 10 Gallonen, die bei 3,50 pro Gallone 35,00 kosten. Das Spritkosten-Werkzeug oben kombiniert alle diese Einheiten.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -183,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kraftstoffverbrauch umrechnen","item":"https://calcrely.com/de/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Kraftstoffverbrauch umrechnen","url":"https://calcrely.com/de/fuel-economy-converter.html","description":"Kostenloser Kraftstoffverbrauch-Umrechner: Meilen pro Gallone (US und UK) in Liter pro 100 km, Kilometer pro Liter und Gallonen pro 100 Meilen umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel l/100 km sind 30 mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 7,84 l/100 km (US-Gallonen)."}}, {"@type": "Question", "name": "Wie rechne ich l/100 km in mpg um?", "acceptedAnswer": {"@type": "Answer", "text": "235,215 durch den l/100-km-Wert teilen (US-mpg) bzw. 282,481 (UK-mpg)."}}, {"@type": "Question", "name": "Wie viel mpg sind 15 km/l?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 35,3 mpg (US) oder 42,4 mpg (UK)."}}, {"@type": "Question", "name": "Warum ist UK-mpg höher als US-mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Weil die imperiale Gallone rund 20 % größer ist."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kraftstoffverbrauch umrechnen","item":"https://calcrely.com/de/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Kraftstoffverbrauch umrechnen","url":"https://calcrely.com/de/fuel-economy-converter.html","description":"Kostenloser Kraftstoffverbrauch-Umrechner: Meilen pro Gallone (US und UK) in Liter pro 100 km, Kilometer pro Liter und Gallonen pro 100 Meilen umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel l/100 km sind 30 mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 7,84 l/100 km (US-Gallonen)."}}, {"@type": "Question", "name": "Wie rechne ich l/100 km in mpg um?", "acceptedAnswer": {"@type": "Answer", "text": "235,215 durch den l/100-km-Wert teilen (US-mpg) bzw. 282,481 (UK-mpg)."}}, {"@type": "Question", "name": "Wie viel mpg sind 15 km/l?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 35,3 mpg (US) oder 42,4 mpg (UK)."}}, {"@type": "Question", "name": "Warum ist UK-mpg höher als US-mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Weil die imperiale Gallone rund 20 % größer ist."}}, {"@type": "Question", "name": "Wie viel Sprit und Geld braucht eine 500-km-Fahrt bei 7 l/100 km?", "acceptedAnswer": {"@type": "Answer", "text": "500 × 7 ÷ 100 = 35 Liter; bei 1,80 pro Liter sind das 63,00, also 12,60 pro 100 km. In US-Einheiten verbrauchen 300 Meilen bei 30 mpg 10 Gallonen, die bei 3,50 pro Gallone 35,00 kosten. Das Spritkosten-Werkzeug oben kombiniert alle diese Einheiten."}}]}</script>
 </body>
 </html>

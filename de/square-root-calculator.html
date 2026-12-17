@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3l3 7 5-16h7"/></svg></div>
   <h1>Wurzelrechner (Quadratwurzel)</h1>
   <p>Berechnen Sie die Quadratwurzel jeder Zahl, vereinfachen Sie Wurzeln wie √72 = 6√2, indem der größte Quadratfaktor herausgezogen wird, und sehen Sie, zwischen welchen Quadratzahlen die Zahl liegt.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="sqr">
@@ -117,6 +117,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>√x ist die nichtnegative Zahl, deren Quadrat x ergibt. Zum Vereinfachen x = a² × b mit dem größten Quadrat a² schreiben, dann ist √x = a√b (Produktregel √(a²b) = √a² × √b). Für x &lt; 0 ist das Ergebnis i√|x|.</span></p>
 </div>
+
+<!--sqn-->
+<div class="calc" id="sqn">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>n-te Wurzel berechnen (Kubik-, 4., 5. Wurzel …)</h2></div>
+  <p class="desc">Berechne jede Wurzel einer Zahl: die 4. Wurzel aus 81, die 5. Wurzel aus 32 oder die 7. Wurzel beliebiger Werte – mit Probe, die das Ergebnis wieder potenziert.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqnX">Zahl (x)</label><input id="sqnX" type="number" step="any" value="81" inputmode="decimal"></div>
+    <div class="field"><label for="sqnN">Wurzelexponent (n)</label><input id="sqnN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">n-te Wurzel aus x</span><span class="big" id="sqnR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Probe: Wurzel hoch n</span><b id="sqnChk" dir="ltr">—</b></div>
+    <div class="rrow"><span>Als Potenz</span><b id="sqnPow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqnMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die n-te Wurzel aus x ist x^(1/n): die Zahl, die n-mal mit sich selbst multipliziert x ergibt. Negative Zahlen haben nur bei ungeradem n eine reelle Wurzel (5. Wurzel aus −32 = −2).</span></p>
+  <div hidden><span data-tr="sqnErr">Eine gerade Wurzel aus einer negativen Zahl ist keine reelle Zahl.</span></div>
+</div>
+<!--/sqn-->
 
 <article class="article"><div class="article-body">
   <h2>Vereinfachte Quadratwurzeln</h2>
@@ -140,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Woran erkenne ich, dass eine Wurzel vereinfacht ist?</div><div class="faq-a">Wenn die Zahl unter der Wurzel außer 1 keinen Quadratfaktor hat – √30 ist schon vereinfacht, √48 = 4√3 dagegen nicht.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist die Wurzel aus einer negativen Zahl?</div><div class="faq-a">Keine reelle Zahl. In den komplexen Zahlen gilt √−x = i√x, also √−9 = 3i.</div></div>
   <div class="faq-item"><div class="faq-q">Zwischen welchen Quadratzahlen liegt √50?</div><div class="faq-a">7² = 49 &lt; 50 &lt; 8² = 64, also ist √50 etwas größer als 7 (≈ 7,0711).</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechnet man die 4. Wurzel (oder n-te Wurzel) einer Zahl?</div><div class="faq-a">Die Zahl hoch 1/n nehmen. Die 4. Wurzel aus 81 ist 3, weil 3 · 3 · 3 · 3 = 81; die 5. Wurzel aus 32 ist 2; die Kubikwurzel aus 100 ist etwa 4,6416. Im Taschenrechner x^(1/n) eingeben – oder das Werkzeug oben nutzen, das die Probe gleich mitmacht.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -181,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wurzelrechner (Quadratwurzel)","item":"https://calcrely.com/de/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Wurzelrechner (Quadratwurzel)","url":"https://calcrely.com/de/square-root-calculator.html","description":"Kostenloser Wurzelrechner: Quadratwurzel jeder Zahl auf 10 Nachkommastellen, Vereinfachung zur Form a√b, benachbarte Quadratzahlen und Kubikwurzel. Bei negativen Zahlen erscheint das imaginäre Ergebnis.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist die Wurzel aus 72 in einfachster Form?", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2, also √72 = 6√2 ≈ 8,485281."}}, {"@type": "Question", "name": "Woran erkenne ich, dass eine Wurzel vereinfacht ist?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn die Zahl unter der Wurzel außer 1 keinen Quadratfaktor hat – √30 ist schon vereinfacht, √48 = 4√3 dagegen nicht."}}, {"@type": "Question", "name": "Was ist die Wurzel aus einer negativen Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Keine reelle Zahl. In den komplexen Zahlen gilt √−x = i√x, also √−9 = 3i."}}, {"@type": "Question", "name": "Zwischen welchen Quadratzahlen liegt √50?", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64, also ist √50 etwas größer als 7 (≈ 7,0711)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wurzelrechner (Quadratwurzel)","item":"https://calcrely.com/de/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Wurzelrechner (Quadratwurzel)","url":"https://calcrely.com/de/square-root-calculator.html","description":"Kostenloser Wurzelrechner: Quadratwurzel jeder Zahl auf 10 Nachkommastellen, Vereinfachung zur Form a√b, benachbarte Quadratzahlen und Kubikwurzel. Bei negativen Zahlen erscheint das imaginäre Ergebnis.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist die Wurzel aus 72 in einfachster Form?", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2, also √72 = 6√2 ≈ 8,485281."}}, {"@type": "Question", "name": "Woran erkenne ich, dass eine Wurzel vereinfacht ist?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn die Zahl unter der Wurzel außer 1 keinen Quadratfaktor hat – √30 ist schon vereinfacht, √48 = 4√3 dagegen nicht."}}, {"@type": "Question", "name": "Was ist die Wurzel aus einer negativen Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Keine reelle Zahl. In den komplexen Zahlen gilt √−x = i√x, also √−9 = 3i."}}, {"@type": "Question", "name": "Zwischen welchen Quadratzahlen liegt √50?", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64, also ist √50 etwas größer als 7 (≈ 7,0711)."}}, {"@type": "Question", "name": "Wie berechnet man die 4. Wurzel (oder n-te Wurzel) einer Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zahl hoch 1/n nehmen. Die 4. Wurzel aus 81 ist 3, weil 3 · 3 · 3 · 3 = 81; die 5. Wurzel aus 32 ist 2; die Kubikwurzel aus 100 ist etwa 4,6416. Im Taschenrechner x^(1/n) eingeben – oder das Werkzeug oben nutzen, das die Probe gleich mitmacht."}}]}</script>
 </body>
 </html>

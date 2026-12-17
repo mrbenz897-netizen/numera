@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Калькулятор процентной погрешности</h1>
   <p>Введите измеренное (экспериментальное) значение и эталонное (истинное или теоретическое). Вы увидите погрешность в процентах и её знак — завышено или занижено измерение.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Погрешность, % = |измеренное − эталонное| ÷ |эталонное| × 100. Погрешность со знаком сохраняет знак разности. Процентная разница сравнивает два равноправных значения.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Процентное изменение и процентная разница</h2></div>
+  <p class="desc">Относительная погрешность сравнивает измерение с истинным значением. Чтобы сравнить два значения, используйте процентное изменение (старое → новое) или процентную разницу (ни одно не эталон).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">Первое значение (старое)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Второе значение (новое)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Изменение (старое → новое)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Обратно (новое → старое)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Процентная разница</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Абсолютная разница</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Процентное изменение = (новое − старое) ÷ |старое| × 100. Процентная разница = |a − b| ÷ ((a + b) ÷ 2) × 100 — от порядка значений не зависит. Относительная погрешность = |измеренное − истинное| ÷ |истинное| × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>Формула процентной погрешности</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Может ли погрешность быть отрицательной?</div><div class="faq-a">Сама процентная погрешность берётся по модулю. Погрешность со знаком показывает + при завышении и − при занижении.</div></div>
   <div class="faq-item"><div class="faq-q">Чем она отличается от процентной разницы?</div><div class="faq-a">Погрешность сравнивает с известным эталоном, процентная разница — два равноправных значения через их среднее.</div></div>
   <div class="faq-item"><div class="faq-q">Почему эталонное значение не может быть нулём?</div><div class="faq-a">Потому что на него делят. В этом случае указывают абсолютную погрешность.</div></div>
+  <div class="faq-item"><div class="faq-q">Чем отличаются процентное изменение, процентная разница и погрешность?</div><div class="faq-a">Изменение имеет направление: с 50 до 75 — это +50 %, а с 75 до 50 — −33,33 %. Процентная разница считает оба значения равноправными: |50 − 75| ÷ 62,5 = 40 %. Относительную погрешность используют, когда одно значение — принятое истинное, например при лабораторных измерениях.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор процентной погрешности","item":"https://calcrely.com/ru/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор процентной погрешности","url":"https://calcrely.com/ru/percent-error-calculator.html","description":"Бесплатный калькулятор процентной погрешности: сравните измеренное значение с эталонным (истинным) и получите погрешность в %, погрешность со знаком.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать процентную погрешность?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите модуль разности измеренного и эталонного значений на эталонное и умножьте на 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Может ли погрешность быть отрицательной?", "acceptedAnswer": {"@type": "Answer", "text": "Сама процентная погрешность берётся по модулю. Погрешность со знаком показывает + при завышении и − при занижении."}}, {"@type": "Question", "name": "Чем она отличается от процентной разницы?", "acceptedAnswer": {"@type": "Answer", "text": "Погрешность сравнивает с известным эталоном, процентная разница — два равноправных значения через их среднее."}}, {"@type": "Question", "name": "Почему эталонное значение не может быть нулём?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что на него делят. В этом случае указывают абсолютную погрешность."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор процентной погрешности","item":"https://calcrely.com/ru/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор процентной погрешности","url":"https://calcrely.com/ru/percent-error-calculator.html","description":"Бесплатный калькулятор процентной погрешности: сравните измеренное значение с эталонным (истинным) и получите погрешность в %, погрешность со знаком.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать процентную погрешность?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите модуль разности измеренного и эталонного значений на эталонное и умножьте на 100: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Может ли погрешность быть отрицательной?", "acceptedAnswer": {"@type": "Answer", "text": "Сама процентная погрешность берётся по модулю. Погрешность со знаком показывает + при завышении и − при занижении."}}, {"@type": "Question", "name": "Чем она отличается от процентной разницы?", "acceptedAnswer": {"@type": "Answer", "text": "Погрешность сравнивает с известным эталоном, процентная разница — два равноправных значения через их среднее."}}, {"@type": "Question", "name": "Почему эталонное значение не может быть нулём?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что на него делят. В этом случае указывают абсолютную погрешность."}}, {"@type": "Question", "name": "Чем отличаются процентное изменение, процентная разница и погрешность?", "acceptedAnswer": {"@type": "Answer", "text": "Изменение имеет направление: с 50 до 75 — это +50 %, а с 75 до 50 — −33,33 %. Процентная разница считает оба значения равноправными: |50 − 75| ÷ 62,5 = 40 %. Относительную погрешность используют, когда одно значение — принятое истинное, например при лабораторных измерениях."}}]}</script>
 </body>
 </html>

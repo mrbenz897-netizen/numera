@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Aktien-Durchschnittskostenrechner</h1>
   <p>Wer dieselbe Aktie oder denselben Fonds mehrmals zu verschiedenen Kursen kauft, braucht den durchschnittlichen Einstandskurs als Break-even. Der Rechner fasst bis zu vier Käufe zusammen und vergleicht sie mit dem aktuellen Kurs.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Die Ergebnisse sind Schätzungen zur allgemeinen Information und keine Finanz-, Steuer- oder Anlageberatung. Zinsen, Preise und Gebühren variieren – prüfen Sie wichtige Zahlen vor einer Entscheidung mit Ihrer Bank oder einer qualifizierten Beratung.</span> <a href="disclaimer.html" data-i18n="ymylMore">Vollständigen Haftungsausschluss lesen</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Einstandskurs = (Σ Stück × Kurs + Gebühren) ÷ Σ Stück. Marktwert = Stück gesamt × aktueller Kurs; Gewinn/Verlust = Marktwert − Gesamtkosten. Vor Steuern, ohne Dividenden und Splits.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wie viele Aktien nachkaufen für einen Ziel-Einstandskurs?</h2></div>
+  <p class="desc">Verbilligen? Gib deine Stückzahl, deinen Einstandskurs, den aktuellen Kurs und den gewünschten Durchschnitt ein – du siehst, wie viele Aktien du kaufen musst und was das kostet.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Aktien im Bestand</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Dein Einstandskurs je Aktie</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Aktueller Kurs je Aktie</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Ziel-Einstandskurs</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zu kaufende Aktien</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Kosten des Nachkaufs</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Aktien nach dem Kauf</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gesamt investiert nach dem Kauf</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Neue Aktien = Stück × (Einstand − Ziel) ÷ (Ziel − Kurs). Das Ziel muss zwischen aktuellem Kurs und deinem Einstand liegen; je näher am Kurs, desto mehr Aktien brauchst du. Gebühren sind nicht enthalten – das ist Rechnen, keine Anlageberatung.</span></p>
+  <div hidden><span data-tr="staErr">Das Ziel muss zwischen aktuellem Kurs und deinem Einstandskurs liegen.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Verbilligen in Zahlen</h2>
   <p>100 Stück zu 50 € und weitere 100 zu 30 € ergeben 200 Stück für 8.000 € – im Schnitt 40 €. Die Aktie muss nur auf 40 € statt 50 € steigen, damit Sie ohne Verlust sind. Die Tabelle zeigt das Beispiel.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Kauf</th><th>Stück</th><th>Kurs</th><th>Kosten</th></tr></thead><tbody><tr><td>Kauf 1</td><td dir="ltr">100</td><td dir="ltr">50,00</td><td dir="ltr">5.000,00</td></tr><tr><td>Kauf 2</td><td dir="ltr">100</td><td dir="ltr">30,00</td><td dir="ltr">3.000,00</td></tr><tr><td>Summe / Durchschnitt</td><td dir="ltr">200</td><td dir="ltr">40,00</td><td dir="ltr">8.000,00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet Verbilligen?</div><div class="faq-a">Nachkaufen nach einem Kursrückgang, wodurch der durchschnittliche Einstandskurs sinkt.</div></div>
   <div class="faq-item"><div class="faq-q">Gehören Gebühren dazu?</div><div class="faq-a">Ja – sie zählen zu den Anschaffungskosten und erhöhen den Break-even.</div></div>
   <div class="faq-item"><div class="faq-q">Funktioniert das für Krypto und ETFs?</div><div class="faq-a">Ja, die Rechnung ist für jedes in Einheiten gekaufte Asset gleich; Bruchstücke sind erlaubt.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Aktien muss ich nachkaufen, um meinen Einstandskurs zu senken?</div><div class="faq-a">Rechne Stück × (Einstand − Ziel) ÷ (Ziel − Kurs). Bei 100 Aktien zu durchschnittlich 50, Kurs 30 und Ziel 40: 100 × (50 − 40) ÷ (40 − 30) = 100 Aktien für 3.000, danach 200 Aktien für insgesamt 8.000. Für ein Ziel von 35 wären 300 Aktien nötig – die letzten Schritte Richtung Marktpreis werden teuer.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Aktien-Durchschnittskostenrechner","item":"https://calcrely.com/de/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Aktien-Durchschnittskostenrechner","url":"https://calcrely.com/de/stock-average-calculator.html","description":"Kostenloser Durchschnittskostenrechner für Aktien: bis zu vier Käufe eingeben und den durchschnittlichen Einstandskurs.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich den durchschnittlichen Kaufkurs?", "acceptedAnswer": {"@type": "Answer", "text": "Kosten aller Käufe (Stück × Kurs plus Gebühren) addieren und durch die Gesamtstückzahl teilen."}}, {"@type": "Question", "name": "Was bedeutet Verbilligen?", "acceptedAnswer": {"@type": "Answer", "text": "Nachkaufen nach einem Kursrückgang, wodurch der durchschnittliche Einstandskurs sinkt."}}, {"@type": "Question", "name": "Gehören Gebühren dazu?", "acceptedAnswer": {"@type": "Answer", "text": "Ja – sie zählen zu den Anschaffungskosten und erhöhen den Break-even."}}, {"@type": "Question", "name": "Funktioniert das für Krypto und ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, die Rechnung ist für jedes in Einheiten gekaufte Asset gleich; Bruchstücke sind erlaubt."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Aktien-Durchschnittskostenrechner","item":"https://calcrely.com/de/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Aktien-Durchschnittskostenrechner","url":"https://calcrely.com/de/stock-average-calculator.html","description":"Kostenloser Durchschnittskostenrechner für Aktien: bis zu vier Käufe eingeben und den durchschnittlichen Einstandskurs.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich den durchschnittlichen Kaufkurs?", "acceptedAnswer": {"@type": "Answer", "text": "Kosten aller Käufe (Stück × Kurs plus Gebühren) addieren und durch die Gesamtstückzahl teilen."}}, {"@type": "Question", "name": "Was bedeutet Verbilligen?", "acceptedAnswer": {"@type": "Answer", "text": "Nachkaufen nach einem Kursrückgang, wodurch der durchschnittliche Einstandskurs sinkt."}}, {"@type": "Question", "name": "Gehören Gebühren dazu?", "acceptedAnswer": {"@type": "Answer", "text": "Ja – sie zählen zu den Anschaffungskosten und erhöhen den Break-even."}}, {"@type": "Question", "name": "Funktioniert das für Krypto und ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, die Rechnung ist für jedes in Einheiten gekaufte Asset gleich; Bruchstücke sind erlaubt."}}, {"@type": "Question", "name": "Wie viele Aktien muss ich nachkaufen, um meinen Einstandskurs zu senken?", "acceptedAnswer": {"@type": "Answer", "text": "Rechne Stück × (Einstand − Ziel) ÷ (Ziel − Kurs). Bei 100 Aktien zu durchschnittlich 50, Kurs 30 und Ziel 40: 100 × (50 − 40) ÷ (40 − 30) = 100 Aktien für 3.000, danach 200 Aktien für insgesamt 8.000. Für ein Ziel von 35 wären 300 Aktien nötig – die letzten Schritte Richtung Marktpreis werden teuer."}}]}</script>
 </body>
 </html>

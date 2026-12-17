@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13M4 9h9"/><path d="M14 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
   <h1>Конвертер расхода топлива</h1>
   <p>В США расход указывают в милях на галлон США, в Великобритании — на имперский галлон, в Европе и России — в литрах на 100 км, в Азии — часто в километрах на литр. Введите одно значение и увидите все.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="fec">
@@ -119,6 +119,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>км/л = mpg (США) × 0,4251437 (1,609344 км ÷ 3,785412 л); км/л = mpg (UK) × 0,3540060 (1,609344 ÷ 4,54609); л/100 км = 100 ÷ км/л (= 235,215 ÷ mpg США); галлоны США на 100 миль = 100 ÷ mpg (США).</span></p>
 </div>
+
+<!--ftc-->
+<div class="calc" id="ftc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Стоимость топлива на поездку (л/100 км или mpg)</h2></div>
+  <p class="desc">Спланируйте поездку: введите расстояние, расход в л/100 км, км/л или mpg (США или Великобритания) и цену топлива за литр или галлон — получите нужный объём и стоимость.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ftcD">Расстояние</label><input id="ftcD" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="ftcDU">Единица расстояния</label><select id="ftcDU"><option value="km" selected>километры (км)</option><option value="mi">мили (mi)</option></select></div>
+    <div class="field"><label for="ftcC">Расход топлива</label><input id="ftcC" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="ftcCU">Единица расхода</label><select id="ftcCU"><option value="l100" selected>л/100 км</option><option value="mpgus">mpg (США)</option><option value="mpguk">mpg (Великобритания)</option><option value="kml">км/л</option></select></div>
+    <div class="field"><label for="ftcP">Цена топлива</label><input id="ftcP" type="number" step="any" min="0" value="1.8" inputmode="decimal"></div>
+    <div class="field"><label for="ftcPU">Цена за</label><select id="ftcPU"><option value="l" selected>литр</option><option value="usg">американский галлон</option><option value="ukg">британский галлон</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Стоимость топлива</span><span class="big" id="ftcCost" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужно топлива</span><b id="ftcL" dir="ltr">—</b></div>
+    <div class="rrow"><span>В галлонах</span><b id="ftcGal" dir="ltr">—</b></div>
+    <div class="rrow"><span>Стоимость на расстояние</span><b id="ftcPer" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ftcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Топливо = расстояние × расход после перевода всего в километры и литры (1 миля = 1,609344 км, 1 американский галлон = 3,785411784 л, 1 британский = 4,54609 л). Стоимость = топливо × цена литра. Туда и обратно? Удвойте расстояние.</span></p>
+</div>
+<!--/ftc-->
 
 <article class="article"><div class="article-body">
   <h2>Почему л/100 км работает наоборот</h2>
@@ -142,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести л/100 км в mpg?</div><div class="faq-a">Разделите 235,215 на значение л/100 км (mpg США) или 282,481 (mpg UK).</div></div>
   <div class="faq-item"><div class="faq-q">Сколько mpg в 15 км/л?</div><div class="faq-a">Около 35,3 mpg (США) или 42,4 mpg (UK).</div></div>
   <div class="faq-item"><div class="faq-q">Почему британский mpg больше?</div><div class="faq-a">Имперский галлон примерно на 20 % больше галлона США.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько топлива и денег нужно на 500 км при расходе 7 л/100 км?</div><div class="faq-a">500 × 7 ÷ 100 = 35 литров; при цене 1,80 за литр это 63,00, или 12,60 на 100 км. В американских единицах 300 миль при 30 mpg — это 10 галлонов, которые стоят 35,00 при 3,50 за галлон. Инструмент стоимости топлива выше сочетает все эти единицы.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер расхода топлива","item":"https://calcrely.com/ru/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Конвертер расхода топлива","url":"https://calcrely.com/ru/fuel-economy-converter.html","description":"Бесплатный конвертер расхода топлива: мили на галлон (США и Великобритания) в литры на 100 км, километры на литр и галлоны на 100 миль по коэффициентам NIST.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько л/100 км в 30 mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Около 7,84 л/100 км (галлоны США)."}}, {"@type": "Question", "name": "Как перевести л/100 км в mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите 235,215 на значение л/100 км (mpg США) или 282,481 (mpg UK)."}}, {"@type": "Question", "name": "Сколько mpg в 15 км/л?", "acceptedAnswer": {"@type": "Answer", "text": "Около 35,3 mpg (США) или 42,4 mpg (UK)."}}, {"@type": "Question", "name": "Почему британский mpg больше?", "acceptedAnswer": {"@type": "Answer", "text": "Имперский галлон примерно на 20 % больше галлона США."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер расхода топлива","item":"https://calcrely.com/ru/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер расхода топлива","url":"https://calcrely.com/ru/fuel-economy-converter.html","description":"Бесплатный конвертер расхода топлива: мили на галлон (США и Великобритания) в литры на 100 км, километры на литр и галлоны на 100 миль по коэффициентам NIST.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько л/100 км в 30 mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Около 7,84 л/100 км (галлоны США)."}}, {"@type": "Question", "name": "Как перевести л/100 км в mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите 235,215 на значение л/100 км (mpg США) или 282,481 (mpg UK)."}}, {"@type": "Question", "name": "Сколько mpg в 15 км/л?", "acceptedAnswer": {"@type": "Answer", "text": "Около 35,3 mpg (США) или 42,4 mpg (UK)."}}, {"@type": "Question", "name": "Почему британский mpg больше?", "acceptedAnswer": {"@type": "Answer", "text": "Имперский галлон примерно на 20 % больше галлона США."}}, {"@type": "Question", "name": "Сколько топлива и денег нужно на 500 км при расходе 7 л/100 км?", "acceptedAnswer": {"@type": "Answer", "text": "500 × 7 ÷ 100 = 35 литров; при цене 1,80 за литр это 63,00, или 12,60 на 100 км. В американских единицах 300 миль при 30 mpg — это 10 галлонов, которые стоят 35,00 при 3,50 за галлон. Инструмент стоимости топлива выше сочетает все эти единицы."}}]}</script>
 </body>
 </html>

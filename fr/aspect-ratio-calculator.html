@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9v-1h3"/><path d="M18 15v1h-3"/></svg></div>
   <h1>Calculateur de format d’image</h1>
   <p>Le format (ou ratio) est la proportion entre largeur et hauteur. Saisissez une taille pour obtenir son format simplifié, puis une nouvelle largeur ou hauteur pour conserver les proportions lors d’un redimensionnement.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="asr">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le rapport est simplifié en divisant par le plus grand commun diviseur (1920 ÷ 120 : 1080 ÷ 120 = 16:9). Nouvelle hauteur = nouvelle largeur × hauteur ÷ largeur ; nouvelle largeur = nouvelle hauteur × largeur ÷ hauteur. La forme simplifiée n’apparaît que pour des nombres entiers.</span></p>
 </div>
+
+<!--asd-->
+<div class="calc" id="asd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Largeur et hauteur d’écran à partir de la diagonale (TV, moniteur)</h2></div>
+  <p class="desc">Une TV de 55 pouces rentre-t-elle ? Saisissez la diagonale et le format (16:9, 21:9, 4:3…) pour obtenir la largeur et la hauteur réelles en pouces et en centimètres.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="asdD">Diagonale de l’écran</label><input id="asdD" type="number" step="any" min="0" value="55" inputmode="decimal"></div>
+    <div class="field"><label for="asdU">Unité</label><select id="asdU"><option value="in" selected>pouces</option><option value="cm">centimètres</option></select></div>
+    <div class="field"><label for="asdW">Format : largeur</label><input id="asdW" type="number" step="any" min="0" value="16" inputmode="decimal"></div>
+    <div class="field"><label for="asdH">Format : hauteur</label><input id="asdH" type="number" step="any" min="0" value="9" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Largeur × hauteur</span><span class="big" id="asdWH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dans l’autre unité</span><b id="asdWH2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Surface de l’écran</span><b id="asdA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diagonale dans l’autre unité</span><b id="asdD2" dir="ltr">—</b></div>
+    <p class="b3-msg" id="asdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Pour un format L:H et une diagonale d : largeur = d × L ÷ √(L² + H²) et hauteur = d × H ÷ √(L² + H²). 1 pouce = 2,54 cm. Ce sont les dimensions de l’image ; le téléviseur avec son cadre et son pied est un peu plus grand.</span></p>
+</div>
+<!--/asd-->
 
 <article class="article"><div class="article-body">
   <h2>Formats courants</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Comment calculer un format ?</div><div class="faq-a">Divisez largeur et hauteur par leur PGCD ; pour 1920 × 1080 c’est 120, soit 16:9.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle taille en 16:9 pour 1280 pixels de large ?</div><div class="faq-a">1280 × 720.</div></div>
   <div class="faq-item"><div class="faq-q">Quel format pour les Shorts, Reels et TikTok ?</div><div class="faq-a">Vertical 9:16, par exemple 1080 × 1920 pixels.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle est la taille d’une TV de 55 pouces en cm ?</div><div class="faq-a">L’écran d’une TV 55 pouces au format 16:9 mesure environ 121,8 × 68,5 cm (47,9 × 27,0 pouces), car √(16² + 9²) ≈ 18,36 et 55 × 16 ÷ 18,36 ≈ 47,9. Une 65 pouces fait environ 143,9 × 80,9 cm. Ajoutez quelques centimètres pour le cadre avant de mesurer un mur ou un meuble.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de format d’image","item":"https://calcrely.com/fr/aspect-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de format d’image","url":"https://calcrely.com/fr/aspect-ratio-calculator.html","description":"Calculateur de ratio gratuit : format simplifié de toute largeur et hauteur (1920 × 1080 = 16:9) et dimension manquante pour redimensionner.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le format de 1920 × 1080 ?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 (environ 1,78:1)."}}, {"@type": "Question", "name": "Comment calculer un format ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez largeur et hauteur par leur PGCD ; pour 1920 × 1080 c’est 120, soit 16:9."}}, {"@type": "Question", "name": "Quelle taille en 16:9 pour 1280 pixels de large ?", "acceptedAnswer": {"@type": "Answer", "text": "1280 × 720."}}, {"@type": "Question", "name": "Quel format pour les Shorts, Reels et TikTok ?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical 9:16, par exemple 1080 × 1920 pixels."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de format d’image","item":"https://calcrely.com/fr/aspect-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de format d’image","url":"https://calcrely.com/fr/aspect-ratio-calculator.html","description":"Calculateur de ratio gratuit : format simplifié de toute largeur et hauteur (1920 × 1080 = 16:9) et dimension manquante pour redimensionner.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le format de 1920 × 1080 ?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 (environ 1,78:1)."}}, {"@type": "Question", "name": "Comment calculer un format ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez largeur et hauteur par leur PGCD ; pour 1920 × 1080 c’est 120, soit 16:9."}}, {"@type": "Question", "name": "Quelle taille en 16:9 pour 1280 pixels de large ?", "acceptedAnswer": {"@type": "Answer", "text": "1280 × 720."}}, {"@type": "Question", "name": "Quel format pour les Shorts, Reels et TikTok ?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical 9:16, par exemple 1080 × 1920 pixels."}}, {"@type": "Question", "name": "Quelle est la taille d’une TV de 55 pouces en cm ?", "acceptedAnswer": {"@type": "Answer", "text": "L’écran d’une TV 55 pouces au format 16:9 mesure environ 121,8 × 68,5 cm (47,9 × 27,0 pouces), car √(16² + 9²) ≈ 18,36 et 55 × 16 ÷ 18,36 ≈ 47,9. Une 65 pouces fait environ 143,9 × 80,9 cm. Ajoutez quelques centimètres pour le cadre avant de mesurer un mur ou un meuble."}}]}</script>
 </body>
 </html>

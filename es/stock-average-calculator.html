@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Calculadora de precio medio de acciones</h1>
   <p>Si compra la misma acción o fondo varias veces a precios distintos, el precio medio por acción indica su punto de equilibrio. Esta calculadora combina hasta cuatro compras y las compara con el precio actual.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Precio medio = (Σ acciones × precio + comisiones) ÷ Σ acciones. Valor de mercado = acciones × precio actual; ganancia o pérdida = valor − coste total. Antes de impuestos, sin dividendos ni splits.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Acciones a comprar para alcanzar un precio medio objetivo</h2></div>
+  <p class="desc">¿Quieres promediar a la baja? Introduce tus acciones, tu precio medio, la cotización actual y la media que buscas: verás cuántas acciones comprar y cuánto cuesta.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Acciones que tienes</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Tu precio medio por acción</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Cotización actual por acción</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Precio medio objetivo</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Acciones a comprar</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Coste de la compra</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Acciones tras la compra</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total invertido tras la compra</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Acciones nuevas = acciones × (precio medio − objetivo) ÷ (objetivo − cotización). El objetivo debe estar entre la cotización actual y tu precio medio; cuanto más cerca de la cotización, más acciones necesitas. No incluye comisiones: es un cálculo, no un consejo de inversión.</span></p>
+  <div hidden><span data-tr="staErr">El objetivo debe estar entre la cotización actual y tu precio medio.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Promediar a la baja, en números</h2>
   <p>Comprar 100 acciones a 50 $ y otras 100 a 30 $ da 200 acciones por 8.000 $: una media de 40 $. Basta con que la acción vuelva a 40 $, no a 50 $, para no perder. La tabla muestra el ejemplo.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Compra</th><th>Acciones</th><th>Precio</th><th>Coste</th></tr></thead><tbody><tr><td>Compra 1</td><td dir="ltr">100</td><td dir="ltr">50,00</td><td dir="ltr">5.000,00</td></tr><tr><td>Compra 2</td><td dir="ltr">100</td><td dir="ltr">30,00</td><td dir="ltr">3.000,00</td></tr><tr><td>Total / media</td><td dir="ltr">200</td><td dir="ltr">40,00</td><td dir="ltr">8.000,00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué es promediar a la baja?</div><div class="faq-a">Comprar más acciones tras una caída, lo que reduce el precio medio.</div></div>
   <div class="faq-item"><div class="faq-q">¿Incluyo las comisiones?</div><div class="faq-a">Sí: forman parte del coste y elevan el punto de equilibrio.</div></div>
   <div class="faq-item"><div class="faq-q">¿Sirve para cripto y ETF?</div><div class="faq-a">Sí, el cálculo es igual para cualquier activo comprado por unidades; se admiten fracciones.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántas acciones tengo que comprar para bajar mi precio medio?</div><div class="faq-a">Calcula acciones × (precio medio − objetivo) ÷ (objetivo − cotización). Con 100 acciones a una media de 50, cotización de 30 y objetivo de 40: 100 × (50 − 40) ÷ (40 − 30) = 100 acciones, que cuestan 3.000, y quedas con 200 acciones por 8.000 en total. Un objetivo de 35 exigiría 300 acciones: los últimos pasos hacia el precio de mercado salen caros.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de precio medio de acciones","item":"https://calcrely.com/es/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de precio medio de acciones","url":"https://calcrely.com/es/stock-average-calculator.html","description":"Calculadora de precio medio gratis: introduzca hasta cuatro compras para obtener el precio medio por acción, el coste total con comisiones.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el precio medio de mis acciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sume el coste de cada compra (acciones × precio, más comisiones) y divida entre el total de acciones."}}, {"@type": "Question", "name": "¿Qué es promediar a la baja?", "acceptedAnswer": {"@type": "Answer", "text": "Comprar más acciones tras una caída, lo que reduce el precio medio."}}, {"@type": "Question", "name": "¿Incluyo las comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: forman parte del coste y elevan el punto de equilibrio."}}, {"@type": "Question", "name": "¿Sirve para cripto y ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el cálculo es igual para cualquier activo comprado por unidades; se admiten fracciones."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de precio medio de acciones","item":"https://calcrely.com/es/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de precio medio de acciones","url":"https://calcrely.com/es/stock-average-calculator.html","description":"Calculadora de precio medio gratis: introduzca hasta cuatro compras para obtener el precio medio por acción, el coste total con comisiones.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el precio medio de mis acciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sume el coste de cada compra (acciones × precio, más comisiones) y divida entre el total de acciones."}}, {"@type": "Question", "name": "¿Qué es promediar a la baja?", "acceptedAnswer": {"@type": "Answer", "text": "Comprar más acciones tras una caída, lo que reduce el precio medio."}}, {"@type": "Question", "name": "¿Incluyo las comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: forman parte del coste y elevan el punto de equilibrio."}}, {"@type": "Question", "name": "¿Sirve para cripto y ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el cálculo es igual para cualquier activo comprado por unidades; se admiten fracciones."}}, {"@type": "Question", "name": "¿Cuántas acciones tengo que comprar para bajar mi precio medio?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula acciones × (precio medio − objetivo) ÷ (objetivo − cotización). Con 100 acciones a una media de 50, cotización de 30 y objetivo de 40: 100 × (50 − 40) ÷ (40 − 30) = 100 acciones, que cuestan 3.000, y quedas con 200 acciones por 8.000 en total. Un objetivo de 35 exigiría 300 acciones: los últimos pasos hacia el precio de mercado salen caros."}}]}</script>
 </body>
 </html>

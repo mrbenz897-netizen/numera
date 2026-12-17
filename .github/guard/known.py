@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 2 (#rmy..#pcm)
+ ('roman-numeral-converter.html', {'rmyD': '2027-06-12', 'rmyF': 'mdy', 'rmyS': 'dot'}, {'rmyOut': T('VI.XII.MMXXVII'), 'rmyY': T('MMXXVII')}),
+ ('week-number-calculator.html', {'wkrY': 2026, 'wkrW': 53}, {'wkrN': A(53, 0), 'wkrMon': T('28 December 2026'), 'wkrSun': T('3 January 2027')}),
+ ('stock-average-calculator.html', {'staS': 100, 'staA': 50, 'staP': 30, 'staT': 35}, {'staN': A(300, 0.01), 'staC': A(9000, 0.01), 'staInv': A(14000, 0.01)}),
+ ('square-root-calculator.html', {'sqnX': -32, 'sqnN': 5}, {'sqnR': A(-2, 0.000001), 'sqnChk': A(-32, 0.0001)}),
+ ('data-storage-converter.html', {'dltS': 50, 'dltSU': 'GB', 'dltV': 100, 'dltVU': 'mbps'}, {'dltT': T('1:06:40'), 'dltSec': A(4000, 0.5), 'dltMb': A(400000, 0.5)}),
+ ('fuel-economy-converter.html', {'ftcD': 300, 'ftcDU': 'mi', 'ftcC': 30, 'ftcCU': 'mpgus', 'ftcP': 3.5, 'ftcPU': 'usg'}, {'ftcCost': A(35, 0.01), 'ftcL': A(37.85, 0.01)}),
+ ('aspect-ratio-calculator.html', {'asdD': 55, 'asdU': 'in', 'asdW': 16, 'asdH': 9}, {'asdWH': A(47.9, 0.05), 'asdWH2': A(121.8, 0.05), 'asdD2': A(139.7, 0.05)}),
+ ('number-base-converter.html', {'nbtN': -42, 'nbtB': '8'}, {'nbtBin': T('1101 0110'), 'nbtHex': T('0xD6')}),
+ ('cagr-calculator.html', {'cgyP': 10000, 'cgyR': 7, 'cgyN': 10}, {'cgyF': A(19671.51, 0.01), 'cgyD': A(10.24, 0.01)}),
+ ('percent-error-calculator.html', {'pcmA': 50, 'pcmB': 75}, {'pcmCh': A(50, 0.01), 'pcmBack': A(-33.33, 0.01), 'pcmDiff': A(40, 0.01)}),
     # 17 Dec 2026 converter upgrades (#uxa..#uxj)
  ('cm-to-inches-converter.html', {'uxaCm': 30, 'uxaPr': '16'}, {'uxaFr': T('11 13/16'), 'uxaDec': A(11.811, 0.001)}),
  ('feet-to-meters-converter.html', {'uxbFt': 6.2}, {'uxbFtIn': T('2 3/8'), 'uxbM': A(1.88976, 0.0001)}),

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 19h16M7 5v14M12 5v14M17 5v14"/></svg></div>
   <h1>罗马数字转换器</h1>
   <p>输入数字（如 2026）或罗马数字（如 MMXXVI），转换器会自动识别并显示结果和步骤。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="rom">
@@ -115,6 +115,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>数字从最大值开始依次组成：M=1000、CM=900、D=500、CD=400、C=100、XC=90、L=50、XL=40、X=10、IX=9、V=5、IV=4、I=1。罗马数字从左到右读，位于较大符号前的较小符号要减去；结果会通过反向转换进行核对。</span></p>
 </div>
+
+<!--rmy-->
+<div class="calc" id="rmy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>日期转罗马数字</h2></div>
+  <p class="desc">常用于纹身、婚戒和请柬：把任意日期转换成罗马数字，可选日-月-年、月-日-年或年-月-日顺序和分隔符。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rmyD">日期</label><input id="rmyD" type="date" value="2027-06-12"></div>
+    <div class="field"><label for="rmyF">顺序</label><select id="rmyF"><option value="dmy" selected>日 · 月 · 年</option><option value="mdy">月 · 日 · 年（美式）</option><option value="ymd">年 · 月 · 日</option></select></div>
+    <div class="field"><label for="rmyS">分隔符</label><select id="rmyS"><option value="dot" selected>点（.）</option><option value="mid">间隔点（·）</option><option value="slash">斜线（/）</option><option value="dash">短横线（-）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">罗马数字日期</span><span class="big" id="rmyOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>年份</span><b id="rmyY" dir="ltr">—</b></div>
+    <div class="rrow"><span>各部分</span><b id="rmyParts" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rmyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>日、月、年分别用 I、V、X、L、C、D、M 及减法组合（IV、IX、XL、XC、CD、CM）转换。例如：2027 = MM + XX + VII = MMXXVII。</span></p>
+</div>
+<!--/rmy-->
 
 <article class="article"><div class="article-body">
   <h2>七个罗马符号</h2>
@@ -138,6 +158,7 @@
   <div class="faq-item"><div class="faq-q">为什么 4 写作 IV 而不是 IIII？</div><div class="faq-a">标准写法使用减法：V 前面的 I 表示 5 − 1。有些钟表为了美观用 IIII，但标准写法是 IV。</div></div>
   <div class="faq-item"><div class="faq-q">最大的罗马数字是多少？</div><div class="faq-a">标准写法中为 3999 = MMMCMXCIX。更大的数字需要在符号上方加横线（×1000）。</div></div>
   <div class="faq-item"><div class="faq-q">罗马数字有零吗？</div><div class="faq-a">没有。罗马数字系统没有表示零的符号。</div></div>
+  <div class="faq-item"><div class="faq-q">日期怎么写成罗马数字？</div><div class="faq-a">把日、月、年分别转换后再连起来：2027 年 6 月 12 日按日-月-年写作 XII.VI.MMXXVII，按美式月-日-年写作 VI.XII.MMXXVII。2027 年 = MM（2000）+ XX（20）+ VII（7）。各部分可用点、短横线、斜线或间隔点分隔。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -179,7 +200,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"罗马数字转换器","item":"https://calcrely.com/zh/roman-numeral-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"罗马数字转换器","url":"https://calcrely.com/zh/roman-numeral-converter.html","description":"免费罗马数字转换器：将 1 到 3999 的任意数字转换为罗马数字，或把罗马数字读成普通数字，附逐步分解和符号表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 用罗马数字怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "MMXXVI：MM = 2000，XX = 20，VI = 6。"}}, {"@type": "Question", "name": "为什么 4 写作 IV 而不是 IIII？", "acceptedAnswer": {"@type": "Answer", "text": "标准写法使用减法：V 前面的 I 表示 5 − 1。有些钟表为了美观用 IIII，但标准写法是 IV。"}}, {"@type": "Question", "name": "最大的罗马数字是多少？", "acceptedAnswer": {"@type": "Answer", "text": "标准写法中为 3999 = MMMCMXCIX。更大的数字需要在符号上方加横线（×1000）。"}}, {"@type": "Question", "name": "罗马数字有零吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。罗马数字系统没有表示零的符号。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"罗马数字转换器","item":"https://calcrely.com/zh/roman-numeral-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"罗马数字转换器","url":"https://calcrely.com/zh/roman-numeral-converter.html","description":"免费罗马数字转换器：将 1 到 3999 的任意数字转换为罗马数字，或把罗马数字读成普通数字，附逐步分解和符号表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 用罗马数字怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "MMXXVI：MM = 2000，XX = 20，VI = 6。"}}, {"@type": "Question", "name": "为什么 4 写作 IV 而不是 IIII？", "acceptedAnswer": {"@type": "Answer", "text": "标准写法使用减法：V 前面的 I 表示 5 − 1。有些钟表为了美观用 IIII，但标准写法是 IV。"}}, {"@type": "Question", "name": "最大的罗马数字是多少？", "acceptedAnswer": {"@type": "Answer", "text": "标准写法中为 3999 = MMMCMXCIX。更大的数字需要在符号上方加横线（×1000）。"}}, {"@type": "Question", "name": "罗马数字有零吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。罗马数字系统没有表示零的符号。"}}, {"@type": "Question", "name": "日期怎么写成罗马数字？", "acceptedAnswer": {"@type": "Answer", "text": "把日、月、年分别转换后再连起来：2027 年 6 月 12 日按日-月-年写作 XII.VI.MMXXVII，按美式月-日-年写作 VI.XII.MMXXVII。2027 年 = MM（2000）+ XX（20）+ VII（7）。各部分可用点、短横线、斜线或间隔点分隔。"}}]}</script>
 </body>
 </html>

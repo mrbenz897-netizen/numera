@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9v-1h3"/><path d="M18 15v1h-3"/></svg></div>
   <h1>Calculadora de relación de aspecto</h1>
   <p>La relación de aspecto es la proporción entre ancho y alto. Introduzca un tamaño para ver su relación simplificada y después un nuevo ancho o alto para mantener las proporciones al redimensionar.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="asr">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La relación se simplifica dividiendo entre el máximo común divisor (1920 ÷ 120 : 1080 ÷ 120 = 16:9). Nuevo alto = nuevo ancho × alto ÷ ancho; nuevo ancho = nuevo alto × ancho ÷ alto. La forma simplificada solo aparece con números enteros.</span></p>
 </div>
+
+<!--asd-->
+<div class="calc" id="asd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ancho y alto de pantalla según la diagonal (TV y monitor)</h2></div>
+  <p class="desc">¿Cabe una tele de 55 pulgadas? Introduce la diagonal y la relación de aspecto (16:9, 21:9, 4:3…) para obtener el ancho y el alto reales en pulgadas y centímetros.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="asdD">Diagonal de la pantalla</label><input id="asdD" type="number" step="any" min="0" value="55" inputmode="decimal"></div>
+    <div class="field"><label for="asdU">Unidad</label><select id="asdU"><option value="in" selected>pulgadas</option><option value="cm">centímetros</option></select></div>
+    <div class="field"><label for="asdW">Relación: ancho</label><input id="asdW" type="number" step="any" min="0" value="16" inputmode="decimal"></div>
+    <div class="field"><label for="asdH">Relación: alto</label><input id="asdH" type="number" step="any" min="0" value="9" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ancho × alto</span><span class="big" id="asdWH" dir="ltr">—</span></div>
+    <div class="rrow"><span>En la otra unidad</span><b id="asdWH2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Superficie de la pantalla</span><b id="asdA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diagonal en la otra unidad</span><b id="asdD2" dir="ltr">—</b></div>
+    <p class="b3-msg" id="asdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Con relación A:H y diagonal d, ancho = d × A ÷ √(A² + H²) y alto = d × H ÷ √(A² + H²). 1 pulgada = 2,54 cm. Son las medidas de la imagen; el televisor con marco y peana es algo mayor.</span></p>
+</div>
+<!--/asd-->
 
 <article class="article"><div class="article-body">
   <h2>Relaciones de aspecto comunes</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula la relación de aspecto?</div><div class="faq-a">Divida ancho y alto entre su máximo común divisor; para 1920 × 1080 es 120, que da 16:9.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué tamaño tiene 16:9 con 1280 píxeles de ancho?</div><div class="faq-a">1280 × 720.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué relación usan Shorts, Reels y TikTok?</div><div class="faq-a">Vertical 9:16, por ejemplo 1080 × 1920 píxeles.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto mide una tele de 55 pulgadas en cm?</div><div class="faq-a">La pantalla de una tele de 55 pulgadas 16:9 mide unos 121,8 × 68,5 cm (47,9 × 27,0 pulgadas), porque √(16² + 9²) ≈ 18,36 y 55 × 16 ÷ 18,36 ≈ 47,9. Una de 65 pulgadas mide unos 143,9 × 80,9 cm. Suma unos centímetros por el marco al medir la pared o el mueble.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de relación de aspecto","item":"https://calcrely.com/es/aspect-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de relación de aspecto","url":"https://calcrely.com/es/aspect-ratio-calculator.html","description":"Calculadora de relación de aspecto gratis: simplifica cualquier ancho y alto (1920 × 1080 = 16:9) y calcula el lado que falta al redimensionar.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué relación de aspecto tiene 1920 × 1080?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 (unos 1,78:1)."}}, {"@type": "Question", "name": "¿Cómo se calcula la relación de aspecto?", "acceptedAnswer": {"@type": "Answer", "text": "Divida ancho y alto entre su máximo común divisor; para 1920 × 1080 es 120, que da 16:9."}}, {"@type": "Question", "name": "¿Qué tamaño tiene 16:9 con 1280 píxeles de ancho?", "acceptedAnswer": {"@type": "Answer", "text": "1280 × 720."}}, {"@type": "Question", "name": "¿Qué relación usan Shorts, Reels y TikTok?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical 9:16, por ejemplo 1080 × 1920 píxeles."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de relación de aspecto","item":"https://calcrely.com/es/aspect-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de relación de aspecto","url":"https://calcrely.com/es/aspect-ratio-calculator.html","description":"Calculadora de relación de aspecto gratis: simplifica cualquier ancho y alto (1920 × 1080 = 16:9) y calcula el lado que falta al redimensionar.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué relación de aspecto tiene 1920 × 1080?", "acceptedAnswer": {"@type": "Answer", "text": "16:9 (unos 1,78:1)."}}, {"@type": "Question", "name": "¿Cómo se calcula la relación de aspecto?", "acceptedAnswer": {"@type": "Answer", "text": "Divida ancho y alto entre su máximo común divisor; para 1920 × 1080 es 120, que da 16:9."}}, {"@type": "Question", "name": "¿Qué tamaño tiene 16:9 con 1280 píxeles de ancho?", "acceptedAnswer": {"@type": "Answer", "text": "1280 × 720."}}, {"@type": "Question", "name": "¿Qué relación usan Shorts, Reels y TikTok?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical 9:16, por ejemplo 1080 × 1920 píxeles."}}, {"@type": "Question", "name": "¿Cuánto mide una tele de 55 pulgadas en cm?", "acceptedAnswer": {"@type": "Answer", "text": "La pantalla de una tele de 55 pulgadas 16:9 mide unos 121,8 × 68,5 cm (47,9 × 27,0 pulgadas), porque √(16² + 9²) ≈ 18,36 y 55 × 16 ÷ 18,36 ≈ 47,9. Una de 65 pulgadas mide unos 143,9 × 80,9 cm. Suma unos centímetros por el marco al medir la pared o el mueble."}}]}</script>
 </body>
 </html>

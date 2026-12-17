@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></div>
   <h1>Calculateur de CAGR (TCAC)</h1>
   <p>Le taux de croissance annuel composé (TCAC, ou CAGR en anglais) est le taux annuel constant qui mènerait un placement, un chiffre d’affaires ou toute autre grandeur de sa valeur initiale à sa valeur finale sur une période donnée, en lissant les variations intermédiaires.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -120,6 +120,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>TCAC = (valeur finale ÷ valeur initiale)^(1 ÷ années) − 1. Croissance totale = finale ÷ initiale − 1. La valeur de l’année suivante applique le même taux une fois de plus : une illustration, pas une prévision.</span></p>
 </div>
+
+<!--cgy-->
+<div class="calc" id="cgy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Valeur future à partir d’un TCAC (et temps de doublement)</h2></div>
+  <p class="desc">Vous connaissez déjà le taux de croissance annuel composé ? Saisissez un montant de départ, un TCAC et une durée pour obtenir la valeur finale, le gain total et le temps de doublement.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgyP">Valeur de départ</label><input id="cgyP" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cgyR">TCAC (% par an)</label><input id="cgyR" type="number" step="any" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="cgyN">Années</label><input id="cgyN" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valeur finale</span><span class="big" id="cgyF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gain total</span><b id="cgyG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Multiple de croissance</span><b id="cgyM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Années pour doubler</span><b id="cgyD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cgyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Valeur finale = départ × (1 + TCAC)^années. Temps de doublement = ln 2 ÷ ln(1 + TCAC) ; la règle de 72 (72 ÷ taux) en donne une approximation rapide. Le TCAC lisse la trajectoire : les rendements réels varient d’une année à l’autre.</span></p>
+</div>
+<!--/cgy-->
 
 <article class="article"><div class="article-body">
   <h2>Ce que dit le TCAC</h2>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Le TCAC est-il le rendement annuel moyen ?</div><div class="faq-a">Non. La moyenne simple de rendements variables dépasse généralement le TCAC, qui est un taux géométrique.</div></div>
   <div class="faq-item"><div class="faq-q">Puis-je utiliser des mois ?</div><div class="faq-a">Oui : saisissez la durée en années décimales, par exemple 18 mois = 1,5.</div></div>
   <div class="faq-item"><div class="faq-q">Quel taux double un capital en 10 ans ?</div><div class="faq-a">Environ 7,18 % par an.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien vaudront 10 000 après 10 ans à un TCAC de 7 % ?</div><div class="faq-a">10 000 × 1,07¹⁰ = 19 671,51, soit un gain de 9 671,51 (96,7 %). À 7 %, un capital double en ln 2 ÷ ln 1,07 ≈ 10,24 ans ; la règle de 72 donne 72 ÷ 7 ≈ 10,3. À 10 % par an, les mêmes 10 000 deviennent 25 937,42.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de CAGR (TCAC)","item":"https://calcrely.com/fr/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de CAGR (TCAC)","url":"https://calcrely.com/fr/cagr-calculator.html","description":"Calculateur de CAGR gratuit : saisissez une valeur initiale, une valeur finale et le nombre d’années pour obtenir le taux de croissance annuel composé (TCAC).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule du TCAC ?", "acceptedAnswer": {"@type": "Answer", "text": "TCAC = (valeur finale ÷ valeur initiale)^(1 ÷ nombre d’années) − 1."}}, {"@type": "Question", "name": "Le TCAC est-il le rendement annuel moyen ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La moyenne simple de rendements variables dépasse généralement le TCAC, qui est un taux géométrique."}}, {"@type": "Question", "name": "Puis-je utiliser des mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : saisissez la durée en années décimales, par exemple 18 mois = 1,5."}}, {"@type": "Question", "name": "Quel taux double un capital en 10 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 7,18 % par an."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de CAGR (TCAC)","item":"https://calcrely.com/fr/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de CAGR (TCAC)","url":"https://calcrely.com/fr/cagr-calculator.html","description":"Calculateur de CAGR gratuit : saisissez une valeur initiale, une valeur finale et le nombre d’années pour obtenir le taux de croissance annuel composé (TCAC).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule du TCAC ?", "acceptedAnswer": {"@type": "Answer", "text": "TCAC = (valeur finale ÷ valeur initiale)^(1 ÷ nombre d’années) − 1."}}, {"@type": "Question", "name": "Le TCAC est-il le rendement annuel moyen ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La moyenne simple de rendements variables dépasse généralement le TCAC, qui est un taux géométrique."}}, {"@type": "Question", "name": "Puis-je utiliser des mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : saisissez la durée en années décimales, par exemple 18 mois = 1,5."}}, {"@type": "Question", "name": "Quel taux double un capital en 10 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 7,18 % par an."}}, {"@type": "Question", "name": "Combien vaudront 10 000 après 10 ans à un TCAC de 7 % ?", "acceptedAnswer": {"@type": "Answer", "text": "10 000 × 1,07¹⁰ = 19 671,51, soit un gain de 9 671,51 (96,7 %). À 7 %, un capital double en ln 2 ÷ ln 1,07 ≈ 10,24 ans ; la règle de 72 donne 72 ÷ 7 ≈ 10,3. À 10 % par an, les mêmes 10 000 deviennent 25 937,42."}}]}</script>
 </body>
 </html>

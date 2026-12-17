@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
   <h1>Data Storage Converter</h1>
   <p>Storage sizes are written with two different systems of prefixes: decimal (kB, MB, GB, powers of 1000) and binary (KiB, MiB, GiB, powers of 1024). This converter shows a value in both at once.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dsc">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Decimal (SI) prefixes: 1 kB = 1,000 bytes, 1 MB = 1,000² bytes, 1 GB = 1,000³ bytes. Binary (IEC) prefixes: 1 KiB = 1,024 bytes, 1 MiB = 1,024² bytes, 1 GiB = 1,024³ bytes. 1 byte = 8 bits. Results are shown to six significant digits.</span></p>
 </div>
 
+<!--dlt-->
+<div class="calc" id="dlt">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Download and Upload Time Calculator</h2></div>
+  <p class="desc">How long will a 50 GB game, a 4 GB film or a 1 TB backup take? Enter the file size and your connection speed — internet speeds are in bits, file sizes in bytes, and this tool handles the factor of 8.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dltS">File size</label><input id="dltS" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="dltSU">Size unit</label><select id="dltSU"><option value="MB">megabytes (MB)</option><option value="GB" selected>gigabytes (GB)</option><option value="TB">terabytes (TB)</option></select></div>
+    <div class="field"><label for="dltV">Connection speed</label><input id="dltV" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dltVU">Speed unit</label><select id="dltVU"><option value="mbps" selected>Mbit/s (Mbps)</option><option value="gbps">Gbit/s (Gbps)</option><option value="mbs">MB/s (megabytes per second)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Time (h:mm:ss)</span><span class="big" id="dltT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Seconds</span><b id="dltSec" dir="ltr">—</b></div>
+    <div class="rrow"><span>Data in megabits</span><b id="dltMb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dltMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Time = size × 8 ÷ speed, with decimal units (1 GB = 1,000 MB, 1 byte = 8 bits). This is the ideal time at full speed; real transfers are slower because of protocol overhead, Wi-Fi and server limits.</span></p>
+</div>
+<!--/dlt-->
+
 <article class="article"><div class="article-body">
   <h2>Why a 1 TB drive shows less</h2>
   <p>Drive makers use decimal units: 1 TB = 10¹² bytes. Many operating systems divide by powers of 1024 and still label the result “GB” or “TB”. 10¹² bytes is 931.3 GiB, which is why a new “1 TB” drive seems to be missing space. The table shows the effect for common sizes.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Advertised</th><th>Shown by many operating systems</th><th>Difference</th></tr></thead><tbody><tr><td>128 GB</td><td dir="ltr">119.21 GiB</td><td dir="ltr">6.9 % smaller number</td></tr><tr><td>256 GB</td><td dir="ltr">238.42 GiB</td><td dir="ltr">6.9 % smaller number</td></tr><tr><td>500 GB</td><td dir="ltr">465.66 GiB</td><td dir="ltr">6.9 % smaller number</td></tr><tr><td>1,000 GB</td><td dir="ltr">931.32 GiB</td><td dir="ltr">6.9 % smaller number</td></tr><tr><td>2,000 GB</td><td dir="ltr">1,862.65 GiB</td><td dir="ltr">6.9 % smaller number</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">How many GiB is 1 TB?</div><div class="faq-a">1 TB = 10¹² bytes ≈ 931.32 GiB.</div></div>
   <div class="faq-item"><div class="faq-q">How many bits are in a byte?</div><div class="faq-a">Eight.</div></div>
   <div class="faq-item"><div class="faq-q">How many MB are in a GB?</div><div class="faq-a">1,000 MB in a GB, or 1,024 MiB in a GiB.</div></div>
+  <div class="faq-item"><div class="faq-q">How long does it take to download 50 GB at 100 Mbps?</div><div class="faq-a">50 GB = 50,000 MB = 400,000 megabits (× 8). At 100 Mbps that takes 400,000 ÷ 100 = 4,000 seconds ≈ 1 h 7 min (1:06:40). At 1 Gbps it would be 6 min 40 s. Internet speeds are quoted in megabits per second, so forgetting the factor 8 makes estimates 8 times too optimistic.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,7 +211,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Data Storage Converter","item":"https://calcrely.com/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Data Storage Converter","url":"https://calcrely.com/data-storage-converter.html","description":"Free data storage converter: convert between bits, bytes, kilobytes, megabytes, gigabytes and terabytes, and the binary kibibytes, mebibytes and gibibytes. See why a 1 TB drive shows about 931 GiB.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 1 KB 1000 or 1024 bytes?", "acceptedAnswer": {"@type": "Answer", "text": "Under the SI and IEC standards, 1 kB = 1,000 bytes and 1 KiB = 1,024 bytes. Some software still uses “KB” for 1,024 bytes."}}, {"@type": "Question", "name": "How many GiB is 1 TB?", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² bytes ≈ 931.32 GiB."}}, {"@type": "Question", "name": "How many bits are in a byte?", "acceptedAnswer": {"@type": "Answer", "text": "Eight."}}, {"@type": "Question", "name": "How many MB are in a GB?", "acceptedAnswer": {"@type": "Answer", "text": "1,000 MB in a GB, or 1,024 MiB in a GiB."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Data Storage Converter","item":"https://calcrely.com/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Data Storage Converter","url":"https://calcrely.com/data-storage-converter.html","description":"Free data storage converter: convert between bits, bytes, kilobytes, megabytes, gigabytes and terabytes, and the binary kibibytes, mebibytes and gibibytes. See why a 1 TB drive shows about 931 GiB.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is 1 KB 1000 or 1024 bytes?", "acceptedAnswer": {"@type": "Answer", "text": "Under the SI and IEC standards, 1 kB = 1,000 bytes and 1 KiB = 1,024 bytes. Some software still uses “KB” for 1,024 bytes."}}, {"@type": "Question", "name": "How many GiB is 1 TB?", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² bytes ≈ 931.32 GiB."}}, {"@type": "Question", "name": "How many bits are in a byte?", "acceptedAnswer": {"@type": "Answer", "text": "Eight."}}, {"@type": "Question", "name": "How many MB are in a GB?", "acceptedAnswer": {"@type": "Answer", "text": "1,000 MB in a GB, or 1,024 MiB in a GiB."}}, {"@type": "Question", "name": "How long does it take to download 50 GB at 100 Mbps?", "acceptedAnswer": {"@type": "Answer", "text": "50 GB = 50,000 MB = 400,000 megabits (× 8). At 100 Mbps that takes 400,000 ÷ 100 = 4,000 seconds ≈ 1 h 7 min (1:06:40). At 1 Gbps it would be 6 min 40 s. Internet speeds are quoted in megabits per second, so forgetting the factor 8 makes estimates 8 times too optimistic."}}]}</script>
 </body>
 </html>

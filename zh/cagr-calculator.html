@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></div>
   <h1>CAGR 复合年增长率计算器</h1>
   <p>复合年增长率（CAGR）是指投资、营收或任何数量在一段时间内从期初值增长到期末值所对应的恒定年增长率，它平滑了期间的起伏。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -120,6 +120,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>CAGR =（期末值 ÷ 期初值）^(1 ÷ 年数) − 1。总增长 = 期末 ÷ 期初 − 1。“再过一年”的数值只是按相同 CAGR 再计算一次，仅作示意，并非预测。</span></p>
 </div>
+
+<!--cgy-->
+<div class="calc" id="cgy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按年复合增长率计算终值（及翻倍时间）</h2></div>
+  <p class="desc">已经知道年复合增长率？输入初始金额、CAGR 和年数，即可预测期末价值、总收益和翻倍所需时间。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgyP">初始价值</label><input id="cgyP" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cgyR">年复合增长率（%）</label><input id="cgyR" type="number" step="any" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="cgyN">年数</label><input id="cgyN" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">期末价值</span><span class="big" id="cgyF" dir="ltr">—</span></div>
+    <div class="rrow"><span>总收益</span><b id="cgyG" dir="ltr">—</b></div>
+    <div class="rrow"><span>增长倍数</span><b id="cgyM" dir="ltr">—</b></div>
+    <div class="rrow"><span>翻倍所需年数</span><b id="cgyD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cgyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>期末价值 = 初始 × (1 + CAGR)^年数。翻倍时间 = ln 2 ÷ ln(1 + CAGR)；72 法则（72 ÷ 增长率）是快速估算。CAGR 把路径平滑化，实际回报每年都有起伏。</span></p>
+</div>
+<!--/cgy-->
 
 <article class="article"><div class="article-body">
   <h2>CAGR 告诉你什么</h2>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">CAGR 等于平均年收益率吗？</div><div class="faq-a">不等于。收益波动时，各年收益的简单平均通常高于 CAGR；CAGR 是复合（几何）增长率。</div></div>
   <div class="faq-item"><div class="faq-q">可以按月计算吗？</div><div class="faq-a">可以，把期限换算成小数年，例如 18 个月 = 1.5 年。</div></div>
   <div class="faq-item"><div class="faq-q">10 年翻倍对应多少？</div><div class="faq-a">约每年 7.18%。</div></div>
+  <div class="faq-item"><div class="faq-q">10,000 按 7% 年复合增长 10 年后是多少？</div><div class="faq-a">10,000 × 1.07¹⁰ = 19,671.51，收益 9,671.51（96.7%）。按 7% 增长，资金约 ln 2 ÷ ln 1.07 ≈ 10.24 年翻倍；72 法则给出 72 ÷ 7 ≈ 10.3。若每年 10%，同样的 10,000 会变成 25,937.42。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"CAGR 复合年增长率计算器","item":"https://calcrely.com/zh/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"CAGR 复合年增长率计算器","url":"https://calcrely.com/zh/cagr-calculator.html","description":"免费 CAGR 计算器：输入期初值、期末值和年数，即可得到复合年增长率、总增长和增长倍数，附公式和速查表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAGR 的公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "CAGR =（期末值 ÷ 期初值）^(1 ÷ 年数) − 1。"}}, {"@type": "Question", "name": "CAGR 等于平均年收益率吗？", "acceptedAnswer": {"@type": "Answer", "text": "不等于。收益波动时，各年收益的简单平均通常高于 CAGR；CAGR 是复合（几何）增长率。"}}, {"@type": "Question", "name": "可以按月计算吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，把期限换算成小数年，例如 18 个月 = 1.5 年。"}}, {"@type": "Question", "name": "10 年翻倍对应多少？", "acceptedAnswer": {"@type": "Answer", "text": "约每年 7.18%。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"CAGR 复合年增长率计算器","item":"https://calcrely.com/zh/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"CAGR 复合年增长率计算器","url":"https://calcrely.com/zh/cagr-calculator.html","description":"免费 CAGR 计算器：输入期初值、期末值和年数，即可得到复合年增长率、总增长和增长倍数，附公式和速查表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAGR 的公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "CAGR =（期末值 ÷ 期初值）^(1 ÷ 年数) − 1。"}}, {"@type": "Question", "name": "CAGR 等于平均年收益率吗？", "acceptedAnswer": {"@type": "Answer", "text": "不等于。收益波动时，各年收益的简单平均通常高于 CAGR；CAGR 是复合（几何）增长率。"}}, {"@type": "Question", "name": "可以按月计算吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，把期限换算成小数年，例如 18 个月 = 1.5 年。"}}, {"@type": "Question", "name": "10 年翻倍对应多少？", "acceptedAnswer": {"@type": "Answer", "text": "约每年 7.18%。"}}, {"@type": "Question", "name": "10,000 按 7% 年复合增长 10 年后是多少？", "acceptedAnswer": {"@type": "Answer", "text": "10,000 × 1.07¹⁰ = 19,671.51，收益 9,671.51（96.7%）。按 7% 增长，资金约 ln 2 ÷ ln 1.07 ≈ 10.24 年翻倍；72 法则给出 72 ÷ 7 ≈ 10.3。若每年 10%，同样的 10,000 会变成 25,937.42。"}}]}</script>
 </body>
 </html>

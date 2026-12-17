@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Калькулятор средней цены акций</h1>
   <p>Если вы покупаете одну и ту же акцию или фонд несколько раз по разным ценам, средняя цена покупки показывает точку безубыточности. Калькулятор объединяет до четырёх покупок и сравнивает их с текущей ценой.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Средняя цена = (Σ акций × цена + комиссии) ÷ Σ акций. Рыночная стоимость = всего акций × текущая цена; прибыль или убыток = стоимость − затраты. До налогов, без дивидендов и сплитов.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько акций докупить до целевой средней цены</h2></div>
+  <p class="desc">Усредняетесь? Введите количество акций, среднюю цену покупки, текущую цену и желаемую среднюю — узнаете, сколько акций докупить и во что это обойдётся.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Акций у вас</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Ваша средняя цена за акцию</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Текущая цена акции</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Целевая средняя цена</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужно купить акций</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Стоимость покупки</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Акций после покупки</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего вложено после покупки</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Новые акции = акции × (средняя − цель) ÷ (цель − текущая цена). Цель должна лежать между текущей ценой и вашей средней; чем ближе к цене, тем больше акций нужно. Комиссии не учтены; это расчёт, а не инвестиционный совет.</span></p>
+  <div hidden><span data-tr="staErr">Цель должна быть между текущей ценой и вашей средней ценой.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Усреднение вниз в цифрах</h2>
   <p>100 акций по 50 $ и ещё 100 по 30 $ — это 200 акций за 8 000 $, в среднем 40 $. Для безубыточности цене достаточно вернуться к 40 $, а не к 50 $. В таблице — этот пример.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Покупка</th><th>Акции</th><th>Цена</th><th>Затраты</th></tr></thead><tbody><tr><td>Покупка 1</td><td dir="ltr">100</td><td dir="ltr">50,00</td><td dir="ltr">5 000,00</td></tr><tr><td>Покупка 2</td><td dir="ltr">100</td><td dir="ltr">30,00</td><td dir="ltr">3 000,00</td></tr><tr><td>Итого / среднее</td><td dir="ltr">200</td><td dir="ltr">40,00</td><td dir="ltr">8 000,00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Что такое усреднение вниз?</div><div class="faq-a">Докупка акций после падения цены, снижающая среднюю цену покупки.</div></div>
   <div class="faq-item"><div class="faq-q">Учитывать ли комиссии?</div><div class="faq-a">Да — они входят в стоимость покупки и повышают точку безубыточности.</div></div>
   <div class="faq-item"><div class="faq-q">Подходит ли для криптовалют и ETF?</div><div class="faq-a">Да, расчёт одинаков для любого актива, покупаемого единицами; дробные количества допустимы.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько акций докупить, чтобы снизить среднюю цену?</div><div class="faq-a">Считайте акции × (средняя − цель) ÷ (цель − текущая цена). При 100 акциях со средней 50, цене 30 и цели 40: 100 × (50 − 40) ÷ (40 − 30) = 100 акций на 3 000, после чего у вас 200 акций на 8 000. Цель 35 потребовала бы 300 акций — последние шаги к рыночной цене обходятся дорого.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор средней цены акций","item":"https://calcrely.com/ru/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор средней цены акций","url":"https://calcrely.com/ru/stock-average-calculator.html","description":"Бесплатный калькулятор средней цены акций: введите до четырёх покупок и получите среднюю цену за акцию, общие затраты с комиссиями.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать среднюю цену акций?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите стоимость всех покупок (количество × цена плюс комиссии) и разделите на общее количество акций."}}, {"@type": "Question", "name": "Что такое усреднение вниз?", "acceptedAnswer": {"@type": "Answer", "text": "Докупка акций после падения цены, снижающая среднюю цену покупки."}}, {"@type": "Question", "name": "Учитывать ли комиссии?", "acceptedAnswer": {"@type": "Answer", "text": "Да — они входят в стоимость покупки и повышают точку безубыточности."}}, {"@type": "Question", "name": "Подходит ли для криптовалют и ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Да, расчёт одинаков для любого актива, покупаемого единицами; дробные количества допустимы."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор средней цены акций","item":"https://calcrely.com/ru/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор средней цены акций","url":"https://calcrely.com/ru/stock-average-calculator.html","description":"Бесплатный калькулятор средней цены акций: введите до четырёх покупок и получите среднюю цену за акцию, общие затраты с комиссиями.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать среднюю цену акций?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите стоимость всех покупок (количество × цена плюс комиссии) и разделите на общее количество акций."}}, {"@type": "Question", "name": "Что такое усреднение вниз?", "acceptedAnswer": {"@type": "Answer", "text": "Докупка акций после падения цены, снижающая среднюю цену покупки."}}, {"@type": "Question", "name": "Учитывать ли комиссии?", "acceptedAnswer": {"@type": "Answer", "text": "Да — они входят в стоимость покупки и повышают точку безубыточности."}}, {"@type": "Question", "name": "Подходит ли для криптовалют и ETF?", "acceptedAnswer": {"@type": "Answer", "text": "Да, расчёт одинаков для любого актива, покупаемого единицами; дробные количества допустимы."}}, {"@type": "Question", "name": "Сколько акций докупить, чтобы снизить среднюю цену?", "acceptedAnswer": {"@type": "Answer", "text": "Считайте акции × (средняя − цель) ÷ (цель − текущая цена). При 100 акциях со средней 50, цене 30 и цели 40: 100 × (50 − 40) ÷ (40 − 30) = 100 акций на 3 000, после чего у вас 200 акций на 8 000. Цель 35 потребовала бы 300 акций — последние шаги к рыночной цене обходятся дорого."}}]}</script>
 </body>
 </html>

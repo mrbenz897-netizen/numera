@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></div>
   <h1>Numéro de semaine : quelle semaine sommes-nous ?</h1>
   <p>Le calculateur s’ouvre sur la date du jour. Choisissez une autre date pour voir son numéro de semaine ISO, le jour, le jour de l’année, les jours restants et le trimestre.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="wk">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les semaines ISO 8601 commencent le lundi et la semaine 1 est celle qui contient le premier jeudi de l’année (c’est-à-dire le 4 janvier). Le calculateur trouve le jeudi de la semaine choisie ; son année est l’année de la semaine et le numéro est compté depuis le 1er janvier de cette année.</span></p>
 </div>
+
+<!--wkr-->
+<div class="calc" id="wkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dates d’un numéro de semaine (ISO)</h2></div>
+  <p class="desc">Un numéro de semaine sur un planning, un bon de livraison ou un calendrier scolaire ? Saisissez l’année et la semaine ISO pour voir le lundi et le dimanche, et savoir si l’année compte 52 ou 53 semaines.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wkrY">Année</label><input id="wkrY" type="number" step="1" min="0" value="2027" inputmode="decimal"></div>
+    <div class="field"><label for="wkrW">Numéro de semaine</label><input id="wkrW" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Lundi (premier jour)</span><span class="big" id="wkrMon">—</span></div>
+    <div class="rrow"><span>Dimanche (dernier jour)</span><b id="wkrSun">—</b></div>
+    <div class="rrow"><span>Semaines ISO dans l’année</span><b id="wkrN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wkrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les semaines ISO 8601 commencent le lundi ; la semaine 1 est celle qui contient le 4 janvier (premier jeudi de l’année). Lundi de la semaine N = lundi de la semaine 1 + 7 × (N − 1) jours. Une année compte 53 semaines si elle commence un jeudi, ou un mercredi en année bissextile.</span></p>
+  <div hidden><span data-tr="wkrErr">Cette année ne compte que {n} semaines ISO.</span></div>
+</div>
+<!--/wkr-->
 
 <article class="article"><div class="article-body">
   <h2>Comment fonctionnent les semaines ISO</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">La semaine commence-t-elle le lundi ou le dimanche ?</div><div class="faq-a">Selon l’ISO 8601 utilisée ici, le lundi. Certains calendriers, aux États-Unis par exemple, commencent le dimanche.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de semaines dans une année ?</div><div class="faq-a">52 ou 53 semaines ISO. 2026 en compte 53, car elle commence un jeudi.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi le 1er janvier est-il parfois en semaine 52 ou 53 ?</div><div class="faq-a">Parce que la semaine 1 doit contenir le premier jeudi. Si le 1er janvier tombe un vendredi, samedi ou dimanche, il appartient à la dernière semaine de l’année précédente.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelles sont les dates de la semaine 1 de 2027 ?</div><div class="faq-a">La semaine ISO 1 de 2027 va du lundi 4 janvier au dimanche 10 janvier 2027, car c’est celle qui contient le 4 janvier. 2027 compte 52 semaines ISO ; une année en compte 53 si elle commence un jeudi (ou un mercredi en année bissextile) — la prochaine est 2032. Saisissez ci-dessus n’importe quelle année et semaine.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Numéro de semaine : quelle semaine sommes-nous ?","item":"https://calcrely.com/fr/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Numéro de semaine : quelle semaine sommes-nous ?","url":"https://calcrely.com/fr/week-number-calculator.html","description":"Calculateur de numéro de semaine gratuit : numéro de semaine ISO, jour de la semaine, jour de l’année, jours restants.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le numéro de semaine du 11 décembre 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "Semaine 50 de 2026. C’est un vendredi, 345e jour sur 365."}}, {"@type": "Question", "name": "La semaine commence-t-elle le lundi ou le dimanche ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l’ISO 8601 utilisée ici, le lundi. Certains calendriers, aux États-Unis par exemple, commencent le dimanche."}}, {"@type": "Question", "name": "Combien de semaines dans une année ?", "acceptedAnswer": {"@type": "Answer", "text": "52 ou 53 semaines ISO. 2026 en compte 53, car elle commence un jeudi."}}, {"@type": "Question", "name": "Pourquoi le 1er janvier est-il parfois en semaine 52 ou 53 ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la semaine 1 doit contenir le premier jeudi. Si le 1er janvier tombe un vendredi, samedi ou dimanche, il appartient à la dernière semaine de l’année précédente."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Numéro de semaine : quelle semaine sommes-nous ?","item":"https://calcrely.com/fr/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Numéro de semaine : quelle semaine sommes-nous ?","url":"https://calcrely.com/fr/week-number-calculator.html","description":"Calculateur de numéro de semaine gratuit : numéro de semaine ISO, jour de la semaine, jour de l’année, jours restants.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le numéro de semaine du 11 décembre 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "Semaine 50 de 2026. C’est un vendredi, 345e jour sur 365."}}, {"@type": "Question", "name": "La semaine commence-t-elle le lundi ou le dimanche ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon l’ISO 8601 utilisée ici, le lundi. Certains calendriers, aux États-Unis par exemple, commencent le dimanche."}}, {"@type": "Question", "name": "Combien de semaines dans une année ?", "acceptedAnswer": {"@type": "Answer", "text": "52 ou 53 semaines ISO. 2026 en compte 53, car elle commence un jeudi."}}, {"@type": "Question", "name": "Pourquoi le 1er janvier est-il parfois en semaine 52 ou 53 ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la semaine 1 doit contenir le premier jeudi. Si le 1er janvier tombe un vendredi, samedi ou dimanche, il appartient à la dernière semaine de l’année précédente."}}, {"@type": "Question", "name": "Quelles sont les dates de la semaine 1 de 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "La semaine ISO 1 de 2027 va du lundi 4 janvier au dimanche 10 janvier 2027, car c’est celle qui contient le 4 janvier. 2027 compte 52 semaines ISO ; une année en compte 53 si elle commence un jeudi (ou un mercredi en année bissextile) — la prochaine est 2032. Saisissez ci-dessus n’importe quelle année et semaine."}}]}</script>
 </body>
 </html>

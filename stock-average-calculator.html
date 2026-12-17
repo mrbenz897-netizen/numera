@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Stock Average Calculator</h1>
   <p>When you buy the same stock or fund several times at different prices, your average cost per share tells you the break-even price. This calculator combines up to four purchases and compares them with today’s price.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -131,6 +131,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Average cost = (Σ shares × price + fees) ÷ Σ shares. Market value = total shares × current price; gain or loss = market value − total cost. Results are before taxes and ignore dividends and splits.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Shares to Buy to Reach a Target Average Price</h2></div>
+  <p class="desc">Averaging down? Enter your current shares and average cost, today’s price and the average you want — see how many shares to buy and what it costs.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Shares you own</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Your average cost per share</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Current price per share</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Target average cost</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Shares to buy</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Cost of the purchase</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Shares after buying</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total invested after buying</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>New shares = shares × (average − target) ÷ (target − price). The target must lie between today’s price and your current average; the closer it is to the price, the more shares you need. Fees are not included, and this is arithmetic, not investment advice.</span></p>
+  <div hidden><span data-tr="staErr">The target must lie between the current price and your average cost.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Averaging down, in numbers</h2>
   <p>Buying 100 shares at $50 and another 100 at $30 gives 200 shares for $8,000 — an average of $40. The stock must climb back to $40, not $50, for you to break even. The table shows the example.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Purchase</th><th>Shares</th><th>Price</th><th>Cost</th></tr></thead><tbody><tr><td>Purchase 1</td><td dir="ltr">100</td><td dir="ltr">50.00</td><td dir="ltr">5,000.00</td></tr><tr><td>Purchase 2</td><td dir="ltr">100</td><td dir="ltr">30.00</td><td dir="ltr">3,000.00</td></tr><tr><td>Total / average</td><td dir="ltr">200</td><td dir="ltr">40.00</td><td dir="ltr">8,000.00</td></tr></tbody></table></div>
@@ -153,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">What is averaging down?</div><div class="faq-a">Buying more shares after the price falls, which lowers your average cost per share.</div></div>
   <div class="faq-item"><div class="faq-q">Should I include commissions?</div><div class="faq-a">Yes — fees are part of your cost basis, so they raise your break-even price.</div></div>
   <div class="faq-item"><div class="faq-q">Does this work for crypto and ETFs?</div><div class="faq-a">Yes. The arithmetic is the same for any asset bought in units; fractional quantities are allowed.</div></div>
+  <div class="faq-item"><div class="faq-q">How many shares do I need to buy to lower my average price?</div><div class="faq-a">Use shares × (average − target) ÷ (target − price). With 100 shares at an average of 50, a price of 30 and a target of 40: 100 × (50 − 40) ÷ (40 − 30) = 100 shares, costing 3,000 and giving 200 shares for 8,000 in total. A target of 35 would need 300 shares, so the last steps toward the market price get expensive.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,7 +218,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Stock Average Calculator","item":"https://calcrely.com/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Stock Average Calculator","url":"https://calcrely.com/stock-average-calculator.html","description":"Free stock average calculator: enter up to four purchases to get your average cost per share, total cost with fees.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my average share price?", "acceptedAnswer": {"@type": "Answer", "text": "Add up the cost of every purchase (shares × price, plus fees) and divide by the total number of shares."}}, {"@type": "Question", "name": "What is averaging down?", "acceptedAnswer": {"@type": "Answer", "text": "Buying more shares after the price falls, which lowers your average cost per share."}}, {"@type": "Question", "name": "Should I include commissions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — fees are part of your cost basis, so they raise your break-even price."}}, {"@type": "Question", "name": "Does this work for crypto and ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The arithmetic is the same for any asset bought in units; fractional quantities are allowed."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Stock Average Calculator","item":"https://calcrely.com/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Stock Average Calculator","url":"https://calcrely.com/stock-average-calculator.html","description":"Free stock average calculator: enter up to four purchases to get your average cost per share, total cost with fees.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my average share price?", "acceptedAnswer": {"@type": "Answer", "text": "Add up the cost of every purchase (shares × price, plus fees) and divide by the total number of shares."}}, {"@type": "Question", "name": "What is averaging down?", "acceptedAnswer": {"@type": "Answer", "text": "Buying more shares after the price falls, which lowers your average cost per share."}}, {"@type": "Question", "name": "Should I include commissions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — fees are part of your cost basis, so they raise your break-even price."}}, {"@type": "Question", "name": "Does this work for crypto and ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The arithmetic is the same for any asset bought in units; fractional quantities are allowed."}}, {"@type": "Question", "name": "How many shares do I need to buy to lower my average price?", "acceptedAnswer": {"@type": "Answer", "text": "Use shares × (average − target) ÷ (target − price). With 100 shares at an average of 50, a price of 30 and a target of 40: 100 × (50 − 40) ÷ (40 − 30) = 100 shares, costing 3,000 and giving 200 shares for 8,000 in total. A target of 35 would need 300 shares, so the last steps toward the market price get expensive."}}]}</script>
 </body>
 </html>

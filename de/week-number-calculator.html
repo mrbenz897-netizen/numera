@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></div>
   <h1>Kalenderwochen-Rechner: Welche KW ist heute?</h1>
   <p>Der Rechner startet mit dem heutigen Datum. Wählen Sie ein anderes Datum, um Kalenderwoche, Wochentag, Tag des Jahres, verbleibende Tage und Quartal zu sehen.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="wk">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>ISO-8601-Wochen beginnen am Montag; KW 1 ist die Woche mit dem ersten Donnerstag des Jahres (gleichbedeutend: die Woche mit dem 4. Januar). Der Rechner bestimmt den Donnerstag der gewählten Woche; dessen Jahr ist das Wochenjahr, und die Woche wird ab dem 1. Januar dieses Jahres gezählt.</span></p>
 </div>
+
+<!--wkr-->
+<div class="calc" id="wkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Daten einer Kalenderwoche (ISO)</h2></div>
+  <p class="desc">Kalenderwoche aus Dienstplan, Lieferschein oder Schulplan? Gib Jahr und KW ein und sieh Montag und Sonntag – und ob das Jahr 52 oder 53 Wochen hat.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wkrY">Jahr</label><input id="wkrY" type="number" step="1" min="0" value="2027" inputmode="decimal"></div>
+    <div class="field"><label for="wkrW">Kalenderwoche (KW)</label><input id="wkrW" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Montag (erster Tag)</span><span class="big" id="wkrMon">—</span></div>
+    <div class="rrow"><span>Sonntag (letzter Tag)</span><b id="wkrSun">—</b></div>
+    <div class="rrow"><span>ISO-Wochen in diesem Jahr</span><b id="wkrN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wkrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>ISO-8601-Wochen beginnen am Montag; KW 1 ist die Woche mit dem 4. Januar (dem ersten Donnerstag des Jahres). Montag der KW N = Montag der KW 1 + 7 × (N − 1) Tage. 53 Wochen hat ein Jahr, das an einem Donnerstag beginnt, oder ein Schaltjahr, das an einem Mittwoch beginnt.</span></p>
+  <div hidden><span data-tr="wkrErr">Dieses Jahr hat nur {n} ISO-Wochen.</span></div>
+</div>
+<!--/wkr-->
 
 <article class="article"><div class="article-body">
   <h2>So funktionieren ISO-Kalenderwochen</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">Beginnt die Woche am Montag oder Sonntag?</div><div class="faq-a">Nach ISO 8601, die in Deutschland gilt, am Montag. Manche Kalender, etwa in den USA, beginnen am Sonntag.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viele Kalenderwochen hat ein Jahr?</div><div class="faq-a">52 oder 53. 2026 hat 53 KW, weil es an einem Donnerstag beginnt.</div></div>
   <div class="faq-item"><div class="faq-q">Warum gehört der 1. Januar manchmal zu KW 52 oder 53?</div><div class="faq-a">Weil KW 1 den ersten Donnerstag enthalten muss. Fällt der 1. Januar auf Freitag, Samstag oder Sonntag, gehört er zur letzten Woche des Vorjahres.</div></div>
+  <div class="faq-item"><div class="faq-q">Welche Tage gehören zur KW 1 2027?</div><div class="faq-a">Die KW 1 2027 geht von Montag, 4. Januar, bis Sonntag, 10. Januar 2027, weil sie den 4. Januar enthält. 2027 hat 52 ISO-Wochen; 53 Wochen hat ein Jahr, das an einem Donnerstag (im Schaltjahr auch Mittwoch) beginnt – das nächste ist 2032. Oben bekommst du die Daten jeder KW.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kalenderwochen-Rechner: Welche KW ist heute?","item":"https://calcrely.com/de/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Kalenderwochen-Rechner: Welche KW ist heute?","url":"https://calcrely.com/de/week-number-calculator.html","description":"Kostenloser KW-Rechner: Kalenderwoche nach ISO, Wochentag, Tag des Jahres, verbleibende Tage und Quartal für heute oder jedes Datum.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche KW ist der 11. Dezember 2026?", "acceptedAnswer": {"@type": "Answer", "text": "KW 50 des Jahres 2026. Es ist ein Freitag und der 345. von 365 Tagen."}}, {"@type": "Question", "name": "Beginnt die Woche am Montag oder Sonntag?", "acceptedAnswer": {"@type": "Answer", "text": "Nach ISO 8601, die in Deutschland gilt, am Montag. Manche Kalender, etwa in den USA, beginnen am Sonntag."}}, {"@type": "Question", "name": "Wie viele Kalenderwochen hat ein Jahr?", "acceptedAnswer": {"@type": "Answer", "text": "52 oder 53. 2026 hat 53 KW, weil es an einem Donnerstag beginnt."}}, {"@type": "Question", "name": "Warum gehört der 1. Januar manchmal zu KW 52 oder 53?", "acceptedAnswer": {"@type": "Answer", "text": "Weil KW 1 den ersten Donnerstag enthalten muss. Fällt der 1. Januar auf Freitag, Samstag oder Sonntag, gehört er zur letzten Woche des Vorjahres."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kalenderwochen-Rechner: Welche KW ist heute?","item":"https://calcrely.com/de/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Kalenderwochen-Rechner: Welche KW ist heute?","url":"https://calcrely.com/de/week-number-calculator.html","description":"Kostenloser KW-Rechner: Kalenderwoche nach ISO, Wochentag, Tag des Jahres, verbleibende Tage und Quartal für heute oder jedes Datum.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche KW ist der 11. Dezember 2026?", "acceptedAnswer": {"@type": "Answer", "text": "KW 50 des Jahres 2026. Es ist ein Freitag und der 345. von 365 Tagen."}}, {"@type": "Question", "name": "Beginnt die Woche am Montag oder Sonntag?", "acceptedAnswer": {"@type": "Answer", "text": "Nach ISO 8601, die in Deutschland gilt, am Montag. Manche Kalender, etwa in den USA, beginnen am Sonntag."}}, {"@type": "Question", "name": "Wie viele Kalenderwochen hat ein Jahr?", "acceptedAnswer": {"@type": "Answer", "text": "52 oder 53. 2026 hat 53 KW, weil es an einem Donnerstag beginnt."}}, {"@type": "Question", "name": "Warum gehört der 1. Januar manchmal zu KW 52 oder 53?", "acceptedAnswer": {"@type": "Answer", "text": "Weil KW 1 den ersten Donnerstag enthalten muss. Fällt der 1. Januar auf Freitag, Samstag oder Sonntag, gehört er zur letzten Woche des Vorjahres."}}, {"@type": "Question", "name": "Welche Tage gehören zur KW 1 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Die KW 1 2027 geht von Montag, 4. Januar, bis Sonntag, 10. Januar 2027, weil sie den 4. Januar enthält. 2027 hat 52 ISO-Wochen; 53 Wochen hat ein Jahr, das an einem Donnerstag (im Schaltjahr auch Mittwoch) beginnt – das nächste ist 2032. Oben bekommst du die Daten jeder KW."}}]}</script>
 </body>
 </html>

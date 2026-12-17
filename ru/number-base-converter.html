@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9v6M11 9h2v6M17 9v6"/></svg></div>
   <h1>Конвертер систем счисления (двоичная, десятичная, hex)</h1>
   <p>Введите число и выберите его основание — сразу получите двоичную, восьмеричную, десятичную и шестнадцатеричную запись, а также любую другую систему от 2 до 36.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="nb">
@@ -122,6 +122,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Число читается по цифрам (значение = значение × основание + цифра) с помощью BigInt — без ограничения размера и округления, — а затем записывается в каждой системе последовательным делением. Цифры больше 9 обозначаются буквами A–Z (A = 10 … Z = 35). Префиксы 0x, 0b и 0o допускаются.</span></p>
 </div>
 
+<!--nbt-->
+<div class="calc" id="nbt">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Дополнительный код числа (знаковое двоичное)</h2></div>
+  <p class="desc">Переведите отрицательное или положительное десятичное число в дополнительный код на 8, 16 или 32 бита — в двоичном и шестнадцатеричном виде, как компьютер хранит целые со знаком.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="nbtN">Целое десятичное (можно отрицательное)</label><input id="nbtN" type="number" step="1" value="-42" inputmode="decimal"></div>
+    <div class="field"><label for="nbtB">Разрядность</label><select id="nbtB"><option value="8" selected>8 бит</option><option value="16">16 бит</option><option value="32">32 бита</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Дополнительный код</span><span class="big" id="nbtBin" dir="ltr">—</span></div>
+    <div class="rrow"><span>Шестнадцатеричный вид</span><b id="nbtHex" dir="ltr">—</b></div>
+    <div class="rrow"><span>Диапазон для разрядности</span><b id="nbtR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="nbtMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Для отрицательного числа запишите модуль в двоичном виде, инвертируйте все биты и прибавьте 1 — или просто вычислите 2ⁿ + значение. Положительные числа дополняются нулями слева. Знаковое n-битное целое лежит от −2ⁿ⁻¹ до 2ⁿ⁻¹ − 1.</span></p>
+  <div hidden><span data-tr="nbtErr">Вне диапазона для {b} бит: от {lo} до {hi}.</span></div>
+</div>
+<!--/nbt-->
+
 <article class="article"><div class="article-body">
   <h2>Как устроены системы счисления</h2>
   <p>В десятичной системе каждый разряд в десять раз больше правого (единицы, десятки, сотни). В двоичной — в два раза: 1101₂ = 1×8 + 1×4 + 0×2 + 1×1 = 13. Шестнадцатеричная использует шестнадцать цифр — 0–9 и A–F, поэтому FF₁₆ = 15×16 + 15 = 255.</p>
@@ -144,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести hex в десятичное?</div><div class="faq-a">Введите значение (например, FF или 0xFF), укажите «Из системы» 16 и посмотрите десятичную строку: FF = 255.</div></div>
   <div class="faq-item"><div class="faq-q">Есть ли ограничение по размеру?</div><div class="faq-a">Практически нет: используется точная целочисленная арифметика, поэтому даже очень длинные числа переводятся без округления.</div></div>
   <div class="faq-item"><div class="faq-q">Можно ли переводить дроби?</div><div class="faq-a">Нет, этот инструмент переводит только целые числа.</div></div>
+  <div class="faq-item"><div class="faq-q">Как записать −42 в дополнительном коде (8 бит)?</div><div class="faq-a">42 = 00101010; после инверсии получаем 11010101, прибавляем 1 — 11010110 (D6 в шестнадцатеричной). Проверка: 256 − 42 = 214 = 0xD6. В 16 битах это 1111111111010110 (FFD6). Знаковый байт хранит числа от −128 до 127.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -185,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер систем счисления (двоичная, десятичная, hex)","item":"https://calcrely.com/ru/number-base-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Конвертер систем счисления (двоичная, десятичная, hex)","url":"https://calcrely.com/ru/number-base-converter.html","description":"Бесплатный конвертер систем счисления: мгновенный перевод между двоичной, восьмеричной, десятичной, шестнадцатеричной.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как перевести десятичное число в двоичное?", "acceptedAnswer": {"@type": "Answer", "text": "Введите число, оставьте «Из системы» равным 10 и посмотрите двоичную строку. Пример: 255 = 11111111."}}, {"@type": "Question", "name": "Как перевести hex в десятичное?", "acceptedAnswer": {"@type": "Answer", "text": "Введите значение (например, FF или 0xFF), укажите «Из системы» 16 и посмотрите десятичную строку: FF = 255."}}, {"@type": "Question", "name": "Есть ли ограничение по размеру?", "acceptedAnswer": {"@type": "Answer", "text": "Практически нет: используется точная целочисленная арифметика, поэтому даже очень длинные числа переводятся без округления."}}, {"@type": "Question", "name": "Можно ли переводить дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, этот инструмент переводит только целые числа."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер систем счисления (двоичная, десятичная, hex)","item":"https://calcrely.com/ru/number-base-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер систем счисления (двоичная, десятичная, hex)","url":"https://calcrely.com/ru/number-base-converter.html","description":"Бесплатный конвертер систем счисления: мгновенный перевод между двоичной, восьмеричной, десятичной, шестнадцатеричной.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как перевести десятичное число в двоичное?", "acceptedAnswer": {"@type": "Answer", "text": "Введите число, оставьте «Из системы» равным 10 и посмотрите двоичную строку. Пример: 255 = 11111111."}}, {"@type": "Question", "name": "Как перевести hex в десятичное?", "acceptedAnswer": {"@type": "Answer", "text": "Введите значение (например, FF или 0xFF), укажите «Из системы» 16 и посмотрите десятичную строку: FF = 255."}}, {"@type": "Question", "name": "Есть ли ограничение по размеру?", "acceptedAnswer": {"@type": "Answer", "text": "Практически нет: используется точная целочисленная арифметика, поэтому даже очень длинные числа переводятся без округления."}}, {"@type": "Question", "name": "Можно ли переводить дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, этот инструмент переводит только целые числа."}}, {"@type": "Question", "name": "Как записать −42 в дополнительном коде (8 бит)?", "acceptedAnswer": {"@type": "Answer", "text": "42 = 00101010; после инверсии получаем 11010101, прибавляем 1 — 11010110 (D6 в шестнадцатеричной). Проверка: 256 − 42 = 214 = 0xD6. В 16 битах это 1111111111010110 (FFD6). Знаковый байт хранит числа от −128 до 127."}}]}</script>
 </body>
 </html>

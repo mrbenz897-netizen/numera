@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></div>
   <h1>Номер недели: какая сейчас неделя?</h1>
   <p>Калькулятор открывается с сегодняшней датой. Выберите любую другую дату, чтобы увидеть номер недели по ISO, день недели, день года, оставшиеся дни и квартал.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="wk">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Недели ISO 8601 начинаются с понедельника, а неделя 1 — та, в которой первый четверг года (то же самое, что неделя с 4 января). Калькулятор находит четверг выбранной недели; его год — год недели, а номер отсчитывается от 1 января этого года.</span></p>
 </div>
+
+<!--wkr-->
+<div class="calc" id="wkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Даты по номеру недели (ISO)</h2></div>
+  <p class="desc">Номер недели из графика работы, накладной или учебного плана? Введите год и неделю ISO — получите её понедельник и воскресенье и узнаете, 52 или 53 недели в году.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wkrY">Год</label><input id="wkrY" type="number" step="1" min="0" value="2027" inputmode="decimal"></div>
+    <div class="field"><label for="wkrW">Номер недели</label><input id="wkrW" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Понедельник (первый день)</span><span class="big" id="wkrMon">—</span></div>
+    <div class="rrow"><span>Воскресенье (последний день)</span><b id="wkrSun">—</b></div>
+    <div class="rrow"><span>Недель ISO в году</span><b id="wkrN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wkrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Недели ISO 8601 начинаются в понедельник; неделя 1 — та, в которую входит 4 января (первый четверг года). Понедельник недели N = понедельник недели 1 + 7 × (N − 1) дней. В году 53 недели, если он начинается в четверг, а високосный — ещё и в среду.</span></p>
+  <div hidden><span data-tr="wkrErr">В этом году только {n} недели ISO.</span></div>
+</div>
+<!--/wkr-->
 
 <article class="article"><div class="article-body">
   <h2>Как считаются недели ISO</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">Неделя начинается с понедельника или воскресенья?</div><div class="faq-a">По ISO 8601, которая используется здесь, — с понедельника. Некоторые календари, например в США, начинают с воскресенья.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько недель в году?</div><div class="faq-a">52 или 53 недели ISO. В 2026 году 53 недели, потому что он начинается в четверг.</div></div>
   <div class="faq-item"><div class="faq-q">Почему 1 января иногда относится к 52-й или 53-й неделе?</div><div class="faq-a">Потому что неделя 1 должна содержать первый четверг. Если 1 января — пятница, суббота или воскресенье, оно относится к последней неделе предыдущего года.</div></div>
+  <div class="faq-item"><div class="faq-q">Какие даты у 1-й недели 2027 года?</div><div class="faq-a">1-я неделя ISO 2027 года длится с понедельника 4 января по воскресенье 10 января 2027 года, так как в неё входит 4 января. В 2027 году 52 недели ISO; 53 недели бывает в году, начинающемся в четверг (или в среду, если год високосный), — следующий такой 2032. Выше можно узнать даты любой недели.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Номер недели: какая сейчас неделя?","item":"https://calcrely.com/ru/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Номер недели: какая сейчас неделя?","url":"https://calcrely.com/ru/week-number-calculator.html","description":"Бесплатный калькулятор номера недели: номер недели по ISO, день недели, день года, сколько дней осталось и квартал — для сегодняшнего дня или любой даты.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой номер недели у 11 декабря 2026 года?", "acceptedAnswer": {"@type": "Answer", "text": "50-я неделя 2026 года. Это пятница, 345-й день из 365."}}, {"@type": "Question", "name": "Неделя начинается с понедельника или воскресенья?", "acceptedAnswer": {"@type": "Answer", "text": "По ISO 8601, которая используется здесь, — с понедельника. Некоторые календари, например в США, начинают с воскресенья."}}, {"@type": "Question", "name": "Сколько недель в году?", "acceptedAnswer": {"@type": "Answer", "text": "52 или 53 недели ISO. В 2026 году 53 недели, потому что он начинается в четверг."}}, {"@type": "Question", "name": "Почему 1 января иногда относится к 52-й или 53-й неделе?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что неделя 1 должна содержать первый четверг. Если 1 января — пятница, суббота или воскресенье, оно относится к последней неделе предыдущего года."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Номер недели: какая сейчас неделя?","item":"https://calcrely.com/ru/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Номер недели: какая сейчас неделя?","url":"https://calcrely.com/ru/week-number-calculator.html","description":"Бесплатный калькулятор номера недели: номер недели по ISO, день недели, день года, сколько дней осталось и квартал — для сегодняшнего дня или любой даты.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой номер недели у 11 декабря 2026 года?", "acceptedAnswer": {"@type": "Answer", "text": "50-я неделя 2026 года. Это пятница, 345-й день из 365."}}, {"@type": "Question", "name": "Неделя начинается с понедельника или воскресенья?", "acceptedAnswer": {"@type": "Answer", "text": "По ISO 8601, которая используется здесь, — с понедельника. Некоторые календари, например в США, начинают с воскресенья."}}, {"@type": "Question", "name": "Сколько недель в году?", "acceptedAnswer": {"@type": "Answer", "text": "52 или 53 недели ISO. В 2026 году 53 недели, потому что он начинается в четверг."}}, {"@type": "Question", "name": "Почему 1 января иногда относится к 52-й или 53-й неделе?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что неделя 1 должна содержать первый четверг. Если 1 января — пятница, суббота или воскресенье, оно относится к последней неделе предыдущего года."}}, {"@type": "Question", "name": "Какие даты у 1-й недели 2027 года?", "acceptedAnswer": {"@type": "Answer", "text": "1-я неделя ISO 2027 года длится с понедельника 4 января по воскресенье 10 января 2027 года, так как в неё входит 4 января. В 2027 году 52 недели ISO; 53 недели бывает в году, начинающемся в четверг (или в среду, если год високосный), — следующий такой 2032. Выше можно узнать даты любой недели."}}]}</script>
 </body>
 </html>

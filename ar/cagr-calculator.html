@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></div>
   <h1>حاسبة معدل النمو السنوي المركب CAGR</h1>
   <p>معدل النمو السنوي المركب (CAGR) هو المعدل السنوي الثابت الذي ينقل استثمارًا أو إيرادات أو أي كمية من قيمتها الابتدائية إلى قيمتها النهائية خلال مدة معينة، متجاهلًا التقلبات بينهما.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -122,6 +122,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>CAGR = (القيمة النهائية ÷ القيمة الابتدائية)^(1 ÷ السنوات) − 1. إجمالي النمو = النهائية ÷ الابتدائية − 1. وقيمة السنة التالية تطبّق المعدل نفسه مرة أخرى للتوضيح فقط، وليست توقعًا.</span></p>
 </div>
+
+<!--cgy-->
+<div class="calc" id="cgy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>القيمة المستقبلية بمعدل النمو السنوي المركب ومدة التضاعف</h2></div>
+  <p class="desc">تعرف معدل النمو مسبقًا؟ أدخل المبلغ الأولي ومعدل النمو السنوي المركب وعدد السنوات لتعرف القيمة النهائية وإجمالي الربح والمدة اللازمة لتضاعف المبلغ.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgyP">القيمة الأولية</label><input id="cgyP" type="number" step="any" min="0" value="10000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cgyR">معدل النمو السنوي المركب بالنسبة المئوية</label><input id="cgyR" type="number" step="any" value="7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cgyN">عدد السنوات</label><input id="cgyN" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">القيمة النهائية</span><span class="big" id="cgyF" dir="ltr">—</span></div>
+    <div class="rrow"><span>إجمالي الربح</span><b id="cgyG" dir="ltr">—</b></div>
+    <div class="rrow"><span>مضاعف النمو</span><b id="cgyM" dir="ltr">—</b></div>
+    <div class="rrow"><span>سنوات التضاعف</span><b id="cgyD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cgyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القيمة النهائية = القيمة الأولية × واحد زائد المعدل، مرفوعًا لعدد السنوات. ومدة التضاعف = اللوغاريتم الطبيعي لـ 2 ÷ اللوغاريتم الطبيعي لواحد زائد المعدل، وقاعدة 72 أي 72 ÷ المعدل تقريب سريع لها. والمعدل المركب يُسوّي المسار، أما العوائد الفعلية فتصعد وتهبط من سنة لأخرى.</span></p>
+</div>
+<!--/cgy-->
 
 <article class="article"><div class="article-body">
   <h2>ماذا يخبرك CAGR؟</h2>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">هل CAGR هو متوسط العائد السنوي؟</div><div class="faq-a">لا. المتوسط البسيط للعوائد السنوية يكون عادةً أعلى من CAGR عند تذبذب العوائد؛ أما CAGR فهو المعدل المركّب (الهندسي).</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكن استخدام الأشهر؟</div><div class="faq-a">نعم، أدخل المدة كسنوات عشرية، مثلًا 18 شهرًا = 1.5.</div></div>
   <div class="faq-item"><div class="faq-q">كم يساوي التضاعف خلال 10 سنوات؟</div><div class="faq-a">نحو 7.18 % سنويًا.</div></div>
+  <div class="faq-item"><div class="faq-q">كم تصبح 10000 بعد 10 سنوات بمعدل نمو مركب 7٪؟</div><div class="faq-a">10000 × <span dir="ltr">1.07¹⁰</span> = 19671.51، أي ربح 9671.51 بنسبة 96.7٪. ويتضاعف المبلغ بمعدل 7٪ خلال نحو 10.24 سنة، وقاعدة 72 تعطي 72 ÷ 7 ≈ 10.3 سنة. وبمعدل 10٪ سنويًا تصبح الـ 10000 نفسها 25937.42.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -186,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة معدل النمو السنوي المركب CAGR","item":"https://calcrely.com/ar/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة معدل النمو السنوي المركب CAGR","url":"https://calcrely.com/ar/cagr-calculator.html","description":"حاسبة CAGR مجانية: أدخل القيمة الابتدائية والنهائية وعدد السنوات لتحصل على معدل النمو السنوي المركب وإجمالي النمو ومضاعف النمو، مع المعادلة وجدول مرجعي سريع.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما معادلة CAGR؟", "acceptedAnswer": {"@type": "Answer", "text": "CAGR = (القيمة النهائية ÷ القيمة الابتدائية)^(1 ÷ عدد السنوات) − 1."}}, {"@type": "Question", "name": "هل CAGR هو متوسط العائد السنوي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. المتوسط البسيط للعوائد السنوية يكون عادةً أعلى من CAGR عند تذبذب العوائد؛ أما CAGR فهو المعدل المركّب (الهندسي)."}}, {"@type": "Question", "name": "هل يمكن استخدام الأشهر؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، أدخل المدة كسنوات عشرية، مثلًا 18 شهرًا = 1.5."}}, {"@type": "Question", "name": "كم يساوي التضاعف خلال 10 سنوات؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 7.18 % سنويًا."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة معدل النمو السنوي المركب CAGR","item":"https://calcrely.com/ar/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة معدل النمو السنوي المركب CAGR","url":"https://calcrely.com/ar/cagr-calculator.html","description":"حاسبة CAGR مجانية: أدخل القيمة الابتدائية والنهائية وعدد السنوات لتحصل على معدل النمو السنوي المركب وإجمالي النمو ومضاعف النمو، مع المعادلة وجدول مرجعي سريع.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما معادلة CAGR؟", "acceptedAnswer": {"@type": "Answer", "text": "CAGR = (القيمة النهائية ÷ القيمة الابتدائية)^(1 ÷ عدد السنوات) − 1."}}, {"@type": "Question", "name": "هل CAGR هو متوسط العائد السنوي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. المتوسط البسيط للعوائد السنوية يكون عادةً أعلى من CAGR عند تذبذب العوائد؛ أما CAGR فهو المعدل المركّب (الهندسي)."}}, {"@type": "Question", "name": "هل يمكن استخدام الأشهر؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، أدخل المدة كسنوات عشرية، مثلًا 18 شهرًا = 1.5."}}, {"@type": "Question", "name": "كم يساوي التضاعف خلال 10 سنوات؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 7.18 % سنويًا."}}, {"@type": "Question", "name": "كم تصبح 10000 بعد 10 سنوات بمعدل نمو مركب 7٪؟", "acceptedAnswer": {"@type": "Answer", "text": "10000 × 1.07¹⁰ = 19671.51، أي ربح 9671.51 بنسبة 96.7٪. ويتضاعف المبلغ بمعدل 7٪ خلال نحو 10.24 سنة، وقاعدة 72 تعطي 72 ÷ 7 ≈ 10.3 سنة. وبمعدل 10٪ سنويًا تصبح الـ 10000 نفسها 25937.42."}}]}</script>
 </body>
 </html>

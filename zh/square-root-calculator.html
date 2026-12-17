@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3l3 7 5-16h7"/></svg></div>
   <h1>平方根计算器</h1>
   <p>求任意数的平方根，通过提出最大的完全平方因数来化简根式（如 √72 = 6√2），并查看该数位于哪两个完全平方数之间。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="sqr">
@@ -117,6 +117,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>√x 是平方等于 x 的非负数。化简时把 x 写成 x = a² × b（a² 为最大的完全平方因数），则 √x = a√b（乘积性质 √(a²b) = √a² × √b）。x &lt; 0 时结果为 i√|x|。</span></p>
 </div>
+
+<!--sqn-->
+<div class="calc" id="sqn">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>n 次方根计算（立方根、四次方根、五次方根…）</h2></div>
+  <p class="desc">计算任意次方根：81 的四次方根、32 的五次方根或任意数的七次方根，并把结果再乘方进行验算。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqnX">数（x）</label><input id="sqnX" type="number" step="any" value="81" inputmode="decimal"></div>
+    <div class="field"><label for="sqnN">根指数（n）</label><input id="sqnN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">x 的 n 次方根</span><span class="big" id="sqnR" dir="ltr">—</span></div>
+    <div class="rrow"><span>验算：结果的 n 次方</span><b id="sqnChk" dir="ltr">—</b></div>
+    <div class="rrow"><span>幂的形式</span><b id="sqnPow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqnMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>x 的 n 次方根等于 x^(1/n)，即自乘 n 次等于 x 的数。负数只有在 n 为奇数时才有实数根（−32 的五次方根是 −2）。</span></p>
+  <div hidden><span data-tr="sqnErr">负数的偶次方根不是实数。</span></div>
+</div>
+<!--/sqn-->
 
 <article class="article"><div class="article-body">
   <h2>化简后的平方根</h2>
@@ -140,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">怎样判断根式已经最简？</div><div class="faq-a">根号下的数除 1 以外没有完全平方因数时即为最简：√30 已是最简，而 √48 = 4√3 还需化简。</div></div>
   <div class="faq-item"><div class="faq-q">负数的平方根是多少？</div><div class="faq-a">它不是实数。在复数中 √−x = i√x，因此 √−9 = 3i。</div></div>
   <div class="faq-item"><div class="faq-q">√50 位于哪两个完全平方数之间？</div><div class="faq-a">7² = 49 &lt; 50 &lt; 8² = 64，所以 √50 略大于 7（≈ 7.0711）。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样计算一个数的四次方根（或 n 次方根）？</div><div class="faq-a">把这个数取 1/n 次幂。81 的四次方根是 3，因为 3 × 3 × 3 × 3 = 81；32 的五次方根是 2；100 的立方根约为 4.6416。计算器上输入 x^(1/n)，或使用上方工具，它还会自动验算。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -181,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"平方根计算器","item":"https://calcrely.com/zh/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"平方根计算器","url":"https://calcrely.com/zh/square-root-calculator.html","description":"免费平方根计算器：求任意数的平方根（保留 10 位小数），把根式化简为 a√b 形式，显示相邻的完全平方数和立方根。输入负数时给出虚数结果。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "72 的平方根最简形式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2，所以 √72 = 6√2 ≈ 8.485281。"}}, {"@type": "Question", "name": "怎样判断根式已经最简？", "acceptedAnswer": {"@type": "Answer", "text": "根号下的数除 1 以外没有完全平方因数时即为最简：√30 已是最简，而 √48 = 4√3 还需化简。"}}, {"@type": "Question", "name": "负数的平方根是多少？", "acceptedAnswer": {"@type": "Answer", "text": "它不是实数。在复数中 √−x = i√x，因此 √−9 = 3i。"}}, {"@type": "Question", "name": "√50 位于哪两个完全平方数之间？", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64，所以 √50 略大于 7（≈ 7.0711）。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"平方根计算器","item":"https://calcrely.com/zh/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"平方根计算器","url":"https://calcrely.com/zh/square-root-calculator.html","description":"免费平方根计算器：求任意数的平方根（保留 10 位小数），把根式化简为 a√b 形式，显示相邻的完全平方数和立方根。输入负数时给出虚数结果。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "72 的平方根最简形式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2，所以 √72 = 6√2 ≈ 8.485281。"}}, {"@type": "Question", "name": "怎样判断根式已经最简？", "acceptedAnswer": {"@type": "Answer", "text": "根号下的数除 1 以外没有完全平方因数时即为最简：√30 已是最简，而 √48 = 4√3 还需化简。"}}, {"@type": "Question", "name": "负数的平方根是多少？", "acceptedAnswer": {"@type": "Answer", "text": "它不是实数。在复数中 √−x = i√x，因此 √−9 = 3i。"}}, {"@type": "Question", "name": "√50 位于哪两个完全平方数之间？", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64，所以 √50 略大于 7（≈ 7.0711）。"}}, {"@type": "Question", "name": "怎样计算一个数的四次方根（或 n 次方根）？", "acceptedAnswer": {"@type": "Answer", "text": "把这个数取 1/n 次幂。81 的四次方根是 3，因为 3 × 3 × 3 × 3 = 81；32 的五次方根是 2；100 的立方根约为 4.6416。计算器上输入 x^(1/n)，或使用上方工具，它还会自动验算。"}}]}</script>
 </body>
 </html>

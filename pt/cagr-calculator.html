@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M15 7h5v5"/></svg></div>
   <h1>Calculadora de CAGR</h1>
   <p>A taxa de crescimento anual composta (CAGR) é a taxa anual constante que levaria um investimento, uma receita ou qualquer grandeza do valor inicial ao valor final em um período, suavizando os altos e baixos do caminho.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -120,6 +120,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>CAGR = (valor final ÷ valor inicial)^(1 ÷ anos) − 1. Crescimento total = final ÷ inicial − 1. O valor do ano seguinte aplica a mesma taxa mais uma vez: é uma ilustração, não uma previsão.</span></p>
 </div>
+
+<!--cgy-->
+<div class="calc" id="cgy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Valor futuro a partir do CAGR (e tempo para dobrar)</h2></div>
+  <p class="desc">Já sabe a taxa de crescimento anual composta? Digite o valor inicial, o CAGR e os anos para projetar o valor final, o ganho total e quanto tempo leva para dobrar.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgyP">Valor inicial</label><input id="cgyP" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cgyR">CAGR (% ao ano)</label><input id="cgyR" type="number" step="any" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="cgyN">Anos</label><input id="cgyN" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valor final</span><span class="big" id="cgyF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ganho total</span><b id="cgyG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Múltiplo de crescimento</span><b id="cgyM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Anos para dobrar</span><b id="cgyD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cgyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Valor final = inicial × (1 + CAGR)^anos. Tempo para dobrar = ln 2 ÷ ln(1 + CAGR); a regra de 72 (72 ÷ taxa) é uma aproximação rápida. O CAGR suaviza o caminho: o retorno real sobe e desce de um ano para o outro.</span></p>
+</div>
+<!--/cgy-->
 
 <article class="article"><div class="article-body">
   <h2>O que a CAGR mostra</h2>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">CAGR é o retorno médio anual?</div><div class="faq-a">Não. A média simples de retornos variáveis costuma superar a CAGR, que é a taxa geométrica.</div></div>
   <div class="faq-item"><div class="faq-q">Posso usar meses?</div><div class="faq-a">Sim: informe o período em anos decimais, por exemplo 18 meses = 1,5.</div></div>
   <div class="faq-item"><div class="faq-q">Que taxa dobra em 10 anos?</div><div class="faq-a">Cerca de 7,18 % ao ano.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto valerão 10.000 depois de 10 anos com CAGR de 7%?</div><div class="faq-a">10.000 × 1,07¹⁰ = 19.671,51, um ganho de 9.671,51 (96,7%). A 7%, o dinheiro dobra em ln 2 ÷ ln 1,07 ≈ 10,24 anos; a regra de 72 dá 72 ÷ 7 ≈ 10,3. A 10% ao ano, os mesmos 10.000 viram 25.937,42.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -184,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de CAGR","item":"https://calcrely.com/pt/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de CAGR","url":"https://calcrely.com/pt/cagr-calculator.html","description":"Calculadora de CAGR grátis: informe valor inicial, valor final e anos para obter a taxa de crescimento anual composta, o crescimento total e o múltiplo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fórmula da CAGR?", "acceptedAnswer": {"@type": "Answer", "text": "CAGR = (valor final ÷ valor inicial)^(1 ÷ número de anos) − 1."}}, {"@type": "Question", "name": "CAGR é o retorno médio anual?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A média simples de retornos variáveis costuma superar a CAGR, que é a taxa geométrica."}}, {"@type": "Question", "name": "Posso usar meses?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: informe o período em anos decimais, por exemplo 18 meses = 1,5."}}, {"@type": "Question", "name": "Que taxa dobra em 10 anos?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 7,18 % ao ano."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de CAGR","item":"https://calcrely.com/pt/cagr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de CAGR","url":"https://calcrely.com/pt/cagr-calculator.html","description":"Calculadora de CAGR grátis: informe valor inicial, valor final e anos para obter a taxa de crescimento anual composta, o crescimento total e o múltiplo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fórmula da CAGR?", "acceptedAnswer": {"@type": "Answer", "text": "CAGR = (valor final ÷ valor inicial)^(1 ÷ número de anos) − 1."}}, {"@type": "Question", "name": "CAGR é o retorno médio anual?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A média simples de retornos variáveis costuma superar a CAGR, que é a taxa geométrica."}}, {"@type": "Question", "name": "Posso usar meses?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: informe o período em anos decimais, por exemplo 18 meses = 1,5."}}, {"@type": "Question", "name": "Que taxa dobra em 10 anos?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 7,18 % ao ano."}}, {"@type": "Question", "name": "Quanto valerão 10.000 depois de 10 anos com CAGR de 7%?", "acceptedAnswer": {"@type": "Answer", "text": "10.000 × 1,07¹⁰ = 19.671,51, um ganho de 9.671,51 (96,7%). A 7%, o dinheiro dobra em ln 2 ÷ ln 1,07 ≈ 10,24 anos; a regra de 72 dá 72 ÷ 7 ≈ 10,3. A 10% ao ano, os mesmos 10.000 viram 25.937,42."}}]}</script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></div>
   <h1>Week Number Calculator: What Week Is It?</h1>
   <p>The calculator opens with today’s date. Pick any other date to see its ISO week number, weekday, day of the year, days remaining in the year and quarter.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="wk">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>ISO 8601 weeks start on Monday, and week 1 is the week that contains the year’s first Thursday (the same as the week containing 4 January). The calculator finds the Thursday of the chosen week; its year is the week-year and the week number is counted from 1 January of that year.</span></p>
 </div>
+
+<!--wkr-->
+<div class="calc" id="wkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dates of a Week Number (ISO)</h2></div>
+  <p class="desc">Got a week number from a work schedule, delivery note or school plan? Enter the year and ISO week to see its Monday and Sunday, and whether the year has 52 or 53 weeks.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wkrY">Year</label><input id="wkrY" type="number" step="1" min="0" value="2027" inputmode="decimal"></div>
+    <div class="field"><label for="wkrW">Week number</label><input id="wkrW" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Monday (first day)</span><span class="big" id="wkrMon">—</span></div>
+    <div class="rrow"><span>Sunday (last day)</span><b id="wkrSun">—</b></div>
+    <div class="rrow"><span>ISO weeks in this year</span><b id="wkrN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wkrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>ISO 8601 weeks start on Monday, and week 1 is the week that contains 4 January (the year’s first Thursday). Monday of week N = Monday of week 1 + 7 × (N − 1) days. A year has 53 weeks when it starts on a Thursday, or is a leap year starting on a Wednesday.</span></p>
+  <div hidden><span data-tr="wkrErr">This year has only {n} ISO weeks.</span></div>
+</div>
+<!--/wkr-->
 
 <article class="article"><div class="article-body">
   <h2>How ISO week numbers work</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Does the week start on Monday or Sunday?</div><div class="faq-a">In the ISO 8601 standard used here, weeks start on Monday. Some calendars, for example in the US, start on Sunday.</div></div>
   <div class="faq-item"><div class="faq-q">How many weeks are in a year?</div><div class="faq-a">52 or 53 ISO weeks. 2026 has 53 weeks because it starts on a Thursday.</div></div>
   <div class="faq-item"><div class="faq-q">Why does 1 January sometimes belong to week 52 or 53?</div><div class="faq-a">Because week 1 must contain the year’s first Thursday. If 1 January falls on Friday, Saturday or Sunday, it still belongs to the last week of the previous year.</div></div>
+  <div class="faq-item"><div class="faq-q">What dates are in week 1 of 2027?</div><div class="faq-a">ISO week 1 of 2027 runs from Monday 4 January to Sunday 10 January 2027, because it is the week containing 4 January. 2027 has 52 ISO weeks; a year has 53 when it starts on a Thursday (or on a Wednesday in a leap year) — the next one is 2032. Enter any year and week above to get its dates.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -183,7 +204,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Week Number Calculator: What Week Is It?","item":"https://calcrely.com/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Week Number Calculator: What Week Is It?","url":"https://calcrely.com/week-number-calculator.html","description":"Free week number calculator: find the ISO week number, day of the week, day of the year, days left in the year and quarter for today or any date.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What week number is 11 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Week 50 of 2026. It is a Friday and day 345 of 365."}}, {"@type": "Question", "name": "Does the week start on Monday or Sunday?", "acceptedAnswer": {"@type": "Answer", "text": "In the ISO 8601 standard used here, weeks start on Monday. Some calendars, for example in the US, start on Sunday."}}, {"@type": "Question", "name": "How many weeks are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "52 or 53 ISO weeks. 2026 has 53 weeks because it starts on a Thursday."}}, {"@type": "Question", "name": "Why does 1 January sometimes belong to week 52 or 53?", "acceptedAnswer": {"@type": "Answer", "text": "Because week 1 must contain the year’s first Thursday. If 1 January falls on Friday, Saturday or Sunday, it still belongs to the last week of the previous year."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Week Number Calculator: What Week Is It?","item":"https://calcrely.com/week-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Week Number Calculator: What Week Is It?","url":"https://calcrely.com/week-number-calculator.html","description":"Free week number calculator: find the ISO week number, day of the week, day of the year, days left in the year and quarter for today or any date.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What week number is 11 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Week 50 of 2026. It is a Friday and day 345 of 365."}}, {"@type": "Question", "name": "Does the week start on Monday or Sunday?", "acceptedAnswer": {"@type": "Answer", "text": "In the ISO 8601 standard used here, weeks start on Monday. Some calendars, for example in the US, start on Sunday."}}, {"@type": "Question", "name": "How many weeks are in a year?", "acceptedAnswer": {"@type": "Answer", "text": "52 or 53 ISO weeks. 2026 has 53 weeks because it starts on a Thursday."}}, {"@type": "Question", "name": "Why does 1 January sometimes belong to week 52 or 53?", "acceptedAnswer": {"@type": "Answer", "text": "Because week 1 must contain the year’s first Thursday. If 1 January falls on Friday, Saturday or Sunday, it still belongs to the last week of the previous year."}}, {"@type": "Question", "name": "What dates are in week 1 of 2027?", "acceptedAnswer": {"@type": "Answer", "text": "ISO week 1 of 2027 runs from Monday 4 January to Sunday 10 January 2027, because it is the week containing 4 January. 2027 has 52 ISO weeks; a year has 53 when it starts on a Thursday (or on a Wednesday in a leap year) — the next one is 2032. Enter any year and week above to get its dates."}}]}</script>
 </body>
 </html>

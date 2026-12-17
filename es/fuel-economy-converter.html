@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13M4 9h9"/><path d="M14 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
   <h1>Conversor de consumo de combustible</h1>
   <p>EE. UU. mide el consumo en millas por galón estadounidense, el Reino Unido por galón imperial, Europa en litros a los 100 km y gran parte de Latinoamérica y Asia en kilómetros por litro. Introduzca un valor y véalos todos.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="fec">
@@ -119,6 +119,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>km/L = mpg (EE. UU.) × 0,4251437 (1,609344 km ÷ 3,785412 L); km/L = mpg (RU) × 0,3540060 (1,609344 ÷ 4,54609); L/100 km = 100 ÷ km/L (= 235,215 ÷ mpg EE. UU.); galones por 100 millas = 100 ÷ mpg (EE. UU.).</span></p>
 </div>
+
+<!--ftc-->
+<div class="calc" id="ftc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Coste de combustible de un viaje (L/100 km o mpg)</h2></div>
+  <p class="desc">Planifica tu viaje: introduce la distancia, el consumo en L/100 km, km/L o mpg (EE. UU. o R. U.) y el precio del combustible por litro o galón para obtener la cantidad necesaria y el coste.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ftcD">Distancia del viaje</label><input id="ftcD" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="ftcDU">Unidad de distancia</label><select id="ftcDU"><option value="km" selected>kilómetros (km)</option><option value="mi">millas (mi)</option></select></div>
+    <div class="field"><label for="ftcC">Consumo</label><input id="ftcC" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="ftcCU">Unidad de consumo</label><select id="ftcCU"><option value="l100" selected>L/100 km</option><option value="mpgus">mpg (EE. UU.)</option><option value="mpguk">mpg (R. U.)</option><option value="kml">km/L</option></select></div>
+    <div class="field"><label for="ftcP">Precio del combustible</label><input id="ftcP" type="number" step="any" min="0" value="1.8" inputmode="decimal"></div>
+    <div class="field"><label for="ftcPU">Precio por</label><select id="ftcPU"><option value="l" selected>litro</option><option value="usg">galón estadounidense</option><option value="ukg">galón británico</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Coste del combustible</span><span class="big" id="ftcCost" dir="ltr">—</span></div>
+    <div class="rrow"><span>Combustible necesario</span><b id="ftcL" dir="ltr">—</b></div>
+    <div class="rrow"><span>En galones</span><b id="ftcGal" dir="ltr">—</b></div>
+    <div class="rrow"><span>Coste por distancia</span><b id="ftcPer" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ftcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Combustible = distancia × consumo, tras pasar todo a kilómetros y litros (1 milla = 1,609344 km, 1 galón estadounidense = 3,785411784 L, 1 galón británico = 4,54609 L). Coste = combustible × precio por litro. ¿Ida y vuelta? Duplica la distancia.</span></p>
+</div>
+<!--/ftc-->
 
 <article class="article"><div class="article-body">
   <h2>Por qué L/100 km va al revés</h2>
@@ -142,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo paso de L/100 km a mpg?</div><div class="faq-a">Divida 235,215 entre el valor en L/100 km (mpg EE. UU.) o 282,481 (mpg RU).</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuántos mpg son 15 km/L?</div><div class="faq-a">Unos 35,3 mpg (EE. UU.) o 42,4 mpg (RU).</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué los mpg británicos son mayores?</div><div class="faq-a">Porque el galón imperial es un 20 % más grande.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto combustible y dinero necesita un viaje de 500 km a 7 L/100 km?</div><div class="faq-a">500 × 7 ÷ 100 = 35 litros; a 1,80 por litro son 63,00, es decir, 12,60 cada 100 km. En unidades estadounidenses, 300 millas a 30 mpg gastan 10 galones, que cuestan 35,00 a 3,50 por galón. La herramienta de coste de combustible de arriba combina todas estas unidades.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -183,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Conversor de consumo de combustible","item":"https://calcrely.com/es/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Conversor de consumo de combustible","url":"https://calcrely.com/es/fuel-economy-converter.html","description":"Conversor de consumo gratuito: convierta millas por galón (EE. UU. y RU) a litros a los 100 km, kilómetros por litro.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto son 30 mpg en L/100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 7,84 L/100 km (galones de EE. UU.)."}}, {"@type": "Question", "name": "¿Cómo paso de L/100 km a mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Divida 235,215 entre el valor en L/100 km (mpg EE. UU.) o 282,481 (mpg RU)."}}, {"@type": "Question", "name": "¿Cuántos mpg son 15 km/L?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 35,3 mpg (EE. UU.) o 42,4 mpg (RU)."}}, {"@type": "Question", "name": "¿Por qué los mpg británicos son mayores?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el galón imperial es un 20 % más grande."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Conversor de consumo de combustible","item":"https://calcrely.com/es/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Conversor de consumo de combustible","url":"https://calcrely.com/es/fuel-economy-converter.html","description":"Conversor de consumo gratuito: convierta millas por galón (EE. UU. y RU) a litros a los 100 km, kilómetros por litro.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto son 30 mpg en L/100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 7,84 L/100 km (galones de EE. UU.)."}}, {"@type": "Question", "name": "¿Cómo paso de L/100 km a mpg?", "acceptedAnswer": {"@type": "Answer", "text": "Divida 235,215 entre el valor en L/100 km (mpg EE. UU.) o 282,481 (mpg RU)."}}, {"@type": "Question", "name": "¿Cuántos mpg son 15 km/L?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 35,3 mpg (EE. UU.) o 42,4 mpg (RU)."}}, {"@type": "Question", "name": "¿Por qué los mpg británicos son mayores?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el galón imperial es un 20 % más grande."}}, {"@type": "Question", "name": "¿Cuánto combustible y dinero necesita un viaje de 500 km a 7 L/100 km?", "acceptedAnswer": {"@type": "Answer", "text": "500 × 7 ÷ 100 = 35 litros; a 1,80 por litro son 63,00, es decir, 12,60 cada 100 km. En unidades estadounidenses, 300 millas a 30 mpg gastan 10 galones, que cuestan 35,00 a 3,50 por galón. La herramienta de coste de combustible de arriba combina todas estas unidades."}}]}</script>
 </body>
 </html>

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3l3 7 5-16h7"/></svg></div>
   <h1>حاسبة الجذر التربيعي</h1>
   <p>أوجد الجذر التربيعي لأي عدد، وبسّط الجذور مثل <span dir="ltr" style="white-space:nowrap">√72 = 6√2</span> بإخراج أكبر عامل مربع كامل، واعرف بين أي مربعين كاملين يقع العدد.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="sqr">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>√x هو العدد غير السالب الذي مربعه x. للتبسيط اكتب <span dir="ltr" style="white-space:nowrap">x = a² × b</span> بأكبر مربع كامل a²، فيكون <span dir="ltr" style="white-space:nowrap">√x = a√b</span> (خاصية الضرب <span dir="ltr" style="white-space:nowrap">√(a²b) = √a² × √b</span>). وإذا كان x سالبًا فالنتيجة <span dir="ltr" style="white-space:nowrap">i√|x|</span>.</span></p>
 </div>
+
+<!--sqn-->
+<div class="calc" id="sqn">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حساب الجذر النوني: التكعيبي والرابع والخامس</h2></div>
+  <p class="desc">احسب أي جذر لعدد: الجذر الرابع لـ 81 أو الخامس لـ 32 أو السابع لأي قيمة، مع تحقق يرفع الناتج إلى الأس مرة أخرى.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqnX">العدد</label><input id="sqnX" type="number" step="any" value="81" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="sqnN">رتبة الجذر</label><input id="sqnN" type="number" step="1" min="0" value="4" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الجذر</span><span class="big" id="sqnR" dir="ltr">—</span></div>
+    <div class="rrow"><span>التحقق برفع الجذر للأس</span><b id="sqnChk" dir="ltr">—</b></div>
+    <div class="rrow"><span>على صورة أس</span><b id="sqnPow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqnMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الجذر النوني للعدد هو العدد مرفوعًا للأس واحد على ن، أي العدد الذي إذا ضُرب في نفسه ن مرة أعطى العدد الأصلي. وللأعداد السالبة جذور حقيقية فقط عندما تكون رتبة الجذر فردية، فالجذر الخامس لـ <span dir="ltr">−32</span> هو <span dir="ltr">−2</span>.</span></p>
+  <div hidden><span data-tr="sqnErr">الجذر الزوجي لعدد سالب ليس عددًا حقيقيًا.</span></div>
+</div>
+<!--/sqn-->
 
 <article class="article"><div class="article-body">
   <h2>جذور تربيعية في أبسط صورة</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">كيف أعرف أن الجذر في أبسط صورة؟</div><div class="faq-a">إذا لم يكن للعدد تحت الجذر عامل مربع كامل غير 1؛ فمثلًا √30 في أبسط صورة، أما √48 فيُبسّط إلى 4√3.</div></div>
   <div class="faq-item"><div class="faq-q">ما الجذر التربيعي لعدد سالب؟</div><div class="faq-a">ليس عددًا حقيقيًا، وفي الأعداد المركبة ⁦√−x = i√x⁩، فمثلًا ⁦√−9 = 3i⁩.</div></div>
   <div class="faq-item"><div class="faq-q">بين أي مربعين كاملين يقع √50؟</div><div class="faq-a">⁦7² = 49 &lt; 50 &lt; 8² = 64⁩، إذن √50 أكبر قليلًا من 7 (≈ 7.0711).</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب الجذر الرابع أو أي جذر لعدد؟</div><div class="faq-a">ارفع العدد للأس واحد على رتبة الجذر. فالجذر الرابع لـ 81 هو 3 لأن 3 × 3 × 3 × 3 = 81، والجذر الخامس لـ 32 هو 2، والجذر التكعيبي لـ 100 يساوي تقريبًا 4.6416. وفي الآلة الحاسبة اكتب العدد مرفوعًا للأس <span dir="ltr">1/n</span>، أو استخدم الأداة أعلاه التي تتحقق من الناتج أيضًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الجذر التربيعي","item":"https://calcrely.com/ar/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة الجذر التربيعي","url":"https://calcrely.com/ar/square-root-calculator.html","description":"حاسبة الجذر التربيعي مجانًا: احسب الجذر التربيعي لأي عدد حتى 10 منازل عشرية، وبسّط الجذر إلى الصورة a√b، واعرف المربعات الكاملة المحيطة به والجذر التكعيبي. للأعداد السالبة تظهر النتيجة التخيلية.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما الجذر التربيعي للعدد 72 في أبسط صورة؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦72 = 36 × 2⁩، إذن ⁦√72 = 6√2 ≈ 8.485281⁩."}}, {"@type": "Question", "name": "كيف أعرف أن الجذر في أبسط صورة؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا لم يكن للعدد تحت الجذر عامل مربع كامل غير 1؛ فمثلًا √30 في أبسط صورة، أما √48 فيُبسّط إلى 4√3."}}, {"@type": "Question", "name": "ما الجذر التربيعي لعدد سالب؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس عددًا حقيقيًا، وفي الأعداد المركبة ⁦√−x = i√x⁩، فمثلًا ⁦√−9 = 3i⁩."}}, {"@type": "Question", "name": "بين أي مربعين كاملين يقع √50؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦7² = 49 < 50 < 8² = 64⁩، إذن √50 أكبر قليلًا من 7 (≈ 7.0711)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الجذر التربيعي","item":"https://calcrely.com/ar/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الجذر التربيعي","url":"https://calcrely.com/ar/square-root-calculator.html","description":"حاسبة الجذر التربيعي مجانًا: احسب الجذر التربيعي لأي عدد حتى 10 منازل عشرية، وبسّط الجذر إلى الصورة a√b، واعرف المربعات الكاملة المحيطة به والجذر التكعيبي. للأعداد السالبة تظهر النتيجة التخيلية.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما الجذر التربيعي للعدد 72 في أبسط صورة؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦72 = 36 × 2⁩، إذن ⁦√72 = 6√2 ≈ 8.485281⁩."}}, {"@type": "Question", "name": "كيف أعرف أن الجذر في أبسط صورة؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا لم يكن للعدد تحت الجذر عامل مربع كامل غير 1؛ فمثلًا √30 في أبسط صورة، أما √48 فيُبسّط إلى 4√3."}}, {"@type": "Question", "name": "ما الجذر التربيعي لعدد سالب؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس عددًا حقيقيًا، وفي الأعداد المركبة ⁦√−x = i√x⁩، فمثلًا ⁦√−9 = 3i⁩."}}, {"@type": "Question", "name": "بين أي مربعين كاملين يقع √50؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦7² = 49 < 50 < 8² = 64⁩، إذن √50 أكبر قليلًا من 7 (≈ 7.0711)."}}, {"@type": "Question", "name": "كيف أحسب الجذر الرابع أو أي جذر لعدد؟", "acceptedAnswer": {"@type": "Answer", "text": "ارفع العدد للأس واحد على رتبة الجذر. فالجذر الرابع لـ 81 هو 3 لأن 3 × 3 × 3 × 3 = 81، والجذر الخامس لـ 32 هو 2، والجذر التكعيبي لـ 100 يساوي تقريبًا 4.6416. وفي الآلة الحاسبة اكتب العدد مرفوعًا للأس 1/n، أو استخدم الأداة أعلاه التي تتحقق من الناتج أيضًا."}}]}</script>
 </body>
 </html>

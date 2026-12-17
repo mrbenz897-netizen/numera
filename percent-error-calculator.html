@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Percent Error Calculator</h1>
   <p>Enter your measured (experimental) value and the accepted (true or theoretical) value. The calculator shows the percent error and the signed error, so you can see whether you measured too high or too low.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Percent error = |measured − accepted| ÷ |accepted| × 100. The signed error keeps the sign of measured − accepted. Percent difference compares two values without choosing one as correct.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Percent Change vs Percent Difference</h2></div>
+  <p class="desc">Percent error compares a measurement with a true value. To compare two values instead, use percent change (old → new) or percent difference (neither is the reference).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">First value (old)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Second value (new)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Percent change (old → new)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Change back (new → old)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Percent difference</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Absolute difference</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Percent change = (new − old) ÷ |old| × 100. Percent difference = |a − b| ÷ ((a + b) ÷ 2) × 100, which gives the same answer whichever value comes first. Percent error = |measured − true| ÷ |true| × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>The percent error formula</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Can percent error be negative?</div><div class="faq-a">Percent error itself uses the absolute value, so it is never negative. The signed error shows + when the measurement is too high and − when it is too low.</div></div>
   <div class="faq-item"><div class="faq-q">What is the difference between percent error and percent difference?</div><div class="faq-a">Percent error compares a value with a known reference. Percent difference compares two values of equal standing and divides by their average.</div></div>
   <div class="faq-item"><div class="faq-q">Why can’t the accepted value be zero?</div><div class="faq-a">Because the formula divides by the accepted value. In that case report the absolute error instead.</div></div>
+  <div class="faq-item"><div class="faq-q">What is the difference between percent change, percent difference and percent error?</div><div class="faq-a">Percent change has a direction: from 50 to 75 is +50%, but from 75 back to 50 is −33.33%. Percent difference treats both values equally: |50 − 75| ÷ 62.5 = 40%. Percent error is used when one value is the accepted true value, such as a lab measurement against a reference.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -184,7 +205,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Percent Error Calculator","item":"https://calcrely.com/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Percent Error Calculator","url":"https://calcrely.com/percent-error-calculator.html","description":"Free percent error calculator: compare a measured value with the accepted (true) value and get the percent error, signed error.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate percent error?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the absolute difference between the measured and accepted values by the accepted value and multiply by 100: |9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %."}}, {"@type": "Question", "name": "Can percent error be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Percent error itself uses the absolute value, so it is never negative. The signed error shows + when the measurement is too high and − when it is too low."}}, {"@type": "Question", "name": "What is the difference between percent error and percent difference?", "acceptedAnswer": {"@type": "Answer", "text": "Percent error compares a value with a known reference. Percent difference compares two values of equal standing and divides by their average."}}, {"@type": "Question", "name": "Why can’t the accepted value be zero?", "acceptedAnswer": {"@type": "Answer", "text": "Because the formula divides by the accepted value. In that case report the absolute error instead."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Percent Error Calculator","item":"https://calcrely.com/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Percent Error Calculator","url":"https://calcrely.com/percent-error-calculator.html","description":"Free percent error calculator: compare a measured value with the accepted (true) value and get the percent error, signed error.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate percent error?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the absolute difference between the measured and accepted values by the accepted value and multiply by 100: |9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %."}}, {"@type": "Question", "name": "Can percent error be negative?", "acceptedAnswer": {"@type": "Answer", "text": "Percent error itself uses the absolute value, so it is never negative. The signed error shows + when the measurement is too high and − when it is too low."}}, {"@type": "Question", "name": "What is the difference between percent error and percent difference?", "acceptedAnswer": {"@type": "Answer", "text": "Percent error compares a value with a known reference. Percent difference compares two values of equal standing and divides by their average."}}, {"@type": "Question", "name": "Why can’t the accepted value be zero?", "acceptedAnswer": {"@type": "Answer", "text": "Because the formula divides by the accepted value. In that case report the absolute error instead."}}, {"@type": "Question", "name": "What is the difference between percent change, percent difference and percent error?", "acceptedAnswer": {"@type": "Answer", "text": "Percent change has a direction: from 50 to 75 is +50%, but from 75 back to 50 is −33.33%. Percent difference treats both values equally: |50 − 75| ÷ 62.5 = 40%. Percent error is used when one value is the accepted true value, such as a lab measurement against a reference."}}]}</script>
 </body>
 </html>

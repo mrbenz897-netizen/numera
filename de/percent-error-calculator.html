@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>Rechner für den prozentualen Fehler</h1>
   <p>Geben Sie Ihren Messwert und den anerkannten Wert (Soll-, Literatur- oder theoretischer Wert) ein. Sie sehen den prozentualen Fehler und das Vorzeichen, also ob Sie zu hoch oder zu niedrig gemessen haben.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Prozentualer Fehler = |Messwert − Sollwert| ÷ |Sollwert| × 100. Der vorzeichenbehaftete Fehler behält das Vorzeichen von Messwert − Sollwert. Die prozentuale Differenz vergleicht zwei gleichrangige Werte.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Prozentuale Veränderung vs. prozentualer Unterschied</h2></div>
+  <p class="desc">Der prozentuale Fehler vergleicht einen Messwert mit dem wahren Wert. Um zwei Werte zu vergleichen, nimm die prozentuale Veränderung (alt → neu) oder den prozentualen Unterschied (keiner ist Referenz).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">Erster Wert (alt)</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="pcmB">Zweiter Wert (neu)</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Veränderung (alt → neu)</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>Zurück (neu → alt)</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>Prozentualer Unterschied</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>Absolute Differenz</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Prozentuale Veränderung = (neu − alt) ÷ |alt| · 100. Prozentualer Unterschied = |a − b| ÷ ((a + b) ÷ 2) · 100 – das Ergebnis ist unabhängig von der Reihenfolge. Prozentualer Fehler = |Messwert − wahrer Wert| ÷ |wahrer Wert| · 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>Die Formel</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Kann der prozentuale Fehler negativ sein?</div><div class="faq-a">Nein, er nutzt den Betrag. Der vorzeichenbehaftete Fehler zeigt + bei zu hohen und − bei zu niedrigen Messungen.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Unterschied zur prozentualen Differenz?</div><div class="faq-a">Der prozentuale Fehler vergleicht mit einem bekannten Bezugswert, die prozentuale Differenz vergleicht zwei gleichrangige Werte über ihren Mittelwert.</div></div>
   <div class="faq-item"><div class="faq-q">Warum darf der Sollwert nicht 0 sein?</div><div class="faq-a">Weil durch ihn geteilt wird. Geben Sie dann den absoluten Fehler an.</div></div>
+  <div class="faq-item"><div class="faq-q">Was ist der Unterschied zwischen prozentualer Veränderung, Unterschied und Fehler?</div><div class="faq-a">Die Veränderung hat eine Richtung: von 50 auf 75 sind +50 %, von 75 zurück auf 50 aber −33,33 %. Der prozentuale Unterschied behandelt beide Werte gleich: |50 − 75| ÷ 62,5 = 40 %. Den prozentualen Fehler nutzt man, wenn ein Wert der anerkannte wahre Wert ist, etwa bei Messungen im Labor.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Rechner für den prozentualen Fehler","item":"https://calcrely.com/de/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Rechner für den prozentualen Fehler","url":"https://calcrely.com/de/percent-error-calculator.html","description":"Kostenloser Rechner für den prozentualen Fehler: Messwert mit dem Soll- oder Literaturwert vergleichen – prozentualer, vorzeichenbehafteter.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man den prozentualen Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "Betrag der Abweichung durch den Sollwert teilen und mit 100 multiplizieren: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Kann der prozentuale Fehler negativ sein?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, er nutzt den Betrag. Der vorzeichenbehaftete Fehler zeigt + bei zu hohen und − bei zu niedrigen Messungen."}}, {"@type": "Question", "name": "Was ist der Unterschied zur prozentualen Differenz?", "acceptedAnswer": {"@type": "Answer", "text": "Der prozentuale Fehler vergleicht mit einem bekannten Bezugswert, die prozentuale Differenz vergleicht zwei gleichrangige Werte über ihren Mittelwert."}}, {"@type": "Question", "name": "Warum darf der Sollwert nicht 0 sein?", "acceptedAnswer": {"@type": "Answer", "text": "Weil durch ihn geteilt wird. Geben Sie dann den absoluten Fehler an."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Rechner für den prozentualen Fehler","item":"https://calcrely.com/de/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Rechner für den prozentualen Fehler","url":"https://calcrely.com/de/percent-error-calculator.html","description":"Kostenloser Rechner für den prozentualen Fehler: Messwert mit dem Soll- oder Literaturwert vergleichen – prozentualer, vorzeichenbehafteter.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man den prozentualen Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "Betrag der Abweichung durch den Sollwert teilen und mit 100 multiplizieren: |9,6 − 9,81| ÷ 9,81 × 100 ≈ 2,14 %."}}, {"@type": "Question", "name": "Kann der prozentuale Fehler negativ sein?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, er nutzt den Betrag. Der vorzeichenbehaftete Fehler zeigt + bei zu hohen und − bei zu niedrigen Messungen."}}, {"@type": "Question", "name": "Was ist der Unterschied zur prozentualen Differenz?", "acceptedAnswer": {"@type": "Answer", "text": "Der prozentuale Fehler vergleicht mit einem bekannten Bezugswert, die prozentuale Differenz vergleicht zwei gleichrangige Werte über ihren Mittelwert."}}, {"@type": "Question", "name": "Warum darf der Sollwert nicht 0 sein?", "acceptedAnswer": {"@type": "Answer", "text": "Weil durch ihn geteilt wird. Geben Sie dann den absoluten Fehler an."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen prozentualer Veränderung, Unterschied und Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "Die Veränderung hat eine Richtung: von 50 auf 75 sind +50 %, von 75 zurück auf 50 aber −33,33 %. Der prozentuale Unterschied behandelt beide Werte gleich: |50 − 75| ÷ 62,5 = 40 %. Den prozentualen Fehler nutzt man, wenn ein Wert der anerkannte wahre Wert ist, etwa bei Messungen im Labor."}}]}</script>
 </body>
 </html>

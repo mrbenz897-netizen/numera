@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
   <h1>محول وحدات تخزين البيانات</h1>
   <p>تُكتب أحجام التخزين بنظامين من البادئات: عشري (kB وMB وGB بقوى 1000) وثنائي (KiB وMiB وGiB بقوى 1024). يعرض هذا المحول القيمة بالنظامين معًا.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="dsc">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>البادئات العشرية (SI): ‏1 kB = 1,000 بايت، و1 MB = 1,000² بايت، و1 GB = 1,000³ بايت. البادئات الثنائية (IEC): ‏1 KiB = 1,024 بايت، و1 MiB = 1,024² بايت، و1 GiB = 1,024³ بايت. البايت = 8 بت. تُعرض النتائج بستة أرقام معنوية.</span></p>
 </div>
 
+<!--dlt-->
+<div class="calc" id="dlt">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حساب مدة التحميل والرفع</h2></div>
+  <p class="desc">كم يستغرق تحميل لعبة 50 جيجابايت أو فيلم 4 جيجابايت أو نسخة احتياطية 1 تيرابايت؟ أدخل حجم الملف وسرعة الاتصال؛ فسرعات الإنترنت تُقاس بالبت وأحجام الملفات بالبايت، والأداة تتولى الضرب في 8.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dltS">حجم الملف</label><input id="dltS" type="number" step="any" min="0" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="dltSU">وحدة الحجم</label><select id="dltSU"><option value="MB">ميجابايت</option><option value="GB" selected>جيجابايت</option><option value="TB">تيرابايت</option></select></div>
+    <div class="field"><label for="dltV">سرعة الاتصال</label><input id="dltV" type="number" step="any" min="0" value="100" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="dltVU">وحدة السرعة</label><select id="dltVU"><option value="mbps" selected>ميجابت في الثانية</option><option value="gbps">جيجابت في الثانية</option><option value="mbs">ميجابايت في الثانية</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المدة</span><span class="big" id="dltT" dir="ltr">—</span></div>
+    <div class="rrow"><span>بالثواني</span><b id="dltSec" dir="ltr">—</b></div>
+    <div class="rrow"><span>البيانات بالميجابت</span><b id="dltMb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dltMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المدة = الحجم × 8 ÷ السرعة، بالوحدات العشرية: الجيجابايت = 1000 ميجابايت، والبايت = 8 بت. وهذه المدة المثالية بأقصى سرعة، والتحميل الفعلي أبطأ بسبب بروتوكولات الشبكة والواي فاي وحدود الخادم.</span></p>
+</div>
+<!--/dlt-->
+
 <article class="article"><div class="article-body">
   <h2>لماذا يظهر قرص 1 تيرابايت أصغر؟</h2>
   <p>يستخدم مصنعو الأقراص الوحدات العشرية: 1 TB = 10¹² بايت. وتقسم أنظمة تشغيل كثيرة على قوى 1024 مع الإبقاء على تسمية «GB» أو «TB». و10¹² بايت تساوي 931.3 GiB، لذلك يبدو القرص الجديد «1 TB» ناقصًا. يعرض الجدول الأثر لأحجام شائعة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>المعلن</th><th>ما تعرضه أنظمة تشغيل كثيرة</th><th>الفرق</th></tr></thead><tbody><tr><td>128 GB</td><td dir="ltr">119.21 GiB</td><td dir="ltr">رقم أصغر بنسبة 6.9 %</td></tr><tr><td>256 GB</td><td dir="ltr">238.42 GiB</td><td dir="ltr">رقم أصغر بنسبة 6.9 %</td></tr><tr><td>500 GB</td><td dir="ltr">465.66 GiB</td><td dir="ltr">رقم أصغر بنسبة 6.9 %</td></tr><tr><td>1,000 GB</td><td dir="ltr">931.32 GiB</td><td dir="ltr">رقم أصغر بنسبة 6.9 %</td></tr><tr><td>2,000 GB</td><td dir="ltr">1,862.65 GiB</td><td dir="ltr">رقم أصغر بنسبة 6.9 %</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">كم GiB في 1 تيرابايت؟</div><div class="faq-a">1 TB = 10¹² بايت ≈ 931.32 GiB.</div></div>
   <div class="faq-item"><div class="faq-q">كم بت في البايت؟</div><div class="faq-a">ثمانية.</div></div>
   <div class="faq-item"><div class="faq-q">كم ميغابايت في الغيغابايت؟</div><div class="faq-a">1,000 MB في الـ GB، أو 1,024 MiB في الـ GiB.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يستغرق تحميل 50 جيجابايت بسرعة 100 ميجابت؟</div><div class="faq-a">50 جيجابايت = 50000 ميجابايت = 400000 ميجابت بعد الضرب في 8. وبسرعة 100 ميجابت في الثانية يستغرق ذلك 400000 ÷ 100 = 4000 ثانية، أي نحو ساعة و7 دقائق. وبسرعة 1 جيجابت في الثانية تكفي 6 دقائق و40 ثانية. وسرعات الإنترنت تُعلن بالميجابت في الثانية، ونسيان الضرب في 8 يجعل التقدير أسرع من الحقيقة بثماني مرات.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول وحدات تخزين البيانات","item":"https://calcrely.com/ar/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"محول وحدات تخزين البيانات","url":"https://calcrely.com/ar/data-storage-converter.html","description":"محول وحدات تخزين البيانات مجانًا: حوّل بين البت والبايت والكيلوبايت والميغابايت والغيغابايت والتيرابايت والوحدات الثنائية KiB وMiB وGiB. واعرف لماذا يظهر قرص 1 تيرابايت نحو 931 GiB.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل 1 كيلوبايت = 1000 أم 1024 بايت؟", "acceptedAnswer": {"@type": "Answer", "text": "وفق معياري SI وIEC: ‏1 kB = 1,000 بايت و1 KiB = 1,024 بايت. وما زالت بعض البرامج تستخدم «KB» بمعنى 1,024 بايت."}}, {"@type": "Question", "name": "كم GiB في 1 تيرابايت؟", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² بايت ≈ 931.32 GiB."}}, {"@type": "Question", "name": "كم بت في البايت؟", "acceptedAnswer": {"@type": "Answer", "text": "ثمانية."}}, {"@type": "Question", "name": "كم ميغابايت في الغيغابايت؟", "acceptedAnswer": {"@type": "Answer", "text": "1,000 MB في الـ GB، أو 1,024 MiB في الـ GiB."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول وحدات تخزين البيانات","item":"https://calcrely.com/ar/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"محول وحدات تخزين البيانات","url":"https://calcrely.com/ar/data-storage-converter.html","description":"محول وحدات تخزين البيانات مجانًا: حوّل بين البت والبايت والكيلوبايت والميغابايت والغيغابايت والتيرابايت والوحدات الثنائية KiB وMiB وGiB. واعرف لماذا يظهر قرص 1 تيرابايت نحو 931 GiB.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل 1 كيلوبايت = 1000 أم 1024 بايت؟", "acceptedAnswer": {"@type": "Answer", "text": "وفق معياري SI وIEC: ‏1 kB = 1,000 بايت و1 KiB = 1,024 بايت. وما زالت بعض البرامج تستخدم «KB» بمعنى 1,024 بايت."}}, {"@type": "Question", "name": "كم GiB في 1 تيرابايت؟", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² بايت ≈ 931.32 GiB."}}, {"@type": "Question", "name": "كم بت في البايت؟", "acceptedAnswer": {"@type": "Answer", "text": "ثمانية."}}, {"@type": "Question", "name": "كم ميغابايت في الغيغابايت؟", "acceptedAnswer": {"@type": "Answer", "text": "1,000 MB في الـ GB، أو 1,024 MiB في الـ GiB."}}, {"@type": "Question", "name": "كم يستغرق تحميل 50 جيجابايت بسرعة 100 ميجابت؟", "acceptedAnswer": {"@type": "Answer", "text": "50 جيجابايت = 50000 ميجابايت = 400000 ميجابت بعد الضرب في 8. وبسرعة 100 ميجابت في الثانية يستغرق ذلك 400000 ÷ 100 = 4000 ثانية، أي نحو ساعة و7 دقائق. وبسرعة 1 جيجابت في الثانية تكفي 6 دقائق و40 ثانية. وسرعات الإنترنت تُعلن بالميجابت في الثانية، ونسيان الضرب في 8 يجعل التقدير أسرع من الحقيقة بثماني مرات."}}]}</script>
 </body>
 </html>

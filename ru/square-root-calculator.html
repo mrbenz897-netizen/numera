@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3l3 7 5-16h7"/></svg></div>
   <h1>Калькулятор квадратного корня</h1>
   <p>Найдите квадратный корень из любого числа, упростите корень, например √72 = 6√2, вынеся наибольший множитель — полный квадрат, и узнайте, между какими полными квадратами лежит число.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="sqr">
@@ -117,6 +117,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>√x — неотрицательное число, квадрат которого равен x. Для упрощения запишите x = a² × b с наибольшим квадратом a², тогда √x = a√b (свойство произведения √(a²b) = √a² × √b). При x &lt; 0 результат равен i√|x|.</span></p>
 </div>
+
+<!--sqn-->
+<div class="calc" id="sqn">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Корень n-й степени (кубический, 4-й, 5-й…)</h2></div>
+  <p class="desc">Найдите любой корень числа: корень 4-й степени из 81, 5-й степени из 32 или 7-й из любого значения — с проверкой, возводящей ответ обратно в степень.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqnX">Число (x)</label><input id="sqnX" type="number" step="any" value="81" inputmode="decimal"></div>
+    <div class="field"><label for="sqnN">Степень корня (n)</label><input id="sqnN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Корень n-й степени из x</span><span class="big" id="sqnR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Проверка: корень в степени n</span><b id="sqnChk" dir="ltr">—</b></div>
+    <div class="rrow"><span>В виде степени</span><b id="sqnPow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqnMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Корень n-й степени из x равен x^(1/n): это число, которое при умножении на себя n раз даёт x. Отрицательные числа имеют действительный корень только при нечётном n (корень 5-й степени из −32 равен −2).</span></p>
+  <div hidden><span data-tr="sqnErr">Корень чётной степени из отрицательного числа не является действительным числом.</span></div>
+</div>
+<!--/sqn-->
 
 <article class="article"><div class="article-body">
   <h2>Упрощённые квадратные корни</h2>
@@ -140,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Как понять, что корень упрощён?</div><div class="faq-a">Если у подкоренного числа нет множителей — полных квадратов, кроме 1: √30 уже упрощён, а √48 = 4√3 — нет.</div></div>
   <div class="faq-item"><div class="faq-q">Чему равен корень из отрицательного числа?</div><div class="faq-a">Это не действительное число. В комплексных числах √−x = i√x, так что √−9 = 3i.</div></div>
   <div class="faq-item"><div class="faq-q">Между какими полными квадратами лежит √50?</div><div class="faq-a">7² = 49 &lt; 50 &lt; 8² = 64, поэтому √50 немного больше 7 (≈ 7,0711).</div></div>
+  <div class="faq-item"><div class="faq-q">Как вычислить корень 4-й (или n-й) степени?</div><div class="faq-a">Возведите число в степень 1/n. Корень 4-й степени из 81 равен 3, так как 3 × 3 × 3 × 3 = 81; корень 5-й степени из 32 равен 2; кубический корень из 100 ≈ 4,6416. На калькуляторе введите x^(1/n) или воспользуйтесь инструментом выше — он сразу делает проверку.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -181,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор квадратного корня","item":"https://calcrely.com/ru/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор квадратного корня","url":"https://calcrely.com/ru/square-root-calculator.html","description":"Бесплатный калькулятор квадратного корня: корень из любого числа с точностью до 10 знаков, упрощение к виду a√b, ближайшие полные квадраты и кубический корень. Для отрицательных чисел показывается мнимый результат.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равен корень из 72 в простейшем виде?", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2, значит √72 = 6√2 ≈ 8,485281."}}, {"@type": "Question", "name": "Как понять, что корень упрощён?", "acceptedAnswer": {"@type": "Answer", "text": "Если у подкоренного числа нет множителей — полных квадратов, кроме 1: √30 уже упрощён, а √48 = 4√3 — нет."}}, {"@type": "Question", "name": "Чему равен корень из отрицательного числа?", "acceptedAnswer": {"@type": "Answer", "text": "Это не действительное число. В комплексных числах √−x = i√x, так что √−9 = 3i."}}, {"@type": "Question", "name": "Между какими полными квадратами лежит √50?", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64, поэтому √50 немного больше 7 (≈ 7,0711)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор квадратного корня","item":"https://calcrely.com/ru/square-root-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор квадратного корня","url":"https://calcrely.com/ru/square-root-calculator.html","description":"Бесплатный калькулятор квадратного корня: корень из любого числа с точностью до 10 знаков, упрощение к виду a√b, ближайшие полные квадраты и кубический корень. Для отрицательных чисел показывается мнимый результат.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равен корень из 72 в простейшем виде?", "acceptedAnswer": {"@type": "Answer", "text": "72 = 36 × 2, значит √72 = 6√2 ≈ 8,485281."}}, {"@type": "Question", "name": "Как понять, что корень упрощён?", "acceptedAnswer": {"@type": "Answer", "text": "Если у подкоренного числа нет множителей — полных квадратов, кроме 1: √30 уже упрощён, а √48 = 4√3 — нет."}}, {"@type": "Question", "name": "Чему равен корень из отрицательного числа?", "acceptedAnswer": {"@type": "Answer", "text": "Это не действительное число. В комплексных числах √−x = i√x, так что √−9 = 3i."}}, {"@type": "Question", "name": "Между какими полными квадратами лежит √50?", "acceptedAnswer": {"@type": "Answer", "text": "7² = 49 < 50 < 8² = 64, поэтому √50 немного больше 7 (≈ 7,0711)."}}, {"@type": "Question", "name": "Как вычислить корень 4-й (или n-й) степени?", "acceptedAnswer": {"@type": "Answer", "text": "Возведите число в степень 1/n. Корень 4-й степени из 81 равен 3, так как 3 × 3 × 3 × 3 = 81; корень 5-й степени из 32 равен 2; кубический корень из 100 ≈ 4,6416. На калькуляторе введите x^(1/n) или воспользуйтесь инструментом выше — он сразу делает проверку."}}]}</script>
 </body>
 </html>

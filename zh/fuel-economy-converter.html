@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13M4 9h9"/><path d="M14 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></div>
   <h1>油耗单位换算器</h1>
   <p>美国用英里/美制加仑表示油耗，英国用英里/英制加仑，中国和欧洲用升/百公里，部分亚洲和中东国家用公里/升。输入一个数值即可看到全部。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="fec">
@@ -119,6 +119,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>公里/升 = mpg（美制）× 0.4251437（1.609344 km ÷ 3.785412 L）；公里/升 = mpg（英制）× 0.3540060（1.609344 ÷ 4.54609）；升/百公里 = 100 ÷ 公里/升（= 235.215 ÷ 美制 mpg）；美制加仑/100 英里 = 100 ÷ mpg（美制）。</span></p>
 </div>
+
+<!--ftc-->
+<div class="calc" id="ftc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>行程油费计算（L/100 km 或 mpg）</h2></div>
+  <p class="desc">规划自驾：输入距离、油耗（L/100 km、km/L 或美制/英制 mpg）和每升或每加仑油价，即可得到所需油量和费用。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ftcD">行程距离</label><input id="ftcD" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="ftcDU">距离单位</label><select id="ftcDU"><option value="km" selected>公里（km）</option><option value="mi">英里（mi）</option></select></div>
+    <div class="field"><label for="ftcC">油耗</label><input id="ftcC" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="ftcCU">油耗单位</label><select id="ftcCU"><option value="l100" selected>L/100 km</option><option value="mpgus">mpg（美制）</option><option value="mpguk">mpg（英制）</option><option value="kml">km/L</option></select></div>
+    <div class="field"><label for="ftcP">油价</label><input id="ftcP" type="number" step="any" min="0" value="1.8" inputmode="decimal"></div>
+    <div class="field"><label for="ftcPU">价格单位</label><select id="ftcPU"><option value="l" selected>每升</option><option value="usg">每美制加仑</option><option value="ukg">每英制加仑</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">油费</span><span class="big" id="ftcCost" dir="ltr">—</span></div>
+    <div class="rrow"><span>所需燃油</span><b id="ftcL" dir="ltr">—</b></div>
+    <div class="rrow"><span>折合加仑</span><b id="ftcGal" dir="ltr">—</b></div>
+    <div class="rrow"><span>每段距离的费用</span><b id="ftcPer" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ftcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>燃油 = 距离 × 油耗（先换算成公里和升：1 英里 = 1.609344 公里，1 美制加仑 = 3.785411784 升，1 英制加仑 = 4.54609 升）。费用 = 燃油 × 每升油价。往返请把距离加倍。</span></p>
+</div>
+<!--/ftc-->
 
 <article class="article"><div class="article-body">
   <h2>为什么升/百公里是反过来的</h2>
@@ -142,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">如何把升/百公里换算成 mpg？</div><div class="faq-a">用 235.215 除以升/百公里数值得到美制 mpg，用 282.481 得到英制 mpg。</div></div>
   <div class="faq-item"><div class="faq-q">15 公里/升是多少 mpg？</div><div class="faq-a">约 35.3 mpg（美制）或 42.4 mpg（英制）。</div></div>
   <div class="faq-item"><div class="faq-q">为什么英制 mpg 比美制高？</div><div class="faq-a">因为英制加仑比美制加仑大约 20%。</div></div>
+  <div class="faq-item"><div class="faq-q">油耗 7 L/100 km 跑 500 公里要多少油、多少钱？</div><div class="faq-a">500 × 7 ÷ 100 = 35 升；每升 1.80 时油费为 63.00，即每 100 公里 12.60。按美制单位，30 mpg 跑 300 英里用 10 加仑，每加仑 3.50 时花费 35.00。上方的行程油费工具可任意组合这些单位。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"油耗单位换算器","item":"https://calcrely.com/zh/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"油耗单位换算器","url":"https://calcrely.com/zh/fuel-economy-converter.html","description":"免费油耗换算器：按 NIST 系数把英里每加仑（美制和英制）换算为升/百公里、公里/升和加仑/100 英里。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "30 mpg 是多少升/百公里？", "acceptedAnswer": {"@type": "Answer", "text": "约 7.84 升/百公里（美制加仑）。"}}, {"@type": "Question", "name": "如何把升/百公里换算成 mpg？", "acceptedAnswer": {"@type": "Answer", "text": "用 235.215 除以升/百公里数值得到美制 mpg，用 282.481 得到英制 mpg。"}}, {"@type": "Question", "name": "15 公里/升是多少 mpg？", "acceptedAnswer": {"@type": "Answer", "text": "约 35.3 mpg（美制）或 42.4 mpg（英制）。"}}, {"@type": "Question", "name": "为什么英制 mpg 比美制高？", "acceptedAnswer": {"@type": "Answer", "text": "因为英制加仑比美制加仑大约 20%。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"油耗单位换算器","item":"https://calcrely.com/zh/fuel-economy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"油耗单位换算器","url":"https://calcrely.com/zh/fuel-economy-converter.html","description":"免费油耗换算器：按 NIST 系数把英里每加仑（美制和英制）换算为升/百公里、公里/升和加仑/100 英里。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "30 mpg 是多少升/百公里？", "acceptedAnswer": {"@type": "Answer", "text": "约 7.84 升/百公里（美制加仑）。"}}, {"@type": "Question", "name": "如何把升/百公里换算成 mpg？", "acceptedAnswer": {"@type": "Answer", "text": "用 235.215 除以升/百公里数值得到美制 mpg，用 282.481 得到英制 mpg。"}}, {"@type": "Question", "name": "15 公里/升是多少 mpg？", "acceptedAnswer": {"@type": "Answer", "text": "约 35.3 mpg（美制）或 42.4 mpg（英制）。"}}, {"@type": "Question", "name": "为什么英制 mpg 比美制高？", "acceptedAnswer": {"@type": "Answer", "text": "因为英制加仑比美制加仑大约 20%。"}}, {"@type": "Question", "name": "油耗 7 L/100 km 跑 500 公里要多少油、多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "500 × 7 ÷ 100 = 35 升；每升 1.80 时油费为 63.00，即每 100 公里 12.60。按美制单位，30 mpg 跑 300 英里用 10 加仑，每加仑 3.50 时花费 35.00。上方的行程油费工具可任意组合这些单位。"}}]}</script>
 </body>
 </html>

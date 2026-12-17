@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div>
   <h1>حاسبة نسبة الخطأ المئوية</h1>
   <p>أدخل القيمة التي قستها (التجريبية) والقيمة المقبولة (الحقيقية أو النظرية). تعرض الحاسبة نسبة الخطأ المئوية والخطأ بإشارته، لتعرف هل كانت قراءتك أعلى أم أقل من الحقيقة.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="pce">
@@ -121,6 +121,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>نسبة الخطأ = |المقيسة − المقبولة| ÷ |المقبولة| × 100. والخطأ بإشارته يحتفظ بإشارة (المقيسة − المقبولة). أما الفرق المئوي فيقارن قيمتين دون اعتبار إحداهما هي الصحيحة.</span></p>
 </div>
+
+<!--pcm-->
+<div class="calc" id="pcm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>نسبة التغير مقابل نسبة الفرق</h2></div>
+  <p class="desc">نسبة الخطأ تقارن قياسًا بقيمة حقيقية. أما لمقارنة قيمتين فاستخدم نسبة التغير من القديمة إلى الجديدة، أو نسبة الفرق عندما لا تكون أي منهما مرجعًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcmA">القيمة الأولى، القديمة</label><input id="pcmA" type="number" step="any" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pcmB">القيمة الثانية، الجديدة</label><input id="pcmB" type="number" step="any" value="75" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">نسبة التغير من القديمة إلى الجديدة</span><span class="big" id="pcmCh" dir="ltr">—</span></div>
+    <div class="rrow"><span>التغير العكسي من الجديدة إلى القديمة</span><b id="pcmBack" dir="ltr">—</b></div>
+    <div class="rrow"><span>نسبة الفرق</span><b id="pcmDiff" dir="ltr">—</b></div>
+    <div class="rrow"><span>الفرق المطلق</span><b id="pcmPt" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>نسبة التغير = الجديدة ناقص القديمة ÷ القيمة المطلقة للقديمة × 100. ونسبة الفرق = القيمة المطلقة للفرق ÷ متوسط القيمتين × 100، وتعطي النتيجة نفسها أيًّا كانت القيمة الأولى. ونسبة الخطأ = القيمة المطلقة للفرق بين المقيس والحقيقي ÷ القيمة الحقيقية × 100.</span></p>
+</div>
+<!--/pcm-->
 
 <article class="article"><div class="article-body">
   <h2>قانون نسبة الخطأ المئوية</h2>
@@ -144,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">هل يمكن أن تكون نسبة الخطأ سالبة؟</div><div class="faq-a">نسبة الخطأ نفسها تستخدم القيمة المطلقة فلا تكون سالبة، أما الخطأ بإشارته فيظهر + إذا كانت القراءة أعلى و− إذا كانت أقل.</div></div>
   <div class="faq-item"><div class="faq-q">ما الفرق بين نسبة الخطأ والفرق المئوي؟</div><div class="faq-a">نسبة الخطأ تقارن قيمة بمرجع معروف، والفرق المئوي يقارن قيمتين متكافئتين ويقسم على متوسطهما.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا لا يمكن أن تكون القيمة المقبولة صفرًا؟</div><div class="faq-a">لأن القانون يقسم عليها، وفي هذه الحالة يُذكر الخطأ المطلق بدلًا منها.</div></div>
+  <div class="faq-item"><div class="faq-q">ما الفرق بين نسبة التغير ونسبة الفرق ونسبة الخطأ؟</div><div class="faq-a">نسبة التغير لها اتجاه: من 50 إلى 75 زيادة 50٪، لكن من 75 إلى 50 نقص 33.33٪. ونسبة الفرق تعامل القيمتين بالتساوي: الفرق 25 ÷ المتوسط 62.5 = 40٪. أما نسبة الخطأ فتُستخدم عندما تكون إحدى القيمتين هي القيمة الحقيقية المعتمدة، كقياس في المختبر مقارنة بقيمة مرجعية.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة الخطأ المئوية","item":"https://calcrely.com/ar/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة نسبة الخطأ المئوية","url":"https://calcrely.com/ar/percent-error-calculator.html","description":"حاسبة نسبة الخطأ المئوية مجانًا: قارن القيمة المقيسة بالقيمة المقبولة (الحقيقية) واحصل على نسبة الخطأ والخطأ بإشارته والخطأ المطلق والنسبي والفرق المئوي.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نسبة الخطأ المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الفرق المطلق بين القيمة المقيسة والمقبولة على القيمة المقبولة واضرب في 100: |9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %."}}, {"@type": "Question", "name": "هل يمكن أن تكون نسبة الخطأ سالبة؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الخطأ نفسها تستخدم القيمة المطلقة فلا تكون سالبة، أما الخطأ بإشارته فيظهر + إذا كانت القراءة أعلى و− إذا كانت أقل."}}, {"@type": "Question", "name": "ما الفرق بين نسبة الخطأ والفرق المئوي؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الخطأ تقارن قيمة بمرجع معروف، والفرق المئوي يقارن قيمتين متكافئتين ويقسم على متوسطهما."}}, {"@type": "Question", "name": "لماذا لا يمكن أن تكون القيمة المقبولة صفرًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن القانون يقسم عليها، وفي هذه الحالة يُذكر الخطأ المطلق بدلًا منها."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة الخطأ المئوية","item":"https://calcrely.com/ar/percent-error-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة نسبة الخطأ المئوية","url":"https://calcrely.com/ar/percent-error-calculator.html","description":"حاسبة نسبة الخطأ المئوية مجانًا: قارن القيمة المقيسة بالقيمة المقبولة (الحقيقية) واحصل على نسبة الخطأ والخطأ بإشارته والخطأ المطلق والنسبي والفرق المئوي.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نسبة الخطأ المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الفرق المطلق بين القيمة المقيسة والمقبولة على القيمة المقبولة واضرب في 100: |9.6 − 9.81| ÷ 9.81 × 100 ≈ 2.14 %."}}, {"@type": "Question", "name": "هل يمكن أن تكون نسبة الخطأ سالبة؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الخطأ نفسها تستخدم القيمة المطلقة فلا تكون سالبة، أما الخطأ بإشارته فيظهر + إذا كانت القراءة أعلى و− إذا كانت أقل."}}, {"@type": "Question", "name": "ما الفرق بين نسبة الخطأ والفرق المئوي؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الخطأ تقارن قيمة بمرجع معروف، والفرق المئوي يقارن قيمتين متكافئتين ويقسم على متوسطهما."}}, {"@type": "Question", "name": "لماذا لا يمكن أن تكون القيمة المقبولة صفرًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن القانون يقسم عليها، وفي هذه الحالة يُذكر الخطأ المطلق بدلًا منها."}}, {"@type": "Question", "name": "ما الفرق بين نسبة التغير ونسبة الفرق ونسبة الخطأ؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة التغير لها اتجاه: من 50 إلى 75 زيادة 50٪، لكن من 75 إلى 50 نقص 33.33٪. ونسبة الفرق تعامل القيمتين بالتساوي: الفرق 25 ÷ المتوسط 62.5 = 40٪. أما نسبة الخطأ فتُستخدم عندما تكون إحدى القيمتين هي القيمة الحقيقية المعتمدة، كقياس في المختبر مقارنة بقيمة مرجعية."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
   <h1>存储单位换算器</h1>
   <p>存储容量有两套前缀：十进制（kB、MB、GB，按 1000 递进）和二进制（KiB、MiB、GiB，按 1024 递进）。本换算器同时显示两套单位下的数值。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="dsc">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>十进制（SI）前缀：1 kB = 1,000 字节，1 MB = 1,000² 字节，1 GB = 1,000³ 字节。二进制（IEC）前缀：1 KiB = 1,024 字节，1 MiB = 1,024² 字节，1 GiB = 1,024³ 字节。1 字节 = 8 比特。结果保留六位有效数字。</span></p>
 </div>
 
+<!--dlt-->
+<div class="calc" id="dlt">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>下载和上传时间计算</h2></div>
+  <p class="desc">50 GB 的游戏、4 GB 的电影或 1 TB 的备份要多久？输入文件大小和网速——网速以比特计、文件以字节计，本工具会自动乘以 8。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dltS">文件大小</label><input id="dltS" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="dltSU">大小单位</label><select id="dltSU"><option value="MB">MB（兆字节）</option><option value="GB" selected>GB（吉字节）</option><option value="TB">TB（太字节）</option></select></div>
+    <div class="field"><label for="dltV">网速</label><input id="dltV" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dltVU">网速单位</label><select id="dltVU"><option value="mbps" selected>Mbps（兆比特/秒）</option><option value="gbps">Gbps（吉比特/秒）</option><option value="mbs">MB/s（兆字节/秒）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">时间（时:分:秒）</span><span class="big" id="dltT" dir="ltr">—</span></div>
+    <div class="rrow"><span>秒数</span><b id="dltSec" dir="ltr">—</b></div>
+    <div class="rrow"><span>数据量（兆比特）</span><b id="dltMb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dltMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>时间 = 大小 × 8 ÷ 网速，采用十进制单位（1 GB = 1000 MB，1 字节 = 8 比特）。这是满速下的理想时间；实际传输会因协议开销、Wi-Fi 和服务器限制而更慢。</span></p>
+</div>
+<!--/dlt-->
+
 <article class="article"><div class="article-body">
   <h2>为什么 1 TB 硬盘显示更小</h2>
   <p>硬盘厂商使用十进制：1 TB = 10¹² 字节。许多操作系统按 1024 的幂计算，却仍标为“GB”或“TB”。10¹² 字节等于 931.3 GiB，所以新买的“1 TB”硬盘看起来少了空间。上表列出常见容量的差异。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>标称容量</th><th>许多操作系统显示</th><th>差异</th></tr></thead><tbody><tr><td>128 GB</td><td dir="ltr">119.21 GiB</td><td dir="ltr">数字小 6.9%</td></tr><tr><td>256 GB</td><td dir="ltr">238.42 GiB</td><td dir="ltr">数字小 6.9%</td></tr><tr><td>500 GB</td><td dir="ltr">465.66 GiB</td><td dir="ltr">数字小 6.9%</td></tr><tr><td>1,000 GB</td><td dir="ltr">931.32 GiB</td><td dir="ltr">数字小 6.9%</td></tr><tr><td>2,000 GB</td><td dir="ltr">1,862.65 GiB</td><td dir="ltr">数字小 6.9%</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">1 TB 等于多少 GiB？</div><div class="faq-a">1 TB = 10¹² 字节 ≈ 931.32 GiB。</div></div>
   <div class="faq-item"><div class="faq-q">1 字节有多少比特？</div><div class="faq-a">8 比特。</div></div>
   <div class="faq-item"><div class="faq-q">1 GB 有多少 MB？</div><div class="faq-a">1 GB = 1,000 MB；1 GiB = 1,024 MiB。</div></div>
+  <div class="faq-item"><div class="faq-q">100 Mbps 下载 50 GB 要多久？</div><div class="faq-a">50 GB = 50,000 MB = 400,000 兆比特（× 8）。以 100 Mbps 计需要 400,000 ÷ 100 = 4,000 秒，约 1 小时 7 分钟（1:06:40）。若是 1 Gbps，则只需 6 分 40 秒。网速以每秒兆比特标示，忘记乘以 8 会让估计乐观 8 倍。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"存储单位换算器","item":"https://calcrely.com/zh/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"存储单位换算器","url":"https://calcrely.com/zh/data-storage-converter.html","description":"免费存储单位换算器：在比特、字节、KB、MB、GB、TB 与二进制单位 KiB、MiB、GiB 之间换算。了解为什么 1 TB 硬盘只显示约 931 GiB。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 KB 是 1000 还是 1024 字节？", "acceptedAnswer": {"@type": "Answer", "text": "按 SI 和 IEC 标准，1 kB = 1,000 字节，1 KiB = 1,024 字节。部分软件仍用“KB”表示 1,024 字节。"}}, {"@type": "Question", "name": "1 TB 等于多少 GiB？", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² 字节 ≈ 931.32 GiB。"}}, {"@type": "Question", "name": "1 字节有多少比特？", "acceptedAnswer": {"@type": "Answer", "text": "8 比特。"}}, {"@type": "Question", "name": "1 GB 有多少 MB？", "acceptedAnswer": {"@type": "Answer", "text": "1 GB = 1,000 MB；1 GiB = 1,024 MiB。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"存储单位换算器","item":"https://calcrely.com/zh/data-storage-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"存储单位换算器","url":"https://calcrely.com/zh/data-storage-converter.html","description":"免费存储单位换算器：在比特、字节、KB、MB、GB、TB 与二进制单位 KiB、MiB、GiB 之间换算。了解为什么 1 TB 硬盘只显示约 931 GiB。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 KB 是 1000 还是 1024 字节？", "acceptedAnswer": {"@type": "Answer", "text": "按 SI 和 IEC 标准，1 kB = 1,000 字节，1 KiB = 1,024 字节。部分软件仍用“KB”表示 1,024 字节。"}}, {"@type": "Question", "name": "1 TB 等于多少 GiB？", "acceptedAnswer": {"@type": "Answer", "text": "1 TB = 10¹² 字节 ≈ 931.32 GiB。"}}, {"@type": "Question", "name": "1 字节有多少比特？", "acceptedAnswer": {"@type": "Answer", "text": "8 比特。"}}, {"@type": "Question", "name": "1 GB 有多少 MB？", "acceptedAnswer": {"@type": "Answer", "text": "1 GB = 1,000 MB；1 GiB = 1,024 MiB。"}}, {"@type": "Question", "name": "100 Mbps 下载 50 GB 要多久？", "acceptedAnswer": {"@type": "Answer", "text": "50 GB = 50,000 MB = 400,000 兆比特（× 8）。以 100 Mbps 计需要 400,000 ÷ 100 = 4,000 秒，约 1 小时 7 分钟（1:06:40）。若是 1 Gbps，则只需 6 分 40 秒。网速以每秒兆比特标示，忘记乘以 8 会让估计乐观 8 倍。"}}]}</script>
 </body>
 </html>

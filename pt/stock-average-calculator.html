@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Calculadora de preço médio de ações</h1>
   <p>Ao comprar a mesma ação ou fundo várias vezes a preços diferentes, o preço médio por ação mostra seu ponto de equilíbrio. Esta calculadora combina até quatro compras e compara com a cotação atual.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Preço médio = (Σ ações × preço + taxas) ÷ Σ ações. Valor de mercado = ações × preço atual; lucro ou prejuízo = valor − custo total. Antes de impostos, sem dividendos nem desdobramentos.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ações a comprar para atingir um preço médio alvo</h2></div>
+  <p class="desc">Quer fazer preço médio? Digite suas ações, seu preço médio, a cotação atual e a média desejada: veja quantas ações comprar e quanto custa.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Ações que você tem</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Seu preço médio por ação</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Cotação atual por ação</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Preço médio alvo</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ações a comprar</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Custo da compra</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ações após a compra</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total investido após a compra</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Novas ações = ações × (preço médio − alvo) ÷ (alvo − cotação). O alvo precisa ficar entre a cotação atual e o seu preço médio; quanto mais perto da cotação, mais ações são necessárias. Taxas não incluídas: é um cálculo, não recomendação de investimento.</span></p>
+  <div hidden><span data-tr="staErr">O alvo precisa estar entre a cotação atual e o seu preço médio.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Preço médio para baixo, em números</h2>
   <p>Comprar 100 ações a R$ 50 e mais 100 a R$ 30 dá 200 ações por R$ 8.000 — média de R$ 40. A ação só precisa voltar a R$ 40, não a R$ 50, para empatar. A tabela mostra o exemplo.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Compra</th><th>Ações</th><th>Preço</th><th>Custo</th></tr></thead><tbody><tr><td>Compra 1</td><td dir="ltr">100</td><td dir="ltr">50,00</td><td dir="ltr">5.000,00</td></tr><tr><td>Compra 2</td><td dir="ltr">100</td><td dir="ltr">30,00</td><td dir="ltr">3.000,00</td></tr><tr><td>Total / média</td><td dir="ltr">200</td><td dir="ltr">40,00</td><td dir="ltr">8.000,00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">O que é fazer preço médio para baixo?</div><div class="faq-a">Comprar mais ações depois de uma queda, reduzindo o preço médio.</div></div>
   <div class="faq-item"><div class="faq-q">Incluo as corretagens?</div><div class="faq-a">Sim: fazem parte do custo e elevam o ponto de equilíbrio.</div></div>
   <div class="faq-item"><div class="faq-q">Serve para cripto e ETFs?</div><div class="faq-a">Sim, a conta é a mesma para qualquer ativo comprado em unidades; frações são aceitas.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantas ações preciso comprar para baixar meu preço médio?</div><div class="faq-a">Calcule ações × (preço médio − alvo) ÷ (alvo − cotação). Com 100 ações a um preço médio de 50, cotação de 30 e alvo de 40: 100 × (50 − 40) ÷ (40 − 30) = 100 ações, que custam 3.000, ficando 200 ações por 8.000 no total. Um alvo de 35 exigiria 300 ações: os últimos passos rumo à cotação ficam caros.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de preço médio de ações","item":"https://calcrely.com/pt/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de preço médio de ações","url":"https://calcrely.com/pt/stock-average-calculator.html","description":"Calculadora de preço médio grátis: informe até quatro compras para obter o preço médio por ação, o custo total com taxas e o lucro.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo o preço médio das minhas ações?", "acceptedAnswer": {"@type": "Answer", "text": "Some o custo de cada compra (ações × preço, mais taxas) e divida pelo total de ações."}}, {"@type": "Question", "name": "O que é fazer preço médio para baixo?", "acceptedAnswer": {"@type": "Answer", "text": "Comprar mais ações depois de uma queda, reduzindo o preço médio."}}, {"@type": "Question", "name": "Incluo as corretagens?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: fazem parte do custo e elevam o ponto de equilíbrio."}}, {"@type": "Question", "name": "Serve para cripto e ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, a conta é a mesma para qualquer ativo comprado em unidades; frações são aceitas."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de preço médio de ações","item":"https://calcrely.com/pt/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de preço médio de ações","url":"https://calcrely.com/pt/stock-average-calculator.html","description":"Calculadora de preço médio grátis: informe até quatro compras para obter o preço médio por ação, o custo total com taxas e o lucro.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo o preço médio das minhas ações?", "acceptedAnswer": {"@type": "Answer", "text": "Some o custo de cada compra (ações × preço, mais taxas) e divida pelo total de ações."}}, {"@type": "Question", "name": "O que é fazer preço médio para baixo?", "acceptedAnswer": {"@type": "Answer", "text": "Comprar mais ações depois de uma queda, reduzindo o preço médio."}}, {"@type": "Question", "name": "Incluo as corretagens?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: fazem parte do custo e elevam o ponto de equilíbrio."}}, {"@type": "Question", "name": "Serve para cripto e ETFs?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, a conta é a mesma para qualquer ativo comprado em unidades; frações são aceitas."}}, {"@type": "Question", "name": "Quantas ações preciso comprar para baixar meu preço médio?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule ações × (preço médio − alvo) ÷ (alvo − cotação). Com 100 ações a um preço médio de 50, cotação de 30 e alvo de 40: 100 × (50 − 40) ÷ (40 − 30) = 100 ações, que custam 3.000, ficando 200 ações por 8.000 no total. Um alvo de 35 exigiria 300 ações: os últimos passos rumo à cotação ficam caros."}}]}</script>
 </body>
 </html>

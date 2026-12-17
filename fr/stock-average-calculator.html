@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M3 21h18"/><path d="M19 4l2 2-2 2"/></svg></div>
   <h1>Calculateur de prix moyen d’achat d’actions</h1>
   <p>Quand vous achetez la même action ou le même fonds plusieurs fois à des prix différents, le prix de revient unitaire (PRU) indique votre seuil de rentabilité. Ce calculateur combine jusqu’à quatre achats et les compare au cours actuel.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>PRU = (Σ actions × prix + frais) ÷ Σ actions. Valeur de marché = actions × cours actuel ; plus- ou moins-value = valeur − coût total. Avant impôts, hors dividendes et divisions d’actions.</span></p>
 </div>
 
+<!--sta-->
+<div class="calc" id="sta">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Actions à acheter pour atteindre un prix de revient cible</h2></div>
+  <p class="desc">Vous voulez moyenner à la baisse ? Saisissez vos actions, votre prix de revient moyen, le cours actuel et la moyenne visée : vous voyez combien d’actions acheter et ce que cela coûte.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="staS">Actions détenues</label><input id="staS" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="staA">Votre prix de revient moyen par action</label><input id="staA" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="staP">Cours actuel par action</label><input id="staP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="staT">Prix de revient visé</label><input id="staT" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Actions à acheter</span><span class="big" id="staN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Coût de l’achat</span><b id="staC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Actions après l’achat</span><b id="staTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total investi après l’achat</span><b id="staInv" dir="ltr">—</b></div>
+    <p class="b3-msg" id="staMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Nouvelles actions = actions × (prix de revient − cible) ÷ (cible − cours). La cible doit se situer entre le cours actuel et votre prix de revient ; plus elle est proche du cours, plus il faut d’actions. Frais non compris : c’est un calcul, pas un conseil en investissement.</span></p>
+  <div hidden><span data-tr="staErr">La cible doit se situer entre le cours actuel et votre prix de revient.</span></div>
+</div>
+<!--/sta-->
+
 <article class="article"><div class="article-body">
   <h2>Moyenner à la baisse, en chiffres</h2>
   <p>100 actions à 50 € puis 100 à 30 € donnent 200 actions pour 8 000 €, soit un PRU de 40 €. Le cours doit remonter à 40 €, et non 50 €, pour être à l’équilibre. Le tableau reprend l’exemple.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Achat</th><th>Actions</th><th>Prix</th><th>Coût</th></tr></thead><tbody><tr><td>Achat 1</td><td dir="ltr">100</td><td dir="ltr">50,00</td><td dir="ltr">5 000,00</td></tr><tr><td>Achat 2</td><td dir="ltr">100</td><td dir="ltr">30,00</td><td dir="ltr">3 000,00</td></tr><tr><td>Total / moyenne</td><td dir="ltr">200</td><td dir="ltr">40,00</td><td dir="ltr">8 000,00</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Que signifie moyenner à la baisse ?</div><div class="faq-a">Racheter après une baisse, ce qui réduit le prix de revient moyen.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il inclure les frais ?</div><div class="faq-a">Oui : ils font partie du prix de revient et relèvent le seuil de rentabilité.</div></div>
   <div class="faq-item"><div class="faq-q">Cela marche-t-il pour les cryptos et ETF ?</div><div class="faq-a">Oui, le calcul est identique pour tout actif acheté en unités ; les fractions sont acceptées.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien d’actions acheter pour baisser mon prix de revient ?</div><div class="faq-a">Calculez actions × (prix de revient − cible) ÷ (cible − cours). Avec 100 actions à 50 en moyenne, un cours de 30 et une cible de 40 : 100 × (50 − 40) ÷ (40 − 30) = 100 actions, pour 3 000, soit 200 actions pour 8 000 au total. Une cible de 35 demanderait 300 actions : les derniers pas vers le cours coûtent cher.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de prix moyen d’achat d’actions","item":"https://calcrely.com/fr/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de prix moyen d’achat d’actions","url":"https://calcrely.com/fr/stock-average-calculator.html","description":"Calculateur de prix moyen gratuit : saisissez jusqu’à quatre achats pour obtenir votre prix de revient unitaire (PRU).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer mon prix moyen ?", "acceptedAnswer": {"@type": "Answer", "text": "Additionnez le coût de chaque achat (actions × prix, plus frais) et divisez par le nombre total d’actions."}}, {"@type": "Question", "name": "Que signifie moyenner à la baisse ?", "acceptedAnswer": {"@type": "Answer", "text": "Racheter après une baisse, ce qui réduit le prix de revient moyen."}}, {"@type": "Question", "name": "Faut-il inclure les frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : ils font partie du prix de revient et relèvent le seuil de rentabilité."}}, {"@type": "Question", "name": "Cela marche-t-il pour les cryptos et ETF ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le calcul est identique pour tout actif acheté en unités ; les fractions sont acceptées."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de prix moyen d’achat d’actions","item":"https://calcrely.com/fr/stock-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de prix moyen d’achat d’actions","url":"https://calcrely.com/fr/stock-average-calculator.html","description":"Calculateur de prix moyen gratuit : saisissez jusqu’à quatre achats pour obtenir votre prix de revient unitaire (PRU).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer mon prix moyen ?", "acceptedAnswer": {"@type": "Answer", "text": "Additionnez le coût de chaque achat (actions × prix, plus frais) et divisez par le nombre total d’actions."}}, {"@type": "Question", "name": "Que signifie moyenner à la baisse ?", "acceptedAnswer": {"@type": "Answer", "text": "Racheter après une baisse, ce qui réduit le prix de revient moyen."}}, {"@type": "Question", "name": "Faut-il inclure les frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : ils font partie du prix de revient et relèvent le seuil de rentabilité."}}, {"@type": "Question", "name": "Cela marche-t-il pour les cryptos et ETF ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le calcul est identique pour tout actif acheté en unités ; les fractions sont acceptées."}}, {"@type": "Question", "name": "Combien d’actions acheter pour baisser mon prix de revient ?", "acceptedAnswer": {"@type": "Answer", "text": "Calculez actions × (prix de revient − cible) ÷ (cible − cours). Avec 100 actions à 50 en moyenne, un cours de 30 et une cible de 40 : 100 × (50 − 40) ÷ (40 − 30) = 100 actions, pour 3 000, soit 200 actions pour 8 000 au total. Une cible de 35 demanderait 300 actions : les derniers pas vers le cours coûtent cher."}}]}</script>
 </body>
 </html>
