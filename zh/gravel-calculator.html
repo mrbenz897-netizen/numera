@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><circle cx="7" cy="15" r="3"/><circle cx="14" cy="16" r="2"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="11" cy="10" r="2"/></svg></div>
   <h1>碎石计算器</h1>
   <p>计算车道、花园小路、铺装基层或排水沟需要多少砾石、碎石或沙子。选择形状，输入尺寸和厚度，即可得到体积、需订购的重量、袋数和费用。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="grv">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>面积：矩形 长 × 宽，三角形 长 × 宽 ÷ 2，圆形 π × 长² ÷ 4。体积 = 面积 × 厚度 ×（1 + 余量 ÷ 100）。重量 = 体积 × 堆积密度（1 t/m³ = 1 g/cm³）。袋数 = 重量 ÷ 每袋重量，向上取整。费用 = 重量 × 单价。1 立方码 = 0.764555 m³，1 短吨 = 0.907185 t。</span></p>
 </div>
 
+<!--grc-->
+<div class="calc" id="grc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>这些碎石能铺多大面积？</h2></div>
+  <p class="desc">已经有一车碎石，或在考虑订购多少？输入重量、堆积密度和铺设厚度，即可算出能覆盖的面积。切换单位会自动换算已输入的数值。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="grcU">单位</label><select id="grcU"><option value="m" selected>公制（吨、厘米、平方米）</option><option value="us">英制（短吨、英寸、平方英尺）</option></select></div>
+    <div class="field"><label for="grcQ">碎石数量（吨 / 短吨）</label><input id="grcQ" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="grcR">堆积密度（t/m³）</label><input id="grcR" type="number" step="any" min="0" value="1.6" inputmode="decimal"></div>
+    <div class="field"><label for="grcD">厚度（厘米 / 英寸）</label><input id="grcD" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">覆盖面积</span><span class="big" id="grcA" dir="ltr">—</span></div>
+    <div class="rrow"><span>体积</span><b id="grcV" dir="ltr">—</b></div>
+    <div class="rrow"><span>另一单位的面积</span><b id="grcX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="grcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>体积 = 重量 ÷ 堆积密度，面积 = 体积 ÷ 厚度。松散碎石通常为 1.4–1.7 t/m³，具体数值请向供应商确认。压实后层厚会变薄，实际覆盖面积会略小于计算结果。1 短吨 = 0.907185 吨，1 立方码 = 0.764555 m³，1 m² = 10.7639 平方英尺。</span></p>
+</div>
+<!--/grc-->
+
 <article class="article"><div class="article-body">
   <h2>不同厚度下每 10 m² 的碎石用量</h2>
   <p>未含压实余量。乘以你的面积 ÷ 10。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>厚度</th><th>每 10 m² 体积</th><th>按 1.6 t/m³ 的重量</th></tr></thead><tbody><tr><td dir="ltr">5 cm (2.0 in)</td><td dir="ltr">0.50 m³</td><td dir="ltr">0.80 t</td></tr><tr><td dir="ltr">7.5 cm (3.0 in)</td><td dir="ltr">0.75 m³</td><td dir="ltr">1.20 t</td></tr><tr><td dir="ltr">10 cm (3.9 in)</td><td dir="ltr">1.00 m³</td><td dir="ltr">1.60 t</td></tr><tr><td dir="ltr">15 cm (5.9 in)</td><td dir="ltr">1.50 m³</td><td dir="ltr">2.40 t</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">一立方米碎石有多重？</div><div class="faq-a">取决于材料。按 1.6 t/m³ 计，一立方米重 1.6 吨。请向供应商确认密度。</div></div>
   <div class="faq-item"><div class="faq-q">应多订多少？</div><div class="faq-a">通常为压实、地面不平和损耗多订 5–15 %，计算器默认加 10 %。</div></div>
   <div class="faq-item"><div class="faq-q">可以用于沙子或碎石吗？</div><div class="faq-a">可以，输入所购材料的堆积密度即可。</div></div>
+  <div class="faq-item"><div class="faq-q">5 吨碎石能铺多大面积？</div><div class="faq-a">按 1.6 t/m³ 计算，5 吨为 3.13 m³。铺 5 厘米厚可覆盖 62.5 m²；铺 10 厘米厚则只有一半，31.3 m²。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"碎石计算器","item":"https://calcrely.com/zh/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"碎石计算器","url":"https://calcrely.com/zh/gravel-calculator.html","description":"免费碎石/砾石计算器：输入车道、小路或基层的长、宽和厚度，得到立方米和立方码体积、吨数、袋数和费用，支持矩形、三角形和圆形，以及公制或英制单位。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算需要多少碎石？", "acceptedAnswer": {"@type": "Answer", "text": "长 × 宽 × 厚（单位：米）得到立方米，再乘以堆积密度得到吨数。5 m × 3 m × 0.05 m = 0.75 m³，× 1.6 = 1.2 t（未含余量）。"}}, {"@type": "Question", "name": "一立方米碎石有多重？", "acceptedAnswer": {"@type": "Answer", "text": "取决于材料。按 1.6 t/m³ 计，一立方米重 1.6 吨。请向供应商确认密度。"}}, {"@type": "Question", "name": "应多订多少？", "acceptedAnswer": {"@type": "Answer", "text": "通常为压实、地面不平和损耗多订 5–15 %，计算器默认加 10 %。"}}, {"@type": "Question", "name": "可以用于沙子或碎石吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，输入所购材料的堆积密度即可。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"碎石计算器","item":"https://calcrely.com/zh/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"碎石计算器","url":"https://calcrely.com/zh/gravel-calculator.html","description":"免费碎石/砾石计算器：输入车道、小路或基层的长、宽和厚度，得到立方米和立方码体积、吨数、袋数和费用，支持矩形、三角形和圆形，以及公制或英制单位。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算需要多少碎石？", "acceptedAnswer": {"@type": "Answer", "text": "长 × 宽 × 厚（单位：米）得到立方米，再乘以堆积密度得到吨数。5 m × 3 m × 0.05 m = 0.75 m³，× 1.6 = 1.2 t（未含余量）。"}}, {"@type": "Question", "name": "一立方米碎石有多重？", "acceptedAnswer": {"@type": "Answer", "text": "取决于材料。按 1.6 t/m³ 计，一立方米重 1.6 吨。请向供应商确认密度。"}}, {"@type": "Question", "name": "应多订多少？", "acceptedAnswer": {"@type": "Answer", "text": "通常为压实、地面不平和损耗多订 5–15 %，计算器默认加 10 %。"}}, {"@type": "Question", "name": "可以用于沙子或碎石吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，输入所购材料的堆积密度即可。"}}, {"@type": "Question", "name": "5 吨碎石能铺多大面积？", "acceptedAnswer": {"@type": "Answer", "text": "按 1.6 t/m³ 计算，5 吨为 3.13 m³。铺 5 厘米厚可覆盖 62.5 m²；铺 10 厘米厚则只有一半，31.3 m²。"}}]}</script>
 </body>
 </html>

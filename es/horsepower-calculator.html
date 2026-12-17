@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>Calculadora de caballos de fuerza</h1>
   <p>Tres calculadoras en una: potencia de un motor a partir del par y las rpm, potencia útil de un motor eléctrico monofásico o trifásico a partir del voltaje y la corriente, o conversión entre kilovatios, caballo de vapor (CV), horsepower mecánico (HP) y HP eléctrico. También muestra el par a las rpm introducidas.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Potencia (W) = par (N·m) × rpm × 2π ÷ 60; 1 lb·ft = 1,355818 N·m. Motor eléctrico: monofásico P = V × I × FP × rendimiento; trifásico P = √3 × V × I × FP × rendimiento. 1 HP = 745,699872 W; 1 CV = 735,49875 W; 1 HP eléctrico = 746 W. Par = P × 60 ÷ (2π × rpm).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Relación peso/potencia</h2></div>
+  <p class="desc">Compara coches, motos o bicis eléctricas de forma justa: la potencia dividida por el peso dice más sobre la aceleración que la potencia sola. Introduce la potencia y el peso.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">Potencia</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="hprPu">Unidad de potencia</label><select id="hprPu"><option value="hp" selected>hp (mecánico)</option><option value="kW">kW</option><option value="PS">CV (caballo métrico)</option></select></div>
+    <div class="field"><label for="hprW">Peso (con o sin conductor, pero igual para todos)</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal"></div>
+    <div class="field"><label for="hprWu">Unidad de peso</label><select id="hprWu"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">hp por tonelada</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>kW por tonelada (W/kg)</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>kg por hp</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>lb por hp</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La potencia se pasa a vatios (1 hp = 745,7 W, 1 CV = 735,5 W) y el peso a kilogramos (1 lb = 0,4536 kg); los kW por tonelada equivalen a W por kg. Más hp por tonelada, o menos kg por hp, significa mejor aceleración, aunque también influyen el desarrollo de marchas, la tracción y la aerodinámica.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>Unidades de caballos comparadas</h2>
   <p>Las tres unidades difieren menos de un 1,5 %, pero la diferencia importa en fichas técnicas y conversiones.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Unidad</th><th>Vatios</th><th>HP mecánico</th><th>CV</th></tr></thead><tbody><tr><td>Horsepower mecánico (HP)</td><td dir="ltr">745,700 W</td><td dir="ltr">1,0000</td><td dir="ltr">1,0139</td></tr><tr><td>Caballo de vapor (CV)</td><td dir="ltr">735,499 W</td><td dir="ltr">0,9863</td><td dir="ltr">1,0000</td></tr><tr><td>HP eléctrico (hp(E))</td><td dir="ltr">746,000 W</td><td dir="ltr">1,0004</td><td dir="ltr">1,0143</td></tr><tr><td>Kilovatios (kW)</td><td dir="ltr">1.000,000 W</td><td dir="ltr">1,3410</td><td dir="ltr">1,3596</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos vatios tiene un caballo?</div><div class="faq-a">Un CV son 735,5 W, un HP mecánico 745,7 W y un HP eléctrico exactamente 746 W.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo paso kW a CV?</div><div class="faq-a">Divide los vatios entre 735,5 o multiplica los kW por 1,36. 100 kW son 135,96 CV o 134,10 HP.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué potencia tiene un motor de 230 V y 10 A?</div><div class="faq-a">Con FP 0,9 y rendimiento del 85 %, unos 1.760 W, es decir, 2,39 CV o 2,36 HP.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué relación peso/potencia es buena en un coche?</div><div class="faq-a">Un turismo familiar típico tiene unos 75–120 hp por tonelada, un compacto deportivo 150–250 y un superdeportivo más de 400. Un coche de 150 hp y 1.300 kg tiene 115,4 hp por tonelada, es decir, 8,67 kg por hp.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de caballos de fuerza","item":"https://calcrely.com/es/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de caballos de fuerza","url":"https://calcrely.com/es/horsepower-calculator.html","description":"Calculadora de caballos de fuerza gratis: potencia en kW, HP y CV desde el par y las rpm, potencia de motores eléctricos y conversión de unidades.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la potencia a partir del par?", "acceptedAnswer": {"@type": "Answer", "text": "kW = par (N·m) × rpm ÷ 9549. 300 N·m a 5.000 rpm son 157,08 kW, es decir, 213,57 CV o 210,65 HP."}}, {"@type": "Question", "name": "¿Cuántos vatios tiene un caballo?", "acceptedAnswer": {"@type": "Answer", "text": "Un CV son 735,5 W, un HP mecánico 745,7 W y un HP eléctrico exactamente 746 W."}}, {"@type": "Question", "name": "¿Cómo paso kW a CV?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los vatios entre 735,5 o multiplica los kW por 1,36. 100 kW son 135,96 CV o 134,10 HP."}}, {"@type": "Question", "name": "¿Qué potencia tiene un motor de 230 V y 10 A?", "acceptedAnswer": {"@type": "Answer", "text": "Con FP 0,9 y rendimiento del 85 %, unos 1.760 W, es decir, 2,39 CV o 2,36 HP."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de caballos de fuerza","item":"https://calcrely.com/es/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de caballos de fuerza","url":"https://calcrely.com/es/horsepower-calculator.html","description":"Calculadora de caballos de fuerza gratis: potencia en kW, HP y CV desde el par y las rpm, potencia de motores eléctricos y conversión de unidades.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la potencia a partir del par?", "acceptedAnswer": {"@type": "Answer", "text": "kW = par (N·m) × rpm ÷ 9549. 300 N·m a 5.000 rpm son 157,08 kW, es decir, 213,57 CV o 210,65 HP."}}, {"@type": "Question", "name": "¿Cuántos vatios tiene un caballo?", "acceptedAnswer": {"@type": "Answer", "text": "Un CV son 735,5 W, un HP mecánico 745,7 W y un HP eléctrico exactamente 746 W."}}, {"@type": "Question", "name": "¿Cómo paso kW a CV?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los vatios entre 735,5 o multiplica los kW por 1,36. 100 kW son 135,96 CV o 134,10 HP."}}, {"@type": "Question", "name": "¿Qué potencia tiene un motor de 230 V y 10 A?", "acceptedAnswer": {"@type": "Answer", "text": "Con FP 0,9 y rendimiento del 85 %, unos 1.760 W, es decir, 2,39 CV o 2,36 HP."}}, {"@type": "Question", "name": "¿Qué relación peso/potencia es buena en un coche?", "acceptedAnswer": {"@type": "Answer", "text": "Un turismo familiar típico tiene unos 75–120 hp por tonelada, un compacto deportivo 150–250 y un superdeportivo más de 400. Un coche de 150 hp y 1.300 kg tiene 115,4 hp por tonelada, es decir, 8,67 kg por hp."}}]}</script>
 </body>
 </html>

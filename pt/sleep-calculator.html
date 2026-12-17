@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
   <h1>Calculadora do sono: hora de dormir e de acordar</h1>
   <p>Informe a hora em que precisa acordar e a calculadora mostra quando adormecer para acordar no fim de um ciclo de sono — ou informe a hora de deitar para ver os melhores horários para o despertador.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Estas ferramentas dão estimativas gerais para adultos saudáveis e não são aconselhamento médico, diagnóstico ou tratamento. Converse sobre sua situação pessoal com um médico ou profissional de saúde qualificado.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -118,6 +118,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Cada opção = sua hora ± os minutos para adormecer ± um número inteiro de ciclos de 90 minutos. Cinco ciclos dão 7,5 horas de sono e seis ciclos 9 horas, de acordo com a recomendação de 7 horas ou mais para adultos.</span></p>
 </div>
+
+<!--slb-->
+<div class="calc" id="slb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dívida de sono da semana</h2></div>
+  <p class="desc">Informe quanto dormiu de fato em cada noite, separado por espaços, em decimais (6,5) ou horas:minutos (6:30), e sua meta por noite para ver quanto sono está faltando.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slbT">Meta por noite (horas)</label><input id="slbT" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="slbL">Horas dormidas em cada noite</label><input id="slbL" type="text" value="6.5 7 6 5.5 7 8 9" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dívida de sono (h:mm)</span><span class="big" id="slbD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Média por noite (h:mm)</span><b id="slbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Sono total (h:mm)</span><b id="slbS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Noites abaixo da meta</span><b id="slbN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Dívida de sono = meta × número de noites − sono total, então uma noite longa compensa uma curta. Conte o tempo realmente dormindo, não o tempo na cama. Em geral recomenda-se que adultos durmam 7 horas ou mais por noite; um monitor ou diário do sono dá números mais confiáveis que a memória.</span></p>
+  <div hidden><span data-tr="slbNone">Sem dívida de sono: você atingiu a meta</span></div>
+</div>
+<!--/slb-->
 
 <article class="article"><div class="article-body">
   <h2>Por que ciclos de 90 minutos?</h2>
@@ -141,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Quanto dura um ciclo de sono?</div><div class="faq-a">Cerca de 90 minutos em média; o primeiro sono REM costuma começar por volta de 90 minutos após adormecer. Varia entre pessoas.</div></div>
   <div class="faq-item"><div class="faq-q">6 horas de sono são suficientes?</div><div class="faq-a">Para a maioria dos adultos, não: o CDC recomenda 7 horas ou mais. As 6 horas (4 ciclos) aparecem só como opção para noites curtas.</div></div>
   <div class="faq-item"><div class="faq-q">Por que somar o tempo para adormecer?</div><div class="faq-a">Os ciclos começam quando você realmente adormece. A maioria leva 10–20 minutos; ajuste o campo.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular a dívida de sono?</div><div class="faq-a">Multiplique a meta pelo número de noites e subtraia o sono que você realmente teve. Com meta de 8 horas e 6,5, 7, 6, 5,5, 7, 8 e 9 horas em uma semana, você dormiu 49 horas em vez de 56: uma dívida de 7 horas, com média de 7 horas por noite.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -182,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora do sono: hora de dormir e de acordar","item":"https://calcrely.com/pt/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora do sono: hora de dormir e de acordar","url":"https://calcrely.com/pt/sleep-calculator.html","description":"Calculadora do sono grátis: descubra a melhor hora para dormir conforme a hora de acordar, ou a melhor hora para acordar se for dormir agora.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas dormir para acordar às 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Com 15 minutos para adormecer: às 21:45 para 6 ciclos (9 h) ou às 23:15 para 5 ciclos (7,5 h)."}}, {"@type": "Question", "name": "Quanto dura um ciclo de sono?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 90 minutos em média; o primeiro sono REM costuma começar por volta de 90 minutos após adormecer. Varia entre pessoas."}}, {"@type": "Question", "name": "6 horas de sono são suficientes?", "acceptedAnswer": {"@type": "Answer", "text": "Para a maioria dos adultos, não: o CDC recomenda 7 horas ou mais. As 6 horas (4 ciclos) aparecem só como opção para noites curtas."}}, {"@type": "Question", "name": "Por que somar o tempo para adormecer?", "acceptedAnswer": {"@type": "Answer", "text": "Os ciclos começam quando você realmente adormece. A maioria leva 10–20 minutos; ajuste o campo."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora do sono: hora de dormir e de acordar","item":"https://calcrely.com/pt/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora do sono: hora de dormir e de acordar","url":"https://calcrely.com/pt/sleep-calculator.html","description":"Calculadora do sono grátis: descubra a melhor hora para dormir conforme a hora de acordar, ou a melhor hora para acordar se for dormir agora.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas dormir para acordar às 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Com 15 minutos para adormecer: às 21:45 para 6 ciclos (9 h) ou às 23:15 para 5 ciclos (7,5 h)."}}, {"@type": "Question", "name": "Quanto dura um ciclo de sono?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 90 minutos em média; o primeiro sono REM costuma começar por volta de 90 minutos após adormecer. Varia entre pessoas."}}, {"@type": "Question", "name": "6 horas de sono são suficientes?", "acceptedAnswer": {"@type": "Answer", "text": "Para a maioria dos adultos, não: o CDC recomenda 7 horas ou mais. As 6 horas (4 ciclos) aparecem só como opção para noites curtas."}}, {"@type": "Question", "name": "Por que somar o tempo para adormecer?", "acceptedAnswer": {"@type": "Answer", "text": "Os ciclos começam quando você realmente adormece. A maioria leva 10–20 minutos; ajuste o campo."}}, {"@type": "Question", "name": "Como calcular a dívida de sono?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique a meta pelo número de noites e subtraia o sono que você realmente teve. Com meta de 8 horas e 6,5, 7, 6, 5,5, 7, 8 e 9 horas em uma semana, você dormiu 49 horas em vez de 56: uma dívida de 7 horas, com média de 7 horas por noite."}}]}</script>
 </body>
 </html>

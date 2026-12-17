@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>因数与质因数分解计算器</h1>
   <p>输入一个整数，即可查看指数形式的质因数分解、全部因数和因数对、约数个数与约数和，以及它是质数、完全数、过剩数还是不足数。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先用试除法去掉较小的质因数；剩余部分用米勒–拉宾检验判断，并用波拉德 rho 方法分解，因此即使 20 位的数也能在瞬间完成分解。若 n = p^a × q^b × …，则约数个数为 (a+1)(b+1)…，约数和为 (p^(a+1) − 1)/(p − 1) × …。</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>多个数的最大公约数和最小公倍数</h2></div>
+  <p class="desc">求两个或多个整数（用空格分隔）的最大公约数和最小公倍数，以及它们的最简比。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">整数（用空格分隔）</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">最大公约数（GCD）</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>最小公倍数（LCM）</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>最简比</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>最大公约数用辗转相除法（欧几里得算法）两两求出；最小公倍数用 lcm(a, b) = a × b ÷ gcd(a, b) 依次计算整个列表。用质因数表示时，最大公约数取每个公共质因数的最低次幂，最小公倍数取每个质因数的最高次幂。各数除以最大公约数即得最简比。</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>什么是质因数分解？</h2>
   <p>质数恰好有两个约数：1 和它本身（2、3、5、7、11 …）。每个大于 1 的整数都能以唯一的方式写成质数的乘积——这就是算术基本定理。例如 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5。</p>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">如何判断一个大数是否为质数？</div><div class="faq-a">在这里输入：如果分解结果就是它本身，它就是质数。最多 20 位的数字可瞬间判断。</div></div>
   <div class="faq-item"><div class="faq-q">什么是因数对？</div><div class="faq-a">乘积等于该数的两个整数。24 的因数对是 1 × 24、2 × 12、3 × 8 和 4 × 6；列出因数对直到两个数相遇，就得到全部因数。</div></div>
   <div class="faq-item"><div class="faq-q">什么是完全数？</div><div class="faq-a">等于其真约数之和的数，例如 6 = 1 + 2 + 3、28 = 1 + 2 + 4 + 7 + 14。如果和更大，则为过剩数（12）；如果更小，则为不足数（8）。</div></div>
+  <div class="faq-item"><div class="faq-q">12、18 和 30 的最大公约数和最小公倍数怎么求？</div><div class="faq-a">12 = 2² × 3，18 = 2 × 3²，30 = 2 × 3 × 5。最大公约数取公共质因数的最低次幂：2 × 3 = 6；最小公倍数取每个质因数的最高次幂：2² × 3² × 5 = 180。各数除以 6，得最简比 2 : 3 : 5。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"因数与质因数分解计算器","item":"https://calcrely.com/zh/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"因数与质因数分解计算器","url":"https://calcrely.com/zh/prime-factorization-calculator.html","description":"免费因数计算器：质因数分解、全部因数、因数对、约数个数与约数和，以及质数判断，支持最多 20 位的整数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 的质因数分解是什么？", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5²，共有 9 个约数：1、2、4、5、10、20、25、50、100。"}}, {"@type": "Question", "name": "1 是质数吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。质数恰好有两个不同的约数，而 1 只有一个。"}}, {"@type": "Question", "name": "2 是唯一的偶质数吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。其他偶数都能被 2 整除，因此约数多于两个。"}}, {"@type": "Question", "name": "如何判断一个大数是否为质数？", "acceptedAnswer": {"@type": "Answer", "text": "在这里输入：如果分解结果就是它本身，它就是质数。最多 20 位的数字可瞬间判断。"}}, {"@type": "Question", "name": "什么是因数对？", "acceptedAnswer": {"@type": "Answer", "text": "乘积等于该数的两个整数。24 的因数对是 1 × 24、2 × 12、3 × 8 和 4 × 6；列出因数对直到两个数相遇，就得到全部因数。"}}, {"@type": "Question", "name": "什么是完全数？", "acceptedAnswer": {"@type": "Answer", "text": "等于其真约数之和的数，例如 6 = 1 + 2 + 3、28 = 1 + 2 + 4 + 7 + 14。如果和更大，则为过剩数（12）；如果更小，则为不足数（8）。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"因数与质因数分解计算器","item":"https://calcrely.com/zh/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"因数与质因数分解计算器","url":"https://calcrely.com/zh/prime-factorization-calculator.html","description":"免费因数计算器：质因数分解、全部因数、因数对、约数个数与约数和，以及质数判断，支持最多 20 位的整数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 的质因数分解是什么？", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5²，共有 9 个约数：1、2、4、5、10、20、25、50、100。"}}, {"@type": "Question", "name": "1 是质数吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。质数恰好有两个不同的约数，而 1 只有一个。"}}, {"@type": "Question", "name": "2 是唯一的偶质数吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。其他偶数都能被 2 整除，因此约数多于两个。"}}, {"@type": "Question", "name": "如何判断一个大数是否为质数？", "acceptedAnswer": {"@type": "Answer", "text": "在这里输入：如果分解结果就是它本身，它就是质数。最多 20 位的数字可瞬间判断。"}}, {"@type": "Question", "name": "什么是因数对？", "acceptedAnswer": {"@type": "Answer", "text": "乘积等于该数的两个整数。24 的因数对是 1 × 24、2 × 12、3 × 8 和 4 × 6；列出因数对直到两个数相遇，就得到全部因数。"}}, {"@type": "Question", "name": "什么是完全数？", "acceptedAnswer": {"@type": "Answer", "text": "等于其真约数之和的数，例如 6 = 1 + 2 + 3、28 = 1 + 2 + 4 + 7 + 14。如果和更大，则为过剩数（12）；如果更小，则为不足数（8）。"}}, {"@type": "Question", "name": "12、18 和 30 的最大公约数和最小公倍数怎么求？", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3，18 = 2 × 3²，30 = 2 × 3 × 5。最大公约数取公共质因数的最低次幂：2 × 3 = 6；最小公倍数取每个质因数的最高次幂：2² × 3² × 5 = 180。各数除以 6，得最简比 2 : 3 : 5。"}}]}</script>
 </body>
 </html>

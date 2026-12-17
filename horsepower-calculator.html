@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>Horsepower Calculator</h1>
   <p>Three calculators in one: work out engine power from torque and rpm, estimate the shaft output of a single- or three-phase electric motor from its volts and amps, or convert any power figure between kilowatts, mechanical horsepower, metric horsepower (PS, CV) and electrical horsepower. The torque at the speed you enter is shown too.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Last updated: December 12, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Power (W) = torque (N·m) × rpm × 2π ÷ 60; 1 lb·ft = 1.355818 N·m. Electric motor output: single-phase P = V × I × PF × efficiency; three-phase P = √3 × V × I × PF × efficiency. 1 hp (550 ft·lbf/s) = 745.699872 W; 1 metric hp (PS) = 735.49875 W; 1 electrical hp = 746 W. Torque = P × 60 ÷ (2π × rpm).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Power-to-Weight Ratio</h2></div>
+  <p class="desc">Compare cars, motorbikes or e-bikes fairly: power divided by weight says more about acceleration than power alone. Enter the power and the weight.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">Power</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="hprPu">Power unit</label><select id="hprPu"><option value="hp" selected>hp (mechanical)</option><option value="kW">kW</option><option value="PS">PS (metric hp)</option></select></div>
+    <div class="field"><label for="hprW">Weight (with or without driver, but the same for every vehicle)</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal"></div>
+    <div class="field"><label for="hprWu">Weight unit</label><select id="hprWu"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">hp per tonne</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>kW per tonne (W/kg)</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>kg per hp</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>lb per hp</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Power is converted to watts (1 hp = 745.7 W, 1 PS = 735.5 W) and weight to kilograms (1 lb = 0.4536 kg); kW per tonne equals W per kg. A higher hp per tonne, or fewer kg per hp, means quicker acceleration, though gearing, grip and aerodynamics also matter.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>Horsepower units compared</h2>
   <p>The three horsepowers differ by under 1.5 %, but the difference matters for specifications and conversions.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Unit</th><th>Watts</th><th>Mechanical hp</th><th>Metric hp (PS)</th></tr></thead><tbody><tr><td>Mechanical horsepower (hp)</td><td dir="ltr">745.700 W</td><td dir="ltr">1.0000</td><td dir="ltr">1.0139</td></tr><tr><td>Metric horsepower (PS)</td><td dir="ltr">735.499 W</td><td dir="ltr">0.9863</td><td dir="ltr">1.0000</td></tr><tr><td>Electrical horsepower (hp(E))</td><td dir="ltr">746.000 W</td><td dir="ltr">1.0004</td><td dir="ltr">1.0143</td></tr><tr><td>Kilowatts (kW)</td><td dir="ltr">1,000.000 W</td><td dir="ltr">1.3410</td><td dir="ltr">1.3596</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">How many watts is one horsepower?</div><div class="faq-a">One mechanical horsepower is 745.7 W, one metric horsepower (PS) is 735.5 W and one electrical horsepower is exactly 746 W.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert kW to hp?</div><div class="faq-a">Divide watts by 745.7 for mechanical hp, or by 735.5 for PS. 100 kW is 134.10 hp or 135.96 PS.</div></div>
   <div class="faq-item"><div class="faq-q">What hp is a 230 V, 10 A motor?</div><div class="faq-a">With a power factor of 0.9 and 85 % efficiency, the output is about 1,760 W, or 2.36 hp.</div></div>
+  <div class="faq-item"><div class="faq-q">What is a good power-to-weight ratio for a car?</div><div class="faq-a">A typical family car has about 75–120 hp per tonne, hot hatches 150–250 and supercars above 400. A 150 hp car weighing 1,300 kg has 115.4 hp per tonne, which is 8.67 kg (19.1 lb) for every horsepower.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,7 +216,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Horsepower Calculator","item":"https://calcrely.com/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Horsepower Calculator","url":"https://calcrely.com/horsepower-calculator.html","description":"Free horsepower calculator: get horsepower and kW from torque and rpm, estimate an electric motor’s output from volts, amps, power factor and efficiency.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate horsepower from torque?", "acceptedAnswer": {"@type": "Answer", "text": "hp = torque (lb·ft) × rpm ÷ 5252. In SI units, kW = N·m × rpm ÷ 9549. 300 N·m at 5,000 rpm is 157.08 kW, or 210.65 hp."}}, {"@type": "Question", "name": "How many watts is one horsepower?", "acceptedAnswer": {"@type": "Answer", "text": "One mechanical horsepower is 745.7 W, one metric horsepower (PS) is 735.5 W and one electrical horsepower is exactly 746 W."}}, {"@type": "Question", "name": "How do I convert kW to hp?", "acceptedAnswer": {"@type": "Answer", "text": "Divide watts by 745.7 for mechanical hp, or by 735.5 for PS. 100 kW is 134.10 hp or 135.96 PS."}}, {"@type": "Question", "name": "What hp is a 230 V, 10 A motor?", "acceptedAnswer": {"@type": "Answer", "text": "With a power factor of 0.9 and 85 % efficiency, the output is about 1,760 W, or 2.36 hp."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Horsepower Calculator","item":"https://calcrely.com/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Horsepower Calculator","url":"https://calcrely.com/horsepower-calculator.html","description":"Free horsepower calculator: get horsepower and kW from torque and rpm, estimate an electric motor’s output from volts, amps, power factor and efficiency.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate horsepower from torque?", "acceptedAnswer": {"@type": "Answer", "text": "hp = torque (lb·ft) × rpm ÷ 5252. In SI units, kW = N·m × rpm ÷ 9549. 300 N·m at 5,000 rpm is 157.08 kW, or 210.65 hp."}}, {"@type": "Question", "name": "How many watts is one horsepower?", "acceptedAnswer": {"@type": "Answer", "text": "One mechanical horsepower is 745.7 W, one metric horsepower (PS) is 735.5 W and one electrical horsepower is exactly 746 W."}}, {"@type": "Question", "name": "How do I convert kW to hp?", "acceptedAnswer": {"@type": "Answer", "text": "Divide watts by 745.7 for mechanical hp, or by 735.5 for PS. 100 kW is 134.10 hp or 135.96 PS."}}, {"@type": "Question", "name": "What hp is a 230 V, 10 A motor?", "acceptedAnswer": {"@type": "Answer", "text": "With a power factor of 0.9 and 85 % efficiency, the output is about 1,760 W, or 2.36 hp."}}, {"@type": "Question", "name": "What is a good power-to-weight ratio for a car?", "acceptedAnswer": {"@type": "Answer", "text": "A typical family car has about 75–120 hp per tonne, hot hatches 150–250 and supercars above 400. A 150 hp car weighing 1,300 kg has 115.4 hp per tonne, which is 8.67 kg (19.1 lb) for every horsepower."}}]}</script>
 </body>
 </html>

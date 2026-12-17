@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>贷款比较计算器</h1>
   <p>输入借款金额以及两个方案的利率、期限和一次性费用。计算器显示月供、利息、总成本和计入费用后的实际利率，并告诉你哪笔贷款总体更便宜。</p>
-  <p class="t2-upd"><time datetime="2026-12-14">最后更新：2026年12月14日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月供 = 本金 × r ÷ (1 − (1 + r)^−n)，r = 年利率 ÷ 12，n = 月数。利息合计 = 月供 × n − 本金；总成本 = 利息 + 费用。实际利率是使月供现值恰好等于实际到手金额（本金 − 费用）的月利率乘以 12。</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>手续费是一次付清还是计入贷款？</h2></div>
+  <p class="desc">许多贷款机构允许把手续费计入贷款本金。看看与第一天用现金付清相比，要多花多少钱。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">所需金额</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">年利率（%）</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">期限（年）</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">手续费</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">手续费计入贷款多付的利息</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>月供（手续费一次付清）</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>月供（手续费计入贷款）</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>手续费计入贷款时的还款总额</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>把手续费计入贷款，就是借入金额 + 手续费，月供按更高的本金计算：月供 = B × r ÷ (1 − (1 + r)^−n)，其中 r = 年利率 ÷ 12，n 为月数。多付的成本 = 整个期限的月供差额减去手续费本身，也就是为手续费支付的利息。</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>示例</h2>
   <p>借 20,000，期限 5 年。贷款 A：6.5 %，无费用，月供 391.32，利息 3,479.38。贷款 B：5.9 %，但有 750 费用，月供 385.73，利息 3,143.60，总成本 3,893.60。低利率反而更贵：贷款 A 便宜 414.22，B 含费用的实际利率为 7.50 %。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>贷款</th><th>月供</th><th>利息</th><th>费用</th><th>总成本</th><th>实际利率</th></tr></thead><tbody><tr><td>A：6.5 %，5 年，无费用</td><td dir="ltr">391.32</td><td dir="ltr">3,479.38</td><td dir="ltr">0.00</td><td dir="ltr">3,479.38</td><td dir="ltr">6.50 %</td></tr><tr><td>B：5.9 %，5 年，费用 750</td><td dir="ltr">385.73</td><td dir="ltr">3,143.60</td><td dir="ltr">750.00</td><td dir="ltr">3,893.60</td><td dir="ltr">7.50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">利率最低的贷款一定最便宜吗？</div><div class="faq-a">不一定。示例中 5.9 % 且有 750 费用的贷款，5 年下来比 6.5 % 无费用的贷款多花 414.22。</div></div>
   <div class="faq-item"><div class="faq-q">为什么期限越长越贵？</div><div class="faq-a">因为要多付几个月的利息。月供降低，但利息合计增加。</div></div>
   <div class="faq-item"><div class="faq-q">什么是含费用的实际利率？</div><div class="faq-a">使月供恰好等于扣除费用后实际到手资金的利率。它让费用不同的贷款可以用一个数字比较。</div></div>
+  <div class="faq-item"><div class="faq-q">贷款手续费一次付清好还是计入贷款好？</div><div class="faq-a">只要手头有钱、没有更好的用途，一次付清更省钱。贷款 20,000、年利率 7%、期限 5 年，把 500 手续费计入贷款，月供从 396.02 升到 405.92，多付利息 94.04。如果这笔钱是您的应急备用金，计入贷款也可以考虑。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"贷款比较计算器","item":"https://calcrely.com/zh/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"贷款比较计算器","url":"https://calcrely.com/zh/loan-comparison-calculator.html","description":"并排比较两笔贷款：月供、利息合计、费用、总成本和含费用的实际利率，看清哪个方案真正更便宜。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何比较两个贷款方案？", "acceptedAnswer": {"@type": "Answer", "text": "两边使用相同金额，比较总成本（利息加费用）和含费用的实际利率。总成本更低的贷款更便宜。"}}, {"@type": "Question", "name": "利率最低的贷款一定最便宜吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。示例中 5.9 % 且有 750 费用的贷款，5 年下来比 6.5 % 无费用的贷款多花 414.22。"}}, {"@type": "Question", "name": "为什么期限越长越贵？", "acceptedAnswer": {"@type": "Answer", "text": "因为要多付几个月的利息。月供降低，但利息合计增加。"}}, {"@type": "Question", "name": "什么是含费用的实际利率？", "acceptedAnswer": {"@type": "Answer", "text": "使月供恰好等于扣除费用后实际到手资金的利率。它让费用不同的贷款可以用一个数字比较。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"贷款比较计算器","item":"https://calcrely.com/zh/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"贷款比较计算器","url":"https://calcrely.com/zh/loan-comparison-calculator.html","description":"并排比较两笔贷款：月供、利息合计、费用、总成本和含费用的实际利率，看清哪个方案真正更便宜。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何比较两个贷款方案？", "acceptedAnswer": {"@type": "Answer", "text": "两边使用相同金额，比较总成本（利息加费用）和含费用的实际利率。总成本更低的贷款更便宜。"}}, {"@type": "Question", "name": "利率最低的贷款一定最便宜吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。示例中 5.9 % 且有 750 费用的贷款，5 年下来比 6.5 % 无费用的贷款多花 414.22。"}}, {"@type": "Question", "name": "为什么期限越长越贵？", "acceptedAnswer": {"@type": "Answer", "text": "因为要多付几个月的利息。月供降低，但利息合计增加。"}}, {"@type": "Question", "name": "什么是含费用的实际利率？", "acceptedAnswer": {"@type": "Answer", "text": "使月供恰好等于扣除费用后实际到手资金的利率。它让费用不同的贷款可以用一个数字比较。"}}, {"@type": "Question", "name": "贷款手续费一次付清好还是计入贷款好？", "acceptedAnswer": {"@type": "Answer", "text": "只要手头有钱、没有更好的用途，一次付清更省钱。贷款 20,000、年利率 7%、期限 5 年，把 500 手续费计入贷款，月供从 396.02 升到 405.92，多付利息 94.04。如果这笔钱是您的应急备用金，计入贷款也可以考虑。"}}]}</script>
 </body>
 </html>

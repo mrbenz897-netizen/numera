@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>Calculadora de fatores e fatoração em primos</h1>
   <p>Digite um número inteiro para ver a fatoração em primos com expoentes, todos os fatores e pares de fatores, quantos divisores ele tem, a soma deles e se o número é primo, perfeito, abundante ou deficiente.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Os primos pequenos são removidos por divisão sucessiva; o restante é testado com o teste de Miller-Rabin e dividido pelo método rho de Pollard, então até números de 20 dígitos são fatorados numa fração de segundo. Se n = p^a × q^b × …, há (a+1)(b+1)… divisores, com soma (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>MDC e MMC de vários números</h2></div>
+  <p class="desc">Encontre o máximo divisor comum e o mínimo múltiplo comum de dois ou mais números inteiros, separados por espaços, e a razão mais simples entre eles.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">Números inteiros (separados por espaços)</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Máximo divisor comum (MDC)</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>Mínimo múltiplo comum (MMC)</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Razão mais simples</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O MDC é calculado pelo algoritmo de Euclides, dois números por vez; o MMC por mmc(a, b) = a × b ÷ mdc(a, b), repetido em toda a lista. Com fatores primos, o MDC pega cada primo comum com o menor expoente e o MMC pega cada primo com o maior. Dividir cada número pelo MDC dá a razão mais simples.</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>O que é fatoração em primos?</h2>
   <p>Um número primo tem exatamente dois divisores: 1 e ele mesmo (2, 3, 5, 7, 11 …). Todo inteiro maior que 1 pode ser escrito de um único jeito como produto de primos — é o teorema fundamental da aritmética. Exemplo: 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.</p>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Como verifico se um número grande é primo?</div><div class="faq-a">Digite-o aqui: se a fatoração for o próprio número, ele é primo. Números de até 20 dígitos são verificados na hora.</div></div>
   <div class="faq-item"><div class="faq-q">O que são pares de fatores?</div><div class="faq-a">Dois inteiros cujo produto é o número. 24 tem os pares 1 × 24, 2 × 12, 3 × 8 e 4 × 6; listar os pares até os dois números se encontrarem dá todos os fatores.</div></div>
   <div class="faq-item"><div class="faq-q">O que é um número perfeito?</div><div class="faq-a">Um número igual à soma de seus divisores próprios, como 6 = 1 + 2 + 3 e 28 = 1 + 2 + 4 + 7 + 14. Se a soma for maior, o número é abundante (12); se for menor, deficiente (8).</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular o MDC e o MMC de 12, 18 e 30?</div><div class="faq-a">12 = 2² × 3, 18 = 2 × 3² e 30 = 2 × 3 × 5. O MDC pega os menores expoentes dos primos comuns, 2 × 3 = 6; o MMC pega o maior expoente de cada primo, 2² × 3² × 5 = 180. Dividindo por 6, a razão é 2 : 3 : 5.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -189,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de fatores e fatoração em primos","item":"https://calcrely.com/pt/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de fatores e fatoração em primos","url":"https://calcrely.com/pt/prime-factorization-calculator.html","description":"Calculadora de fatores grátis: fatoração em primos, todos os fatores, pares de fatores, quantidade e soma dos divisores.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fatoração de 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Tem 9 divisores: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "1 é número primo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Um primo tem exatamente dois divisores diferentes, e o 1 tem só um."}}, {"@type": "Question", "name": "2 é o único primo par?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Qualquer outro número par é divisível por 2 e tem mais de dois divisores."}}, {"@type": "Question", "name": "Como verifico se um número grande é primo?", "acceptedAnswer": {"@type": "Answer", "text": "Digite-o aqui: se a fatoração for o próprio número, ele é primo. Números de até 20 dígitos são verificados na hora."}}, {"@type": "Question", "name": "O que são pares de fatores?", "acceptedAnswer": {"@type": "Answer", "text": "Dois inteiros cujo produto é o número. 24 tem os pares 1 × 24, 2 × 12, 3 × 8 e 4 × 6; listar os pares até os dois números se encontrarem dá todos os fatores."}}, {"@type": "Question", "name": "O que é um número perfeito?", "acceptedAnswer": {"@type": "Answer", "text": "Um número igual à soma de seus divisores próprios, como 6 = 1 + 2 + 3 e 28 = 1 + 2 + 4 + 7 + 14. Se a soma for maior, o número é abundante (12); se for menor, deficiente (8)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de fatores e fatoração em primos","item":"https://calcrely.com/pt/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de fatores e fatoração em primos","url":"https://calcrely.com/pt/prime-factorization-calculator.html","description":"Calculadora de fatores grátis: fatoração em primos, todos os fatores, pares de fatores, quantidade e soma dos divisores.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fatoração de 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Tem 9 divisores: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "1 é número primo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Um primo tem exatamente dois divisores diferentes, e o 1 tem só um."}}, {"@type": "Question", "name": "2 é o único primo par?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Qualquer outro número par é divisível por 2 e tem mais de dois divisores."}}, {"@type": "Question", "name": "Como verifico se um número grande é primo?", "acceptedAnswer": {"@type": "Answer", "text": "Digite-o aqui: se a fatoração for o próprio número, ele é primo. Números de até 20 dígitos são verificados na hora."}}, {"@type": "Question", "name": "O que são pares de fatores?", "acceptedAnswer": {"@type": "Answer", "text": "Dois inteiros cujo produto é o número. 24 tem os pares 1 × 24, 2 × 12, 3 × 8 e 4 × 6; listar os pares até os dois números se encontrarem dá todos os fatores."}}, {"@type": "Question", "name": "O que é um número perfeito?", "acceptedAnswer": {"@type": "Answer", "text": "Um número igual à soma de seus divisores próprios, como 6 = 1 + 2 + 3 e 28 = 1 + 2 + 4 + 7 + 14. Se a soma for maior, o número é abundante (12); se for menor, deficiente (8)."}}, {"@type": "Question", "name": "Como calcular o MDC e o MMC de 12, 18 e 30?", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3, 18 = 2 × 3² e 30 = 2 × 3 × 5. O MDC pega os menores expoentes dos primos comuns, 2 × 3 = 6; o MMC pega o maior expoente de cada primo, 2² × 3² × 5 = 180. Dividindo por 6, a razão é 2 : 3 : 5."}}]}</script>
 </body>
 </html>

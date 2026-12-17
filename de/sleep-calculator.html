@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
   <h1>Schlafrechner: Schlafenszeit und Weckzeit</h1>
   <p>Geben Sie ein, wann Sie aufstehen müssen, und der Rechner zeigt, wann Sie einschlafen sollten, um am Ende eines Schlafzyklus aufzuwachen — oder geben Sie Ihre Schlafenszeit ein, um die besten Weckzeiten zu sehen.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Diese Werkzeuge liefern allgemeine Schätzungen für gesunde Erwachsene und sind keine medizinische Beratung, Diagnose oder Behandlung. Sprechen Sie über Ihre persönliche Situation mit einer Ärztin, einem Arzt oder einer qualifizierten Fachkraft.</span> <a href="disclaimer.html" data-i18n="ymylMore">Vollständigen Haftungsausschluss lesen</a></p>
 
@@ -118,6 +118,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jede Option ist Ihre Uhrzeit ± die Einschlafzeit ± eine ganze Zahl von 90-Minuten-Zyklen. Fünf Zyklen ergeben 7,5 Stunden Schlaf, sechs Zyklen 9 Stunden — passend zur Empfehlung von 7 oder mehr Stunden für Erwachsene.</span></p>
 </div>
+
+<!--slb-->
+<div class="calc" id="slb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Schlafdefizit der Woche</h2></div>
+  <p class="desc">Geben Sie Ihre tatsächliche Schlafdauer pro Nacht mit Leerzeichen getrennt ein, als Dezimalzahl (6,5) oder Stunden:Minuten (6:30), dazu Ihr Ziel pro Nacht – und sehen Sie, wie viel Schlaf fehlt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slbT">Ziel pro Nacht (Stunden)</label><input id="slbT" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="slbL">Geschlafene Stunden pro Nacht</label><input id="slbL" type="text" value="6.5 7 6 5.5 7 8 9" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Schlafdefizit (h:mm)</span><span class="big" id="slbD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Durchschnitt pro Nacht (h:mm)</span><b id="slbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Schlaf insgesamt (h:mm)</span><b id="slbS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nächte unter dem Ziel</span><b id="slbN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Schlafdefizit = Ziel × Anzahl Nächte − Schlaf insgesamt; eine lange Nacht gleicht also eine kurze aus. Zählen Sie die tatsächliche Schlafzeit, nicht die Zeit im Bett. Erwachsenen werden allgemein 7 oder mehr Stunden pro Nacht empfohlen; ein Schlaftracker oder Schlaftagebuch liefert genauere Werte als das Gedächtnis.</span></p>
+  <div hidden><span data-tr="slbNone">Kein Schlafdefizit – Ziel erreicht</span></div>
+</div>
+<!--/slb-->
 
 <article class="article"><div class="article-body">
   <h2>Warum 90-Minuten-Zyklen?</h2>
@@ -141,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Wie lange dauert ein Schlafzyklus?</div><div class="faq-a">Im Durchschnitt etwa 90 Minuten; der erste REM-Schlaf beginnt meist rund 90 Minuten nach dem Einschlafen. Die Dauer ist individuell.</div></div>
   <div class="faq-item"><div class="faq-q">Reichen 6 Stunden Schlaf?</div><div class="faq-a">Für die meisten Erwachsenen nicht — die CDC empfiehlt 7 oder mehr Stunden. 6 Stunden (4 Zyklen) werden nur als Option für kurze Nächte gezeigt.</div></div>
   <div class="faq-item"><div class="faq-q">Warum die Einschlafzeit addieren?</div><div class="faq-a">Die Zyklen beginnen erst mit dem Einschlafen, nicht beim Zubettgehen. Die meisten brauchen 10–20 Minuten; passen Sie das Feld an.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich mein Schlafdefizit?</div><div class="faq-a">Ziel mal Anzahl der Nächte, minus den tatsächlichen Schlaf. Bei 8 Stunden Ziel und 6,5, 7, 6, 5,5, 7, 8 und 9 Stunden in einer Woche haben Sie 49 statt 56 Stunden geschlafen – 7 Stunden Defizit, im Schnitt 7 Stunden pro Nacht.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -182,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Schlafrechner: Schlafenszeit und Weckzeit","item":"https://calcrely.com/de/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Schlafrechner: Schlafenszeit und Weckzeit","url":"https://calcrely.com/de/sleep-calculator.html","description":"Kostenloser Schlafrechner: die beste Schlafenszeit für Ihre Weckzeit oder die beste Weckzeit, wenn Sie jetzt ins Bett gehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wann ins Bett, um um 7:00 aufzuwachen?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 15 Minuten Einschlafzeit um 21:45 für 6 Zyklen (9 Std.) oder um 23:15 für 5 Zyklen (7,5 Std.)."}}, {"@type": "Question", "name": "Wie lange dauert ein Schlafzyklus?", "acceptedAnswer": {"@type": "Answer", "text": "Im Durchschnitt etwa 90 Minuten; der erste REM-Schlaf beginnt meist rund 90 Minuten nach dem Einschlafen. Die Dauer ist individuell."}}, {"@type": "Question", "name": "Reichen 6 Stunden Schlaf?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Erwachsenen nicht — die CDC empfiehlt 7 oder mehr Stunden. 6 Stunden (4 Zyklen) werden nur als Option für kurze Nächte gezeigt."}}, {"@type": "Question", "name": "Warum die Einschlafzeit addieren?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zyklen beginnen erst mit dem Einschlafen, nicht beim Zubettgehen. Die meisten brauchen 10–20 Minuten; passen Sie das Feld an."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Schlafrechner: Schlafenszeit und Weckzeit","item":"https://calcrely.com/de/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Schlafrechner: Schlafenszeit und Weckzeit","url":"https://calcrely.com/de/sleep-calculator.html","description":"Kostenloser Schlafrechner: die beste Schlafenszeit für Ihre Weckzeit oder die beste Weckzeit, wenn Sie jetzt ins Bett gehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wann ins Bett, um um 7:00 aufzuwachen?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 15 Minuten Einschlafzeit um 21:45 für 6 Zyklen (9 Std.) oder um 23:15 für 5 Zyklen (7,5 Std.)."}}, {"@type": "Question", "name": "Wie lange dauert ein Schlafzyklus?", "acceptedAnswer": {"@type": "Answer", "text": "Im Durchschnitt etwa 90 Minuten; der erste REM-Schlaf beginnt meist rund 90 Minuten nach dem Einschlafen. Die Dauer ist individuell."}}, {"@type": "Question", "name": "Reichen 6 Stunden Schlaf?", "acceptedAnswer": {"@type": "Answer", "text": "Für die meisten Erwachsenen nicht — die CDC empfiehlt 7 oder mehr Stunden. 6 Stunden (4 Zyklen) werden nur als Option für kurze Nächte gezeigt."}}, {"@type": "Question", "name": "Warum die Einschlafzeit addieren?", "acceptedAnswer": {"@type": "Answer", "text": "Die Zyklen beginnen erst mit dem Einschlafen, nicht beim Zubettgehen. Die meisten brauchen 10–20 Minuten; passen Sie das Feld an."}}, {"@type": "Question", "name": "Wie berechne ich mein Schlafdefizit?", "acceptedAnswer": {"@type": "Answer", "text": "Ziel mal Anzahl der Nächte, minus den tatsächlichen Schlaf. Bei 8 Stunden Ziel und 6,5, 7, 6, 5,5, 7, 8 und 9 Stunden in einer Woche haben Sie 49 statt 56 Stunden geschlafen – 7 Stunden Defizit, im Schnitt 7 Stunden pro Nacht."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Comparateur de prêts</h1>
   <p>Saisissez le montant à emprunter ainsi que le taux, la durée et les frais de deux offres. Le calculateur affiche la mensualité, les intérêts, le coût total et le taux effectif frais compris, et indique le prêt le moins cher au total.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Dernière mise à jour : 14 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Mensualité = C × r ÷ (1 − (1 + r)^−n), avec r = taux annuel ÷ 12 et n = mois. Intérêts totaux = mensualité × n − C ; coût total = intérêts + frais. Le taux effectif est le taux mensuel auquel les mensualités valent exactement la somme réellement reçue (C − frais), multiplié par 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Payer les frais comptant ou les financer ?</h2></div>
+  <p class="desc">Beaucoup de prêteurs permettent d’intégrer les frais de dossier au montant emprunté. Voyez ce que cela coûte par rapport à un paiement comptant le premier jour.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Montant nécessaire</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Taux d’intérêt (% par an)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Durée (années)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Frais</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Intérêts en plus si les frais sont financés</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Mensualité, frais payés comptant</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mensualité, frais intégrés au prêt</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total des mensualités avec frais intégrés</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Intégrer les frais revient à emprunter montant + frais : la mensualité est calculée sur le capital plus élevé, mensualité = C × r ÷ (1 − (1 + r)^−n), avec r = taux ÷ 12 et n = nombre de mois. Le surcoût est l’écart de mensualités sur toute la durée moins les frais eux-mêmes, c’est-à-dire les intérêts payés sur les frais.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple</h2>
   <p>Emprunt de 20 000 sur 5 ans. Prêt A : 6,5 % sans frais, mensualité 391,32, intérêts 3 479,38. Prêt B : 5,9 % mais 750 de frais, mensualité 385,73, intérêts 3 143,60, coût total 3 893,60. Le taux le plus bas perd : le prêt A coûte 414,22 de moins, et le taux effectif de B avec frais est de 7,50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Prêt</th><th>Mensualité</th><th>Intérêts</th><th>Frais</th><th>Coût total</th><th>Taux effectif</th></tr></thead><tbody><tr><td>A : 6,5 %, 5 ans, sans frais</td><td dir="ltr">391,32</td><td dir="ltr">3 479,38</td><td dir="ltr">0,00</td><td dir="ltr">3 479,38</td><td dir="ltr">6,50 %</td></tr><tr><td>B : 5,9 %, 5 ans, 750 de frais</td><td dir="ltr">385,73</td><td dir="ltr">3 143,60</td><td dir="ltr">750,00</td><td dir="ltr">3 893,60</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Le taux le plus bas est-il toujours le prêt le moins cher ?</div><div class="faq-a">Non. Dans l’exemple, le prêt à 5,9 % avec 750 de frais coûte 414,22 de plus que celui à 6,5 % sans frais sur 5 ans.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi une durée plus longue coûte-t-elle plus ?</div><div class="faq-a">Vous payez des intérêts plus de mois. La mensualité baisse, mais les intérêts totaux augmentent.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le taux effectif avec frais ?</div><div class="faq-a">Le taux auquel vos mensualités égalent l’argent réellement reçu après frais. Il permet de comparer des prêts aux frais différents avec un seul chiffre.</div></div>
+  <div class="faq-item"><div class="faq-q">Vaut-il mieux payer les frais de dossier comptant ou les financer ?</div><div class="faq-a">Payer comptant coûte moins cher si vous avez l’argent sans meilleur usage. Pour 20 000 à 7 % sur 5 ans, financer 500 de frais fait passer la mensualité de 396,02 à 405,92 et coûte 94,04 d’intérêts en plus. Financer peut se justifier si cet argent constitue votre épargne de précaution.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Comparateur de prêts","item":"https://calcrely.com/fr/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Comparateur de prêts","url":"https://calcrely.com/fr/loan-comparison-calculator.html","description":"Comparez deux prêts côte à côte : mensualité, intérêts totaux, frais, coût total et taux effectif avec frais, pour savoir quelle offre est vraiment la moins chère.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment comparer deux offres de prêt ?", "acceptedAnswer": {"@type": "Answer", "text": "Prenez le même montant et comparez le coût total (intérêts plus frais) et le taux effectif avec frais. Le prêt au coût total le plus bas est le moins cher."}}, {"@type": "Question", "name": "Le taux le plus bas est-il toujours le prêt le moins cher ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dans l’exemple, le prêt à 5,9 % avec 750 de frais coûte 414,22 de plus que celui à 6,5 % sans frais sur 5 ans."}}, {"@type": "Question", "name": "Pourquoi une durée plus longue coûte-t-elle plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous payez des intérêts plus de mois. La mensualité baisse, mais les intérêts totaux augmentent."}}, {"@type": "Question", "name": "Qu’est-ce que le taux effectif avec frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Le taux auquel vos mensualités égalent l’argent réellement reçu après frais. Il permet de comparer des prêts aux frais différents avec un seul chiffre."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Comparateur de prêts","item":"https://calcrely.com/fr/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Comparateur de prêts","url":"https://calcrely.com/fr/loan-comparison-calculator.html","description":"Comparez deux prêts côte à côte : mensualité, intérêts totaux, frais, coût total et taux effectif avec frais, pour savoir quelle offre est vraiment la moins chère.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment comparer deux offres de prêt ?", "acceptedAnswer": {"@type": "Answer", "text": "Prenez le même montant et comparez le coût total (intérêts plus frais) et le taux effectif avec frais. Le prêt au coût total le plus bas est le moins cher."}}, {"@type": "Question", "name": "Le taux le plus bas est-il toujours le prêt le moins cher ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dans l’exemple, le prêt à 5,9 % avec 750 de frais coûte 414,22 de plus que celui à 6,5 % sans frais sur 5 ans."}}, {"@type": "Question", "name": "Pourquoi une durée plus longue coûte-t-elle plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous payez des intérêts plus de mois. La mensualité baisse, mais les intérêts totaux augmentent."}}, {"@type": "Question", "name": "Qu’est-ce que le taux effectif avec frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Le taux auquel vos mensualités égalent l’argent réellement reçu après frais. Il permet de comparer des prêts aux frais différents avec un seul chiffre."}}, {"@type": "Question", "name": "Vaut-il mieux payer les frais de dossier comptant ou les financer ?", "acceptedAnswer": {"@type": "Answer", "text": "Payer comptant coûte moins cher si vous avez l’argent sans meilleur usage. Pour 20 000 à 7 % sur 5 ans, financer 500 de frais fait passer la mensualité de 396,02 à 405,92 et coûte 94,04 d’intérêts en plus. Financer peut se justifier si cet argent constitue votre épargne de précaution."}}]}</script>
 </body>
 </html>

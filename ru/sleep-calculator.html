@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
   <h1>Калькулятор сна: время отхода ко сну и пробуждения</h1>
   <p>Укажите, во сколько нужно встать, и калькулятор покажет, когда заснуть, чтобы проснуться в конце цикла сна, — или укажите время отхода ко сну, чтобы увидеть лучшее время для будильника.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Эти инструменты дают общие оценки для здоровых взрослых и не являются медицинской консультацией, диагнозом или лечением. Обсудите свою ситуацию с врачом или квалифицированным медицинским специалистом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -118,6 +118,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый вариант = ваше время ± минуты на засыпание ± целое число 90-минутных циклов. Пять циклов — 7,5 часа сна, шесть — 9 часов, что соответствует рекомендации 7 и более часов для взрослых.</span></p>
 </div>
+
+<!--slb-->
+<div class="calc" id="slb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Недосып за неделю</h2></div>
+  <p class="desc">Введите, сколько вы на самом деле спали каждую ночь, через пробел — десятичными (6,5) или в часах:минутах (6:30), — и цель на ночь, чтобы увидеть, сколько сна не хватает.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slbT">Цель на ночь (часов)</label><input id="slbT" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="slbL">Часы сна каждую ночь</label><input id="slbL" type="text" value="6.5 7 6 5.5 7 8 9" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Недосып (ч:мм)</span><span class="big" id="slbD" dir="ltr">—</span></div>
+    <div class="rrow"><span>В среднем за ночь (ч:мм)</span><b id="slbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего сна (ч:мм)</span><b id="slbS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ночей ниже цели</span><b id="slbN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Недосып = цель × число ночей − общий сон, то есть долгая ночь компенсирует короткую. Считайте время реального сна, а не время в постели. Взрослым обычно рекомендуют спать 7 часов и больше; трекер или дневник сна дают более точные цифры, чем память.</span></p>
+  <div hidden><span data-tr="slbNone">Недосыпа нет — цель выполнена</span></div>
+</div>
+<!--/slb-->
 
 <article class="article"><div class="article-body">
   <h2>Почему циклы по 90 минут?</h2>
@@ -141,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Сколько длится цикл сна?</div><div class="faq-a">В среднем около 90 минут; первая фаза быстрого сна обычно начинается примерно через 90 минут после засыпания. У всех по-разному.</div></div>
   <div class="faq-item"><div class="faq-q">Достаточно ли 6 часов сна?</div><div class="faq-a">Для большинства взрослых нет — CDC советует 7 и более часов. 6 часов (4 цикла) показаны только как вариант для короткой ночи.</div></div>
   <div class="faq-item"><div class="faq-q">Зачем добавлять время на засыпание?</div><div class="faq-a">Циклы начинаются, когда вы действительно заснули. Обычно это 10–20 минут; измените поле под себя.</div></div>
+  <div class="faq-item"><div class="faq-q">Как посчитать недосып?</div><div class="faq-a">Умножьте цель на число ночей и вычтите фактический сон. При цели 8 часов и сне 6,5, 7, 6, 5,5, 7, 8 и 9 часов за неделю вы спали 49 часов вместо 56 — недосып 7 часов, в среднем 7 часов за ночь.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -182,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сна: время отхода ко сну и пробуждения","item":"https://calcrely.com/ru/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор сна: время отхода ко сну и пробуждения","url":"https://calcrely.com/ru/sleep-calculator.html","description":"Бесплатный калькулятор сна: лучшее время отхода ко сну под ваш будильник или лучшее время пробуждения, если лечь сейчас, — по 90-минутным циклам сна.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Во сколько лечь, чтобы встать в 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Если засыпаете за 15 минут: в 21:45 для 6 циклов (9 ч) или в 23:15 для 5 циклов (7,5 ч)."}}, {"@type": "Question", "name": "Сколько длится цикл сна?", "acceptedAnswer": {"@type": "Answer", "text": "В среднем около 90 минут; первая фаза быстрого сна обычно начинается примерно через 90 минут после засыпания. У всех по-разному."}}, {"@type": "Question", "name": "Достаточно ли 6 часов сна?", "acceptedAnswer": {"@type": "Answer", "text": "Для большинства взрослых нет — CDC советует 7 и более часов. 6 часов (4 цикла) показаны только как вариант для короткой ночи."}}, {"@type": "Question", "name": "Зачем добавлять время на засыпание?", "acceptedAnswer": {"@type": "Answer", "text": "Циклы начинаются, когда вы действительно заснули. Обычно это 10–20 минут; измените поле под себя."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сна: время отхода ко сну и пробуждения","item":"https://calcrely.com/ru/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор сна: время отхода ко сну и пробуждения","url":"https://calcrely.com/ru/sleep-calculator.html","description":"Бесплатный калькулятор сна: лучшее время отхода ко сну под ваш будильник или лучшее время пробуждения, если лечь сейчас, — по 90-минутным циклам сна.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Во сколько лечь, чтобы встать в 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Если засыпаете за 15 минут: в 21:45 для 6 циклов (9 ч) или в 23:15 для 5 циклов (7,5 ч)."}}, {"@type": "Question", "name": "Сколько длится цикл сна?", "acceptedAnswer": {"@type": "Answer", "text": "В среднем около 90 минут; первая фаза быстрого сна обычно начинается примерно через 90 минут после засыпания. У всех по-разному."}}, {"@type": "Question", "name": "Достаточно ли 6 часов сна?", "acceptedAnswer": {"@type": "Answer", "text": "Для большинства взрослых нет — CDC советует 7 и более часов. 6 часов (4 цикла) показаны только как вариант для короткой ночи."}}, {"@type": "Question", "name": "Зачем добавлять время на засыпание?", "acceptedAnswer": {"@type": "Answer", "text": "Циклы начинаются, когда вы действительно заснули. Обычно это 10–20 минут; измените поле под себя."}}, {"@type": "Question", "name": "Как посчитать недосып?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте цель на число ночей и вычтите фактический сон. При цели 8 часов и сне 6,5, 7, 6, 5,5, 7, 8 и 9 часов за неделю вы спали 49 часов вместо 56 — недосып 7 часов, в среднем 7 часов за ночь."}}]}</script>
 </body>
 </html>

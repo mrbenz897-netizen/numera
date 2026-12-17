@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Калькулятор сравнения кредитов</h1>
   <p>Введите сумму кредита, а также ставку, срок и единовременные комиссии двух предложений. Калькулятор покажет платёж, проценты, полную стоимость и эффективную ставку с учётом комиссий и подскажет, какой кредит дешевле в целом.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Последнее обновление: 14 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Платёж = S × r ÷ (1 − (1 + r)^−n), где r = годовая ставка ÷ 12, n = месяцы. Проценты всего = платёж × n − S; полная стоимость = проценты + комиссии. Эффективная ставка — месячная ставка, при которой платежи в точности равны реально полученной сумме (S − комиссии), умноженная на 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Оплатить комиссию сразу или включить в кредит?</h2></div>
+  <p class="desc">Многие кредиторы позволяют включить комиссию за выдачу в сумму кредита. Посмотрите, во что это обойдётся по сравнению с оплатой наличными в первый день.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Нужная сумма</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Ставка (% годовых)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Срок (лет)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Комиссия</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Лишние проценты при включении комиссии</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ежемесячный платёж, комиссия оплачена сразу</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ежемесячный платёж, комиссия в кредите</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Сумма всех платежей с комиссией в кредите</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Включив комиссию, вы занимаете сумму + комиссию, и платёж считается от большего долга: платёж = S × r ÷ (1 − (1 + r)^−n), где r = ставка ÷ 12, n — число месяцев. Переплата — это разница платежей за весь срок минус сама комиссия, то есть проценты, начисленные на комиссию.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Пример</h2>
   <p>Кредит 20 000 на 5 лет. Кредит A: 6,5 % без комиссии, платёж 391,32, проценты 3 479,38. Кредит B: 5,9 %, но комиссия 750, платёж 385,73, проценты 3 143,60, полная стоимость 3 893,60. Меньшая ставка проигрывает: кредит A дешевле на 414,22, а эффективная ставка B с комиссией — 7,50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Кредит</th><th>Платёж</th><th>Проценты</th><th>Комиссии</th><th>Полная стоимость</th><th>Эффективная ставка</th></tr></thead><tbody><tr><td>A: 6,5 %, 5 лет, без комиссии</td><td dir="ltr">391,32</td><td dir="ltr">3 479,38</td><td dir="ltr">0,00</td><td dir="ltr">3 479,38</td><td dir="ltr">6,50 %</td></tr><tr><td>B: 5,9 %, 5 лет, комиссия 750</td><td dir="ltr">385,73</td><td dir="ltr">3 143,60</td><td dir="ltr">750,00</td><td dir="ltr">3 893,60</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Самая низкая ставка — всегда самый дешёвый кредит?</div><div class="faq-a">Нет. В примере кредит под 5,9 % с комиссией 750 стоит на 414,22 дороже, чем кредит под 6,5 % без комиссии на 5 лет.</div></div>
   <div class="faq-item"><div class="faq-q">Почему более долгий срок дороже?</div><div class="faq-a">Вы платите проценты больше месяцев. Платёж ниже, но переплата выше.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое эффективная ставка с комиссиями?</div><div class="faq-a">Ставка, при которой ваши платежи равны деньгам, реально полученным после комиссий. Она позволяет сравнивать кредиты с разными комиссиями одним числом.</div></div>
+  <div class="faq-item"><div class="faq-q">Комиссию по кредиту выгоднее оплатить сразу или включить в кредит?</div><div class="faq-a">Оплатить сразу дешевле, если деньги есть и не нужны на другое. При кредите 20 000 под 7 % на 5 лет включение комиссии 500 повышает платёж с 396,02 до 405,92 в месяц и обходится в 94,04 лишних процентов. Включить её может иметь смысл, если иначе пришлось бы тратить подушку безопасности.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сравнения кредитов","item":"https://calcrely.com/ru/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор сравнения кредитов","url":"https://calcrely.com/ru/loan-comparison-calculator.html","description":"Сравните два кредита: ежемесячный платёж, переплата по процентам, комиссии, полная стоимость и эффективная ставка с комиссиями — какое предложение реально дешевле.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сравнить два предложения по кредиту?", "acceptedAnswer": {"@type": "Answer", "text": "Возьмите одинаковую сумму и сравните полную стоимость (проценты плюс комиссии) и эффективную ставку с комиссиями. Кредит с меньшей полной стоимостью дешевле."}}, {"@type": "Question", "name": "Самая низкая ставка — всегда самый дешёвый кредит?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. В примере кредит под 5,9 % с комиссией 750 стоит на 414,22 дороже, чем кредит под 6,5 % без комиссии на 5 лет."}}, {"@type": "Question", "name": "Почему более долгий срок дороже?", "acceptedAnswer": {"@type": "Answer", "text": "Вы платите проценты больше месяцев. Платёж ниже, но переплата выше."}}, {"@type": "Question", "name": "Что такое эффективная ставка с комиссиями?", "acceptedAnswer": {"@type": "Answer", "text": "Ставка, при которой ваши платежи равны деньгам, реально полученным после комиссий. Она позволяет сравнивать кредиты с разными комиссиями одним числом."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сравнения кредитов","item":"https://calcrely.com/ru/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор сравнения кредитов","url":"https://calcrely.com/ru/loan-comparison-calculator.html","description":"Сравните два кредита: ежемесячный платёж, переплата по процентам, комиссии, полная стоимость и эффективная ставка с комиссиями — какое предложение реально дешевле.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сравнить два предложения по кредиту?", "acceptedAnswer": {"@type": "Answer", "text": "Возьмите одинаковую сумму и сравните полную стоимость (проценты плюс комиссии) и эффективную ставку с комиссиями. Кредит с меньшей полной стоимостью дешевле."}}, {"@type": "Question", "name": "Самая низкая ставка — всегда самый дешёвый кредит?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. В примере кредит под 5,9 % с комиссией 750 стоит на 414,22 дороже, чем кредит под 6,5 % без комиссии на 5 лет."}}, {"@type": "Question", "name": "Почему более долгий срок дороже?", "acceptedAnswer": {"@type": "Answer", "text": "Вы платите проценты больше месяцев. Платёж ниже, но переплата выше."}}, {"@type": "Question", "name": "Что такое эффективная ставка с комиссиями?", "acceptedAnswer": {"@type": "Answer", "text": "Ставка, при которой ваши платежи равны деньгам, реально полученным после комиссий. Она позволяет сравнивать кредиты с разными комиссиями одним числом."}}, {"@type": "Question", "name": "Комиссию по кредиту выгоднее оплатить сразу или включить в кредит?", "acceptedAnswer": {"@type": "Answer", "text": "Оплатить сразу дешевле, если деньги есть и не нужны на другое. При кредите 20 000 под 7 % на 5 лет включение комиссии 500 повышает платёж с 396,02 до 405,92 в месяц и обходится в 94,04 лишних процентов. Включить её может иметь смысл, если иначе пришлось бы тратить подушку безопасности."}}]}</script>
 </body>
 </html>

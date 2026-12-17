@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h6"/><path d="M14 7h6"/><path d="M10 17c4 0 0-10 4-10"/><circle cx="4" cy="17" r="1"/><circle cx="20" cy="7" r="1"/></svg></div>
   <h1>Calculadora de arredondamento</h1>
   <p>Digite um número, escolha casas decimais, algarismos significativos ou um múltiplo e veja o resultado em cinco regras de arredondamento ao mesmo tempo. O cálculo usa decimais exatos: 1,005 vira 1,01 como deve.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="rnd">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O número é arredondado com decimais exatos (sem erros de ponto flutuante binário). “Meio para cima” leva um 5 final para longe do zero; “para o par”, ao vizinho par (regra do NIST SP 811); teto e piso vão para +∞ e −∞; truncar remove os dígitos. Um número negativo de casas arredonda para dezenas, centenas etc.</span></p>
 </div>
+
+<!--rmx-->
+<div class="calc" id="rmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Arredondar números sem distorcer o total</h2></div>
+  <p class="desc">Percentuais arredondados que somam 99% ou 101%? Informe os números separados por espaços e as casas decimais para obter valores arredondados que ainda somam o total arredondado.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rmxL">Números (separados por espaços)</label><input id="rmxL" type="text" value="33.3333 33.3333 33.3334" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="rmxD">Casas decimais</label><input id="rmxD" type="number" step="1" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Arredondados para fechar o total</span><b id="rmxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cada um arredondado sozinho</span><b id="rmxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Soma dos arredondamentos separados</span><b id="rmxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total exato</span><b id="rmxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Usa o método dos maiores restos: cada valor é primeiro arredondado para baixo e as unidades que faltam para chegar ao total arredondado vão, uma a uma, para os valores com a maior parte descartada. É assim que muitos relatórios, resultados eleitorais e tabelas de pesquisa fazem as partes somarem exatamente 100%.</span></p>
+</div>
+<!--/rmx-->
 
 <article class="article"><div class="article-body">
   <h2>As regras de arredondamento</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">O que é arredondamento bancário?</div><div class="faq-a">Arredondar uma metade exata para o dígito par mais próximo: 2,5 → 2, 3,5 → 4. É a regra de empate do NIST SP 811 e o padrão em muitas linguagens de programação.</div></div>
   <div class="faq-item"><div class="faq-q">Por que algumas calculadoras arredondam 1,005 para 1,00?</div><div class="faq-a">Porque 1,005 é armazenado em ponto flutuante binário como 1,00499999…. Esta calculadora usa decimais exatos e dá 1,01.</div></div>
   <div class="faq-item"><div class="faq-q">Como arredondar para o 5 ou 0,05 mais próximo?</div><div class="faq-a">Escolha “múltiplo de n mais próximo” e digite 5 ou 0,05: 23 → 25 e 7,12 → 7,10.</div></div>
+  <div class="faq-item"><div class="faq-q">Por que meus percentuais arredondados somam 99%?</div><div class="faq-a">Porque cada valor é arredondado separadamente e os pequenos erros se acumulam. Três partes iguais de 33,33% viram 33% cada, somando 99%. O método dos maiores restos dá o ponto que falta à parte com o maior resto: 33%, 33% e 34%.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -184,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de arredondamento","item":"https://calcrely.com/pt/rounding-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de arredondamento","url":"https://calcrely.com/pt/rounding-calculator.html","description":"Calculadora de arredondamento grátis: arredonde qualquer número a casas decimais, algarismos significativos ou ao múltiplo mais próximo (0,05, 5, 100…).","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como arredondar 2,345 para duas casas decimais?", "acceptedAnswer": {"@type": "Answer", "text": "No arredondamento comum (meio para cima) fica 2,35; no arredondamento para o par fica 2,34, pois o 4 antes do empate já é par."}}, {"@type": "Question", "name": "O que é arredondamento bancário?", "acceptedAnswer": {"@type": "Answer", "text": "Arredondar uma metade exata para o dígito par mais próximo: 2,5 → 2, 3,5 → 4. É a regra de empate do NIST SP 811 e o padrão em muitas linguagens de programação."}}, {"@type": "Question", "name": "Por que algumas calculadoras arredondam 1,005 para 1,00?", "acceptedAnswer": {"@type": "Answer", "text": "Porque 1,005 é armazenado em ponto flutuante binário como 1,00499999…. Esta calculadora usa decimais exatos e dá 1,01."}}, {"@type": "Question", "name": "Como arredondar para o 5 ou 0,05 mais próximo?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha “múltiplo de n mais próximo” e digite 5 ou 0,05: 23 → 25 e 7,12 → 7,10."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de arredondamento","item":"https://calcrely.com/pt/rounding-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de arredondamento","url":"https://calcrely.com/pt/rounding-calculator.html","description":"Calculadora de arredondamento grátis: arredonde qualquer número a casas decimais, algarismos significativos ou ao múltiplo mais próximo (0,05, 5, 100…).","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como arredondar 2,345 para duas casas decimais?", "acceptedAnswer": {"@type": "Answer", "text": "No arredondamento comum (meio para cima) fica 2,35; no arredondamento para o par fica 2,34, pois o 4 antes do empate já é par."}}, {"@type": "Question", "name": "O que é arredondamento bancário?", "acceptedAnswer": {"@type": "Answer", "text": "Arredondar uma metade exata para o dígito par mais próximo: 2,5 → 2, 3,5 → 4. É a regra de empate do NIST SP 811 e o padrão em muitas linguagens de programação."}}, {"@type": "Question", "name": "Por que algumas calculadoras arredondam 1,005 para 1,00?", "acceptedAnswer": {"@type": "Answer", "text": "Porque 1,005 é armazenado em ponto flutuante binário como 1,00499999…. Esta calculadora usa decimais exatos e dá 1,01."}}, {"@type": "Question", "name": "Como arredondar para o 5 ou 0,05 mais próximo?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha “múltiplo de n mais próximo” e digite 5 ou 0,05: 23 → 25 e 7,12 → 7,10."}}, {"@type": "Question", "name": "Por que meus percentuais arredondados somam 99%?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cada valor é arredondado separadamente e os pequenos erros se acumulam. Três partes iguais de 33,33% viram 33% cada, somando 99%. O método dos maiores restos dá o ponto que falta à parte com o maior resto: 33%, 33% e 34%."}}]}</script>
 </body>
 </html>

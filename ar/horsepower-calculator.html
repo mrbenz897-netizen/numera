@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>حاسبة القدرة الحصانية</h1>
   <p>ثلاث حاسبات في واحدة: احسب قدرة المحرك من العزم وعدد اللفات في الدقيقة، أو قدّر القدرة الخارجة من محرك كهربائي أحادي أو ثلاثي الطور من الجهد والتيار، أو حوّل أي قيمة قدرة بين الكيلوواط والحصان الميكانيكي والحصان المتري والحصان الكهربائي. وتعرض الحاسبة أيضًا العزم عند السرعة التي تدخلها.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القدرة (واط) = العزم (N·m) × عدد اللفات × 2π ÷ 60، و<span dir="ltr">1 lb·ft = 1.355818 N·m</span>. قدرة المحرك الكهربائي: أحادي الطور = الجهد × التيار × معامل القدرة × الكفاءة، وثلاثي الطور = √3 × الجهد × التيار × معامل القدرة × الكفاءة. الحصان الميكانيكي = 745.699872 واط، والحصان المتري = 735.49875 واط، والحصان الكهربائي = 746 واط. العزم = القدرة × 60 ÷ (2π × عدد اللفات).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>نسبة القدرة إلى الوزن</h2></div>
+  <p class="desc">قارن السيارات أو الدراجات النارية أو الكهربائية بإنصاف، فالقدرة مقسومة على الوزن تعبر عن التسارع أكثر من القدرة وحدها. أدخل القدرة والوزن.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">القدرة</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hprPu">وحدة القدرة</label><select id="hprPu"><option value="hp" selected>حصان ميكانيكي</option><option value="kW">كيلوواط</option><option value="PS">حصان متري</option></select></div>
+    <div class="field"><label for="hprW">الوزن، مع السائق أو بدونه بشرط التوحيد بين المركبات</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hprWu">وحدة الوزن</label><select id="hprWu"><option value="kg" selected>كيلوجرام</option><option value="lb">رطل</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">حصان لكل طن</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>كيلوواط لكل طن</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>كيلوجرام لكل حصان</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>رطل لكل حصان</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحول القدرة إلى واط، فالحصان الميكانيكي = 745.7 واط والحصان المتري = 735.5 واط، ويُحول الوزن إلى كيلوجرام، فالرطل = 0.4536 كيلوجرام، والكيلوواط لكل طن يساوي الواط لكل كيلوجرام. وكلما زاد عدد الأحصنة لكل طن أو قل عدد الكيلوجرامات لكل حصان كان التسارع أسرع، مع أن نسب التروس والتماسك والديناميكا الهوائية تؤثر أيضًا.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>مقارنة وحدات الحصان</h2>
   <p>تختلف وحدات الحصان الثلاث بأقل من 1.5 %، لكن الفرق مهم في المواصفات والتحويلات.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الوحدة</th><th>واط</th><th>حصان ميكانيكي</th><th>حصان متري (PS)</th></tr></thead><tbody><tr><td>حصان ميكانيكي (hp)</td><td dir="ltr">745.700 W</td><td dir="ltr">1.0000</td><td dir="ltr">1.0139</td></tr><tr><td>حصان متري (PS)</td><td dir="ltr">735.499 W</td><td dir="ltr">0.9863</td><td dir="ltr">1.0000</td></tr><tr><td>حصان كهربائي (hp(E))</td><td dir="ltr">746.000 W</td><td dir="ltr">1.0004</td><td dir="ltr">1.0143</td></tr><tr><td>كيلوواط (kW)</td><td dir="ltr">1,000.000 W</td><td dir="ltr">1.3410</td><td dir="ltr">1.3596</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">كم واطًا في الحصان الواحد؟</div><div class="faq-a">الحصان الميكانيكي 745.7 واط، والحصان المتري 735.5 واط، والحصان الكهربائي 746 واط بالضبط.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحوّل الكيلوواط إلى حصان؟</div><div class="faq-a">اقسم الواط على 745.7 للحصان الميكانيكي أو على 735.5 للحصان المتري؛ فـ100 كيلوواط = 134.10 حصانًا ميكانيكيًا أو 135.96 حصانًا متريًا.</div></div>
   <div class="faq-item"><div class="faq-q">كم حصانًا محرك 230 فولت و10 أمبير؟</div><div class="faq-a">مع معامل قدرة 0.9 وكفاءة 85 % تكون القدرة الخارجة نحو 1,760 واط، أي 2.36 حصان.</div></div>
+  <div class="faq-item"><div class="faq-q">ما نسبة القدرة إلى الوزن الجيدة للسيارة؟</div><div class="faq-a">السيارة العائلية المعتادة لديها نحو 75 إلى 120 حصانًا لكل طن، والسيارات الرياضية الصغيرة من 150 إلى 250، والسيارات الخارقة أكثر من 400. فسيارة قدرتها 150 حصانًا ووزنها 1300 كيلوجرام لديها 115.4 حصان لكل طن، أي 8.67 كيلوجرام لكل حصان.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -194,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة القدرة الحصانية","item":"https://calcrely.com/ar/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة القدرة الحصانية","url":"https://calcrely.com/ar/horsepower-calculator.html","description":"حاسبة القدرة الحصانية مجانًا: احسب الحصان والكيلوواط من العزم وعدد اللفات، وقدّر قدرة المحرك الكهربائي من الجهد والتيار ومعامل القدرة والكفاءة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب القدرة الحصانية من العزم؟", "acceptedAnswer": {"@type": "Answer", "text": "الحصان = العزم (lb·ft) × عدد اللفات ÷ 5252، وبوحدات SI: الكيلوواط = N·m × عدد اللفات ÷ 9549. فعزم 300 N·m عند 5,000 لفة/دقيقة يعطي 157.08 كيلوواط أي 210.65 حصانًا."}}, {"@type": "Question", "name": "كم واطًا في الحصان الواحد؟", "acceptedAnswer": {"@type": "Answer", "text": "الحصان الميكانيكي 745.7 واط، والحصان المتري 735.5 واط، والحصان الكهربائي 746 واط بالضبط."}}, {"@type": "Question", "name": "كيف أحوّل الكيلوواط إلى حصان؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الواط على 745.7 للحصان الميكانيكي أو على 735.5 للحصان المتري؛ فـ100 كيلوواط = 134.10 حصانًا ميكانيكيًا أو 135.96 حصانًا متريًا."}}, {"@type": "Question", "name": "كم حصانًا محرك 230 فولت و10 أمبير؟", "acceptedAnswer": {"@type": "Answer", "text": "مع معامل قدرة 0.9 وكفاءة 85 % تكون القدرة الخارجة نحو 1,760 واط، أي 2.36 حصان."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة القدرة الحصانية","item":"https://calcrely.com/ar/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة القدرة الحصانية","url":"https://calcrely.com/ar/horsepower-calculator.html","description":"حاسبة القدرة الحصانية مجانًا: احسب الحصان والكيلوواط من العزم وعدد اللفات، وقدّر قدرة المحرك الكهربائي من الجهد والتيار ومعامل القدرة والكفاءة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب القدرة الحصانية من العزم؟", "acceptedAnswer": {"@type": "Answer", "text": "الحصان = العزم (lb·ft) × عدد اللفات ÷ 5252، وبوحدات SI: الكيلوواط = N·m × عدد اللفات ÷ 9549. فعزم 300 N·m عند 5,000 لفة/دقيقة يعطي 157.08 كيلوواط أي 210.65 حصانًا."}}, {"@type": "Question", "name": "كم واطًا في الحصان الواحد؟", "acceptedAnswer": {"@type": "Answer", "text": "الحصان الميكانيكي 745.7 واط، والحصان المتري 735.5 واط، والحصان الكهربائي 746 واط بالضبط."}}, {"@type": "Question", "name": "كيف أحوّل الكيلوواط إلى حصان؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الواط على 745.7 للحصان الميكانيكي أو على 735.5 للحصان المتري؛ فـ100 كيلوواط = 134.10 حصانًا ميكانيكيًا أو 135.96 حصانًا متريًا."}}, {"@type": "Question", "name": "كم حصانًا محرك 230 فولت و10 أمبير؟", "acceptedAnswer": {"@type": "Answer", "text": "مع معامل قدرة 0.9 وكفاءة 85 % تكون القدرة الخارجة نحو 1,760 واط، أي 2.36 حصان."}}, {"@type": "Question", "name": "ما نسبة القدرة إلى الوزن الجيدة للسيارة؟", "acceptedAnswer": {"@type": "Answer", "text": "السيارة العائلية المعتادة لديها نحو 75 إلى 120 حصانًا لكل طن، والسيارات الرياضية الصغيرة من 150 إلى 250، والسيارات الخارقة أكثر من 400. فسيارة قدرتها 150 حصانًا ووزنها 1300 كيلوجرام لديها 115.4 حصان لكل طن، أي 8.67 كيلوجرام لكل حصان."}}]}</script>
 </body>
 </html>

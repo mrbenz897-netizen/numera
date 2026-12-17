@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><circle cx="7" cy="15" r="3"/><circle cx="14" cy="16" r="2"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="11" cy="10" r="2"/></svg></div>
   <h1>Calculadora de grava</h1>
   <p>Calcula cuánta grava, piedra triturada o arena necesitas para una entrada de coches, un camino, la base de un pavimento o una zanja de drenaje. Elige la forma, introduce las medidas y el espesor y obtendrás el volumen, el peso a pedir, los sacos y el coste.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="grv">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Superficie: rectángulo L × A, triángulo L × A ÷ 2, círculo π × L² ÷ 4. Volumen = superficie × espesor × (1 + extra ÷ 100). Peso = volumen × densidad aparente (1 t/m³ = 1 g/cm³). Sacos = peso ÷ tamaño del saco, redondeado hacia arriba. Coste = peso × precio. 1 yd³ = 0,764555 m³, 1 tonelada corta = 0,907185 t.</span></p>
 </div>
 
+<!--grc-->
+<div class="calc" id="grc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>¿Cuánta superficie cubre mi grava?</h2></div>
+  <p class="desc">¿Ya tienes una carga de grava o piensas en un tamaño de pedido? Introduce el peso, la densidad aparente y el espesor para ver la superficie que cubre. Al cambiar de unidades se convierten los valores introducidos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="grcU">Unidades</label><select id="grcU"><option value="m" selected>Métrico (t, cm, m²)</option><option value="us">Imperial (short tons, in, ft²)</option></select></div>
+    <div class="field"><label for="grcQ">Cantidad de grava (t / short tons)</label><input id="grcQ" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="grcR">Densidad aparente (t/m³)</label><input id="grcR" type="number" step="any" min="0" value="1.6" inputmode="decimal"></div>
+    <div class="field"><label for="grcD">Espesor (cm / in)</label><input id="grcD" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Superficie cubierta</span><span class="big" id="grcA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Volumen</span><b id="grcV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Superficie en la otra unidad</span><b id="grcX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="grcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Volumen = peso ÷ densidad aparente, y superficie = volumen ÷ espesor. La grava suelta suele tener 1,4–1,7 t/m³; pide el dato exacto a tu proveedor. La compactación reduce el espesor, así que cuenta con cubrir algo menos de lo indicado. 1 short ton = 0,907185 t, 1 yd³ = 0,764555 m³, 1 m² = 10,7639 ft².</span></p>
+</div>
+<!--/grc-->
+
 <article class="article"><div class="article-body">
   <h2>Grava por 10 m² según el espesor</h2>
   <p>Sin extra por compactación. Multiplica por tu superficie ÷ 10.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Espesor</th><th>Volumen por 10 m²</th><th>Peso a 1,6 t/m³</th></tr></thead><tbody><tr><td dir="ltr">5 cm (2,0 in)</td><td dir="ltr">0,50 m³</td><td dir="ltr">0,80 t</td></tr><tr><td dir="ltr">7,5 cm (3,0 in)</td><td dir="ltr">0,75 m³</td><td dir="ltr">1,20 t</td></tr><tr><td dir="ltr">10 cm (3,9 in)</td><td dir="ltr">1,00 m³</td><td dir="ltr">1,60 t</td></tr><tr><td dir="ltr">15 cm (5,9 in)</td><td dir="ltr">1,50 m³</td><td dir="ltr">2,40 t</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto pesa un metro cúbico de grava?</div><div class="faq-a">Depende del material. A 1,6 t/m³, un metro cúbico pesa 1,6 t. Consulta la densidad a tu proveedor.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto extra debo pedir?</div><div class="faq-a">Se suele añadir un 5–15 % por compactación, desniveles y pérdidas. La calculadora añade un 10 % por defecto.</div></div>
   <div class="faq-item"><div class="faq-q">¿Sirve para arena o piedra triturada?</div><div class="faq-a">Sí. Introduce la densidad aparente del material que compras.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánta superficie cubren 5 toneladas de grava?</div><div class="faq-a">A 1,6 t/m³, 5 toneladas son 3,13 m³. Extendidas con 5 cm de espesor cubren 62,5 m²; con 10 cm, la mitad, 31,3 m².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de grava","item":"https://calcrely.com/es/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de grava","url":"https://calcrely.com/es/gravel-calculator.html","description":"Calculadora de grava gratuita: introduce el largo, el ancho y el espesor de una entrada, un camino o una base para obtener el volumen en m³.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo cuánta grava necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica largo × ancho × espesor (en metros) para obtener m³ y luego por la densidad aparente para obtener toneladas. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sin extra."}}, {"@type": "Question", "name": "¿Cuánto pesa un metro cúbico de grava?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del material. A 1,6 t/m³, un metro cúbico pesa 1,6 t. Consulta la densidad a tu proveedor."}}, {"@type": "Question", "name": "¿Cuánto extra debo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "Se suele añadir un 5–15 % por compactación, desniveles y pérdidas. La calculadora añade un 10 % por defecto."}}, {"@type": "Question", "name": "¿Sirve para arena o piedra triturada?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Introduce la densidad aparente del material que compras."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de grava","item":"https://calcrely.com/es/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de grava","url":"https://calcrely.com/es/gravel-calculator.html","description":"Calculadora de grava gratuita: introduce el largo, el ancho y el espesor de una entrada, un camino o una base para obtener el volumen en m³.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo cuánta grava necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica largo × ancho × espesor (en metros) para obtener m³ y luego por la densidad aparente para obtener toneladas. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sin extra."}}, {"@type": "Question", "name": "¿Cuánto pesa un metro cúbico de grava?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del material. A 1,6 t/m³, un metro cúbico pesa 1,6 t. Consulta la densidad a tu proveedor."}}, {"@type": "Question", "name": "¿Cuánto extra debo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "Se suele añadir un 5–15 % por compactación, desniveles y pérdidas. La calculadora añade un 10 % por defecto."}}, {"@type": "Question", "name": "¿Sirve para arena o piedra triturada?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Introduce la densidad aparente del material que compras."}}, {"@type": "Question", "name": "¿Cuánta superficie cubren 5 toneladas de grava?", "acceptedAnswer": {"@type": "Answer", "text": "A 1,6 t/m³, 5 toneladas son 3,13 m³. Extendidas con 5 cm de espesor cubren 62,5 m²; con 10 cm, la mitad, 31,3 m²."}}]}</script>
 </body>
 </html>

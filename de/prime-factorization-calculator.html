@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>Teiler- und Primfaktorzerlegungs-Rechner</h1>
   <p>Geben Sie eine ganze Zahl ein und sehen Sie ihre Primfaktorzerlegung in Potenzschreibweise, alle Teiler und Teilerpaare, die Anzahl und Summe der Teiler und ob die Zahl prim, vollkommen, abundant oder defizient ist.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kleine Primfaktoren werden durch Probedivision abgespalten; der Rest wird mit dem Miller-Rabin-Test geprüft und mit Pollards Rho-Methode zerlegt, sodass selbst 20-stellige Zahlen in Sekundenbruchteilen zerfallen. Ist n = p^a × q^b × …, gibt es (a+1)(b+1)… Teiler mit der Summe (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>ggT und kgV mehrerer Zahlen</h2></div>
+  <p class="desc">Größten gemeinsamen Teiler und kleinstes gemeinsames Vielfaches von zwei oder mehr ganzen Zahlen (mit Leerzeichen getrennt) bestimmen – dazu das gekürzte Verhältnis.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">Ganze Zahlen (mit Leerzeichen getrennt)</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Größter gemeinsamer Teiler (ggT)</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>Kleinstes gemeinsames Vielfaches (kgV)</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gekürztes Verhältnis</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der ggT wird mit dem euklidischen Algorithmus paarweise bestimmt, das kgV mit kgV(a, b) = a × b ÷ ggT(a, b) über die ganze Liste. Mit Primfaktoren nimmt der ggT jede gemeinsame Primzahl mit der kleinsten Potenz, das kgV jede Primzahl mit der größten. Teilt man alle Zahlen durch den ggT, erhält man das gekürzte Verhältnis.</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>Was ist Primfaktorzerlegung?</h2>
   <p>Eine Primzahl hat genau zwei Teiler: 1 und sich selbst (2, 3, 5, 7, 11 …). Jede ganze Zahl größer als 1 lässt sich auf genau eine Weise als Produkt von Primzahlen schreiben — der Fundamentalsatz der Arithmetik. Beispiel: 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.</p>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Wie prüfe ich, ob eine große Zahl prim ist?</div><div class="faq-a">Hier eingeben: Ist die Zerlegung die Zahl selbst, ist sie eine Primzahl. Zahlen bis 20 Stellen werden sofort geprüft.</div></div>
   <div class="faq-item"><div class="faq-q">Was sind Teilerpaare?</div><div class="faq-a">Zwei ganze Zahlen, deren Produkt die Zahl ergibt. 24 hat die Teilerpaare 1 × 24, 2 × 12, 3 × 8 und 4 × 6; listet man die Paare, bis sich beide Zahlen treffen, erhält man alle Teiler.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist eine vollkommene Zahl?</div><div class="faq-a">Eine Zahl, die der Summe ihrer echten Teiler entspricht, etwa 6 = 1 + 2 + 3 und 28 = 1 + 2 + 4 + 7 + 14. Ist die Summe größer, ist die Zahl abundant (12), ist sie kleiner, defizient (8).</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechnet man ggT und kgV von 12, 18 und 30?</div><div class="faq-a">12 = 2² × 3, 18 = 2 × 3² und 30 = 2 × 3 × 5. Der ggT nimmt die kleinsten Potenzen der gemeinsamen Primzahlen, 2 × 3 = 6; das kgV die größte Potenz jeder Primzahl, 2² × 3² × 5 = 180. Geteilt durch 6 ergibt sich das Verhältnis 2 : 3 : 5.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Teiler- und Primfaktorzerlegungs-Rechner","item":"https://calcrely.com/de/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Teiler- und Primfaktorzerlegungs-Rechner","url":"https://calcrely.com/de/prime-factorization-calculator.html","description":"Kostenloser Teiler-Rechner: Primfaktorzerlegung, alle Teiler, Teilerpaare, Anzahl und Summe der Teiler und Primzahltest für ganze Zahlen bis 20 Stellen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist die Primfaktorzerlegung von 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Sie hat 9 Teiler: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Ist 1 eine Primzahl?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Eine Primzahl hat genau zwei verschiedene Teiler, 1 hat nur einen."}}, {"@type": "Question", "name": "Ist 2 die einzige gerade Primzahl?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Jede andere gerade Zahl ist durch 2 teilbar und hat daher mehr als zwei Teiler."}}, {"@type": "Question", "name": "Wie prüfe ich, ob eine große Zahl prim ist?", "acceptedAnswer": {"@type": "Answer", "text": "Hier eingeben: Ist die Zerlegung die Zahl selbst, ist sie eine Primzahl. Zahlen bis 20 Stellen werden sofort geprüft."}}, {"@type": "Question", "name": "Was sind Teilerpaare?", "acceptedAnswer": {"@type": "Answer", "text": "Zwei ganze Zahlen, deren Produkt die Zahl ergibt. 24 hat die Teilerpaare 1 × 24, 2 × 12, 3 × 8 und 4 × 6; listet man die Paare, bis sich beide Zahlen treffen, erhält man alle Teiler."}}, {"@type": "Question", "name": "Was ist eine vollkommene Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Zahl, die der Summe ihrer echten Teiler entspricht, etwa 6 = 1 + 2 + 3 und 28 = 1 + 2 + 4 + 7 + 14. Ist die Summe größer, ist die Zahl abundant (12), ist sie kleiner, defizient (8)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Teiler- und Primfaktorzerlegungs-Rechner","item":"https://calcrely.com/de/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Teiler- und Primfaktorzerlegungs-Rechner","url":"https://calcrely.com/de/prime-factorization-calculator.html","description":"Kostenloser Teiler-Rechner: Primfaktorzerlegung, alle Teiler, Teilerpaare, Anzahl und Summe der Teiler und Primzahltest für ganze Zahlen bis 20 Stellen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist die Primfaktorzerlegung von 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Sie hat 9 Teiler: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Ist 1 eine Primzahl?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Eine Primzahl hat genau zwei verschiedene Teiler, 1 hat nur einen."}}, {"@type": "Question", "name": "Ist 2 die einzige gerade Primzahl?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Jede andere gerade Zahl ist durch 2 teilbar und hat daher mehr als zwei Teiler."}}, {"@type": "Question", "name": "Wie prüfe ich, ob eine große Zahl prim ist?", "acceptedAnswer": {"@type": "Answer", "text": "Hier eingeben: Ist die Zerlegung die Zahl selbst, ist sie eine Primzahl. Zahlen bis 20 Stellen werden sofort geprüft."}}, {"@type": "Question", "name": "Was sind Teilerpaare?", "acceptedAnswer": {"@type": "Answer", "text": "Zwei ganze Zahlen, deren Produkt die Zahl ergibt. 24 hat die Teilerpaare 1 × 24, 2 × 12, 3 × 8 und 4 × 6; listet man die Paare, bis sich beide Zahlen treffen, erhält man alle Teiler."}}, {"@type": "Question", "name": "Was ist eine vollkommene Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Zahl, die der Summe ihrer echten Teiler entspricht, etwa 6 = 1 + 2 + 3 und 28 = 1 + 2 + 4 + 7 + 14. Ist die Summe größer, ist die Zahl abundant (12), ist sie kleiner, defizient (8)."}}, {"@type": "Question", "name": "Wie berechnet man ggT und kgV von 12, 18 und 30?", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3, 18 = 2 × 3² und 30 = 2 × 3 × 5. Der ggT nimmt die kleinsten Potenzen der gemeinsamen Primzahlen, 2 × 3 = 6; das kgV die größte Potenz jeder Primzahl, 2² × 3² × 5 = 180. Geteilt durch 6 ergibt sich das Verhältnis 2 : 3 : 5."}}]}</script>
 </body>
 </html>

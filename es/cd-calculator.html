@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/><circle cx="17" cy="15" r="1.5"/></svg></div>
   <h1>Calculadora de CD (certificado de depósito)</h1>
   <p>¿Cuánto ganará tu certificado de depósito? Introduce el importe, la tasa que anuncia el banco (APY o tasa nominal), la frecuencia de capitalización y el plazo para ver cuánto tendrás al vencimiento, los intereses ganados y el APY equivalente.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Con APY: valor = depósito × (1 + APY)^(meses ÷ 12) y tasa nominal = n × ((1 + APY)^(1/n) − 1). Con tasa nominal r: APY = (1 + r/n)^n − 1 y valor = depósito × (1 + r/n)^(n × meses ÷ 12), con n capitalizaciones al año. Intereses = valor − depósito.</span></p>
 </div>
 
+<!--cdw-->
+<div class="calc" id="cdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Penalización por retiro anticipado</h2></div>
+  <p class="desc">¿Necesitas el dinero antes del vencimiento del depósito a plazo? Indica cuándo lo retirarías y la penalización en meses de intereses (está en tu contrato) para ver con cuánto te quedas.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdwD">Depósito</label><input id="cdwD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cdwA">TAE / APY (%)</label><input id="cdwA" type="number" step="any" min="0" value="4.25" inputmode="decimal"></div>
+    <div class="field"><label for="cdwM">Retiro tras (meses)</label><input id="cdwM" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="cdwP">Penalización (meses de intereses)</label><input id="cdwP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ganancia o pérdida neta</span><span class="big" id="cdwN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Intereses ganados hasta ahora</span><b id="cdwE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Penalización</span><b id="cdwX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rentabilidad efectiva anual</span><b id="cdwY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Intereses hasta ahora = depósito × ((1 + TAE)^(meses ÷ 12) − 1); la penalización se calcula igual para sus meses. Cada banco es distinto: unos usan interés simple sobre el capital y otros limitan la penalización a los intereses ganados. Si la penalización supera los intereses, la diferencia sale del capital.</span></p>
+</div>
+<!--/cdw-->
+
 <article class="article"><div class="article-body">
   <h2>10.000 en un CD al 4,25 % APY</h2>
   <p>Valor al vencimiento e intereses para plazos habituales, con tasa constante y sin retiros.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Plazo (meses)</th><th>Valor al vencimiento</th><th>Intereses</th></tr></thead><tbody><tr><td dir="ltr">3</td><td dir="ltr">10.104,60</td><td dir="ltr">104,60</td></tr><tr><td dir="ltr">6</td><td dir="ltr">10.210,29</td><td dir="ltr">210,29</td></tr><tr><td dir="ltr">12</td><td dir="ltr">10.425,00</td><td dir="ltr">425,00</td></tr><tr><td dir="ltr">18</td><td dir="ltr">10.644,23</td><td dir="ltr">644,23</td></tr><tr><td dir="ltr">24</td><td dir="ltr">10.868,06</td><td dir="ltr">868,06</td></tr><tr><td dir="ltr">36</td><td dir="ltr">11.329,96</td><td dir="ltr">1.329,96</td></tr><tr><td dir="ltr">60</td><td dir="ltr">12.313,47</td><td dir="ltr">2.313,47</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué diferencia hay entre APY y tasa de interés?</div><div class="faq-a">La tasa de interés es nominal anual; el APY suma el efecto de la capitalización. Al 4,25 % mensual, el APY es 4,334 %.</div></div>
   <div class="faq-item"><div class="faq-q">¿Los intereses del CD pagan impuestos?</div><div class="faq-a">Por lo general sí, como ingreso ordinario del año en que se acreditan, aunque no los retires.</div></div>
   <div class="faq-item"><div class="faq-q">¿Los CD están asegurados?</div><div class="faq-a">En bancos de EE. UU. con seguro federal, hasta 250.000 USD por depositante y por banco.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto pierdo si cancelo un depósito a plazo antes de tiempo?</div><div class="faq-a">Con 10.000 al 4,25 % retirados a los 6 meses y una penalización de 3 meses de intereses, ganas 210,29, pagas 104,60 y te quedas 105,69, cerca del 2,13 % anual en lugar del 4,25 %. Si lo retiras a los 2 meses, la penalización supera los intereses y recuperas 34,99 menos de lo que pusiste.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de CD (certificado de depósito)","item":"https://calcrely.com/es/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de CD (certificado de depósito)","url":"https://calcrely.com/es/cd-calculator.html","description":"Calculadora de CD gratis: introduce el depósito, el APY o la tasa nominal, la capitalización y el plazo en meses para ver el valor al vencimiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto ganan 10.000 en un CD a 1 año al 4,25 % APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, con un valor al vencimiento de 10.425: el APY ya incluye la capitalización."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre APY y tasa de interés?", "acceptedAnswer": {"@type": "Answer", "text": "La tasa de interés es nominal anual; el APY suma el efecto de la capitalización. Al 4,25 % mensual, el APY es 4,334 %."}}, {"@type": "Question", "name": "¿Los intereses del CD pagan impuestos?", "acceptedAnswer": {"@type": "Answer", "text": "Por lo general sí, como ingreso ordinario del año en que se acreditan, aunque no los retires."}}, {"@type": "Question", "name": "¿Los CD están asegurados?", "acceptedAnswer": {"@type": "Answer", "text": "En bancos de EE. UU. con seguro federal, hasta 250.000 USD por depositante y por banco."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de CD (certificado de depósito)","item":"https://calcrely.com/es/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de CD (certificado de depósito)","url":"https://calcrely.com/es/cd-calculator.html","description":"Calculadora de CD gratis: introduce el depósito, el APY o la tasa nominal, la capitalización y el plazo en meses para ver el valor al vencimiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto ganan 10.000 en un CD a 1 año al 4,25 % APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, con un valor al vencimiento de 10.425: el APY ya incluye la capitalización."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre APY y tasa de interés?", "acceptedAnswer": {"@type": "Answer", "text": "La tasa de interés es nominal anual; el APY suma el efecto de la capitalización. Al 4,25 % mensual, el APY es 4,334 %."}}, {"@type": "Question", "name": "¿Los intereses del CD pagan impuestos?", "acceptedAnswer": {"@type": "Answer", "text": "Por lo general sí, como ingreso ordinario del año en que se acreditan, aunque no los retires."}}, {"@type": "Question", "name": "¿Los CD están asegurados?", "acceptedAnswer": {"@type": "Answer", "text": "En bancos de EE. UU. con seguro federal, hasta 250.000 USD por depositante y por banco."}}, {"@type": "Question", "name": "¿Cuánto pierdo si cancelo un depósito a plazo antes de tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Con 10.000 al 4,25 % retirados a los 6 meses y una penalización de 3 meses de intereses, ganas 210,29, pagas 104,60 y te quedas 105,69, cerca del 2,13 % anual en lugar del 4,25 %. Si lo retiras a los 2 meses, la penalización supera los intereses y recuperas 34,99 menos de lo que pusiste."}}]}</script>
 </body>
 </html>

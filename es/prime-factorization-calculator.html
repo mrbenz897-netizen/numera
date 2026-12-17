@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>Calculadora de factores y factorización prima</h1>
   <p>Introduce un número entero para ver su factorización prima con exponentes, todos sus factores y pares de factores, cuántos divisores tiene, su suma y si es primo, perfecto, abundante o deficiente.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Los primos pequeños se eliminan por división de prueba; el resto se comprueba con el test de Miller-Rabin y se divide con el método rho de Pollard, así que incluso números de 20 cifras se factorizan en una fracción de segundo. Si n = p^a × q^b × …, tiene (a+1)(b+1)… divisores y su suma es (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>MCD y mcm de varios números</h2></div>
+  <p class="desc">Calcula el máximo común divisor y el mínimo común múltiplo de dos o más números enteros, separados por espacios, y su proporción más simple.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">Números enteros (separados por espacios)</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Máximo común divisor (MCD)</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>Mínimo común múltiplo (mcm)</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Proporción más simple</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>El MCD se obtiene con el algoritmo de Euclides, de dos en dos; el mcm con mcm(a, b) = a × b ÷ mcd(a, b), repetido en toda la lista. Con factores primos, el MCD toma cada primo común con el menor exponente y el mcm toma cada primo con el mayor. Dividir cada número entre el MCD da la proporción más simple.</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>¿Qué es la factorización prima?</h2>
   <p>Un número primo tiene exactamente dos divisores: 1 y él mismo (2, 3, 5, 7, 11 …). Todo entero mayor que 1 se escribe de una única forma como producto de primos: es el teorema fundamental de la aritmética. Ejemplo: 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.</p>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo compruebo si un número grande es primo?</div><div class="faq-a">Introdúcelo aquí: si la factorización es el propio número, es primo. Los números de hasta 20 cifras se comprueban al instante.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué son los pares de factores?</div><div class="faq-a">Dos enteros cuyo producto es el número. 24 tiene los pares 1 × 24, 2 × 12, 3 × 8 y 4 × 6; listando los pares hasta que ambos números se encuentran se obtienen todos los factores.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es un número perfecto?</div><div class="faq-a">Un número igual a la suma de sus divisores propios, como 6 = 1 + 2 + 3 y 28 = 1 + 2 + 4 + 7 + 14. Si la suma es mayor, el número es abundante (12); si es menor, deficiente (8).</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se calculan el MCD y el mcm de 12, 18 y 30?</div><div class="faq-a">12 = 2² × 3, 18 = 2 × 3² y 30 = 2 × 3 × 5. El MCD toma los menores exponentes de los primos comunes, 2 × 3 = 6; el mcm toma el mayor exponente de cada primo, 2² × 3² × 5 = 180. Al dividir entre 6 queda la proporción 2 : 3 : 5.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de factores y factorización prima","item":"https://calcrely.com/es/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de factores y factorización prima","url":"https://calcrely.com/es/prime-factorization-calculator.html","description":"Calculadora de factores gratis: factorización prima, todos los factores, pares de factores, número y suma de divisores.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la factorización prima de 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Tiene 9 divisores: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "¿Es 1 un número primo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Un primo tiene exactamente dos divisores distintos y el 1 solo tiene uno."}}, {"@type": "Question", "name": "¿Es 2 el único primo par?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cualquier otro número par es divisible entre 2 y tiene más de dos divisores."}}, {"@type": "Question", "name": "¿Cómo compruebo si un número grande es primo?", "acceptedAnswer": {"@type": "Answer", "text": "Introdúcelo aquí: si la factorización es el propio número, es primo. Los números de hasta 20 cifras se comprueban al instante."}}, {"@type": "Question", "name": "¿Qué son los pares de factores?", "acceptedAnswer": {"@type": "Answer", "text": "Dos enteros cuyo producto es el número. 24 tiene los pares 1 × 24, 2 × 12, 3 × 8 y 4 × 6; listando los pares hasta que ambos números se encuentran se obtienen todos los factores."}}, {"@type": "Question", "name": "¿Qué es un número perfecto?", "acceptedAnswer": {"@type": "Answer", "text": "Un número igual a la suma de sus divisores propios, como 6 = 1 + 2 + 3 y 28 = 1 + 2 + 4 + 7 + 14. Si la suma es mayor, el número es abundante (12); si es menor, deficiente (8)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de factores y factorización prima","item":"https://calcrely.com/es/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de factores y factorización prima","url":"https://calcrely.com/es/prime-factorization-calculator.html","description":"Calculadora de factores gratis: factorización prima, todos los factores, pares de factores, número y suma de divisores.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la factorización prima de 100?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². Tiene 9 divisores: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "¿Es 1 un número primo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Un primo tiene exactamente dos divisores distintos y el 1 solo tiene uno."}}, {"@type": "Question", "name": "¿Es 2 el único primo par?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cualquier otro número par es divisible entre 2 y tiene más de dos divisores."}}, {"@type": "Question", "name": "¿Cómo compruebo si un número grande es primo?", "acceptedAnswer": {"@type": "Answer", "text": "Introdúcelo aquí: si la factorización es el propio número, es primo. Los números de hasta 20 cifras se comprueban al instante."}}, {"@type": "Question", "name": "¿Qué son los pares de factores?", "acceptedAnswer": {"@type": "Answer", "text": "Dos enteros cuyo producto es el número. 24 tiene los pares 1 × 24, 2 × 12, 3 × 8 y 4 × 6; listando los pares hasta que ambos números se encuentran se obtienen todos los factores."}}, {"@type": "Question", "name": "¿Qué es un número perfecto?", "acceptedAnswer": {"@type": "Answer", "text": "Un número igual a la suma de sus divisores propios, como 6 = 1 + 2 + 3 y 28 = 1 + 2 + 4 + 7 + 14. Si la suma es mayor, el número es abundante (12); si es menor, deficiente (8)."}}, {"@type": "Question", "name": "¿Cómo se calculan el MCD y el mcm de 12, 18 y 30?", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3, 18 = 2 × 3² y 30 = 2 × 3 × 5. El MCD toma los menores exponentes de los primos comunes, 2 × 3 = 6; el mcm toma el mayor exponente de cada primo, 2² × 3² × 5 = 180. Al dividir entre 6 queda la proporción 2 : 3 : 5."}}]}</script>
 </body>
 </html>

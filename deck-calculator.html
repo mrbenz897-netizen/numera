@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20M2 13h20M2 17h20"/><path d="M5 17v4M19 17v4M12 17v4"/><path d="M2 5h20"/></svg></div>
   <h1>Deck Calculator</h1>
   <p>Building or resurfacing a deck? Enter the deck size and your decking boards to see how many boards, joists and screws you need, with a waste allowance and a cost estimate for the decking.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dck">
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Rows = round up (width ÷ (board width + gap)), converting ft to in (× 12) or m to mm (× 1000). Boards per row = round up (length ÷ board length). Boards = rows × boards per row × (1 + waste), rounded up. Joists = round down (length ÷ joist spacing) + 1. Screws = rows × joists × 2. Cost = boards × price per board.</span></p>
 </div>
 
+<!--dkr-->
+<div class="calc" id="dkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Railing Balusters and Posts</h2></div>
+  <p class="desc">How many balusters (spindles) does the railing need? Use one unit for every field, inches or centimetres. The defaults are a 40 ft run with posts at most 6 ft apart.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dkrL">Total railing length</label><input id="dkrL" type="number" step="any" min="0" value="480" inputmode="decimal"></div>
+    <div class="field"><label for="dkrS">Maximum distance between posts</label><input id="dkrS" type="number" step="any" min="0" value="72" inputmode="decimal"></div>
+    <div class="field"><label for="dkrB">Baluster width</label><input id="dkrB" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+    <div class="field"><label for="dkrG">Maximum gap between balusters</label><input id="dkrG" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Balusters in total</span><span class="big" id="dkrT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Balusters per section</span><b id="dkrN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Actual gap</span><b id="dkrA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Posts (one straight run)</span><b id="dkrP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Distance between posts</span><b id="dkrW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dkrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Posts are spaced evenly: sections = ⌈length ÷ maximum post distance⌉. In each section the balusters needed are ⌈(section − gap) ÷ (baluster + gap)⌉, and the real gap is (section − balusters × width) ÷ (balusters + 1). Post width is ignored; add posts for corners and stairs. Building codes set the largest allowed gap, often that a 4-inch (about 10 cm) sphere must not pass through, so check the rule where you live.</span></p>
+</div>
+<!--/dkr-->
+
 <article class="article"><div class="article-body">
   <h2>Deck boards for a 16 × 12 deck</h2>
   <p>A 16 × 12 ft deck is 192 ft² (17.84 m²). With 5.5 in boards and 1/8 in gaps, 12 ft of width takes 26 rows; using 16 ft boards that is 26 boards, or 29 with 10 % waste — 416 linear feet of decking. With joists every 16 in you need 13 joists and about 676 screws. At 30 per board the decking costs 870.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Deck size</th><th>ft²</th><th>Rows of boards</th><th>Linear ft (no waste)</th><th>Joists</th></tr></thead><tbody><tr><td>10 × 10 ft</td><td dir="ltr">100</td><td dir="ltr">22</td><td dir="ltr">220</td><td dir="ltr">8</td></tr><tr><td>12 × 12 ft</td><td dir="ltr">144</td><td dir="ltr">26</td><td dir="ltr">312</td><td dir="ltr">10</td></tr><tr><td>16 × 12 ft</td><td dir="ltr">192</td><td dir="ltr">26</td><td dir="ltr">416</td><td dir="ltr">13</td></tr><tr><td>20 × 14 ft</td><td dir="ltr">280</td><td dir="ltr">30</td><td dir="ltr">600</td><td dir="ltr">16</td></tr><tr><td>24 × 16 ft</td><td dir="ltr">384</td><td dir="ltr">35</td><td dir="ltr">840</td><td dir="ltr">19</td></tr></tbody></table></div>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">How many joists for a 16 ft deck?</div><div class="faq-a">At 16 in on center: 16 × 12 ÷ 16 = 12 spaces, so 13 joists.</div></div>
   <div class="faq-item"><div class="faq-q">How many screws per deck board?</div><div class="faq-a">Two per board at every joist. A 26-row deck on 13 joists needs about 676 screws.</div></div>
   <div class="faq-item"><div class="faq-q">How much waste should I add?</div><div class="faq-a">About 5–10 % for straight layouts and 15 % or more for diagonal patterns.</div></div>
+  <div class="faq-item"><div class="faq-q">How many balusters do I need for a 40 ft deck railing?</div><div class="faq-a">With posts at most 6 ft (72 in) apart, 40 ft needs 7 sections of about 68.6 in and 8 posts. With 1.5 in balusters and gaps under 4 in, each section takes 12 balusters with 3.89 in gaps, 84 balusters in total.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,7 +217,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Deck Calculator","item":"https://calcrely.com/deck-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Deck Calculator","url":"https://calcrely.com/deck-calculator.html","description":"Free deck calculator: enter the deck length and width, board size, gap and joist spacing to get the deck area, number of deck boards with waste.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many deck boards do I need for a 16 × 12 deck?", "acceptedAnswer": {"@type": "Answer", "text": "With 5.5 in boards, 1/8 in gaps and 16 ft lengths: 26 rows, or 29 boards with 10 % waste."}}, {"@type": "Question", "name": "How many joists for a 16 ft deck?", "acceptedAnswer": {"@type": "Answer", "text": "At 16 in on center: 16 × 12 ÷ 16 = 12 spaces, so 13 joists."}}, {"@type": "Question", "name": "How many screws per deck board?", "acceptedAnswer": {"@type": "Answer", "text": "Two per board at every joist. A 26-row deck on 13 joists needs about 676 screws."}}, {"@type": "Question", "name": "How much waste should I add?", "acceptedAnswer": {"@type": "Answer", "text": "About 5–10 % for straight layouts and 15 % or more for diagonal patterns."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Deck Calculator","item":"https://calcrely.com/deck-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Deck Calculator","url":"https://calcrely.com/deck-calculator.html","description":"Free deck calculator: enter the deck length and width, board size, gap and joist spacing to get the deck area, number of deck boards with waste.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many deck boards do I need for a 16 × 12 deck?", "acceptedAnswer": {"@type": "Answer", "text": "With 5.5 in boards, 1/8 in gaps and 16 ft lengths: 26 rows, or 29 boards with 10 % waste."}}, {"@type": "Question", "name": "How many joists for a 16 ft deck?", "acceptedAnswer": {"@type": "Answer", "text": "At 16 in on center: 16 × 12 ÷ 16 = 12 spaces, so 13 joists."}}, {"@type": "Question", "name": "How many screws per deck board?", "acceptedAnswer": {"@type": "Answer", "text": "Two per board at every joist. A 26-row deck on 13 joists needs about 676 screws."}}, {"@type": "Question", "name": "How much waste should I add?", "acceptedAnswer": {"@type": "Answer", "text": "About 5–10 % for straight layouts and 15 % or more for diagonal patterns."}}, {"@type": "Question", "name": "How many balusters do I need for a 40 ft deck railing?", "acceptedAnswer": {"@type": "Answer", "text": "With posts at most 6 ft (72 in) apart, 40 ft needs 7 sections of about 68.6 in and 8 posts. With 1.5 in balusters and gaps under 4 in, each section takes 12 balusters with 3.89 in gaps, 84 balusters in total."}}]}</script>
 </body>
 </html>

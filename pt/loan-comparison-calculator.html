@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Comparador de empréstimos</h1>
   <p>Informe o valor que quer pegar e a taxa, o prazo e as tarifas de duas ofertas. A calculadora mostra a parcela, os juros, o custo total e a taxa efetiva com tarifas, e diz qual empréstimo sai mais barato no total.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Última atualização: 14 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Parcela = V × r ÷ (1 − (1 + r)^−n), com r = taxa anual ÷ 12 e n = meses. Juros totais = parcela × n − V; custo total = juros + tarifas. A taxa efetiva é a taxa mensal em que as parcelas valem exatamente o que você realmente recebe (V − tarifas), vezes 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Pagar a tarifa à vista ou incluí-la no empréstimo?</h2></div>
+  <p class="desc">Muitas instituições permitem incluir a tarifa de abertura no valor financiado. Veja quanto isso custa comparado a pagá-la à vista no primeiro dia.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Valor de que precisa</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Taxa de juros (% ao ano)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Prazo (anos)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Tarifa</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Juros extras se a tarifa for financiada</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Parcela mensal, tarifa paga à vista</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Parcela mensal, tarifa financiada</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total das parcelas com a tarifa financiada</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Financiar a tarifa significa tomar valor + tarifa, então a parcela é calculada sobre o saldo maior: parcela = S × r ÷ (1 − (1 + r)^−n), com r = taxa ÷ 12 e n = meses. O custo extra é a diferença das parcelas em todo o prazo menos a própria tarifa, ou seja, os juros pagos sobre ela.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo</h2>
   <p>Pegar 20.000 em 5 anos. Empréstimo A: 6,5 % sem tarifa, parcela 391,32, juros 3.479,38. Empréstimo B: 5,9 % mas com tarifa de 750, parcela 385,73, juros 3.143,60, custo total 3.893,60. A taxa menor perde: o empréstimo A sai 414,22 mais barato, e a taxa efetiva de B com a tarifa é 7,50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Empréstimo</th><th>Parcela</th><th>Juros</th><th>Tarifas</th><th>Custo total</th><th>Taxa efetiva</th></tr></thead><tbody><tr><td>A: 6,5 %, 5 anos, sem tarifa</td><td dir="ltr">391,32</td><td dir="ltr">3.479,38</td><td dir="ltr">0,00</td><td dir="ltr">3.479,38</td><td dir="ltr">6,50 %</td></tr><tr><td>B: 5,9 %, 5 anos, tarifa 750</td><td dir="ltr">385,73</td><td dir="ltr">3.143,60</td><td dir="ltr">750,00</td><td dir="ltr">3.893,60</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">A menor taxa de juros é sempre o empréstimo mais barato?</div><div class="faq-a">Não. No exemplo, o empréstimo a 5,9 % com tarifa de 750 custa 414,22 a mais que o de 6,5 % sem tarifa em 5 anos.</div></div>
   <div class="faq-item"><div class="faq-q">Por que um prazo maior custa mais?</div><div class="faq-a">Você paga juros por mais meses. A parcela cai, mas os juros totais sobem.</div></div>
   <div class="faq-item"><div class="faq-q">O que é a taxa efetiva com tarifas?</div><div class="faq-a">A taxa em que suas parcelas igualam o dinheiro que você realmente recebe após as tarifas. Permite comparar empréstimos com tarifas diferentes por um único número.</div></div>
+  <div class="faq-item"><div class="faq-q">É melhor pagar a tarifa do empréstimo à vista ou financiá-la?</div><div class="faq-a">À vista é mais barato se você tem o dinheiro e não precisa dele para outra coisa. Em 20.000 a 7% ao ano por 5 anos, financiar uma tarifa de 500 sobe a parcela de 396,02 para 405,92 e custa 94,04 de juros extras. Pode valer a pena se esse dinheiro for a sua reserva de emergência.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Comparador de empréstimos","item":"https://calcrely.com/pt/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Comparador de empréstimos","url":"https://calcrely.com/pt/loan-comparison-calculator.html","description":"Compare dois empréstimos lado a lado: parcela mensal, juros totais, tarifas, custo total e taxa efetiva com tarifas, para ver qual oferta é realmente mais barata.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como comparar duas ofertas de empréstimo?", "acceptedAnswer": {"@type": "Answer", "text": "Use o mesmo valor nas duas e compare o custo total (juros mais tarifas) e a taxa efetiva com tarifas. O empréstimo com menor custo total é o mais barato."}}, {"@type": "Question", "name": "A menor taxa de juros é sempre o empréstimo mais barato?", "acceptedAnswer": {"@type": "Answer", "text": "Não. No exemplo, o empréstimo a 5,9 % com tarifa de 750 custa 414,22 a mais que o de 6,5 % sem tarifa em 5 anos."}}, {"@type": "Question", "name": "Por que um prazo maior custa mais?", "acceptedAnswer": {"@type": "Answer", "text": "Você paga juros por mais meses. A parcela cai, mas os juros totais sobem."}}, {"@type": "Question", "name": "O que é a taxa efetiva com tarifas?", "acceptedAnswer": {"@type": "Answer", "text": "A taxa em que suas parcelas igualam o dinheiro que você realmente recebe após as tarifas. Permite comparar empréstimos com tarifas diferentes por um único número."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Comparador de empréstimos","item":"https://calcrely.com/pt/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Comparador de empréstimos","url":"https://calcrely.com/pt/loan-comparison-calculator.html","description":"Compare dois empréstimos lado a lado: parcela mensal, juros totais, tarifas, custo total e taxa efetiva com tarifas, para ver qual oferta é realmente mais barata.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como comparar duas ofertas de empréstimo?", "acceptedAnswer": {"@type": "Answer", "text": "Use o mesmo valor nas duas e compare o custo total (juros mais tarifas) e a taxa efetiva com tarifas. O empréstimo com menor custo total é o mais barato."}}, {"@type": "Question", "name": "A menor taxa de juros é sempre o empréstimo mais barato?", "acceptedAnswer": {"@type": "Answer", "text": "Não. No exemplo, o empréstimo a 5,9 % com tarifa de 750 custa 414,22 a mais que o de 6,5 % sem tarifa em 5 anos."}}, {"@type": "Question", "name": "Por que um prazo maior custa mais?", "acceptedAnswer": {"@type": "Answer", "text": "Você paga juros por mais meses. A parcela cai, mas os juros totais sobem."}}, {"@type": "Question", "name": "O que é a taxa efetiva com tarifas?", "acceptedAnswer": {"@type": "Answer", "text": "A taxa em que suas parcelas igualam o dinheiro que você realmente recebe após as tarifas. Permite comparar empréstimos com tarifas diferentes por um único número."}}, {"@type": "Question", "name": "É melhor pagar a tarifa do empréstimo à vista ou financiá-la?", "acceptedAnswer": {"@type": "Answer", "text": "À vista é mais barato se você tem o dinheiro e não precisa dele para outra coisa. Em 20.000 a 7% ao ano por 5 anos, financiar uma tarifa de 500 sobe a parcela de 396,02 para 405,92 e custa 94,04 de juros extras. Pode valer a pena se esse dinheiro for a sua reserva de emergência."}}]}</script>
 </body>
 </html>

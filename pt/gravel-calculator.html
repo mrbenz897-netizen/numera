@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><circle cx="7" cy="15" r="3"/><circle cx="14" cy="16" r="2"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="11" cy="10" r="2"/></svg></div>
   <h1>Calculadora de brita e cascalho</h1>
   <p>Calcule quanta brita, cascalho, pedra britada ou areia você precisa para uma entrada de garagem, caminho, base de piso ou vala de drenagem. Escolha a forma, informe as medidas e a espessura e veja o volume, o peso a pedir, os sacos e o custo.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="grv">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Área: retângulo C × L, triângulo C × L ÷ 2, círculo π × C² ÷ 4. Volume = área × espessura × (1 + extra ÷ 100). Peso = volume × densidade aparente (1 t/m³ = 1 g/cm³). Sacos = peso ÷ tamanho do saco, arredondado para cima. Custo = peso × preço. 1 yd³ = 0,764555 m³, 1 tonelada curta = 0,907185 t.</span></p>
 </div>
 
+<!--grc-->
+<div class="calc" id="grc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Que área minha brita cobre?</h2></div>
+  <p class="desc">Já tem uma carga de brita ou um volume de entrega em mente? Informe o peso, a densidade aparente e a espessura para ver a área coberta. Trocar de unidades converte os valores digitados.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="grcU">Unidades</label><select id="grcU"><option value="m" selected>Métrico (t, cm, m²)</option><option value="us">Imperial (short tons, pol, pés²)</option></select></div>
+    <div class="field"><label for="grcQ">Quantidade de brita (t / short tons)</label><input id="grcQ" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="grcR">Densidade aparente (t/m³)</label><input id="grcR" type="number" step="any" min="0" value="1.6" inputmode="decimal"></div>
+    <div class="field"><label for="grcD">Espessura (cm / pol)</label><input id="grcD" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Área coberta</span><span class="big" id="grcA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Volume</span><b id="grcV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Área na outra unidade</span><b id="grcX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="grcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Volume = peso ÷ densidade aparente, e área = volume ÷ espessura. Brita solta costuma ter 1,4–1,7 t/m³; peça o valor exato ao fornecedor. A compactação deixa a camada mais fina, então conte com cobrir um pouco menos do que o resultado. 1 short ton = 0,907185 t, 1 yd³ = 0,764555 m³, 1 m² = 10,7639 pés².</span></p>
+</div>
+<!--/grc-->
+
 <article class="article"><div class="article-body">
   <h2>Brita por 10 m² conforme a espessura</h2>
   <p>Sem extra de compactação. Multiplique pela sua área ÷ 10.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Espessura</th><th>Volume por 10 m²</th><th>Peso a 1,6 t/m³</th></tr></thead><tbody><tr><td dir="ltr">5 cm (2,0 in)</td><td dir="ltr">0,50 m³</td><td dir="ltr">0,80 t</td></tr><tr><td dir="ltr">7,5 cm (3,0 in)</td><td dir="ltr">0,75 m³</td><td dir="ltr">1,20 t</td></tr><tr><td dir="ltr">10 cm (3,9 in)</td><td dir="ltr">1,00 m³</td><td dir="ltr">1,60 t</td></tr><tr><td dir="ltr">15 cm (5,9 in)</td><td dir="ltr">1,50 m³</td><td dir="ltr">2,40 t</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Quanto pesa um metro cúbico de brita?</div><div class="faq-a">Depende do material. A 1,6 t/m³, um metro cúbico pesa 1,6 t. Confirme a densidade com o fornecedor.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto extra devo pedir?</div><div class="faq-a">É comum somar 5–15 % para compactação, desníveis e perdas. A calculadora soma 10 % por padrão.</div></div>
   <div class="faq-item"><div class="faq-q">Serve para areia ou pedra britada?</div><div class="faq-a">Sim. Informe a densidade aparente do material que vai comprar.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanta área cobrem 5 toneladas de brita?</div><div class="faq-a">A 1,6 t/m³, 5 toneladas são 3,13 m³. Espalhadas com 5 cm de espessura, cobrem 62,5 m²; com 10 cm, a metade, 31,3 m².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de brita e cascalho","item":"https://calcrely.com/pt/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de brita e cascalho","url":"https://calcrely.com/pt/gravel-calculator.html","description":"Calculadora grátis de brita e cascalho: informe comprimento, largura e espessura de uma entrada, caminho ou base para obter o volume em m³.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo a quantidade de brita?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique comprimento × largura × espessura (em metros) para ter m³ e depois pela densidade aparente para ter toneladas. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sem extra."}}, {"@type": "Question", "name": "Quanto pesa um metro cúbico de brita?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do material. A 1,6 t/m³, um metro cúbico pesa 1,6 t. Confirme a densidade com o fornecedor."}}, {"@type": "Question", "name": "Quanto extra devo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "É comum somar 5–15 % para compactação, desníveis e perdas. A calculadora soma 10 % por padrão."}}, {"@type": "Question", "name": "Serve para areia ou pedra britada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Informe a densidade aparente do material que vai comprar."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de brita e cascalho","item":"https://calcrely.com/pt/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de brita e cascalho","url":"https://calcrely.com/pt/gravel-calculator.html","description":"Calculadora grátis de brita e cascalho: informe comprimento, largura e espessura de uma entrada, caminho ou base para obter o volume em m³.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo a quantidade de brita?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique comprimento × largura × espessura (em metros) para ter m³ e depois pela densidade aparente para ter toneladas. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sem extra."}}, {"@type": "Question", "name": "Quanto pesa um metro cúbico de brita?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do material. A 1,6 t/m³, um metro cúbico pesa 1,6 t. Confirme a densidade com o fornecedor."}}, {"@type": "Question", "name": "Quanto extra devo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "É comum somar 5–15 % para compactação, desníveis e perdas. A calculadora soma 10 % por padrão."}}, {"@type": "Question", "name": "Serve para areia ou pedra britada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Informe a densidade aparente do material que vai comprar."}}, {"@type": "Question", "name": "Quanta área cobrem 5 toneladas de brita?", "acceptedAnswer": {"@type": "Answer", "text": "A 1,6 t/m³, 5 toneladas são 3,13 m³. Espalhadas com 5 cm de espessura, cobrem 62,5 m²; com 10 cm, a metade, 31,3 m²."}}]}</script>
 </body>
 </html>

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>حاسبة مقارنة القروض</h1>
   <p>أدخل المبلغ الذي تريد اقتراضه، ونسبة ومدة ورسوم عرضين. تعرض الحاسبة القسط الشهري وإجمالي الفوائد والتكلفة الكلية والنسبة الفعلية بعد احتساب الرسوم، وتخبرك أي القرضين أرخص إجمالًا. قرار القرض يمسّ دخل الأسرة لسنوات، فقارن بهدوء قبل التوقيع.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">آخر تحديث: 14 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -132,6 +132,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القسط = المبلغ × r ÷ (1 − (1 + r)^−n)، حيث r = النسبة السنوية ÷ 12 وn = عدد الأشهر. إجمالي الفوائد = القسط × n − المبلغ، والتكلفة الكلية = الفوائد + الرسوم. والنسبة الفعلية هي النسبة الشهرية التي تجعل الأقساط تساوي تمامًا ما تستلمه فعلًا (المبلغ − الرسوم)، مضروبة في 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تدفع الرسوم مقدمًا أم تضيفها إلى القرض؟</h2></div>
+  <p class="desc">كثير من الجهات تسمح بإضافة رسوم فتح الملف أو الترتيب إلى مبلغ القرض. اعرف كم يكلفك ذلك مقارنة بدفعها نقدًا من أول يوم.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">المبلغ الذي تحتاجه</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="lcaR">نسبة الفائدة السنوية</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="lcaY">المدة بالسنوات</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="lcaF">الرسوم</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الفائدة الإضافية عند إضافة الرسوم</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>القسط الشهري مع دفع الرسوم مقدمًا</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>القسط الشهري مع إضافة الرسوم للقرض</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>مجموع الأقساط مع إضافة الرسوم</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>إضافة الرسوم تعني أنك تقترض المبلغ مع الرسوم، فيُحسب القسط على الرصيد الأكبر: القسط = الرصيد × <span dir="ltr">r</span> ÷ <span dir="ltr" style="white-space:nowrap">(1 − (1 + r)^−n)</span>، حيث <span dir="ltr">r</span> هي النسبة السنوية ÷ 12 و<span dir="ltr">n</span> عدد الأشهر. والتكلفة الإضافية هي فرق الأقساط طوال المدة مطروحًا منه مبلغ الرسوم نفسه، أي الفائدة المحسوبة على الرسوم.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>مثال</h2>
   <p>اقتراض <span dir="ltr">20,000</span> لمدة 5 سنوات. القرض A: ‏6.5 % بدون رسوم، قسط <span dir="ltr">391.32</span> وفوائد <span dir="ltr">3,479.38</span>. القرض B: ‏5.9 % لكن برسوم <span dir="ltr">750</span>، قسط <span dir="ltr">385.73</span> وفوائد <span dir="ltr">3,143.60</span> وتكلفة كلية <span dir="ltr">3,893.60</span>. النسبة الأقل خسرت: القرض A أرخص بـ<span dir="ltr">414.22</span>، والنسبة الفعلية للقرض B مع الرسوم 7.50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>القرض</th><th>القسط</th><th>الفوائد</th><th>الرسوم</th><th>التكلفة الكلية</th><th>النسبة الفعلية</th></tr></thead><tbody><tr><td>A: ‏6.5 %، 5 سنوات، بدون رسوم</td><td dir="ltr">391.32</td><td dir="ltr">3,479.38</td><td dir="ltr">0.00</td><td dir="ltr">3,479.38</td><td dir="ltr">6.50 %</td></tr><tr><td>B: ‏5.9 %، 5 سنوات، رسوم 750</td><td dir="ltr">385.73</td><td dir="ltr">3,143.60</td><td dir="ltr">750.00</td><td dir="ltr">3,893.60</td><td dir="ltr">7.50 %</td></tr></tbody></table></div>
@@ -154,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">هل أقل نسبة فائدة تعني دائمًا أرخص قرض؟</div><div class="faq-a">لا. في المثال، قرض 5.9 % برسوم <span dir="ltr">750</span> يكلف أكثر بـ<span dir="ltr">414.22</span> من قرض 6.5 % بدون رسوم على 5 سنوات.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا تكلف المدة الأطول أكثر؟</div><div class="faq-a">لأنك تدفع الفائدة لأشهر أكثر. القسط أقل، لكن إجمالي الفوائد أعلى.</div></div>
   <div class="faq-item"><div class="faq-q">ما النسبة الفعلية مع الرسوم؟</div><div class="faq-a">هي النسبة التي تجعل أقساطك تساوي المال الذي تستلمه فعلًا بعد الرسوم، وتسمح بمقارنة قروض برسوم مختلفة برقم واحد.</div></div>
+  <div class="faq-item"><div class="faq-q">هل الأفضل دفع رسوم القرض مقدمًا أم إضافتها إليه؟</div><div class="faq-a">الدفع المقدم أرخص ما دام المال متاحًا ولا تحتاجه لشيء أهم. فعلى قرض 20000 بفائدة <span dir="ltr">7%</span> لمدة 5 سنوات، إضافة رسوم 500 ترفع القسط من 396.02 إلى 405.92 شهريًا، وتكلفك 94.04 فائدة إضافية. وقد تكون الإضافة منطقية إذا كان هذا المال هو مدخرات الطوارئ التي ستضطر لإعادة جمعها.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -195,7 +218,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة مقارنة القروض","item":"https://calcrely.com/ar/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حاسبة مقارنة القروض","url":"https://calcrely.com/ar/loan-comparison-calculator.html","description":"قارن بين قرضين جنبًا إلى جنب: القسط الشهري وإجمالي الفوائد والرسوم والتكلفة الكلية والنسبة الفعلية مع الرسوم، لتعرف أي عرض أرخص فعلًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أقارن بين عرضي قرض؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم نفس المبلغ للعرضين وقارن التكلفة الكلية (الفوائد + الرسوم) والنسبة الفعلية مع الرسوم. القرض الأقل تكلفة كلية هو الأرخص."}}, {"@type": "Question", "name": "هل أقل نسبة فائدة تعني دائمًا أرخص قرض؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. في المثال، قرض 5.9 % برسوم 750 يكلف أكثر بـ414.22 من قرض 6.5 % بدون رسوم على 5 سنوات."}}, {"@type": "Question", "name": "لماذا تكلف المدة الأطول أكثر؟", "acceptedAnswer": {"@type": "Answer", "text": "لأنك تدفع الفائدة لأشهر أكثر. القسط أقل، لكن إجمالي الفوائد أعلى."}}, {"@type": "Question", "name": "ما النسبة الفعلية مع الرسوم؟", "acceptedAnswer": {"@type": "Answer", "text": "هي النسبة التي تجعل أقساطك تساوي المال الذي تستلمه فعلًا بعد الرسوم، وتسمح بمقارنة قروض برسوم مختلفة برقم واحد."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة مقارنة القروض","item":"https://calcrely.com/ar/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة مقارنة القروض","url":"https://calcrely.com/ar/loan-comparison-calculator.html","description":"قارن بين قرضين جنبًا إلى جنب: القسط الشهري وإجمالي الفوائد والرسوم والتكلفة الكلية والنسبة الفعلية مع الرسوم، لتعرف أي عرض أرخص فعلًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أقارن بين عرضي قرض؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم نفس المبلغ للعرضين وقارن التكلفة الكلية (الفوائد + الرسوم) والنسبة الفعلية مع الرسوم. القرض الأقل تكلفة كلية هو الأرخص."}}, {"@type": "Question", "name": "هل أقل نسبة فائدة تعني دائمًا أرخص قرض؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. في المثال، قرض 5.9 % برسوم 750 يكلف أكثر بـ414.22 من قرض 6.5 % بدون رسوم على 5 سنوات."}}, {"@type": "Question", "name": "لماذا تكلف المدة الأطول أكثر؟", "acceptedAnswer": {"@type": "Answer", "text": "لأنك تدفع الفائدة لأشهر أكثر. القسط أقل، لكن إجمالي الفوائد أعلى."}}, {"@type": "Question", "name": "ما النسبة الفعلية مع الرسوم؟", "acceptedAnswer": {"@type": "Answer", "text": "هي النسبة التي تجعل أقساطك تساوي المال الذي تستلمه فعلًا بعد الرسوم، وتسمح بمقارنة قروض برسوم مختلفة برقم واحد."}}, {"@type": "Question", "name": "هل الأفضل دفع رسوم القرض مقدمًا أم إضافتها إليه؟", "acceptedAnswer": {"@type": "Answer", "text": "الدفع المقدم أرخص ما دام المال متاحًا ولا تحتاجه لشيء أهم. فعلى قرض 20000 بفائدة 7% لمدة 5 سنوات، إضافة رسوم 500 ترفع القسط من 396.02 إلى 405.92 شهريًا، وتكلفك 94.04 فائدة إضافية. وقد تكون الإضافة منطقية إذا كان هذا المال هو مدخرات الطوارئ التي ستضطر لإعادة جمعها."}}]}</script>
 </body>
 </html>

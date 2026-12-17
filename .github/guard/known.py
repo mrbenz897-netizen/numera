@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 8 (#gpx..#pfx)
+ ('wire-gauge-calculator.html', {'gpxG': '10', 'gpxN': 3}, {'gpxA': A(15.78, 0.005), 'gpxS': T('5 AWG'), 'gpxM': A(16, 0)}),
+ ('molecular-weight-calculator.html', {'mlxM': 58.44, 'mlxG': 10, 'mlxT': 2}, {'mlxN': A(0.1711, 0.00005), 'mlxW': A(116.88, 0.005)}),
+ ('loan-comparison-calculator.html', {'lcaL': 20000, 'lcaR': 7, 'lcaY': 5, 'lcaF': 500}, {'lcaX': A(94.04, 0.005), 'lcaP1': A(396.02, 0.005), 'lcaP2': A(405.92, 0.005), 'lcaT': A(24355.47, 0.005)}),
+ ('cd-calculator.html', {'cdwD': 10000, 'cdwA': 4.25, 'cdwM': 6, 'cdwP': 3}, {'cdwN': A(105.69, 0.005), 'cdwE': A(210.29, 0.005), 'cdwX': A(104.6, 0.005), 'cdwY': A(2.13, 0.005)}),
+ ('deck-calculator.html', {'dkrL': 480, 'dkrS': 72, 'dkrB': 1.5, 'dkrG': 4}, {'dkrT': A(84, 0), 'dkrN': A(12, 0), 'dkrA': A(3.89, 0.005), 'dkrP': A(8, 0), 'dkrW': A(68.57, 0.005)}),
+ ('rounding-calculator.html', {'rmxL': '12.46 27.38 60.16', 'rmxD': 1}, {'rmxA': T('60.1'), 'rmxR': A(100.1, 0.005), 'rmxE': A(100, 0)}),
+ ('sleep-calculator.html', {'slbT': 8, 'slbL': '6.5 7 6 5.5 7 8 9'}, {'slbD': T('7:00'), 'slbS': T('49:00'), 'slbN': T('5 / 7')}),
+ ('horsepower-calculator.html', {'hprP': 150, 'hprPu': 'hp', 'hprW': 1300, 'hprWu': 'kg'}, {'hprH': A(115.4, 0.05), 'hprK': A(86, 0.05), 'hprKg': A(8.67, 0.005), 'hprLb': A(19.11, 0.005)}),
+ ('gravel-calculator.html', {'grcQ': 5, 'grcR': 1.6, 'grcD': 5}, {'grcA': A(62.5, 0.05), 'grcV': A(3.13, 0.005), 'grcX': A(672.7, 0.05)}),
+ ('prime-factorization-calculator.html', {'pfxL': '84 126'}, {'pfxG': A(42, 0), 'pfxM': A(252, 0), 'pfxR': T('2 : 3')}),
     # 17 Dec 2026 upgrades batch 7 (#dgp..#sqd)
  ('dog-age-calculator.html', {'dgpH': 20}, {'dgpR': A(31.8, 0.05), 'dgpE': T('6 months')}),
  ('random-number-generator.html', {'lodN': 49, 'lodK': 6, 'lodM': 3}, {'lodO': T('56.66'), 'lodP': A(1.765, 0.0005), 'lodA': T('53.66')}),

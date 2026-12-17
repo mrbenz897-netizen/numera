@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/><circle cx="17" cy="15" r="1.5"/></svg></div>
   <h1>Calculadora de CD (certificado de depósito)</h1>
   <p>Quanto seu certificado de depósito vai render? Informe o valor, a taxa anunciada pelo banco (APY ou taxa nominal), a frequência de capitalização e o prazo para ver o valor no vencimento, os juros ganhos e o APY equivalente.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Com APY: valor = depósito × (1 + APY)^(meses ÷ 12) e taxa nominal = n × ((1 + APY)^(1/n) − 1). Com taxa nominal r: APY = (1 + r/n)^n − 1 e valor = depósito × (1 + r/n)^(n × meses ÷ 12), com n capitalizações por ano. Juros = valor − depósito.</span></p>
 </div>
 
+<!--cdw-->
+<div class="calc" id="cdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Multa por resgate antecipado</h2></div>
+  <p class="desc">Precisa do dinheiro antes do vencimento da aplicação? Informe quando resgataria e a multa em meses de juros (está no contrato) para ver quanto sobra.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdwD">Valor aplicado</label><input id="cdwD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cdwA">Rendimento anual efetivo (%)</label><input id="cdwA" type="number" step="any" min="0" value="4.25" inputmode="decimal"></div>
+    <div class="field"><label for="cdwM">Resgate após (meses)</label><input id="cdwM" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="cdwP">Multa (meses de juros)</label><input id="cdwP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ganho ou perda líquida</span><span class="big" id="cdwN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Juros obtidos até agora</span><b id="cdwE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Multa</span><b id="cdwX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rendimento efetivo ao ano</span><b id="cdwY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Juros até agora = valor × ((1 + taxa efetiva)^(meses ÷ 12) − 1); a multa é calculada da mesma forma para os meses de multa. Cada banco tem sua regra: alguns usam juros simples sobre o principal, outros limitam a multa aos juros obtidos. Se a multa passar dos juros, a diferença sai do principal.</span></p>
+</div>
+<!--/cdw-->
+
 <article class="article"><div class="article-body">
   <h2>10.000 num CD a 4,25 % de APY</h2>
   <p>Valor no vencimento e juros para prazos comuns, com taxa constante e sem saques.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Prazo (meses)</th><th>Valor no vencimento</th><th>Juros</th></tr></thead><tbody><tr><td dir="ltr">3</td><td dir="ltr">10.104,60</td><td dir="ltr">104,60</td></tr><tr><td dir="ltr">6</td><td dir="ltr">10.210,29</td><td dir="ltr">210,29</td></tr><tr><td dir="ltr">12</td><td dir="ltr">10.425,00</td><td dir="ltr">425,00</td></tr><tr><td dir="ltr">18</td><td dir="ltr">10.644,23</td><td dir="ltr">644,23</td></tr><tr><td dir="ltr">24</td><td dir="ltr">10.868,06</td><td dir="ltr">868,06</td></tr><tr><td dir="ltr">36</td><td dir="ltr">11.329,96</td><td dir="ltr">1.329,96</td></tr><tr><td dir="ltr">60</td><td dir="ltr">12.313,47</td><td dir="ltr">2.313,47</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Qual a diferença entre APY e taxa de juros?</div><div class="faq-a">A taxa de juros é a nominal anual; o APY soma o efeito da capitalização. A 4,25 % com capitalização mensal, o APY é 4,334 %.</div></div>
   <div class="faq-item"><div class="faq-q">Os juros do CD são tributados?</div><div class="faq-a">Em geral sim, como renda ordinária no ano em que são creditados, mesmo sem saque.</div></div>
   <div class="faq-item"><div class="faq-q">CDs têm garantia?</div><div class="faq-a">Em bancos dos EUA com seguro federal, até 250.000 USD por depositante e por banco.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto perco ao resgatar uma aplicação antes do prazo?</div><div class="faq-a">Com 10.000 a 4,25% ao ano resgatados após 6 meses e multa de 3 meses de juros, você ganha 210,29, paga 104,60 e fica com 105,69, cerca de 2,13% ao ano em vez de 4,25%. Resgatando após só 2 meses, a multa supera os juros e você recebe 34,99 a menos do que aplicou.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -189,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de CD (certificado de depósito)","item":"https://calcrely.com/pt/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de CD (certificado de depósito)","url":"https://calcrely.com/pt/cd-calculator.html","description":"Calculadora de CD grátis: informe o depósito, o APY ou a taxa nominal, a capitalização e o prazo em meses para ver o valor no vencimento, os juros.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto rendem 10.000 num CD de 1 ano a 4,25 % de APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, com valor no vencimento de 10.425 — o APY já inclui a capitalização."}}, {"@type": "Question", "name": "Qual a diferença entre APY e taxa de juros?", "acceptedAnswer": {"@type": "Answer", "text": "A taxa de juros é a nominal anual; o APY soma o efeito da capitalização. A 4,25 % com capitalização mensal, o APY é 4,334 %."}}, {"@type": "Question", "name": "Os juros do CD são tributados?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral sim, como renda ordinária no ano em que são creditados, mesmo sem saque."}}, {"@type": "Question", "name": "CDs têm garantia?", "acceptedAnswer": {"@type": "Answer", "text": "Em bancos dos EUA com seguro federal, até 250.000 USD por depositante e por banco."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de CD (certificado de depósito)","item":"https://calcrely.com/pt/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de CD (certificado de depósito)","url":"https://calcrely.com/pt/cd-calculator.html","description":"Calculadora de CD grátis: informe o depósito, o APY ou a taxa nominal, a capitalização e o prazo em meses para ver o valor no vencimento, os juros.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto rendem 10.000 num CD de 1 ano a 4,25 % de APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, com valor no vencimento de 10.425 — o APY já inclui a capitalização."}}, {"@type": "Question", "name": "Qual a diferença entre APY e taxa de juros?", "acceptedAnswer": {"@type": "Answer", "text": "A taxa de juros é a nominal anual; o APY soma o efeito da capitalização. A 4,25 % com capitalização mensal, o APY é 4,334 %."}}, {"@type": "Question", "name": "Os juros do CD são tributados?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral sim, como renda ordinária no ano em que são creditados, mesmo sem saque."}}, {"@type": "Question", "name": "CDs têm garantia?", "acceptedAnswer": {"@type": "Answer", "text": "Em bancos dos EUA com seguro federal, até 250.000 USD por depositante e por banco."}}, {"@type": "Question", "name": "Quanto perco ao resgatar uma aplicação antes do prazo?", "acceptedAnswer": {"@type": "Answer", "text": "Com 10.000 a 4,25% ao ano resgatados após 6 meses e multa de 3 meses de juros, você ganha 210,29, paga 104,60 e fica com 105,69, cerca de 2,13% ao ano em vez de 4,25%. Resgatando após só 2 meses, a multa supera os juros e você recebe 34,99 a menos do que aplicou."}}]}</script>
 </body>
 </html>

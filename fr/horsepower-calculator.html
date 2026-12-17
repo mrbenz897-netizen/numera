@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>Calculateur de puissance (chevaux)</h1>
   <p>Trois calculateurs en un : puissance d’un moteur à partir du couple et du régime, puissance utile d’un moteur électrique monophasé ou triphasé à partir de la tension et du courant, ou conversion entre kilowatts, cheval-vapeur (ch), horsepower mécanique et horsepower électrique. Le couple au régime saisi est aussi affiché.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Puissance (W) = couple (N·m) × régime × 2π ÷ 60 ; 1 lb·ft = 1,355818 N·m. Moteur électrique : monophasé P = U × I × cos φ × rendement ; triphasé P = √3 × U × I × cos φ × rendement. 1 hp = 745,699872 W ; 1 ch = 735,49875 W ; 1 hp électrique = 746 W. Couple = P × 60 ÷ (2π × régime).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Rapport poids/puissance</h2></div>
+  <p class="desc">Comparez voitures, motos ou vélos électriques équitablement : la puissance rapportée au poids en dit plus sur les accélérations que la puissance seule. Saisissez la puissance et le poids.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">Puissance</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="hprPu">Unité de puissance</label><select id="hprPu"><option value="hp" selected>hp (mécanique)</option><option value="kW">kW</option><option value="PS">ch (cheval-vapeur)</option></select></div>
+    <div class="field"><label for="hprW">Poids (avec ou sans conducteur, mais le même pour tous)</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal"></div>
+    <div class="field"><label for="hprWu">Unité de poids</label><select id="hprWu"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">hp par tonne</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>kW par tonne (W/kg)</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>kg par hp</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>lb par hp</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La puissance est convertie en watts (1 hp = 745,7 W, 1 ch = 735,5 W) et le poids en kilogrammes (1 lb = 0,4536 kg) ; les kW par tonne égalent les W par kg. Plus de hp par tonne, ou moins de kg par hp, signifie de meilleures accélérations, même si l’étagement, l’adhérence et l’aérodynamique comptent aussi.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>Les unités de chevaux comparées</h2>
   <p>Les trois unités diffèrent de moins de 1,5 %, mais l’écart compte dans les fiches techniques et les conversions.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Unité</th><th>Watts</th><th>hp mécanique</th><th>ch</th></tr></thead><tbody><tr><td>Horsepower mécanique (hp)</td><td dir="ltr">745,700 W</td><td dir="ltr">1,0000</td><td dir="ltr">1,0139</td></tr><tr><td>Cheval-vapeur (ch)</td><td dir="ltr">735,499 W</td><td dir="ltr">0,9863</td><td dir="ltr">1,0000</td></tr><tr><td>Horsepower électrique (hp(E))</td><td dir="ltr">746,000 W</td><td dir="ltr">1,0004</td><td dir="ltr">1,0143</td></tr><tr><td>Kilowatts (kW)</td><td dir="ltr">1 000,000 W</td><td dir="ltr">1,3410</td><td dir="ltr">1,3596</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Combien de watts vaut un cheval ?</div><div class="faq-a">Un cheval-vapeur (ch) vaut 735,5 W, un hp mécanique 745,7 W et un hp électrique exactement 746 W.</div></div>
   <div class="faq-item"><div class="faq-q">Comment convertir des kW en ch ?</div><div class="faq-a">Divisez les watts par 735,5, ou multipliez les kW par 1,36. 100 kW font 135,96 ch ou 134,10 hp.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle puissance pour un moteur 230 V, 10 A ?</div><div class="faq-a">Avec cos φ = 0,9 et 85 % de rendement, environ 1 760 W, soit 2,39 ch ou 2,36 hp.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel est un bon rapport poids/puissance pour une voiture ?</div><div class="faq-a">Une voiture familiale courante a environ 75 à 120 hp par tonne, une sportive compacte 150 à 250 et une supercar plus de 400. Une voiture de 150 hp pesant 1 300 kg a 115,4 hp par tonne, soit 8,67 kg par hp.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de puissance (chevaux)","item":"https://calcrely.com/fr/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de puissance (chevaux)","url":"https://calcrely.com/fr/horsepower-calculator.html","description":"Calculateur de chevaux gratuit : puissance en kW et ch à partir du couple et du régime, puissance d’un moteur électrique et conversion d’unités.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la puissance à partir du couple ?", "acceptedAnswer": {"@type": "Answer", "text": "kW = couple (N·m) × régime ÷ 9549. 300 N·m à 5 000 tr/min donnent 157,08 kW, soit 213,57 ch."}}, {"@type": "Question", "name": "Combien de watts vaut un cheval ?", "acceptedAnswer": {"@type": "Answer", "text": "Un cheval-vapeur (ch) vaut 735,5 W, un hp mécanique 745,7 W et un hp électrique exactement 746 W."}}, {"@type": "Question", "name": "Comment convertir des kW en ch ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez les watts par 735,5, ou multipliez les kW par 1,36. 100 kW font 135,96 ch ou 134,10 hp."}}, {"@type": "Question", "name": "Quelle puissance pour un moteur 230 V, 10 A ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec cos φ = 0,9 et 85 % de rendement, environ 1 760 W, soit 2,39 ch ou 2,36 hp."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de puissance (chevaux)","item":"https://calcrely.com/fr/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de puissance (chevaux)","url":"https://calcrely.com/fr/horsepower-calculator.html","description":"Calculateur de chevaux gratuit : puissance en kW et ch à partir du couple et du régime, puissance d’un moteur électrique et conversion d’unités.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la puissance à partir du couple ?", "acceptedAnswer": {"@type": "Answer", "text": "kW = couple (N·m) × régime ÷ 9549. 300 N·m à 5 000 tr/min donnent 157,08 kW, soit 213,57 ch."}}, {"@type": "Question", "name": "Combien de watts vaut un cheval ?", "acceptedAnswer": {"@type": "Answer", "text": "Un cheval-vapeur (ch) vaut 735,5 W, un hp mécanique 745,7 W et un hp électrique exactement 746 W."}}, {"@type": "Question", "name": "Comment convertir des kW en ch ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez les watts par 735,5, ou multipliez les kW par 1,36. 100 kW font 135,96 ch ou 134,10 hp."}}, {"@type": "Question", "name": "Quelle puissance pour un moteur 230 V, 10 A ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec cos φ = 0,9 et 85 % de rendement, environ 1 760 W, soit 2,39 ch ou 2,36 hp."}}, {"@type": "Question", "name": "Quel est un bon rapport poids/puissance pour une voiture ?", "acceptedAnswer": {"@type": "Answer", "text": "Une voiture familiale courante a environ 75 à 120 hp par tonne, une sportive compacte 150 à 250 et une supercar plus de 400. Une voiture de 150 hp pesant 1 300 kg a 115,4 hp par tonne, soit 8,67 kg par hp."}}]}</script>
 </body>
 </html>

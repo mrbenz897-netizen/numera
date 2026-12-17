@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><circle cx="7" cy="15" r="3"/><circle cx="14" cy="16" r="2"/><circle cx="17.5" cy="12.5" r="2.5"/><circle cx="11" cy="10" r="2"/></svg></div>
   <h1>Calculateur de gravier</h1>
   <p>Calculez la quantité de gravier, de concassé ou de sable nécessaire pour une allée, un chemin, une fondation de dallage ou une tranchée drainante. Choisissez la forme, saisissez les dimensions et l’épaisseur : vous obtenez le volume, le poids à commander, le nombre de sacs et le coût.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="grv">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Surface : rectangle L × l, triangle L × l ÷ 2, cercle π × L² ÷ 4. Volume = surface × épaisseur × (1 + supplément ÷ 100). Poids = volume × masse volumique apparente (1 t/m³ = 1 g/cm³). Sacs = poids ÷ taille du sac, arrondi au-dessus. Coût = poids × prix. 1 yd³ = 0,764555 m³, 1 short ton = 0,907185 t.</span></p>
 </div>
 
+<!--grc-->
+<div class="calc" id="grc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quelle surface couvre mon gravier ?</h2></div>
+  <p class="desc">Vous avez déjà un chargement de gravier ou une quantité de livraison en tête ? Saisissez le poids, la masse volumique apparente et l’épaisseur pour connaître la surface couverte. Changer d’unités convertit les valeurs saisies.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="grcU">Unités</label><select id="grcU"><option value="m" selected>Métrique (t, cm, m²)</option><option value="us">Impérial (short tons, po, pi²)</option></select></div>
+    <div class="field"><label for="grcQ">Quantité de gravier (t / short tons)</label><input id="grcQ" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="grcR">Masse volumique apparente (t/m³)</label><input id="grcR" type="number" step="any" min="0" value="1.6" inputmode="decimal"></div>
+    <div class="field"><label for="grcD">Épaisseur (cm / po)</label><input id="grcD" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Surface couverte</span><span class="big" id="grcA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Volume</span><b id="grcV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Surface dans l’autre unité</span><b id="grcX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="grcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Volume = poids ÷ masse volumique apparente, et surface = volume ÷ épaisseur. Le gravier en vrac pèse en général 1,4 à 1,7 t/m³ ; demandez la valeur exacte à votre fournisseur. Le compactage amincit la couche : prévoyez de couvrir un peu moins que le résultat. 1 short ton = 0,907185 t, 1 yd³ = 0,764555 m³, 1 m² = 10,7639 pi².</span></p>
+</div>
+<!--/grc-->
+
 <article class="article"><div class="article-body">
   <h2>Gravier pour 10 m² selon l’épaisseur</h2>
   <p>Sans supplément de tassement. Multipliez par votre surface ÷ 10.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Épaisseur</th><th>Volume pour 10 m²</th><th>Poids à 1,6 t/m³</th></tr></thead><tbody><tr><td dir="ltr">5 cm (2,0 in)</td><td dir="ltr">0,50 m³</td><td dir="ltr">0,80 t</td></tr><tr><td dir="ltr">7,5 cm (3,0 in)</td><td dir="ltr">0,75 m³</td><td dir="ltr">1,20 t</td></tr><tr><td dir="ltr">10 cm (3,9 in)</td><td dir="ltr">1,00 m³</td><td dir="ltr">1,60 t</td></tr><tr><td dir="ltr">15 cm (5,9 in)</td><td dir="ltr">1,50 m³</td><td dir="ltr">2,40 t</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Combien pèse un m³ de gravier ?</div><div class="faq-a">Cela dépend du matériau. À 1,6 t/m³, un mètre cube pèse 1,6 t. Demandez la densité à votre fournisseur.</div></div>
   <div class="faq-item"><div class="faq-q">Quel supplément commander ?</div><div class="faq-a">On ajoute souvent 5 à 15 % pour le tassement, les irrégularités et les pertes. Le calculateur ajoute 10 % par défaut.</div></div>
   <div class="faq-item"><div class="faq-q">Fonctionne-t-il pour le sable ou le concassé ?</div><div class="faq-a">Oui. Saisissez la masse volumique apparente du matériau acheté.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle surface couvrent 5 tonnes de gravier ?</div><div class="faq-a">À 1,6 t/m³, 5 tonnes font 3,13 m³. Étalées sur 5 cm, elles couvrent 62,5 m² ; sur 10 cm, deux fois moins, soit 31,3 m².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de gravier","item":"https://calcrely.com/fr/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de gravier","url":"https://calcrely.com/fr/gravel-calculator.html","description":"Calculateur de gravier gratuit : longueur, largeur et épaisseur pour obtenir le volume en m³, le poids en tonnes, le nombre de sacs et le coût.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la quantité de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez longueur × largeur × épaisseur (en mètres) pour les m³, puis par la masse volumique pour les tonnes. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sans supplément."}}, {"@type": "Question", "name": "Combien pèse un m³ de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du matériau. À 1,6 t/m³, un mètre cube pèse 1,6 t. Demandez la densité à votre fournisseur."}}, {"@type": "Question", "name": "Quel supplément commander ?", "acceptedAnswer": {"@type": "Answer", "text": "On ajoute souvent 5 à 15 % pour le tassement, les irrégularités et les pertes. Le calculateur ajoute 10 % par défaut."}}, {"@type": "Question", "name": "Fonctionne-t-il pour le sable ou le concassé ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Saisissez la masse volumique apparente du matériau acheté."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de gravier","item":"https://calcrely.com/fr/gravel-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de gravier","url":"https://calcrely.com/fr/gravel-calculator.html","description":"Calculateur de gravier gratuit : longueur, largeur et épaisseur pour obtenir le volume en m³, le poids en tonnes, le nombre de sacs et le coût.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la quantité de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez longueur × largeur × épaisseur (en mètres) pour les m³, puis par la masse volumique pour les tonnes. 5 m × 3 m × 0,05 m = 0,75 m³, × 1,6 = 1,2 t sans supplément."}}, {"@type": "Question", "name": "Combien pèse un m³ de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du matériau. À 1,6 t/m³, un mètre cube pèse 1,6 t. Demandez la densité à votre fournisseur."}}, {"@type": "Question", "name": "Quel supplément commander ?", "acceptedAnswer": {"@type": "Answer", "text": "On ajoute souvent 5 à 15 % pour le tassement, les irrégularités et les pertes. Le calculateur ajoute 10 % par défaut."}}, {"@type": "Question", "name": "Fonctionne-t-il pour le sable ou le concassé ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Saisissez la masse volumique apparente du matériau acheté."}}, {"@type": "Question", "name": "Quelle surface couvrent 5 tonnes de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "À 1,6 t/m³, 5 tonnes font 3,13 m³. Étalées sur 5 cm, elles couvrent 62,5 m² ; sur 10 cm, deux fois moins, soit 31,3 m²."}}]}</script>
 </body>
 </html>

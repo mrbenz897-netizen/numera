@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
   <h1>Calculadora de sueño: hora de dormir y de despertar</h1>
   <p>Indica a qué hora debes levantarte y la calculadora te dice cuándo dormirte para despertar al final de un ciclo de sueño, o indica tu hora de acostarte para ver las mejores horas para la alarma.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Estas herramientas ofrecen estimaciones generales para adultos sanos y no son consejo médico, diagnóstico ni tratamiento. Consulta tu situación personal con un médico o profesional sanitario cualificado.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -118,6 +118,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada opción = tu hora ± los minutos que tardas en dormirte ± un número entero de ciclos de 90 minutos. Cinco ciclos son 7,5 horas de sueño y seis ciclos 9 horas, en línea con la recomendación de 7 horas o más para adultos.</span></p>
 </div>
+
+<!--slb-->
+<div class="calc" id="slb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Deuda de sueño de la semana</h2></div>
+  <p class="desc">Introduce cuánto dormiste de verdad cada noche, separado por espacios, en decimales (6,5) o en horas:minutos (6:30), y tu objetivo por noche para ver cuánto sueño te falta.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slbT">Objetivo por noche (horas)</label><input id="slbT" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="slbL">Horas dormidas cada noche</label><input id="slbL" type="text" value="6.5 7 6 5.5 7 8 9" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Deuda de sueño (h:mm)</span><span class="big" id="slbD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Media por noche (h:mm)</span><b id="slbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Sueño total (h:mm)</span><b id="slbS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Noches por debajo del objetivo</span><b id="slbN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Deuda de sueño = objetivo × número de noches − sueño total, así que una noche larga compensa una corta. Cuenta el tiempo realmente dormido, no el tiempo en la cama. En general se recomienda a los adultos dormir 7 horas o más por noche; una pulsera o un diario de sueño da cifras más fiables que la memoria.</span></p>
+  <div hidden><span data-tr="slbNone">Sin deuda de sueño: has cumplido tu objetivo</span></div>
+</div>
+<!--/slb-->
 
 <article class="article"><div class="article-body">
   <h2>¿Por qué ciclos de 90 minutos?</h2>
@@ -141,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto dura un ciclo de sueño?</div><div class="faq-a">Unos 90 minutos de media; el primer sueño REM suele empezar unos 90 minutos después de dormirse. Varía entre personas.</div></div>
   <div class="faq-item"><div class="faq-q">¿Son suficientes 6 horas de sueño?</div><div class="faq-a">Para la mayoría de adultos no: los CDC aconsejan 7 horas o más. Las 6 horas (4 ciclos) solo se muestran para noches cortas.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué sumar el tiempo para dormirse?</div><div class="faq-a">Los ciclos empiezan cuando de verdad te duermes. La mayoría tarda 10–20 minutos; ajusta el campo a tu caso.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo calculo mi deuda de sueño?</div><div class="faq-a">Multiplica tu objetivo por el número de noches y resta el sueño que realmente tuviste. Con un objetivo de 8 horas y 6,5, 7, 6, 5,5, 7, 8 y 9 horas en una semana, dormiste 49 horas en vez de 56: una deuda de 7 horas, con una media de 7 horas por noche.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -182,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sueño: hora de dormir y de despertar","item":"https://calcrely.com/es/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de sueño: hora de dormir y de despertar","url":"https://calcrely.com/es/sleep-calculator.html","description":"Calculadora de sueño gratis: encuentra la mejor hora para acostarte según tu hora de despertar, o la mejor hora para despertar si te acuestas ahora.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿A qué hora acostarme para despertar a las 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Con 15 minutos para dormirte: a las 21:45 para 6 ciclos (9 h) o a las 23:15 para 5 ciclos (7,5 h)."}}, {"@type": "Question", "name": "¿Cuánto dura un ciclo de sueño?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 90 minutos de media; el primer sueño REM suele empezar unos 90 minutos después de dormirse. Varía entre personas."}}, {"@type": "Question", "name": "¿Son suficientes 6 horas de sueño?", "acceptedAnswer": {"@type": "Answer", "text": "Para la mayoría de adultos no: los CDC aconsejan 7 horas o más. Las 6 horas (4 ciclos) solo se muestran para noches cortas."}}, {"@type": "Question", "name": "¿Por qué sumar el tiempo para dormirse?", "acceptedAnswer": {"@type": "Answer", "text": "Los ciclos empiezan cuando de verdad te duermes. La mayoría tarda 10–20 minutos; ajusta el campo a tu caso."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sueño: hora de dormir y de despertar","item":"https://calcrely.com/es/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de sueño: hora de dormir y de despertar","url":"https://calcrely.com/es/sleep-calculator.html","description":"Calculadora de sueño gratis: encuentra la mejor hora para acostarte según tu hora de despertar, o la mejor hora para despertar si te acuestas ahora.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿A qué hora acostarme para despertar a las 7:00?", "acceptedAnswer": {"@type": "Answer", "text": "Con 15 minutos para dormirte: a las 21:45 para 6 ciclos (9 h) o a las 23:15 para 5 ciclos (7,5 h)."}}, {"@type": "Question", "name": "¿Cuánto dura un ciclo de sueño?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 90 minutos de media; el primer sueño REM suele empezar unos 90 minutos después de dormirse. Varía entre personas."}}, {"@type": "Question", "name": "¿Son suficientes 6 horas de sueño?", "acceptedAnswer": {"@type": "Answer", "text": "Para la mayoría de adultos no: los CDC aconsejan 7 horas o más. Las 6 horas (4 ciclos) solo se muestran para noches cortas."}}, {"@type": "Question", "name": "¿Por qué sumar el tiempo para dormirse?", "acceptedAnswer": {"@type": "Answer", "text": "Los ciclos empiezan cuando de verdad te duermes. La mayoría tarda 10–20 minutos; ajusta el campo a tu caso."}}, {"@type": "Question", "name": "¿Cómo calculo mi deuda de sueño?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica tu objetivo por el número de noches y resta el sueño que realmente tuviste. Con un objetivo de 8 horas y 6,5, 7, 6, 5,5, 7, 8 y 9 horas en una semana, dormiste 49 horas en vez de 56: una deuda de 7 horas, con una media de 7 horas por noche."}}]}</script>
 </body>
 </html>

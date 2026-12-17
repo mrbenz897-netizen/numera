@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>Калькулятор делителей и разложения на простые множители</h1>
   <p>Введите целое число, чтобы увидеть его разложение на простые множители со степенями, все делители и пары множителей, количество и сумму делителей, а также узнать, простое ли оно, совершенное, избыточное или недостаточное.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Малые простые множители отделяются пробным делением; остаток проверяется тестом Миллера–Рабина и раскладывается ро-методом Полларда, поэтому даже 20-значные числа раскладываются за доли секунды. Если n = p^a × q^b × …, то делителей (a+1)(b+1)…, а их сумма (p^(a+1) − 1)/(p − 1) × ….</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>НОД и НОК нескольких чисел</h2></div>
+  <p class="desc">Найдите наибольший общий делитель и наименьшее общее кратное двух и более целых чисел (через пробел), а также их простейшее отношение.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">Целые числа (через пробел)</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Наибольший общий делитель (НОД)</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>Наименьшее общее кратное (НОК)</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Простейшее отношение</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>НОД находится алгоритмом Евклида попарно, НОК — по формуле НОК(a, b) = a × b ÷ НОД(a, b) для всего списка. Через простые множители НОД берёт каждый общий множитель в наименьшей степени, а НОК — каждый множитель в наибольшей. Разделив все числа на НОД, получаем простейшее отношение.</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>Что такое разложение на простые множители?</h2>
   <p>Простое число имеет ровно два делителя: 1 и само себя (2, 3, 5, 7, 11 …). Любое целое число больше 1 единственным образом записывается как произведение простых — это основная теорема арифметики. Пример: 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.</p>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Как проверить, простое ли большое число?</div><div class="faq-a">Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до 20 знаков проверяются мгновенно.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое пары множителей?</div><div class="faq-a">Два целых числа, произведение которых равно данному. У 24 пары 1 × 24, 2 × 12, 3 × 8 и 4 × 6; перечисляя пары, пока числа не встретятся, получаем все делители.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое совершенное число?</div><div class="faq-a">Число, равное сумме своих собственных делителей, например 6 = 1 + 2 + 3 и 28 = 1 + 2 + 4 + 7 + 14. Если сумма больше, число избыточное (12), если меньше — недостаточное (8).</div></div>
+  <div class="faq-item"><div class="faq-q">Как найти НОД и НОК чисел 12, 18 и 30?</div><div class="faq-a">12 = 2² × 3, 18 = 2 × 3² и 30 = 2 × 3 × 5. НОД берёт наименьшие степени общих множителей: 2 × 3 = 6; НОК — наибольшую степень каждого множителя: 2² × 3² × 5 = 180. Деление на 6 даёт отношение 2 : 3 : 5.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор делителей и разложения на простые множители","item":"https://calcrely.com/ru/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор делителей и разложения на простые множители","url":"https://calcrely.com/ru/prime-factorization-calculator.html","description":"Бесплатный калькулятор делителей: разложение на простые множители, все делители, пары множителей, количество и сумма делителей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как разложить 100 на простые множители?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². У него 9 делителей: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Является ли 1 простым числом?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. У простого числа ровно два разных делителя, а у 1 — только один."}}, {"@type": "Question", "name": "2 — единственное чётное простое число?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любое другое чётное число делится на 2 и имеет больше двух делителей."}}, {"@type": "Question", "name": "Как проверить, простое ли большое число?", "acceptedAnswer": {"@type": "Answer", "text": "Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до 20 знаков проверяются мгновенно."}}, {"@type": "Question", "name": "Что такое пары множителей?", "acceptedAnswer": {"@type": "Answer", "text": "Два целых числа, произведение которых равно данному. У 24 пары 1 × 24, 2 × 12, 3 × 8 и 4 × 6; перечисляя пары, пока числа не встретятся, получаем все делители."}}, {"@type": "Question", "name": "Что такое совершенное число?", "acceptedAnswer": {"@type": "Answer", "text": "Число, равное сумме своих собственных делителей, например 6 = 1 + 2 + 3 и 28 = 1 + 2 + 4 + 7 + 14. Если сумма больше, число избыточное (12), если меньше — недостаточное (8)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор делителей и разложения на простые множители","item":"https://calcrely.com/ru/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор делителей и разложения на простые множители","url":"https://calcrely.com/ru/prime-factorization-calculator.html","description":"Бесплатный калькулятор делителей: разложение на простые множители, все делители, пары множителей, количество и сумма делителей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как разложить 100 на простые множители?", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5². У него 9 делителей: 1, 2, 4, 5, 10, 20, 25, 50, 100."}}, {"@type": "Question", "name": "Является ли 1 простым числом?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. У простого числа ровно два разных делителя, а у 1 — только один."}}, {"@type": "Question", "name": "2 — единственное чётное простое число?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Любое другое чётное число делится на 2 и имеет больше двух делителей."}}, {"@type": "Question", "name": "Как проверить, простое ли большое число?", "acceptedAnswer": {"@type": "Answer", "text": "Введите его здесь: если разложение совпадает с самим числом, оно простое. Числа до 20 знаков проверяются мгновенно."}}, {"@type": "Question", "name": "Что такое пары множителей?", "acceptedAnswer": {"@type": "Answer", "text": "Два целых числа, произведение которых равно данному. У 24 пары 1 × 24, 2 × 12, 3 × 8 и 4 × 6; перечисляя пары, пока числа не встретятся, получаем все делители."}}, {"@type": "Question", "name": "Что такое совершенное число?", "acceptedAnswer": {"@type": "Answer", "text": "Число, равное сумме своих собственных делителей, например 6 = 1 + 2 + 3 и 28 = 1 + 2 + 4 + 7 + 14. Если сумма больше, число избыточное (12), если меньше — недостаточное (8)."}}, {"@type": "Question", "name": "Как найти НОД и НОК чисел 12, 18 и 30?", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3, 18 = 2 × 3² и 30 = 2 × 3 × 5. НОД берёт наименьшие степени общих множителей: 2 × 3 = 6; НОК — наибольшую степень каждого множителя: 2² × 3² × 5 = 180. Деление на 6 даёт отношение 2 : 3 : 5."}}]}</script>
 </body>
 </html>

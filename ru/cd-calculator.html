@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/><circle cx="17" cy="15" r="1.5"/></svg></div>
   <h1>Калькулятор срочного депозита (CD)</h1>
   <p>Сколько принесёт ваш срочный вклад? Введите сумму, ставку банка (APY или номинальную), частоту капитализации и срок — и узнаете сумму к погашению, полученные проценты и эквивалентную эффективную ставку.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Если дана APY: сумма = вклад × (1 + APY)^(месяцы ÷ 12), номинальная ставка = n × ((1 + APY)^(1/n) − 1). Если дана номинальная ставка r: APY = (1 + r/n)^n − 1, сумма = вклад × (1 + r/n)^(n × месяцы ÷ 12), n — число капитализаций в год. Проценты = сумма − вклад.</span></p>
 </div>
 
+<!--cdw-->
+<div class="calc" id="cdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Штраф за досрочное снятие вклада</h2></div>
+  <p class="desc">Нужны деньги до окончания срока вклада? Укажите, когда снимете, и штраф в месяцах процентов (он есть в договоре) — увидите, что останется.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdwD">Сумма вклада</label><input id="cdwD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="cdwA">Эффективная ставка (%)</label><input id="cdwA" type="number" step="any" min="0" value="4.25" inputmode="decimal"></div>
+    <div class="field"><label for="cdwM">Снятие через (мес.)</label><input id="cdwM" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="cdwP">Штраф (месяцев процентов)</label><input id="cdwP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Чистый доход или убыток</span><span class="big" id="cdwN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Начислено процентов</span><b id="cdwE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Штраф</span><b id="cdwX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Эффективная доходность в год</span><b id="cdwY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Начисленные проценты = вклад × ((1 + эффективная ставка)^(месяцы ÷ 12) − 1); штраф считается так же для его месяцев. Банки считают по-разному: одни берут простые проценты на сумму вклада, другие ограничивают штраф начисленными процентами. Если штраф больше процентов, разница удерживается из вклада.</span></p>
+</div>
+<!--/cdw-->
+
 <article class="article"><div class="article-body">
   <h2>10 000 на вкладе под 4,25 % APY</h2>
   <p>Сумма к погашению и проценты для типичных сроков при неизменной ставке и без снятий.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Срок (мес.)</th><th>Сумма к погашению</th><th>Проценты</th></tr></thead><tbody><tr><td dir="ltr">3</td><td dir="ltr">10 104,60</td><td dir="ltr">104,60</td></tr><tr><td dir="ltr">6</td><td dir="ltr">10 210,29</td><td dir="ltr">210,29</td></tr><tr><td dir="ltr">12</td><td dir="ltr">10 425,00</td><td dir="ltr">425,00</td></tr><tr><td dir="ltr">18</td><td dir="ltr">10 644,23</td><td dir="ltr">644,23</td></tr><tr><td dir="ltr">24</td><td dir="ltr">10 868,06</td><td dir="ltr">868,06</td></tr><tr><td dir="ltr">36</td><td dir="ltr">11 329,96</td><td dir="ltr">1 329,96</td></tr><tr><td dir="ltr">60</td><td dir="ltr">12 313,47</td><td dir="ltr">2 313,47</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Чем APY отличается от номинальной ставки?</div><div class="faq-a">Номинальная ставка — годовая без капитализации; APY учитывает её эффект. При 4,25 % с ежемесячной капитализацией APY равна 4,334 %.</div></div>
   <div class="faq-item"><div class="faq-q">Облагаются ли проценты налогом?</div><div class="faq-a">Как правило, да — в году начисления, даже если вы их не снимаете. Правила зависят от страны.</div></div>
   <div class="faq-item"><div class="faq-q">Застрахованы ли вклады?</div><div class="faq-a">В США — до 250 000 USD на вкладчика в банке с федеральным страхованием; в других странах действуют свои системы страхования вкладов.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько я потеряю при досрочном закрытии вклада?</div><div class="faq-a">При вкладе 10 000 под 4,25 % годовых, снятии через 6 месяцев и штрафе в 3 месяца процентов вы получите 210,29, заплатите 104,60 и сохраните 105,69 — около 2,13 % годовых вместо 4,25 %. Если снять через 2 месяца, штраф превысит проценты, и вы получите на 34,99 меньше, чем вложили.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор срочного депозита (CD)","item":"https://calcrely.com/ru/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор срочного депозита (CD)","url":"https://calcrely.com/ru/cd-calculator.html","description":"Бесплатный калькулятор срочного вклада / CD: введите сумму, APY или номинальную ставку, капитализацию и срок в месяцах.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько принесут 10 000 за год под 4,25 % APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, итого 10 425 — APY уже включает капитализацию."}}, {"@type": "Question", "name": "Чем APY отличается от номинальной ставки?", "acceptedAnswer": {"@type": "Answer", "text": "Номинальная ставка — годовая без капитализации; APY учитывает её эффект. При 4,25 % с ежемесячной капитализацией APY равна 4,334 %."}}, {"@type": "Question", "name": "Облагаются ли проценты налогом?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, да — в году начисления, даже если вы их не снимаете. Правила зависят от страны."}}, {"@type": "Question", "name": "Застрахованы ли вклады?", "acceptedAnswer": {"@type": "Answer", "text": "В США — до 250 000 USD на вкладчика в банке с федеральным страхованием; в других странах действуют свои системы страхования вкладов."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор срочного депозита (CD)","item":"https://calcrely.com/ru/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор срочного депозита (CD)","url":"https://calcrely.com/ru/cd-calculator.html","description":"Бесплатный калькулятор срочного вклада / CD: введите сумму, APY или номинальную ставку, капитализацию и срок в месяцах.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько принесут 10 000 за год под 4,25 % APY?", "acceptedAnswer": {"@type": "Answer", "text": "425, итого 10 425 — APY уже включает капитализацию."}}, {"@type": "Question", "name": "Чем APY отличается от номинальной ставки?", "acceptedAnswer": {"@type": "Answer", "text": "Номинальная ставка — годовая без капитализации; APY учитывает её эффект. При 4,25 % с ежемесячной капитализацией APY равна 4,334 %."}}, {"@type": "Question", "name": "Облагаются ли проценты налогом?", "acceptedAnswer": {"@type": "Answer", "text": "Как правило, да — в году начисления, даже если вы их не снимаете. Правила зависят от страны."}}, {"@type": "Question", "name": "Застрахованы ли вклады?", "acceptedAnswer": {"@type": "Answer", "text": "В США — до 250 000 USD на вкладчика в банке с федеральным страхованием; в других странах действуют свои системы страхования вкладов."}}, {"@type": "Question", "name": "Сколько я потеряю при досрочном закрытии вклада?", "acceptedAnswer": {"@type": "Answer", "text": "При вкладе 10 000 под 4,25 % годовых, снятии через 6 месяцев и штрафе в 3 месяца процентов вы получите 210,29, заплатите 104,60 и сохраните 105,69 — около 2,13 % годовых вместо 4,25 %. Если снять через 2 месяца, штраф превысит проценты, и вы получите на 34,99 меньше, чем вложили."}}]}</script>
 </body>
 </html>

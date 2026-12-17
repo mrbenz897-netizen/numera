@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/><circle cx="17" cy="15" r="1.5"/></svg></div>
   <h1>حاسبة شهادات الإيداع (CD)</h1>
   <p>كم ستربح شهادة الإيداع؟ أدخل المبلغ والنسبة التي يعلنها البنك (APY أو سعر الفائدة الاسمي) وتكرار التركيب والمدة، لتعرف ما ستحصل عليه عند الاستحقاق والعائد المكتسب ونسبة APY المكافئة.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>إذا أُعطيت APY: القيمة = المبلغ × <span dir="ltr">(1 + APY)^(الأشهر ÷ 12)</span>، والسعر الاسمي = <span dir="ltr">n × ((1 + APY)^(1/n) − 1)</span>. وإذا أُعطي السعر الاسمي r: ‏<span dir="ltr">APY = (1 + r/n)^n − 1</span>، والقيمة = المبلغ × <span dir="ltr">(1 + r/n)^(n × الأشهر ÷ 12)</span>، حيث n عدد مرات التركيب في السنة. العائد = القيمة − المبلغ.</span></p>
 </div>
 
+<!--cdw-->
+<div class="calc" id="cdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>غرامة السحب المبكر من الشهادة</h2></div>
+  <p class="desc">تحتاج المال قبل موعد استحقاق الشهادة أو الوديعة؟ أدخل موعد السحب والغرامة بعدد أشهر الفائدة كما في عقدك لترى ما يتبقى لك.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdwD">مبلغ الإيداع</label><input id="cdwD" type="number" step="any" min="0" value="10000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cdwA">العائد السنوي الفعلي ٪</label><input id="cdwA" type="number" step="any" min="0" value="4.25" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cdwM">السحب بعد عدد أشهر</label><input id="cdwM" type="number" step="any" min="0" value="6" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cdwP">الغرامة بعدد أشهر الفائدة</label><input id="cdwP" type="number" step="any" min="0" value="3" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">صافي الربح أو الخسارة</span><span class="big" id="cdwN" dir="ltr">—</span></div>
+    <div class="rrow"><span>الفائدة المكتسبة حتى الآن</span><b id="cdwE" dir="ltr">—</b></div>
+    <div class="rrow"><span>الغرامة</span><b id="cdwX" dir="ltr">—</b></div>
+    <div class="rrow"><span>العائد الفعلي في السنة</span><b id="cdwY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الفائدة حتى الآن = الإيداع × <span dir="ltr" style="white-space:nowrap">((1 + APY)^(m ÷ 12) − 1)</span>، حيث <span dir="ltr">m</span> عدد الأشهر، وتُحسب الغرامة بالطريقة نفسها لعدد أشهر الغرامة. والبنوك تختلف: بعضها يحسب فائدة بسيطة على الأصل، وبعضها لا يتجاوز بالغرامة الفائدة المكتسبة. وإذا زادت الغرامة على الفائدة يُخصم الفرق من أصل الإيداع.</span></p>
+</div>
+<!--/cdw-->
+
 <article class="article"><div class="article-body">
   <h2>10,000 في شهادة بعائد APY ‏4.25 %</h2>
   <p>قيمة الاستحقاق والعائد لمدد شائعة، بافتراض ثبات النسبة وعدم السحب.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>المدة (أشهر)</th><th>القيمة عند الاستحقاق</th><th>العائد</th></tr></thead><tbody><tr><td dir="ltr">3</td><td dir="ltr">10,104.60</td><td dir="ltr">104.60</td></tr><tr><td dir="ltr">6</td><td dir="ltr">10,210.29</td><td dir="ltr">210.29</td></tr><tr><td dir="ltr">12</td><td dir="ltr">10,425.00</td><td dir="ltr">425.00</td></tr><tr><td dir="ltr">18</td><td dir="ltr">10,644.23</td><td dir="ltr">644.23</td></tr><tr><td dir="ltr">24</td><td dir="ltr">10,868.06</td><td dir="ltr">868.06</td></tr><tr><td dir="ltr">36</td><td dir="ltr">11,329.96</td><td dir="ltr">1,329.96</td></tr><tr><td dir="ltr">60</td><td dir="ltr">12,313.47</td><td dir="ltr">2,313.47</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">ما الفرق بين APY وسعر الفائدة؟</div><div class="faq-a">سعر الفائدة هو النسبة السنوية الاسمية، وAPY يضيف أثر التركيب. عند 4.25 % يُركّب شهريًا يكون APY ‏4.334 %.</div></div>
   <div class="faq-item"><div class="faq-q">هل عائد الشهادة خاضع للضريبة؟</div><div class="faq-a">في الولايات المتحدة نعم عادةً، كدخل عادي في السنة التي يُقيد فيها حتى لو لم تسحبه. وتختلف القواعد في كل بلد.</div></div>
   <div class="faq-item"><div class="faq-q">هل الشهادات مؤمّنة؟</div><div class="faq-a">في البنوك الأمريكية المؤمّنة فيدراليًا، تُغطى حتى 250,000 لكل مودع في البنك الواحد لكل حساباتك فيه.</div></div>
+  <div class="faq-item"><div class="faq-q">كم أخسر إذا كسرت الشهادة قبل موعدها؟</div><div class="faq-a">مع إيداع 10000 بعائد <span dir="ltr">4.25%</span> وسحب بعد 6 أشهر وغرامة فائدة 3 أشهر، تكسب 210.29 وتدفع 104.60 ويتبقى لك 105.69، أي نحو <span dir="ltr">2.13%</span> سنويًا بدلًا من <span dir="ltr">4.25%</span>. أما لو سحبت بعد شهرين فقط فالغرامة أكبر من الفائدة، فتسترد أقل مما أودعت بمقدار 34.99.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -191,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة شهادات الإيداع (CD)","item":"https://calcrely.com/ar/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة شهادات الإيداع (CD)","url":"https://calcrely.com/ar/cd-calculator.html","description":"حاسبة شهادات الإيداع مجانًا: أدخل المبلغ ونسبة العائد السنوي APY أو سعر الفائدة وتكرار التركيب والمدة بالأشهر لتعرف قيمة الاستحقاق والعائد.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تربح 10,000 في شهادة سنة بعائد 4.25 % APY؟", "acceptedAnswer": {"@type": "Answer", "text": "425، فتصبح القيمة عند الاستحقاق 10,425 — لأن APY يشمل التركيب."}}, {"@type": "Question", "name": "ما الفرق بين APY وسعر الفائدة؟", "acceptedAnswer": {"@type": "Answer", "text": "سعر الفائدة هو النسبة السنوية الاسمية، وAPY يضيف أثر التركيب. عند 4.25 % يُركّب شهريًا يكون APY ‏4.334 %."}}, {"@type": "Question", "name": "هل عائد الشهادة خاضع للضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "في الولايات المتحدة نعم عادةً، كدخل عادي في السنة التي يُقيد فيها حتى لو لم تسحبه. وتختلف القواعد في كل بلد."}}, {"@type": "Question", "name": "هل الشهادات مؤمّنة؟", "acceptedAnswer": {"@type": "Answer", "text": "في البنوك الأمريكية المؤمّنة فيدراليًا، تُغطى حتى 250,000 لكل مودع في البنك الواحد لكل حساباتك فيه."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة شهادات الإيداع (CD)","item":"https://calcrely.com/ar/cd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة شهادات الإيداع (CD)","url":"https://calcrely.com/ar/cd-calculator.html","description":"حاسبة شهادات الإيداع مجانًا: أدخل المبلغ ونسبة العائد السنوي APY أو سعر الفائدة وتكرار التركيب والمدة بالأشهر لتعرف قيمة الاستحقاق والعائد.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تربح 10,000 في شهادة سنة بعائد 4.25 % APY؟", "acceptedAnswer": {"@type": "Answer", "text": "425، فتصبح القيمة عند الاستحقاق 10,425 — لأن APY يشمل التركيب."}}, {"@type": "Question", "name": "ما الفرق بين APY وسعر الفائدة؟", "acceptedAnswer": {"@type": "Answer", "text": "سعر الفائدة هو النسبة السنوية الاسمية، وAPY يضيف أثر التركيب. عند 4.25 % يُركّب شهريًا يكون APY ‏4.334 %."}}, {"@type": "Question", "name": "هل عائد الشهادة خاضع للضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "في الولايات المتحدة نعم عادةً، كدخل عادي في السنة التي يُقيد فيها حتى لو لم تسحبه. وتختلف القواعد في كل بلد."}}, {"@type": "Question", "name": "هل الشهادات مؤمّنة؟", "acceptedAnswer": {"@type": "Answer", "text": "في البنوك الأمريكية المؤمّنة فيدراليًا، تُغطى حتى 250,000 لكل مودع في البنك الواحد لكل حساباتك فيه."}}, {"@type": "Question", "name": "كم أخسر إذا كسرت الشهادة قبل موعدها؟", "acceptedAnswer": {"@type": "Answer", "text": "مع إيداع 10000 بعائد 4.25% وسحب بعد 6 أشهر وغرامة فائدة 3 أشهر، تكسب 210.29 وتدفع 104.60 ويتبقى لك 105.69، أي نحو 2.13% سنويًا بدلًا من 4.25%. أما لو سحبت بعد شهرين فقط فالغرامة أكبر من الفائدة، فتسترد أقل مما أودعت بمقدار 34.99."}}]}</script>
 </body>
 </html>

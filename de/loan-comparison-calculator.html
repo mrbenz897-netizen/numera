@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Kreditvergleich-Rechner</h1>
   <p>Geben Sie den gewünschten Kreditbetrag sowie Zins, Laufzeit und einmalige Gebühren zweier Angebote ein. Der Rechner zeigt Monatsrate, Zinsen, Gesamtkosten und den effektiven Zins inklusive Gebühren und sagt Ihnen, welcher Kredit insgesamt günstiger ist.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Zuletzt aktualisiert: 14. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Rate = K × r ÷ (1 − (1 + r)^−n), mit r = Jahreszins ÷ 12 und n = Monate. Zinsen gesamt = Rate × n − K; Gesamtkosten = Zinsen + Gebühren. Der effektive Zins ist der Monatszins, bei dem die Raten genau dem tatsächlich ausgezahlten Betrag (K − Gebühren) entsprechen, mal 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Gebühr sofort zahlen oder mitfinanzieren?</h2></div>
+  <p class="desc">Viele Banken schlagen die Bearbeitungs- oder Abschlussgebühr auf Wunsch auf den Kredit auf. Sehen Sie, was das im Vergleich zur Barzahlung am ersten Tag kostet.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Benötigter Betrag</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Zinssatz (% pro Jahr)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Laufzeit (Jahre)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Gebühr</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mehrzinsen bei Mitfinanzierung</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Monatsrate, Gebühr sofort bezahlt</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monatsrate, Gebühr mitfinanziert</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Summe aller Raten mit Mitfinanzierung</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Bei Mitfinanzierung leihen Sie Betrag + Gebühr, die Rate wird also auf den höheren Saldo berechnet: Rate = B × r ÷ (1 − (1 + r)^−n), mit r = Zinssatz ÷ 12 und n = Monate. Die Mehrkosten sind der Ratenunterschied über die ganze Laufzeit abzüglich der Gebühr selbst – also die Zinsen auf die Gebühr.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiel</h2>
   <p>20.000 für 5 Jahre. Kredit A: 6,5 % ohne Gebühr, Rate 391,32, Zinsen 3.479,38. Kredit B: 5,9 %, aber 750 Gebühr, Rate 385,73, Zinsen 3.143,60, Gesamtkosten 3.893,60. Der niedrigere Zins verliert: Kredit A ist 414,22 günstiger, der effektive Zins von B mit Gebühr liegt bei 7,50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Kredit</th><th>Rate</th><th>Zinsen</th><th>Gebühren</th><th>Gesamtkosten</th><th>Effektivzins</th></tr></thead><tbody><tr><td>A: 6,5 %, 5 Jahre, ohne Gebühr</td><td dir="ltr">391,32</td><td dir="ltr">3.479,38</td><td dir="ltr">0,00</td><td dir="ltr">3.479,38</td><td dir="ltr">6,50 %</td></tr><tr><td>B: 5,9 %, 5 Jahre, 750 Gebühr</td><td dir="ltr">385,73</td><td dir="ltr">3.143,60</td><td dir="ltr">750,00</td><td dir="ltr">3.893,60</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Ist der niedrigste Zins immer der günstigste Kredit?</div><div class="faq-a">Nein. Im Beispiel kostet der Kredit mit 5,9 % und 750 Gebühr über 5 Jahre 414,22 mehr als der mit 6,5 % ohne Gebühr.</div></div>
   <div class="faq-item"><div class="faq-q">Warum kostet eine längere Laufzeit mehr?</div><div class="faq-a">Sie zahlen mehr Monate lang Zinsen. Die Rate sinkt, die Zinsen insgesamt steigen.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der effektive Zins mit Gebühren?</div><div class="faq-a">Der Zins, bei dem Ihre Raten genau dem Geld entsprechen, das Sie nach Gebühren erhalten. So lassen sich Kredite mit unterschiedlichen Gebühren mit einer Zahl vergleichen.</div></div>
+  <div class="faq-item"><div class="faq-q">Gebühr lieber sofort zahlen oder mitfinanzieren?</div><div class="faq-a">Sofort zahlen ist günstiger, wenn das Geld vorhanden ist und nicht anders gebraucht wird. Bei 20.000 zu 7 % über 5 Jahre erhöht eine mitfinanzierte Gebühr von 500 die Rate von 396,02 auf 405,92 im Monat und kostet 94,04 Mehrzinsen. Sinnvoll kann es trotzdem sein, wenn das Geld sonst aus dem Notgroschen käme.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kreditvergleich-Rechner","item":"https://calcrely.com/de/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Kreditvergleich-Rechner","url":"https://calcrely.com/de/loan-comparison-calculator.html","description":"Zwei Kredite vergleichen: Monatsrate, Zinsen gesamt, Gebühren, Gesamtkosten und effektiver Zins inklusive Gebühren – so sehen Sie, welches Angebot wirklich günstiger ist.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie vergleiche ich zwei Kreditangebote?", "acceptedAnswer": {"@type": "Answer", "text": "Gleichen Betrag ansetzen und Gesamtkosten (Zinsen plus Gebühren) sowie den effektiven Zins mit Gebühren vergleichen. Der Kredit mit den niedrigeren Gesamtkosten ist insgesamt günstiger."}}, {"@type": "Question", "name": "Ist der niedrigste Zins immer der günstigste Kredit?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Im Beispiel kostet der Kredit mit 5,9 % und 750 Gebühr über 5 Jahre 414,22 mehr als der mit 6,5 % ohne Gebühr."}}, {"@type": "Question", "name": "Warum kostet eine längere Laufzeit mehr?", "acceptedAnswer": {"@type": "Answer", "text": "Sie zahlen mehr Monate lang Zinsen. Die Rate sinkt, die Zinsen insgesamt steigen."}}, {"@type": "Question", "name": "Was ist der effektive Zins mit Gebühren?", "acceptedAnswer": {"@type": "Answer", "text": "Der Zins, bei dem Ihre Raten genau dem Geld entsprechen, das Sie nach Gebühren erhalten. So lassen sich Kredite mit unterschiedlichen Gebühren mit einer Zahl vergleichen."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Kreditvergleich-Rechner","item":"https://calcrely.com/de/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Kreditvergleich-Rechner","url":"https://calcrely.com/de/loan-comparison-calculator.html","description":"Zwei Kredite vergleichen: Monatsrate, Zinsen gesamt, Gebühren, Gesamtkosten und effektiver Zins inklusive Gebühren – so sehen Sie, welches Angebot wirklich günstiger ist.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie vergleiche ich zwei Kreditangebote?", "acceptedAnswer": {"@type": "Answer", "text": "Gleichen Betrag ansetzen und Gesamtkosten (Zinsen plus Gebühren) sowie den effektiven Zins mit Gebühren vergleichen. Der Kredit mit den niedrigeren Gesamtkosten ist insgesamt günstiger."}}, {"@type": "Question", "name": "Ist der niedrigste Zins immer der günstigste Kredit?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Im Beispiel kostet der Kredit mit 5,9 % und 750 Gebühr über 5 Jahre 414,22 mehr als der mit 6,5 % ohne Gebühr."}}, {"@type": "Question", "name": "Warum kostet eine längere Laufzeit mehr?", "acceptedAnswer": {"@type": "Answer", "text": "Sie zahlen mehr Monate lang Zinsen. Die Rate sinkt, die Zinsen insgesamt steigen."}}, {"@type": "Question", "name": "Was ist der effektive Zins mit Gebühren?", "acceptedAnswer": {"@type": "Answer", "text": "Der Zins, bei dem Ihre Raten genau dem Geld entsprechen, das Sie nach Gebühren erhalten. So lassen sich Kredite mit unterschiedlichen Gebühren mit einer Zahl vergleichen."}}, {"@type": "Question", "name": "Gebühr lieber sofort zahlen oder mitfinanzieren?", "acceptedAnswer": {"@type": "Answer", "text": "Sofort zahlen ist günstiger, wenn das Geld vorhanden ist und nicht anders gebraucht wird. Bei 20.000 zu 7 % über 5 Jahre erhöht eine mitfinanzierte Gebühr von 500 die Rate von 396,02 auf 405,92 im Monat und kostet 94,04 Mehrzinsen. Sinnvoll kann es trotzdem sein, wenn das Geld sonst aus dem Notgroschen käme."}}]}</script>
 </body>
 </html>

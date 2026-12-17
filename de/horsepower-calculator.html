@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>PS-Rechner (Leistung & Drehmoment)</h1>
   <p>Drei Rechner in einem: Motorleistung aus Drehmoment und Drehzahl, Wellenleistung eines Ein- oder Dreiphasen-Elektromotors aus Spannung und Strom, oder Umrechnung zwischen Kilowatt, PS (metrische Pferdestärke), mechanischer hp und elektrischer hp. Zusätzlich wird das Drehmoment bei der eingegebenen Drehzahl angezeigt.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Leistung (W) = Drehmoment (N·m) × Drehzahl × 2π ÷ 60; 1 lb·ft = 1,355818 N·m. Elektromotor: einphasig P = U × I × cos φ × Wirkungsgrad; dreiphasig P = √3 × U × I × cos φ × Wirkungsgrad. 1 hp = 745,699872 W; 1 PS = 735,49875 W; 1 elektrische hp = 746 W. Drehmoment = P × 60 ÷ (2π × Drehzahl).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Leistungsgewicht</h2></div>
+  <p class="desc">Autos, Motorräder oder E-Bikes fair vergleichen: Leistung im Verhältnis zum Gewicht sagt mehr über die Beschleunigung als die Leistung allein. Geben Sie Leistung und Gewicht ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">Leistung</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="hprPu">Leistungseinheit</label><select id="hprPu"><option value="hp" selected>hp (mechanisch)</option><option value="kW">kW</option><option value="PS">PS</option></select></div>
+    <div class="field"><label for="hprW">Gewicht (mit oder ohne Fahrer, aber für alle gleich)</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal"></div>
+    <div class="field"><label for="hprWu">Gewichtseinheit</label><select id="hprWu"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">hp pro Tonne</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>kW pro Tonne (W/kg)</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>kg pro hp (Leistungsgewicht)</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>lb pro hp</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Leistung wird in Watt umgerechnet (1 hp = 745,7 W, 1 PS = 735,5 W), das Gewicht in Kilogramm (1 lb = 0,4536 kg); kW pro Tonne entspricht W pro kg. Mehr hp pro Tonne bzw. weniger kg pro hp bedeutet stärkere Beschleunigung, wobei auch Übersetzung, Traktion und Aerodynamik zählen.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>Pferdestärke-Einheiten im Vergleich</h2>
   <p>Die drei Einheiten unterscheiden sich um weniger als 1,5 %, doch bei Datenblättern und Umrechnungen zählt der Unterschied.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Einheit</th><th>Watt</th><th>Mechanische hp</th><th>PS</th></tr></thead><tbody><tr><td>Mechanische Horsepower (hp)</td><td dir="ltr">745,700 W</td><td dir="ltr">1,0000</td><td dir="ltr">1,0139</td></tr><tr><td>Pferdestärke (PS)</td><td dir="ltr">735,499 W</td><td dir="ltr">0,9863</td><td dir="ltr">1,0000</td></tr><tr><td>Elektrische Horsepower (hp(E))</td><td dir="ltr">746,000 W</td><td dir="ltr">1,0004</td><td dir="ltr">1,0143</td></tr><tr><td>Kilowatt (kW)</td><td dir="ltr">1.000,000 W</td><td dir="ltr">1,3410</td><td dir="ltr">1,3596</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Wie viel Watt hat ein PS?</div><div class="faq-a">Ein PS sind 735,5 W. Eine mechanische hp sind 745,7 W, eine elektrische hp genau 746 W.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich kW in PS um?</div><div class="faq-a">Watt durch 735,5 teilen oder kW × 1,36. 100 kW sind 135,96 PS bzw. 134,10 hp.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel Leistung hat ein 230-V-Motor mit 10 A?</div><div class="faq-a">Bei cos φ 0,9 und 85 % Wirkungsgrad etwa 1.760 W, also 2,39 PS bzw. 2,36 hp.</div></div>
+  <div class="faq-item"><div class="faq-q">Was ist ein gutes Leistungsgewicht beim Auto?</div><div class="faq-a">Ein typisches Familienauto hat etwa 75–120 hp pro Tonne, sportliche Kompaktwagen 150–250 und Supersportwagen über 400. Ein Auto mit 150 hp und 1.300 kg kommt auf 115,4 hp pro Tonne, also 8,67 kg je hp.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"PS-Rechner (Leistung & Drehmoment)","item":"https://calcrely.com/de/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"PS-Rechner (Leistung & Drehmoment)","url":"https://calcrely.com/de/horsepower-calculator.html","description":"Kostenloser PS-Rechner: Leistung in kW und PS aus Drehmoment und Drehzahl berechnen, die Abgabeleistung eines Elektromotors aus Spannung, Strom.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich die Leistung aus dem Drehmoment?", "acceptedAnswer": {"@type": "Answer", "text": "kW = Drehmoment (N·m) × Drehzahl ÷ 9549. 300 N·m bei 5.000 1/min ergeben 157,08 kW bzw. 213,57 PS."}}, {"@type": "Question", "name": "Wie viel Watt hat ein PS?", "acceptedAnswer": {"@type": "Answer", "text": "Ein PS sind 735,5 W. Eine mechanische hp sind 745,7 W, eine elektrische hp genau 746 W."}}, {"@type": "Question", "name": "Wie rechne ich kW in PS um?", "acceptedAnswer": {"@type": "Answer", "text": "Watt durch 735,5 teilen oder kW × 1,36. 100 kW sind 135,96 PS bzw. 134,10 hp."}}, {"@type": "Question", "name": "Wie viel Leistung hat ein 230-V-Motor mit 10 A?", "acceptedAnswer": {"@type": "Answer", "text": "Bei cos φ 0,9 und 85 % Wirkungsgrad etwa 1.760 W, also 2,39 PS bzw. 2,36 hp."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"PS-Rechner (Leistung & Drehmoment)","item":"https://calcrely.com/de/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"PS-Rechner (Leistung & Drehmoment)","url":"https://calcrely.com/de/horsepower-calculator.html","description":"Kostenloser PS-Rechner: Leistung in kW und PS aus Drehmoment und Drehzahl berechnen, die Abgabeleistung eines Elektromotors aus Spannung, Strom.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich die Leistung aus dem Drehmoment?", "acceptedAnswer": {"@type": "Answer", "text": "kW = Drehmoment (N·m) × Drehzahl ÷ 9549. 300 N·m bei 5.000 1/min ergeben 157,08 kW bzw. 213,57 PS."}}, {"@type": "Question", "name": "Wie viel Watt hat ein PS?", "acceptedAnswer": {"@type": "Answer", "text": "Ein PS sind 735,5 W. Eine mechanische hp sind 745,7 W, eine elektrische hp genau 746 W."}}, {"@type": "Question", "name": "Wie rechne ich kW in PS um?", "acceptedAnswer": {"@type": "Answer", "text": "Watt durch 735,5 teilen oder kW × 1,36. 100 kW sind 135,96 PS bzw. 134,10 hp."}}, {"@type": "Question", "name": "Wie viel Leistung hat ein 230-V-Motor mit 10 A?", "acceptedAnswer": {"@type": "Answer", "text": "Bei cos φ 0,9 und 85 % Wirkungsgrad etwa 1.760 W, also 2,39 PS bzw. 2,36 hp."}}, {"@type": "Question", "name": "Was ist ein gutes Leistungsgewicht beim Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Ein typisches Familienauto hat etwa 75–120 hp pro Tonne, sportliche Kompaktwagen 150–250 und Supersportwagen über 400. Ein Auto mit 150 hp und 1.300 kg kommt auf 115,4 hp pro Tonne, also 8,67 kg je hp."}}]}</script>
 </body>
 </html>

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M11 7l-4 8M13 7l4 8"/></svg></div>
   <h1>حاسبة العوامل والتحليل إلى عوامل أولية</h1>
   <p>اكتب عددًا صحيحًا لترى تحليله إلى عوامل أولية بصيغة الأسس، وكل عوامله وأزواج عوامله، وعدد قواسمه ومجموعها، وهل هو أولي أو تام أو زائد أو ناقص.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="pf">
@@ -126,6 +126,24 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحذف العوامل الأولية الصغيرة بالقسمة المتتالية، ثم يُختبر الباقي باختبار ميلر–رابين ويُجزّأ بطريقة رو لبولارد، فتُحلَّل حتى الأعداد ذات 20 رقمًا في جزء من الثانية. إذا كان <span dir="ltr">n = p^a × q^b × …</span> فعدد القواسم <span dir="ltr">(a+1)(b+1)…</span> ومجموعها <span dir="ltr">(p^(a+1) − 1)/(p − 1) × …</span>.</span></p>
 </div>
 
+<!--pfx-->
+<div class="calc" id="pfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعدة أعداد</h2></div>
+  <p class="desc">أوجد القاسم المشترك الأكبر والمضاعف المشترك الأصغر لعددين صحيحين أو أكثر مفصولة بمسافات، مع أبسط نسبة بينها.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfxL">أعداد صحيحة مفصولة بمسافات</label><input id="pfxL" type="text" value="12 18 30" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">القاسم المشترك الأكبر</span><span class="big" id="pfxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>المضاعف المشترك الأصغر</span><b id="pfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>أبسط نسبة</span><b id="pfxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُحسب القاسم المشترك الأكبر بخوارزمية إقليدس لكل عددين معًا، والمضاعف المشترك الأصغر بالقاعدة: المضاعف = حاصل ضرب العددين ÷ قاسمهما المشترك الأكبر، وتُكرر على القائمة كلها. وبالعوامل الأولية يأخذ القاسم كل عامل مشترك بأصغر أس، ويأخذ المضاعف كل عامل بأكبر أس. وقسمة كل عدد على القاسم المشترك الأكبر تعطي أبسط نسبة.</span></p>
+</div>
+<!--/pfx-->
+
 <article class="article"><div class="article-body">
   <h2>ما هو التحليل إلى العوامل الأولية؟</h2>
   <p>العدد الأولي له قاسمان فقط: 1 والعدد نفسه (2 و3 و5 و7 و11…). وكل عدد صحيح أكبر من 1 يمكن كتابته كحاصل ضرب أعداد أولية بطريقة واحدة فقط، وهذه هي المبرهنة الأساسية في الحساب. مثال: 360 = 2 × 2 × 2 × 3 × 3 × 5 = 2³ × 3² × 5.</p>
@@ -150,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">كيف أعرف إن كان عدد كبير أوليًا؟</div><div class="faq-a">اكتبه هنا: إذا كان التحليل هو العدد نفسه فهو أولي. تُفحص الأعداد حتى 20 رقمًا فورًا.</div></div>
   <div class="faq-item"><div class="faq-q">ما أزواج العوامل؟</div><div class="faq-a">عددان صحيحان حاصل ضربهما يساوي العدد. أزواج عوامل 24 هي 1 × 24 و2 × 12 و3 × 8 و4 × 6، وكتابة الأزواج حتى يلتقي العددان تعطي كل العوامل.</div></div>
   <div class="faq-item"><div class="faq-q">ما العدد التام؟</div><div class="faq-a">عدد يساوي مجموع قواسمه عدا نفسه، مثل 6 = 1 + 2 + 3 و28 = 1 + 2 + 4 + 7 + 14. فإن كان المجموع أكبر فالعدد زائد (12)، وإن كان أصغر فهو ناقص (8).</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أجد القاسم المشترك الأكبر والمضاعف المشترك الأصغر للأعداد 12 و18 و30؟</div><div class="faq-a"><span dir="ltr">12 = 2² × 3</span> و<span dir="ltr">18 = 2 × 3²</span> و<span dir="ltr">30 = 2 × 3 × 5</span>. القاسم المشترك الأكبر يأخذ أصغر أس للعوامل المشتركة: <span dir="ltr">2 × 3 = 6</span>، والمضاعف المشترك الأصغر يأخذ أكبر أس لكل عامل: <span dir="ltr">2² × 3² × 5 = 180</span>. والقسمة على 6 تعطي النسبة <span dir="ltr">2 : 3 : 5</span>.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -191,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العوامل والتحليل إلى عوامل أولية","item":"https://calcrely.com/ar/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة العوامل والتحليل إلى عوامل أولية","url":"https://calcrely.com/ar/prime-factorization-calculator.html","description":"حاسبة عوامل مجانية: التحليل إلى عوامل أولية، وكل العوامل، وأزواج العوامل، وعدد القواسم ومجموعها، ومعرفة هل العدد أولي، لأعداد حتى 20 رقمًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما تحليل العدد 100 إلى عوامل أولية؟", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5²، وله 9 قواسم: 1 و2 و4 و5 و10 و20 و25 و50 و100."}}, {"@type": "Question", "name": "هل الواحد عدد أولي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. العدد الأولي له قاسمان مختلفان بالضبط، والواحد له قاسم واحد فقط."}}, {"@type": "Question", "name": "هل 2 هو العدد الأولي الزوجي الوحيد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، لأن أي عدد زوجي آخر يقبل القسمة على 2 فيكون له أكثر من قاسمين."}}, {"@type": "Question", "name": "كيف أعرف إن كان عدد كبير أوليًا؟", "acceptedAnswer": {"@type": "Answer", "text": "اكتبه هنا: إذا كان التحليل هو العدد نفسه فهو أولي. تُفحص الأعداد حتى 20 رقمًا فورًا."}}, {"@type": "Question", "name": "ما أزواج العوامل؟", "acceptedAnswer": {"@type": "Answer", "text": "عددان صحيحان حاصل ضربهما يساوي العدد. أزواج عوامل 24 هي 1 × 24 و2 × 12 و3 × 8 و4 × 6، وكتابة الأزواج حتى يلتقي العددان تعطي كل العوامل."}}, {"@type": "Question", "name": "ما العدد التام؟", "acceptedAnswer": {"@type": "Answer", "text": "عدد يساوي مجموع قواسمه عدا نفسه، مثل 6 = 1 + 2 + 3 و28 = 1 + 2 + 4 + 7 + 14. فإن كان المجموع أكبر فالعدد زائد (12)، وإن كان أصغر فهو ناقص (8)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العوامل والتحليل إلى عوامل أولية","item":"https://calcrely.com/ar/prime-factorization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة العوامل والتحليل إلى عوامل أولية","url":"https://calcrely.com/ar/prime-factorization-calculator.html","description":"حاسبة عوامل مجانية: التحليل إلى عوامل أولية، وكل العوامل، وأزواج العوامل، وعدد القواسم ومجموعها، ومعرفة هل العدد أولي، لأعداد حتى 20 رقمًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما تحليل العدد 100 إلى عوامل أولية؟", "acceptedAnswer": {"@type": "Answer", "text": "100 = 2² × 5²، وله 9 قواسم: 1 و2 و4 و5 و10 و20 و25 و50 و100."}}, {"@type": "Question", "name": "هل الواحد عدد أولي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. العدد الأولي له قاسمان مختلفان بالضبط، والواحد له قاسم واحد فقط."}}, {"@type": "Question", "name": "هل 2 هو العدد الأولي الزوجي الوحيد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، لأن أي عدد زوجي آخر يقبل القسمة على 2 فيكون له أكثر من قاسمين."}}, {"@type": "Question", "name": "كيف أعرف إن كان عدد كبير أوليًا؟", "acceptedAnswer": {"@type": "Answer", "text": "اكتبه هنا: إذا كان التحليل هو العدد نفسه فهو أولي. تُفحص الأعداد حتى 20 رقمًا فورًا."}}, {"@type": "Question", "name": "ما أزواج العوامل؟", "acceptedAnswer": {"@type": "Answer", "text": "عددان صحيحان حاصل ضربهما يساوي العدد. أزواج عوامل 24 هي 1 × 24 و2 × 12 و3 × 8 و4 × 6، وكتابة الأزواج حتى يلتقي العددان تعطي كل العوامل."}}, {"@type": "Question", "name": "ما العدد التام؟", "acceptedAnswer": {"@type": "Answer", "text": "عدد يساوي مجموع قواسمه عدا نفسه، مثل 6 = 1 + 2 + 3 و28 = 1 + 2 + 4 + 7 + 14. فإن كان المجموع أكبر فالعدد زائد (12)، وإن كان أصغر فهو ناقص (8)."}}, {"@type": "Question", "name": "كيف أجد القاسم المشترك الأكبر والمضاعف المشترك الأصغر للأعداد 12 و18 و30؟", "acceptedAnswer": {"@type": "Answer", "text": "12 = 2² × 3 و18 = 2 × 3² و30 = 2 × 3 × 5. القاسم المشترك الأكبر يأخذ أصغر أس للعوامل المشتركة: 2 × 3 = 6، والمضاعف المشترك الأصغر يأخذ أكبر أس لكل عامل: 2² × 3² × 5 = 180. والقسمة على 6 تعطي النسبة 2 : 3 : 5."}}]}</script>
 </body>
 </html>

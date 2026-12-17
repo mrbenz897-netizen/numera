@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h6"/><path d="M14 7h6"/><path d="M10 17c4 0 0-10 4-10"/><circle cx="4" cy="17" r="1"/><circle cx="20" cy="7" r="1"/></svg></div>
   <h1>حاسبة التقريب</h1>
   <p>اكتب عددًا واختر منازل عشرية أو أرقامًا معنوية أو أقرب مضاعف، وشاهد النتيجة بخمس قواعد تقريب في وقت واحد. الحساب بالأعداد العشرية الدقيقة، لذلك يُقرَّب 1.005 إلى 1.01 كما ينبغي.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="rnd">
@@ -122,6 +122,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُقرَّب العدد بأعداد عشرية دقيقة (دون أخطاء الفاصلة العائمة الثنائية). النصف لأعلى يرسل الـ5 الأخيرة بعيدًا عن الصفر، والنصف للزوجي يرسلها إلى الجار الزوجي (قاعدة NIST SP 811)، والسقف والأرضية نحو +∞ و−∞، والبتر يحذف الأرقام. وعدد المنازل السالب يقرّب إلى العشرات والمئات وهكذا.</span></p>
 </div>
+
+<!--rmx-->
+<div class="calc" id="rmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تقريب أعداد بحيث يبقى مجموعها صحيحًا</h2></div>
+  <p class="desc">نسب مئوية مقربة مجموعها <span dir="ltr">99%</span> أو <span dir="ltr">101%</span>؟ أدخل الأعداد مفصولة بمسافات وعدد المنازل العشرية لتحصل على قيم مقربة يساوي مجموعها المجموع المقرب.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rmxL">الأعداد مفصولة بمسافات</label><input id="rmxL" type="text" value="33.3333 33.3333 33.3334" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rmxD">عدد المنازل العشرية</label><input id="rmxD" type="number" step="1" value="0" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>مقربة بحيث يصح المجموع</span><b id="rmxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>كل عدد مقرب وحده</span><b id="rmxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>مجموع القيم المقربة كلٌّ وحده</span><b id="rmxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>المجموع الدقيق</span><b id="rmxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُستخدم طريقة أكبر الباقي: تُقرب كل قيمة لأسفل أولًا، ثم توزع الوحدات الناقصة للوصول إلى المجموع المقرب وحدةً وحدة على القيم ذات الأجزاء المحذوفة الأكبر. وهي الطريقة التي تستخدمها تقارير ونتائج انتخابات وجداول استطلاعات كثيرة ليصبح مجموع الحصص <span dir="ltr">100%</span> بالضبط.</span></p>
+</div>
+<!--/rmx-->
 
 <article class="article"><div class="article-body">
   <h2>شرح قواعد التقريب</h2>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">ما تقريب المصرفيين؟</div><div class="faq-a">تقريب النصف بالضبط إلى أقرب رقم زوجي: 2.5 ← 2 و3.5 ← 4، وهي قاعدة التعادل في NIST SP 811 والافتراضية في كثير من لغات البرمجة.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا تقرّب بعض الحاسبات 1.005 إلى 1.00؟</div><div class="faq-a">لأن 1.005 لا يمكن تخزينه بدقة في الفاصلة العائمة الثنائية فيُحفظ 1.00499999…، أما هذه الحاسبة فتستخدم أعدادًا عشرية دقيقة فتعطي 1.01.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أقرّب لأقرب 5 أو 0.05؟</div><div class="faq-a">اختر «أقرب مضاعف لـ n» وأدخل 5 أو 0.05، فمثلًا 23 ← 25 و7.12 ← 7.10.</div></div>
+  <div class="faq-item"><div class="faq-q">لماذا مجموع النسب المقربة <span dir="ltr">99%</span>؟</div><div class="faq-a">لأن كل قيمة تُقرب وحدها فتتراكم الأخطاء الصغيرة. ثلاث حصص متساوية قيمة كل منها <span dir="ltr">33.33%</span> تُقرب إلى <span dir="ltr">33%</span> فيصبح المجموع <span dir="ltr">99%</span>. وطريقة أكبر الباقي تعطي النقطة الزائدة للحصة ذات الجزء المحذوف الأكبر، فتصبح الحصص <span dir="ltr">33%</span> و<span dir="ltr">33%</span> و<span dir="ltr">34%</span>.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -186,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة التقريب","item":"https://calcrely.com/ar/rounding-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة التقريب","url":"https://calcrely.com/ar/rounding-calculator.html","description":"حاسبة تقريب مجانية: قرّب أي عدد إلى منازل عشرية أو أرقام معنوية أو أقرب مضاعف (0.05 أو 5 أو 100…) وقارن التقريب لأعلى عند النصف والتقريب للزوجي والسقف.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أقرّب 2.345 إلى منزلتين عشريتين؟", "acceptedAnswer": {"@type": "Answer", "text": "بالتقريب المعتاد (النصف لأعلى) تصبح 2.35، وبالتقريب للزوجي تصبح 2.34 لأن الرقم 4 قبل التعادل زوجي."}}, {"@type": "Question", "name": "ما تقريب المصرفيين؟", "acceptedAnswer": {"@type": "Answer", "text": "تقريب النصف بالضبط إلى أقرب رقم زوجي: 2.5 ← 2 و3.5 ← 4، وهي قاعدة التعادل في NIST SP 811 والافتراضية في كثير من لغات البرمجة."}}, {"@type": "Question", "name": "لماذا تقرّب بعض الحاسبات 1.005 إلى 1.00؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن 1.005 لا يمكن تخزينه بدقة في الفاصلة العائمة الثنائية فيُحفظ 1.00499999…، أما هذه الحاسبة فتستخدم أعدادًا عشرية دقيقة فتعطي 1.01."}}, {"@type": "Question", "name": "كيف أقرّب لأقرب 5 أو 0.05؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «أقرب مضاعف لـ n» وأدخل 5 أو 0.05، فمثلًا 23 ← 25 و7.12 ← 7.10."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة التقريب","item":"https://calcrely.com/ar/rounding-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة التقريب","url":"https://calcrely.com/ar/rounding-calculator.html","description":"حاسبة تقريب مجانية: قرّب أي عدد إلى منازل عشرية أو أرقام معنوية أو أقرب مضاعف (0.05 أو 5 أو 100…) وقارن التقريب لأعلى عند النصف والتقريب للزوجي والسقف.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أقرّب 2.345 إلى منزلتين عشريتين؟", "acceptedAnswer": {"@type": "Answer", "text": "بالتقريب المعتاد (النصف لأعلى) تصبح 2.35، وبالتقريب للزوجي تصبح 2.34 لأن الرقم 4 قبل التعادل زوجي."}}, {"@type": "Question", "name": "ما تقريب المصرفيين؟", "acceptedAnswer": {"@type": "Answer", "text": "تقريب النصف بالضبط إلى أقرب رقم زوجي: 2.5 ← 2 و3.5 ← 4، وهي قاعدة التعادل في NIST SP 811 والافتراضية في كثير من لغات البرمجة."}}, {"@type": "Question", "name": "لماذا تقرّب بعض الحاسبات 1.005 إلى 1.00؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن 1.005 لا يمكن تخزينه بدقة في الفاصلة العائمة الثنائية فيُحفظ 1.00499999…، أما هذه الحاسبة فتستخدم أعدادًا عشرية دقيقة فتعطي 1.01."}}, {"@type": "Question", "name": "كيف أقرّب لأقرب 5 أو 0.05؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «أقرب مضاعف لـ n» وأدخل 5 أو 0.05، فمثلًا 23 ← 25 و7.12 ← 7.10."}}, {"@type": "Question", "name": "لماذا مجموع النسب المقربة 99%؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن كل قيمة تُقرب وحدها فتتراكم الأخطاء الصغيرة. ثلاث حصص متساوية قيمة كل منها 33.33% تُقرب إلى 33% فيصبح المجموع 99%. وطريقة أكبر الباقي تعطي النقطة الزائدة للحصة ذات الجزء المحذوف الأكبر، فتصبح الحصص 33% و33% و34%."}}]}</script>
 </body>
 </html>

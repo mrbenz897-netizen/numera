@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Comparador de préstamos</h1>
   <p>Introduce el importe que quieres pedir y el tipo, plazo y comisiones de dos ofertas. La calculadora muestra la cuota, los intereses, el coste total y el tipo efectivo con comisiones, y te dice qué préstamo sale más barato en total.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Última actualización: 14 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cuota = C × r ÷ (1 − (1 + r)^−n), con r = tipo anual ÷ 12 y n = meses. Intereses totales = cuota × n − C; coste total = intereses + comisiones. El tipo efectivo es el tipo mensual al que las cuotas valen exactamente lo que recibes de verdad (C − comisiones), por 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>¿Pagar la comisión al contado o financiarla?</h2></div>
+  <p class="desc">Muchos prestamistas permiten sumar la comisión de apertura al préstamo. Mira cuánto cuesta frente a pagarla en efectivo el primer día.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Importe que necesitas</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Tipo de interés (% anual)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Plazo (años)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Comisión</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Interés extra si se financia la comisión</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Cuota mensual, comisión pagada al contado</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cuota mensual, comisión financiada</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total de cuotas con la comisión financiada</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Financiar la comisión significa pedir importe + comisión, así que la cuota se calcula sobre un saldo mayor: cuota = C × r ÷ (1 − (1 + r)^−n), con r = tipo ÷ 12 y n = meses. El coste extra es la diferencia de cuotas durante todo el plazo menos la propia comisión, es decir, los intereses que pagas por ella.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplo</h2>
   <p>Pedir 20.000 a 5 años. Préstamo A: 6,5 % sin comisión, cuota 391,32, intereses 3.479,38. Préstamo B: 5,9 % pero con 750 de comisión, cuota 385,73, intereses 3.143,60, coste total 3.893,60. El tipo más bajo pierde: el préstamo A sale 414,22 más barato y el tipo efectivo de B con la comisión es del 7,50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Préstamo</th><th>Cuota</th><th>Intereses</th><th>Comisiones</th><th>Coste total</th><th>Tipo efectivo</th></tr></thead><tbody><tr><td>A: 6,5 %, 5 años, sin comisión</td><td dir="ltr">391,32</td><td dir="ltr">3.479,38</td><td dir="ltr">0,00</td><td dir="ltr">3.479,38</td><td dir="ltr">6,50 %</td></tr><tr><td>B: 5,9 %, 5 años, comisión 750</td><td dir="ltr">385,73</td><td dir="ltr">3.143,60</td><td dir="ltr">750,00</td><td dir="ltr">3.893,60</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">¿El tipo de interés más bajo es siempre el préstamo más barato?</div><div class="faq-a">No. En el ejemplo, el préstamo al 5,9 % con 750 de comisión cuesta 414,22 más que el del 6,5 % sin comisión a 5 años.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué un plazo más largo cuesta más?</div><div class="faq-a">Pagas intereses durante más meses. La cuota baja, pero los intereses totales suben.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es el tipo efectivo con comisiones?</div><div class="faq-a">El tipo al que tus cuotas igualan el dinero que recibes de verdad tras las comisiones. Permite comparar préstamos con comisiones distintas con una sola cifra.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Es mejor pagar la comisión de apertura al contado o financiarla?</div><div class="faq-a">Pagarla al contado sale más barato si tienes el dinero y no le das mejor uso. Con 20.000 al 7 % a 5 años, financiar una comisión de 500 sube la cuota de 396,02 a 405,92 al mes y cuesta 94,04 de intereses extra. Puede compensar si ese dinero es tu fondo de emergencia.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -193,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Comparador de préstamos","item":"https://calcrely.com/es/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Comparador de préstamos","url":"https://calcrely.com/es/loan-comparison-calculator.html","description":"Compara dos préstamos: cuota mensual, intereses totales, comisiones, coste total y tipo efectivo con comisiones, para saber qué oferta es realmente más barata.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo comparo dos ofertas de préstamo?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el mismo importe en las dos y compara el coste total (intereses más comisiones) y el tipo efectivo con comisiones. El préstamo con menor coste total es el más barato."}}, {"@type": "Question", "name": "¿El tipo de interés más bajo es siempre el préstamo más barato?", "acceptedAnswer": {"@type": "Answer", "text": "No. En el ejemplo, el préstamo al 5,9 % con 750 de comisión cuesta 414,22 más que el del 6,5 % sin comisión a 5 años."}}, {"@type": "Question", "name": "¿Por qué un plazo más largo cuesta más?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas intereses durante más meses. La cuota baja, pero los intereses totales suben."}}, {"@type": "Question", "name": "¿Qué es el tipo efectivo con comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "El tipo al que tus cuotas igualan el dinero que recibes de verdad tras las comisiones. Permite comparar préstamos con comisiones distintas con una sola cifra."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Comparador de préstamos","item":"https://calcrely.com/es/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Comparador de préstamos","url":"https://calcrely.com/es/loan-comparison-calculator.html","description":"Compara dos préstamos: cuota mensual, intereses totales, comisiones, coste total y tipo efectivo con comisiones, para saber qué oferta es realmente más barata.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo comparo dos ofertas de préstamo?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el mismo importe en las dos y compara el coste total (intereses más comisiones) y el tipo efectivo con comisiones. El préstamo con menor coste total es el más barato."}}, {"@type": "Question", "name": "¿El tipo de interés más bajo es siempre el préstamo más barato?", "acceptedAnswer": {"@type": "Answer", "text": "No. En el ejemplo, el préstamo al 5,9 % con 750 de comisión cuesta 414,22 más que el del 6,5 % sin comisión a 5 años."}}, {"@type": "Question", "name": "¿Por qué un plazo más largo cuesta más?", "acceptedAnswer": {"@type": "Answer", "text": "Pagas intereses durante más meses. La cuota baja, pero los intereses totales suben."}}, {"@type": "Question", "name": "¿Qué es el tipo efectivo con comisiones?", "acceptedAnswer": {"@type": "Answer", "text": "El tipo al que tus cuotas igualan el dinero que recibes de verdad tras las comisiones. Permite comparar préstamos con comisiones distintas con una sola cifra."}}, {"@type": "Question", "name": "¿Es mejor pagar la comisión de apertura al contado o financiarla?", "acceptedAnswer": {"@type": "Answer", "text": "Pagarla al contado sale más barato si tienes el dinero y no le das mejor uso. Con 20.000 al 7 % a 5 años, financiar una comisión de 500 sube la cuota de 396,02 a 405,92 al mes y cuesta 94,04 de intereses extra. Puede compensar si ese dinero es tu fondo de emergencia."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/><path d="M4 19h16"/></svg></div>
   <h1>Калькулятор лошадиных сил</h1>
   <p>Три калькулятора в одном: мощность двигателя по крутящему моменту и оборотам, мощность на валу однофазного или трёхфазного электродвигателя по напряжению и току, или перевод между киловаттами, метрическими лошадиными силами (л. с.), механическими hp и электрическими hp. Также показывается крутящий момент при введённых оборотах.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="hpw">
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Мощность (Вт) = момент (Н·м) × об/мин × 2π ÷ 60; 1 lb·ft = 1,355818 Н·м. Электродвигатель: однофазный P = U × I × cos φ × КПД; трёхфазный P = √3 × U × I × cos φ × КПД. 1 hp = 745,699872 Вт; 1 л. с. = 735,49875 Вт; 1 электрическая hp = 746 Вт. Момент = P × 60 ÷ (2π × об/мин).</span></p>
 </div>
 
+<!--hpr-->
+<div class="calc" id="hpr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Удельная мощность</h2></div>
+  <p class="desc">Сравнивайте автомобили, мотоциклы или электровелосипеды честно: мощность, делённая на массу, говорит о разгоне больше, чем одна мощность. Введите мощность и массу.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hprP">Мощность</label><input id="hprP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="hprPu">Единица мощности</label><select id="hprPu"><option value="hp" selected>hp (механическая)</option><option value="kW">кВт</option><option value="PS">л. с. (метрическая)</option></select></div>
+    <div class="field"><label for="hprW">Масса (с водителем или без, но одинаково для всех)</label><input id="hprW" type="number" step="any" min="0" value="1300" inputmode="decimal"></div>
+    <div class="field"><label for="hprWu">Единица массы</label><select id="hprWu"><option value="kg" selected>кг</option><option value="lb">фунты</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">hp на тонну</span><span class="big" id="hprH" dir="ltr">—</span></div>
+    <div class="rrow"><span>кВт на тонну (Вт/кг)</span><b id="hprK" dir="ltr">—</b></div>
+    <div class="rrow"><span>кг на 1 hp</span><b id="hprKg" dir="ltr">—</b></div>
+    <div class="rrow"><span>фунтов на 1 hp</span><b id="hprLb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Мощность переводится в ватты (1 hp = 745,7 Вт, 1 метрическая л. с. = 735,5 Вт), масса — в килограммы (1 фунт = 0,4536 кг); кВт на тонну равны Вт на кг. Чем больше hp на тонну или меньше кг на 1 hp, тем быстрее разгон, хотя важны и передаточные числа, сцепление с дорогой и аэродинамика.</span></p>
+</div>
+<!--/hpr-->
+
 <article class="article"><div class="article-body">
   <h2>Сравнение единиц лошадиной силы</h2>
   <p>Три единицы различаются менее чем на 1,5 %, но в техпаспортах и при пересчётах разница важна.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Единица</th><th>Ватты</th><th>Механические hp</th><th>л. с.</th></tr></thead><tbody><tr><td>Механическая hp</td><td dir="ltr">745,700 W</td><td dir="ltr">1,0000</td><td dir="ltr">1,0139</td></tr><tr><td>Метрическая л. с. (PS)</td><td dir="ltr">735,499 W</td><td dir="ltr">0,9863</td><td dir="ltr">1,0000</td></tr><tr><td>Электрическая hp (hp(E))</td><td dir="ltr">746,000 W</td><td dir="ltr">1,0004</td><td dir="ltr">1,0143</td></tr><tr><td>Киловатты (кВт)</td><td dir="ltr">1 000,000 W</td><td dir="ltr">1,3410</td><td dir="ltr">1,3596</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Сколько ватт в одной лошадиной силе?</div><div class="faq-a">Метрическая л. с. — 735,5 Вт, механическая hp — 745,7 Вт, электрическая hp — ровно 746 Вт.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести кВт в л. с.?</div><div class="faq-a">Разделите ватты на 735,5 или умножьте кВт на 1,36. 100 кВт — это 135,96 л. с. или 134,10 hp.</div></div>
   <div class="faq-item"><div class="faq-q">Какая мощность у двигателя 230 В, 10 А?</div><div class="faq-a">При cos φ 0,9 и КПД 85 % — около 1 760 Вт, то есть 2,39 л. с. или 2,36 hp.</div></div>
+  <div class="faq-item"><div class="faq-q">Какая удельная мощность хороша для автомобиля?</div><div class="faq-a">У обычного семейного автомобиля около 75–120 hp на тонну, у «заряженных» хэтчбеков 150–250, у суперкаров больше 400. Автомобиль мощностью 150 hp и массой 1300 кг имеет 115,4 hp на тонну, то есть 8,67 кг на каждую hp.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор лошадиных сил","item":"https://calcrely.com/ru/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор лошадиных сил","url":"https://calcrely.com/ru/horsepower-calculator.html","description":"Бесплатный калькулятор лошадиных сил: мощность в кВт и л. с. по крутящему моменту и оборотам, оценка мощности электродвигателя по напряжению, току.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать мощность по крутящему моменту?", "acceptedAnswer": {"@type": "Answer", "text": "кВт = момент (Н·м) × об/мин ÷ 9549. 300 Н·м при 5 000 об/мин — это 157,08 кВт, или 213,57 л. с."}}, {"@type": "Question", "name": "Сколько ватт в одной лошадиной силе?", "acceptedAnswer": {"@type": "Answer", "text": "Метрическая л. с. — 735,5 Вт, механическая hp — 745,7 Вт, электрическая hp — ровно 746 Вт."}}, {"@type": "Question", "name": "Как перевести кВт в л. с.?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите ватты на 735,5 или умножьте кВт на 1,36. 100 кВт — это 135,96 л. с. или 134,10 hp."}}, {"@type": "Question", "name": "Какая мощность у двигателя 230 В, 10 А?", "acceptedAnswer": {"@type": "Answer", "text": "При cos φ 0,9 и КПД 85 % — около 1 760 Вт, то есть 2,39 л. с. или 2,36 hp."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор лошадиных сил","item":"https://calcrely.com/ru/horsepower-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор лошадиных сил","url":"https://calcrely.com/ru/horsepower-calculator.html","description":"Бесплатный калькулятор лошадиных сил: мощность в кВт и л. с. по крутящему моменту и оборотам, оценка мощности электродвигателя по напряжению, току.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать мощность по крутящему моменту?", "acceptedAnswer": {"@type": "Answer", "text": "кВт = момент (Н·м) × об/мин ÷ 9549. 300 Н·м при 5 000 об/мин — это 157,08 кВт, или 213,57 л. с."}}, {"@type": "Question", "name": "Сколько ватт в одной лошадиной силе?", "acceptedAnswer": {"@type": "Answer", "text": "Метрическая л. с. — 735,5 Вт, механическая hp — 745,7 Вт, электрическая hp — ровно 746 Вт."}}, {"@type": "Question", "name": "Как перевести кВт в л. с.?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите ватты на 735,5 или умножьте кВт на 1,36. 100 кВт — это 135,96 л. с. или 134,10 hp."}}, {"@type": "Question", "name": "Какая мощность у двигателя 230 В, 10 А?", "acceptedAnswer": {"@type": "Answer", "text": "При cos φ 0,9 и КПД 85 % — около 1 760 Вт, то есть 2,39 л. с. или 2,36 hp."}}, {"@type": "Question", "name": "Какая удельная мощность хороша для автомобиля?", "acceptedAnswer": {"@type": "Answer", "text": "У обычного семейного автомобиля около 75–120 hp на тонну, у «заряженных» хэтчбеков 150–250, у суперкаров больше 400. Автомобиль мощностью 150 hp и массой 1300 кг имеет 115,4 hp на тонну, то есть 8,67 кг на каждую hp."}}]}</script>
 </body>
 </html>

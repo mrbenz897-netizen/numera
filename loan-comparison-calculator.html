@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Loan Comparison Calculator</h1>
   <p>Enter the amount you want to borrow and the rate, term and upfront fees of two offers. The calculator shows the monthly payment, total interest, total cost and the effective rate once fees are included, and tells you which loan is cheaper overall.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Last updated: December 14, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="lcm">
@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Payment = L × r ÷ (1 − (1 + r)^−n), with r = annual rate ÷ 12 and n = months. Total interest = payment × n − L; total cost = interest + fees. The effective rate is the monthly rate at which the payments are worth exactly the amount you actually receive (L − fees), times 12.</span></p>
 </div>
 
+<!--lca-->
+<div class="calc" id="lca">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Pay the Fee Upfront or Add It to the Loan?</h2></div>
+  <p class="desc">Many lenders let you roll the arrangement or origination fee into the loan. See what that costs compared with paying it in cash on day one.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcaL">Amount you need</label><input id="lcaL" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="lcaR">Interest rate (% a year)</label><input id="lcaR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="lcaY">Term (years)</label><input id="lcaY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="lcaF">Fee</label><input id="lcaF" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Extra interest if the fee is added</span><span class="big" id="lcaX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Monthly payment, fee paid upfront</span><b id="lcaP1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monthly payment, fee added to the loan</span><b id="lcaP2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total of all payments with the fee added</span><b id="lcaT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Adding the fee means you borrow amount + fee, so the payment is worked out on the larger balance: payment = B × r ÷ (1 − (1 + r)^−n), with r = rate ÷ 12 and n = months. The extra cost is the difference in payments over the whole term minus the fee itself, which is the interest charged on the fee.</span></p>
+</div>
+<!--/lca-->
+
 <article class="article"><div class="article-body">
   <h2>Example</h2>
   <p>Borrowing 20,000 for 5 years. Loan A: 6.5 % and no fee, payment 391.32, interest 3,479.38. Loan B: 5.9 % but a 750 fee, payment 385.73, interest 3,143.60, total cost 3,893.60. The lower rate loses: loan A is 414.22 cheaper, and B’s effective rate with the fee is 7.50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Loan</th><th>Payment</th><th>Interest</th><th>Fees</th><th>Total cost</th><th>Effective rate</th></tr></thead><tbody><tr><td>A: 6.5 %, 5 years, no fee</td><td dir="ltr">391.32</td><td dir="ltr">3,479.38</td><td dir="ltr">0.00</td><td dir="ltr">3,479.38</td><td dir="ltr">6.50 %</td></tr><tr><td>B: 5.9 %, 5 years, 750 fee</td><td dir="ltr">385.73</td><td dir="ltr">3,143.60</td><td dir="ltr">750.00</td><td dir="ltr">3,893.60</td><td dir="ltr">7.50 %</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Is the lowest interest rate always the cheapest loan?</div><div class="faq-a">No. In the example the 5.9 % loan with a 750 fee costs 414.22 more than the 6.5 % loan with no fee over 5 years.</div></div>
   <div class="faq-item"><div class="faq-q">Why does a longer term cost more?</div><div class="faq-a">You pay interest for more months. The payment is lower, but the total interest is higher.</div></div>
   <div class="faq-item"><div class="faq-q">What is the effective rate with fees?</div><div class="faq-a">The rate that makes your payments equal to the money you actually receive after fees. It lets you compare loans with different fees on one number.</div></div>
+  <div class="faq-item"><div class="faq-q">Is it better to pay a loan fee upfront or add it to the loan?</div><div class="faq-a">Paying upfront is cheaper whenever you have the cash and no better use for it. On 20,000 at 7% for 5 years, adding a 500 fee raises the payment from 396.02 to 405.92 a month and costs 94.04 in extra interest. It can still make sense if that cash would otherwise sit in an emergency fund you would need to rebuild.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,7 +217,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Loan Comparison Calculator","item":"https://calcrely.com/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Loan Comparison Calculator","url":"https://calcrely.com/loan-comparison-calculator.html","description":"Compare two loans side by side: monthly payment, total interest, fees, total cost and effective rate with fees, so you see which offer is really cheaper.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I compare two loan offers?", "acceptedAnswer": {"@type": "Answer", "text": "Use the same amount for both and compare the total cost (interest plus fees) and the effective rate with fees. The loan with the lower total cost is cheaper overall."}}, {"@type": "Question", "name": "Is the lowest interest rate always the cheapest loan?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the example the 5.9 % loan with a 750 fee costs 414.22 more than the 6.5 % loan with no fee over 5 years."}}, {"@type": "Question", "name": "Why does a longer term cost more?", "acceptedAnswer": {"@type": "Answer", "text": "You pay interest for more months. The payment is lower, but the total interest is higher."}}, {"@type": "Question", "name": "What is the effective rate with fees?", "acceptedAnswer": {"@type": "Answer", "text": "The rate that makes your payments equal to the money you actually receive after fees. It lets you compare loans with different fees on one number."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Loan Comparison Calculator","item":"https://calcrely.com/loan-comparison-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Loan Comparison Calculator","url":"https://calcrely.com/loan-comparison-calculator.html","description":"Compare two loans side by side: monthly payment, total interest, fees, total cost and effective rate with fees, so you see which offer is really cheaper.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I compare two loan offers?", "acceptedAnswer": {"@type": "Answer", "text": "Use the same amount for both and compare the total cost (interest plus fees) and the effective rate with fees. The loan with the lower total cost is cheaper overall."}}, {"@type": "Question", "name": "Is the lowest interest rate always the cheapest loan?", "acceptedAnswer": {"@type": "Answer", "text": "No. In the example the 5.9 % loan with a 750 fee costs 414.22 more than the 6.5 % loan with no fee over 5 years."}}, {"@type": "Question", "name": "Why does a longer term cost more?", "acceptedAnswer": {"@type": "Answer", "text": "You pay interest for more months. The payment is lower, but the total interest is higher."}}, {"@type": "Question", "name": "What is the effective rate with fees?", "acceptedAnswer": {"@type": "Answer", "text": "The rate that makes your payments equal to the money you actually receive after fees. It lets you compare loans with different fees on one number."}}, {"@type": "Question", "name": "Is it better to pay a loan fee upfront or add it to the loan?", "acceptedAnswer": {"@type": "Answer", "text": "Paying upfront is cheaper whenever you have the cash and no better use for it. On 20,000 at 7% for 5 years, adding a 500 fee raises the payment from 396.02 to 405.92 a month and costs 94.04 in extra interest. It can still make sense if that cash would otherwise sit in an emergency fund you would need to rebuild."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
   <h1>Calculateur de sommeil : heure de coucher et de réveil</h1>
   <p>Indiquez l’heure à laquelle vous devez vous lever : le calculateur montre quand vous endormir pour vous réveiller à la fin d’un cycle — ou indiquez votre heure de coucher pour voir les meilleures heures de réveil.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Ces outils donnent des estimations générales pour des adultes en bonne santé et ne constituent ni un avis médical, ni un diagnostic, ni un traitement. Parlez de votre situation à un médecin ou à un professionnel de santé qualifié.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -118,6 +118,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque option = votre heure ± le temps d’endormissement ± un nombre entier de cycles de 90 minutes. Cinq cycles donnent 7,5 heures de sommeil et six cycles 9 heures, conformément au conseil de 7 heures ou plus pour les adultes.</span></p>
 </div>
+
+<!--slb-->
+<div class="calc" id="slb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dette de sommeil de la semaine</h2></div>
+  <p class="desc">Saisissez votre durée de sommeil réelle de chaque nuit, séparée par des espaces, en décimal (6,5) ou en heures:minutes (6:30), ainsi que votre objectif par nuit pour voir combien de sommeil il vous manque.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slbT">Objectif par nuit (heures)</label><input id="slbT" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="slbL">Heures dormies chaque nuit</label><input id="slbL" type="text" value="6.5 7 6 5.5 7 8 9" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dette de sommeil (h:mm)</span><span class="big" id="slbD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Moyenne par nuit (h:mm)</span><b id="slbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Sommeil total (h:mm)</span><b id="slbS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nuits sous l’objectif</span><b id="slbN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Dette de sommeil = objectif × nombre de nuits − sommeil total : une longue nuit compense donc une nuit courte. Comptez le temps réellement endormi, pas le temps passé au lit. Il est généralement conseillé aux adultes de dormir 7 heures ou plus par nuit ; un traceur ou un agenda du sommeil donne des chiffres plus fiables que la mémoire.</span></p>
+  <div hidden><span data-tr="slbNone">Pas de dette de sommeil : objectif atteint</span></div>
+</div>
+<!--/slb-->
 
 <article class="article"><div class="article-body">
   <h2>Pourquoi des cycles de 90 minutes ?</h2>
@@ -141,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Combien dure un cycle de sommeil ?</div><div class="faq-a">Environ 90 minutes en moyenne ; le premier sommeil paradoxal survient en général vers 90 minutes. La durée varie selon les personnes.</div></div>
   <div class="faq-item"><div class="faq-q">6 heures de sommeil suffisent-elles ?</div><div class="faq-a">Pour la plupart des adultes, non : les CDC conseillent 7 heures ou plus. 6 heures (4 cycles) ne sont proposées que pour les nuits courtes.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi ajouter le temps d’endormissement ?</div><div class="faq-a">Les cycles commencent quand vous vous endormez vraiment. La plupart des gens mettent 10 à 20 minutes ; adaptez le champ.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer sa dette de sommeil ?</div><div class="faq-a">Multipliez votre objectif par le nombre de nuits et retirez le sommeil réellement obtenu. Avec un objectif de 8 heures et 6,5, 7, 6, 5,5, 7, 8 et 9 heures sur une semaine, vous avez dormi 49 heures au lieu de 56 : une dette de 7 heures, pour une moyenne de 7 heures par nuit.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -182,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de sommeil : heure de coucher et de réveil","item":"https://calcrely.com/fr/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculateur de sommeil : heure de coucher et de réveil","url":"https://calcrely.com/fr/sleep-calculator.html","description":"Calculateur de sommeil gratuit : trouvez l’heure de coucher idéale selon votre réveil, ou la meilleure heure de réveil si vous vous couchez maintenant.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À quelle heure me coucher pour me réveiller à 7 h ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec 15 minutes d’endormissement : à 21 h 45 pour 6 cycles (9 h) ou à 23 h 15 pour 5 cycles (7,5 h)."}}, {"@type": "Question", "name": "Combien dure un cycle de sommeil ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 90 minutes en moyenne ; le premier sommeil paradoxal survient en général vers 90 minutes. La durée varie selon les personnes."}}, {"@type": "Question", "name": "6 heures de sommeil suffisent-elles ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour la plupart des adultes, non : les CDC conseillent 7 heures ou plus. 6 heures (4 cycles) ne sont proposées que pour les nuits courtes."}}, {"@type": "Question", "name": "Pourquoi ajouter le temps d’endormissement ?", "acceptedAnswer": {"@type": "Answer", "text": "Les cycles commencent quand vous vous endormez vraiment. La plupart des gens mettent 10 à 20 minutes ; adaptez le champ."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de sommeil : heure de coucher et de réveil","item":"https://calcrely.com/fr/sleep-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de sommeil : heure de coucher et de réveil","url":"https://calcrely.com/fr/sleep-calculator.html","description":"Calculateur de sommeil gratuit : trouvez l’heure de coucher idéale selon votre réveil, ou la meilleure heure de réveil si vous vous couchez maintenant.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "À quelle heure me coucher pour me réveiller à 7 h ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec 15 minutes d’endormissement : à 21 h 45 pour 6 cycles (9 h) ou à 23 h 15 pour 5 cycles (7,5 h)."}}, {"@type": "Question", "name": "Combien dure un cycle de sommeil ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 90 minutes en moyenne ; le premier sommeil paradoxal survient en général vers 90 minutes. La durée varie selon les personnes."}}, {"@type": "Question", "name": "6 heures de sommeil suffisent-elles ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour la plupart des adultes, non : les CDC conseillent 7 heures ou plus. 6 heures (4 cycles) ne sont proposées que pour les nuits courtes."}}, {"@type": "Question", "name": "Pourquoi ajouter le temps d’endormissement ?", "acceptedAnswer": {"@type": "Answer", "text": "Les cycles commencent quand vous vous endormez vraiment. La plupart des gens mettent 10 à 20 minutes ; adaptez le champ."}}, {"@type": "Question", "name": "Comment calculer sa dette de sommeil ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez votre objectif par le nombre de nuits et retirez le sommeil réellement obtenu. Avec un objectif de 8 heures et 6,5, 7, 6, 5,5, 7, 8 et 9 heures sur une semaine, vous avez dormi 49 heures au lieu de 56 : une dette de 7 heures, pour une moyenne de 7 heures par nuit."}}]}</script>
 </body>
 </html>
