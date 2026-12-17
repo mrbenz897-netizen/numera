@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>Calcular porcentaje de notas</h1>
   <p>Pase sus calificaciones a porcentaje: escriba la nota obtenida y el máximo de cada materia o examen (hasta 8) y vea el total de puntos, el porcentaje global, el de sus mejores notas y la nota más alta y más baja.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Última actualización: 16 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Porcentaje = puntos obtenidos ÷ puntos máximos × 100.</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>Puntos necesarios para un porcentaje objetivo</h2></div>
+  <p class="desc">¿Cuántos puntos te faltan? Introduce tu objetivo, el máximo total de todas las materias y lo que llevas hasta ahora.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">Porcentaje objetivo (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">Máximo total de todas las materias</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">Puntos obtenidos hasta ahora</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">Sobre (máximo hasta ahora)</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Puntos totales necesarios</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Aún necesarios en las materias restantes</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>Porcentaje necesario en el resto</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="No alcanzable: harían falta más puntos de los que quedan."></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">Ya alcanzado con tus puntos actuales.</span></div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Necesarios = % objetivo × máximo total ÷ 100. Faltan = necesarios − obtenidos, sobre (máximo total − máximo hasta ahora). 85 % de 600 = 510; 510 − 330 = 180 de 200 = 90 %.</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo sacar el porcentaje de una nota</h2>
   <p>Divida la nota entre el máximo y multiplique por 100: 7 sobre 10 = 70 %, 18 sobre 25 = 72 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nota</th><th>Sobre</th><th>Porcentaje</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79 %</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75 %</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70 %</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92,5 %</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72 %</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33 %</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">Preguntas frecuentes</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">¿Cómo saco el porcentaje de mis notas?</div><div class="faq-a">Puntos obtenidos ÷ puntos máximos × 100: 395 de 500 = 79 %.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántos puntos necesito para sacar cierto porcentaje?</div><div class="faq-a">Multiplica el porcentaje objetivo por el máximo total y divide entre 100: el 85 % de 600 = 510 puntos. Si ya tienes 330 de 400, te faltan 510 − 330 = 180 de los 200 puntos restantes, es decir, un 90 % en las materias que quedan. La herramienta «Puntos necesarios para un porcentaje objetivo» lo calcula y avisa si el objetivo ya no es alcanzable.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calcular porcentaje de notas","item":"https://calcrely.com/es/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcular porcentaje de notas","url":"https://calcrely.com/es/marks-percentage-calculator.html","description":"Calcular porcentaje de notas: introduzca la nota y el máximo de hasta 8 materias o exámenes y obtenga total, porcentaje y mejores notas.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calcular porcentaje de notas","item":"https://calcrely.com/es/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calcular porcentaje de notas","url":"https://calcrely.com/es/marks-percentage-calculator.html","description":"Calcular porcentaje de notas: introduzca la nota y el máximo de hasta 8 materias o exámenes y obtenga total, porcentaje y mejores notas.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo saco el porcentaje de mis notas?", "acceptedAnswer": {"@type": "Answer", "text": "Puntos obtenidos ÷ puntos máximos × 100: 395 de 500 = 79 %."}}, {"@type": "Question", "name": "¿Cuántos puntos necesito para sacar cierto porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el porcentaje objetivo por el máximo total y divide entre 100: el 85 % de 600 = 510 puntos. Si ya tienes 330 de 400, te faltan 510 − 330 = 180 de los 200 puntos restantes, es decir, un 90 % en las materias que quedan. La herramienta «Puntos necesarios para un porcentaje objetivo» lo calcula y avisa si el objetivo ya no es alcanzable."}}]}</script>
 </body>
 </html>

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
   <h1>حاسبة الوقت: جمع وطرح الساعات والدقائق</h1>
   <p>اجمع أو اطرح مدتين مثل ساعة و45 دقيقة و30 ثانية + ساعتين و30 دقيقة و45 ثانية. وتحتها حوّل الساعات العشرية (مثل 7.75) إلى ساعات ودقائق لكشوف الدوام والرواتب.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="dur">
@@ -147,6 +147,43 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الدقائق = الجزء العشري × 60 مقربة لأقرب دقيقة. 0.75 × 60 = 45، إذن 7.75 ساعة = 7 ساعات و45 دقيقة.</span></p>
 </div>
 
+<!--timeup-->
+<div class="calc" id="tbw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2>حساب الفرق بين وقتين (ساعات العمل)</h2></div>
+  <p class="desc">أدخل وقت البداية ووقت النهاية؛ إذا كانت النهاية أبكر من البداية تُحسب في اليوم التالي (وردية ليلية). ويمكنك خصم الاستراحة غير المدفوعة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="twStart">وقت البداية</label><input id="twStart" type="time" value="09:00"></div>
+    <div class="field"><label for="twEnd">وقت النهاية</label><input id="twEnd" type="time" value="17:30"></div>
+    <div class="field"><label for="twBreak">الاستراحة (بالدقائق)</label><input id="twBreak" dir="ltr" style="text-align:right" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المدة بين الوقتين</span><span class="big" id="twOut">—</span></div>
+    <div class="rrow"><span>بالساعات العشرية</span><b id="twDec">—</b></div>
+    <div class="rrow"><span>إجمالي الدقائق</span><b id="twMin">—</b></div>
+    <p class="desc" id="twNote" aria-live="polite" style="margin:8px 0 0;font-size:.88rem"></p>
+  </div>
+  <div hidden><span data-tr="twNight">تمتد بعد منتصف الليل: وقت النهاية في اليوم التالي.</span><span data-tr="twH">س</span><span data-tr="twM">د</span><span data-tr="tmNext">اليوم التالي</span><span data-tr="tmPrev">اليوم السابق</span><span data-tr="tmLater">بعد {n}</span><span data-tr="tmEarlier">قبل {n}</span></div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الدقائق = النهاية − البداية − الاستراحة، مع إضافة 1440 دقيقة إذا كانت النهاية بعد منتصف الليل، والساعات العشرية = الدقائق ÷ 60. مثال: من 09:00 إلى 17:30 مع استراحة 30 دقيقة = 480 دقيقة = 8 ساعات.</span></p>
+</div>
+
+<div class="calc" id="tmc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M19 3v4h-4"/></svg></div>
+  <h2>إضافة ساعات إلى وقت أو طرحها منه</h2></div>
+  <p class="desc">كم ستكون الساعة؟ أضف أو اطرح ساعات ودقائق من وقت معيّن.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tmTime">الوقت</label><input id="tmTime" type="time" value="09:45"></div>
+    <div class="field"><label for="tmOp">العملية</label><select id="tmOp"><option value="add" selected>إضافة</option><option value="sub">طرح</option></select></div>
+    <div class="field"><label for="tmH">الساعات</label><input id="tmH" dir="ltr" style="text-align:right" type="number" value="7" min="0" step="1"></div>
+    <div class="field"><label for="tmM">الدقائق</label><input id="tmM" dir="ltr" style="text-align:right" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الوقت الناتج</span><span class="big" id="tmOut">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُحوَّل الوقت إلى دقائق منذ منتصف الليل، ثم تُضاف المدة أو تُطرح، ويدور الناتج على 24 ساعة. مثال: 09:45 + 7 ساعات و30 دقيقة = 17:15، و22:00 + 4 ساعات = 02:00 في اليوم التالي.</span></p>
+</div>
+<!--/timeup-->
+
 <article class="article"><div class="article-body">
   <h2>جمع الأوقات يدويًا</h2>
   <p>اجمع الثواني والدقائق والساعات كلًا على حدة ثم رحّل: كل 60 ثانية = دقيقة، وكل 60 دقيقة = ساعة. مثال: 1:45:30 + 2:30:45 ← 75 ثانية = دقيقة و15 ثانية؛ 45 + 30 + 1 = 76 دقيقة = ساعة و16 دقيقة؛ 1 + 2 + 1 = 4 ساعات. النتيجة: <b>4:16:15</b> أو 4.2708 ساعة عشرية.</p>
@@ -169,6 +206,7 @@
   <div class="faq-item"><div class="faq-q">كم دقيقة في 0.75 ساعة؟</div><div class="faq-a">0.75 × 60 = 45 دقيقة.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحوّل الدقائق إلى ساعات عشرية؟</div><div class="faq-a">اقسم على 60: 45 دقيقة = 0.75 ساعة، و20 دقيقة = 0.333 ساعة.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا لو زادت النتيجة عن 24 ساعة؟</div><div class="faq-a">يظهر الإجمالي بالساعات (مثل 27:30:00)، ويظهر أيضًا بالأيام والساعات والدقائق والثواني.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب عدد الساعات بين وقتين، حتى لو كانت الوردية ليلية؟</div><div class="faq-a">اطرح وقت البداية من وقت النهاية، وإذا كانت النهاية أبكر (مثل من 22:30 إلى 06:15) أضف 24 ساعة أولًا فتكون المدة 7 ساعات و45 دقيقة. ثم اخصم الاستراحة غير المدفوعة، ولتحويلها إلى ساعات عشرية اقسم الدقائق على 60: أي 7 ساعات و45 دقيقة = 7.75 ساعة وليست 7.45. أداة «حساب الفرق بين وقتين» تعمل ذلك كله، وأداة «إضافة ساعات إلى وقت» تخبرك كم ستكون الساعة بعد مدة معيّنة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -210,7 +248,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الوقت: جمع وطرح الساعات والدقائق","item":"https://calcrely.com/ar/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة الوقت: جمع وطرح الساعات والدقائق","url":"https://calcrely.com/ar/time-calculator.html","description":"حاسبة وقت مجانية: اجمع أو اطرح المدد بالساعات والدقائق والثواني، واعرف الإجمالي بالساعات العشرية، وحوّل الساعات العشرية إلى ساعات ودقائق لكشوف الدوام.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجمع 1:45 و2:30؟", "acceptedAnswer": {"@type": "Answer", "text": "ساعة و45 دقيقة + ساعتان و30 دقيقة = 4 ساعات و15 دقيقة (4.25 ساعة عشرية)."}}, {"@type": "Question", "name": "كم دقيقة في 0.75 ساعة؟", "acceptedAnswer": {"@type": "Answer", "text": "0.75 × 60 = 45 دقيقة."}}, {"@type": "Question", "name": "كيف أحوّل الدقائق إلى ساعات عشرية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 60: 45 دقيقة = 0.75 ساعة، و20 دقيقة = 0.333 ساعة."}}, {"@type": "Question", "name": "ماذا لو زادت النتيجة عن 24 ساعة؟", "acceptedAnswer": {"@type": "Answer", "text": "يظهر الإجمالي بالساعات (مثل 27:30:00)، ويظهر أيضًا بالأيام والساعات والدقائق والثواني."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الوقت: جمع وطرح الساعات والدقائق","item":"https://calcrely.com/ar/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الوقت: جمع وطرح الساعات والدقائق","url":"https://calcrely.com/ar/time-calculator.html","description":"حاسبة وقت مجانية: اجمع أو اطرح المدد بالساعات والدقائق والثواني، واعرف الإجمالي بالساعات العشرية، وحوّل الساعات العشرية إلى ساعات ودقائق لكشوف الدوام.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجمع 1:45 و2:30؟", "acceptedAnswer": {"@type": "Answer", "text": "ساعة و45 دقيقة + ساعتان و30 دقيقة = 4 ساعات و15 دقيقة (4.25 ساعة عشرية)."}}, {"@type": "Question", "name": "كم دقيقة في 0.75 ساعة؟", "acceptedAnswer": {"@type": "Answer", "text": "0.75 × 60 = 45 دقيقة."}}, {"@type": "Question", "name": "كيف أحوّل الدقائق إلى ساعات عشرية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 60: 45 دقيقة = 0.75 ساعة، و20 دقيقة = 0.333 ساعة."}}, {"@type": "Question", "name": "ماذا لو زادت النتيجة عن 24 ساعة؟", "acceptedAnswer": {"@type": "Answer", "text": "يظهر الإجمالي بالساعات (مثل 27:30:00)، ويظهر أيضًا بالأيام والساعات والدقائق والثواني."}}, {"@type": "Question", "name": "كيف أحسب عدد الساعات بين وقتين، حتى لو كانت الوردية ليلية؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح وقت البداية من وقت النهاية، وإذا كانت النهاية أبكر (مثل من 22:30 إلى 06:15) أضف 24 ساعة أولًا فتكون المدة 7 ساعات و45 دقيقة. ثم اخصم الاستراحة غير المدفوعة، ولتحويلها إلى ساعات عشرية اقسم الدقائق على 60: أي 7 ساعات و45 دقيقة = 7.75 ساعة وليست 7.45. أداة «حساب الفرق بين وقتين» تعمل ذلك كله، وأداة «إضافة ساعات إلى وقت» تخبرك كم ستكون الساعة بعد مدة معيّنة."}}]}</script>
 </body>
 </html>

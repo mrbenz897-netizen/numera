@@ -8,14 +8,43 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
 concurrency:
   group: calcrely-guard
   cancel-in-progress: false
 jobs:
   drip:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 55
     steps:
+      - name: Wait for older runs of the other site workflows (ordered by start time, never blocks for ever)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OTHERS: "guard-publish.yml"
+        run: |
+          python3 - <<'PY'
+          # Why: the workflows below used ONE concurrency group, and GitHub keeps only one *pending* run per group,
+          # so an hourly watch could cancel a waiting publish check (17 Dec 2026). Now each run waits only for OLDER
+          # runs of the other workflows (strict order by created_at -> no deadlock). Any error -> carry on (fail-open).
+          import json, os, time, urllib.request
+          repo, me, tok = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_RUN_ID'], os.environ['GH_TOKEN']
+          def get(u):
+              r = urllib.request.Request('https://api.github.com/repos/' + repo + u, headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'})
+              return json.load(urllib.request.urlopen(r, timeout=30))
+          try:
+              mine = get('/actions/runs/' + me)['created_at']; end = time.time() + 40 * 60
+              cutoff = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 3 * 3600))   # ignore ghost runs stuck 'queued' for days
+              while time.time() < end:
+                  busy = []
+                  for wf in os.environ['OTHERS'].split():
+                      for st in ('in_progress', 'queued', 'waiting', 'pending', 'requested'):
+                          for r in get('/actions/workflows/%s/runs?status=%s&per_page=20' % (wf, st)).get('workflow_runs', []):
+                              if cutoff < r['created_at'] < mine and str(r['id']) != me: busy.append('%s #%s %s' % (wf, r['id'], st))
+                  if not busy: print('turn: go', flush=True); break
+                  print('turn: waiting for', ', '.join(busy), flush=True); time.sleep(30)
+              else: print('turn: waited 40 min, carrying on')
+          except Exception as e: print('turn: check skipped:', e)
+          PY
       - uses: actions/checkout@v4
         with:
           ref: main

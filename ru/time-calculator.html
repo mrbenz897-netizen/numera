@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
   <h1>Калькулятор времени: сложение и вычитание часов и минут</h1>
   <p>Сложите или вычтите два промежутка, например 1 ч 45 мин 30 с + 2 ч 30 мин 45 с. Ниже переведите десятичные часы (например, 7,75) в часы и минуты — для табелей и расчёта зарплаты.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="dur">
@@ -145,6 +145,43 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Минуты = дробная часть × 60 с округлением до минуты. 0,75 × 60 = 45, значит 7,75 ч = 7 ч 45 мин.</span></p>
 </div>
 
+<!--timeup-->
+<div class="calc" id="tbw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2>Время между двумя отметками (отработанные часы)</h2></div>
+  <p class="desc">Время начала и окончания; если окончание раньше начала, оно считается на следующий день (ночная смена). Можно вычесть неоплачиваемый перерыв.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="twStart">Начало</label><input id="twStart" type="time" value="09:00"></div>
+    <div class="field"><label for="twEnd">Окончание</label><input id="twEnd" type="time" value="17:30"></div>
+    <div class="field"><label for="twBreak">Перерыв (минуты)</label><input id="twBreak" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Продолжительность</span><span class="big" id="twOut">—</span></div>
+    <div class="rrow"><span>В десятичных часах</span><b id="twDec">—</b></div>
+    <div class="rrow"><span>Всего минут</span><b id="twMin">—</b></div>
+    <p class="desc" id="twNote" aria-live="polite" style="margin:8px 0 0;font-size:.88rem"></p>
+  </div>
+  <div hidden><span data-tr="twNight">Переход через полночь: окончание приходится на следующий день.</span><span data-tr="twH">ч</span><span data-tr="twM">мин</span><span data-tr="tmNext">следующий день</span><span data-tr="tmPrev">предыдущий день</span><span data-tr="tmLater">+{n} дн.</span><span data-tr="tmEarlier">−{n} дн.</span></div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Минуты = окончание − начало (+ 1440, если окончание после полуночи) − перерыв; десятичные часы = минуты ÷ 60. С 09:00 до 17:30 с перерывом 30 минут = 480 мин = 8 ч = 8,00 часа.</span></p>
+</div>
+
+<div class="calc" id="tmc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M19 3v4h-4"/></svg></div>
+  <h2>Прибавить или отнять часы от времени</h2></div>
+  <p class="desc">Сколько будет времени? Прибавьте или отнимите часы и минуты от заданного времени.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tmTime">Время</label><input id="tmTime" type="time" value="09:45"></div>
+    <div class="field"><label for="tmOp">Действие</label><select id="tmOp"><option value="add" selected>Прибавить</option><option value="sub">Отнять</option></select></div>
+    <div class="field"><label for="tmH">Часы</label><input id="tmH" type="number" value="7" min="0" step="1"></div>
+    <div class="field"><label for="tmM">Минуты</label><input id="tmM" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Итоговое время</span><span class="big" id="tmOut">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Время переводится в минуты от полуночи, длительность прибавляется или вычитается, а результат приводится к 24 часам. 09:45 + 7 ч 30 мин = 17:15; 22:00 + 4 ч = 02:00 следующего дня.</span></p>
+</div>
+<!--/timeup-->
+
 <article class="article"><div class="article-body">
   <h2>Как сложить время вручную</h2>
   <p>Сложите отдельно секунды, минуты и часы, затем переносите: 60 секунд = 1 минута, 60 минут = 1 час. Пример: 1:45:30 + 2:30:45 → 75 с = 1 мин 15 с; 45 + 30 + 1 = 76 мин = 1 ч 16 мин; 1 + 2 + 1 = 4 ч. Итог: <b>4:16:15</b>, или 4,2708 десятичного часа.</p>
@@ -167,6 +204,7 @@
   <div class="faq-item"><div class="faq-q">Сколько минут в 0,75 часа?</div><div class="faq-a">0,75 × 60 = 45 минут.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести минуты в десятичные часы?</div><div class="faq-a">Разделите на 60: 45 минут = 0,75 часа, 20 минут = 0,333 часа.</div></div>
   <div class="faq-item"><div class="faq-q">Что если результат больше 24 часов?</div><div class="faq-a">Итог по-прежнему показывается в часах (например, 27:30:00), а также в днях, часах, минутах и секундах.</div></div>
+  <div class="faq-item"><div class="faq-q">Как посчитать отработанные часы между двумя отметками, включая ночную смену?</div><div class="faq-a">Вычтите время начала из времени окончания; если окончание раньше (например, с 22:30 до 06:15), сначала прибавьте 24 часа — получится 7 ч 45 мин. Затем вычтите неоплачиваемый перерыв, а для табеля переведите в десятичные часы, разделив минуты на 60: 7 ч 45 мин = 7,75 часа, а не 7,45. Инструмент «Время между двумя отметками» делает всё это, а «Прибавить или отнять часы» показывает, сколько будет времени через заданный срок.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -208,7 +246,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор времени: сложение и вычитание часов и минут","item":"https://calcrely.com/ru/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор времени: сложение и вычитание часов и минут","url":"https://calcrely.com/ru/time-calculator.html","description":"Бесплатный калькулятор времени: складывайте и вычитайте промежутки в часах, минутах и секундах, смотрите итог в десятичных часах.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сложить 1:45 и 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 ч 45 мин + 2 ч 30 мин = 4 ч 15 мин (4,25 десятичного часа)."}}, {"@type": "Question", "name": "Сколько минут в 0,75 часа?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 минут."}}, {"@type": "Question", "name": "Как перевести минуты в десятичные часы?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 60: 45 минут = 0,75 часа, 20 минут = 0,333 часа."}}, {"@type": "Question", "name": "Что если результат больше 24 часов?", "acceptedAnswer": {"@type": "Answer", "text": "Итог по-прежнему показывается в часах (например, 27:30:00), а также в днях, часах, минутах и секундах."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор времени: сложение и вычитание часов и минут","item":"https://calcrely.com/ru/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор времени: сложение и вычитание часов и минут","url":"https://calcrely.com/ru/time-calculator.html","description":"Бесплатный калькулятор времени: складывайте и вычитайте промежутки в часах, минутах и секундах, смотрите итог в десятичных часах.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как сложить 1:45 и 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 ч 45 мин + 2 ч 30 мин = 4 ч 15 мин (4,25 десятичного часа)."}}, {"@type": "Question", "name": "Сколько минут в 0,75 часа?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 минут."}}, {"@type": "Question", "name": "Как перевести минуты в десятичные часы?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 60: 45 минут = 0,75 часа, 20 минут = 0,333 часа."}}, {"@type": "Question", "name": "Что если результат больше 24 часов?", "acceptedAnswer": {"@type": "Answer", "text": "Итог по-прежнему показывается в часах (например, 27:30:00), а также в днях, часах, минутах и секундах."}}, {"@type": "Question", "name": "Как посчитать отработанные часы между двумя отметками, включая ночную смену?", "acceptedAnswer": {"@type": "Answer", "text": "Вычтите время начала из времени окончания; если окончание раньше (например, с 22:30 до 06:15), сначала прибавьте 24 часа — получится 7 ч 45 мин. Затем вычтите неоплачиваемый перерыв, а для табеля переведите в десятичные часы, разделив минуты на 60: 7 ч 45 мин = 7,75 часа, а не 7,45. Инструмент «Время между двумя отметками» делает всё это, а «Прибавить или отнять часы» показывает, сколько будет времени через заданный срок."}}]}</script>
 </body>
 </html>

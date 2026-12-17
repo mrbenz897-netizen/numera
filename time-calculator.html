@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
   <h1>Time Calculator: Add and Subtract Hours and Minutes</h1>
   <p>Add or subtract two durations such as 1 h 45 min 30 s + 2 h 30 min 45 s. Below it, convert decimal hours (like 7.75) into hours and minutes for timesheets and payroll.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dur">
@@ -146,6 +146,43 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Minutes = decimal part × 60, rounded to the nearest minute. 0.75 × 60 = 45, so 7.75 h = 7 h 45 min.</span></p>
 </div>
 
+<!--timeup-->
+<div class="calc" id="tbw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2>Time Between Two Times (Hours Worked)</h2></div>
+  <p class="desc">Start and end clock times; an end time earlier than the start counts as the next day (night shift). Subtract an unpaid break if needed.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="twStart">Start time</label><input id="twStart" type="time" value="09:00"></div>
+    <div class="field"><label for="twEnd">End time</label><input id="twEnd" type="time" value="17:30"></div>
+    <div class="field"><label for="twBreak">Unpaid break (minutes)</label><input id="twBreak" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Time between</span><span class="big" id="twOut">—</span></div>
+    <div class="rrow"><span>Decimal hours</span><b id="twDec">—</b></div>
+    <div class="rrow"><span>Total minutes</span><b id="twMin">—</b></div>
+    <p class="desc" id="twNote" aria-live="polite" style="margin:8px 0 0;font-size:.88rem"></p>
+  </div>
+  <div hidden><span data-tr="twNight">Crosses midnight: the end time is on the next day.</span><span data-tr="twH">h</span><span data-tr="twM">min</span><span data-tr="tmNext">next day</span><span data-tr="tmPrev">previous day</span><span data-tr="tmLater">+{n} days</span><span data-tr="tmEarlier">−{n} days</span></div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Minutes between = end − start (+ 1,440 if the end is earlier, i.e. after midnight) − break. Decimal hours = minutes ÷ 60. 09:00 to 17:30 with a 30-minute break = 480 min = 8 h = 8.00 hours.</span></p>
+</div>
+
+<div class="calc" id="tmc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M19 3v4h-4"/></svg></div>
+  <h2>Clock Time Plus or Minus Hours</h2></div>
+  <p class="desc">What time will it be? Add or subtract hours and minutes to a clock time.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tmTime">Clock time</label><input id="tmTime" type="time" value="09:45"></div>
+    <div class="field"><label for="tmOp">Operation</label><select id="tmOp"><option value="add" selected>Add</option><option value="sub">Subtract</option></select></div>
+    <div class="field"><label for="tmH">Hours</label><input id="tmH" type="number" value="7" min="0" step="1"></div>
+    <div class="field"><label for="tmM">Minutes</label><input id="tmM" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resulting time</span><span class="big" id="tmOut">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The clock time is turned into minutes after midnight, the duration is added or subtracted, and the result wraps around 24 hours. 09:45 + 7 h 30 min = 17:15 (5:15 PM); 22:00 + 4 h = 02:00 the next day.</span></p>
+</div>
+<!--/timeup-->
+
 <article class="article"><div class="article-body">
   <h2>Adding times by hand</h2>
   <p>Add seconds, minutes and hours separately, then carry: every 60 seconds become 1 minute and every 60 minutes become 1 hour. Example: 1:45:30 + 2:30:45 → 75 s = 1 min 15 s; 45 + 30 + 1 = 76 min = 1 h 16 min; 1 + 2 + 1 = 4 h. Result: <b>4:16:15</b>, or 4.2708 decimal hours.</p>
@@ -168,6 +205,7 @@
   <div class="faq-item"><div class="faq-q">How many minutes are 0.75 hours?</div><div class="faq-a">0.75 × 60 = 45 minutes.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert minutes to decimal hours?</div><div class="faq-a">Divide by 60: 45 minutes = 0.75 hours, 20 minutes = 0.333 hours.</div></div>
   <div class="faq-item"><div class="faq-q">What if the result is more than 24 hours?</div><div class="faq-a">The total is still shown in hours (for example 27:30:00) and also as days, hours, minutes and seconds.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I calculate hours worked between two times, including night shifts?</div><div class="faq-a">Subtract the start time from the end time; if the end is earlier (for example 22:30 to 06:15), add 24 hours first, which gives 7 h 45 min. Then take off any unpaid break and convert to decimal hours for a timesheet by dividing the minutes by 60: 7 h 45 min = 7.75 hours, not 7.45. The “Time Between Two Times” tool does all of this, and “Clock Time Plus or Minus Hours” tells you what time it will be after a given duration.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -209,7 +247,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Time Calculator: Add and Subtract Hours and Minutes","item":"https://calcrely.com/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Time Calculator: Add and Subtract Hours and Minutes","url":"https://calcrely.com/time-calculator.html","description":"Free time calculator: add or subtract durations in hours, minutes and seconds, see the total in decimal hours, and convert decimal hours to hours.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add 1:45 and 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 h 45 min + 2 h 30 min = 4 h 15 min (4.25 decimal hours)."}}, {"@type": "Question", "name": "How many minutes are 0.75 hours?", "acceptedAnswer": {"@type": "Answer", "text": "0.75 × 60 = 45 minutes."}}, {"@type": "Question", "name": "How do I convert minutes to decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 60: 45 minutes = 0.75 hours, 20 minutes = 0.333 hours."}}, {"@type": "Question", "name": "What if the result is more than 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "The total is still shown in hours (for example 27:30:00) and also as days, hours, minutes and seconds."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Time Calculator: Add and Subtract Hours and Minutes","item":"https://calcrely.com/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Time Calculator: Add and Subtract Hours and Minutes","url":"https://calcrely.com/time-calculator.html","description":"Free time calculator: add or subtract durations in hours, minutes and seconds, see the total in decimal hours, and convert decimal hours to hours.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add 1:45 and 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 h 45 min + 2 h 30 min = 4 h 15 min (4.25 decimal hours)."}}, {"@type": "Question", "name": "How many minutes are 0.75 hours?", "acceptedAnswer": {"@type": "Answer", "text": "0.75 × 60 = 45 minutes."}}, {"@type": "Question", "name": "How do I convert minutes to decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 60: 45 minutes = 0.75 hours, 20 minutes = 0.333 hours."}}, {"@type": "Question", "name": "What if the result is more than 24 hours?", "acceptedAnswer": {"@type": "Answer", "text": "The total is still shown in hours (for example 27:30:00) and also as days, hours, minutes and seconds."}}, {"@type": "Question", "name": "How do I calculate hours worked between two times, including night shifts?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract the start time from the end time; if the end is earlier (for example 22:30 to 06:15), add 24 hours first, which gives 7 h 45 min. Then take off any unpaid break and convert to decimal hours for a timesheet by dividing the minutes by 60: 7 h 45 min = 7.75 hours, not 7.45. The “Time Between Two Times” tool does all of this, and “Clock Time Plus or Minus Hours” tells you what time it will be after a given duration."}}]}</script>
 </body>
 </html>

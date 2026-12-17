@@ -193,6 +193,9 @@ V = [
  ('prime-factorization-calculator.html', {'pfIn': '18446744073709551617'}, {'pfFactors': T('274177 × 67280421310721'), 'pfDivCount': 4}),
  ('time-calculator.html', {'durH1': 1, 'durM1': 45, 'durS1': 30, 'durH2': 2, 'durM2': 30, 'durS2': 45}, {'durRes': T('4:16:15'), 'durSecs': 15375}),
  ('time-calculator.html', {'durDec': 7.75}, {'durDecMin': 465}),
+ # time upgrade (17 Dec): overnight shift 22:30-06:15 = 465 min = 7.75 h; 09:45 + 7 h 30 min = 17:15
+ ('time-calculator.html', {'twStart': '22:30', 'twEnd': '06:15', 'twBreak': 0}, {'twMin': 465, 'twDec': 7.75}),
+ ('time-calculator.html', {'tmTime': '09:45', 'tmOp': 'add', 'tmH': 7, 'tmM': 30}, {'tmOut': T('17:15 (5:15 PM)')}),
  ('week-number-calculator.html', {'wkDate': '2026-12-11'}, {'wkIso': T('50'), 'wkLeft': 20, 'wkQ': T('Q4')}),
  ('week-number-calculator.html', {'wkDate': '2027-01-01'}, {'wkIso': T('53')}),
  # ---------------- batch 3 (12 Dec 2026)
@@ -1027,6 +1030,8 @@ V += [
     ('marks-percentage-calculator.html', {'mkpO1': 85, 'mkpO2': 78, 'mkpO3': 92, 'mkpO4': 66, 'mkpO5': 74}, {'mkpP': A(79, 0), 'mkpH': A(92, 0), 'mkpL': A(66, 0)}),   # default: 395 / 500 = 79% (OpenStax 6.1)
     ('marks-percentage-calculator.html', {'mkpO1': 85, 'mkpO2': 78, 'mkpO3': 92, 'mkpO4': 66, 'mkpO5': 74, 'mkpN': 4}, {'mkpB': A(82.25, 0)}),   # best 4 subjects 329 / 400
     ('marks-percentage-calculator.html', {'mkpO1': 37, 'mkpM1': 40, 'mkpO2': 45, 'mkpM2': 50, 'mkpO3': '', 'mkpO4': '', 'mkpO5': ''}, {'mkpP': A(91.11, 0)}),   # different maxima: 82 / 90
+ # marks needed (17 Dec): 85 % of 600 with 330/400 so far -> 180 of 200 = 90 %
+ ('marks-percentage-calculator.html', {'mkrT': 85, 'mkrMax': 600, 'mkrHave': 330, 'mkrHaveMax': 400}, {'mkrPct': 90}),
 ]
 
 

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
   <h1>Calculateur de temps : additionner et soustraire des heures</h1>
   <p>Additionnez ou soustrayez deux durées, par exemple 1 h 45 min 30 s + 2 h 30 min 45 s. En dessous, convertissez des heures décimales (comme 7,75) en heures et minutes pour vos feuilles de temps.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="dur">
@@ -145,6 +145,43 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Minutes = partie décimale × 60, arrondie à la minute. 0,75 × 60 = 45, donc 7,75 h = 7 h 45 min.</span></p>
 </div>
 
+<!--timeup-->
+<div class="calc" id="tbw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2>Durée entre deux heures (heures travaillées)</h2></div>
+  <p class="desc">Heure de début et de fin ; si la fin est plus tôt que le début, elle compte pour le lendemain (travail de nuit). Vous pouvez retirer une pause non payée.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="twStart">Heure de début</label><input id="twStart" type="time" value="09:00"></div>
+    <div class="field"><label for="twEnd">Heure de fin</label><input id="twEnd" type="time" value="17:30"></div>
+    <div class="field"><label for="twBreak">Pause (minutes)</label><input id="twBreak" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Durée</span><span class="big" id="twOut">—</span></div>
+    <div class="rrow"><span>Heures décimales</span><b id="twDec">—</b></div>
+    <div class="rrow"><span>Minutes au total</span><b id="twMin">—</b></div>
+    <p class="desc" id="twNote" aria-live="polite" style="margin:8px 0 0;font-size:.88rem"></p>
+  </div>
+  <div hidden><span data-tr="twNight">Passe minuit : l’heure de fin est le lendemain.</span><span data-tr="twH">h</span><span data-tr="twM">min</span><span data-tr="tmNext">lendemain</span><span data-tr="tmPrev">veille</span><span data-tr="tmLater">+{n} jours</span><span data-tr="tmEarlier">−{n} jours</span></div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Minutes = fin − début (+ 1 440 si la fin est après minuit) − pause ; heures décimales = minutes ÷ 60. De 09:00 à 17:30 avec 30 minutes de pause = 480 min = 8 h = 8,00 heures.</span></p>
+</div>
+
+<div class="calc" id="tmc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M19 3v4h-4"/></svg></div>
+  <h2>Ajouter ou retirer des heures à une heure</h2></div>
+  <p class="desc">Quelle heure sera-t-il ? Ajoutez ou retirez des heures et des minutes à une heure donnée.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tmTime">Heure</label><input id="tmTime" type="time" value="09:45"></div>
+    <div class="field"><label for="tmOp">Opération</label><select id="tmOp"><option value="add" selected>Ajouter</option><option value="sub">Retirer</option></select></div>
+    <div class="field"><label for="tmH">Heures</label><input id="tmH" type="number" value="7" min="0" step="1"></div>
+    <div class="field"><label for="tmM">Minutes</label><input id="tmM" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Heure obtenue</span><span class="big" id="tmOut">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’heure est convertie en minutes depuis minuit, la durée est ajoutée ou retirée et le résultat revient sur 24 heures. 09:45 + 7 h 30 min = 17:15 ; 22:00 + 4 h = 02:00 le lendemain.</span></p>
+</div>
+<!--/timeup-->
+
 <article class="article"><div class="article-body">
   <h2>Additionner des durées à la main</h2>
   <p>Additionnez secondes, minutes et heures séparément, puis reportez : 60 secondes = 1 minute et 60 minutes = 1 heure. Exemple : 1:45:30 + 2:30:45 → 75 s = 1 min 15 s ; 45 + 30 + 1 = 76 min = 1 h 16 min ; 1 + 2 + 1 = 4 h. Résultat : <b>4:16:15</b>, soit 4,2708 heures décimales.</p>
@@ -167,6 +204,7 @@
   <div class="faq-item"><div class="faq-q">Combien de minutes font 0,75 heure ?</div><div class="faq-a">0,75 × 60 = 45 minutes.</div></div>
   <div class="faq-item"><div class="faq-q">Comment convertir des minutes en heures décimales ?</div><div class="faq-a">Divisez par 60 : 45 minutes = 0,75 heure, 20 minutes = 0,333 heure.</div></div>
   <div class="faq-item"><div class="faq-q">Et si le résultat dépasse 24 heures ?</div><div class="faq-a">Le total reste affiché en heures (par exemple 27:30:00) et aussi en jours, heures, minutes et secondes.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer les heures travaillées entre deux heures, même de nuit ?</div><div class="faq-a">Soustrayez l’heure de début de l’heure de fin ; si la fin est plus tôt (par exemple 22:30 à 06:15), ajoutez d’abord 24 heures, ce qui donne 7 h 45 min. Retirez ensuite la pause non payée et, pour une feuille de temps, convertissez en heures décimales en divisant les minutes par 60 : 7 h 45 min = 7,75 heures, pas 7,45. L’outil « Durée entre deux heures » fait tout cela, et « Ajouter ou retirer des heures » indique l’heure qu’il sera après une durée donnée.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -208,7 +246,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de temps : additionner et soustraire des heures","item":"https://calcrely.com/fr/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculateur de temps : additionner et soustraire des heures","url":"https://calcrely.com/fr/time-calculator.html","description":"Calculateur de temps gratuit : additionnez ou soustrayez des durées en heures, minutes et secondes, voyez le total en heures décimales.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment additionner 1:45 et 2:30 ?", "acceptedAnswer": {"@type": "Answer", "text": "1 h 45 min + 2 h 30 min = 4 h 15 min (4,25 heures décimales)."}}, {"@type": "Question", "name": "Combien de minutes font 0,75 heure ?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 minutes."}}, {"@type": "Question", "name": "Comment convertir des minutes en heures décimales ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 60 : 45 minutes = 0,75 heure, 20 minutes = 0,333 heure."}}, {"@type": "Question", "name": "Et si le résultat dépasse 24 heures ?", "acceptedAnswer": {"@type": "Answer", "text": "Le total reste affiché en heures (par exemple 27:30:00) et aussi en jours, heures, minutes et secondes."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de temps : additionner et soustraire des heures","item":"https://calcrely.com/fr/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de temps : additionner et soustraire des heures","url":"https://calcrely.com/fr/time-calculator.html","description":"Calculateur de temps gratuit : additionnez ou soustrayez des durées en heures, minutes et secondes, voyez le total en heures décimales.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment additionner 1:45 et 2:30 ?", "acceptedAnswer": {"@type": "Answer", "text": "1 h 45 min + 2 h 30 min = 4 h 15 min (4,25 heures décimales)."}}, {"@type": "Question", "name": "Combien de minutes font 0,75 heure ?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 minutes."}}, {"@type": "Question", "name": "Comment convertir des minutes en heures décimales ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 60 : 45 minutes = 0,75 heure, 20 minutes = 0,333 heure."}}, {"@type": "Question", "name": "Et si le résultat dépasse 24 heures ?", "acceptedAnswer": {"@type": "Answer", "text": "Le total reste affiché en heures (par exemple 27:30:00) et aussi en jours, heures, minutes et secondes."}}, {"@type": "Question", "name": "Comment calculer les heures travaillées entre deux heures, même de nuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Soustrayez l’heure de début de l’heure de fin ; si la fin est plus tôt (par exemple 22:30 à 06:15), ajoutez d’abord 24 heures, ce qui donne 7 h 45 min. Retirez ensuite la pause non payée et, pour une feuille de temps, convertissez en heures décimales en divisant les minutes par 60 : 7 h 45 min = 7,75 heures, pas 7,45. L’outil « Durée entre deux heures » fait tout cela, et « Ajouter ou retirer des heures » indique l’heure qu’il sera après une durée donnée."}}]}</script>
 </body>
 </html>

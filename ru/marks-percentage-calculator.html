@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>Калькулятор процента правильных ответов</h1>
   <p>Посчитайте процент правильных ответов в тесте или процент набранных баллов: введите результат и максимум (до 8 тестов или предметов) и получите сумму, общий процент, процент лучших и лучший и худший результат.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Последнее обновление: 16 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Процент = набранные баллы ÷ максимум × 100. Процент правильных ответов = верные ответы ÷ всего вопросов × 100.</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>Сколько баллов нужно до нужного процента</h2></div>
+  <p class="desc">Сколько баллов ещё нужно? Укажите цель, максимум по всем предметам и сколько уже набрано.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">Целевой процент (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">Максимум баллов по всем предметам</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">Набрано баллов</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">Из (максимум по сданным)</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Всего нужно баллов</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ещё нужно по оставшимся предметам</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужный процент по оставшимся</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="Недостижимо: нужно больше, чем осталось возможных баллов."></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">Цель уже достигнута набранными баллами.</span></div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Нужно = целевой % × общий максимум ÷ 100. Осталось = нужно − набрано, из (общий максимум − максимум по сданным). 85 % от 600 = 510; 510 − 330 = 180 из 200 = 90 %.</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>Как посчитать процент правильных ответов</h2>
   <p>Разделите число верных ответов на число вопросов и умножьте на 100: 37 из 40 = 92,5 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Набрано</th><th>Из</th><th>Процент</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79 %</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75 %</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70 %</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92,5 %</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72 %</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33 %</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">Вопросы и ответы</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Как посчитать процент правильных ответов?</div><div class="faq-a">Верные ответы ÷ всего вопросов × 100: 37 из 40 = 92,5 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько баллов нужно, чтобы получить определённый процент?</div><div class="faq-a">Умножьте целевой процент на общий максимум и разделите на 100: 85 % от 600 = 510 баллов. Если уже набрано 330 из 400, нужно ещё 510 − 330 = 180 из оставшихся 200, то есть 90 % по оставшимся предметам. Инструмент «Сколько баллов нужно до нужного процента» считает это и предупредит, если цель уже недостижима.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор процента правильных ответов","item":"https://calcrely.com/ru/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор процента правильных ответов","url":"https://calcrely.com/ru/marks-percentage-calculator.html","description":"Процент правильных ответов: введите число верных ответов и вопросов (или баллы и максимум) до 8 тестов — итог, процент, лучшие результаты.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор процента правильных ответов","item":"https://calcrely.com/ru/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор процента правильных ответов","url":"https://calcrely.com/ru/marks-percentage-calculator.html","description":"Процент правильных ответов: введите число верных ответов и вопросов (или баллы и максимум) до 8 тестов — итог, процент, лучшие результаты.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать процент правильных ответов?", "acceptedAnswer": {"@type": "Answer", "text": "Верные ответы ÷ всего вопросов × 100: 37 из 40 = 92,5 %."}}, {"@type": "Question", "name": "Сколько баллов нужно, чтобы получить определённый процент?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте целевой процент на общий максимум и разделите на 100: 85 % от 600 = 510 баллов. Если уже набрано 330 из 400, нужно ещё 510 − 330 = 180 из оставшихся 200, то есть 90 % по оставшимся предметам. Инструмент «Сколько баллов нужно до нужного процента» считает это и предупредит, если цель уже недостижима."}}]}</script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>Calculadora de porcentagem de acertos</h1>
   <p>Descubra a porcentagem de acertos de uma prova, simulado ou concurso, ou a porcentagem das suas notas: informe acertos e total de questões (até 8 provas ou matérias) e veja o total, a porcentagem geral, a das melhores e o maior e o menor resultado.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Última atualização: 16 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Porcentagem de acertos = acertos ÷ total de questões × 100.</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>Pontos necessários para uma porcentagem desejada</h2></div>
+  <p class="desc">Quantos pontos ainda faltam? Informe a meta, o total máximo de todas as matérias e quanto você já tirou.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">Porcentagem desejada (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">Total máximo de todas as matérias</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">Pontos obtidos até agora</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">De (máximo até agora)</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Total de pontos necessários</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ainda necessários nas matérias restantes</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>Porcentagem necessária no restante</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="Não dá para atingir: seriam necessários mais pontos do que restam."></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">Meta já atingida com os pontos atuais.</span></div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Necessários = % desejada × total máximo ÷ 100. Faltam = necessários − obtidos, de (total máximo − máximo até agora). 85 % de 600 = 510; 510 − 330 = 180 de 200 = 90 %.</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>Como calcular a porcentagem de acertos</h2>
   <p>Divida os acertos pelo total de questões e multiplique por 100: 37 de 40 = 92,5%; 18 de 25 = 72%.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Acertos/nota</th><th>De</th><th>Porcentagem</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79%</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75%</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70%</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92,5%</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72%</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33%</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">Perguntas frequentes</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Como calcular porcentagem de acertos?</div><div class="faq-a">Acertos ÷ total de questões × 100: 37 de 40 = 92,5%.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos pontos preciso para tirar uma certa porcentagem?</div><div class="faq-a">Multiplique a porcentagem desejada pelo total máximo e divida por 100: 85 % de 600 = 510 pontos. Se você já tem 330 de 400, faltam 510 − 330 = 180 dos 200 pontos restantes, ou seja, 90 % nas matérias que faltam. A ferramenta “Pontos necessários para uma porcentagem desejada” faz a conta e avisa se a meta não puder mais ser atingida.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de porcentagem de acertos","item":"https://calcrely.com/pt/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de porcentagem de acertos","url":"https://calcrely.com/pt/marks-percentage-calculator.html","description":"Porcentagem de acertos: informe acertos e total de questões (ou nota e nota máxima) de até 8 provas e veja o total e a porcentagem.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de porcentagem de acertos","item":"https://calcrely.com/pt/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de porcentagem de acertos","url":"https://calcrely.com/pt/marks-percentage-calculator.html","description":"Porcentagem de acertos: informe acertos e total de questões (ou nota e nota máxima) de até 8 provas e veja o total e a porcentagem.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular porcentagem de acertos?", "acceptedAnswer": {"@type": "Answer", "text": "Acertos ÷ total de questões × 100: 37 de 40 = 92,5%."}}, {"@type": "Question", "name": "Quantos pontos preciso para tirar uma certa porcentagem?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique a porcentagem desejada pelo total máximo e divida por 100: 85 % de 600 = 510 pontos. Se você já tem 330 de 400, faltam 510 − 330 = 180 dos 200 pontos restantes, ou seja, 90 % nas matérias que faltam. A ferramenta “Pontos necessários para uma porcentagem desejada” faz a conta e avisa se a meta não puder mais ser atingida."}}]}</script>
 </body>
 </html>

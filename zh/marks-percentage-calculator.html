@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>成绩百分比计算器</h1>
   <p>输入每科得分和满分（最多 8 科），立即得到总分、总百分比、最好几科的百分比，以及最高和最低科目。适用于各类考试和测验。</p>
-  <p class="t2-upd"><time datetime="2026-12-16">最后更新：2026年12月16日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>百分比 = 总得分 ÷ 总满分 × 100。</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>达到目标百分比需要多少分</h2></div>
+  <p class="desc">还差多少分？输入目标百分比、所有科目的满分总和以及目前已得分数。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">目标百分比 (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">所有科目满分总和</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">目前已得分数</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">满分（已考科目）</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>需要的总分</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">剩余科目还需</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>剩余科目需要的百分比</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="无法达到：所需分数超过剩余满分。"></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">目前分数已达到目标。</span></div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>需要的总分 = 目标 % × 满分总和 ÷ 100；还需 = 需要的总分 − 已得分数，满分为（满分总和 − 已考科目满分）。600 的 85% = 510；510 − 330 = 200 分中需 180 分 = 90%。</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>成绩百分比怎么算</h2>
   <p>把得分相加、满分相加，相除再乘以 100：395 ÷ 500 × 100 = 79%。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>得分</th><th>满分</th><th>百分比</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79%</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75%</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70%</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92.5%</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72%</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33%</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">常见问题</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">成绩百分比怎么算？</div><div class="faq-a">总得分 ÷ 总满分 × 100，如 395/500 = 79%。</div></div>
+  <div class="faq-item"><div class="faq-q">要达到某个百分比需要多少分？</div><div class="faq-a">用目标百分比乘以满分总和再除以 100：600 的 85% = 510 分。如果已在 400 分中得到 330 分，剩余 200 分中还需 510 − 330 = 180 分，即剩余科目需达到 90%。“达到目标百分比需要多少分”工具会自动计算，并在目标无法达到时提示。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"成绩百分比计算器","item":"https://calcrely.com/zh/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"成绩百分比计算器","url":"https://calcrely.com/zh/marks-percentage-calculator.html","description":"成绩百分比怎么算：输入最多 8 科的得分和满分，得到总分、百分比、最好几科的百分比以及最高和最低科目。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"成绩百分比计算器","item":"https://calcrely.com/zh/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"成绩百分比计算器","url":"https://calcrely.com/zh/marks-percentage-calculator.html","description":"成绩百分比怎么算：输入最多 8 科的得分和满分，得到总分、百分比、最好几科的百分比以及最高和最低科目。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "成绩百分比怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "总得分 ÷ 总满分 × 100，如 395/500 = 79%。"}}, {"@type": "Question", "name": "要达到某个百分比需要多少分？", "acceptedAnswer": {"@type": "Answer", "text": "用目标百分比乘以满分总和再除以 100：600 的 85% = 510 分。如果已在 400 分中得到 330 分，剩余 200 分中还需 510 − 330 = 180 分，即剩余科目需达到 90%。“达到目标百分比需要多少分”工具会自动计算，并在目标无法达到时提示。"}}]}</script>
 </body>
 </html>

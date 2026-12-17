@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>Calcul du pourcentage d’une note</h1>
   <p>Convertissez une note sur 20, sur 10 ou sur 100 en pourcentage, ou plusieurs notes à la fois (jusqu’à 8) : total des points, pourcentage global, pourcentage des meilleures notes, meilleure et plus basse note.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Dernière mise à jour : 16 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Pourcentage = total des points obtenus ÷ total des barèmes × 100. Une note de 14/20 donne 14 ÷ 20 × 100 = 70 %.</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>Points nécessaires pour un pourcentage visé</h2></div>
+  <p class="desc">Combien de points vous manque-t-il ? Saisissez l’objectif, le total maximal de toutes les matières et ce que vous avez déjà obtenu.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">Pourcentage visé (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">Total maximal de toutes les matières</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">Points obtenus jusqu’ici</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">Sur (maximum jusqu’ici)</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Total de points nécessaires</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Encore nécessaires dans les matières restantes</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pourcentage nécessaire dans le reste</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="Impossible : il faudrait plus que le maximum restant."></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">Déjà atteint avec vos points actuels.</span></div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Points nécessaires = % visé × total maximal ÷ 100. Reste = nécessaires − obtenus, sur (total − maximum jusqu’ici). 85 % de 600 = 510 ; 510 − 330 = 180 sur 200 = 90 %.</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>Note sur 20 en pourcentage</h2>
   <p>Divisez la note par le barème et multipliez par 100 : 14/20 = 70 %, 16/20 = 80 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Note</th><th>Sur</th><th>Pourcentage</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79 %</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75 %</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70 %</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92,5 %</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72 %</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33 %</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">FAQ</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Comment convertir une note sur 20 en pourcentage ?</div><div class="faq-a">Note ÷ 20 × 100 : 14/20 = 70 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de points faut-il pour obtenir un certain pourcentage ?</div><div class="faq-a">Multipliez le pourcentage visé par le total maximal et divisez par 100 : 85 % de 600 = 510 points. Si vous avez déjà 330 sur 400, il vous faut encore 510 − 330 = 180 points sur les 200 restants, soit 90 % dans les matières restantes. L’outil « Points nécessaires pour un pourcentage visé » fait ce calcul et vous prévient si l’objectif n’est plus atteignable.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul du pourcentage d’une note","item":"https://calcrely.com/fr/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul du pourcentage d’une note","url":"https://calcrely.com/fr/marks-percentage-calculator.html","description":"Calcul pourcentage note : convertir une note sur 20 (ou tout barème) en pourcentage, et le pourcentage global de 8 notes maximum.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul du pourcentage d’une note","item":"https://calcrely.com/fr/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calcul du pourcentage d’une note","url":"https://calcrely.com/fr/marks-percentage-calculator.html","description":"Calcul pourcentage note : convertir une note sur 20 (ou tout barème) en pourcentage, et le pourcentage global de 8 notes maximum.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment convertir une note sur 20 en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Note ÷ 20 × 100 : 14/20 = 70 %."}}, {"@type": "Question", "name": "Combien de points faut-il pour obtenir un certain pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez le pourcentage visé par le total maximal et divisez par 100 : 85 % de 600 = 510 points. Si vous avez déjà 330 sur 400, il vous faut encore 510 − 330 = 180 points sur les 200 restants, soit 90 % dans les matières restantes. L’outil « Points nécessaires pour un pourcentage visé » fait ce calcul et vous prévient si l’objectif n’est plus atteignable."}}]}</script>
 </body>
 </html>

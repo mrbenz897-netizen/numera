@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
   <h1>Punkte in Prozent umrechnen</h1>
   <p>Rechnen Sie Klausur- oder Testpunkte in Prozent um: erreichte Punkte und Höchstpunktzahl je Fach oder Test eintragen (bis zu 8) und Gesamtpunkte, Prozentsatz, Prozent der besten Fächer sowie bestes und schwächstes Fach sehen.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Zuletzt aktualisiert: 16. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="mkp">
@@ -137,6 +137,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Prozent = erreichte Punkte gesamt ÷ Höchstpunktzahl gesamt × 100.</span></p>
 </div>
 
+<!--mkr-->
+<div class="calc" id="mkr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+  <h2>Benötigte Punkte für ein Prozentziel</h2></div>
+  <p class="desc">Wie viele Punkte fehlen noch? Ziel, Gesamtpunktzahl aller Fächer und bisher erreichte Punkte eingeben.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mkrT">Zielprozentsatz (%)</label><input id="mkrT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="mkrMax">Gesamtpunktzahl aller Fächer</label><input id="mkrMax" type="number" step="any" min="0" value="600" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHave">Bisher erreichte Punkte</label><input id="mkrHave" type="number" step="any" min="0" value="330" inputmode="decimal"></div>
+    <div class="field"><label for="mkrHaveMax">Von (bisher möglich)</label><input id="mkrHaveMax" type="number" step="any" min="0" value="400" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Benötigte Punkte gesamt</span><b id="mkrNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Noch benötigt in den restlichen Fächern</span><span class="big" id="mkrLeft" dir="ltr">—</span></div>
+    <div class="rrow"><span>Benötigter Prozentsatz im Rest</span><b id="mkrPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mkrMsg" aria-live="polite" data-imp="Nicht erreichbar: Es wären mehr Punkte nötig, als noch möglich sind."></p>
+  </div>
+  <div hidden><span data-tr="mkrDone">Mit den bisherigen Punkten bereits erreicht.</span></div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Benötigt = Ziel-% × Gesamtpunktzahl ÷ 100. Noch benötigt = benötigt − bisher erreicht, von (Gesamt − bisher möglich). 85 % von 600 = 510; 510 − 330 = 180 von 200 = 90 %.</span></p>
+</div>
+<!--/mkr-->
+
 <article class="article"><div class="article-body">
   <h2>So rechnen Sie Punkte in Prozent um</h2>
   <p>Punkte addieren, Höchstpunkte addieren, teilen und mit 100 multiplizieren: 395 ÷ 500 × 100 = 79 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Erreicht</th><th>von</th><th>Prozent</th></tr></thead><tbody><tr><td>395</td><td dir="ltr">500</td><td dir="ltr">79 %</td></tr><tr><td>450</td><td dir="ltr">600</td><td dir="ltr">75 %</td></tr><tr><td>14</td><td dir="ltr">20</td><td dir="ltr">70 %</td></tr><tr><td>37</td><td dir="ltr">40</td><td dir="ltr">92,5 %</td></tr><tr><td>18</td><td dir="ltr">25</td><td dir="ltr">72 %</td></tr><tr><td>33</td><td dir="ltr">100</td><td dir="ltr">33 %</td></tr></tbody></table></div>
@@ -156,6 +178,7 @@
 <h2 class="section">Häufige Fragen</h2>
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Wie rechne ich Punkte in Prozent um?</div><div class="faq-a">Erreichte Punkte ÷ Höchstpunktzahl × 100. 37 von 40 = 92,5 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Punkte brauche ich für einen bestimmten Prozentsatz?</div><div class="faq-a">Zielprozentsatz × Gesamtpunktzahl ÷ 100: 85 % von 600 = 510 Punkte. Haben Sie bereits 330 von 400, fehlen noch 510 − 330 = 180 von den restlichen 200 Punkten, also 90 % im Rest. Das Werkzeug „Benötigte Punkte für ein Prozentziel“ rechnet das und warnt, wenn das Ziel nicht mehr erreichbar ist.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -197,6 +220,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Punkte in Prozent umrechnen","item":"https://calcrely.com/de/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Punkte in Prozent umrechnen","url":"https://calcrely.com/de/marks-percentage-calculator.html","description":"Prozent Noten berechnen: erreichte Punkte und Höchstpunktzahl für bis zu 8 Fächer oder Tests eingeben – Gesamtpunkte, Prozent, beste Fächer.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Punkte in Prozent umrechnen","item":"https://calcrely.com/de/marks-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Punkte in Prozent umrechnen","url":"https://calcrely.com/de/marks-percentage-calculator.html","description":"Prozent Noten berechnen: erreichte Punkte und Höchstpunktzahl für bis zu 8 Fächer oder Tests eingeben – Gesamtpunkte, Prozent, beste Fächer.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich Punkte in Prozent um?", "acceptedAnswer": {"@type": "Answer", "text": "Erreichte Punkte ÷ Höchstpunktzahl × 100. 37 von 40 = 92,5 %."}}, {"@type": "Question", "name": "Wie viele Punkte brauche ich für einen bestimmten Prozentsatz?", "acceptedAnswer": {"@type": "Answer", "text": "Zielprozentsatz × Gesamtpunktzahl ÷ 100: 85 % von 600 = 510 Punkte. Haben Sie bereits 330 von 400, fehlen noch 510 − 330 = 180 von den restlichen 200 Punkten, also 90 % im Rest. Das Werkzeug „Benötigte Punkte für ein Prozentziel“ rechnet das und warnt, wenn das Ziel nicht mehr erreichbar ist."}}]}</script>
 </body>
 </html>

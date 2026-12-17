@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
   <h1>Zeitrechner: Stunden und Minuten addieren und subtrahieren</h1>
   <p>Zwei Zeitdauern addieren oder subtrahieren, z. B. 1 Std. 45 Min. 30 Sek. + 2 Std. 30 Min. 45 Sek. Darunter Dezimalstunden (z. B. 7,75) in Stunden und Minuten umrechnen — für Stundenzettel und Lohnabrechnung.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="dur">
@@ -145,6 +145,43 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Minuten = Nachkommateil × 60, auf ganze Minuten gerundet. 0,75 × 60 = 45, also 7,75 Std. = 7 Std. 45 Min.</span></p>
 </div>
 
+<!--timeup-->
+<div class="calc" id="tbw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h2>Zeitspanne zwischen zwei Uhrzeiten (Arbeitszeit)</h2></div>
+  <p class="desc">Beginn und Ende als Uhrzeit; liegt das Ende vor dem Beginn, zählt es als nächster Tag (Nachtschicht). Eine unbezahlte Pause kann abgezogen werden.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="twStart">Beginn</label><input id="twStart" type="time" value="09:00"></div>
+    <div class="field"><label for="twEnd">Ende</label><input id="twEnd" type="time" value="17:30"></div>
+    <div class="field"><label for="twBreak">Pause (Minuten)</label><input id="twBreak" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zeitspanne</span><span class="big" id="twOut">—</span></div>
+    <div class="rrow"><span>Industriestunden (dezimal)</span><b id="twDec">—</b></div>
+    <div class="rrow"><span>Minuten gesamt</span><b id="twMin">—</b></div>
+    <p class="desc" id="twNote" aria-live="polite" style="margin:8px 0 0;font-size:.88rem"></p>
+  </div>
+  <div hidden><span data-tr="twNight">Über Mitternacht: Das Ende liegt am nächsten Tag.</span><span data-tr="twH">Std.</span><span data-tr="twM">Min.</span><span data-tr="tmNext">nächster Tag</span><span data-tr="tmPrev">Vortag</span><span data-tr="tmLater">+{n} Tage</span><span data-tr="tmEarlier">−{n} Tage</span></div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Minuten = Ende − Beginn (+ 1.440, wenn das Ende nach Mitternacht liegt) − Pause; Dezimalstunden = Minuten ÷ 60. 09:00 bis 17:30 mit 30 Minuten Pause = 480 min = 8 h = 8,00 Stunden.</span></p>
+</div>
+
+<div class="calc" id="tmc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4M19 3v4h-4"/></svg></div>
+  <h2>Uhrzeit plus oder minus Stunden</h2></div>
+  <p class="desc">Wie spät ist es dann? Stunden und Minuten zu einer Uhrzeit addieren oder abziehen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tmTime">Uhrzeit</label><input id="tmTime" type="time" value="09:45"></div>
+    <div class="field"><label for="tmOp">Rechenart</label><select id="tmOp"><option value="add" selected>Addieren</option><option value="sub">Abziehen</option></select></div>
+    <div class="field"><label for="tmH">Stunden</label><input id="tmH" type="number" value="7" min="0" step="1"></div>
+    <div class="field"><label for="tmM">Minuten</label><input id="tmM" type="number" value="30" min="0" step="1"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ergebnis-Uhrzeit</span><span class="big" id="tmOut">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Uhrzeit wird in Minuten nach Mitternacht umgerechnet, die Dauer addiert oder abgezogen und das Ergebnis auf 24 Stunden umgebrochen. 09:45 + 7 h 30 min = 17:15; 22:00 + 4 h = 02:00 am nächsten Tag.</span></p>
+</div>
+<!--/timeup-->
+
 <article class="article"><div class="article-body">
   <h2>Zeiten von Hand addieren</h2>
   <p>Sekunden, Minuten und Stunden getrennt addieren und übertragen: 60 Sekunden = 1 Minute, 60 Minuten = 1 Stunde. Beispiel: 1:45:30 + 2:30:45 → 75 s = 1 min 15 s; 45 + 30 + 1 = 76 min = 1 h 16 min; 1 + 2 + 1 = 4 h. Ergebnis: <b>4:16:15</b> bzw. 4,2708 Dezimalstunden.</p>
@@ -167,6 +204,7 @@
   <div class="faq-item"><div class="faq-q">Wie viele Minuten sind 0,75 Stunden?</div><div class="faq-a">0,75 × 60 = 45 Minuten.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich Minuten in Dezimalstunden um?</div><div class="faq-a">Durch 60 teilen: 45 Minuten = 0,75 Stunden, 20 Minuten = 0,333 Stunden.</div></div>
   <div class="faq-item"><div class="faq-q">Was, wenn das Ergebnis über 24 Stunden liegt?</div><div class="faq-a">Die Summe wird weiter in Stunden angezeigt (z. B. 27:30:00) und zusätzlich in Tagen, Stunden, Minuten und Sekunden.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Arbeitszeit zwischen zwei Uhrzeiten, auch bei Nachtschicht?</div><div class="faq-a">Ziehen Sie den Beginn vom Ende ab; liegt das Ende früher (z. B. 22:30 bis 06:15), rechnen Sie vorher 24 Stunden dazu – das ergibt 7 h 45 min. Dann die unbezahlte Pause abziehen und für den Stundenzettel in Industriestunden umrechnen: Minuten ÷ 60, also 7 h 45 min = 7,75 Stunden, nicht 7,45. Das Werkzeug „Zeitspanne zwischen zwei Uhrzeiten“ erledigt das, und „Uhrzeit plus oder minus Stunden“ zeigt, wie spät es nach einer bestimmten Dauer ist.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -208,7 +246,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zeitrechner: Stunden und Minuten addieren und subtrahieren","item":"https://calcrely.com/de/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Zeitrechner: Stunden und Minuten addieren und subtrahieren","url":"https://calcrely.com/de/time-calculator.html","description":"Kostenloser Zeitrechner: Zeitdauern in Stunden, Minuten und Sekunden addieren oder subtrahieren, Summe in Industriestunden sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie addiere ich 1:45 und 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 Std. 45 Min. + 2 Std. 30 Min. = 4 Std. 15 Min. (4,25 Dezimalstunden)."}}, {"@type": "Question", "name": "Wie viele Minuten sind 0,75 Stunden?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 Minuten."}}, {"@type": "Question", "name": "Wie rechne ich Minuten in Dezimalstunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Durch 60 teilen: 45 Minuten = 0,75 Stunden, 20 Minuten = 0,333 Stunden."}}, {"@type": "Question", "name": "Was, wenn das Ergebnis über 24 Stunden liegt?", "acceptedAnswer": {"@type": "Answer", "text": "Die Summe wird weiter in Stunden angezeigt (z. B. 27:30:00) und zusätzlich in Tagen, Stunden, Minuten und Sekunden."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zeitrechner: Stunden und Minuten addieren und subtrahieren","item":"https://calcrely.com/de/time-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Zeitrechner: Stunden und Minuten addieren und subtrahieren","url":"https://calcrely.com/de/time-calculator.html","description":"Kostenloser Zeitrechner: Zeitdauern in Stunden, Minuten und Sekunden addieren oder subtrahieren, Summe in Industriestunden sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie addiere ich 1:45 und 2:30?", "acceptedAnswer": {"@type": "Answer", "text": "1 Std. 45 Min. + 2 Std. 30 Min. = 4 Std. 15 Min. (4,25 Dezimalstunden)."}}, {"@type": "Question", "name": "Wie viele Minuten sind 0,75 Stunden?", "acceptedAnswer": {"@type": "Answer", "text": "0,75 × 60 = 45 Minuten."}}, {"@type": "Question", "name": "Wie rechne ich Minuten in Dezimalstunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Durch 60 teilen: 45 Minuten = 0,75 Stunden, 20 Minuten = 0,333 Stunden."}}, {"@type": "Question", "name": "Was, wenn das Ergebnis über 24 Stunden liegt?", "acceptedAnswer": {"@type": "Answer", "text": "Die Summe wird weiter in Stunden angezeigt (z. B. 27:30:00) und zusätzlich in Tagen, Stunden, Minuten und Sekunden."}}, {"@type": "Question", "name": "Wie berechne ich die Arbeitszeit zwischen zwei Uhrzeiten, auch bei Nachtschicht?", "acceptedAnswer": {"@type": "Answer", "text": "Ziehen Sie den Beginn vom Ende ab; liegt das Ende früher (z. B. 22:30 bis 06:15), rechnen Sie vorher 24 Stunden dazu – das ergibt 7 h 45 min. Dann die unbezahlte Pause abziehen und für den Stundenzettel in Industriestunden umrechnen: Minuten ÷ 60, also 7 h 45 min = 7,75 Stunden, nicht 7,45. Das Werkzeug „Zeitspanne zwischen zwei Uhrzeiten“ erledigt das, und „Uhrzeit plus oder minus Stunden“ zeigt, wie spät es nach einer bestimmten Dauer ist."}}]}</script>
 </body>
 </html>

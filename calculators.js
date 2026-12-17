@@ -4013,6 +4013,33 @@ function durCalc(){
   if(o2) o2.textContent = (dec < 0 ? '−' : '') + Math.floor(dm / 60) + ' ' + (o2.dataset.h || 'h') + ' ' + (dm % 60) + ' ' + (o2.dataset.m || 'min') + '  (' + Math.floor(dm / 60) + ':' + p(dm % 60) + ')';
   setT('durDecMin', nwNum(dm, 0));
 }
+/* Time page upgrade (17 Dec 2026): time between two clock times (overnight, unpaid break, decimal hours) and clock time +/- duration. */
+function twMins(v){ const m = /^(\d{1,2}):(\d{2})/.exec(v || ''); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : NaN; }
+function twCalc(){
+  if(!$('twStart')) return;
+  const a = twMins($('twStart').value), b = twMins($('twEnd').value), br = $('twBreak').value === '' ? 0 : get('twBreak'), note = $('twNote');
+  if(note) note.textContent = '';
+  if(isNaN(a) || isNaN(b) || !(br >= 0)){ ['twOut', 'twDec', 'twMin'].forEach(i => setT(i, '—')); return; }
+  const night = b < a, t = (night ? b + 1440 : b) - a - br;
+  if(t < 0){ ['twOut', 'twDec', 'twMin'].forEach(i => setT(i, '—')); return; }
+  const h = Math.floor(t / 60), m = Math.round(t % 60);
+  setT('twOut', h + ' ' + tr('twH') + ' ' + m + ' ' + tr('twM') + '  (' + h + ':' + String(m).padStart(2, '0') + ')');
+  setT('twDec', nwNum(t / 60, 2)); setT('twMin', nwNum(t, 0));
+  if(night && note) note.textContent = tr('twNight');
+}
+function tmCalc(){
+  if(!$('tmTime')) return;
+  const a = twMins($('tmTime').value), h = $('tmH').value === '' ? 0 : get('tmH'), mi = $('tmM').value === '' ? 0 : get('tmM');
+  if(isNaN(a) || !(h >= 0) || !(mi >= 0)){ setT('tmOut', '—'); return; }
+  const d = Math.round(h * 60 + mi), t = $('tmOp').value === 'sub' ? a - d : a + d;
+  const day = Math.floor(t / 1440), r = ((t % 1440) + 1440) % 1440, hh = Math.floor(r / 60), mm = r % 60, p = x => String(x).padStart(2, '0');
+  let out = p(hh) + ':' + p(mm);
+  if(pageLangCode() === 'en') out += ' (' + ((hh + 11) % 12 + 1) + ':' + p(mm) + (hh < 12 ? ' AM' : ' PM') + ')';
+  if(day === 1) out += ' — ' + tr('tmNext'); else if(day === -1) out += ' — ' + tr('tmPrev');
+  const dn = n => pageLangCode() !== 'ar' ? String(n) : n <= 10 ? n + ' أيام' : n + ' يومًا';   /* n >= 2 here */
+  if(day > 1) out += ' — ' + tr('tmLater').replace('{n}', dn(day)); else if(day < -1) out += ' — ' + tr('tmEarlier').replace('{n}', dn(-day));
+  setT('tmOut', out);
+}
 
 /* Week number (ISO 8601: weeks start on Monday; week 1 contains the year's first Thursday) and day of the year. */
 function wkCalc(){
@@ -4031,12 +4058,12 @@ function wkCalc(){
 }
 function nwInit(){
   const w = $('wkDate'); if(w && !w.value) w.value = new Date().toISOString().slice(0, 10);
-  sleepCalc(); romanCalc(); nbCalc(); pfCalc(); durCalc(); wkCalc(); if($('pwLen')) pwGo();
+  sleepCalc(); romanCalc(); nbCalc(); pfCalc(); durCalc(); twCalc(); tmCalc(); wkCalc(); if($('pwLen')) pwGo();
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
   const id = (e.target && e.target.id) || '';
   if(/^sleep/.test(id)) sleepCalc(); else if(/^rom/.test(id)) romanCalc(); else if(/^nb/.test(id)) nbCalc();
-  else if(/^pf/.test(id)) pfCalc(); else if(/^dur/.test(id)) durCalc(); else if(/^wk/.test(id)) wkCalc(); else if(/^pw/.test(id) && id !== 'pwOut') pwGo();
+  else if(/^pf/.test(id)) pfCalc(); else if(/^dur/.test(id)) durCalc(); else if(/^tw/.test(id)) twCalc(); else if(/^tm/.test(id)) tmCalc(); else if(/^wk/.test(id)) wkCalc(); else if(/^pw/.test(id) && id !== 'pwOut') pwGo();
 }));
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#pwGo, #pwCopy');
@@ -8485,3 +8512,20 @@ function mkpCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^mkp[A-Z]/.test(e.target.id || '')) mkpCalc(); }));
 document.addEventListener('numera:languagechange', mkpCalc); document.addEventListener('DOMContentLoaded', mkpCalc);
+/* Marks needed for a target percentage (17 Dec 2026). */
+function mkrCalc(){
+  if(!$('mkrT')) return;
+  const ids = ['mkrNeed', 'mkrLeft', 'mkrPct'], msg = $('mkrMsg');
+  const tg = b4In('mkrT'), mx = b4In('mkrMax'), hv = isNaN(b4In('mkrHave')) ? 0 : b4In('mkrHave'), hm = isNaN(b4In('mkrHaveMax')) ? 0 : b4In('mkrHaveMax');
+  if(msg) msg.textContent = '';
+  if(!(tg >= 0 && tg <= 100) || !(mx > 0) || !(hv >= 0) || !(hm >= 0) || hv > hm || hm > mx){ ids.forEach(i => setT(i, '—')); return; }
+  const need = tg * mx / 100, left = need - hv, rem = mx - hm;
+  setT('mkrNeed', '\u2066' + mkpN(need) + ' / ' + mkpN(mx) + '\u2069');
+  const pe = $('mkrPct'); if(pe) pe.dir = left <= 1e-9 ? 'auto' : 'ltr';
+  if(left <= 1e-9){ setT('mkrLeft', '0'); setT('mkrPct', tr('mkrDone')); return; }
+  setT('mkrLeft', '\u2066' + mkpN(left) + (rem > 0 ? ' / ' + mkpN(rem) : '') + '\u2069');
+  setT('mkrPct', rem > 0 ? mkpPct(left / rem * 100) : '—');
+  if(left > rem + 1e-9 && msg) msg.textContent = msg.dataset.imp || '';
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^mkr[A-Z]/.test(e.target.id || '')) mkrCalc(); }));
+document.addEventListener('numera:languagechange', mkrCalc); document.addEventListener('DOMContentLoaded', mkrCalc);
