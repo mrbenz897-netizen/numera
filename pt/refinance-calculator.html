@@ -128,6 +128,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Parcela de um financiamento pela tabela Price: M = P·r / (1 − (1 + r)^−n), com r = taxa anual ÷ 12 e n = meses. Economia mensal = M antiga − M nova; equilíbrio = custos ÷ economia mensal, arredondado para cima. Economia líquida = M antiga × meses restantes − (M nova × novos meses + custos). Supõe taxas fixas e capitalização mensal; não inclui impostos, seguros nem o valor do dinheiro no tempo.</span></p>
 </div>
 
+<!--cox-->
+<div class="calc" id="cox">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Refinanciamento com saque: quanto dá para pegar?</h2></div>
+  <p class="desc">Os bancos limitam o novo empréstimo a uma parte do valor do imóvel (LTV). Informe o valor, o saldo devedor e o LTV máximo.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="coxH">Valor do imóvel (avaliação)</label><input id="coxH" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="coxB">Saldo devedor atual</label><input id="coxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="coxM">LTV máximo (%)</label><input id="coxM" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Empréstimo máximo</span><b id="coxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valor liberado antes dos custos</span><span class="big" id="coxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>LTV atual</span><b id="coxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="coxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Empréstimo máximo = valor do imóvel × LTV máximo. Valor liberado = empréstimo máximo − saldo devedor; avaliação, cartório, ITBI quando houver e tarifas saem daí. No Brasil, o crédito com garantia de imóvel (home equity) costuma liberar até 50–60 % do valor do imóvel; cada banco define seus limites.</span></p>
+</div>
+<!--/cox-->
+
 <article class="article"><div class="article-body">
   <h2>Quando o refinanciamento compensa</h2>
   <p>Refinanciar é trocar o financiamento por um novo, geralmente com taxa menor. Dois números importam: o mês de equilíbrio — quando a economia mensal pagou os custos — e o custo total no prazo. Se você pretende vender ou quitar antes desse mês, perde dinheiro. Exemplo: 250.000 restantes em 25 anos a 6,8 %, custos de 4.000:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nova taxa · anos</th><th>Nova parcela mensal</th><th>Economia mensal</th><th>Ponto de equilíbrio (meses)</th><th>Economia líquida total (após custos)</th></tr></thead><tbody><tr><td>6,3 % · 25</td><td dir="ltr">1.656,91</td><td dir="ltr">78,27</td><td dir="ltr">52</td><td dir="ltr">19.481</td></tr><tr><td>5,9 % · 25</td><td dir="ltr">1.595,51</td><td dir="ltr">139,67</td><td dir="ltr">29</td><td dir="ltr">37.902</td></tr><tr><td>5,5 % · 25</td><td dir="ltr">1.535,22</td><td dir="ltr">199,96</td><td dir="ltr">21</td><td dir="ltr">55.988</td></tr><tr><td>5,9 % · 30</td><td dir="ltr">1.482,84</td><td dir="ltr">252,34</td><td dir="ltr">16</td><td dir="ltr">−17.269</td></tr><tr><td>5,9 % · 20</td><td dir="ltr">1.776,68</td><td dir="ltr">−41,50</td><td dir="ltr">—</td><td dir="ltr">90.150</td></tr></tbody></table></div>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Parcela menor é sempre economia?</div><div class="faq-a">Não. Alongar o prazo pode reduzir a parcela e aumentar os juros totais; veja a economia líquida.</div></div>
   <div class="faq-item"><div class="faq-q">Quais custos devo incluir?</div><div class="faq-a">Tudo o que o refinanciamento custa: tarifas, avaliação, cartório, impostos da operação e multa por quitação do contrato anterior, se houver.</div></div>
   <div class="faq-item"><div class="faq-q">A calculadora inclui impostos e seguros?</div><div class="faq-a">Não. Compara apenas amortização e juros com taxas fixas.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto posso pegar com um imóvel de R$ 400.000?</div><div class="faq-a">Com R$ 200.000 de saldo e LTV máximo de 80 %, o novo empréstimo pode chegar a R$ 320.000, cerca de R$ 120.000 liberados antes dos custos. Com limite de 60 %, seriam R$ 40.000. Seu LTV atual é 50 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -192,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de refinanciamento","item":"https://calcrely.com/pt/refinance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de refinanciamento","url":"https://calcrely.com/pt/refinance-calculator.html","description":"Calculadora de refinanciamento ou portabilidade de crédito grátis: compare seu financiamento atual com nova taxa e prazo, incluindo custos.","inLanguage":"pt","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo o ponto de equilíbrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os custos pela economia mensal: 4.000 ÷ 139,67 ≈ 28,6, ou seja, 29 meses."}}, {"@type": "Question", "name": "Parcela menor é sempre economia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Alongar o prazo pode reduzir a parcela e aumentar os juros totais; veja a economia líquida."}}, {"@type": "Question", "name": "Quais custos devo incluir?", "acceptedAnswer": {"@type": "Answer", "text": "Tudo o que o refinanciamento custa: tarifas, avaliação, cartório, impostos da operação e multa por quitação do contrato anterior, se houver."}}, {"@type": "Question", "name": "A calculadora inclui impostos e seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Compara apenas amortização e juros com taxas fixas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo o ponto de equilíbrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os custos pela economia mensal: 4.000 ÷ 139,67 ≈ 28,6, ou seja, 29 meses."}}, {"@type": "Question", "name": "Parcela menor é sempre economia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Alongar o prazo pode reduzir a parcela e aumentar os juros totais; veja a economia líquida."}}, {"@type": "Question", "name": "Quais custos devo incluir?", "acceptedAnswer": {"@type": "Answer", "text": "Tudo o que o refinanciamento custa: tarifas, avaliação, cartório, impostos da operação e multa por quitação do contrato anterior, se houver."}}, {"@type": "Question", "name": "A calculadora inclui impostos e seguros?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Compara apenas amortização e juros com taxas fixas."}}, {"@type": "Question", "name": "Quanto posso pegar com um imóvel de R$ 400.000?", "acceptedAnswer": {"@type": "Answer", "text": "Com R$ 200.000 de saldo e LTV máximo de 80 %, o novo empréstimo pode chegar a R$ 320.000, cerca de R$ 120.000 liberados antes dos custos. Com limite de 60 %, seriam R$ 40.000. Seu LTV atual é 50 %."}}]}</script>
 </body>
 </html>

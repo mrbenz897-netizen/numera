@@ -129,6 +129,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Monthly payment of a fully amortizing loan: M = P·r / (1 − (1 + r)^−n), with r = annual rate ÷ 12 and n = months. Monthly saving = old M − new M; break-even = costs ÷ monthly saving, rounded up. Net saving = old M × remaining months − (new M × new months + costs). Assumes fixed rates and monthly compounding; ignores taxes, insurance and the time value of money.</span></p>
 </div>
 
+<!--cox-->
+<div class="calc" id="cox">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cash-Out Refinance: How Much Can You Borrow?</h2></div>
+  <p class="desc">Lenders cap a new loan at a share of the home value (loan-to-value, LTV). Enter the value, what you still owe and the lender’s maximum LTV.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="coxH">Home value (appraised)</label><input id="coxH" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="coxB">Current loan balance</label><input id="coxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="coxM">Maximum loan-to-value (%)</label><input id="coxM" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Maximum new loan</span><b id="coxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Cash available before costs</span><span class="big" id="coxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Current loan-to-value</span><b id="coxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="coxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Maximum loan = home value × maximum LTV. Cash available = maximum loan − current balance; closing costs and points come out of it. Conventional cash-out loans in the US are commonly capped at 80 % LTV, and a home equity loan or HELOC often at 80–90 % combined LTV; lenders set their own limits.</span></p>
+</div>
+<!--/cox-->
+
 <article class="article"><div class="article-body">
   <h2>When refinancing pays off</h2>
   <p>Refinancing replaces your loan with a new one, usually to get a lower rate. Two numbers matter: the break-even month — when monthly savings have repaid the closing costs — and the total cost over the life of the loan. If you plan to sell or repay before the break-even month, refinancing loses money. Example: 250,000 left over 25 years at 6.8 %, refinancing costs 4,000:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>New rate · years</th><th>New monthly payment</th><th>Monthly saving</th><th>Break-even (months)</th><th>Net lifetime saving (after costs)</th></tr></thead><tbody><tr><td>6.3 % · 25</td><td dir="ltr">1,656.91</td><td dir="ltr">78.27</td><td dir="ltr">52</td><td dir="ltr">19,481</td></tr><tr><td>5.9 % · 25</td><td dir="ltr">1,595.51</td><td dir="ltr">139.67</td><td dir="ltr">29</td><td dir="ltr">37,902</td></tr><tr><td>5.5 % · 25</td><td dir="ltr">1,535.22</td><td dir="ltr">199.96</td><td dir="ltr">21</td><td dir="ltr">55,988</td></tr><tr><td>5.9 % · 30</td><td dir="ltr">1,482.84</td><td dir="ltr">252.34</td><td dir="ltr">16</td><td dir="ltr">−17,269</td></tr><tr><td>5.9 % · 20</td><td dir="ltr">1,776.68</td><td dir="ltr">−41.50</td><td dir="ltr">—</td><td dir="ltr">90,150</td></tr></tbody></table></div>
@@ -151,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Is a lower monthly payment always a saving?</div><div class="faq-a">No. Extending the term can lower the payment while raising the total interest; check the net lifetime saving.</div></div>
   <div class="faq-item"><div class="faq-q">What costs should I include?</div><div class="faq-a">Everything you pay to refinance: lender fees, points, valuation, legal or notary fees and any prepayment penalty on the old loan.</div></div>
   <div class="faq-item"><div class="faq-q">Does the calculator include taxes and insurance?</div><div class="faq-a">No. It compares principal and interest only, with fixed rates.</div></div>
+  <div class="faq-item"><div class="faq-q">How much cash can I take out of a $400,000 home?</div><div class="faq-a">With $200,000 owed and an 80 % LTV cap, the new loan can be up to $320,000, so about $120,000 is available before closing costs. Your current LTV is 50 %. At a 90 % cap it would be $160,000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,6 +214,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Refinance Calculator","item":"https://calcrely.com/refinance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Refinance Calculator","url":"https://calcrely.com/refinance-calculator.html","description":"Free mortgage refinance calculator: compare your current loan with a new rate and term, including closing costs, to see the new monthly payment.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the break-even point of a refinance?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the refinancing costs by the monthly saving. 4,000 ÷ 139.67 ≈ 28.6, so it takes 29 months to break even."}}, {"@type": "Question", "name": "Is a lower monthly payment always a saving?", "acceptedAnswer": {"@type": "Answer", "text": "No. Extending the term can lower the payment while raising the total interest; check the net lifetime saving."}}, {"@type": "Question", "name": "What costs should I include?", "acceptedAnswer": {"@type": "Answer", "text": "Everything you pay to refinance: lender fees, points, valuation, legal or notary fees and any prepayment penalty on the old loan."}}, {"@type": "Question", "name": "Does the calculator include taxes and insurance?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares principal and interest only, with fixed rates."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the break-even point of a refinance?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the refinancing costs by the monthly saving. 4,000 ÷ 139.67 ≈ 28.6, so it takes 29 months to break even."}}, {"@type": "Question", "name": "Is a lower monthly payment always a saving?", "acceptedAnswer": {"@type": "Answer", "text": "No. Extending the term can lower the payment while raising the total interest; check the net lifetime saving."}}, {"@type": "Question", "name": "What costs should I include?", "acceptedAnswer": {"@type": "Answer", "text": "Everything you pay to refinance: lender fees, points, valuation, legal or notary fees and any prepayment penalty on the old loan."}}, {"@type": "Question", "name": "Does the calculator include taxes and insurance?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares principal and interest only, with fixed rates."}}, {"@type": "Question", "name": "How much cash can I take out of a $400,000 home?", "acceptedAnswer": {"@type": "Answer", "text": "With $200,000 owed and an 80 % LTV cap, the new loan can be up to $320,000, so about $120,000 is available before closing costs. Your current LTV is 50 %. At a 90 % cap it would be $160,000."}}]}</script>
 </body>
 </html>

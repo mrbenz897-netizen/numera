@@ -124,6 +124,25 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُقرأ المدخلات كأعداد صحيحة دقيقة (BigInt في جافاسكربت)، فلا يحدث تقريب حتى مع الأعداد الطويلة جدًا. القسمة تعطي ناتجًا صحيحًا مقطوعًا نحو الصفر مع الباقي بنظام الإدخال، وعمليات البت على الأعداد السالبة تستخدم المتمم الثنائي كما في معظم لغات البرمجة.</span></p>
 </div>
 
+<!--tcx-->
+<div class="calc" id="tcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>المتمم الثنائي للأعداد ذات الإشارة</h2></div>
+  <p class="desc">كيف يخزن الحاسوب الأعداد السالبة: أدخل عددًا صحيحًا بإشارة وحجم الكلمة لترى بتات المتمم الثنائي والقيمة الست عشرية والبتات نفسها مقروءة بلا إشارة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tcxN">حجم الكلمة</label><select id="tcxN"><option value="8" selected>8 بت</option><option value="16">16 بت</option><option value="32">32 بت</option></select></div>
+    <div class="field"><label for="tcxV">العدد العشري بإشارته</label><input id="tcxV" type="number" step="1" value="-5" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المتمم الثنائي</span><span class="big" id="tcxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>الست عشري</span><b id="tcxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>البتات نفسها بلا إشارة</span><b id="tcxU" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tcxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>العدد الصحيح ذو الإشارة بطول <span dir="ltr">n</span> بت يتسع من سالب نصف المدى حتى نصفه ناقص واحد، أي من −128 إلى 127 في 8 بت. ويُخزن العدد السالب بإضافته إلى 2 مرفوعة للأس <span dir="ltr">n</span>، أي بقلب كل بتات قيمته المطلقة ثم إضافة 1. والبت الأعلى هو بت الإشارة. ولهذا يظهر −1 في 8 بت على أنه 255 أي <span dir="ltr">FF</span> عند قراءته بلا إشارة.</span></p>
+</div>
+<!--/tcx-->
+
 <article class="article"><div class="article-body">
   <h2>كيف تتم العمليات بالنظامين الثنائي والست عشري</h2>
   <p>كل نظام يتبع قواعد النظام العشري نفسها: تُجمع الأرقام عمودًا عمودًا، وينتقل «الحمل» إلى العمود التالي عندما يصل الرقم إلى قيمة الأساس. ففي الثنائي 1 + 1 = 10، وفي الست عشري F + 1 = 10. ويشيع النظام الست عشري في الحوسبة لأن كل رقم فيه يساوي أربعة أرقام ثنائية (بتات) بالضبط، فالعدد 1011 0110 يساوي B6. يعرض الجدول المدخلين الافتراضيين 1011 (أي 11) و110 (أي 6) مع كل عملية:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>العملية</th><th>المدخل الثنائي</th><th>ثنائي</th><th>عشري</th><th>ست عشري</th></tr></thead><tbody><tr><td>جمع (+)</td><td dir="ltr">1011 + 110</td><td dir="ltr">10001</td><td dir="ltr">17</td><td dir="ltr">11</td></tr><tr><td>طرح (−)</td><td dir="ltr">1011 − 110</td><td dir="ltr">101</td><td dir="ltr">5</td><td dir="ltr">5</td></tr><tr><td>ضرب (×)</td><td dir="ltr">1011 × 110</td><td dir="ltr">1000010</td><td dir="ltr">66</td><td dir="ltr">42</td></tr><tr><td>قسمة (÷، عدد صحيح)</td><td dir="ltr">1011 ÷ 110</td><td dir="ltr">1 r 101</td><td dir="ltr">1</td><td dir="ltr">1</td></tr><tr><td>AND على مستوى البت</td><td dir="ltr">1011 AND 110</td><td dir="ltr">10</td><td dir="ltr">2</td><td dir="ltr">2</td></tr><tr><td>OR على مستوى البت</td><td dir="ltr">1011 OR 110</td><td dir="ltr">1111</td><td dir="ltr">15</td><td dir="ltr">F</td></tr><tr><td>XOR على مستوى البت</td><td dir="ltr">1011 XOR 110</td><td dir="ltr">1101</td><td dir="ltr">13</td><td dir="ltr">D</td></tr></tbody></table></div>
@@ -146,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">كيف تتم القسمة الثنائية هنا؟</div><div class="faq-a">تعطي الحاسبة ناتج القسمة الصحيح والباقي مثل القسمة المطولة: 1011 ÷ 110 = 1 والباقي 101 (أي 11 ÷ 6 = 1 والباقي 5).</div></div>
   <div class="faq-item"><div class="faq-q">ما الفرق بين OR وXOR؟</div><div class="faq-a">OR تعطي 1 إذا كان أحد البتين على الأقل 1، أما XOR فتعطي 1 فقط إذا اختلف البتان؛ لذلك 1 OR 1 = 1 بينما 1 XOR 1 = 0.</div></div>
   <div class="faq-item"><div class="faq-q">هل يوجد حد لطول العدد؟</div><div class="faq-a">يمكن أن يصل العدد إلى 4,096 رقمًا، والحساب يتم بأعداد صحيحة دقيقة فلا تضيع أي دقة.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يساوي −5 بالمتمم الثنائي في 8 بت؟</div><div class="faq-a"><span dir="ltr">1111 1011</span>، أي <span dir="ltr">FB</span> بالست عشري. وعند قراءة البتات نفسها بلا إشارة تساوي 251 أي 256 ناقص 5. وفي 16 بت يكون −1000 هو <span dir="ltr">FC18</span> ويساوي 64536 بلا إشارة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -188,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة النظام الثنائي والست عشري","item":"https://calcrely.com/ar/binary-hex-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة النظام الثنائي والست عشري","url":"https://calcrely.com/ar/binary-hex-calculator.html","description":"حاسبة مجانية للأنظمة الثنائي والثماني والعشري والست عشري: اجمع واطرح واضرب واقسم الأعداد الصحيحة بأي نظام منها، أو طبّق عمليات البت AND وOR وXOR.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجمع الأعداد الثنائية؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع عمودًا عمودًا من اليمين: 0+0=0 و0+1=1 و1+1=10 (اكتب 0 واحمل 1) و1+1+1=11 (اكتب 1 واحمل 1). مثال: 1011 + 110 = 10001، أي 11 + 6 = 17 بالعشري."}}, {"@type": "Question", "name": "كيف تتم القسمة الثنائية هنا؟", "acceptedAnswer": {"@type": "Answer", "text": "تعطي الحاسبة ناتج القسمة الصحيح والباقي مثل القسمة المطولة: 1011 ÷ 110 = 1 والباقي 101 (أي 11 ÷ 6 = 1 والباقي 5)."}}, {"@type": "Question", "name": "ما الفرق بين OR وXOR؟", "acceptedAnswer": {"@type": "Answer", "text": "OR تعطي 1 إذا كان أحد البتين على الأقل 1، أما XOR فتعطي 1 فقط إذا اختلف البتان؛ لذلك 1 OR 1 = 1 بينما 1 XOR 1 = 0."}}, {"@type": "Question", "name": "هل يوجد حد لطول العدد؟", "acceptedAnswer": {"@type": "Answer", "text": "يمكن أن يصل العدد إلى 4,096 رقمًا، والحساب يتم بأعداد صحيحة دقيقة فلا تضيع أي دقة."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجمع الأعداد الثنائية؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع عمودًا عمودًا من اليمين: 0+0=0 و0+1=1 و1+1=10 (اكتب 0 واحمل 1) و1+1+1=11 (اكتب 1 واحمل 1). مثال: 1011 + 110 = 10001، أي 11 + 6 = 17 بالعشري."}}, {"@type": "Question", "name": "كيف تتم القسمة الثنائية هنا؟", "acceptedAnswer": {"@type": "Answer", "text": "تعطي الحاسبة ناتج القسمة الصحيح والباقي مثل القسمة المطولة: 1011 ÷ 110 = 1 والباقي 101 (أي 11 ÷ 6 = 1 والباقي 5)."}}, {"@type": "Question", "name": "ما الفرق بين OR وXOR؟", "acceptedAnswer": {"@type": "Answer", "text": "OR تعطي 1 إذا كان أحد البتين على الأقل 1، أما XOR فتعطي 1 فقط إذا اختلف البتان؛ لذلك 1 OR 1 = 1 بينما 1 XOR 1 = 0."}}, {"@type": "Question", "name": "هل يوجد حد لطول العدد؟", "acceptedAnswer": {"@type": "Answer", "text": "يمكن أن يصل العدد إلى 4,096 رقمًا، والحساب يتم بأعداد صحيحة دقيقة فلا تضيع أي دقة."}}, {"@type": "Question", "name": "كم يساوي −5 بالمتمم الثنائي في 8 بت؟", "acceptedAnswer": {"@type": "Answer", "text": "1111 1011، أي FB بالست عشري. وعند قراءة البتات نفسها بلا إشارة تساوي 251 أي 256 ناقص 5. وفي 16 بت يكون −1000 هو FC18 ويساوي 64536 بلا إشارة."}}]}</script>
 </body>
 </html>

@@ -130,6 +130,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القسط الشهري لقرض يُسدَّد بالكامل: M = P·r / (1 − (1 + r)^−n) حيث r = السعر السنوي ÷ 12 و n = عدد الأشهر. التوفير الشهري = القسط القديم − الجديد؛ ونقطة التعادل = التكاليف ÷ التوفير الشهري مقربة لأعلى. صافي التوفير = القسط القديم × الأشهر المتبقية − (القسط الجديد × الأشهر الجديدة + التكاليف). تفترض أسعارًا ثابتة ورسملة شهرية، ولا تشمل الضرائب والتأمين والقيمة الزمنية للمال.</span></p>
 </div>
 
+<!--cox-->
+<div class="calc" id="cox">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>إعادة التمويل مع سحب نقدي: كم يمكنك أن تقترض؟</h2></div>
+  <p class="desc">يحدد المقرض القرض الجديد بنسبة من قيمة العقار تُسمى نسبة القرض إلى القيمة. أدخل القيمة والمتبقي عليك وأقصى نسبة يسمح بها المقرض.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="coxH">قيمة العقار حسب التقييم</label><input id="coxH" type="number" step="any" min="0" value="400000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="coxB">رصيد القرض الحالي</label><input id="coxB" type="number" step="any" min="0" value="200000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="coxM">أقصى نسبة للقرض إلى القيمة</label><input id="coxM" type="number" step="any" min="0" value="80" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>أقصى قرض جديد</span><b id="coxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">النقد المتاح قبل التكاليف</span><span class="big" id="coxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>نسبة القرض الحالية إلى القيمة</span><b id="coxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="coxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>أقصى قرض = قيمة العقار × أقصى نسبة. والنقد المتاح = أقصى قرض − الرصيد الحالي، وتُخصم منه رسوم الإغلاق والنقاط. وفي أمريكا يُحدد قرض السحب النقدي التقليدي غالبًا عند 80 بالمئة، وقروض ضمان العقار عند 80 إلى 90 بالمئة مجتمعة، ولكل مقرض حدوده وقواعد البنك المركزي في بلدك.</span></p>
+</div>
+<!--/cox-->
+
 <article class="article"><div class="article-body">
   <h2>متى تكون إعادة التمويل مجدية</h2>
   <p>إعادة التمويل تعني استبدال قرضك بقرض جديد، غالبًا للحصول على سعر أقل. والمهم رقمان: شهر التعادل — حين يغطي التوفير الشهري تكاليف إعادة التمويل — والتكلفة الكلية على مدى القرض. فإذا كنت تنوي البيع أو السداد قبل شهر التعادل فإعادة التمويل تخسرك مالًا. مثال: 250,000 متبقية على 25 سنة بسعر 6.8 % وتكاليف إعادة تمويل 4,000:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>السعر الجديد · السنوات</th><th>القسط الشهري الجديد</th><th>التوفير الشهري</th><th>نقطة التعادل (أشهر)</th><th>صافي التوفير الكلي (بعد التكاليف)</th></tr></thead><tbody><tr><td>6.3 % · 25</td><td dir="ltr">1,656.91</td><td dir="ltr">78.27</td><td dir="ltr">52</td><td dir="ltr">19,481</td></tr><tr><td>5.9 % · 25</td><td dir="ltr">1,595.51</td><td dir="ltr">139.67</td><td dir="ltr">29</td><td dir="ltr">37,902</td></tr><tr><td>5.5 % · 25</td><td dir="ltr">1,535.22</td><td dir="ltr">199.96</td><td dir="ltr">21</td><td dir="ltr">55,988</td></tr><tr><td>5.9 % · 30</td><td dir="ltr">1,482.84</td><td dir="ltr">252.34</td><td dir="ltr">16</td><td dir="ltr">−17,269</td></tr><tr><td>5.9 % · 20</td><td dir="ltr">1,776.68</td><td dir="ltr">−41.50</td><td dir="ltr">—</td><td dir="ltr">90,150</td></tr></tbody></table></div>
@@ -152,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">هل القسط الشهري الأقل توفير دائمًا؟</div><div class="faq-a">لا. إطالة المدة قد تخفض القسط وترفع إجمالي الفائدة؛ راجع صافي التوفير الكلي.</div></div>
   <div class="faq-item"><div class="faq-q">ما التكاليف التي أدخلها؟</div><div class="faq-a">كل ما تدفعه لإعادة التمويل: رسوم الجهة الممولة والنقاط والتقييم والرسوم القانونية أو التوثيق وأي غرامة سداد مبكر على القرض القديم.</div></div>
   <div class="faq-item"><div class="faq-q">هل تشمل الحاسبة الضرائب والتأمين؟</div><div class="faq-a">لا. تقارن أصل القرض والفائدة فقط بأسعار ثابتة.</div></div>
+  <div class="faq-item"><div class="faq-q">كم نقدًا يمكنني سحبه من عقار قيمته 400000؟</div><div class="faq-a">إذا كان المتبقي 200000 وأقصى نسبة 80 بالمئة فيمكن أن يصل القرض الجديد إلى 320000، أي نحو 120000 نقدًا قبل رسوم الإغلاق. ونسبتك الحالية 50 بالمئة. وبحد 90 بالمئة يصبح المتاح 160000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -194,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة إعادة التمويل","item":"https://calcrely.com/ar/refinance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة إعادة التمويل","url":"https://calcrely.com/ar/refinance-calculator.html","description":"حاسبة إعادة تمويل مجانية للرهن العقاري والقروض: قارن قرضك الحالي بسعر ومدة جديدين مع تكاليف إعادة التمويل لترى القسط الجديد والتوفير الشهري وشهر التعادل.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نقطة التعادل لإعادة التمويل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم تكاليف إعادة التمويل على التوفير الشهري: 4,000 ÷ 139.67 ≈ 28.6، أي تحتاج 29 شهرًا للتعادل."}}, {"@type": "Question", "name": "هل القسط الشهري الأقل توفير دائمًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. إطالة المدة قد تخفض القسط وترفع إجمالي الفائدة؛ راجع صافي التوفير الكلي."}}, {"@type": "Question", "name": "ما التكاليف التي أدخلها؟", "acceptedAnswer": {"@type": "Answer", "text": "كل ما تدفعه لإعادة التمويل: رسوم الجهة الممولة والنقاط والتقييم والرسوم القانونية أو التوثيق وأي غرامة سداد مبكر على القرض القديم."}}, {"@type": "Question", "name": "هل تشمل الحاسبة الضرائب والتأمين؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تقارن أصل القرض والفائدة فقط بأسعار ثابتة."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نقطة التعادل لإعادة التمويل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم تكاليف إعادة التمويل على التوفير الشهري: 4,000 ÷ 139.67 ≈ 28.6، أي تحتاج 29 شهرًا للتعادل."}}, {"@type": "Question", "name": "هل القسط الشهري الأقل توفير دائمًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. إطالة المدة قد تخفض القسط وترفع إجمالي الفائدة؛ راجع صافي التوفير الكلي."}}, {"@type": "Question", "name": "ما التكاليف التي أدخلها؟", "acceptedAnswer": {"@type": "Answer", "text": "كل ما تدفعه لإعادة التمويل: رسوم الجهة الممولة والنقاط والتقييم والرسوم القانونية أو التوثيق وأي غرامة سداد مبكر على القرض القديم."}}, {"@type": "Question", "name": "هل تشمل الحاسبة الضرائب والتأمين؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تقارن أصل القرض والفائدة فقط بأسعار ثابتة."}}, {"@type": "Question", "name": "كم نقدًا يمكنني سحبه من عقار قيمته 400000؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كان المتبقي 200000 وأقصى نسبة 80 بالمئة فيمكن أن يصل القرض الجديد إلى 320000، أي نحو 120000 نقدًا قبل رسوم الإغلاق. ونسبتك الحالية 50 بالمئة. وبحد 90 بالمئة يصبح المتاح 160000."}}]}</script>
 </body>
 </html>

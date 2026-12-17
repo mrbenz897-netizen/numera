@@ -128,6 +128,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cuota de un préstamo de amortización completa: M = P·r / (1 − (1 + r)^−n), con r = tipo anual ÷ 12 y n = meses. Ahorro mensual = M anterior − M nueva; equilibrio = gastos ÷ ahorro mensual, redondeado hacia arriba. Ahorro neto = M anterior × meses restantes − (M nueva × meses nuevos + gastos). Supone tipos fijos y capitalización mensual; no incluye impuestos, seguros ni el valor temporal del dinero.</span></p>
 </div>
 
+<!--cox-->
+<div class="calc" id="cox">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Refinanciación con liquidez: ¿cuánto puedes pedir?</h2></div>
+  <p class="desc">Los bancos limitan el nuevo préstamo a una parte del valor de la vivienda (LTV). Introduce el valor, lo que debes y el LTV máximo.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="coxH">Valor de la vivienda (tasación)</label><input id="coxH" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="coxB">Saldo pendiente</label><input id="coxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="coxM">LTV máximo (%)</label><input id="coxM" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Préstamo máximo</span><b id="coxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Liquidez disponible antes de gastos</span><span class="big" id="coxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>LTV actual</span><b id="coxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="coxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Préstamo máximo = valor × LTV máximo. Liquidez = préstamo máximo − saldo pendiente; tasación, notaría y comisiones salen de ahí. En España los bancos suelen financiar hasta el 80 % del valor de tasación en vivienda habitual y menos en segundas residencias; cada entidad fija sus límites.</span></p>
+</div>
+<!--/cox-->
+
 <article class="article"><div class="article-body">
   <h2>Cuándo compensa refinanciar</h2>
   <p>Refinanciar es sustituir tu préstamo por otro, normalmente con un tipo más bajo. Importan dos cifras: el mes de equilibrio —cuando el ahorro mensual ha recuperado los gastos— y el coste total durante la vida del préstamo. Si vas a vender o cancelar antes del mes de equilibrio, pierdes dinero. Ejemplo: 250.000 pendientes a 25 años al 6,8 %, gastos de 4.000:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nuevo tipo · años</th><th>Nueva cuota mensual</th><th>Ahorro mensual</th><th>Punto de equilibrio (meses)</th><th>Ahorro neto total (tras gastos)</th></tr></thead><tbody><tr><td>6,3 % · 25</td><td dir="ltr">1.656,91</td><td dir="ltr">78,27</td><td dir="ltr">52</td><td dir="ltr">19.481</td></tr><tr><td>5,9 % · 25</td><td dir="ltr">1.595,51</td><td dir="ltr">139,67</td><td dir="ltr">29</td><td dir="ltr">37.902</td></tr><tr><td>5,5 % · 25</td><td dir="ltr">1.535,22</td><td dir="ltr">199,96</td><td dir="ltr">21</td><td dir="ltr">55.988</td></tr><tr><td>5,9 % · 30</td><td dir="ltr">1.482,84</td><td dir="ltr">252,34</td><td dir="ltr">16</td><td dir="ltr">−17.269</td></tr><tr><td>5,9 % · 20</td><td dir="ltr">1.776,68</td><td dir="ltr">−41,50</td><td dir="ltr">—</td><td dir="ltr">90.150</td></tr></tbody></table></div>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Una cuota más baja siempre es un ahorro?</div><div class="faq-a">No. Alargar el plazo puede bajar la cuota y subir los intereses totales; mira el ahorro neto.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué gastos debo incluir?</div><div class="faq-a">Todo lo que cuesta refinanciar: comisiones, tasación, notaría y registro, y la compensación por amortización anticipada del préstamo anterior.</div></div>
   <div class="faq-item"><div class="faq-q">¿Incluye impuestos y seguros?</div><div class="faq-a">No. Compara solo capital e intereses con tipos fijos.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto puedo sacar de una vivienda de 400.000 €?</div><div class="faq-a">Con 200.000 € pendientes y un LTV máximo del 80 %, el nuevo préstamo puede llegar a 320.000 €, unos 120.000 € de liquidez antes de gastos. Tu LTV actual es del 50 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -192,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de refinanciación","item":"https://calcrely.com/es/refinance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de refinanciación","url":"https://calcrely.com/es/refinance-calculator.html","description":"Calculadora de refinanciación de hipoteca o préstamo gratuita: compara tu préstamo actual con un nuevo tipo y plazo, incluidos los gastos.","inLanguage":"es","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el punto de equilibrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los gastos entre el ahorro mensual: 4.000 ÷ 139,67 ≈ 28,6, es decir, 29 meses."}}, {"@type": "Question", "name": "¿Una cuota más baja siempre es un ahorro?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alargar el plazo puede bajar la cuota y subir los intereses totales; mira el ahorro neto."}}, {"@type": "Question", "name": "¿Qué gastos debo incluir?", "acceptedAnswer": {"@type": "Answer", "text": "Todo lo que cuesta refinanciar: comisiones, tasación, notaría y registro, y la compensación por amortización anticipada del préstamo anterior."}}, {"@type": "Question", "name": "¿Incluye impuestos y seguros?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compara solo capital e intereses con tipos fijos."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el punto de equilibrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los gastos entre el ahorro mensual: 4.000 ÷ 139,67 ≈ 28,6, es decir, 29 meses."}}, {"@type": "Question", "name": "¿Una cuota más baja siempre es un ahorro?", "acceptedAnswer": {"@type": "Answer", "text": "No. Alargar el plazo puede bajar la cuota y subir los intereses totales; mira el ahorro neto."}}, {"@type": "Question", "name": "¿Qué gastos debo incluir?", "acceptedAnswer": {"@type": "Answer", "text": "Todo lo que cuesta refinanciar: comisiones, tasación, notaría y registro, y la compensación por amortización anticipada del préstamo anterior."}}, {"@type": "Question", "name": "¿Incluye impuestos y seguros?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compara solo capital e intereses con tipos fijos."}}, {"@type": "Question", "name": "¿Cuánto puedo sacar de una vivienda de 400.000 €?", "acceptedAnswer": {"@type": "Answer", "text": "Con 200.000 € pendientes y un LTV máximo del 80 %, el nuevo préstamo puede llegar a 320.000 €, unos 120.000 € de liquidez antes de gastos. Tu LTV actual es del 50 %."}}]}</script>
 </body>
 </html>

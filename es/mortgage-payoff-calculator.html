@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cuota normal M = P·r / (1 − (1 + r)^−n), r = tipo anual ÷ 12. Luego se simula el préstamo mes a mes: interés = saldo × r, y la cuota (más el extra) reduce el saldo hasta cero. La amortización puntual se resta primero. Intereses ahorrados = intereses totales del plan normal − intereses con pagos extra. Se supone tipo fijo.</span></p>
 </div>
 
+<!--mqx-->
+<div class="calc" id="mqx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cuota para terminar la hipoteca en una fecha</h2></div>
+  <p class="desc">Pon tu propia fecha de fin: introduce el capital pendiente, el tipo y los años en que quieres liquidarla para ver la cuota mensual necesaria.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mqxB">Capital pendiente</label><input id="mqxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="mqxR">Tipo de interés (% anual)</label><input id="mqxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="mqxY">Liquidar en (años)</label><input id="mqxY" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Cuota mensual necesaria</span><span class="big" id="mqxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Intereses totales</span><b id="mqxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total pagado</span><b id="mqxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mqxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cuota = C × r ÷ (1 − (1 + r)^−n), con r = tipo anual ÷ 12 y n = años × 12. En España la Ley 5/2019 limita la comisión por amortización anticipada: en hipotecas a tipo fijo, hasta el 2 % los diez primeros años y el 1,5 % después; en variable, hasta el 0,25 % o el 0,15 % según la opción del contrato.</span></p>
+</div>
+<!--/mqx-->
+
 <article class="article"><div class="article-body">
   <h2>Por qué los pagos extra ahorran tanto</h2>
   <p>Al principio de una hipoteca, la mayor parte de la cuota son intereses. Cada importe extra va directo al capital, así que los meses siguientes generan intereses sobre un saldo menor y el efecto se acumula. Ejemplo: 200.000 a 25 años al 6 % tienen una cuota de unos 1.288,60. Distintos pagos extra:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Extra / mes</th><th>Amortización puntual</th><th>Nuevo plazo</th><th>Tiempo ahorrado</th><th>Intereses ahorrados</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">0</td><td dir="ltr">25 años 0 meses</td><td dir="ltr">0 años 0 meses</td><td dir="ltr">0</td></tr><tr><td>100</td><td dir="ltr">0</td><td dir="ltr">21 años 4 meses</td><td dir="ltr">3 años 8 meses</td><td dir="ltr">32.943</td></tr><tr><td>200</td><td dir="ltr">0</td><td dir="ltr">18 años 8 meses</td><td dir="ltr">6 años 4 meses</td><td dir="ltr">55.022</td></tr><tr><td>500</td><td dir="ltr">0</td><td dir="ltr">13 años 9 meses</td><td dir="ltr">11 años 3 meses</td><td dir="ltr">94.341</td></tr><tr><td>0</td><td dir="ltr">20.000</td><td dir="ltr">20 años 1 meses</td><td dir="ltr">4 años 11 meses</td><td dir="ltr">57.701</td></tr><tr><td>200</td><td dir="ltr">20.000</td><td dir="ltr">15 años 7 meses</td><td dir="ltr">9 años 5 meses</td><td dir="ltr">91.094</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">¿Es mejor una amortización puntual que pagos extra mensuales?</div><div class="faq-a">Un pago puntual ahora ahorra más intereses que el mismo total repartido en meses posteriores, porque reduce el saldo antes.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cambia la cuota normal?</div><div class="faq-a">No. La calculadora mantiene la cuota y suma el extra, así que el préstamo termina antes.</div></div>
   <div class="faq-item"><div class="faq-q">¿Puede el banco cobrar por amortizar?</div><div class="faq-a">Algunas hipotecas tienen comisión por amortización anticipada. Revisa tu contrato antes de pagar de más.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué cuota paga 200.000 € al 6 % en 10 años?</div><div class="faq-a">2.220,41 € al mes, con 66.449,20 € de intereses en total. En 5 años serían 3.866,56 € al mes y unos 31.994 € de intereses.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de amortización anticipada","item":"https://calcrely.com/es/mortgage-payoff-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de amortización anticipada","url":"https://calcrely.com/es/mortgage-payoff-calculator.html","description":"Calculadora de amortización anticipada gratuita: mira cómo los pagos extra mensuales o una amortización puntual acortan tu hipoteca, el nuevo plazo.","inLanguage":"es","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto antes pago la hipoteca con 200 extra al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Para 200.000 al 6 % a 25 años, 200 extra al mes liquidan el préstamo en 18 años y 8 meses en lugar de 25, con un ahorro de unos 55.000 en intereses."}}, {"@type": "Question", "name": "¿Es mejor una amortización puntual que pagos extra mensuales?", "acceptedAnswer": {"@type": "Answer", "text": "Un pago puntual ahora ahorra más intereses que el mismo total repartido en meses posteriores, porque reduce el saldo antes."}}, {"@type": "Question", "name": "¿Cambia la cuota normal?", "acceptedAnswer": {"@type": "Answer", "text": "No. La calculadora mantiene la cuota y suma el extra, así que el préstamo termina antes."}}, {"@type": "Question", "name": "¿Puede el banco cobrar por amortizar?", "acceptedAnswer": {"@type": "Answer", "text": "Algunas hipotecas tienen comisión por amortización anticipada. Revisa tu contrato antes de pagar de más."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto antes pago la hipoteca con 200 extra al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Para 200.000 al 6 % a 25 años, 200 extra al mes liquidan el préstamo en 18 años y 8 meses en lugar de 25, con un ahorro de unos 55.000 en intereses."}}, {"@type": "Question", "name": "¿Es mejor una amortización puntual que pagos extra mensuales?", "acceptedAnswer": {"@type": "Answer", "text": "Un pago puntual ahora ahorra más intereses que el mismo total repartido en meses posteriores, porque reduce el saldo antes."}}, {"@type": "Question", "name": "¿Cambia la cuota normal?", "acceptedAnswer": {"@type": "Answer", "text": "No. La calculadora mantiene la cuota y suma el extra, así que el préstamo termina antes."}}, {"@type": "Question", "name": "¿Puede el banco cobrar por amortizar?", "acceptedAnswer": {"@type": "Answer", "text": "Algunas hipotecas tienen comisión por amortización anticipada. Revisa tu contrato antes de pagar de más."}}, {"@type": "Question", "name": "¿Qué cuota paga 200.000 € al 6 % en 10 años?", "acceptedAnswer": {"@type": "Answer", "text": "2.220,41 € al mes, con 66.449,20 € de intereses en total. En 5 años serían 3.866,56 € al mes y unos 31.994 € de intereses."}}]}</script>
 </body>
 </html>

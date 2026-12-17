@@ -129,6 +129,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>用量（kg/m²）=（A + B）÷（A × B）× C × D × 系数，A、B、C 为瓷砖长、宽、厚，D 为缝宽，单位 mm；美制输入先换算为 mm 和 m²。所需量 = kg/m² × 面积；购买量 = 所需量 × (1 + 余量 ÷ 100)；袋数 = 购买量 ÷ 每袋重量，向上取整；每袋可填面积 = 袋重 ÷ kg/m²。</span></p>
 </div>
 
+<!--tlx-->
+<div class="calc" id="tlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>需要多少块瓷砖、几箱</h2></div>
+  <p class="desc">勾缝之前先算瓷砖：输入铺贴面积、瓷砖规格、损耗率和每箱片数。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tlxU">单位</label><select id="tlxU"><option value="m" selected>公制（m²、cm）</option><option value="ft">英制（ft²、in）</option></select></div>
+    <div class="field"><label for="tlxA">铺贴面积（m² 或 ft²）</label><input id="tlxA" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="tlxL">瓷砖长（cm 或 in）</label><input id="tlxL" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="tlxW">瓷砖宽（cm 或 in）</label><input id="tlxW" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="tlxWs">损耗（%）</label><input id="tlxWs" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="tlxB">每箱片数</label><input id="tlxB" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">需购买瓷砖片数</span><span class="big" id="tlxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>箱数</span><b id="tlxBx" dir="ltr">—</b></div>
+    <div class="rrow"><span>单片面积（m² 或 ft²）</span><b id="tlxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>片数 = 面积 × (1 + 损耗 ÷ 100) ÷ 单片面积，向上取整；箱数 = 片数 ÷ 每箱片数，向上取整。直铺损耗约 10%，斜铺、人字铺或转角多的房间按 15% 以上。所有瓷砖尽量买同一批次（同色号），并留几片备用。</span></p>
+</div>
+<!--/tlx-->
+
 <article class="article"><div class="article-body">
   <h2>计算示例</h2>
   <p>300 × 300 mm、厚 8 mm 的瓷砖，缝宽 3 mm：(300 + 300) ÷ (300 × 300) × 8 × 3 × 1.6 = 0.256 kg/m²。12 m² 需要 3.07 kg，加 10 % 余量为 3.38 kg，即 1 袋 5 kg，这种瓷砖约可填 19.5 m²。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>瓷砖（mm）</th><th>缝宽 2 mm</th><th>缝宽 3 mm</th><th>缝宽 5 mm</th><th>缝宽 10 mm</th></tr></thead><tbody><tr><td>100 × 100 × 7 mm</td><td dir="ltr">0.45</td><td dir="ltr">0.67</td><td dir="ltr">1.12</td><td dir="ltr">2.24</td></tr><tr><td>200 × 200 × 8 mm</td><td dir="ltr">0.26</td><td dir="ltr">0.38</td><td dir="ltr">0.64</td><td dir="ltr">1.28</td></tr><tr><td>300 × 300 × 8 mm</td><td dir="ltr">0.17</td><td dir="ltr">0.26</td><td dir="ltr">0.43</td><td dir="ltr">0.85</td></tr><tr><td>300 × 600 × 9 mm</td><td dir="ltr">0.14</td><td dir="ltr">0.22</td><td dir="ltr">0.36</td><td dir="ltr">0.72</td></tr><tr><td>600 × 600 × 10 mm</td><td dir="ltr">0.11</td><td dir="ltr">0.16</td><td dir="ltr">0.27</td><td dir="ltr">0.53</td></tr><tr><td>600 × 1200 × 10 mm</td><td dir="ltr">0.08</td><td dir="ltr">0.12</td><td dir="ltr">0.20</td><td dir="ltr">0.40</td></tr></tbody></table></div>
@@ -151,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">20 平方米的卫生间需要多少填缝剂？</div><div class="faq-a">300 × 300 × 8 mm、3 mm 缝：0.256 × 20 = 5.12 kg，加 10 % 为 5.63 kg，即 2 袋 5 kg。砖更小或缝更宽需要更多。</div></div>
   <div class="faq-item"><div class="faq-q">填缝剂用量公式是什么？</div><div class="faq-a">（A + B）÷（A × B）× C × D × 1.6 = kg/m²，A、B 为瓷砖长宽，C 为厚度，D 为缝宽，单位均为 mm。这是 Mapei 为 Ultracolor Plus 给出的公式。</div></div>
   <div class="faq-item"><div class="faq-q">公式适用于环氧填缝剂吗？</div><div class="faq-a">不能用同一系数。环氧和预拌填缝剂有各自的用量表；请把厂家数值填入系数栏，或按其用量表计算。</div></div>
+  <div class="faq-item"><div class="faq-q">10 平方米需要多少片 30 × 60 cm 的瓷砖？</div><div class="faq-a">每片 0.18 平方米，按 10% 损耗需要 62 片，每箱 8 片则需 8 箱。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"瓷砖填缝剂计算器（用量、袋数、覆盖面积）","item":"https://calcrely.com/zh/grout-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"瓷砖填缝剂计算器（用量、袋数、覆盖面积）","url":"https://calcrely.com/zh/grout-calculator.html","description":"填缝剂用量计算器：输入瓷砖规格、厚度、缝宽和面积，按厂家公式得出填缝剂千克数、所需袋数和每袋可填面积。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "每平方米需要多少填缝剂？", "acceptedAnswer": {"@type": "Answer", "text": "取决于瓷砖和缝宽：300 × 300 × 8 mm、3 mm 缝约 0.26 kg/m²，600 × 600 × 10 mm 约 0.16 kg/m²，100 × 100 × 7 mm 约 0.67 kg/m²。"}}, {"@type": "Question", "name": "20 平方米的卫生间需要多少填缝剂？", "acceptedAnswer": {"@type": "Answer", "text": "300 × 300 × 8 mm、3 mm 缝：0.256 × 20 = 5.12 kg，加 10 % 为 5.63 kg，即 2 袋 5 kg。砖更小或缝更宽需要更多。"}}, {"@type": "Question", "name": "填缝剂用量公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "（A + B）÷（A × B）× C × D × 1.6 = kg/m²，A、B 为瓷砖长宽，C 为厚度，D 为缝宽，单位均为 mm。这是 Mapei 为 Ultracolor Plus 给出的公式。"}}, {"@type": "Question", "name": "公式适用于环氧填缝剂吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能用同一系数。环氧和预拌填缝剂有各自的用量表；请把厂家数值填入系数栏，或按其用量表计算。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "每平方米需要多少填缝剂？", "acceptedAnswer": {"@type": "Answer", "text": "取决于瓷砖和缝宽：300 × 300 × 8 mm、3 mm 缝约 0.26 kg/m²，600 × 600 × 10 mm 约 0.16 kg/m²，100 × 100 × 7 mm 约 0.67 kg/m²。"}}, {"@type": "Question", "name": "20 平方米的卫生间需要多少填缝剂？", "acceptedAnswer": {"@type": "Answer", "text": "300 × 300 × 8 mm、3 mm 缝：0.256 × 20 = 5.12 kg，加 10 % 为 5.63 kg，即 2 袋 5 kg。砖更小或缝更宽需要更多。"}}, {"@type": "Question", "name": "填缝剂用量公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "（A + B）÷（A × B）× C × D × 1.6 = kg/m²，A、B 为瓷砖长宽，C 为厚度，D 为缝宽，单位均为 mm。这是 Mapei 为 Ultracolor Plus 给出的公式。"}}, {"@type": "Question", "name": "公式适用于环氧填缝剂吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能用同一系数。环氧和预拌填缝剂有各自的用量表；请把厂家数值填入系数栏，或按其用量表计算。"}}, {"@type": "Question", "name": "10 平方米需要多少片 30 × 60 cm 的瓷砖？", "acceptedAnswer": {"@type": "Answer", "text": "每片 0.18 平方米，按 10% 损耗需要 62 片，每箱 8 片则需 8 箱。"}}]}</script>
 </body>
 </html>

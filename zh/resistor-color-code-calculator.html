@@ -126,6 +126,24 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>阻值 = 有效数字 × 10^倍率，依据 IEC 60062 表 1。3 环和 4 环：两位数字、倍率（及误差；无误差环时为 ±20 %）。5 环：三位数字、倍率、误差。6 环：在 5 环基础上加一个温度系数环，单位 10⁻⁶/K。</span></p>
 </div>
 
+<!--rpx-->
+<div class="calc" id="rpx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>电阻串联与并联</h2></div>
+  <p class="desc">组合电阻：输入阻值并用空格分隔。可使用 k 和 M，例如 4.7k 或 1M。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpxL">电阻值（Ω）</label><input id="rpxL" type="text" value="100 220 470" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>串联总电阻</span><b id="rpxS" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">并联总电阻</span><span class="big" id="rpxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>电阻个数</span><b id="rpxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>串联时电阻相加：R = R1 + R2 + …；并联时电导相加：1/R = 1/R1 + 1/R2 + …，因此并联总值总是小于最小的那个电阻。两个相同电阻并联为一半，串联为两倍。各电阻的误差仍然存在。</span></p>
+</div>
+<!--/rpx-->
+
 <article class="article"><div class="article-body">
   <h2>电阻色环的原理</h2>
   <p>插件电阻体积太小，无法印刷数字，因此用国际标准 IEC 60062 规定的彩色色环标示阻值。前几环是有效数字（黑 = 0 到白 = 9），下一环是倍率（10 的幂；金和银分别除以 10 和 100），之后是误差，6 环电阻还有温度系数。标准中的例子：紫–绿–黄–金 = 75 × 10⁴ Ω = 750 kΩ ±5 %。完整色码表：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>颜色</th><th>数字</th><th>倍率</th><th>误差 (%)</th><th>温度系数 (10⁻⁶/K)</th></tr></thead><tbody><tr><td>粉红</td><td dir="ltr">—</td><td dir="ltr">10⁻³</td><td dir="ltr">—</td><td dir="ltr">—</td></tr><tr><td>银</td><td dir="ltr">—</td><td dir="ltr">10⁻²</td><td dir="ltr">±10</td><td dir="ltr">—</td></tr><tr><td>金</td><td dir="ltr">—</td><td dir="ltr">10⁻¹</td><td dir="ltr">±5</td><td dir="ltr">—</td></tr><tr><td>黑</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">—</td><td dir="ltr">250</td></tr><tr><td>棕</td><td dir="ltr">1</td><td dir="ltr">10</td><td dir="ltr">±1</td><td dir="ltr">100</td></tr><tr><td>红</td><td dir="ltr">2</td><td dir="ltr">10²</td><td dir="ltr">±2</td><td dir="ltr">50</td></tr><tr><td>橙</td><td dir="ltr">3</td><td dir="ltr">10³</td><td dir="ltr">±0.05</td><td dir="ltr">15</td></tr><tr><td>黄</td><td dir="ltr">4</td><td dir="ltr">10⁴</td><td dir="ltr">±0.02</td><td dir="ltr">25</td></tr><tr><td>绿</td><td dir="ltr">5</td><td dir="ltr">10⁵</td><td dir="ltr">±0.5</td><td dir="ltr">20</td></tr><tr><td>蓝</td><td dir="ltr">6</td><td dir="ltr">10⁶</td><td dir="ltr">±0.25</td><td dir="ltr">10</td></tr><tr><td>紫</td><td dir="ltr">7</td><td dir="ltr">10⁷</td><td dir="ltr">±0.1</td><td dir="ltr">5</td></tr><tr><td>灰</td><td dir="ltr">8</td><td dir="ltr">10⁸</td><td dir="ltr">±0.01</td><td dir="ltr">1</td></tr><tr><td>白</td><td dir="ltr">9</td><td dir="ltr">10⁹</td><td dir="ltr">—</td><td dir="ltr">—</td></tr></tbody></table></div>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">金色和银色代表什么？</div><div class="faq-a">作倍率时金为 ×0.1、银为 ×0.01；作误差时金为 ±5 %、银为 ±10 %。</div></div>
   <div class="faq-item"><div class="faq-q">从哪一端开始读？</div><div class="faq-a">从色环更靠近边缘的一端开始；较宽且隔开的那一环是误差环，放在最后。金色或银色绝不会排在第一。</div></div>
   <div class="faq-item"><div class="faq-q">什么是 3 环电阻？</div><div class="faq-a">两位数字加一个倍率，没有误差环，表示误差为 ±20 %。</div></div>
+  <div class="faq-item"><div class="faq-q">100 Ω、220 Ω 和 470 Ω 并联是多少？</div><div class="faq-a">约 59.98 Ω，小于 100 Ω 那只电阻。三只串联为 790 Ω。两只 4.7k 电阻串联为 9400 Ω，并联为 2350 Ω。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"电阻色环计算器","item":"https://calcrely.com/zh/resistor-color-code-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"电阻色环计算器","url":"https://calcrely.com/zh/resistor-color-code-calculator.html","description":"免费电阻色环计算器，依据 IEC 60062 标准，支持 3、4、5、6 环电阻：选择色环颜色即可得到阻值、误差、最小值和最大值以及温度系数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "棕–黑–红–金是多大的电阻？", "acceptedAnswer": {"@type": "Answer", "text": "1、0，倍率 10²，即 1,000 Ω = 1 kΩ，误差 ±5 %。"}}, {"@type": "Question", "name": "金色和银色代表什么？", "acceptedAnswer": {"@type": "Answer", "text": "作倍率时金为 ×0.1、银为 ×0.01；作误差时金为 ±5 %、银为 ±10 %。"}}, {"@type": "Question", "name": "从哪一端开始读？", "acceptedAnswer": {"@type": "Answer", "text": "从色环更靠近边缘的一端开始；较宽且隔开的那一环是误差环，放在最后。金色或银色绝不会排在第一。"}}, {"@type": "Question", "name": "什么是 3 环电阻？", "acceptedAnswer": {"@type": "Answer", "text": "两位数字加一个倍率，没有误差环，表示误差为 ±20 %。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "棕–黑–红–金是多大的电阻？", "acceptedAnswer": {"@type": "Answer", "text": "1、0，倍率 10²，即 1,000 Ω = 1 kΩ，误差 ±5 %。"}}, {"@type": "Question", "name": "金色和银色代表什么？", "acceptedAnswer": {"@type": "Answer", "text": "作倍率时金为 ×0.1、银为 ×0.01；作误差时金为 ±5 %、银为 ±10 %。"}}, {"@type": "Question", "name": "从哪一端开始读？", "acceptedAnswer": {"@type": "Answer", "text": "从色环更靠近边缘的一端开始；较宽且隔开的那一环是误差环，放在最后。金色或银色绝不会排在第一。"}}, {"@type": "Question", "name": "什么是 3 环电阻？", "acceptedAnswer": {"@type": "Answer", "text": "两位数字加一个倍率，没有误差环，表示误差为 ±20 %。"}}, {"@type": "Question", "name": "100 Ω、220 Ω 和 470 Ω 并联是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 59.98 Ω，小于 100 Ω 那只电阻。三只串联为 790 Ω。两只 4.7k 电阻串联为 9400 Ω，并联为 2350 Ω。"}}]}</script>
 </body>
 </html>

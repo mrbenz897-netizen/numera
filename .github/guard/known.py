@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 11 (#brx..#tlx)
+ ('amps-watts-converter.html', {'brxAh': 100, 'brxV': 12, 'brxW': 500, 'brxD': 80, 'brxE': 90}, {'brxWh': A(1200, 0.005), 'brxU': A(864, 0.005), 'brxT': T('1:44'), 'brxA': A(46.3, 0.005)}),
+ ('resistor-color-code-calculator.html', {'rpxL': '4.7k 4.7k'}, {'rpxS': A(9400, 0.005), 'rpxP': A(2350, 0.005), 'rpxN': A(2, 0)}),
+ ('ac-btu-calculator.html', {'btxU': 'kw', 'btxV': 5}, {'btxB': A(17061, 0), 'btxK': A(5, 0.005), 'btxT': A(1.42, 0.005), 'btxC': A(4299, 0)}),
+ ('binary-hex-calculator.html', {'tcxN': '16', 'tcxV': -1000}, {'tcxB': T('1111 1100 0001 1000'), 'tcxH': T('FC18'), 'tcxU': A(64536, 0)}),
+ ('refinance-calculator.html', {'coxH': 400000, 'coxB': 200000, 'coxM': 90}, {'coxL': A(360000, 0.005), 'coxC': A(160000, 0.005), 'coxN': A(50, 0.005)}),
+ ('mortgage-payoff-calculator.html', {'mqxB': 200000, 'mqxR': 6, 'mqxY': 5}, {'mqxP': A(3866.56, 0.005), 'mqxI': A(31993.62, 0.005), 'mqxT': A(231993.62, 0.01)}),
+ ('height-calculator.html', {'hcxU': 'ftin', 'hcxA': 6, 'hcxB': 0}, {'hcxC': A(182.9, 0.05), 'hcxF': T('6′'), 'hcxI': A(72, 0.005)}),
+ ('tire-size-calculator.html', {'doxC': '0120'}, {'doxW': A(1, 0), 'doxY': A(2020, 0)}),
+ ('rent-vs-buy-calculator.html', {'prxP': 300000, 'prxM': 1000}, {'prxR': A(25, 0.005), 'prxY': A(4, 0.005)}),
+ ('grout-calculator.html', {'tlxU': 'ft', 'tlxA': 100, 'tlxL': 24, 'tlxW': 12, 'tlxWs': 10, 'tlxB': 8}, {'tlxN': A(55, 0), 'tlxBx': A(7, 0), 'tlxE': A(2, 0.005)}),
     # 17 Dec 2026 upgrades batch 10 (#wbx..#ffx)
  ('wind-chill-calculator.html', {'wbxU': 'kn', 'wbxV': 50}, {'wbxMs': A(25.72, 0.005), 'wbxKm': A(92.6, 0.005), 'wbxMph': A(57.54, 0.005), 'wbxB': A(10, 0)}),
  ('ev-charging-cost-calculator.html', {'ecxB': 60, 'ecxF': 20, 'ecxT': 80, 'ecxP': 7.4, 'ecxE': 90}, {'ecxK': A(36, 0.005), 'ecxG': A(40, 0.005), 'ecxH': T('5:24')}),

@@ -127,6 +127,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Regular payment M = P·r / (1 − (1 + r)^−n), r = annual rate ÷ 12. The calculator then runs the loan month by month: interest = balance × r, and the payment (plus any extra) reduces the balance until it reaches zero. A lump sum is subtracted from the balance first. Interest saved = total interest of the regular schedule − total interest with extra payments. Fixed rate assumed.</span></p>
 </div>
 
+<!--mqx-->
+<div class="calc" id="mqx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Payment Needed to Be Mortgage-Free by a Date</h2></div>
+  <p class="desc">Set your own payoff date: enter the balance, the rate and the number of years you want it gone in to get the monthly payment that does it.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mqxB">Remaining balance</label><input id="mqxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="mqxR">Interest rate (% per year)</label><input id="mqxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="mqxY">Pay off in (years)</label><input id="mqxY" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Monthly payment needed</span><span class="big" id="mqxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total interest</span><b id="mqxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total paid</span><b id="mqxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mqxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Payment = B × r ÷ (1 − (1 + r)^−n), with r = annual rate ÷ 12 and n = years × 12 months. The difference from your current payment is the extra you need to pay each month. Check first that your lender allows extra payments without a prepayment penalty, and that the extra goes to principal.</span></p>
+</div>
+<!--/mqx-->
+
 <article class="article"><div class="article-body">
   <h2>Why extra payments save so much</h2>
   <p>Early in a mortgage most of each payment is interest. Every extra amount goes straight to the principal, so the following months charge interest on a smaller balance, and the effect compounds. Example: 200,000 over 25 years at 6 % has a regular payment of about 1,288.60. Different extra payments:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Extra / month</th><th>Lump sum</th><th>New payoff time</th><th>Time saved</th><th>Interest saved</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">0</td><td dir="ltr">25 years 0 months</td><td dir="ltr">0 years 0 months</td><td dir="ltr">0</td></tr><tr><td>100</td><td dir="ltr">0</td><td dir="ltr">21 years 4 months</td><td dir="ltr">3 years 8 months</td><td dir="ltr">32,943</td></tr><tr><td>200</td><td dir="ltr">0</td><td dir="ltr">18 years 8 months</td><td dir="ltr">6 years 4 months</td><td dir="ltr">55,022</td></tr><tr><td>500</td><td dir="ltr">0</td><td dir="ltr">13 years 9 months</td><td dir="ltr">11 years 3 months</td><td dir="ltr">94,341</td></tr><tr><td>0</td><td dir="ltr">20,000</td><td dir="ltr">20 years 1 months</td><td dir="ltr">4 years 11 months</td><td dir="ltr">57,701</td></tr><tr><td>200</td><td dir="ltr">20,000</td><td dir="ltr">15 years 7 months</td><td dir="ltr">9 years 5 months</td><td dir="ltr">91,094</td></tr></tbody></table></div>
@@ -149,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Is a lump sum better than monthly extra payments?</div><div class="faq-a">A lump sum paid now saves more interest than the same total spread over later months, because it reduces the balance sooner.</div></div>
   <div class="faq-item"><div class="faq-q">Does the regular payment change?</div><div class="faq-a">No. The calculator keeps the regular payment and adds the extra on top, so the loan ends earlier.</div></div>
   <div class="faq-item"><div class="faq-q">Can my lender charge for paying early?</div><div class="faq-a">Some loans have prepayment limits or fees. Check your loan agreement before paying extra.</div></div>
+  <div class="faq-item"><div class="faq-q">What payment pays off $200,000 at 6 % in 10 years?</div><div class="faq-a">$2,220.41 a month, with $66,449.20 of interest in total. Paying it off in 5 years would take $3,866.56 a month and about $31,994 of interest.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,6 +212,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Mortgage Payoff Calculator","item":"https://calcrely.com/mortgage-payoff-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Mortgage Payoff Calculator","url":"https://calcrely.com/mortgage-payoff-calculator.html","description":"Free mortgage payoff calculator: see how extra monthly payments or a one-time lump sum shorten your mortgage, your new payoff time.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much faster will I pay off my mortgage with 200 extra a month?", "acceptedAnswer": {"@type": "Answer", "text": "For 200,000 at 6 % over 25 years, adding 200 a month pays the loan off in 18 years 8 months instead of 25 years, saving about 55,000 in interest."}}, {"@type": "Question", "name": "Is a lump sum better than monthly extra payments?", "acceptedAnswer": {"@type": "Answer", "text": "A lump sum paid now saves more interest than the same total spread over later months, because it reduces the balance sooner."}}, {"@type": "Question", "name": "Does the regular payment change?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculator keeps the regular payment and adds the extra on top, so the loan ends earlier."}}, {"@type": "Question", "name": "Can my lender charge for paying early?", "acceptedAnswer": {"@type": "Answer", "text": "Some loans have prepayment limits or fees. Check your loan agreement before paying extra."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much faster will I pay off my mortgage with 200 extra a month?", "acceptedAnswer": {"@type": "Answer", "text": "For 200,000 at 6 % over 25 years, adding 200 a month pays the loan off in 18 years 8 months instead of 25 years, saving about 55,000 in interest."}}, {"@type": "Question", "name": "Is a lump sum better than monthly extra payments?", "acceptedAnswer": {"@type": "Answer", "text": "A lump sum paid now saves more interest than the same total spread over later months, because it reduces the balance sooner."}}, {"@type": "Question", "name": "Does the regular payment change?", "acceptedAnswer": {"@type": "Answer", "text": "No. The calculator keeps the regular payment and adds the extra on top, so the loan ends earlier."}}, {"@type": "Question", "name": "Can my lender charge for paying early?", "acceptedAnswer": {"@type": "Answer", "text": "Some loans have prepayment limits or fees. Check your loan agreement before paying extra."}}, {"@type": "Question", "name": "What payment pays off $200,000 at 6 % in 10 years?", "acceptedAnswer": {"@type": "Answer", "text": "$2,220.41 a month, with $66,449.20 of interest in total. Paying it off in 5 years would take $3,866.56 a month and about $31,994 of interest."}}]}</script>
 </body>
 </html>

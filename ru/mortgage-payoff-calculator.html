@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Обычный платёж M = P·r / (1 − (1 + r)^−n), r = годовая ставка ÷ 12. Затем кредит моделируется помесячно: проценты = остаток × r, платёж (плюс доплата) уменьшает остаток до нуля. Разовый платёж вычитается сразу. Экономия = проценты по обычному графику − проценты с доплатами. Ставка фиксированная.</span></p>
 </div>
 
+<!--mqx-->
+<div class="calc" id="mqx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Платёж, чтобы закрыть ипотеку к нужному сроку</h2></div>
+  <p class="desc">Назначьте свой срок: введите остаток долга, ставку и через сколько лет хотите закрыть кредит — получите нужный ежемесячный платёж.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mqxB">Остаток долга</label><input id="mqxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="mqxR">Ставка (% годовых)</label><input id="mqxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="mqxY">Закрыть за (лет)</label><input id="mqxY" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужный ежемесячный платёж</span><span class="big" id="mqxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Всего процентов</span><b id="mqxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего выплачено</span><b id="mqxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mqxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Аннуитетный платёж = S × r ÷ (1 − (1 + r)^−n), где r = годовая ставка ÷ 12, n = лет × 12. Разница с текущим платежом — сколько доплачивать ежемесячно. По закону № 353-ФЗ заёмщик вправе досрочно погасить кредит полностью или частично, уведомив банк; уточните, уменьшается ли при этом срок или платёж.</span></p>
+</div>
+<!--/mqx-->
+
 <article class="article"><div class="article-body">
   <h2>Почему досрочные платежи так выгодны</h2>
   <p>В начале ипотеки большая часть платежа — проценты. Каждая доплата сразу уменьшает основной долг, в следующие месяцы проценты начисляются на меньший остаток, и эффект накапливается. Пример: 200 000 на 25 лет под 6 % — обычный платёж около 1 288,60. Разные варианты доплат:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Доплата / мес.</th><th>Разовый платёж</th><th>Новый срок погашения</th><th>Сэкономленное время</th><th>Экономия на процентах</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">0</td><td dir="ltr">25 лет 0 мес.</td><td dir="ltr">0 лет 0 мес.</td><td dir="ltr">0</td></tr><tr><td>100</td><td dir="ltr">0</td><td dir="ltr">21 лет 4 мес.</td><td dir="ltr">3 лет 8 мес.</td><td dir="ltr">32 943</td></tr><tr><td>200</td><td dir="ltr">0</td><td dir="ltr">18 лет 8 мес.</td><td dir="ltr">6 лет 4 мес.</td><td dir="ltr">55 022</td></tr><tr><td>500</td><td dir="ltr">0</td><td dir="ltr">13 лет 9 мес.</td><td dir="ltr">11 лет 3 мес.</td><td dir="ltr">94 341</td></tr><tr><td>0</td><td dir="ltr">20 000</td><td dir="ltr">20 лет 1 мес.</td><td dir="ltr">4 лет 11 мес.</td><td dir="ltr">57 701</td></tr><tr><td>200</td><td dir="ltr">20 000</td><td dir="ltr">15 лет 7 мес.</td><td dir="ltr">9 лет 5 мес.</td><td dir="ltr">91 094</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Что выгоднее: разовый платёж или ежемесячные доплаты?</div><div class="faq-a">Разовый платёж сейчас экономит больше процентов, чем та же сумма, растянутая на будущие месяцы, потому что раньше уменьшает остаток.</div></div>
   <div class="faq-item"><div class="faq-q">Меняется ли обычный платёж?</div><div class="faq-a">Нет. Калькулятор сохраняет обычный платёж и прибавляет доплату — кредит заканчивается раньше.</div></div>
   <div class="faq-item"><div class="faq-q">Может ли банк брать плату за досрочное погашение?</div><div class="faq-a">Это зависит от договора и законодательства вашей страны; проверьте условия перед доплатами.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой платёж погасит 5 млн ₽ под 6 % за 10 лет?</div><div class="faq-a">55 510,25 ₽ в месяц, переплата 1 661 230 ₽. За 5 лет понадобится 96 664 ₽ в месяц.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор досрочного погашения ипотеки","item":"https://calcrely.com/ru/mortgage-payoff-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор досрочного погашения ипотеки","url":"https://calcrely.com/ru/mortgage-payoff-calculator.html","description":"Бесплатный калькулятор досрочного погашения: узнайте, как ежемесячные доплаты или единовременный платёж сокращают ипотеку, новый срок.","inLanguage":"ru","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Насколько быстрее я погашу ипотеку, доплачивая 200 в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "Для 200 000 под 6 % на 25 лет доплата 200 в месяц закрывает кредит за 18 лет 8 месяцев вместо 25 лет, экономия около 55 000 на процентах."}}, {"@type": "Question", "name": "Что выгоднее: разовый платёж или ежемесячные доплаты?", "acceptedAnswer": {"@type": "Answer", "text": "Разовый платёж сейчас экономит больше процентов, чем та же сумма, растянутая на будущие месяцы, потому что раньше уменьшает остаток."}}, {"@type": "Question", "name": "Меняется ли обычный платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Калькулятор сохраняет обычный платёж и прибавляет доплату — кредит заканчивается раньше."}}, {"@type": "Question", "name": "Может ли банк брать плату за досрочное погашение?", "acceptedAnswer": {"@type": "Answer", "text": "Это зависит от договора и законодательства вашей страны; проверьте условия перед доплатами."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Насколько быстрее я погашу ипотеку, доплачивая 200 в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "Для 200 000 под 6 % на 25 лет доплата 200 в месяц закрывает кредит за 18 лет 8 месяцев вместо 25 лет, экономия около 55 000 на процентах."}}, {"@type": "Question", "name": "Что выгоднее: разовый платёж или ежемесячные доплаты?", "acceptedAnswer": {"@type": "Answer", "text": "Разовый платёж сейчас экономит больше процентов, чем та же сумма, растянутая на будущие месяцы, потому что раньше уменьшает остаток."}}, {"@type": "Question", "name": "Меняется ли обычный платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Калькулятор сохраняет обычный платёж и прибавляет доплату — кредит заканчивается раньше."}}, {"@type": "Question", "name": "Может ли банк брать плату за досрочное погашение?", "acceptedAnswer": {"@type": "Answer", "text": "Это зависит от договора и законодательства вашей страны; проверьте условия перед доплатами."}}, {"@type": "Question", "name": "Какой платёж погасит 5 млн ₽ под 6 % за 10 лет?", "acceptedAnswer": {"@type": "Answer", "text": "55 510,25 ₽ в месяц, переплата 1 661 230 ₽. За 5 лет понадобится 96 664 ₽ в месяц."}}]}</script>
 </body>
 </html>

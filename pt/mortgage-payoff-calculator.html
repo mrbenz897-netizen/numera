@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Parcela normal M = P·r / (1 − (1 + r)^−n), r = taxa anual ÷ 12. Depois o financiamento é simulado mês a mês: juros = saldo × r, e a parcela (mais o extra) reduz o saldo até zero. A amortização única é descontada primeiro. Juros economizados = juros totais do plano normal − juros com pagamentos extras. Taxa fixa suposta.</span></p>
 </div>
 
+<!--mqx-->
+<div class="calc" id="mqx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Parcela para quitar o financiamento numa data</h2></div>
+  <p class="desc">Defina sua própria data de quitação: informe o saldo devedor, a taxa e em quantos anos quer quitar para ver a parcela mensal necessária.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mqxB">Saldo devedor</label><input id="mqxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="mqxR">Taxa de juros (% ao ano)</label><input id="mqxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="mqxY">Quitar em (anos)</label><input id="mqxY" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Parcela mensal necessária</span><span class="big" id="mqxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Juros totais</span><b id="mqxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total pago</span><b id="mqxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mqxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Parcela (Price) = S × r ÷ (1 − (1 + r)^−n), com r = taxa anual ÷ 12 e n = anos × 12. No Brasil o Código de Defesa do Consumidor (art. 52, § 2º) garante a redução proporcional dos juros na quitação antecipada; muitos financiamentos habitacionais usam SAC, em que as parcelas começam maiores e caem.</span></p>
+</div>
+<!--/mqx-->
+
 <article class="article"><div class="article-body">
   <h2>Por que pagamentos extras economizam tanto</h2>
   <p>No início de um financiamento, a maior parte da parcela é juros. Cada valor extra vai direto ao saldo devedor, então os meses seguintes cobram juros sobre um saldo menor, e o efeito se acumula. Exemplo: 200.000 em 25 anos a 6 % têm parcela de cerca de 1.288,60. Diferentes pagamentos extras:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Extra / mês</th><th>Amortização única</th><th>Novo prazo de quitação</th><th>Tempo economizado</th><th>Juros economizados</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">0</td><td dir="ltr">25 anos 0 meses</td><td dir="ltr">0 anos 0 meses</td><td dir="ltr">0</td></tr><tr><td>100</td><td dir="ltr">0</td><td dir="ltr">21 anos 4 meses</td><td dir="ltr">3 anos 8 meses</td><td dir="ltr">32.943</td></tr><tr><td>200</td><td dir="ltr">0</td><td dir="ltr">18 anos 8 meses</td><td dir="ltr">6 anos 4 meses</td><td dir="ltr">55.022</td></tr><tr><td>500</td><td dir="ltr">0</td><td dir="ltr">13 anos 9 meses</td><td dir="ltr">11 anos 3 meses</td><td dir="ltr">94.341</td></tr><tr><td>0</td><td dir="ltr">20.000</td><td dir="ltr">20 anos 1 meses</td><td dir="ltr">4 anos 11 meses</td><td dir="ltr">57.701</td></tr><tr><td>200</td><td dir="ltr">20.000</td><td dir="ltr">15 anos 7 meses</td><td dir="ltr">9 anos 5 meses</td><td dir="ltr">91.094</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Amortização única é melhor que extra mensal?</div><div class="faq-a">Uma amortização feita agora economiza mais juros do que o mesmo total distribuído em meses posteriores, porque reduz o saldo mais cedo.</div></div>
   <div class="faq-item"><div class="faq-q">A parcela normal muda?</div><div class="faq-a">Não. A calculadora mantém a parcela e soma o extra, então o financiamento termina antes.</div></div>
   <div class="faq-item"><div class="faq-q">A instituição pode cobrar pela quitação antecipada?</div><div class="faq-a">Depende do contrato e das regras do seu país; confira antes de pagar valores extras.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual parcela quita R$ 200.000 a 6 % ao ano em 10 anos?</div><div class="faq-a">R$ 2.220,41 por mês, com R$ 66.449,20 de juros no total. Em 5 anos seriam R$ 3.866,56 por mês e cerca de R$ 31.994 de juros.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de quitação antecipada","item":"https://calcrely.com/pt/mortgage-payoff-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de quitação antecipada","url":"https://calcrely.com/pt/mortgage-payoff-calculator.html","description":"Calculadora de amortização extra grátis: veja como pagamentos mensais adicionais ou uma amortização única encurtam seu financiamento imobiliário.","inLanguage":"pt","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto antes eu quito com 200 extras por mês?", "acceptedAnswer": {"@type": "Answer", "text": "Para 200.000 a 6 % em 25 anos, 200 extras por mês quitam o financiamento em 18 anos e 8 meses em vez de 25 anos, economizando cerca de 55.000 em juros."}}, {"@type": "Question", "name": "Amortização única é melhor que extra mensal?", "acceptedAnswer": {"@type": "Answer", "text": "Uma amortização feita agora economiza mais juros do que o mesmo total distribuído em meses posteriores, porque reduz o saldo mais cedo."}}, {"@type": "Question", "name": "A parcela normal muda?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A calculadora mantém a parcela e soma o extra, então o financiamento termina antes."}}, {"@type": "Question", "name": "A instituição pode cobrar pela quitação antecipada?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do contrato e das regras do seu país; confira antes de pagar valores extras."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto antes eu quito com 200 extras por mês?", "acceptedAnswer": {"@type": "Answer", "text": "Para 200.000 a 6 % em 25 anos, 200 extras por mês quitam o financiamento em 18 anos e 8 meses em vez de 25 anos, economizando cerca de 55.000 em juros."}}, {"@type": "Question", "name": "Amortização única é melhor que extra mensal?", "acceptedAnswer": {"@type": "Answer", "text": "Uma amortização feita agora economiza mais juros do que o mesmo total distribuído em meses posteriores, porque reduz o saldo mais cedo."}}, {"@type": "Question", "name": "A parcela normal muda?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A calculadora mantém a parcela e soma o extra, então o financiamento termina antes."}}, {"@type": "Question", "name": "A instituição pode cobrar pela quitação antecipada?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do contrato e das regras do seu país; confira antes de pagar valores extras."}}, {"@type": "Question", "name": "Qual parcela quita R$ 200.000 a 6 % ao ano em 10 anos?", "acceptedAnswer": {"@type": "Answer", "text": "R$ 2.220,41 por mês, com R$ 66.449,20 de juros no total. Em 5 anos seriam R$ 3.866,56 por mês e cerca de R$ 31.994 de juros."}}]}</script>
 </body>
 </html>

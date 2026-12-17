@@ -133,6 +133,24 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个月，买房者支付房贷和持有成本（房产税、保险、维修），租房者支付租金。支出较少的一方把差额按投资回报率投资；租房者还从第一天起投资首付和购房成本。买房净资产 = 房屋价值 − 售房成本 − 剩余贷款 + 投资。未考虑税费。</span></p>
 </div>
 
+<!--prx-->
+<div class="calc" id="prx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>房价租金比</h2></div>
+  <p class="desc">在上方完整比较之前的快速检查：用房价对比同类房子的年租金。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="prxP">房价</label><input id="prxP" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="prxM">同类房屋月租金</label><input id="prxM" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">房价租金比（年）</span><span class="big" id="prxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>毛租金回报率</span><b id="prxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="prxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>房价租金比 = 房价 ÷ (月租 × 12)，即需要多少年租金才能买下。常见经验法则：15 以下偏向买，16–20 两可，21 以上偏向租。毛租金回报率 = 年租金 ÷ 房价，未扣除税费、维修和空置。国内一线城市的房价租金比常在 40 以上，即回报率低于 2.5%。该比值不考虑利率和持有年限，这些由上方计算器计算。</span></p>
+</div>
+<!--/prx-->
+
 <article class="article"><div class="article-body">
   <h2>比较方法</h2>
   <p>买房并不一定比租房好，租金也不是“白扔的钱”。公平的比较是跟踪预算相同的两个家庭：买房者通过还本和房价上涨积累权益，但要支付利息、持有成本和交易成本；租房者把首付继续投资，并投资每月节省的钱。按默认值——房价 300,000、首付 20 %、30 年期利率 6.5 % 的贷款（月供 1,516.96）、月租 1,500、房价和租金每年上涨 3 %、投资回报 5 %——结果如下：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年份</th><th>买房的净资产</th><th>租房的净资产</th></tr></thead><tbody><tr><td dir="ltr">1</td><td dir="ltr">53,143</td><td dir="ltr">77,260</td></tr><tr><td dir="ltr">5</td><td dir="ltr">102,249</td><td dir="ltr">110,160</td></tr><tr><td dir="ltr">10</td><td dir="ltr">175,522</td><td dir="ltr">149,827</td></tr><tr><td dir="ltr">20</td><td dir="ltr">406,048</td><td dir="ltr">244,149</td></tr><tr><td dir="ltr">30</td><td dir="ltr">855,031</td><td dir="ltr">397,693</td></tr></tbody></table></div>
@@ -155,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">什么是盈亏平衡年份？</div><div class="faq-a">买房者净资产（房屋价值减去售房成本和剩余贷款，加上投资）首次不低于租房者净资产的年份。</div></div>
   <div class="faq-item"><div class="faq-q">持有成本包括什么？</div><div class="faq-a">租房者不用支付的经常性费用：房产税、房屋保险、维修保养和物业等费用，按每年占房价的百分比输入。</div></div>
   <div class="faq-item"><div class="faq-q">计算器包含税费吗？</div><div class="faq-a">不包含。各国税务规定不同，请另行考虑。</div></div>
+  <div class="faq-item"><div class="faq-q">300 万的房子月租 6000 元，买划算吗？</div><div class="faq-a">房价租金比为 41.67，毛回报率 2.4%，远高于 21 的经验线，单从这一指标看租房更划算。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -197,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"租房还是买房计算器","item":"https://calcrely.com/zh/rent-vs-buy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"租房还是买房计算器","url":"https://calcrely.com/zh/rent-vs-buy-calculator.html","description":"免费租房还是买房计算器：比较贷款买房与租房并将差额用于投资两种方式的净资产，考虑房价上涨、租金上涨、持有成本、买卖交易成本以及盈亏平衡年份。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租房和买房哪个更划算？", "acceptedAnswer": {"@type": "Answer", "text": "主要取决于居住年限、房价租金比、贷款利率以及你的存款能获得的回报。长期来看买房通常更划算；短期居住由于买卖成本，租房往往更划算。"}}, {"@type": "Question", "name": "什么是盈亏平衡年份？", "acceptedAnswer": {"@type": "Answer", "text": "买房者净资产（房屋价值减去售房成本和剩余贷款，加上投资）首次不低于租房者净资产的年份。"}}, {"@type": "Question", "name": "持有成本包括什么？", "acceptedAnswer": {"@type": "Answer", "text": "租房者不用支付的经常性费用：房产税、房屋保险、维修保养和物业等费用，按每年占房价的百分比输入。"}}, {"@type": "Question", "name": "计算器包含税费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。各国税务规定不同，请另行考虑。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租房和买房哪个更划算？", "acceptedAnswer": {"@type": "Answer", "text": "主要取决于居住年限、房价租金比、贷款利率以及你的存款能获得的回报。长期来看买房通常更划算；短期居住由于买卖成本，租房往往更划算。"}}, {"@type": "Question", "name": "什么是盈亏平衡年份？", "acceptedAnswer": {"@type": "Answer", "text": "买房者净资产（房屋价值减去售房成本和剩余贷款，加上投资）首次不低于租房者净资产的年份。"}}, {"@type": "Question", "name": "持有成本包括什么？", "acceptedAnswer": {"@type": "Answer", "text": "租房者不用支付的经常性费用：房产税、房屋保险、维修保养和物业等费用，按每年占房价的百分比输入。"}}, {"@type": "Question", "name": "计算器包含税费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。各国税务规定不同，请另行考虑。"}}, {"@type": "Question", "name": "300 万的房子月租 6000 元，买划算吗？", "acceptedAnswer": {"@type": "Answer", "text": "房价租金比为 41.67，毛回报率 2.4%，远高于 21 的经验线，单从这一指标看租房更划算。"}}]}</script>
 </body>
 </html>

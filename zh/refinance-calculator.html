@@ -128,6 +128,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>等额本息月供：M = P·r / (1 − (1 + r)^−n)，r = 年利率 ÷ 12，n = 月数。每月节省 = 原月供 − 新月供；回本期 = 费用 ÷ 每月节省，向上取整。净节省 = 原月供 × 剩余月数 −（新月供 × 新月数 + 费用）。假设固定利率、按月计息；不含税费、保险和资金时间价值。</span></p>
 </div>
 
+<!--cox-->
+<div class="calc" id="cox">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>套现再融资：最多能贷多少</h2></div>
+  <p class="desc">贷款机构会把新贷款限制在房产价值的一定比例（贷款价值比 LTV）。输入房产价值、剩余贷款和最高 LTV。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="coxH">房产评估价值</label><input id="coxH" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="coxB">当前贷款余额</label><input id="coxB" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="coxM">最高贷款价值比（%）</label><input id="coxM" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>最高新贷款额</span><b id="coxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">扣费前可套现金额</span><span class="big" id="coxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>当前贷款价值比</span><b id="coxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="coxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>最高贷款 = 房产价值 × 最高 LTV。可套现 = 最高贷款 − 当前余额，评估费、手续费等从中扣除。美国常规套现再融资通常上限为 80% LTV；中国的房产抵押经营贷或消费贷通常按评估价的 50–70% 放款，并有用途限制，以各银行规定为准。</span></p>
+</div>
+<!--/cox-->
+
 <article class="article"><div class="article-body">
   <h2>再融资何时划算</h2>
   <p>再融资是用一笔新贷款替换原贷款，通常为了获得更低的利率。关键有两个数字：回本月——每月节省累计抵消费用的时间——以及整个贷款期的总成本。如果你计划在回本前卖房或还清贷款，再融资会亏钱。示例：剩余 250,000，期限 25 年，利率 6.8 %，再融资费用 4,000：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>新利率 · 年</th><th>新月供</th><th>每月节省</th><th>回本期（月）</th><th>全期净节省（扣除费用后）</th></tr></thead><tbody><tr><td>6.3 % · 25</td><td dir="ltr">1,656.91</td><td dir="ltr">78.27</td><td dir="ltr">52</td><td dir="ltr">19,481</td></tr><tr><td>5.9 % · 25</td><td dir="ltr">1,595.51</td><td dir="ltr">139.67</td><td dir="ltr">29</td><td dir="ltr">37,902</td></tr><tr><td>5.5 % · 25</td><td dir="ltr">1,535.22</td><td dir="ltr">199.96</td><td dir="ltr">21</td><td dir="ltr">55,988</td></tr><tr><td>5.9 % · 30</td><td dir="ltr">1,482.84</td><td dir="ltr">252.34</td><td dir="ltr">16</td><td dir="ltr">−17,269</td></tr><tr><td>5.9 % · 20</td><td dir="ltr">1,776.68</td><td dir="ltr">−41.50</td><td dir="ltr">—</td><td dir="ltr">90,150</td></tr></tbody></table></div>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">月供更低就一定省钱吗？</div><div class="faq-a">不一定。延长期限可能降低月供但增加总利息；请看全期净节省。</div></div>
   <div class="faq-item"><div class="faq-q">应计入哪些费用？</div><div class="faq-a">再融资的全部费用：贷款机构手续费、点数、评估费、律师或公证费，以及原贷款的提前还款违约金。</div></div>
   <div class="faq-item"><div class="faq-q">计算是否包含税费和保险？</div><div class="faq-a">不包含。只比较固定利率下的本金和利息。</div></div>
+  <div class="faq-item"><div class="faq-q">价值 400 万的房子最多能套现多少？</div><div class="faq-a">若剩余贷款 100 万、最高 LTV 为 70%，新贷款最高 280 万，扣费前约可套现 180 万。当前 LTV 为 25%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -192,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"再融资计算器","item":"https://calcrely.com/zh/refinance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"再融资计算器","url":"https://calcrely.com/zh/refinance-calculator.html","description":"免费房贷与贷款再融资计算器：将当前贷款与新利率、新期限（含再融资费用）进行比较，查看新月供、每月节省、回本月数，以及在整个贷款期内再融资是否省钱。","inLanguage":"zh","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算再融资的回本期？", "acceptedAnswer": {"@type": "Answer", "text": "用费用除以每月节省：4,000 ÷ 139.67 ≈ 28.6，即需要 29 个月回本。"}}, {"@type": "Question", "name": "月供更低就一定省钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。延长期限可能降低月供但增加总利息；请看全期净节省。"}}, {"@type": "Question", "name": "应计入哪些费用？", "acceptedAnswer": {"@type": "Answer", "text": "再融资的全部费用：贷款机构手续费、点数、评估费、律师或公证费，以及原贷款的提前还款违约金。"}}, {"@type": "Question", "name": "计算是否包含税费和保险？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。只比较固定利率下的本金和利息。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算再融资的回本期？", "acceptedAnswer": {"@type": "Answer", "text": "用费用除以每月节省：4,000 ÷ 139.67 ≈ 28.6，即需要 29 个月回本。"}}, {"@type": "Question", "name": "月供更低就一定省钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。延长期限可能降低月供但增加总利息；请看全期净节省。"}}, {"@type": "Question", "name": "应计入哪些费用？", "acceptedAnswer": {"@type": "Answer", "text": "再融资的全部费用：贷款机构手续费、点数、评估费、律师或公证费，以及原贷款的提前还款违约金。"}}, {"@type": "Question", "name": "计算是否包含税费和保险？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。只比较固定利率下的本金和利息。"}}, {"@type": "Question", "name": "价值 400 万的房子最多能套现多少？", "acceptedAnswer": {"@type": "Answer", "text": "若剩余贷款 100 万、最高 LTV 为 70%，新贷款最高 280 万，扣费前约可套现 180 万。当前 LTV 为 25%。"}}]}</script>
 </body>
 </html>
