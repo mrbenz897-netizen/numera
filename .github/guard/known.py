@@ -592,6 +592,8 @@ V += [
  ('pythagorean-theorem-calculator.html', {'pytSolve': 'a', 'pytB': 12, 'pytC': 13}, {'pytRes': 5}),
  ('slope-calculator.html', {'sloX1': 1, 'sloY1': 2, 'sloX2': 3, 'sloY2': 8}, {'sloM': 3, 'sloAng': math.degrees(math.atan(3)), 'sloDist': math.sqrt(40), 'sloEq': T('y = 3x − 1'), 'sloMid': T('(2, 5)')}),
  ('slope-calculator.html', {'sloX1': 0, 'sloY1': 0, 'sloX2': 3, 'sloY2': 2}, {'sloFrac': T('2/3'), 'sloGrade': 200 / 3}),
+ # slope converter (17 Dec): ratio 1:12 -> 100/12 = 8.33 %, atan(1/12) = 4.76 deg
+ ('slope-calculator.html', {'slxMode': 'ratio', 'slxVal': 12, 'slxRun': 5}, {'slxPct': 100 / 12, 'slxDeg': math.degrees(math.atan(1 / 12))}),
  ('confidence-interval-calculator.html', {'cinMode': 't', 'cinMean': 50, 'cinSd': 10, 'cinN': 25, 'cinLvl': '95'}, {'cinLo': 50 - 2.063899 * 2, 'cinHi': 50 + 2.063899 * 2, 'cinSe': 2}),   # t(0.975, 24) table value
  ('confidence-interval-calculator.html', {'cinMode': 'z', 'cinMean': 50, 'cinSd': 10, 'cinN': 25, 'cinLvl': '99'}, {'cinLo': 50 - 2.575829 * 2, 'cinHi': 50 + 2.575829 * 2}),
  ('confidence-interval-calculator.html', {'cinMode': 't', 'cinMean': 50, 'cinSd': 10, 'cinN': 10, 'cinLvl': '95'}, {'cinCrit': T('2.2622')}),

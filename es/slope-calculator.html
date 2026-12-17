@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>Calculadora de pendiente (dos puntos)</h1>
   <p>Halla la pendiente de la recta que pasa por dos puntos —en decimal y como fracción exacta— junto con su ecuación, ángulo de inclinación, porcentaje, distancia y punto medio.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Pendiente m = desnivel ÷ avance = (y₂ − y₁) ÷ (x₂ − x₁). Ordenada en el origen b = y₁ − m × x₁, así que y = mx + b. Ángulo = arctan(m); porcentaje = m × 100 %. Distancia = √((x₂ − x₁)² + (y₂ − y₁)²); punto medio = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Si x₁ = x₂, la recta es vertical y la pendiente no está definida.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>Convertir pendiente en %, ángulo y proporción</h2></div>
+  <p class="desc">Convierte una pendiente dada en porcentaje, en grados o como proporción 1:n, y calcula el desnivel para cualquier distancia horizontal (rampas, tejados, carreteras, tuberías).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">Conozco</label><select id="slxMode"><option value="pct" selected>Pendiente (%)</option><option value="deg">Ángulo (°)</option><option value="ratio">Proporción 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">Valor</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">Distancia horizontal (cualquier unidad)</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Pendiente</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ángulo</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Proporción</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pendiente m (desnivel ÷ avance)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Desnivel en esa distancia</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>m = pendiente ÷ 100 = tan(ángulo) = 1 ÷ n; ángulo = arctan(m); desnivel = distancia × m. Ejemplo: 1:12 = 8,33 % = 4,76°.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>Pendiente, porcentaje y ángulo</h2>
   <p>Una pendiente de 1 equivale al 100 % y a 45°; una rampa para sillas de ruedas de 1 : 12 tiene un 8,33 % o 4,76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pendiente m</th><th>Porcentaje</th><th>Ángulo</th></tr></thead><tbody><tr><td dir="ltr">0,0100</td><td dir="ltr">1,00 %</td><td dir="ltr">0,57°</td></tr><tr><td dir="ltr">0,0500</td><td dir="ltr">5,00 %</td><td dir="ltr">2,86°</td></tr><tr><td dir="ltr">0,0833</td><td dir="ltr">8,33 %</td><td dir="ltr">4,76°</td></tr><tr><td dir="ltr">0,1000</td><td dir="ltr">10,00 %</td><td dir="ltr">5,71°</td></tr><tr><td dir="ltr">0,2500</td><td dir="ltr">25,00 %</td><td dir="ltr">14,04°</td></tr><tr><td dir="ltr">0,5000</td><td dir="ltr">50,00 %</td><td dir="ltr">26,57°</td></tr><tr><td dir="ltr">1,0000</td><td dir="ltr">100,00 %</td><td dir="ltr">45,00°</td></tr><tr><td dir="ltr">2,0000</td><td dir="ltr">200,00 %</td><td dir="ltr">63,43°</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuál es la pendiente de una recta vertical?</div><div class="faq-a">No está definida, porque x₂ − x₁ es cero. Su ecuación es simplemente x = constante.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo paso la pendiente a porcentaje?</div><div class="faq-a">Multiplica por 100: una pendiente de 0,08 es un 8 %.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo obtengo la ecuación de la recta?</div><div class="faq-a">Calcula m y después b = y₁ − m × x₁. Con m = 3 y el punto (1, 2), b = −1 y la recta es y = 3x − 1.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántos grados es una pendiente del 10 %?</div><div class="faq-a">Una pendiente del 10 % son 10 unidades de desnivel por cada 100 de avance horizontal, así que m = 0,1 y el ángulo es arctan(0,1) = 5,71°; como proporción, 1:10. Una rampa 1:12 tiene un 8,33 % o 4,76°, y el 100 % son 45°. La herramienta «Convertir pendiente en %, ángulo y proporción» convierte en todas las direcciones y da el desnivel para cualquier distancia.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de pendiente (dos puntos)","item":"https://calcrely.com/es/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de pendiente (dos puntos)","url":"https://calcrely.com/es/slope-calculator.html","description":"Calculadora de pendiente gratuita: introduce dos puntos y obtén la pendiente m = (y₂ − y₁) ÷ (x₂ − x₁) en decimal y fracción, la ecuación y = mx + b.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la pendiente con dos puntos?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el cambio en y entre el cambio en x: m = (y₂ − y₁) ÷ (x₂ − x₁). Para (1, 2) y (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "¿Cuál es la pendiente de una recta vertical?", "acceptedAnswer": {"@type": "Answer", "text": "No está definida, porque x₂ − x₁ es cero. Su ecuación es simplemente x = constante."}}, {"@type": "Question", "name": "¿Cómo paso la pendiente a porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 100: una pendiente de 0,08 es un 8 %."}}, {"@type": "Question", "name": "¿Cómo obtengo la ecuación de la recta?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula m y después b = y₁ − m × x₁. Con m = 3 y el punto (1, 2), b = −1 y la recta es y = 3x − 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de pendiente (dos puntos)","item":"https://calcrely.com/es/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de pendiente (dos puntos)","url":"https://calcrely.com/es/slope-calculator.html","description":"Calculadora de pendiente gratuita: introduce dos puntos y obtén la pendiente m = (y₂ − y₁) ÷ (x₂ − x₁) en decimal y fracción, la ecuación y = mx + b.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la pendiente con dos puntos?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el cambio en y entre el cambio en x: m = (y₂ − y₁) ÷ (x₂ − x₁). Para (1, 2) y (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "¿Cuál es la pendiente de una recta vertical?", "acceptedAnswer": {"@type": "Answer", "text": "No está definida, porque x₂ − x₁ es cero. Su ecuación es simplemente x = constante."}}, {"@type": "Question", "name": "¿Cómo paso la pendiente a porcentaje?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 100: una pendiente de 0,08 es un 8 %."}}, {"@type": "Question", "name": "¿Cómo obtengo la ecuación de la recta?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula m y después b = y₁ − m × x₁. Con m = 3 y el punto (1, 2), b = −1 y la recta es y = 3x − 1."}}, {"@type": "Question", "name": "¿Cuántos grados es una pendiente del 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Una pendiente del 10 % son 10 unidades de desnivel por cada 100 de avance horizontal, así que m = 0,1 y el ángulo es arctan(0,1) = 5,71°; como proporción, 1:10. Una rampa 1:12 tiene un 8,33 % o 4,76°, y el 100 % son 45°. La herramienta «Convertir pendiente en %, ángulo y proporción» convierte en todas las direcciones y da el desnivel para cualquier distancia."}}]}</script>
 </body>
 </html>

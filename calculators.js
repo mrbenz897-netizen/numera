@@ -6031,6 +6031,21 @@ function sloCalc(){
   const mt = m === 0 ? '' : (m === 1 ? '' : m === -1 ? '−' : fnM(m, 4)) + 'x', bt = Math.abs(b) < 1e-12 ? '' : (mt ? (b < 0 ? ' − ' : ' + ') + fnM(Math.abs(b), 4) : fnM(b, 4));
   setT('sloEq', 'y = ' + (mt + bt || '0'));
 }
+/* Slope upgrade (17 Dec 2026): grade % / angle / ratio 1:n converter + rise over a run. */
+function slxCalc(){
+  if(!$('slx')) return;
+  const ids = ['slxPct', 'slxDeg', 'slxRatio', 'slxM', 'slxRise'], md = $('slxMode').value, v = fnV('slxVal'), run = fnV('slxRun');
+  let m = NaN;
+  if(md === 'pct' && fnOk(v, 0, 1e6)) m = v / 100;
+  else if(md === 'deg' && fnOk(v, 0, 89.999)) m = Math.tan(v * Math.PI / 180);
+  else if(md === 'ratio' && fnOk(v, 1e-9, 1e9)) m = 1 / v;
+  if(!isFinite(m)){ ids.forEach(i => setT(i, '—')); return; }
+  setT('slxPct', fnP(m * 100, 2)); setT('slxDeg', fnM(Math.atan(m) * 180 / Math.PI, 2) + '°');
+  setT('slxRatio', m > 0 ? '1 : ' + fnM(1 / m, 2) : '—'); setT('slxM', fnM(m, 4));
+  setT('slxRise', fnOk(run, 0, 1e12) ? fnM(run * m, 3) : '—');
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^slx[A-Z]/.test(e.target.id || '')) slxCalc(); }));
+document.addEventListener('numera:languagechange', slxCalc); document.addEventListener('DOMContentLoaded', slxCalc);
 const EXN_SUP = {'0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻'};
 const exnSci = (mant, ex) => fnM(mant, 9) + ' × 10' + String(ex).split('').map(ch => EXN_SUP[ch] || ch).join('');
 function exnCalc(){

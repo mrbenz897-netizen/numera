@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>Calculadora de inclinação (dois pontos)</h1>
   <p>Encontre a inclinação (coeficiente angular) da reta que passa por dois pontos — em decimal e como fração exata — com a equação reduzida, o ângulo de inclinação, o declive em porcentagem, a distância e o ponto médio.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Inclinação m = desnível ÷ avanço = (y₂ − y₁) ÷ (x₂ − x₁). Coeficiente linear b = y₁ − m × x₁, logo y = mx + b. Ângulo = arctan(m); declive = m × 100 %. Distância = √((x₂ − x₁)² + (y₂ − y₁)²); ponto médio = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Se x₁ = x₂, a reta é vertical e a inclinação é indefinida.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>Converter inclinação em %, ângulo e razão</h2></div>
+  <p class="desc">Converta uma inclinação dada em porcentagem, em graus ou como razão 1:n, e calcule o desnível para qualquer distância horizontal (rampas, telhados, estradas, tubulações).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">Eu sei o(a)</label><select id="slxMode"><option value="pct" selected>Inclinação (%)</option><option value="deg">Ângulo (°)</option><option value="ratio">Razão 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">Valor</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">Distância horizontal (qualquer unidade)</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Inclinação</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ângulo</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Razão</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>Declive m (desnível ÷ avanço)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Desnível nessa distância</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>m = inclinação ÷ 100 = tg(ângulo) = 1 ÷ n; ângulo = arctg(m); desnível = distância × m. Exemplo: 1:12 = 8,33 % = 4,76°.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>Inclinação, declive e ângulo</h2>
   <p>Uma inclinação de 1 equivale a 100 % e 45°; uma rampa de cadeira de rodas de 1 : 12 tem cerca de 8,33 % ou 4,76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Inclinação m</th><th>Declive</th><th>Ângulo</th></tr></thead><tbody><tr><td dir="ltr">0,0100</td><td dir="ltr">1,00 %</td><td dir="ltr">0,57°</td></tr><tr><td dir="ltr">0,0500</td><td dir="ltr">5,00 %</td><td dir="ltr">2,86°</td></tr><tr><td dir="ltr">0,0833</td><td dir="ltr">8,33 %</td><td dir="ltr">4,76°</td></tr><tr><td dir="ltr">0,1000</td><td dir="ltr">10,00 %</td><td dir="ltr">5,71°</td></tr><tr><td dir="ltr">0,2500</td><td dir="ltr">25,00 %</td><td dir="ltr">14,04°</td></tr><tr><td dir="ltr">0,5000</td><td dir="ltr">50,00 %</td><td dir="ltr">26,57°</td></tr><tr><td dir="ltr">1,0000</td><td dir="ltr">100,00 %</td><td dir="ltr">45,00°</td></tr><tr><td dir="ltr">2,0000</td><td dir="ltr">200,00 %</td><td dir="ltr">63,43°</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Qual é a inclinação de uma reta vertical?</div><div class="faq-a">É indefinida, porque x₂ − x₁ é zero. A equação é simplesmente x = constante.</div></div>
   <div class="faq-item"><div class="faq-q">Como converter inclinação em porcentagem?</div><div class="faq-a">Multiplique por 100: inclinação 0,08 equivale a 8 %.</div></div>
   <div class="faq-item"><div class="faq-q">Como obter a equação da reta?</div><div class="faq-a">Calcule m e depois b = y₁ − m × x₁. Com m = 3 passando por (1, 2), b = −1 e a reta é y = 3x − 1.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos graus tem uma inclinação de 10 %?</div><div class="faq-a">Uma inclinação de 10 % significa 10 unidades de desnível para cada 100 de distância horizontal, então m = 0,1 e o ângulo é arctg(0,1) = 5,71°; como razão, 1:10. Uma rampa 1:12 tem 8,33 % ou 4,76°, e 100 % são 45°. A ferramenta “Converter inclinação em %, ângulo e razão” converte em todas as direções e dá o desnível para qualquer distância.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de inclinação (dois pontos)","item":"https://calcrely.com/pt/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de inclinação (dois pontos)","url":"https://calcrely.com/pt/slope-calculator.html","description":"Calculadora de inclinação grátis: informe dois pontos e obtenha a inclinação m = (y₂ − y₁) ÷ (x₂ − x₁) em decimal e fração, a equação y = mx + b, o ângulo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a inclinação com dois pontos?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a variação de y pela variação de x: m = (y₂ − y₁) ÷ (x₂ − x₁). Para (1, 2) e (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Qual é a inclinação de uma reta vertical?", "acceptedAnswer": {"@type": "Answer", "text": "É indefinida, porque x₂ − x₁ é zero. A equação é simplesmente x = constante."}}, {"@type": "Question", "name": "Como converter inclinação em porcentagem?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 100: inclinação 0,08 equivale a 8 %."}}, {"@type": "Question", "name": "Como obter a equação da reta?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule m e depois b = y₁ − m × x₁. Com m = 3 passando por (1, 2), b = −1 e a reta é y = 3x − 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de inclinação (dois pontos)","item":"https://calcrely.com/pt/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de inclinação (dois pontos)","url":"https://calcrely.com/pt/slope-calculator.html","description":"Calculadora de inclinação grátis: informe dois pontos e obtenha a inclinação m = (y₂ − y₁) ÷ (x₂ − x₁) em decimal e fração, a equação y = mx + b, o ângulo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a inclinação com dois pontos?", "acceptedAnswer": {"@type": "Answer", "text": "Divida a variação de y pela variação de x: m = (y₂ − y₁) ÷ (x₂ − x₁). Para (1, 2) e (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Qual é a inclinação de uma reta vertical?", "acceptedAnswer": {"@type": "Answer", "text": "É indefinida, porque x₂ − x₁ é zero. A equação é simplesmente x = constante."}}, {"@type": "Question", "name": "Como converter inclinação em porcentagem?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 100: inclinação 0,08 equivale a 8 %."}}, {"@type": "Question", "name": "Como obter a equação da reta?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule m e depois b = y₁ − m × x₁. Com m = 3 passando por (1, 2), b = −1 e a reta é y = 3x − 1."}}, {"@type": "Question", "name": "Quantos graus tem uma inclinação de 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Uma inclinação de 10 % significa 10 unidades de desnível para cada 100 de distância horizontal, então m = 0,1 e o ângulo é arctg(0,1) = 5,71°; como razão, 1:10. Uma rampa 1:12 tem 8,33 % ou 4,76°, e 100 % são 45°. A ferramenta “Converter inclinação em %, ângulo e razão” converte em todas as direções e dá o desnível para qualquer distância."}}]}</script>
 </body>
 </html>

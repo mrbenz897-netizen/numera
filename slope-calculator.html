@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>Slope Calculator (Two Points)</h1>
   <p>Find the slope of the line through two points — as a decimal and an exact fraction — together with its equation in slope-intercept form, angle of inclination, percent grade, distance and midpoint.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Last updated: December 12, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -125,6 +125,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Slope m = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). Intercept b = y₁ − m × x₁, so the line is y = mx + b. Angle = arctan(m); grade = m × 100 %. Distance = √((x₂ − x₁)² + (y₂ − y₁)²); midpoint = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). If x₁ = x₂ the line is vertical and the slope is undefined.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>Grade, Angle and Ratio Converter</h2></div>
+  <p class="desc">Convert a slope given as a percent grade, an angle in degrees or a ratio 1:n, and find the rise over any horizontal run (ramps, roofs, roads, pipes).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">I know the</label><select id="slxMode"><option value="pct" selected>Grade (%)</option><option value="deg">Angle (°)</option><option value="ratio">Ratio 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">Value</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">Horizontal run (any unit)</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Grade</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Angle</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ratio</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>Slope m (rise ÷ run)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rise over that run</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Slope m = grade ÷ 100 = tan(angle) = 1 ÷ n. Angle = arctan(m). Rise = run × m. Example: 1:12 = 8.33 % = 4.76°.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>Slope, grade and angle</h2>
   <p>A slope of 1 is a 100 % grade and a 45° angle; a 1 : 12 wheelchair ramp is about 8.33 % or 4.76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Slope m</th><th>Grade</th><th>Angle</th></tr></thead><tbody><tr><td dir="ltr">0.0100</td><td dir="ltr">1.00 %</td><td dir="ltr">0.57°</td></tr><tr><td dir="ltr">0.0500</td><td dir="ltr">5.00 %</td><td dir="ltr">2.86°</td></tr><tr><td dir="ltr">0.0833</td><td dir="ltr">8.33 %</td><td dir="ltr">4.76°</td></tr><tr><td dir="ltr">0.1000</td><td dir="ltr">10.00 %</td><td dir="ltr">5.71°</td></tr><tr><td dir="ltr">0.2500</td><td dir="ltr">25.00 %</td><td dir="ltr">14.04°</td></tr><tr><td dir="ltr">0.5000</td><td dir="ltr">50.00 %</td><td dir="ltr">26.57°</td></tr><tr><td dir="ltr">1.0000</td><td dir="ltr">100.00 %</td><td dir="ltr">45.00°</td></tr><tr><td dir="ltr">2.0000</td><td dir="ltr">200.00 %</td><td dir="ltr">63.43°</td></tr></tbody></table></div>
@@ -147,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">What is the slope of a vertical line?</div><div class="faq-a">It is undefined, because the run x₂ − x₁ is zero. The line’s equation is simply x = constant.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert slope to percent grade?</div><div class="faq-a">Multiply the slope by 100: a slope of 0.08 is an 8 % grade.</div></div>
   <div class="faq-item"><div class="faq-q">How do I get the equation of the line?</div><div class="faq-a">Compute m, then b = y₁ − m × x₁. With m = 3 through (1, 2), b = −1 and the line is y = 3x − 1.</div></div>
+  <div class="faq-item"><div class="faq-q">What angle is a 10% slope?</div><div class="faq-a">A 10 % grade means 10 units of rise per 100 units of horizontal run, so m = 0.1 and the angle is arctan(0.1) = 5.71°; as a ratio it is 1:10. A 1:12 ramp is 8.33 % or 4.76°, and 100 % is 45°. The “Grade, Angle and Ratio Converter” converts in every direction and gives the rise for any run.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -188,7 +211,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Slope Calculator (Two Points)","item":"https://calcrely.com/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Slope Calculator (Two Points)","url":"https://calcrely.com/slope-calculator.html","description":"Free slope calculator: enter two points to get the slope m = (y₂ − y₁) ÷ (x₂ − x₁) as a decimal and fraction, the line equation y = mx + b, the angle.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you find the slope from two points?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the change in y by the change in x: m = (y₂ − y₁) ÷ (x₂ − x₁). For (1, 2) and (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "What is the slope of a vertical line?", "acceptedAnswer": {"@type": "Answer", "text": "It is undefined, because the run x₂ − x₁ is zero. The line’s equation is simply x = constant."}}, {"@type": "Question", "name": "How do I convert slope to percent grade?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the slope by 100: a slope of 0.08 is an 8 % grade."}}, {"@type": "Question", "name": "How do I get the equation of the line?", "acceptedAnswer": {"@type": "Answer", "text": "Compute m, then b = y₁ − m × x₁. With m = 3 through (1, 2), b = −1 and the line is y = 3x − 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Slope Calculator (Two Points)","item":"https://calcrely.com/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Slope Calculator (Two Points)","url":"https://calcrely.com/slope-calculator.html","description":"Free slope calculator: enter two points to get the slope m = (y₂ − y₁) ÷ (x₂ − x₁) as a decimal and fraction, the line equation y = mx + b, the angle.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you find the slope from two points?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the change in y by the change in x: m = (y₂ − y₁) ÷ (x₂ − x₁). For (1, 2) and (3, 8), m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "What is the slope of a vertical line?", "acceptedAnswer": {"@type": "Answer", "text": "It is undefined, because the run x₂ − x₁ is zero. The line’s equation is simply x = constant."}}, {"@type": "Question", "name": "How do I convert slope to percent grade?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the slope by 100: a slope of 0.08 is an 8 % grade."}}, {"@type": "Question", "name": "How do I get the equation of the line?", "acceptedAnswer": {"@type": "Answer", "text": "Compute m, then b = y₁ − m × x₁. With m = 3 through (1, 2), b = −1 and the line is y = 3x − 1."}}, {"@type": "Question", "name": "What angle is a 10% slope?", "acceptedAnswer": {"@type": "Answer", "text": "A 10 % grade means 10 units of rise per 100 units of horizontal run, so m = 0.1 and the angle is arctan(0.1) = 5.71°; as a ratio it is 1:10. A 1:12 ramp is 8.33 % or 4.76°, and 100 % is 45°. The “Grade, Angle and Ratio Converter” converts in every direction and gives the rise for any run."}}]}</script>
 </body>
 </html>

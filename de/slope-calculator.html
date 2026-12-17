@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>Steigungsrechner (zwei Punkte)</h1>
   <p>Berechnen Sie die Steigung der Geraden durch zwei Punkte – als Dezimalzahl und als exakten Bruch – samt Geradengleichung, Steigungswinkel, Prozentsteigung, Abstand und Mittelpunkt.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Steigung m = Höhenunterschied ÷ Horizontalabstand = (y₂ − y₁) ÷ (x₂ − x₁). Achsenabschnitt b = y₁ − m × x₁, also y = mx + b. Winkel = arctan(m); Prozentsteigung = m × 100 %. Abstand = √((x₂ − x₁)² + (y₂ − y₁)²); Mittelpunkt = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). Bei x₁ = x₂ ist die Gerade senkrecht und die Steigung nicht definiert.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>Steigung: Prozent, Winkel und Verhältnis umrechnen</h2></div>
+  <p class="desc">Rechne eine Steigung in Prozent, Grad oder als Verhältnis 1:n um und ermittle die Höhe für jede waagerechte Länge (Rampen, Dächer, Straßen, Rohre).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">Ich kenne</label><select id="slxMode"><option value="pct" selected>Steigung (%)</option><option value="deg">Winkel (°)</option><option value="ratio">Verhältnis 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">Wert</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">Waagerechte Länge (beliebige Einheit)</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Steigung</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Winkel</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Verhältnis</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>Steigung m (Höhe ÷ Länge)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Höhe auf dieser Länge</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>m = Prozent ÷ 100 = tan(Winkel) = 1 ÷ n; Winkel = arctan(m); Höhe = Länge × m. Beispiel: 1:12 = 8,33 % = 4,76°.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>Steigung, Prozent und Winkel</h2>
   <p>Eine Steigung von 1 entspricht 100 % und 45°; eine Rollstuhlrampe 1 : 12 hat etwa 8,33 % bzw. 4,76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Steigung m</th><th>Prozent</th><th>Winkel</th></tr></thead><tbody><tr><td dir="ltr">0,0100</td><td dir="ltr">1,00 %</td><td dir="ltr">0,57°</td></tr><tr><td dir="ltr">0,0500</td><td dir="ltr">5,00 %</td><td dir="ltr">2,86°</td></tr><tr><td dir="ltr">0,0833</td><td dir="ltr">8,33 %</td><td dir="ltr">4,76°</td></tr><tr><td dir="ltr">0,1000</td><td dir="ltr">10,00 %</td><td dir="ltr">5,71°</td></tr><tr><td dir="ltr">0,2500</td><td dir="ltr">25,00 %</td><td dir="ltr">14,04°</td></tr><tr><td dir="ltr">0,5000</td><td dir="ltr">50,00 %</td><td dir="ltr">26,57°</td></tr><tr><td dir="ltr">1,0000</td><td dir="ltr">100,00 %</td><td dir="ltr">45,00°</td></tr><tr><td dir="ltr">2,0000</td><td dir="ltr">200,00 %</td><td dir="ltr">63,43°</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Welche Steigung hat eine senkrechte Gerade?</div><div class="faq-a">Sie ist nicht definiert, weil x₂ − x₁ null ist. Die Gleichung lautet einfach x = konstant.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich Steigung in Prozent um?</div><div class="faq-a">Mit 100 multiplizieren: eine Steigung von 0,08 sind 8 %.</div></div>
   <div class="faq-item"><div class="faq-q">Wie erhalte ich die Geradengleichung?</div><div class="faq-a">m berechnen, dann b = y₁ − m × x₁. Mit m = 3 durch (1, 2) ist b = −1 und die Gerade y = 3x − 1.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viel Grad sind 10 % Steigung?</div><div class="faq-a">10 % Steigung bedeuten 10 Einheiten Höhe auf 100 Einheiten waagerechter Länge, also m = 0,1 und ein Winkel von arctan(0,1) = 5,71°; als Verhältnis 1:10. Eine Rampe 1:12 hat 8,33 % bzw. 4,76°, und 100 % sind 45°. Das Werkzeug „Steigung: Prozent, Winkel und Verhältnis umrechnen“ rechnet in alle Richtungen und liefert die Höhe für jede Länge.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Steigungsrechner (zwei Punkte)","item":"https://calcrely.com/de/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Steigungsrechner (zwei Punkte)","url":"https://calcrely.com/de/slope-calculator.html","description":"Kostenloser Steigungsrechner: zwei Punkte eingeben und die Steigung m = (y₂ − y₁) ÷ (x₂ − x₁) als Dezimalzahl und Bruch, die Geradengleichung y = mx + b.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Steigung aus zwei Punkten?", "acceptedAnswer": {"@type": "Answer", "text": "Änderung von y durch Änderung von x teilen: m = (y₂ − y₁) ÷ (x₂ − x₁). Für (1, 2) und (3, 8) ist m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Welche Steigung hat eine senkrechte Gerade?", "acceptedAnswer": {"@type": "Answer", "text": "Sie ist nicht definiert, weil x₂ − x₁ null ist. Die Gleichung lautet einfach x = konstant."}}, {"@type": "Question", "name": "Wie rechne ich Steigung in Prozent um?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 100 multiplizieren: eine Steigung von 0,08 sind 8 %."}}, {"@type": "Question", "name": "Wie erhalte ich die Geradengleichung?", "acceptedAnswer": {"@type": "Answer", "text": "m berechnen, dann b = y₁ − m × x₁. Mit m = 3 durch (1, 2) ist b = −1 und die Gerade y = 3x − 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Steigungsrechner (zwei Punkte)","item":"https://calcrely.com/de/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Steigungsrechner (zwei Punkte)","url":"https://calcrely.com/de/slope-calculator.html","description":"Kostenloser Steigungsrechner: zwei Punkte eingeben und die Steigung m = (y₂ − y₁) ÷ (x₂ − x₁) als Dezimalzahl und Bruch, die Geradengleichung y = mx + b.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Steigung aus zwei Punkten?", "acceptedAnswer": {"@type": "Answer", "text": "Änderung von y durch Änderung von x teilen: m = (y₂ − y₁) ÷ (x₂ − x₁). Für (1, 2) und (3, 8) ist m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Welche Steigung hat eine senkrechte Gerade?", "acceptedAnswer": {"@type": "Answer", "text": "Sie ist nicht definiert, weil x₂ − x₁ null ist. Die Gleichung lautet einfach x = konstant."}}, {"@type": "Question", "name": "Wie rechne ich Steigung in Prozent um?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 100 multiplizieren: eine Steigung von 0,08 sind 8 %."}}, {"@type": "Question", "name": "Wie erhalte ich die Geradengleichung?", "acceptedAnswer": {"@type": "Answer", "text": "m berechnen, dann b = y₁ − m × x₁. Mit m = 3 durch (1, 2) ist b = −1 und die Gerade y = 3x − 1."}}, {"@type": "Question", "name": "Wie viel Grad sind 10 % Steigung?", "acceptedAnswer": {"@type": "Answer", "text": "10 % Steigung bedeuten 10 Einheiten Höhe auf 100 Einheiten waagerechter Länge, also m = 0,1 und ein Winkel von arctan(0,1) = 5,71°; als Verhältnis 1:10. Eine Rampe 1:12 hat 8,33 % bzw. 4,76°, und 100 % sind 45°. Das Werkzeug „Steigung: Prozent, Winkel und Verhältnis umrechnen“ rechnet in alle Richtungen und liefert die Höhe für jede Länge."}}]}</script>
 </body>
 </html>

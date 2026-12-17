@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>斜率计算器（两点式）</h1>
   <p>求过两点的直线斜率（小数和精确分数），并给出斜截式方程、倾斜角、百分比坡度、两点间距离和中点。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>斜率 m = 竖直变化 ÷ 水平变化 = (y₂ − y₁) ÷ (x₂ − x₁)。截距 b = y₁ − m × x₁，所以直线为 y = mx + b。倾斜角 = arctan(m)；坡度 = m × 100 %。距离 = √((x₂ − x₁)² + (y₂ − y₁)²)；中点 = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)。若 x₁ = x₂，直线竖直，斜率不存在。</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>坡度百分比、角度与比例换算</h2></div>
+  <p class="desc">把以百分比、角度或 1:n 比例表示的坡度互相换算，并求任意水平距离上的升高（坡道、屋面、道路、管道）。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">已知</label><select id="slxMode"><option value="pct" selected>坡度（%）</option><option value="deg">角度（°）</option><option value="ratio">比例 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">数值</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">水平距离（任意单位）</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>坡度</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">角度</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>比例</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>斜率 m（升高 ÷ 水平距离）</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>该距离上的升高</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>m = 坡度 ÷ 100 = tan(角度) = 1 ÷ n；角度 = arctan(m)；升高 = 水平距离 × m。例：1:12 = 8.33% = 4.76°。</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>斜率、坡度与角度</h2>
   <p>斜率 1 对应 100% 坡度和 45°；1 : 12 的轮椅坡道约为 8.33%，即 4.76°。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>斜率 m</th><th>坡度</th><th>角度</th></tr></thead><tbody><tr><td dir="ltr">0.0100</td><td dir="ltr">1.00 %</td><td dir="ltr">0.57°</td></tr><tr><td dir="ltr">0.0500</td><td dir="ltr">5.00 %</td><td dir="ltr">2.86°</td></tr><tr><td dir="ltr">0.0833</td><td dir="ltr">8.33 %</td><td dir="ltr">4.76°</td></tr><tr><td dir="ltr">0.1000</td><td dir="ltr">10.00 %</td><td dir="ltr">5.71°</td></tr><tr><td dir="ltr">0.2500</td><td dir="ltr">25.00 %</td><td dir="ltr">14.04°</td></tr><tr><td dir="ltr">0.5000</td><td dir="ltr">50.00 %</td><td dir="ltr">26.57°</td></tr><tr><td dir="ltr">1.0000</td><td dir="ltr">100.00 %</td><td dir="ltr">45.00°</td></tr><tr><td dir="ltr">2.0000</td><td dir="ltr">200.00 %</td><td dir="ltr">63.43°</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">竖直线的斜率是多少？</div><div class="faq-a">不存在，因为 x₂ − x₁ 为零。其方程就是 x = 常数。</div></div>
   <div class="faq-item"><div class="faq-q">如何把斜率换算成百分比坡度？</div><div class="faq-a">乘以 100：斜率 0.08 即 8% 坡度。</div></div>
   <div class="faq-item"><div class="faq-q">如何得到直线方程？</div><div class="faq-a">先求 m，再求 b = y₁ − m × x₁。m = 3 且过点 (1, 2) 时，b = −1，直线为 y = 3x − 1。</div></div>
+  <div class="faq-item"><div class="faq-q">10% 的坡度是多少度？</div><div class="faq-a">10% 坡度表示每 100 个单位水平距离升高 10 个单位，即 m = 0.1，角度 = arctan(0.1) = 5.71°，比例为 1:10。1:12 的坡道为 8.33% 即 4.76°，100% 为 45°。“坡度百分比、角度与比例换算”工具可双向换算，并给出任意距离上的升高。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"斜率计算器（两点式）","item":"https://calcrely.com/zh/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"斜率计算器（两点式）","url":"https://calcrely.com/zh/slope-calculator.html","description":"免费斜率计算器：输入两点，得到斜率 m = (y₂ − y₁) ÷ (x₂ − x₁)（小数和分数）、直线方程 y = mx + b、倾斜角、百分比坡度、两点距离和中点。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由两点求斜率？", "acceptedAnswer": {"@type": "Answer", "text": "用 y 的变化量除以 x 的变化量：m = (y₂ − y₁) ÷ (x₂ − x₁)。对于 (1, 2) 和 (3, 8)，m = 6 ÷ 2 = 3。"}}, {"@type": "Question", "name": "竖直线的斜率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "不存在，因为 x₂ − x₁ 为零。其方程就是 x = 常数。"}}, {"@type": "Question", "name": "如何把斜率换算成百分比坡度？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 100：斜率 0.08 即 8% 坡度。"}}, {"@type": "Question", "name": "如何得到直线方程？", "acceptedAnswer": {"@type": "Answer", "text": "先求 m，再求 b = y₁ − m × x₁。m = 3 且过点 (1, 2) 时，b = −1，直线为 y = 3x − 1。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"斜率计算器（两点式）","item":"https://calcrely.com/zh/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"斜率计算器（两点式）","url":"https://calcrely.com/zh/slope-calculator.html","description":"免费斜率计算器：输入两点，得到斜率 m = (y₂ − y₁) ÷ (x₂ − x₁)（小数和分数）、直线方程 y = mx + b、倾斜角、百分比坡度、两点距离和中点。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由两点求斜率？", "acceptedAnswer": {"@type": "Answer", "text": "用 y 的变化量除以 x 的变化量：m = (y₂ − y₁) ÷ (x₂ − x₁)。对于 (1, 2) 和 (3, 8)，m = 6 ÷ 2 = 3。"}}, {"@type": "Question", "name": "竖直线的斜率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "不存在，因为 x₂ − x₁ 为零。其方程就是 x = 常数。"}}, {"@type": "Question", "name": "如何把斜率换算成百分比坡度？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 100：斜率 0.08 即 8% 坡度。"}}, {"@type": "Question", "name": "如何得到直线方程？", "acceptedAnswer": {"@type": "Answer", "text": "先求 m，再求 b = y₁ − m × x₁。m = 3 且过点 (1, 2) 时，b = −1，直线为 y = 3x − 1。"}}, {"@type": "Question", "name": "10% 的坡度是多少度？", "acceptedAnswer": {"@type": "Answer", "text": "10% 坡度表示每 100 个单位水平距离升高 10 个单位，即 m = 0.1，角度 = arctan(0.1) = 5.71°，比例为 1:10。1:12 的坡道为 8.33% 即 4.76°，100% 为 45°。“坡度百分比、角度与比例换算”工具可双向换算，并给出任意距离上的升高。"}}]}</script>
 </body>
 </html>

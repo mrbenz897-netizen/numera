@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>Калькулятор наклона прямой (по двум точкам)</h1>
   <p>Найдите угловой коэффициент прямой, проходящей через две точки, — десятичной и точной обыкновенной дробью — вместе с уравнением прямой, углом наклона, уклоном в процентах, расстоянием и серединой отрезка.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Угловой коэффициент m = подъём ÷ горизонтальное смещение = (y₂ − y₁) ÷ (x₂ − x₁). Свободный член b = y₁ − m × x₁, то есть y = mx + b. Угол = arctg(m); уклон = m × 100 %. Расстояние = √((x₂ − x₁)² + (y₂ − y₁)²); середина = ((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2). При x₁ = x₂ прямая вертикальна и угловой коэффициент не определён.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>Перевод уклона: проценты, градусы и соотношение</h2></div>
+  <p class="desc">Переведите уклон из процентов, градусов или соотношения 1:n и найдите подъём для любого горизонтального проложения (пандусы, кровли, дороги, трубы).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">Известно</label><select id="slxMode"><option value="pct" selected>Уклон (%)</option><option value="deg">Угол (°)</option><option value="ratio">Соотношение 1 : n</option></select></div>
+    <div class="field"><label for="slxVal">Значение</label><input id="slxVal" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">Горизонтальное проложение (любые единицы)</label><input id="slxRun" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Уклон</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Угол</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Соотношение</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>Уклон m (подъём ÷ проложение)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Подъём на этом проложении</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>m = уклон ÷ 100 = tg(угла) = 1 ÷ n; угол = arctg(m); подъём = проложение × m. Пример: 1:12 = 8,33 % = 4,76°.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>Коэффициент, уклон и угол</h2>
   <p>Коэффициент 1 — это уклон 100 % и угол 45°; пандус для колясок 1 : 12 — около 8,33 % или 4,76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Коэффициент m</th><th>Уклон</th><th>Угол</th></tr></thead><tbody><tr><td dir="ltr">0,0100</td><td dir="ltr">1,00 %</td><td dir="ltr">0,57°</td></tr><tr><td dir="ltr">0,0500</td><td dir="ltr">5,00 %</td><td dir="ltr">2,86°</td></tr><tr><td dir="ltr">0,0833</td><td dir="ltr">8,33 %</td><td dir="ltr">4,76°</td></tr><tr><td dir="ltr">0,1000</td><td dir="ltr">10,00 %</td><td dir="ltr">5,71°</td></tr><tr><td dir="ltr">0,2500</td><td dir="ltr">25,00 %</td><td dir="ltr">14,04°</td></tr><tr><td dir="ltr">0,5000</td><td dir="ltr">50,00 %</td><td dir="ltr">26,57°</td></tr><tr><td dir="ltr">1,0000</td><td dir="ltr">100,00 %</td><td dir="ltr">45,00°</td></tr><tr><td dir="ltr">2,0000</td><td dir="ltr">200,00 %</td><td dir="ltr">63,43°</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Каков наклон вертикальной прямой?</div><div class="faq-a">Он не определён, потому что x₂ − x₁ равно нулю. Уравнение такой прямой — просто x = const.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести наклон в проценты?</div><div class="faq-a">Умножьте на 100: коэффициент 0,08 — это уклон 8 %.</div></div>
   <div class="faq-item"><div class="faq-q">Как получить уравнение прямой?</div><div class="faq-a">Найдите m, затем b = y₁ − m × x₁. При m = 3 и точке (1, 2) b = −1, и прямая y = 3x − 1.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько градусов в уклоне 10 %?</div><div class="faq-a">Уклон 10 % — это 10 единиц подъёма на 100 единиц горизонтального проложения, то есть m = 0,1, а угол равен arctg(0,1) = 5,71°; соотношение 1:10. Пандус 1:12 — это 8,33 % или 4,76°, а 100 % — 45°. Инструмент «Перевод уклона: проценты, градусы и соотношение» переводит в любую сторону и даёт подъём для любого проложения.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор наклона прямой (по двум точкам)","item":"https://calcrely.com/ru/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор наклона прямой (по двум точкам)","url":"https://calcrely.com/ru/slope-calculator.html","description":"Бесплатный калькулятор наклона прямой: введите две точки и получите угловой коэффициент m = (y₂ − y₁) ÷ (x₂ − x₁) десятичной и обыкновенной дробью.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти наклон по двум точкам?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите изменение y на изменение x: m = (y₂ − y₁) ÷ (x₂ − x₁). Для (1, 2) и (3, 8) m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Каков наклон вертикальной прямой?", "acceptedAnswer": {"@type": "Answer", "text": "Он не определён, потому что x₂ − x₁ равно нулю. Уравнение такой прямой — просто x = const."}}, {"@type": "Question", "name": "Как перевести наклон в проценты?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 100: коэффициент 0,08 — это уклон 8 %."}}, {"@type": "Question", "name": "Как получить уравнение прямой?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите m, затем b = y₁ − m × x₁. При m = 3 и точке (1, 2) b = −1, и прямая y = 3x − 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор наклона прямой (по двум точкам)","item":"https://calcrely.com/ru/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор наклона прямой (по двум точкам)","url":"https://calcrely.com/ru/slope-calculator.html","description":"Бесплатный калькулятор наклона прямой: введите две точки и получите угловой коэффициент m = (y₂ − y₁) ÷ (x₂ − x₁) десятичной и обыкновенной дробью.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти наклон по двум точкам?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите изменение y на изменение x: m = (y₂ − y₁) ÷ (x₂ − x₁). Для (1, 2) и (3, 8) m = 6 ÷ 2 = 3."}}, {"@type": "Question", "name": "Каков наклон вертикальной прямой?", "acceptedAnswer": {"@type": "Answer", "text": "Он не определён, потому что x₂ − x₁ равно нулю. Уравнение такой прямой — просто x = const."}}, {"@type": "Question", "name": "Как перевести наклон в проценты?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 100: коэффициент 0,08 — это уклон 8 %."}}, {"@type": "Question", "name": "Как получить уравнение прямой?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите m, затем b = y₁ − m × x₁. При m = 3 и точке (1, 2) b = −1, и прямая y = 3x − 1."}}, {"@type": "Question", "name": "Сколько градусов в уклоне 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Уклон 10 % — это 10 единиц подъёма на 100 единиц горизонтального проложения, то есть m = 0,1, а угол равен arctg(0,1) = 5,71°; соотношение 1:10. Пандус 1:12 — это 8,33 % или 4,76°, а 100 % — 45°. Инструмент «Перевод уклона: проценты, градусы и соотношение» переводит в любую сторону и даёт подъём для любого проложения."}}]}</script>
 </body>
 </html>

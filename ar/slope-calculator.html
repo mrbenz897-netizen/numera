@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 21V3"/><path d="M6 17L18 6"/><circle cx="8" cy="15" r="1.2"/><circle cx="16" cy="8" r="1.2"/></svg></div>
   <h1>حاسبة الميل (من نقطتين)</h1>
   <p>أوجد ميل المستقيم المار بنقطتين — عددًا عشريًا وكسرًا دقيقًا — مع معادلته بصيغة الميل والمقطع، وزاوية ميله، ونسبة الانحدار المئوية، والمسافة بين النقطتين، ونقطة المنتصف.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="slo">
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الميل m = التغير الرأسي ÷ التغير الأفقي = <span dir="ltr" style="white-space:nowrap">(y₂ − y₁) ÷ (x₂ − x₁)</span>. والمقطع <span dir="ltr" style="white-space:nowrap">b = y₁ − m × x₁</span>، فتكون المعادلة <span dir="ltr" style="white-space:nowrap">y = mx + b</span>. الزاوية = <span dir="ltr" style="white-space:nowrap">arctan(m)</span>، ونسبة الانحدار = <span dir="ltr" style="white-space:nowrap">m × 100 %</span>. المسافة = <span dir="ltr" style="white-space:nowrap">√((x₂ − x₁)² + (y₂ − y₁)²)</span>، ونقطة المنتصف = <span dir="ltr" style="white-space:nowrap">((x₁ + x₂) ÷ 2, (y₁ + y₂) ÷ 2)</span>. وإذا كان <span dir="ltr" style="white-space:nowrap">x₁ = x₂</span> فالمستقيم رأسي وميله غير معرّف.</span></p>
 </div>
 
+<!--slx-->
+<div class="calc" id="slx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 8z"/><path d="M7 20a4 4 0 0 0-1-2.6"/></svg></div>
+  <h2>تحويل نسبة الانحدار والزاوية والنسبة ⁦1:n⁩</h2></div>
+  <p class="desc">حوّل الميل المعطى كنسبة مئوية أو زاوية بالدرجات أو نسبة ⁦1:n⁩، واعرف الارتفاع لأي مسافة أفقية (المنحدرات والأسطح والطرق والمواسير).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="slxMode">المعطى عندي</label><select id="slxMode"><option value="pct" selected>نسبة الانحدار (%)</option><option value="deg">الزاوية (°)</option><option value="ratio">النسبة ⁦1 : n⁩</option></select></div>
+    <div class="field"><label for="slxVal">القيمة</label><input id="slxVal" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="slxRun">المسافة الأفقية (بأي وحدة)</label><input id="slxRun" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>نسبة الانحدار</span><b id="slxPct" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الزاوية</span><span class="big" id="slxDeg" dir="ltr">—</span></div>
+    <div class="rrow"><span>النسبة</span><b id="slxRatio" dir="ltr">—</b></div>
+    <div class="rrow"><span>الميل m (الارتفاع ÷ الأفقي)</span><b id="slxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>الارتفاع على هذه المسافة</span><b id="slxRise" dir="ltr">—</b></div>
+    <p class="b3-msg" id="slxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الميل m = نسبة الانحدار ÷ 100 = ظل الزاوية = 1 ÷ n، والزاوية = ظا⁻¹(m)، والارتفاع = المسافة الأفقية × m. مثال: <span dir="ltr">1:12 = 8.33% = 4.76°</span>.</span></p>
+</div>
+<!--/slx-->
+
 <article class="article"><div class="article-body">
   <h2>الميل ونسبة الانحدار والزاوية</h2>
   <p>الميل 1 يساوي انحدارًا 100% وزاوية 45°، ومنحدر الكراسي المتحركة بنسبة <span dir="ltr" style="white-space:nowrap">1 : 12</span> يساوي نحو 8.33% أو 4.76°.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الميل m</th><th>نسبة الانحدار</th><th>الزاوية</th></tr></thead><tbody><tr><td dir="ltr">0.0100</td><td dir="ltr">1.00 %</td><td dir="ltr">0.57°</td></tr><tr><td dir="ltr">0.0500</td><td dir="ltr">5.00 %</td><td dir="ltr">2.86°</td></tr><tr><td dir="ltr">0.0833</td><td dir="ltr">8.33 %</td><td dir="ltr">4.76°</td></tr><tr><td dir="ltr">0.1000</td><td dir="ltr">10.00 %</td><td dir="ltr">5.71°</td></tr><tr><td dir="ltr">0.2500</td><td dir="ltr">25.00 %</td><td dir="ltr">14.04°</td></tr><tr><td dir="ltr">0.5000</td><td dir="ltr">50.00 %</td><td dir="ltr">26.57°</td></tr><tr><td dir="ltr">1.0000</td><td dir="ltr">100.00 %</td><td dir="ltr">45.00°</td></tr><tr><td dir="ltr">2.0000</td><td dir="ltr">200.00 %</td><td dir="ltr">63.43°</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">ما ميل المستقيم الرأسي؟</div><div class="faq-a">غير معرّف، لأن التغير الأفقي ⁦x₂ − x₁⁩ يساوي صفرًا، ومعادلته على الصورة x = عدد ثابت.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحوّل الميل إلى نسبة انحدار مئوية؟</div><div class="faq-a">اضرب الميل في 100؛ فالميل 0.08 يساوي انحدارًا 8%.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحصل على معادلة المستقيم؟</div><div class="faq-a">احسب m ثم ⁦b = y₁ − m × x₁⁩. فإذا كان m = 3 والمستقيم يمر بالنقطة ⁦(1, 2)⁩ فإن ⁦b = −1⁩ والمعادلة ⁦y = 3x − 1⁩.</div></div>
+  <div class="faq-item"><div class="faq-q">كم درجة يساوي انحدار 10%؟</div><div class="faq-a">انحدار 10% يعني ارتفاع 10 وحدات لكل 100 وحدة أفقية، أي <span dir="ltr">m = 0.1</span>، والزاوية = ظا⁻¹(0.1) = 5.71°، وبالنسبة <span dir="ltr">1:10</span>. ومنحدر <span dir="ltr">1:12</span> يساوي 8.33% أو 4.76°، و100% تساوي 45°. أداة «تحويل نسبة الانحدار والزاوية والنسبة ⁦1:n⁩» تحوّل في كل الاتجاهات وتعطيك الارتفاع لأي مسافة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -189,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الميل (من نقطتين)","item":"https://calcrely.com/ar/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة الميل (من نقطتين)","url":"https://calcrely.com/ar/slope-calculator.html","description":"حاسبة الميل مجانًا: أدخل نقطتين لتحصل على الميل عددًا عشريًا وكسرًا، ومعادلة المستقيم بصيغة الميل والمقطع، والزاوية، ونسبة الانحدار المئوية، والمسافة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب الميل من نقطتين؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم التغير في y على التغير في x: ⁦m = (y₂ − y₁) ÷ (x₂ − x₁)⁩. للنقطتين ⁦(1, 2)⁩ و⁦(3, 8)⁩ يكون ⁦m = 6 ÷ 2 = 3⁩."}}, {"@type": "Question", "name": "ما ميل المستقيم الرأسي؟", "acceptedAnswer": {"@type": "Answer", "text": "غير معرّف، لأن التغير الأفقي ⁦x₂ − x₁⁩ يساوي صفرًا، ومعادلته على الصورة x = عدد ثابت."}}, {"@type": "Question", "name": "كيف أحوّل الميل إلى نسبة انحدار مئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب الميل في 100؛ فالميل 0.08 يساوي انحدارًا 8%."}}, {"@type": "Question", "name": "كيف أحصل على معادلة المستقيم؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب m ثم ⁦b = y₁ − m × x₁⁩. فإذا كان m = 3 والمستقيم يمر بالنقطة ⁦(1, 2)⁩ فإن ⁦b = −1⁩ والمعادلة ⁦y = 3x − 1⁩."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الميل (من نقطتين)","item":"https://calcrely.com/ar/slope-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الميل (من نقطتين)","url":"https://calcrely.com/ar/slope-calculator.html","description":"حاسبة الميل مجانًا: أدخل نقطتين لتحصل على الميل عددًا عشريًا وكسرًا، ومعادلة المستقيم بصيغة الميل والمقطع، والزاوية، ونسبة الانحدار المئوية، والمسافة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب الميل من نقطتين؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم التغير في y على التغير في x: ⁦m = (y₂ − y₁) ÷ (x₂ − x₁)⁩. للنقطتين ⁦(1, 2)⁩ و⁦(3, 8)⁩ يكون ⁦m = 6 ÷ 2 = 3⁩."}}, {"@type": "Question", "name": "ما ميل المستقيم الرأسي؟", "acceptedAnswer": {"@type": "Answer", "text": "غير معرّف، لأن التغير الأفقي ⁦x₂ − x₁⁩ يساوي صفرًا، ومعادلته على الصورة x = عدد ثابت."}}, {"@type": "Question", "name": "كيف أحوّل الميل إلى نسبة انحدار مئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب الميل في 100؛ فالميل 0.08 يساوي انحدارًا 8%."}}, {"@type": "Question", "name": "كيف أحصل على معادلة المستقيم؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب m ثم ⁦b = y₁ − m × x₁⁩. فإذا كان m = 3 والمستقيم يمر بالنقطة ⁦(1, 2)⁩ فإن ⁦b = −1⁩ والمعادلة ⁦y = 3x − 1⁩."}}, {"@type": "Question", "name": "كم درجة يساوي انحدار 10%؟", "acceptedAnswer": {"@type": "Answer", "text": "انحدار 10% يعني ارتفاع 10 وحدات لكل 100 وحدة أفقية، أي m = 0.1، والزاوية = ظا⁻¹(0.1) = 5.71°، وبالنسبة 1:10. ومنحدر 1:12 يساوي 8.33% أو 4.76°، و100% تساوي 45°. أداة «تحويل نسبة الانحدار والزاوية والنسبة 1:n» تحوّل في كل الاتجاهات وتعطيك الارتفاع لأي مسافة."}}]}</script>
 </body>
 </html>
