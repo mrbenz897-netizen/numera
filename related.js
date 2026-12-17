@@ -8,6 +8,13 @@
   if(SKIP.includes(page) || document.querySelector('meta[name="robots"][content*="noindex"]')) return;
 
   const ARTICLE_PAGE = {
+    'article-cagr-annualized-return-guide.html': 'finance-calculators.html',
+    'article-emergency-fund-guide.html': 'finance-calculators.html',
+    'article-road-trip-fuel-cost-guide.html': 'travel-calculators.html',
+    'article-gross-net-salary-guide.html': 'labor-calculators.html',
+    'article-break-even-point-guide.html': 'profit-loss.html',
+    'article-debt-to-income-ratio-guide.html': 'finance-calculators.html',
+    'article-apr-vs-apy-guide.html': 'finance-calculators.html',
     'article-bmi-healthy-weight-guide.html': 'health-calculators.html',
     'article-budget-savings-guide.html': 'finance-calculators.html',
     'article-compound-interest.html': 'finance-calculators.html',
@@ -36,6 +43,13 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'article-cagr-annualized-return-guide.html': ['cagr-calculator.html#cgr', 'finance-calculators.html#ar', 'finance-calculators.html#ig'],
+    'article-emergency-fund-guide.html': ['emergency-fund-calculator.html#efc', 'finance-calculators.html#sav', 'article-budget-savings-guide.html'],
+    'article-road-trip-fuel-cost-guide.html': ['travel-calculators.html#tf', 'travel-calculators.html#mg', 'fuel-economy-converter.html#fec'],
+    'article-gross-net-salary-guide.html': ['labor-calculators.html#paycheck', 'hourly-to-salary-calculator.html#hourly', 'salary-to-hourly-calculator.html#sth'],
+    'article-break-even-point-guide.html': ['profit-loss.html#breakeven', 'profit-loss.html#margin'],
+    'article-debt-to-income-ratio-guide.html': ['debt-to-income-ratio-calculator.html#ted', 'finance-calculators.html#dti', 'mortgage-calculators.html#mtAfford'],
+    'article-apr-vs-apy-guide.html': ['apy-calculator.html#apy', 'finance-calculators.html#ci', 'finance-calculators.html#apr'],
     'egypt-fuel-price-calculator.html': ['travel-calculators.html#tf', 'fuel-economy-converter.html#fec', 'car-loan-calculator.html#al', 'egypt-income-tax-calculator.html#egt'],
     'marks-percentage-calculator.html': ['cgpa-to-percentage-calculator.html#cgp', 'percentage-calculator.html#pct', 'grade-average-calculator.html#gav'],
     'cgpa-to-percentage-calculator.html': ['gpa-calculator.html#uni-gpa', 'grade-average-calculator.html#gav', 'percentage-calculator.html#pct', 'marks-percentage-calculator.html#mkp'],
@@ -85,7 +99,7 @@
     'salary-deduction-limit-calculator.html': ['debt-to-income-ratio-calculator.html#ted', 'loan-calculator.html#loan', 'end-of-service-calculator.html#eos', 'net-salary-calculator.html#np'],
     'brazil-vacation-pay-calculator.html': ['thirteenth-salary-calculator.html#dct', 'overtime-calculator.html#overtime', 'hourly-to-salary-calculator.html#hourly', 'vacation-pay-calculator.html#vpy', 'brazil-termination-pay-calculator.html#rsc'],
     'vacation-pay-calculator.html': ['net-salary-calculator.html#np', 'overtime-calculator.html#overtime', 'thirteenth-salary-calculator.html#dct', 'days-between-dates-calculator.html#diff', 'russia-sick-pay-calculator.html#skp'],
-    'debt-to-income-ratio-calculator.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'rent-affordability-calculator.html#rna', 'debt-consolidation-calculator.html#dcs', 'salary-deduction-limit-calculator.html#sdl', 'france-severance-pay-calculator.html#ilc'],
+    'debt-to-income-ratio-calculator.html': ['mortgage-calculator.html#hm', 'loan-calculator.html#loan', 'rent-affordability-calculator.html#rna', 'debt-consolidation-calculator.html#dcs', 'salary-deduction-limit-calculator.html#sdl', 'france-severance-pay-calculator.html#ilc', 'article-debt-to-income-ratio-guide.html'],
     'thirteenth-salary-calculator.html': ['overtime-calculator.html#overtime', 'salary-increase-calculator.html#sri', 'net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'vacation-pay-calculator.html#vpy', 'brazil-vacation-pay-calculator.html#frs', 'brazil-termination-pay-calculator.html#rsc'],
     'dni-letter-calculator.html': ['vat-calculator.html#vat', 'percentage-calculator.html#pct', 'discount-calculator.html#dc', 'everyday-calculators.html#tax', 'spain-severance-pay-calculator.html#isv'],
     'density-calculator.html': ['molarity-calculator.html#mol', 'molecular-weight-calculator.html#mw', 'kg-to-lbs-converter.html#ucv', 'liters-to-gallons-converter.html#ucv'],
@@ -121,8 +135,8 @@
     'hex-to-rgb-converter.html': ['color-contrast-checker.html#ccr', 'number-base-converter.html#nb', 'binary-hex-calculator.html#bhx', 'aspect-ratio-calculator.html#asr'],
     'steps-to-distance-calculator.html': ['pace-calculator.html#pac', 'calorie-calculator.html#calories', 'km-to-miles-converter.html#ucv', 'health-calculators.html#thr'],
     'stock-average-calculator.html': ['capital-gains-tax-calculator.html#cgt', 'cagr-calculator.html#cgr', 'profit-loss.html#roi', 'compound-interest-calculator.html#ci', 'dividend-yield-calculator.html#dvy'],
-    'apy-calculator.html': ['cd-calculator.html#cdc', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'finance-calculators.html#sav'],
-    'cagr-calculator.html': ['compound-interest-calculator.html#ci', 'stock-average-calculator.html#stk', 'apy-calculator.html#apy', 'profit-loss.html#roi'],
+    'apy-calculator.html': ['cd-calculator.html#cdc', 'compound-interest-calculator.html#ci', 'cagr-calculator.html#cgr', 'finance-calculators.html#sav', 'article-apr-vs-apy-guide.html'],
+    'cagr-calculator.html': ['compound-interest-calculator.html#ci', 'stock-average-calculator.html#stk', 'apy-calculator.html#apy', 'profit-loss.html#roi', 'article-cagr-annualized-return-guide.html'],
     'color-contrast-checker.html': ['binary-hex-calculator.html#bhx', 'number-base-converter.html#nb', 'password-generator.html#pw', 'unix-timestamp-converter.html#unx', 'hex-to-rgb-converter.html#hxc'],
     'unix-timestamp-converter.html': ['time-zone-converter.html#tz', 'day-of-the-week-calculator.html#dow', 'base64-encoder-decoder.html#b64', 'number-base-converter.html#nb'],
     'pace-calculator.html': ['km-to-miles-converter.html#ucv', 'calorie-calculator.html#calories', 'time-calculator.html#dur', 'health-calculators.html#thr', 'steps-to-distance-calculator.html#stp'],
@@ -147,7 +161,7 @@
     'calorie-deficit-calculator.html': ['calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'health-calculators.html#cb', 'protein-calculator.html#prt'],
     'credit-utilization-calculator.html': ['finance-calculators.html#cc', 'finance-calculators.html#dti', 'budget-calculator.html#bgt', 'debt-consolidation-calculator.html#dcs'],
     'budget-calculator.html': ['emergency-fund-calculator.html#efc', 'finance-calculators.html#sav', 'net-worth-calculator.html#nwt', 'credit-utilization-calculator.html#cru', 'wedding-budget-calculator.html#wed'],
-    'emergency-fund-calculator.html': ['budget-calculator.html#bgt', 'finance-calculators.html#sav', 'net-worth-calculator.html#nwt', 'cd-calculator.html#cdc'],
+    'emergency-fund-calculator.html': ['budget-calculator.html#bgt', 'finance-calculators.html#sav', 'net-worth-calculator.html#nwt', 'cd-calculator.html#cdc', 'article-emergency-fund-guide.html'],
     'net-worth-calculator.html': ['emergency-fund-calculator.html#efc', 'budget-calculator.html#bgt', 'finance-calculators.html#dti', 'roth-ira-calculator.html#rth'],
     'cd-calculator.html': ['compound-interest-calculator.html#ci', 'finance-calculators.html#sav', 'finance-calculators.html#if', 'bond-yield-calculator.html#bdy', 'apy-calculator.html#apy'],
     'roth-ira-calculator.html': ['401k-calculator.html#fok', 'federal-income-tax-calculator.html#fit', 'compound-interest-calculator.html#ci', 'net-worth-calculator.html#nwt', 'rmd-calculator.html#rmd'],
