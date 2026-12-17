@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Electricidad = distancia × consumo ÷ 100 × (1 + pérdidas ÷ 100). Costo = electricidad × precio del kWh; anual = mensual × 12; costo por 100 = consumo × (1 + pérdidas) × precio. Gasolina: litros = distancia × L/100 km ÷ 100 (millas: galones = distancia ÷ mpg); costo = combustible × precio.</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tiempo de carga de un coche eléctrico</h2></div>
+  <p class="desc">Cuánto tarda una carga: introduce la capacidad útil de la batería, el nivel actual y el objetivo, la potencia del cargador y la eficiencia de carga.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">Capacidad útil de la batería (kWh)</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">Carga actual (%)</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">Cargar hasta (%)</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">Potencia del cargador (kW)</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">Eficiencia de carga (%)</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Energía añadida a la batería (kWh)</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Energía tomada de la red (kWh)</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tiempo de carga (h:mm)</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Energía en la batería = capacidad × (% objetivo − % actual) ÷ 100. Energía de la red = esa ÷ eficiencia (en torno al 85–95 % en carga de corriente alterna). Tiempo = energía de la red ÷ potencia del cargador. El coche carga a la menor potencia entre cargador y cargador de a bordo, y los cargadores rápidos bajan mucho por encima del 80 %, así que el tiempo por encima es un mínimo.</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>El costo de carga en una línea</h2>
   <p>Un VE que consume 18 kWh por 100 km y recorre 1.500 km al mes necesita 270 kWh. A 0,18 por kWh son 48,60 al mes, 583,20 al año, o 3,24 por 100 km. Un coche de gasolina con 7 L/100 km a 1,60 por litro gastaría 168 al mes. La tabla muestra el costo por 1.000 km según el precio.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>kWh por 100 km</th><th>kWh por 1.000 km</th><th>0,10 / kWh</th><th>0,20 / kWh</th><th>0,30 / kWh</th><th>0,40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14,00</td><td dir="ltr">28,00</td><td dir="ltr">42,00</td><td dir="ltr">56,00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16,00</td><td dir="ltr">32,00</td><td dir="ltr">48,00</td><td dir="ltr">64,00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18,00</td><td dir="ltr">36,00</td><td dir="ltr">54,00</td><td dir="ltr">72,00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20,00</td><td dir="ltr">40,00</td><td dir="ltr">60,00</td><td dir="ltr">80,00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22,00</td><td dir="ltr">44,00</td><td dir="ltr">66,00</td><td dir="ltr">88,00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25,00</td><td dir="ltr">50,00</td><td dir="ltr">75,00</td><td dir="ltr">100,00</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué consumo es bueno?</div><div class="faq-a">Cuanto menor, mejor; consulte la etiqueta oficial o sus datos.</div></div>
   <div class="faq-item"><div class="faq-q">¿Debo añadir pérdidas?</div><div class="faq-a">Sí, si el consumo viene del ordenador de a bordo y no del contador.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cargar es más barato que la gasolina?</div><div class="faq-a">Depende de los precios locales; introduzca ambos para comparar.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto tarda en cargarse un coche de 60 kWh en un wallbox de 11 kW?</div><div class="faq-a">Del 20 al 80 % la batería recibe 36 kWh. Con un 90 % de eficiencia son 40 kWh de la red, unas 3 horas y 38 minutos a 11 kW. En un cargador monofásico de 7,4 kW tarda unas 5 horas y 24 minutos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de costo de carga de VE","item":"https://calcrely.com/es/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de costo de carga de VE","url":"https://calcrely.com/es/ev-charging-cost-calculator.html","description":"Calculadora gratuita del costo de carga de un coche eléctrico: costo al mes, al año y por 100 km a partir de kWh/100 km y el precio del kWh.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta cargar al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Distancia × kWh/100 km ÷ 100 × precio: 1.500 km con 18 kWh/100 km y 0,18 por kWh = 48,60."}}, {"@type": "Question", "name": "¿Qué consumo es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Cuanto menor, mejor; consulte la etiqueta oficial o sus datos."}}, {"@type": "Question", "name": "¿Debo añadir pérdidas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si el consumo viene del ordenador de a bordo y no del contador."}}, {"@type": "Question", "name": "¿Cargar es más barato que la gasolina?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de los precios locales; introduzca ambos para comparar."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta cargar al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Distancia × kWh/100 km ÷ 100 × precio: 1.500 km con 18 kWh/100 km y 0,18 por kWh = 48,60."}}, {"@type": "Question", "name": "¿Qué consumo es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Cuanto menor, mejor; consulte la etiqueta oficial o sus datos."}}, {"@type": "Question", "name": "¿Debo añadir pérdidas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si el consumo viene del ordenador de a bordo y no del contador."}}, {"@type": "Question", "name": "¿Cargar es más barato que la gasolina?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de los precios locales; introduzca ambos para comparar."}}, {"@type": "Question", "name": "¿Cuánto tarda en cargarse un coche de 60 kWh en un wallbox de 11 kW?", "acceptedAnswer": {"@type": "Answer", "text": "Del 20 al 80 % la batería recibe 36 kWh. Con un 90 % de eficiencia son 40 kWh de la red, unas 3 horas y 38 minutos a 11 kW. En un cargador monofásico de 7,4 kW tarda unas 5 horas y 24 minutos."}}]}</script>
 </body>
 </html>

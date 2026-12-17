@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Électricité = distance × consommation ÷ 100 × (1 + pertes ÷ 100). Coût = électricité × prix du kWh ; annuel = mensuel × 12 ; coût aux 100 = consommation × (1 + pertes) × prix. Essence : litres = distance × L/100 km ÷ 100 (miles : gallons = distance ÷ mpg) ; coût = carburant × prix.</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Temps de recharge d’une voiture électrique</h2></div>
+  <p class="desc">Combien de temps dure une recharge : saisissez la capacité utile de la batterie, le niveau actuel et visé, la puissance de la borne et le rendement de charge.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">Capacité utile de la batterie (kWh)</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">Charge actuelle (%)</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">Charger jusqu’à (%)</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">Puissance de la borne (kW)</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">Rendement de charge (%)</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Énergie ajoutée à la batterie (kWh)</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Énergie prélevée sur le réseau (kWh)</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Temps de recharge (h:mm)</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Énergie dans la batterie = capacité × (% visé − % actuel) ÷ 100. Énergie réseau = celle-ci ÷ rendement (environ 85 à 95 % en courant alternatif). Temps = énergie réseau ÷ puissance de la borne. La voiture charge à la plus faible des puissances entre borne et chargeur embarqué, et les bornes rapides ralentissent fortement au-delà d’environ 80 % : le temps au-dessus est un minimum.</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>Le coût de recharge en une ligne</h2>
   <p>Un VE consommant 18 kWh aux 100 km et roulant 1 500 km par mois a besoin de 270 kWh. À 0,18 le kWh, cela fait 48,60 par mois, 583,20 par an, soit 3,24 aux 100 km. Une voiture essence à 7 L/100 km et 1,60 le litre dépenserait 168 par mois. Le tableau donne le coût pour 1 000 km selon le prix.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>kWh aux 100 km</th><th>kWh pour 1 000 km</th><th>0,10 / kWh</th><th>0,20 / kWh</th><th>0,30 / kWh</th><th>0,40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14,00</td><td dir="ltr">28,00</td><td dir="ltr">42,00</td><td dir="ltr">56,00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16,00</td><td dir="ltr">32,00</td><td dir="ltr">48,00</td><td dir="ltr">64,00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18,00</td><td dir="ltr">36,00</td><td dir="ltr">54,00</td><td dir="ltr">72,00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20,00</td><td dir="ltr">40,00</td><td dir="ltr">60,00</td><td dir="ltr">80,00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22,00</td><td dir="ltr">44,00</td><td dir="ltr">66,00</td><td dir="ltr">88,00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25,00</td><td dir="ltr">50,00</td><td dir="ltr">75,00</td><td dir="ltr">100,00</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Quelle est une bonne consommation ?</div><div class="faq-a">Plus elle est basse, mieux c’est ; consultez la fiche officielle ou vos données.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il ajouter les pertes ?</div><div class="faq-a">Oui si la consommation vient de l’ordinateur de bord et non du compteur.</div></div>
   <div class="faq-item"><div class="faq-q">La recharge est-elle moins chère que l’essence ?</div><div class="faq-a">Cela dépend des prix locaux ; saisissez les deux pour comparer.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps pour recharger une voiture de 60 kWh sur une wallbox de 11 kW ?</div><div class="faq-a">De 20 à 80 %, la batterie reçoit 36 kWh. Avec 90 % de rendement, cela fait 40 kWh au réseau, soit environ 3 h 38 sur 11 kW. Sur une borne monophasée de 7,4 kW, comptez environ 5 h 24.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de coût de recharge VE","item":"https://calcrely.com/fr/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de coût de recharge VE","url":"https://calcrely.com/fr/ev-charging-cost-calculator.html","description":"Calculateur gratuit du coût de recharge d’une voiture électrique : coût par mois, par an et aux 100 km à partir des kWh/100 km et du prix du kWh.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte la recharge par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Distance × kWh/100 km ÷ 100 × prix : 1 500 km à 18 kWh/100 km et 0,18 le kWh = 48,60."}}, {"@type": "Question", "name": "Quelle est une bonne consommation ?", "acceptedAnswer": {"@type": "Answer", "text": "Plus elle est basse, mieux c’est ; consultez la fiche officielle ou vos données."}}, {"@type": "Question", "name": "Faut-il ajouter les pertes ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui si la consommation vient de l’ordinateur de bord et non du compteur."}}, {"@type": "Question", "name": "La recharge est-elle moins chère que l’essence ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend des prix locaux ; saisissez les deux pour comparer."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte la recharge par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "Distance × kWh/100 km ÷ 100 × prix : 1 500 km à 18 kWh/100 km et 0,18 le kWh = 48,60."}}, {"@type": "Question", "name": "Quelle est une bonne consommation ?", "acceptedAnswer": {"@type": "Answer", "text": "Plus elle est basse, mieux c’est ; consultez la fiche officielle ou vos données."}}, {"@type": "Question", "name": "Faut-il ajouter les pertes ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui si la consommation vient de l’ordinateur de bord et non du compteur."}}, {"@type": "Question", "name": "La recharge est-elle moins chère que l’essence ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend des prix locaux ; saisissez les deux pour comparer."}}, {"@type": "Question", "name": "Combien de temps pour recharger une voiture de 60 kWh sur une wallbox de 11 kW ?", "acceptedAnswer": {"@type": "Answer", "text": "De 20 à 80 %, la batterie reçoit 36 kWh. Avec 90 % de rendement, cela fait 40 kWh au réseau, soit environ 3 h 38 sur 11 kW. Sur une borne monophasée de 7,4 kW, comptez environ 5 h 24."}}]}</script>
 </body>
 </html>

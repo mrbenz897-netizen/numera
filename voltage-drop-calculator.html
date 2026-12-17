@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Resistance of one conductor R = ρ·L/A with ρ = 1/58 Ω·mm²/m for annealed copper (International Annealed Copper Standard) and ρ = ρ(Cu)/0.61 for aluminium (about 61 % IACS). Single-phase and DC: ΔV = 2·I·R (current goes out and back). Balanced three-phase: ΔV = √3·I·R. Cable loss: 2·I²·R or 3·I²·R. Reactance and temperature rise are ignored, so real drops in warm cables are somewhat higher.</span></p>
 </div>
 
+<!--vsx-->
+<div class="calc" id="vsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Minimum Cable Size for a Voltage-Drop Limit</h2></div>
+  <p class="desc">The reverse question: which cross-section keeps the drop within your limit? Enter the circuit and the allowed drop to get the minimum size and the next standard metric size.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="vsxPh">System</label><select id="vsxPh"><option value="1" selected>Single-phase / DC</option><option value="3">Three-phase</option></select></div>
+    <div class="field"><label for="vsxM">Conductor</label><select id="vsxM"><option value="cu" selected>Copper</option><option value="al">Aluminium</option></select></div>
+    <div class="field"><label for="vsxV">Voltage (V)</label><input id="vsxV" type="number" step="any" min="0" value="230" inputmode="decimal"></div>
+    <div class="field"><label for="vsxI">Current (A)</label><input id="vsxI" type="number" step="any" min="0" value="16" inputmode="decimal"></div>
+    <div class="field"><label for="vsxLU">Length unit</label><select id="vsxLU"><option value="m" selected>metres</option><option value="ft">feet</option></select></div>
+    <div class="field"><label for="vsxL">One-way cable length</label><input id="vsxL" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="vsxPct">Allowed voltage drop (%)</label><input id="vsxPct" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Minimum cross-section</span><b id="vsxA" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Next standard size (IEC 60228)</span><span class="big" id="vsxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Voltage drop with that size</span><b id="vsxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="vsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Cross-section = k × L × I × ρ ÷ (V × allowed % ÷ 100), with k = 2 for single-phase or DC and √3 for three-phase, and ρ = 0.017241 Ω·mm²/m for copper (aluminium = copper ÷ 0.61), the same values as the calculator above. The result is rounded up to the next standard size. Voltage drop is only one check: the cable must also carry the current safely under your wiring rules (installation method, grouping, temperature), and the breaker must protect it.</span></p>
+</div>
+<!--/vsx-->
+
 <article class="article"><div class="article-body">
   <h2>Why cables lose voltage</h2>
   <p>Every conductor has resistance, and current flowing through resistance produces a voltage drop (Ohm’s law, V = I·R) and heat. The resistance grows with length and shrinks with cross-section, so long runs to a garden, a garage or a solar array often need a thicker cable than the current alone suggests. In a single-phase or DC circuit the current flows out on one conductor and back on the other, so the drop is twice that of one conductor. Example: 230 V, 16 A, 30 m of copper cable:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Conductor cross-section (mm²)</th><th>Voltage drop</th><th>Voltage drop (% of supply)</th><th>Power lost in the cable</th></tr></thead><tbody><tr><td>1.5 mm²</td><td dir="ltr">11.03 V</td><td dir="ltr">4.80 %</td><td dir="ltr">176.5 W</td></tr><tr><td>2.5 mm²</td><td dir="ltr">6.62 V</td><td dir="ltr">2.88 %</td><td dir="ltr">105.9 W</td></tr><tr><td>4.0 mm²</td><td dir="ltr">4.14 V</td><td dir="ltr">1.80 %</td><td dir="ltr">66.2 W</td></tr><tr><td>6.0 mm²</td><td dir="ltr">2.76 V</td><td dir="ltr">1.20 %</td><td dir="ltr">44.1 W</td></tr><tr><td>10.0 mm²</td><td dir="ltr">1.66 V</td><td dir="ltr">0.72 %</td><td dir="ltr">26.5 W</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Is the length one way or round trip?</div><div class="faq-a">Enter the one-way length from the supply to the load. The calculator doubles it for single-phase and DC circuits.</div></div>
   <div class="faq-item"><div class="faq-q">Why is aluminium cable thicker?</div><div class="faq-a">Aluminium conducts about 61 % as well as copper, so it needs roughly 1.6 times the cross-section for the same resistance.</div></div>
   <div class="faq-item"><div class="faq-q">How can I reduce voltage drop?</div><div class="faq-a">Use a larger cross-section, a shorter route, a higher supply voltage (lower current for the same power) or copper instead of aluminium.</div></div>
+  <div class="faq-item"><div class="faq-q">What cable size do I need for 16 A over 30 m at 230 V?</div><div class="faq-a">For at most 3 % drop in copper the minimum is 2.40 mm², so the next standard size is 2.5 mm², which gives a 2.88 % drop. Check that 2.5 mm² is also allowed for 16 A with your installation method.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,6 +216,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Voltage Drop Calculator","item":"https://calcrely.com/voltage-drop-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Voltage Drop Calculator","url":"https://calcrely.com/voltage-drop-calculator.html","description":"Free voltage drop calculator for single-phase, DC and three-phase circuits: enter voltage, current, one-way cable length.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Single-phase: ΔV = 2 × I × ρ × L / A. For 16 A over 30 m of 2.5 mm² copper: 2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 V, about 2.9 % of 230 V."}}, {"@type": "Question", "name": "Is the length one way or round trip?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the one-way length from the supply to the load. The calculator doubles it for single-phase and DC circuits."}}, {"@type": "Question", "name": "Why is aluminium cable thicker?", "acceptedAnswer": {"@type": "Answer", "text": "Aluminium conducts about 61 % as well as copper, so it needs roughly 1.6 times the cross-section for the same resistance."}}, {"@type": "Question", "name": "How can I reduce voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Use a larger cross-section, a shorter route, a higher supply voltage (lower current for the same power) or copper instead of aluminium."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Single-phase: ΔV = 2 × I × ρ × L / A. For 16 A over 30 m of 2.5 mm² copper: 2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 V, about 2.9 % of 230 V."}}, {"@type": "Question", "name": "Is the length one way or round trip?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the one-way length from the supply to the load. The calculator doubles it for single-phase and DC circuits."}}, {"@type": "Question", "name": "Why is aluminium cable thicker?", "acceptedAnswer": {"@type": "Answer", "text": "Aluminium conducts about 61 % as well as copper, so it needs roughly 1.6 times the cross-section for the same resistance."}}, {"@type": "Question", "name": "How can I reduce voltage drop?", "acceptedAnswer": {"@type": "Answer", "text": "Use a larger cross-section, a shorter route, a higher supply voltage (lower current for the same power) or copper instead of aluminium."}}, {"@type": "Question", "name": "What cable size do I need for 16 A over 30 m at 230 V?", "acceptedAnswer": {"@type": "Answer", "text": "For at most 3 % drop in copper the minimum is 2.40 mm², so the next standard size is 2.5 mm², which gives a 2.88 % drop. Check that 2.5 mm² is also allowed for 16 A with your installation method."}}]}</script>
 </body>
 </html>

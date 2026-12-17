@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Повышение в % = (новая − старая) ÷ старая × 100. Новая зарплата = старая × (1 + повышение ÷ 100). Прибавка за год — месячная прибавка × 12. Реальное повышение учитывает инфляцию: (1 + повышение) ÷ (1 + инфляция) − 1; 10 % при инфляции 3 % — это 6,80 % реального роста. Прогноз предполагает одинаковое процентное повышение каждый год со сложным процентом.</span></p>
 </div>
 
+<!--srx-->
+<div class="calc" id="srx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Какое повышение нужно до целевой зарплаты</h2></div>
+  <p class="desc">Есть цель по зарплате? Узнайте, на сколько всего нужно вырасти и какое одинаковое ежегодное повышение приведёт к цели за заданное число лет.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="srxC">Текущая зарплата</label><input id="srxC" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="srxG">Целевая зарплата</label><input id="srxG" type="number" step="any" min="0" value="60000" inputmode="decimal"></div>
+    <div class="field"><label for="srxY">Лет до цели</label><input id="srxY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Общее нужное повышение</span><b id="srxT" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужное ежегодное повышение (сложное)</span><span class="big" id="srxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Первое повышение в деньгах</span><b id="srxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="srxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Общее повышение = цель ÷ текущая − 1. Ежегодное повышение = (цель ÷ текущая)^(1 ÷ лет) − 1, потому что каждое повышение начисляется на уже выросшую зарплату. Первое повышение = текущая зарплата × ежегодное повышение. Чтобы ещё и обогнать инфляцию, примерно прибавьте ожидаемую инфляцию к ежегодному повышению.</span></p>
+</div>
+<!--/srx-->
+
 <article class="article"><div class="article-body">
   <h2>Повышения в цифрах</h2>
   <p>Новые зарплаты и реальная ценность типичных повышений при инфляции 3 % и 6 % в год:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Повышение</th><th>Новая зарплата от 5 000</th><th>Новая зарплата от 10 000</th><th>Реально при инфляции 3 %</th><th>Реально при инфляции 6 %</th></tr></thead><tbody><tr><td dir="ltr">2 %</td><td dir="ltr">5 100</td><td dir="ltr">10 200</td><td dir="ltr">-0,97 %</td><td dir="ltr">-3,77 %</td></tr><tr><td dir="ltr">3 %</td><td dir="ltr">5 150</td><td dir="ltr">10 300</td><td dir="ltr">0,00 %</td><td dir="ltr">-2,83 %</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">5 250</td><td dir="ltr">10 500</td><td dir="ltr">1,94 %</td><td dir="ltr">-0,94 %</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">5 400</td><td dir="ltr">10 800</td><td dir="ltr">4,85 %</td><td dir="ltr">1,89 %</td></tr><tr><td dir="ltr">10 %</td><td dir="ltr">5 500</td><td dir="ltr">11 000</td><td dir="ltr">6,80 %</td><td dir="ltr">3,77 %</td></tr><tr><td dir="ltr">15 %</td><td dir="ltr">5 750</td><td dir="ltr">11 500</td><td dir="ltr">11,65 %</td><td dir="ltr">8,49 %</td></tr><tr><td dir="ltr">20 %</td><td dir="ltr">6 000</td><td dir="ltr">12 000</td><td dir="ltr">16,50 %</td><td dir="ltr">13,21 %</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Какой будет зарплата при повышении на 10 %?</div><div class="faq-a">Умножьте на 1,10: 8 000 превращаются в 8 800 — на 800 больше в месяц или на 9 600 в год.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое реальное повышение?</div><div class="faq-a">Повышение за вычетом инфляции: (1 + повышение) ÷ (1 + инфляция) − 1. 10 % при инфляции 3 % — это 6,80 %.</div></div>
   <div class="faq-item"><div class="faq-q">Если начисленная зарплата выросла на 5 %, вырастет ли «на руки» на 5 %?</div><div class="faq-a">Не всегда; при прогрессивном налоге рост после налога может быть меньше. Сравните в калькуляторе чистой зарплаты.</div></div>
+  <div class="faq-item"><div class="faq-q">Какое повышение нужно, чтобы за 3 года вырасти с 100 000 до 120 000?</div><div class="faq-a">Всего на 20 %, то есть на 6,27 % в год со сложным ростом: около 6 266 в первый год. За один год понадобились бы сразу все 20 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор повышения зарплаты","item":"https://calcrely.com/ru/salary-increase-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор повышения зарплаты","url":"https://calcrely.com/ru/salary-increase-calculator.html","description":"Бесплатный калькулятор повышения зарплаты: новая зарплата по проценту повышения или процент по сумме либо новой зарплате, с годовыми суммами.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать процент повышения зарплаты?", "acceptedAnswer": {"@type": "Answer", "text": "Вычтите старую зарплату из новой, разделите на старую и умножьте на 100. С 8 000 до 8 500 — это 6,25 %."}}, {"@type": "Question", "name": "Какой будет зарплата при повышении на 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 1,10: 8 000 превращаются в 8 800 — на 800 больше в месяц или на 9 600 в год."}}, {"@type": "Question", "name": "Что такое реальное повышение?", "acceptedAnswer": {"@type": "Answer", "text": "Повышение за вычетом инфляции: (1 + повышение) ÷ (1 + инфляция) − 1. 10 % при инфляции 3 % — это 6,80 %."}}, {"@type": "Question", "name": "Если начисленная зарплата выросла на 5 %, вырастет ли «на руки» на 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "Не всегда; при прогрессивном налоге рост после налога может быть меньше. Сравните в калькуляторе чистой зарплаты."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать процент повышения зарплаты?", "acceptedAnswer": {"@type": "Answer", "text": "Вычтите старую зарплату из новой, разделите на старую и умножьте на 100. С 8 000 до 8 500 — это 6,25 %."}}, {"@type": "Question", "name": "Какой будет зарплата при повышении на 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 1,10: 8 000 превращаются в 8 800 — на 800 больше в месяц или на 9 600 в год."}}, {"@type": "Question", "name": "Что такое реальное повышение?", "acceptedAnswer": {"@type": "Answer", "text": "Повышение за вычетом инфляции: (1 + повышение) ÷ (1 + инфляция) − 1. 10 % при инфляции 3 % — это 6,80 %."}}, {"@type": "Question", "name": "Если начисленная зарплата выросла на 5 %, вырастет ли «на руки» на 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "Не всегда; при прогрессивном налоге рост после налога может быть меньше. Сравните в калькуляторе чистой зарплаты."}}, {"@type": "Question", "name": "Какое повышение нужно, чтобы за 3 года вырасти с 100 000 до 120 000?", "acceptedAnswer": {"@type": "Answer", "text": "Всего на 20 %, то есть на 6,27 % в год со сложным ростом: около 6 266 в первый год. За один год понадобились бы сразу все 20 %."}}]}</script>
 </body>
 </html>

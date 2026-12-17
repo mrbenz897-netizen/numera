@@ -125,6 +125,25 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Месячный доход = годовой ÷ 12; бюджет на жильё = месячный доход × доля (по умолчанию 30 %); максимальная аренда = бюджет − коммуналка; годовая аренда = максимум × 12; порог тяжёлой нагрузки = 50 % месячного дохода; остаток = месячный доход − бюджет на жильё − другие долги.</span></p>
 </div>
 
+<!--rix-->
+<div class="calc" id="rix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Какой доход нужен для аренды</h2></div>
+  <p class="desc">Нашли квартиру? Узнайте, какой доход нужен, чтобы аренда не превышала выбранную долю дохода, и что требуют арендодатели в США.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rixR">Аренда в месяц</label><input id="rixR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rixP">Доля аренды в доходе (%)</label><input id="rixP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужный доход в месяц</span><span class="big" id="rixM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужный доход в год</span><b id="rixY" dir="ltr">—</b></div>
+    <div class="rrow"><span>Годовой доход по правилу 40 арендных плат (США)</span><b id="rix40" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Нужный месячный доход = аренда ÷ доля; годовой = он × 12. Распространённый ориентир — тратить на жильё не больше 30 % дохода. В США арендодатели часто требуют годовой доход до налогов не меньше 40 месячных арендных плат. Это критерии отбора, а не законы.</span></p>
+</div>
+<!--/rix-->
+
 <article class="article"><div class="article-body">
   <h2>Откуда правило 30 %</h2>
   <p>HUD США считает жильё доступным, если семья тратит на него не более 30 % дохода до налогов; выше — перегрузка, выше 50 % — тяжёлая перегрузка. При доходе 60 000 в год (5000 в месяц) 30 % — это 1500 на аренду с коммуналкой. В таблице — пороги 30 % и 50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>В год</th><th>Доход до налогов в месяц</th><th>30 %</th><th>50 %</th></tr></thead><tbody><tr><td>24 000</td><td dir="ltr">2 000</td><td dir="ltr">600</td><td dir="ltr">1 000</td></tr><tr><td>36 000</td><td dir="ltr">3 000</td><td dir="ltr">900</td><td dir="ltr">1 500</td></tr><tr><td>48 000</td><td dir="ltr">4 000</td><td dir="ltr">1 200</td><td dir="ltr">2 000</td></tr><tr><td>60 000</td><td dir="ltr">5 000</td><td dir="ltr">1 500</td><td dir="ltr">2 500</td></tr><tr><td>75 000</td><td dir="ltr">6 250</td><td dir="ltr">1 875</td><td dir="ltr">3 125</td></tr><tr><td>90 000</td><td dir="ltr">7 500</td><td dir="ltr">2 250</td><td dir="ltr">3 750</td></tr><tr><td>120 000</td><td dir="ltr">10 000</td><td dir="ltr">3 000</td><td dir="ltr">5 000</td></tr><tr><td>150 000</td><td dir="ltr">12 500</td><td dir="ltr">3 750</td><td dir="ltr">6 250</td></tr></tbody></table></div>
@@ -147,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Брутто или нетто?</div><div class="faq-a">Ориентир HUD использует доход до налогов.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое перегрузка?</div><div class="faq-a">Расходы на жильё больше 30 % дохода; больше 50 % — тяжёлая перегрузка.</div></div>
   <div class="faq-item"><div class="faq-q">Учитывать ли коммуналку?</div><div class="faq-a">Да: она входит в стоимость жилья и уменьшает возможную аренду.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой нужен доход, чтобы снимать квартиру за 50 000 ₽?</div><div class="faq-a">Чтобы аренда составляла 30 % дохода, нужно около 166 667 ₽ в месяц, или 2 000 000 ₽ в год. При доле 40 % — 125 000 ₽ в месяц.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор доступной аренды","item":"https://calcrely.com/ru/rent-affordability-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор доступной аренды","url":"https://calcrely.com/ru/rent-affordability-calculator.html","description":"Бесплатный калькулятор доступной аренды: максимальная арендная плата по правилу 30 %, которое использует HUD США, после коммунальных платежей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какую аренду можно при 60 000 в год?", "acceptedAnswer": {"@type": "Answer", "text": "Около 1500 в месяц с коммуналкой по правилу 30 %."}}, {"@type": "Question", "name": "Брутто или нетто?", "acceptedAnswer": {"@type": "Answer", "text": "Ориентир HUD использует доход до налогов."}}, {"@type": "Question", "name": "Что такое перегрузка?", "acceptedAnswer": {"@type": "Answer", "text": "Расходы на жильё больше 30 % дохода; больше 50 % — тяжёлая перегрузка."}}, {"@type": "Question", "name": "Учитывать ли коммуналку?", "acceptedAnswer": {"@type": "Answer", "text": "Да: она входит в стоимость жилья и уменьшает возможную аренду."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какую аренду можно при 60 000 в год?", "acceptedAnswer": {"@type": "Answer", "text": "Около 1500 в месяц с коммуналкой по правилу 30 %."}}, {"@type": "Question", "name": "Брутто или нетто?", "acceptedAnswer": {"@type": "Answer", "text": "Ориентир HUD использует доход до налогов."}}, {"@type": "Question", "name": "Что такое перегрузка?", "acceptedAnswer": {"@type": "Answer", "text": "Расходы на жильё больше 30 % дохода; больше 50 % — тяжёлая перегрузка."}}, {"@type": "Question", "name": "Учитывать ли коммуналку?", "acceptedAnswer": {"@type": "Answer", "text": "Да: она входит в стоимость жилья и уменьшает возможную аренду."}}, {"@type": "Question", "name": "Какой нужен доход, чтобы снимать квартиру за 50 000 ₽?", "acceptedAnswer": {"@type": "Answer", "text": "Чтобы аренда составляла 30 % дохода, нужно около 166 667 ₽ в месяц, или 2 000 000 ₽ в год. При доле 40 % — 125 000 ₽ в месяц."}}]}</script>
 </body>
 </html>

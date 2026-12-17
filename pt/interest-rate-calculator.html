@@ -127,6 +127,24 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A taxa mensal r resolve Valor = Parcela × (1 − (1 + r)^−n) ÷ r para parcelas iguais (tabela Price) e é calculada numericamente. Taxa nominal = 12 × r (método atuarial da Regulation Z dos EUA, apêndice J); taxa efetiva = (1 + r)^12 − 1. Uma taxa flat f dá Parcela = Valor × (1 + f × n ÷ 12) ÷ n. Com tarifas, as mesmas parcelas são comparadas ao valor menos as tarifas.</span></p>
 </div>
 
+<!--dtx-->
+<div class="calc" id="dtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Em quanto tempo o seu dinheiro dobra?</h2></div>
+  <p class="desc">A uma taxa anual dada, quantos anos o dinheiro leva para dobrar ou triplicar com juros compostos, e quão perto chega a regra do 72.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtxR">Taxa de juros anual (%)</label><input id="dtxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Anos para dobrar (exato)</span><span class="big" id="dtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Estimativa pela regra do 72 (anos)</span><b id="dtx72" dir="ltr">—</b></div>
+    <div class="rrow"><span>Anos para triplicar</span><b id="dtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Com capitalização anual, o dinheiro dobra em ln 2 ÷ ln(1 + r) anos e triplica em ln 3 ÷ ln(1 + r). A regra do 72 (72 ÷ taxa em %) é um atalho mental, mais preciso perto de 8 % e que subestima em taxas muito altas. A mesma conta vale para uma dívida que cresce e para a inflação que reduz o valor do dinheiro à metade.</span></p>
+</div>
+<!--/dtx-->
+
 <article class="article"><div class="article-body">
   <h2>Tabela de conversão de taxa flat para taxa real</h2>
   <p>Uma taxa flat parece baixa porque os juros incidem sobre todo o valor, mesmo enquanto você o paga. A taxa anual real para as mesmas parcelas:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taxa flat</th><th>12 meses</th><th>36 meses</th><th>60 meses</th><th>84 meses</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">5,49 %</td><td dir="ltr">5,68 %</td><td dir="ltr">5,64 %</td><td dir="ltr">5,57 %</td></tr><tr><td dir="ltr">4 %</td><td dir="ltr">7,30 %</td><td dir="ltr">7,51 %</td><td dir="ltr">7,42 %</td><td dir="ltr">7,30 %</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">9,10 %</td><td dir="ltr">9,31 %</td><td dir="ltr">9,15 %</td><td dir="ltr">8,97 %</td></tr><tr><td dir="ltr">6 %</td><td dir="ltr">10,90 %</td><td dir="ltr">11,08 %</td><td dir="ltr">10,85 %</td><td dir="ltr">10,58 %</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">14,45 %</td><td dir="ltr">14,55 %</td><td dir="ltr">14,13 %</td><td dir="ltr">13,69 %</td></tr></tbody></table></div>
@@ -149,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Qual a taxa real de 5 % flat?</div><div class="faq-a">Em 60 meses cerca de 9,15 %; em 12 meses cerca de 9,10 %. Veja a tabela para outros prazos.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença entre taxa nominal e efetiva?</div><div class="faq-a">A nominal é a mensal × 12; a efetiva inclui a capitalização: (1 + r)^12 − 1, ex.: 7,42 % ≈ 7,68 % efetiva.</div></div>
   <div class="faq-item"><div class="faq-q">Como as tarifas afetam a taxa?</div><div class="faq-a">Reduzem o valor recebido. 1.000 de tarifas no exemplo de 5 % flat elevam a taxa de 9,15 % para 9,59 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Em quanto tempo o dinheiro dobra a 6 % ao ano?</div><div class="faq-a">11,90 anos com capitalização anual; a regra do 72 diz 12. Triplicar leva 18,85 anos. A 10 %, dobra em 7,27 anos (regra do 72: 7,2).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -191,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Descobrir a taxa de juros pela parcela","item":"https://calcrely.com/pt/interest-rate-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Descobrir a taxa de juros pela parcela","url":"https://calcrely.com/pt/interest-rate-calculator.html","description":"Calculadora grátis de taxa de juros: descubra a taxa anual real e a taxa efetiva de um empréstimo pelo valor, prazo e parcela mensal.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como descubro a taxa pela parcela?", "acceptedAnswer": {"@type": "Answer", "text": "Informe valor, meses e parcela. Para 100.000 em 60 meses com parcela de 2.000, a taxa nominal é 7,42 % ao ano (cerca de 0,62 % ao mês)."}}, {"@type": "Question", "name": "Qual a taxa real de 5 % flat?", "acceptedAnswer": {"@type": "Answer", "text": "Em 60 meses cerca de 9,15 %; em 12 meses cerca de 9,10 %. Veja a tabela para outros prazos."}}, {"@type": "Question", "name": "Qual a diferença entre taxa nominal e efetiva?", "acceptedAnswer": {"@type": "Answer", "text": "A nominal é a mensal × 12; a efetiva inclui a capitalização: (1 + r)^12 − 1, ex.: 7,42 % ≈ 7,68 % efetiva."}}, {"@type": "Question", "name": "Como as tarifas afetam a taxa?", "acceptedAnswer": {"@type": "Answer", "text": "Reduzem o valor recebido. 1.000 de tarifas no exemplo de 5 % flat elevam a taxa de 9,15 % para 9,59 %."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como descubro a taxa pela parcela?", "acceptedAnswer": {"@type": "Answer", "text": "Informe valor, meses e parcela. Para 100.000 em 60 meses com parcela de 2.000, a taxa nominal é 7,42 % ao ano (cerca de 0,62 % ao mês)."}}, {"@type": "Question", "name": "Qual a taxa real de 5 % flat?", "acceptedAnswer": {"@type": "Answer", "text": "Em 60 meses cerca de 9,15 %; em 12 meses cerca de 9,10 %. Veja a tabela para outros prazos."}}, {"@type": "Question", "name": "Qual a diferença entre taxa nominal e efetiva?", "acceptedAnswer": {"@type": "Answer", "text": "A nominal é a mensal × 12; a efetiva inclui a capitalização: (1 + r)^12 − 1, ex.: 7,42 % ≈ 7,68 % efetiva."}}, {"@type": "Question", "name": "Como as tarifas afetam a taxa?", "acceptedAnswer": {"@type": "Answer", "text": "Reduzem o valor recebido. 1.000 de tarifas no exemplo de 5 % flat elevam a taxa de 9,15 % para 9,59 %."}}, {"@type": "Question", "name": "Em quanto tempo o dinheiro dobra a 6 % ao ano?", "acceptedAnswer": {"@type": "Answer", "text": "11,90 anos com capitalização anual; a regra do 72 diz 12. Triplicar leva 18,85 anos. A 10 %, dobra em 7,27 anos (regra do 72: 7,2)."}}]}</script>
 </body>
 </html>

@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La temperatura se pasa a °F (T) y el viento a mph (V); luego: sensación térmica (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275T·V^0,16 (NWS). La fórmula solo está definida para T ≤ 50 °F y V > 3 mph; el resultado se convierte de nuevo a °C.</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Conversor de velocidad del viento y escala de Beaufort</h2></div>
+  <p class="desc">Las previsiones dan el viento en km/h, mph, m/s o nudos. Convierte cualquiera y mira la fuerza Beaufort que usan los avisos marítimos y meteorológicos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">Unidad</label><select id="wbxU"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">nudos</option></select></div>
+    <div class="field"><label for="wbxV">Velocidad del viento</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>m/s</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>km/h</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>mph</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>nudos</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fuerza Beaufort (0–12)</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>1 m/s = 3,6 km/h = 2,2369 mph = 1,9438 nudos (1 nudo = 1.852 m por hora). La fuerza Beaufort sigue la tabla de la OMM para el viento medio de 10 minutos a 10 m: fuerza 3 desde 3,4 m/s, 5 desde 8,0, 7 desde 13,9, 8 (temporal) desde 17,2, 10 (temporal muy duro) desde 24,5 y 12 (huracanado) desde 32,7 m/s. Las rachas pueden ser mucho más fuertes.</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>Qué significa la sensación térmica por viento</h2>
   <p>Describe el frío que sienten personas y animales al aire libre, según la pérdida de calor de la piel expuesta. La fórmula del NWS modela un rostro humano, mide el viento a esa altura y supone ausencia de sol. A 0 °F con viento de 15 mph se sienten unos −19 °F.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Temperatura del aire</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4,4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1,1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6,7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12,2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17,8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23,3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28,9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">¿Está definida por encima de 10 °C?</div><div class="faq-a">No. La fórmula del NWS solo se aplica a 50 °F (10 °C) o menos y con viento de más de 3 mph.</div></div>
   <div class="faq-item"><div class="faq-q">¿Puede el viento congelar agua por encima de 0 °C?</div><div class="faq-a">No. Los objetos se enfrían más rápido, pero nunca por debajo del aire.</div></div>
   <div class="faq-item"><div class="faq-q">¿El sol cambia la sensación térmica?</div><div class="faq-a">Sí. Según el NWS, el sol intenso puede subirla entre 10 y 18 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué fuerza Beaufort son 30 km/h?</div><div class="faq-a">30 km/h son 8,33 m/s, 18,64 mph o 16,2 nudos: fuerza 5, brisa fresca (8,0–10,7 m/s). Los árboles pequeños se balancean y aparecen borreguillos en los lagos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -186,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sensación térmica por viento","item":"https://calcrely.com/es/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de sensación térmica por viento","url":"https://calcrely.com/es/wind-chill-calculator.html","description":"Calculadora gratuita de sensación térmica por viento con la fórmula del Servicio Meteorológico Nacional de EE. UU.: introduzca temperatura y viento en °C o °F, km/h, mph, m/s o nudos para ver el frío que se siente en la piel.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la sensación térmica a 0 °F y 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "Unos −19 °F (−29 °C)."}}, {"@type": "Question", "name": "¿Está definida por encima de 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. La fórmula del NWS solo se aplica a 50 °F (10 °C) o menos y con viento de más de 3 mph."}}, {"@type": "Question", "name": "¿Puede el viento congelar agua por encima de 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los objetos se enfrían más rápido, pero nunca por debajo del aire."}}, {"@type": "Question", "name": "¿El sol cambia la sensación térmica?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Según el NWS, el sol intenso puede subirla entre 10 y 18 °F."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la sensación térmica a 0 °F y 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "Unos −19 °F (−29 °C)."}}, {"@type": "Question", "name": "¿Está definida por encima de 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. La fórmula del NWS solo se aplica a 50 °F (10 °C) o menos y con viento de más de 3 mph."}}, {"@type": "Question", "name": "¿Puede el viento congelar agua por encima de 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los objetos se enfrían más rápido, pero nunca por debajo del aire."}}, {"@type": "Question", "name": "¿El sol cambia la sensación térmica?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Según el NWS, el sol intenso puede subirla entre 10 y 18 °F."}}, {"@type": "Question", "name": "¿Qué fuerza Beaufort son 30 km/h?", "acceptedAnswer": {"@type": "Answer", "text": "30 km/h son 8,33 m/s, 18,64 mph o 16,2 nudos: fuerza 5, brisa fresca (8,0–10,7 m/s). Los árboles pequeños se balancean y aparecen borreguillos en los lagos."}}]}</script>
 </body>
 </html>

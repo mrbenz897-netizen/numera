@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Электроэнергия = пробег × расход ÷ 100 × (1 + потери ÷ 100). Стоимость = энергия × цена кВт·ч; в год = в месяц × 12; на 100 = расход × (1 + потери) × цена. Бензин: литры = пробег × л/100 км ÷ 100 (мили: галлоны = пробег ÷ mpg); стоимость = топливо × цена.</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Время зарядки электромобиля</h2></div>
+  <p class="desc">Сколько длится зарядка: введите полезную ёмкость батареи, текущий и целевой уровень заряда, мощность зарядной станции и КПД зарядки.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">Полезная ёмкость батареи (кВт·ч)</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">Заряд сейчас (%)</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">Зарядить до (%)</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">Мощность зарядки (кВт)</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">КПД зарядки (%)</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Энергия в батарею (кВт·ч)</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Энергия из сети (кВт·ч)</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Время зарядки (ч:мм)</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Энергия в батарею = ёмкость × (целевой % − текущий %) ÷ 100. Энергия из сети = эта величина ÷ КПД (при зарядке переменным током около 85–95 %). Время = энергия из сети ÷ мощность зарядки. Машина заряжается с меньшей из мощностей станции и бортового зарядного устройства, а быстрые станции сильно замедляются после ~80 %, поэтому время выше 80 % — минимальная оценка.</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>Стоимость зарядки одной строкой</h2>
   <p>Электромобилю с расходом 18 кВт·ч на 100 км и пробегом 1500 км в месяц нужно 270 кВт·ч. При цене 0,18 за кВт·ч это 48,60 в месяц, 583,20 в год, или 3,24 на 100 км. Бензиновый авто с расходом 7 л/100 км при цене 1,60 за литр тратил бы 168 в месяц. В таблице — стоимость на 1000 км при разных ценах.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>кВт·ч на 100 км</th><th>кВт·ч на 1000 км</th><th>0,10 / kWh</th><th>0,20 / kWh</th><th>0,30 / kWh</th><th>0,40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14,00</td><td dir="ltr">28,00</td><td dir="ltr">42,00</td><td dir="ltr">56,00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16,00</td><td dir="ltr">32,00</td><td dir="ltr">48,00</td><td dir="ltr">64,00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18,00</td><td dir="ltr">36,00</td><td dir="ltr">54,00</td><td dir="ltr">72,00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20,00</td><td dir="ltr">40,00</td><td dir="ltr">60,00</td><td dir="ltr">80,00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22,00</td><td dir="ltr">44,00</td><td dir="ltr">66,00</td><td dir="ltr">88,00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25,00</td><td dir="ltr">50,00</td><td dir="ltr">75,00</td><td dir="ltr">100,00</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Какой расход считается хорошим?</div><div class="faq-a">Чем ниже, тем лучше; смотрите официальные данные модели или свою статистику.</div></div>
   <div class="faq-item"><div class="faq-q">Добавлять ли потери?</div><div class="faq-a">Да, если расход взят с бортового компьютера, а не со счётчика.</div></div>
   <div class="faq-item"><div class="faq-q">Зарядка дешевле бензина?</div><div class="faq-a">Зависит от местных цен — введите обе и сравните.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько заряжается электромобиль на 60 кВт·ч от станции 11 кВт?</div><div class="faq-a">С 20 до 80 % батарея получает 36 кВт·ч. При КПД 90 % из сети уходит 40 кВт·ч — около 3 часов 38 минут при 11 кВт. От однофазной станции 7,4 кВт — около 5 часов 24 минут.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости зарядки электромобиля","item":"https://calcrely.com/ru/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор стоимости зарядки электромобиля","url":"https://calcrely.com/ru/ev-charging-cost-calculator.html","description":"Бесплатный калькулятор стоимости зарядки электромобиля: затраты в месяц, год и на 100 км по расходу кВт·ч/100 км и цене кВт·ч.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит зарядка в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "Пробег × кВт·ч/100 км ÷ 100 × цена: 1500 км при 18 кВт·ч/100 км и 0,18 за кВт·ч = 48,60."}}, {"@type": "Question", "name": "Какой расход считается хорошим?", "acceptedAnswer": {"@type": "Answer", "text": "Чем ниже, тем лучше; смотрите официальные данные модели или свою статистику."}}, {"@type": "Question", "name": "Добавлять ли потери?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если расход взят с бортового компьютера, а не со счётчика."}}, {"@type": "Question", "name": "Зарядка дешевле бензина?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от местных цен — введите обе и сравните."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит зарядка в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "Пробег × кВт·ч/100 км ÷ 100 × цена: 1500 км при 18 кВт·ч/100 км и 0,18 за кВт·ч = 48,60."}}, {"@type": "Question", "name": "Какой расход считается хорошим?", "acceptedAnswer": {"@type": "Answer", "text": "Чем ниже, тем лучше; смотрите официальные данные модели или свою статистику."}}, {"@type": "Question", "name": "Добавлять ли потери?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если расход взят с бортового компьютера, а не со счётчика."}}, {"@type": "Question", "name": "Зарядка дешевле бензина?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от местных цен — введите обе и сравните."}}, {"@type": "Question", "name": "Сколько заряжается электромобиль на 60 кВт·ч от станции 11 кВт?", "acceptedAnswer": {"@type": "Answer", "text": "С 20 до 80 % батарея получает 36 кВт·ч. При КПД 90 % из сети уходит 40 кВт·ч — около 3 часов 38 минут при 11 кВт. От однофазной станции 7,4 кВт — около 5 часов 24 минут."}}]}</script>
 </body>
 </html>

@@ -127,6 +127,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Electricity = distance × consumption ÷ 100 × (1 + losses ÷ 100). Charging cost = electricity × price per kWh; yearly = monthly × 12; cost per 100 = consumption × (1 + losses) × price. Petrol: litres = distance × L/100 km ÷ 100 (miles: gallons = distance ÷ mpg); cost = fuel × price.</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>EV Charging Time</h2></div>
+  <p class="desc">How long a charge takes: enter the usable battery size, the charge level now and the target, the charger power and the charging efficiency.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">Usable battery capacity (kWh)</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">Charge now (%)</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">Charge to (%)</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">Charger power (kW)</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">Charging efficiency (%)</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Energy added to the battery (kWh)</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Energy drawn from the grid (kWh)</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Charging time (h:mm)</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Energy into the battery = capacity × (target % − current %) ÷ 100. Energy from the grid = that ÷ efficiency (about 85–95 % for AC charging). Time = grid energy ÷ charger power. The car charges at the lower of the charger power and its on-board charger limit, and DC fast chargers slow down sharply above about 80 %, so treat the time above 80 % as a minimum.</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>Charging cost in one line</h2>
   <p>An EV that uses 18 kWh per 100 km and drives 1,500 km a month needs 270 kWh. At 0.18 per kWh that is 48.60 a month, 583.20 a year, or 3.24 per 100 km. A petrol car using 7 L/100 km at 1.60 per litre would spend 168 a month on fuel. The table shows charging cost per 1,000 km at different prices.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>kWh per 100 km</th><th>kWh per 1,000 km</th><th>0.10 / kWh</th><th>0.20 / kWh</th><th>0.30 / kWh</th><th>0.40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14.00</td><td dir="ltr">28.00</td><td dir="ltr">42.00</td><td dir="ltr">56.00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16.00</td><td dir="ltr">32.00</td><td dir="ltr">48.00</td><td dir="ltr">64.00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18.00</td><td dir="ltr">36.00</td><td dir="ltr">54.00</td><td dir="ltr">72.00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20.00</td><td dir="ltr">40.00</td><td dir="ltr">60.00</td><td dir="ltr">80.00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22.00</td><td dir="ltr">44.00</td><td dir="ltr">66.00</td><td dir="ltr">88.00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25.00</td><td dir="ltr">50.00</td><td dir="ltr">75.00</td><td dir="ltr">100.00</td></tr></tbody></table></div>
@@ -149,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">What is a good kWh per 100 km?</div><div class="faq-a">Lower is better; check your model’s official label or your own trip data.</div></div>
   <div class="faq-item"><div class="faq-q">Should I add charging losses?</div><div class="faq-a">Add them if your consumption figure comes from the car’s trip computer rather than measured at the wall.</div></div>
   <div class="faq-item"><div class="faq-q">Is charging cheaper than petrol?</div><div class="faq-a">It depends on local electricity and fuel prices — enter both to compare.</div></div>
+  <div class="faq-item"><div class="faq-q">How long does it take to charge a 60 kWh EV on an 11 kW wallbox?</div><div class="faq-a">From 20 % to 80 % the battery takes in 36 kWh. At 90 % efficiency that is 40 kWh from the grid, which takes about 3 hours 38 minutes at 11 kW. On a 7.4 kW single-phase charger it takes about 5 hours 24 minutes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,6 +214,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"EV Charging Cost Calculator","item":"https://calcrely.com/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"EV Charging Cost Calculator","url":"https://calcrely.com/ev-charging-cost-calculator.html","description":"Free EV charging cost calculator: work out the electricity cost per month, per year and per 100 km or miles for an electric car from kWh/100 km.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to charge an electric car per month?", "acceptedAnswer": {"@type": "Answer", "text": "Distance × kWh per 100 km ÷ 100 × price: 1,500 km at 18 kWh/100 km and 0.18 per kWh is 48.60."}}, {"@type": "Question", "name": "What is a good kWh per 100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Lower is better; check your model’s official label or your own trip data."}}, {"@type": "Question", "name": "Should I add charging losses?", "acceptedAnswer": {"@type": "Answer", "text": "Add them if your consumption figure comes from the car’s trip computer rather than measured at the wall."}}, {"@type": "Question", "name": "Is charging cheaper than petrol?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on local electricity and fuel prices — enter both to compare."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does it cost to charge an electric car per month?", "acceptedAnswer": {"@type": "Answer", "text": "Distance × kWh per 100 km ÷ 100 × price: 1,500 km at 18 kWh/100 km and 0.18 per kWh is 48.60."}}, {"@type": "Question", "name": "What is a good kWh per 100 km?", "acceptedAnswer": {"@type": "Answer", "text": "Lower is better; check your model’s official label or your own trip data."}}, {"@type": "Question", "name": "Should I add charging losses?", "acceptedAnswer": {"@type": "Answer", "text": "Add them if your consumption figure comes from the car’s trip computer rather than measured at the wall."}}, {"@type": "Question", "name": "Is charging cheaper than petrol?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on local electricity and fuel prices — enter both to compare."}}, {"@type": "Question", "name": "How long does it take to charge a 60 kWh EV on an 11 kW wallbox?", "acceptedAnswer": {"@type": "Answer", "text": "From 20 % to 80 % the battery takes in 36 kWh. At 90 % efficiency that is 40 kWh from the grid, which takes about 3 hours 38 minutes at 11 kW. On a 7.4 kW single-phase charger it takes about 5 hours 24 minutes."}}]}</script>
 </body>
 </html>

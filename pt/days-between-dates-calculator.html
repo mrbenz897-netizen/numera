@@ -118,6 +118,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span data-i18n="how_dat_diff">Conta os dias corridos da primeira à segunda data (sem contar o dia inicial) e divide por 7 para as semanas. Exemplo: de 1º de janeiro de 2026 a 31 de dezembro de 2026 são 364 dias, ou 52,0 semanas. Some 1 para incluir as duas datas.</span></p>
 </div>
 
+<!--adx-->
+<div class="calc" id="adx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Somar ou subtrair dias de uma data</h2></div>
+  <p class="desc">No outro sentido: parta de uma data e conte um número de dias para frente ou para trás, para prazos, avisos, vencimentos e limites de 90 dias.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="adxS">Data inicial</label><input id="adxS" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="adxOp">Sentido</label><select id="adxOp"><option value="add" selected>Somar dias (depois)</option><option value="sub">Subtrair dias (antes)</option></select></div>
+    <div class="field"><label for="adxN">Número de dias</label><input id="adxN" type="number" step="1" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Data resultante (AAAA-MM-DD)</span><span class="big" id="adxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dia da semana</span><b id="adxW">—</b></div>
+    <div class="rrow"><span>Semanas completas</span><b id="adxWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>mais dias</span><b id="adxDy" dir="ltr">—</b></div>
+    <p class="b3-msg" id="adxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>São contados dias corridos do calendário gregoriano, incluindo fins de semana, feriados e 29 de fevereiro. A data inicial é o dia 0: um dia depois de segunda é terça. Nos prazos processuais no Brasil, o CPC conta apenas dias úteis (art. 219) e exclui o dia do começo (art. 224); confira a regra que se aplica ao seu caso.</span></p>
+</div>
+<!--/adx-->
+
 <article class="article"><div class="article-body">
   <h2>Como os dias são contados</h2>
   <p>A calculadora conta os dias corridos da primeira até a segunda data; o dia inicial não é contado. De 1º de janeiro a 31 de dezembro de 2026 são <b>364</b> dias (52,0 semanas). Para <b>incluir as duas datas</b> — férias, reservas ou contratos “de … a …” — some 1: 365 dias.</p>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Considera anos bissextos?</div><div class="faq-a">Sim: fevereiro de 2028 tem 29 dias e o ano de 2028 tem 366.</div></div>
   <div class="faq-item"><div class="faq-q">Conta só dias úteis?</div><div class="faq-a">Não, conta dias corridos. Desconte fins de semana e feriados; maio de 2027 tem 21 dias úteis (seg.–sex.).</div></div>
   <div class="faq-item"><div class="faq-q">Meus dados são salvos?</div><div class="faq-a">Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">Que data é 90 dias depois de 1º de janeiro de 2027?</div><div class="faq-a">1º de abril de 2027, uma quinta-feira. 90 dias são 12 semanas completas e 6 dias. 100 dias antes de 1º de janeiro de 2027 foi 23 de setembro de 2026, uma quarta-feira.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calcular dias entre duas datas","item":"https://calcrely.com/pt/days-between-dates-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calcular dias entre duas datas","url":"https://calcrely.com/pt/days-between-dates-calculator.html","description":"Calculadora grátis de dias entre datas: conte os dias e semanas exatos entre duas datas, com anos bissextos incluídos. Exemplos e dias úteis.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias há entre duas datas?", "acceptedAnswer": {"@type": "Answer", "text": "Informe as duas datas acima. São contados dias corridos sem o dia inicial: de 1º de janeiro a 31 de dezembro de 2026 = 364 dias."}}, {"@type": "Question", "name": "Como incluir a data inicial e a final?", "acceptedAnswer": {"@type": "Answer", "text": "Some 1 ao resultado, como em férias, reservas e contratos “de … a …”."}}, {"@type": "Question", "name": "Quantas semanas há entre duas datas?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os dias por 7: 364 dias são 52,0 semanas; um ano bissexto de 366 dias são 52,3 semanas."}}, {"@type": "Question", "name": "Considera anos bissextos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: fevereiro de 2028 tem 29 dias e o ano de 2028 tem 366."}}, {"@type": "Question", "name": "Conta só dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não, conta dias corridos. Desconte fins de semana e feriados; maio de 2027 tem 21 dias úteis (seg.–sex.)."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias há entre duas datas?", "acceptedAnswer": {"@type": "Answer", "text": "Informe as duas datas acima. São contados dias corridos sem o dia inicial: de 1º de janeiro a 31 de dezembro de 2026 = 364 dias."}}, {"@type": "Question", "name": "Como incluir a data inicial e a final?", "acceptedAnswer": {"@type": "Answer", "text": "Some 1 ao resultado, como em férias, reservas e contratos “de … a …”."}}, {"@type": "Question", "name": "Quantas semanas há entre duas datas?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os dias por 7: 364 dias são 52,0 semanas; um ano bissexto de 366 dias são 52,3 semanas."}}, {"@type": "Question", "name": "Considera anos bissextos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: fevereiro de 2028 tem 29 dias e o ano de 2028 tem 366."}}, {"@type": "Question", "name": "Conta só dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não, conta dias corridos. Desconte fins de semana e feriados; maio de 2027 tem 21 dias úteis (seg.–sex.)."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor."}}, {"@type": "Question", "name": "Que data é 90 dias depois de 1º de janeiro de 2027?", "acceptedAnswer": {"@type": "Answer", "text": "1º de abril de 2027, uma quinta-feira. 90 dias são 12 semanas completas e 6 dias. 100 dias antes de 1º de janeiro de 2027 foi 23 de setembro de 2026, uma quarta-feira."}}]}</script>
 </body>
 </html>

@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>مقاومة الموصل الواحد R = ρ·L/A حيث ρ = 1/58 أوم·مم²/م للنحاس الملدّن (المعيار الدولي للنحاس الملدّن IACS)، وρ = ρ(النحاس)/0.61 للألومنيوم (نحو 61 % IACS). أحادي الطور والتيار المستمر: ΔV = 2·I·R (التيار يذهب ويعود)، وثلاثي الطور المتوازن: ΔV = √3·I·R. فقد الكابل: 2·I²·R أو 3·I²·R. تُهمل المفاعلة وارتفاع الحرارة، لذلك يكون الهبوط الفعلي في الكابلات الساخنة أعلى قليلًا.</span></p>
 </div>
 
+<!--vsx-->
+<div class="calc" id="vsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>أقل مقطع كابل لحد هبوط الجهد</h2></div>
+  <p class="desc">السؤال العكسي: أي مقطع يُبقي هبوط الجهد في حدك المسموح؟ أدخل بيانات الدائرة والهبوط المسموح لتعرف أقل مقطع والمقاس القياسي التالي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="vsxPh">النظام</label><select id="vsxPh"><option value="1" selected>أحادي الطور أو تيار مستمر</option><option value="3">ثلاثي الأطوار</option></select></div>
+    <div class="field"><label for="vsxM">مادة الموصل</label><select id="vsxM"><option value="cu" selected>نحاس</option><option value="al">ألومنيوم</option></select></div>
+    <div class="field"><label for="vsxV">الجهد بالفولت</label><input id="vsxV" type="number" step="any" min="0" value="230" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vsxI">التيار بالأمبير</label><input id="vsxI" type="number" step="any" min="0" value="16" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vsxLU">وحدة الطول</label><select id="vsxLU"><option value="m" selected>متر</option><option value="ft">قدم</option></select></div>
+    <div class="field"><label for="vsxL">طول الكابل في اتجاه واحد</label><input id="vsxL" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vsxPct">هبوط الجهد المسموح بالنسبة المئوية</label><input id="vsxPct" type="number" step="any" min="0" value="3" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>أقل مقطع</span><b id="vsxA" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المقاس القياسي التالي حسب <span dir="ltr">IEC 60228</span></span><span class="big" id="vsxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>هبوط الجهد بهذا المقاس</span><b id="vsxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="vsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المقطع = المعامل × الطول × التيار × المقاومة النوعية ÷ الجهد × النسبة المسموحة ÷ 100، والمعامل 2 للأحادي والمستمر و1.732 للثلاثي، والمقاومة النوعية للنحاس 0.017241 أوم مم² لكل متر، والألومنيوم = النحاس ÷ 0.61، وهي القيم نفسها في الحاسبة أعلاه. ثم يُقرب الناتج لأعلى إلى المقاس القياسي التالي. وهبوط الجهد فحص واحد فقط: يجب أن يتحمل الكابل التيار بأمان حسب كود التمديدات وطريقة التركيب والحرارة، وأن يحميه القاطع.</span></p>
+</div>
+<!--/vsx-->
+
 <article class="article"><div class="article-body">
   <h2>لماذا تفقد الكابلات الجهد</h2>
   <p>لكل موصل مقاومة، والتيار الذي يمر في مقاومة يُحدث هبوطًا في الجهد (قانون أوم V = I·R) وحرارة. تزداد المقاومة مع الطول وتقل مع زيادة المقطع، لذلك تحتاج التمديدات الطويلة إلى حديقة أو مرآب أو ألواح شمسية غالبًا إلى كابل أسمك مما يوحي به التيار وحده. وفي الدائرة أحادية الطور أو المستمرة يذهب التيار في موصل ويعود في الآخر، فيكون الهبوط ضعف هبوط موصل واحد. مثال: 230 فولت و16 أمبير و30 مترًا من كابل نحاسي:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>مقطع الموصل (مم²)</th><th>هبوط الجهد</th><th>هبوط الجهد (% من المصدر)</th><th>القدرة المفقودة في الكابل</th></tr></thead><tbody><tr><td>1.5 mm²</td><td dir="ltr">11.03 V</td><td dir="ltr">4.80 %</td><td dir="ltr">176.5 W</td></tr><tr><td>2.5 mm²</td><td dir="ltr">6.62 V</td><td dir="ltr">2.88 %</td><td dir="ltr">105.9 W</td></tr><tr><td>4.0 mm²</td><td dir="ltr">4.14 V</td><td dir="ltr">1.80 %</td><td dir="ltr">66.2 W</td></tr><tr><td>6.0 mm²</td><td dir="ltr">2.76 V</td><td dir="ltr">1.20 %</td><td dir="ltr">44.1 W</td></tr><tr><td>10.0 mm²</td><td dir="ltr">1.66 V</td><td dir="ltr">0.72 %</td><td dir="ltr">26.5 W</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">هل الطول في اتجاه واحد أم ذهابًا وإيابًا؟</div><div class="faq-a">أدخل الطول في اتجاه واحد من المصدر إلى الحمل، والحاسبة تضاعفه في الدوائر أحادية الطور والمستمرة.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا يكون كابل الألومنيوم أسمك؟</div><div class="faq-a">لأن الألومنيوم يوصل الكهرباء بنحو 61 % من توصيل النحاس، فيحتاج إلى نحو 1.6 ضعف المقطع للمقاومة نفسها.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أقلل هبوط الجهد؟</div><div class="faq-a">استخدم مقطعًا أكبر، أو مسارًا أقصر، أو جهدًا أعلى (تيار أقل للقدرة نفسها)، أو النحاس بدل الألومنيوم.</div></div>
+  <div class="faq-item"><div class="faq-q">ما مقطع الكابل اللازم لتيار 16 أمبير على مسافة 30 مترًا بجهد 230 فولت؟</div><div class="faq-a">لهبوط لا يزيد على 3 بالمئة بالنحاس يكون أقل مقطع 2.40 مم²، فالمقاس القياسي التالي 2.5 مم² ويعطي هبوطًا 2.88 بالمئة. وتأكد أن 2.5 مم² مسموح به أيضًا لتيار 16 أمبير بطريقة التركيب عندك.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -192,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة هبوط الجهد","item":"https://calcrely.com/ar/voltage-drop-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة هبوط الجهد","url":"https://calcrely.com/ar/voltage-drop-calculator.html","description":"حاسبة هبوط جهد مجانية للدوائر أحادية الطور والتيار المستمر وثلاثية الطور: أدخل الجهد والتيار وطول الكابل في اتجاه واحد ومقطعه بالمم² لتحصل على الهبوط بالفولت.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب هبوط الجهد؟", "acceptedAnswer": {"@type": "Answer", "text": "أحادي الطور: ΔV = 2 × I × ρ × L / A. لتيار 16 أمبير على 30 مترًا من نحاس 2.5 مم²: ‏2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 فولت، أي نحو 2.9 % من 230 فولت."}}, {"@type": "Question", "name": "هل الطول في اتجاه واحد أم ذهابًا وإيابًا؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل الطول في اتجاه واحد من المصدر إلى الحمل، والحاسبة تضاعفه في الدوائر أحادية الطور والمستمرة."}}, {"@type": "Question", "name": "لماذا يكون كابل الألومنيوم أسمك؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الألومنيوم يوصل الكهرباء بنحو 61 % من توصيل النحاس، فيحتاج إلى نحو 1.6 ضعف المقطع للمقاومة نفسها."}}, {"@type": "Question", "name": "كيف أقلل هبوط الجهد؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم مقطعًا أكبر، أو مسارًا أقصر، أو جهدًا أعلى (تيار أقل للقدرة نفسها)، أو النحاس بدل الألومنيوم."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب هبوط الجهد؟", "acceptedAnswer": {"@type": "Answer", "text": "أحادي الطور: ΔV = 2 × I × ρ × L / A. لتيار 16 أمبير على 30 مترًا من نحاس 2.5 مم²: ‏2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 فولت، أي نحو 2.9 % من 230 فولت."}}, {"@type": "Question", "name": "هل الطول في اتجاه واحد أم ذهابًا وإيابًا؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل الطول في اتجاه واحد من المصدر إلى الحمل، والحاسبة تضاعفه في الدوائر أحادية الطور والمستمرة."}}, {"@type": "Question", "name": "لماذا يكون كابل الألومنيوم أسمك؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الألومنيوم يوصل الكهرباء بنحو 61 % من توصيل النحاس، فيحتاج إلى نحو 1.6 ضعف المقطع للمقاومة نفسها."}}, {"@type": "Question", "name": "كيف أقلل هبوط الجهد؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم مقطعًا أكبر، أو مسارًا أقصر، أو جهدًا أعلى (تيار أقل للقدرة نفسها)، أو النحاس بدل الألومنيوم."}}, {"@type": "Question", "name": "ما مقطع الكابل اللازم لتيار 16 أمبير على مسافة 30 مترًا بجهد 230 فولت؟", "acceptedAnswer": {"@type": "Answer", "text": "لهبوط لا يزيد على 3 بالمئة بالنحاس يكون أقل مقطع 2.40 مم²، فالمقاس القياسي التالي 2.5 مم² ويعطي هبوطًا 2.88 بالمئة. وتأكد أن 2.5 مم² مسموح به أيضًا لتيار 16 أمبير بطريقة التركيب عندك."}}]}</script>
 </body>
 </html>

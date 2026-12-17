@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Boer：男 0.407 W + 0.267 H − 19.2；女 0.252 W + 0.473 H − 48.3。James：男 1.10 W − 128 (W/H)²；女 1.07 W − 148 (W/H)²。Hume：男 0.32810 W + 0.33929 H − 29.5336；女 0.29569 W + 0.41813 H − 43.2933。W 为体重（千克），H 为身高（厘米）。有实测体脂率时：瘦体重 = W × (1 − 体脂率 ÷ 100)。</span></p>
 </div>
 
+<!--ffx-->
+<div class="calc" id="ffx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>去脂体重指数（FFMI）</h2></div>
+  <p class="desc">FFMI 相当于针对去脂体重的 BMI：反映相对于身高你拥有多少肌肉和其他非脂肪组织。输入体重、身高和体脂率估计值。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ffxU">单位</label><select id="ffxU"><option value="met" selected>公制（kg、cm）</option><option value="imp">英制（lb、in）</option></select></div>
+    <div class="field"><label for="ffxW">体重（kg 或 lb）</label><input id="ffxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ffxH">身高（cm 或 in）</label><input id="ffxH" type="number" step="any" min="0" value="180" inputmode="decimal"></div>
+    <div class="field"><label for="ffxB">体脂率（%）</label><input id="ffxB" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>去脂体重（kg 或 lb）</span><b id="ffxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">FFMI（kg/m²）</span><span class="big" id="ffxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>身高校正 FFMI</span><b id="ffxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ffxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>去脂体重 = 体重 × (1 − 体脂率 ÷ 100)。FFMI = 去脂体重（kg）÷ 身高（m）²。校正值加上 6.1 × (1.8 − 身高 m)，便于比较不同身高的人（Kouri 等，1995）。该研究中大多数未使用类固醇的男性低于约 25。结果的准确度取决于体脂率估计。</span></p>
+</div>
+<!--/ffx-->
+
 <article class="article"><div class="article-body">
   <h2>瘦体重示例</h2>
   <p>三种公式对典型成人的结果。正常体重时相差几千克，肥胖时差距加大。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>人群</th><th>瘦体重 — Boer（1984）</th><th>瘦体重 — James（1976）</th><th>瘦体重 — Hume（1966）</th></tr></thead><tbody><tr><td>女, <span dir="ltr">60 kg · 165 cm</span></td><td dir="ltr">44.9 kg</td><td dir="ltr">44.6 kg</td><td dir="ltr">43.4 kg</td></tr><tr><td>女, <span dir="ltr">65 kg · 165 cm</span></td><td dir="ltr">46.1 kg</td><td dir="ltr">46.6 kg</td><td dir="ltr">44.9 kg</td></tr><tr><td>女, <span dir="ltr">75 kg · 170 cm</span></td><td dir="ltr">51.0 kg</td><td dir="ltr">51.4 kg</td><td dir="ltr">50.0 kg</td></tr><tr><td>男, <span dir="ltr">70 kg · 175 cm</span></td><td dir="ltr">56.0 kg</td><td dir="ltr">56.5 kg</td><td dir="ltr">52.8 kg</td></tr><tr><td>男, <span dir="ltr">80 kg · 180 cm</span></td><td dir="ltr">61.4 kg</td><td dir="ltr">62.7 kg</td><td dir="ltr">57.8 kg</td></tr><tr><td>男, <span dir="ltr">95 kg · 185 cm</span></td><td dir="ltr">68.9 kg</td><td dir="ltr">70.7 kg</td><td dir="ltr">64.4 kg</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">瘦体重占比多少算正常？</div><div class="faq-a">它与体脂率互补：体脂 15–25% 时，瘦体重约占 75–85%。女性必需脂肪更多，占比较低。</div></div>
   <div class="faq-item"><div class="faq-q">为什么不同公式结果不同？</div><div class="faq-a">它们来自不同的研究人群和方法。男性 80 千克、180 厘米：Boer 61.4 千克，James 62.7 千克，Hume 57.8 千克。</div></div>
   <div class="faq-item"><div class="faq-q">瘦体重就是肌肉量吗？</div><div class="faq-a">不是。瘦体重还包括骨骼、器官、皮肤和体内水分，骨骼肌只是其中一部分。</div></div>
+  <div class="faq-item"><div class="faq-q">体重 80 kg、身高 180 cm、体脂 15% 的人 FFMI 是多少？</div><div class="faq-a">去脂体重 68 kg，FFMI = 68 ÷ 1.8² = 20.99；身高正好 1.80 米，校正值也是 20.99。若身高 170 cm，同样身体的 FFMI 为 23.53，校正后 24.14。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"瘦体重计算器","item":"https://calcrely.com/zh/lean-body-mass-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"瘦体重计算器","url":"https://calcrely.com/zh/lean-body-mass-calculator.html","description":"免费成人瘦体重（去脂体重）计算器：用 Boer、James 和 Hume 公式根据身高体重估算去脂体重，查看占体重的比例，或使用实测体脂率直接计算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "瘦体重怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用 Boer 公式，男性 80 千克、180 厘米：0.407 × 80 + 0.267 × 180 − 19.2 = 61.4 千克，约占体重 77%。"}}, {"@type": "Question", "name": "瘦体重占比多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "它与体脂率互补：体脂 15–25% 时，瘦体重约占 75–85%。女性必需脂肪更多，占比较低。"}}, {"@type": "Question", "name": "为什么不同公式结果不同？", "acceptedAnswer": {"@type": "Answer", "text": "它们来自不同的研究人群和方法。男性 80 千克、180 厘米：Boer 61.4 千克，James 62.7 千克，Hume 57.8 千克。"}}, {"@type": "Question", "name": "瘦体重就是肌肉量吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。瘦体重还包括骨骼、器官、皮肤和体内水分，骨骼肌只是其中一部分。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "瘦体重怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用 Boer 公式，男性 80 千克、180 厘米：0.407 × 80 + 0.267 × 180 − 19.2 = 61.4 千克，约占体重 77%。"}}, {"@type": "Question", "name": "瘦体重占比多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "它与体脂率互补：体脂 15–25% 时，瘦体重约占 75–85%。女性必需脂肪更多，占比较低。"}}, {"@type": "Question", "name": "为什么不同公式结果不同？", "acceptedAnswer": {"@type": "Answer", "text": "它们来自不同的研究人群和方法。男性 80 千克、180 厘米：Boer 61.4 千克，James 62.7 千克，Hume 57.8 千克。"}}, {"@type": "Question", "name": "瘦体重就是肌肉量吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。瘦体重还包括骨骼、器官、皮肤和体内水分，骨骼肌只是其中一部分。"}}, {"@type": "Question", "name": "体重 80 kg、身高 180 cm、体脂 15% 的人 FFMI 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "去脂体重 68 kg，FFMI = 68 ÷ 1.8² = 20.99；身高正好 1.80 米，校正值也是 20.99。若身高 170 cm，同样身体的 FFMI 为 23.53，校正后 24.14。"}}]}</script>
 </body>
 </html>

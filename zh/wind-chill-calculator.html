@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先把气温换算为 °F（T）、风速换算为英里/小时（V），然后：风寒温度（°F）= 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16（NWS）。公式仅在 T ≤ 50 °F 且 V > 3 英里/小时时有定义；结果再换算回 °C。</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>风速换算与蒲福风级</h2></div>
+  <p class="desc">天气预报中的风速可能用 km/h、mph、m/s 或节表示。任意换算，并查看海上和气象预警使用的蒲福风级。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">单位</label><select id="wbxU"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">节</option></select></div>
+    <div class="field"><label for="wbxV">风速</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>m/s</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>km/h</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>mph</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>节</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">蒲福风级（0–12）</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>1 m/s = 3.6 km/h = 2.2369 mph = 1.9438 节（1 节 = 每小时 1852 米）。蒲福风级按世界气象组织表格，以 10 米高处 10 分钟平均风速划分：3 级起于 3.4 m/s，5 级起于 8.0，7 级起于 13.9，8 级（大风）起于 17.2，10 级（狂风）起于 24.5，12 级（飓风）起于 32.7 m/s。阵风可能远大于平均风速。</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>风寒温度的含义</h2>
   <p>风寒温度描述人和动物在户外感受到的寒冷程度，依据裸露皮肤的散热速率计算。NWS 公式以人脸为模型、按面部高度的风速计算，并假设没有阳光。气温 0 °F、风速 15 英里/小时时，风寒温度约为 −19 °F。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>气温</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4.4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1.1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6.7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12.2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17.8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23.3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28.9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">气温高于 10 °C 时有风寒温度吗？</div><div class="faq-a">没有。NWS 公式仅适用于 50 °F（10 °C）及以下且风速大于 3 英里/小时。</div></div>
   <div class="faq-item"><div class="faq-q">风能让 0 °C 以上的水结冰吗？</div><div class="faq-a">不能。物体冷却更快，但不会低于气温。</div></div>
   <div class="faq-item"><div class="faq-q">阳光会影响风寒温度吗？</div><div class="faq-a">会。NWS 指出强烈阳光可使风寒温度升高 10 至 18 °F。</div></div>
+  <div class="faq-item"><div class="faq-q">30 km/h 的风是几级？</div><div class="faq-a">30 km/h 等于 8.33 m/s、18.64 mph 或 16.2 节，属于蒲福 5 级“清劲风”（8.0–10.7 m/s），小树摇摆，湖面出现白浪。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -186,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"风寒温度计算器","item":"https://calcrely.com/zh/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"风寒温度计算器","url":"https://calcrely.com/zh/wind-chill-calculator.html","description":"免费风寒温度计算器，采用美国国家气象局（NWS）公式：输入气温和风速（°C 或 °F，公里/小时、英里/小时、米/秒或节），查看裸露皮肤的体感寒冷程度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "0 °F、风速 15 英里/小时的风寒温度是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 −19 °F（−29 °C）。"}}, {"@type": "Question", "name": "气温高于 10 °C 时有风寒温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。NWS 公式仅适用于 50 °F（10 °C）及以下且风速大于 3 英里/小时。"}}, {"@type": "Question", "name": "风能让 0 °C 以上的水结冰吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。物体冷却更快，但不会低于气温。"}}, {"@type": "Question", "name": "阳光会影响风寒温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。NWS 指出强烈阳光可使风寒温度升高 10 至 18 °F。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "0 °F、风速 15 英里/小时的风寒温度是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 −19 °F（−29 °C）。"}}, {"@type": "Question", "name": "气温高于 10 °C 时有风寒温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。NWS 公式仅适用于 50 °F（10 °C）及以下且风速大于 3 英里/小时。"}}, {"@type": "Question", "name": "风能让 0 °C 以上的水结冰吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。物体冷却更快，但不会低于气温。"}}, {"@type": "Question", "name": "阳光会影响风寒温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。NWS 指出强烈阳光可使风寒温度升高 10 至 18 °F。"}}, {"@type": "Question", "name": "30 km/h 的风是几级？", "acceptedAnswer": {"@type": "Answer", "text": "30 km/h 等于 8.33 m/s、18.64 mph 或 16.2 节，属于蒲福 5 级“清劲风”（8.0–10.7 m/s），小树摇摆，湖面出现白浪。"}}]}</script>
 </body>
 </html>

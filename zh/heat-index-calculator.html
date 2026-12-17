@@ -121,6 +121,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>NWS 方法：先用 Steadman 简化公式 HI = 0.5·[T + 61 + (T − 68)·1.2 + 0.094·RH]（°F）。若其与 T 的平均值达到 80 °F 或以上，则改用 Rothfusz 回归公式，并按 NWS 规定对极干燥空气（80–112 °F 时 RH 低于 13 %）和极潮湿空气（80–87 °F 时 RH 高于 85 %）进行修正。回归误差约 ±1.3 °F。</span></p>
 </div>
 
+<!--dpx-->
+<div class="calc" id="dpx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>露点与绝对湿度</h2></div>
+  <p class="desc">相对湿度随温度变化，而露点不会。输入气温和相对湿度，即可得到露点、气温与露点之差以及空气含水量。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dpxU">温度单位</label><select id="dpxU"><option value="c" selected>°C</option><option value="f">°F</option></select></div>
+    <div class="field"><label for="dpxT">气温</label><input id="dpxT" type="number" step="any" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="dpxRH">相对湿度（%）</label><input id="dpxRH" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">露点</span><span class="big" id="dpxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>气温减露点</span><b id="dpxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>绝对湿度（每立方米水的克数）</span><b id="dpxA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dpxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>露点采用世界气象组织常数 17.62 与 243.12 °C 的马格努斯公式：γ = ln(RH/100) + 17.62·T/(243.12 + T)，露点 = 243.12·γ/(17.62 − γ)，在 −45 至 60 °C 范围内误差约 ±0.35 °C。绝对湿度 = 216.7 × 水汽压（hPa）÷ (273.15 + T)。露点高于约 20 °C 会感觉闷热，高于 24 °C 则令人难受。</span></p>
+</div>
+<!--/dpx-->
+
 <article class="article"><div class="article-body">
   <h2>酷热指数说明了什么</h2>
   <p>人体靠出汗散热，而汗水只有蒸发时才能带走热量。潮湿的空气会减缓蒸发，因此同样的气温会让人感觉更热，身体负担也更重。酷热指数把气温和相对湿度合成一个“体感”数值。美国国家气象局用 Rothfusz 回归公式计算，并把结果分为四个等级。以下是用该公式计算的示例：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>NWS 等级</th><th>气温</th><th>相对湿度（%）</th><th>酷热指数 (°F)</th><th>酷热指数 (°C)</th></tr></thead><tbody><tr><td>危险（103–124 °F）</td><td dir="ltr">86 °F / 30.0 °C</td><td dir="ltr">90 %</td><td dir="ltr">105.4 °F</td><td dir="ltr">40.8 °C</td></tr><tr><td>特别注意（90–103 °F）</td><td dir="ltr">90 °F / 32.2 °C</td><td dir="ltr">50 %</td><td dir="ltr">94.6 °F</td><td dir="ltr">34.8 °C</td></tr><tr><td>危险（103–124 °F）</td><td dir="ltr">96 °F / 35.6 °C</td><td dir="ltr">65 %</td><td dir="ltr">121.0 °F</td><td dir="ltr">49.5 °C</td></tr><tr><td>危险（103–124 °F）</td><td dir="ltr">100 °F / 37.8 °C</td><td dir="ltr">55 %</td><td dir="ltr">123.6 °F</td><td dir="ltr">50.9 °C</td></tr><tr><td>特别注意（90–103 °F）</td><td dir="ltr">100 °F / 37.8 °C</td><td dir="ltr">15 %</td><td dir="ltr">95.8 °F</td><td dir="ltr">35.5 °C</td></tr><tr><td>低于注意等级</td><td dir="ltr">80 °F / 26.7 °C</td><td dir="ltr">40 %</td><td dir="ltr">79.8 °F</td><td dir="ltr">26.5 °C</td></tr></tbody></table></div>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">为什么湿度高会感觉更热？</div><div class="faq-a">潮湿空气会减缓汗液蒸发，而蒸发是人体散热的方式，所以会感觉比温度计显示的更热。</div></div>
   <div class="faq-item"><div class="faq-q">酷热指数就是阳光下的温度吗？</div><div class="faq-a">不是。它假设处于阴凉和微风条件；在阳光直射下，体感可能再高约 15 °F（8 °C）。</div></div>
   <div class="faq-item"><div class="faq-q">天冷时可以用吗？</div><div class="faq-a">不可以。酷热指数适用于炎热天气；低于约 27 °C（80 °F）时它与气温接近。寒冷天气应使用风寒指数。</div></div>
+  <div class="faq-item"><div class="faq-q">30 °C、湿度 60% 时露点是多少？</div><div class="faq-a">约 21.4 °C（70.5 °F），比气温低 8.6 °C。每立方米空气约含 18.2 克水，任何低于 21.4 °C 的表面（如冰饮料杯）都会凝结水珠。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -185,6 +206,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"酷热指数计算器","item":"https://calcrely.com/zh/heat-index-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"酷热指数计算器","url":"https://calcrely.com/zh/heat-index-calculator.html","description":"免费酷热指数计算器，采用美国国家气象局（NWS）公式：输入摄氏或华氏气温和相对湿度，得到体感温度以及 NWS 的注意或危险等级。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "酷热指数多少算危险？", "acceptedAnswer": {"@type": "Answer", "text": "NWS 把 103–124 °F（约 39–51 °C）列为“危险”，125 °F（约 52 °C）及以上为“极度危险”；90 °F（32 °C）起为“特别注意”。"}}, {"@type": "Question", "name": "为什么湿度高会感觉更热？", "acceptedAnswer": {"@type": "Answer", "text": "潮湿空气会减缓汗液蒸发，而蒸发是人体散热的方式，所以会感觉比温度计显示的更热。"}}, {"@type": "Question", "name": "酷热指数就是阳光下的温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。它假设处于阴凉和微风条件；在阳光直射下，体感可能再高约 15 °F（8 °C）。"}}, {"@type": "Question", "name": "天冷时可以用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。酷热指数适用于炎热天气；低于约 27 °C（80 °F）时它与气温接近。寒冷天气应使用风寒指数。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "酷热指数多少算危险？", "acceptedAnswer": {"@type": "Answer", "text": "NWS 把 103–124 °F（约 39–51 °C）列为“危险”，125 °F（约 52 °C）及以上为“极度危险”；90 °F（32 °C）起为“特别注意”。"}}, {"@type": "Question", "name": "为什么湿度高会感觉更热？", "acceptedAnswer": {"@type": "Answer", "text": "潮湿空气会减缓汗液蒸发，而蒸发是人体散热的方式，所以会感觉比温度计显示的更热。"}}, {"@type": "Question", "name": "酷热指数就是阳光下的温度吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。它假设处于阴凉和微风条件；在阳光直射下，体感可能再高约 15 °F（8 °C）。"}}, {"@type": "Question", "name": "天冷时可以用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。酷热指数适用于炎热天气；低于约 27 °C（80 °F）时它与气温接近。寒冷天气应使用风寒指数。"}}, {"@type": "Question", "name": "30 °C、湿度 60% 时露点是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 21.4 °C（70.5 °F），比气温低 8.6 °C。每立方米空气约含 18.2 克水，任何低于 21.4 °C 的表面（如冰饮料杯）都会凝结水珠。"}}]}</script>
 </body>
 </html>

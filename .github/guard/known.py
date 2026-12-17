@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 10 (#wbx..#ffx)
+ ('wind-chill-calculator.html', {'wbxU': 'kn', 'wbxV': 50}, {'wbxMs': A(25.72, 0.005), 'wbxKm': A(92.6, 0.005), 'wbxMph': A(57.54, 0.005), 'wbxB': A(10, 0)}),
+ ('ev-charging-cost-calculator.html', {'ecxB': 60, 'ecxF': 20, 'ecxT': 80, 'ecxP': 7.4, 'ecxE': 90}, {'ecxK': A(36, 0.005), 'ecxG': A(40, 0.005), 'ecxH': T('5:24')}),
+ ('heat-index-calculator.html', {'dpxU': 'c', 'dpxT': 30, 'dpxRH': 60}, {'dpxD': A(21.4, 0.05), 'dpxS': A(8.6, 0.05), 'dpxA': A(18.2, 0.05)}),
+ ('voltage-drop-calculator.html', {'vsxPh': '3', 'vsxM': 'cu', 'vsxV': 400, 'vsxI': 32, 'vsxLU': 'm', 'vsxL': 50, 'vsxPct': 3}, {'vsxA': A(3.98, 0.005), 'vsxS': T('4 mm'), 'vsxP': A(2.99, 0.005)}),
+ ('interest-rate-calculator.html', {'dtxR': 10}, {'dtxD': A(7.27, 0.005), 'dtx72': A(7.2, 0.005), 'dtxT': A(11.53, 0.005)}),
+ ('carpet-calculator.html', {'scxU': 'in', 'scxN': 13, 'scxT': 10, 'scxR': 7.5, 'scxW': 36}, {'scxLen': A(18.96, 0.005), 'scxA': A(56.88, 0.005), 'scxPer': A(17.5, 0.005)}),
+ ('rent-affordability-calculator.html', {'rixR': 1500, 'rixP': 25}, {'rixM': A(6000, 0.005), 'rixY': A(72000, 0.005), 'rix40': A(60000, 0.005)}),
+ ('days-between-dates-calculator.html', {'adxS': '2027-01-01', 'adxOp': 'sub', 'adxN': 100}, {'adxD': T('2026-09-23'), 'adxWk': A(14, 0), 'adxDy': A(2, 0)}),
+ ('salary-increase-calculator.html', {'srxC': 50000, 'srxG': 60000, 'srxY': 3}, {'srxT': A(20, 0.005), 'srxA': A(6.27, 0.005), 'srxN': A(3132.93, 0.005)}),
+ ('lean-body-mass-calculator.html', {'ffxU': 'imp', 'ffxW': 180, 'ffxH': 70, 'ffxB': 15}, {'ffxL': A(153, 0.05), 'ffxF': A(21.95, 0.005), 'ffxN': A(22.09, 0.005)}),
     # 17 Dec 2026 upgrades batch 9 (#wlx..#pvx)
  ('wallpaper-calculator.html', {'wlxU': 'ft', 'wlxL': 14, 'wlxW': 11, 'wlxRw': 20.5, 'wlxRl': 33, 'wlxP': 0}, {'wlxS': A(9, 0), 'wlxSl': A(11.33, 0.005), 'wlxPr': A(2, 0), 'wlxR': A(5, 0)}),
  ('carb-calculator.html', {'cbxT': 30, 'cbxF': 8, 'cbxS': 6, 'cbxK': 250}, {'cbxN': A(16, 0.05), 'cbxH': A(19, 0.05), 'cbxP': A(48, 0)}),

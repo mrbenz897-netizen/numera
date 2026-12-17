@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Boer: hombres 0,407 W + 0,267 H − 19,2; mujeres 0,252 W + 0,473 H − 48,3. James: hombres 1,10 W − 128 (W/H)²; mujeres 1,07 W − 148 (W/H)². Hume: hombres 0,32810 W + 0,33929 H − 29,5336; mujeres 0,29569 W + 0,41813 H − 43,2933. W = peso en kg, H = estatura en cm. Con grasa medida: masa magra = W × (1 − % grasa ÷ 100).</span></p>
 </div>
 
+<!--ffx-->
+<div class="calc" id="ffx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Índice de masa libre de grasa (FFMI)</h2></div>
+  <p class="desc">El FFMI es un IMC de la masa magra: muestra cuánto músculo y otro tejido sin grasa tienes para tu estatura. Introduce peso, estatura y una estimación de grasa corporal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ffxU">Unidades</label><select id="ffxU"><option value="met" selected>Métrico (kg, cm)</option><option value="imp">Imperial (lb, in)</option></select></div>
+    <div class="field"><label for="ffxW">Peso (kg o lb)</label><input id="ffxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ffxH">Estatura (cm o in)</label><input id="ffxH" type="number" step="any" min="0" value="180" inputmode="decimal"></div>
+    <div class="field"><label for="ffxB">Grasa corporal (%)</label><input id="ffxB" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Masa libre de grasa (kg o lb)</span><b id="ffxL" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">FFMI (kg/m²)</span><span class="big" id="ffxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>FFMI ajustado a la estatura</span><b id="ffxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ffxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Masa libre de grasa = peso × (1 − grasa ÷ 100). FFMI = masa libre de grasa en kg ÷ estatura en m². El valor ajustado suma 6,1 × (1,8 − estatura en m) para comparar personas de distinta estatura (Kouri y col., 1995). En ese estudio la mayoría de los hombres que no usaban esteroides estaban por debajo de 25. El resultado es tan preciso como la estimación de grasa.</span></p>
+</div>
+<!--/ffx-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplos de masa magra</h2>
   <p>Las tres fórmulas para adultos típicos. Coinciden a pocos kilos con peso normal y se separan con obesidad.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Persona</th><th>Masa magra — Boer (1984)</th><th>Masa magra — James (1976)</th><th>Masa magra — Hume (1966)</th></tr></thead><tbody><tr><td>Mujer, <span dir="ltr">60 kg · 165 cm</span></td><td dir="ltr">44,9 kg</td><td dir="ltr">44,6 kg</td><td dir="ltr">43,4 kg</td></tr><tr><td>Mujer, <span dir="ltr">65 kg · 165 cm</span></td><td dir="ltr">46,1 kg</td><td dir="ltr">46,6 kg</td><td dir="ltr">44,9 kg</td></tr><tr><td>Mujer, <span dir="ltr">75 kg · 170 cm</span></td><td dir="ltr">51,0 kg</td><td dir="ltr">51,4 kg</td><td dir="ltr">50,0 kg</td></tr><tr><td>Hombre, <span dir="ltr">70 kg · 175 cm</span></td><td dir="ltr">56,0 kg</td><td dir="ltr">56,5 kg</td><td dir="ltr">52,8 kg</td></tr><tr><td>Hombre, <span dir="ltr">80 kg · 180 cm</span></td><td dir="ltr">61,4 kg</td><td dir="ltr">62,7 kg</td><td dir="ltr">57,8 kg</td></tr><tr><td>Hombre, <span dir="ltr">95 kg · 185 cm</span></td><td dir="ltr">68,9 kg</td><td dir="ltr">70,7 kg</td><td dir="ltr">64,4 kg</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué porcentaje de masa magra es normal?</div><div class="faq-a">Es el complemento de la grasa: con un 15–25 % de grasa, la masa magra es el 75–85 % del peso. Las mujeres tienen más grasa esencial y por eso un porcentaje menor.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué las fórmulas dan resultados distintos?</div><div class="faq-a">Proceden de grupos y métodos diferentes. Para 80 kg y 180 cm (hombre): 61,4 kg (Boer), 62,7 kg (James) y 57,8 kg (Hume).</div></div>
   <div class="faq-item"><div class="faq-q">¿La masa magra es lo mismo que la masa muscular?</div><div class="faq-a">No. También incluye huesos, órganos, piel y agua corporal; el músculo esquelético es solo una parte.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué FFMI tiene una persona de 80 kg, 180 cm y 15 % de grasa?</div><div class="faq-a">La masa libre de grasa es de 68 kg, así que el FFMI es 68 ÷ 1,8² = 20,99, y el ajustado también 20,99 porque mide 1,80 m. Con 170 cm el mismo cuerpo da 23,53, ajustado 24,14.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de masa magra","item":"https://calcrely.com/es/lean-body-mass-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de masa magra","url":"https://calcrely.com/es/lean-body-mass-calculator.html","description":"Calculadora gratuita de masa corporal magra para adultos: estima tu peso libre de grasa a partir de la estatura y el peso con las fórmulas de Boer.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la masa magra?", "acceptedAnswer": {"@type": "Answer", "text": "Con Boer para un hombre de 80 kg y 180 cm: 0,407 × 80 + 0,267 × 180 − 19,2 = 61,4 kg, cerca del 77 % del peso."}}, {"@type": "Question", "name": "¿Qué porcentaje de masa magra es normal?", "acceptedAnswer": {"@type": "Answer", "text": "Es el complemento de la grasa: con un 15–25 % de grasa, la masa magra es el 75–85 % del peso. Las mujeres tienen más grasa esencial y por eso un porcentaje menor."}}, {"@type": "Question", "name": "¿Por qué las fórmulas dan resultados distintos?", "acceptedAnswer": {"@type": "Answer", "text": "Proceden de grupos y métodos diferentes. Para 80 kg y 180 cm (hombre): 61,4 kg (Boer), 62,7 kg (James) y 57,8 kg (Hume)."}}, {"@type": "Question", "name": "¿La masa magra es lo mismo que la masa muscular?", "acceptedAnswer": {"@type": "Answer", "text": "No. También incluye huesos, órganos, piel y agua corporal; el músculo esquelético es solo una parte."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la masa magra?", "acceptedAnswer": {"@type": "Answer", "text": "Con Boer para un hombre de 80 kg y 180 cm: 0,407 × 80 + 0,267 × 180 − 19,2 = 61,4 kg, cerca del 77 % del peso."}}, {"@type": "Question", "name": "¿Qué porcentaje de masa magra es normal?", "acceptedAnswer": {"@type": "Answer", "text": "Es el complemento de la grasa: con un 15–25 % de grasa, la masa magra es el 75–85 % del peso. Las mujeres tienen más grasa esencial y por eso un porcentaje menor."}}, {"@type": "Question", "name": "¿Por qué las fórmulas dan resultados distintos?", "acceptedAnswer": {"@type": "Answer", "text": "Proceden de grupos y métodos diferentes. Para 80 kg y 180 cm (hombre): 61,4 kg (Boer), 62,7 kg (James) y 57,8 kg (Hume)."}}, {"@type": "Question", "name": "¿La masa magra es lo mismo que la masa muscular?", "acceptedAnswer": {"@type": "Answer", "text": "No. También incluye huesos, órganos, piel y agua corporal; el músculo esquelético es solo una parte."}}, {"@type": "Question", "name": "¿Qué FFMI tiene una persona de 80 kg, 180 cm y 15 % de grasa?", "acceptedAnswer": {"@type": "Answer", "text": "La masa libre de grasa es de 68 kg, así que el FFMI es 68 ÷ 1,8² = 20,99, y el ajustado también 20,99 porque mide 1,80 m. Con 170 cm el mismo cuerpo da 23,53, ajustado 24,14."}}]}</script>
 </body>
 </html>

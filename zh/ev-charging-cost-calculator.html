@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>用电量 = 里程 × 能耗 ÷ 100 ×（1 + 损耗 ÷ 100）。充电费 = 用电量 × 电价；每年 = 每月 × 12；每 100 费用 = 能耗 ×（1 + 损耗）× 电价。燃油：升数 = 里程 × L/100 km ÷ 100（英里：加仑 = 里程 ÷ mpg）；油费 = 燃油量 × 油价。</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>电动汽车充电时间</h2></div>
+  <p class="desc">充一次电要多久：输入电池可用容量、当前和目标电量、充电桩功率以及充电效率。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">电池可用容量（kWh）</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">当前电量（%）</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">充到（%）</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">充电功率（kW）</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">充电效率（%）</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>充入电池的电量（kWh）</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>从电网取用的电量（kWh）</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">充电时间（时:分）</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>充入电量 = 容量 × (目标 % − 当前 %) ÷ 100。电网取电 = 充入电量 ÷ 效率（交流慢充约 85–95%）。时间 = 电网取电 ÷ 充电功率。车辆按充电桩与车载充电机两者中较小的功率充电，直流快充在约 80% 以后会明显降速，因此 80% 以上的时间只是最低估计。</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>一行算出充电费</h2>
   <p>一辆每 100 公里耗电 18 kWh、每月行驶 1,500 公里的电动车需要 270 kWh。按每 kWh 0.18 计算，每月 48.60，每年 583.20，每 100 公里 3.24。一辆油耗 7 L/100 km、油价每升 1.60 的燃油车每月油费 168。下表列出不同电价下每 1,000 公里的充电费用。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每 100 公里 kWh</th><th>每 1,000 公里 kWh</th><th>0.10 / kWh</th><th>0.20 / kWh</th><th>0.30 / kWh</th><th>0.40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14.00</td><td dir="ltr">28.00</td><td dir="ltr">42.00</td><td dir="ltr">56.00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16.00</td><td dir="ltr">32.00</td><td dir="ltr">48.00</td><td dir="ltr">64.00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18.00</td><td dir="ltr">36.00</td><td dir="ltr">54.00</td><td dir="ltr">72.00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20.00</td><td dir="ltr">40.00</td><td dir="ltr">60.00</td><td dir="ltr">80.00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22.00</td><td dir="ltr">44.00</td><td dir="ltr">66.00</td><td dir="ltr">88.00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25.00</td><td dir="ltr">50.00</td><td dir="ltr">75.00</td><td dir="ltr">100.00</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">多少电耗算好？</div><div class="faq-a">越低越好；可查看车型官方数据或自己的行车记录。</div></div>
   <div class="faq-item"><div class="faq-q">要加充电损耗吗？</div><div class="faq-a">如果能耗来自车载电脑而非电表，就应加上。</div></div>
   <div class="faq-item"><div class="faq-q">充电比加油便宜吗？</div><div class="faq-a">取决于当地电价和油价——两者都输入即可比较。</div></div>
+  <div class="faq-item"><div class="faq-q">60 kWh 的电动车用 11 kW 充电桩要充多久？</div><div class="faq-a">从 20% 充到 80%，电池充入 36 kWh。按 90% 效率需从电网取 40 kWh，在 11 kW 下约 3 小时 38 分钟；用 7.4 kW 单相桩约 5 小时 24 分钟。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"电动车充电费用计算器","item":"https://calcrely.com/zh/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"电动车充电费用计算器","url":"https://calcrely.com/zh/ev-charging-cost-calculator.html","description":"免费电动车充电费用计算器：根据每百公里电耗和电价计算每月、每年及每百公里充电费用，并与燃油车油费对比。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "电动车每月充电要多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "里程 × 每百公里电耗 ÷ 100 × 电价：1,500 公里、18 kWh/100 km、0.18/kWh = 48.60。"}}, {"@type": "Question", "name": "多少电耗算好？", "acceptedAnswer": {"@type": "Answer", "text": "越低越好；可查看车型官方数据或自己的行车记录。"}}, {"@type": "Question", "name": "要加充电损耗吗？", "acceptedAnswer": {"@type": "Answer", "text": "如果能耗来自车载电脑而非电表，就应加上。"}}, {"@type": "Question", "name": "充电比加油便宜吗？", "acceptedAnswer": {"@type": "Answer", "text": "取决于当地电价和油价——两者都输入即可比较。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "电动车每月充电要多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "里程 × 每百公里电耗 ÷ 100 × 电价：1,500 公里、18 kWh/100 km、0.18/kWh = 48.60。"}}, {"@type": "Question", "name": "多少电耗算好？", "acceptedAnswer": {"@type": "Answer", "text": "越低越好；可查看车型官方数据或自己的行车记录。"}}, {"@type": "Question", "name": "要加充电损耗吗？", "acceptedAnswer": {"@type": "Answer", "text": "如果能耗来自车载电脑而非电表，就应加上。"}}, {"@type": "Question", "name": "充电比加油便宜吗？", "acceptedAnswer": {"@type": "Answer", "text": "取决于当地电价和油价——两者都输入即可比较。"}}, {"@type": "Question", "name": "60 kWh 的电动车用 11 kW 充电桩要充多久？", "acceptedAnswer": {"@type": "Answer", "text": "从 20% 充到 80%，电池充入 36 kWh。按 90% 效率需从电网取 40 kWh，在 11 kW 下约 3 小时 38 分钟；用 7.4 kW 单相桩约 5 小时 24 分钟。"}}]}</script>
 </body>
 </html>

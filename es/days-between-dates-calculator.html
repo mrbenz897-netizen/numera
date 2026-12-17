@@ -118,6 +118,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span data-i18n="how_dat_diff">Cuenta los días naturales desde la primera fecha hasta la segunda (sin contar el día inicial) y divide entre 7 para las semanas. Ejemplo: del 1 de enero de 2026 al 31 de diciembre de 2026 hay 364 días, o 52,0 semanas. Suma 1 si quieres incluir ambas fechas.</span></p>
 </div>
 
+<!--adx-->
+<div class="calc" id="adx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Sumar o restar días a una fecha</h2></div>
+  <p class="desc">En la otra dirección: parte de una fecha y cuenta un número de días hacia delante o hacia atrás, para plazos, preavisos, vencimientos y límites de 90 días.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="adxS">Fecha de inicio</label><input id="adxS" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="adxOp">Dirección</label><select id="adxOp"><option value="add" selected>Sumar días (después)</option><option value="sub">Restar días (antes)</option></select></div>
+    <div class="field"><label for="adxN">Número de días</label><input id="adxN" type="number" step="1" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fecha resultante (AAAA-MM-DD)</span><span class="big" id="adxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Día de la semana</span><b id="adxW">—</b></div>
+    <div class="rrow"><span>Semanas completas</span><b id="adxWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>más días</span><b id="adxDy" dir="ltr">—</b></div>
+    <p class="b3-msg" id="adxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Se cuentan días naturales del calendario gregoriano, incluidos fines de semana, festivos y el 29 de febrero. La fecha de inicio es el día 0: un día después del lunes es martes. En plazos administrativos en España se cuentan días hábiles salvo que se indique lo contrario (Ley 39/2015, art. 30), y el cómputo empieza el día siguiente; comprueba la norma que se aplica.</span></p>
+</div>
+<!--/adx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo se cuentan los días</h2>
   <p>La calculadora cuenta los días naturales desde la primera fecha hasta la segunda; el día de inicio no se cuenta. Del 1 de enero al 31 de diciembre de 2026 hay <b>364</b> días (52,0 semanas). Si quieres <b>incluir ambas fechas</b> — vacaciones, reservas o contratos «del … al …» — suma 1: 365 días.</p>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">¿Tiene en cuenta los años bisiestos?</div><div class="faq-a">Sí: febrero de 2028 tiene 29 días y el año 2028 366.</div></div>
   <div class="faq-item"><div class="faq-q">¿Puede contar solo días laborables?</div><div class="faq-a">No, cuenta días naturales. Resta fines de semana y festivos; mayo de 2027 tiene 21 días laborables (lun.–vie.).</div></div>
   <div class="faq-item"><div class="faq-q">¿Se guardan mis datos?</div><div class="faq-a">No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué fecha es 90 días después del 1 de enero de 2027?</div><div class="faq-a">El 1 de abril de 2027, jueves. 90 días son 12 semanas completas y 6 días. 100 días antes del 1 de enero de 2027 fue el 23 de septiembre de 2026, miércoles.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calcular días entre dos fechas","item":"https://calcrely.com/es/days-between-dates-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calcular días entre dos fechas","url":"https://calcrely.com/es/days-between-dates-calculator.html","description":"Calculadora gratis de días entre fechas: cuenta los días y semanas exactos entre dos fechas, con años bisiestos incluidos. Ejemplos y días laborables.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos días hay entre dos fechas?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce ambas fechas arriba. Se cuentan días naturales sin el día de inicio: del 1 de enero al 31 de diciembre de 2026 = 364 días."}}, {"@type": "Question", "name": "¿Cómo incluyo la fecha de inicio y la de fin?", "acceptedAnswer": {"@type": "Answer", "text": "Suma 1 al resultado, como en vacaciones, reservas y contratos «del … al …»."}}, {"@type": "Question", "name": "¿Cuántas semanas hay entre dos fechas?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los días entre 7: 364 días son 52,0 semanas; un año bisiesto de 366 días son 52,3 semanas."}}, {"@type": "Question", "name": "¿Tiene en cuenta los años bisiestos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: febrero de 2028 tiene 29 días y el año 2028 366."}}, {"@type": "Question", "name": "¿Puede contar solo días laborables?", "acceptedAnswer": {"@type": "Answer", "text": "No, cuenta días naturales. Resta fines de semana y festivos; mayo de 2027 tiene 21 días laborables (lun.–vie.)."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos días hay entre dos fechas?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce ambas fechas arriba. Se cuentan días naturales sin el día de inicio: del 1 de enero al 31 de diciembre de 2026 = 364 días."}}, {"@type": "Question", "name": "¿Cómo incluyo la fecha de inicio y la de fin?", "acceptedAnswer": {"@type": "Answer", "text": "Suma 1 al resultado, como en vacaciones, reservas y contratos «del … al …»."}}, {"@type": "Question", "name": "¿Cuántas semanas hay entre dos fechas?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los días entre 7: 364 días son 52,0 semanas; un año bisiesto de 366 días son 52,3 semanas."}}, {"@type": "Question", "name": "¿Tiene en cuenta los años bisiestos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: febrero de 2028 tiene 29 días y el año 2028 366."}}, {"@type": "Question", "name": "¿Puede contar solo días laborables?", "acceptedAnswer": {"@type": "Answer", "text": "No, cuenta días naturales. Resta fines de semana y festivos; mayo de 2027 tiene 21 días laborables (lun.–vie.)."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}, {"@type": "Question", "name": "¿Qué fecha es 90 días después del 1 de enero de 2027?", "acceptedAnswer": {"@type": "Answer", "text": "El 1 de abril de 2027, jueves. 90 días son 12 semanas completas y 6 días. 100 días antes del 1 de enero de 2027 fue el 23 de septiembre de 2026, miércoles."}}]}</script>
 </body>
 </html>

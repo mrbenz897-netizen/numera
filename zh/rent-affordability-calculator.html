@@ -125,6 +125,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月收入 = 年收入 ÷ 12；住房预算 = 月收入 × 比例（默认 30%）；房租上限 = 住房预算 − 水电费用；年房租 = 房租上限 × 12；严重负担线 = 月收入的 50%；剩余 = 月收入 − 住房预算 − 其他债务。</span></p>
 </div>
 
+<!--rix-->
+<div class="calc" id="rix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>租金所需收入</h2></div>
+  <p class="desc">看中了房子？算一算要让租金不超过收入的一定比例需要多少收入，以及美国房东常用的“40 倍租金”标准。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rixR">月租金</label><input id="rixR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rixP">租金占收入比例（%）</label><input id="rixP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">所需月收入</span><span class="big" id="rixM" dir="ltr">—</span></div>
+    <div class="rrow"><span>所需年收入</span><b id="rixY" dir="ltr">—</b></div>
+    <div class="rrow"><span>“40 倍租金”规则下的年收入（美国）</span><b id="rix40" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>所需月收入 = 租金 ÷ 比例；年收入 = 月收入 × 12。常见参考是住房支出不超过收入的 30%。美国房东常要求税前年收入不低于月租金的 40 倍。这些是筛选标准，不是法律规定。</span></p>
+</div>
+<!--/rix-->
+
 <article class="article"><div class="article-body">
   <h2>30% 准则从何而来</h2>
   <p>HUD 认为家庭住房支出不超过税前收入的 30% 即为可负担；超过 30% 属于“住房负担过重”，超过 50% 属于“严重负担”。年收入 60,000（每月 5,000）时，30% 即 1,500 用于房租和水电。下表列出常见收入的 30% 和 50% 线。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每年</th><th>税前月收入</th><th>30 %</th><th>50 %</th></tr></thead><tbody><tr><td>24,000</td><td dir="ltr">2,000</td><td dir="ltr">600</td><td dir="ltr">1,000</td></tr><tr><td>36,000</td><td dir="ltr">3,000</td><td dir="ltr">900</td><td dir="ltr">1,500</td></tr><tr><td>48,000</td><td dir="ltr">4,000</td><td dir="ltr">1,200</td><td dir="ltr">2,000</td></tr><tr><td>60,000</td><td dir="ltr">5,000</td><td dir="ltr">1,500</td><td dir="ltr">2,500</td></tr><tr><td>75,000</td><td dir="ltr">6,250</td><td dir="ltr">1,875</td><td dir="ltr">3,125</td></tr><tr><td>90,000</td><td dir="ltr">7,500</td><td dir="ltr">2,250</td><td dir="ltr">3,750</td></tr><tr><td>120,000</td><td dir="ltr">10,000</td><td dir="ltr">3,000</td><td dir="ltr">5,000</td></tr><tr><td>150,000</td><td dir="ltr">12,500</td><td dir="ltr">3,750</td><td dir="ltr">6,250</td></tr></tbody></table></div>
@@ -147,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">按税前还是税后收入计算？</div><div class="faq-a">HUD 标准使用税前（总）收入。</div></div>
   <div class="faq-item"><div class="faq-q">什么是住房负担过重？</div><div class="faq-a">住房支出超过收入的 30%；超过 50% 为严重负担。</div></div>
   <div class="faq-item"><div class="faq-q">水电费要算进去吗？</div><div class="faq-a">要。水电属于住房成本，会减少可负担的房租。</div></div>
+  <div class="faq-item"><div class="faq-q">月租 3000 元需要多少收入？</div><div class="faq-a">若租金占收入 30%，需月收入 10000 元，即年收入 120000 元；若占 25%，需月收入 12000 元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"房租承受能力计算器","item":"https://calcrely.com/zh/rent-affordability-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"房租承受能力计算器","url":"https://calcrely.com/zh/rent-affordability-calculator.html","description":"免费房租承受能力计算器：按美国住房与城市发展部（HUD）使用的 30% 准则，计算扣除水电后的最高月租，并显示 50% 严重负担线和扣除债务后的剩余。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年收入 60,000 能负担多少房租？", "acceptedAnswer": {"@type": "Answer", "text": "按 30% 准则，每月约 1,500（含水电）。"}}, {"@type": "Question", "name": "按税前还是税后收入计算？", "acceptedAnswer": {"@type": "Answer", "text": "HUD 标准使用税前（总）收入。"}}, {"@type": "Question", "name": "什么是住房负担过重？", "acceptedAnswer": {"@type": "Answer", "text": "住房支出超过收入的 30%；超过 50% 为严重负担。"}}, {"@type": "Question", "name": "水电费要算进去吗？", "acceptedAnswer": {"@type": "Answer", "text": "要。水电属于住房成本，会减少可负担的房租。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年收入 60,000 能负担多少房租？", "acceptedAnswer": {"@type": "Answer", "text": "按 30% 准则，每月约 1,500（含水电）。"}}, {"@type": "Question", "name": "按税前还是税后收入计算？", "acceptedAnswer": {"@type": "Answer", "text": "HUD 标准使用税前（总）收入。"}}, {"@type": "Question", "name": "什么是住房负担过重？", "acceptedAnswer": {"@type": "Answer", "text": "住房支出超过收入的 30%；超过 50% 为严重负担。"}}, {"@type": "Question", "name": "水电费要算进去吗？", "acceptedAnswer": {"@type": "Answer", "text": "要。水电属于住房成本，会减少可负担的房租。"}}, {"@type": "Question", "name": "月租 3000 元需要多少收入？", "acceptedAnswer": {"@type": "Answer", "text": "若租金占收入 30%，需月收入 10000 元，即年收入 120000 元；若占 25%，需月收入 12000 元。"}}]}</script>
 </body>
 </html>

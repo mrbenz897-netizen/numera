@@ -127,6 +127,24 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le taux mensuel r résout Montant = Mensualité × (1 − (1 + r)^−n) ÷ r pour des mensualités constantes ; il est calculé numériquement. Taux nominal = 12 × r (méthode actuarielle de la Regulation Z américaine, annexe J) ; taux effectif = (1 + r)^12 − 1, proche de la logique du TAEG européen. Un taux forfaitaire f donne Mensualité = Montant × (1 + f × n ÷ 12) ÷ n. Avec frais, les mêmes mensualités sont comparées au montant diminué des frais.</span></p>
 </div>
 
+<!--dtx-->
+<div class="calc" id="dtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>En combien de temps votre argent double-t-il ?</h2></div>
+  <p class="desc">À un taux annuel donné, combien d’années pour doubler ou tripler un capital avec les intérêts composés, et quelle est la précision de la règle de 72.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtxR">Taux d’intérêt annuel (%)</label><input id="dtxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Années pour doubler (exact)</span><span class="big" id="dtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Estimation par la règle de 72 (années)</span><b id="dtx72" dir="ltr">—</b></div>
+    <div class="rrow"><span>Années pour tripler</span><b id="dtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Avec une capitalisation annuelle, un capital double en ln 2 ÷ ln(1 + r) ans et triple en ln 3 ÷ ln(1 + r). La règle de 72 (72 ÷ taux en %) est un raccourci de calcul mental, plus précis autour de 8 % et qui sous-estime aux taux très élevés. Le même calcul vaut pour une dette qui grossit et pour l’inflation qui divise la valeur de l’argent par deux.</span></p>
+</div>
+<!--/dtx-->
+
 <article class="article"><div class="article-body">
   <h2>Table de conversion taux forfaitaire → taux réel</h2>
   <p>Un taux forfaitaire paraît bas car les intérêts portent sur tout le capital alors qu’il diminue. Le taux annuel réel pour les mêmes mensualités :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taux forfaitaire</th><th>12 mois</th><th>36 mois</th><th>60 mois</th><th>84 mois</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">5,49 %</td><td dir="ltr">5,68 %</td><td dir="ltr">5,64 %</td><td dir="ltr">5,57 %</td></tr><tr><td dir="ltr">4 %</td><td dir="ltr">7,30 %</td><td dir="ltr">7,51 %</td><td dir="ltr">7,42 %</td><td dir="ltr">7,30 %</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">9,10 %</td><td dir="ltr">9,31 %</td><td dir="ltr">9,15 %</td><td dir="ltr">8,97 %</td></tr><tr><td dir="ltr">6 %</td><td dir="ltr">10,90 %</td><td dir="ltr">11,08 %</td><td dir="ltr">10,85 %</td><td dir="ltr">10,58 %</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">14,45 %</td><td dir="ltr">14,55 %</td><td dir="ltr">14,13 %</td><td dir="ltr">13,69 %</td></tr></tbody></table></div>
@@ -149,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">À quel taux réel correspond 5 % forfaitaire ?</div><div class="faq-a">Sur 60 mois environ 9,15 %, sur 12 mois environ 9,10 %. Voir le tableau pour d’autres durées.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence entre taux nominal et effectif ?</div><div class="faq-a">Le nominal est le taux mensuel × 12 ; l’effectif inclut la capitalisation : (1 + r)^12 − 1, par ex. 7,42 % ≈ 7,68 % effectif.</div></div>
   <div class="faq-item"><div class="faq-q">Quel est l’effet des frais ?</div><div class="faq-a">Ils réduisent la somme perçue. 1 000 de frais dans l’exemple à 5 % forfaitaire portent le taux de 9,15 % à 9,59 %.</div></div>
+  <div class="faq-item"><div class="faq-q">En combien de temps un placement à 6 % double-t-il ?</div><div class="faq-a">11,90 ans avec capitalisation annuelle ; la règle de 72 donne 12. Il triple en 18,85 ans. À 10 %, il double en 7,27 ans (règle de 72 : 7,2).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -191,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculer le taux d’intérêt à partir de la mensualité","item":"https://calcrely.com/fr/interest-rate-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculer le taux d’intérêt à partir de la mensualité","url":"https://calcrely.com/fr/interest-rate-calculator.html","description":"Calculateur gratuit de taux d’intérêt : trouvez le taux annuel réel et le taux effectif d’un prêt à partir du montant, de la durée et de la mensualité.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment trouver le taux à partir de la mensualité ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez montant, durée et mensualité. Pour 100 000 sur 60 mois à 2 000 par mois, le taux nominal est de 7,42 %."}}, {"@type": "Question", "name": "À quel taux réel correspond 5 % forfaitaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur 60 mois environ 9,15 %, sur 12 mois environ 9,10 %. Voir le tableau pour d’autres durées."}}, {"@type": "Question", "name": "Quelle différence entre taux nominal et effectif ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nominal est le taux mensuel × 12 ; l’effectif inclut la capitalisation : (1 + r)^12 − 1, par ex. 7,42 % ≈ 7,68 % effectif."}}, {"@type": "Question", "name": "Quel est l’effet des frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils réduisent la somme perçue. 1 000 de frais dans l’exemple à 5 % forfaitaire portent le taux de 9,15 % à 9,59 %."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment trouver le taux à partir de la mensualité ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez montant, durée et mensualité. Pour 100 000 sur 60 mois à 2 000 par mois, le taux nominal est de 7,42 %."}}, {"@type": "Question", "name": "À quel taux réel correspond 5 % forfaitaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur 60 mois environ 9,15 %, sur 12 mois environ 9,10 %. Voir le tableau pour d’autres durées."}}, {"@type": "Question", "name": "Quelle différence entre taux nominal et effectif ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nominal est le taux mensuel × 12 ; l’effectif inclut la capitalisation : (1 + r)^12 − 1, par ex. 7,42 % ≈ 7,68 % effectif."}}, {"@type": "Question", "name": "Quel est l’effet des frais ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils réduisent la somme perçue. 1 000 de frais dans l’exemple à 5 % forfaitaire portent le taux de 9,15 % à 9,59 %."}}, {"@type": "Question", "name": "En combien de temps un placement à 6 % double-t-il ?", "acceptedAnswer": {"@type": "Answer", "text": "11,90 ans avec capitalisation annuelle ; la règle de 72 donne 12. Il triple en 18,85 ans. À 10 %, il double en 7,27 ans (règle de 72 : 7,2)."}}]}</script>
 </body>
 </html>

@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Температура переводится в °F (T), ветер — в мили/ч (V), затем: индекс (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275T·V^0,16 (NWS). Формула определена только при T ≤ 50 °F и V > 3 миль/ч; результат переводится обратно в °C.</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Перевод скорости ветра и шкала Бофорта</h2></div>
+  <p class="desc">В прогнозах ветер дают в км/ч, милях в час, м/с или узлах. Переведите любую величину и узнайте силу ветра по Бофорту из морских и штормовых предупреждений.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">Единица</label><select id="wbxU"><option value="kmh" selected>км/ч</option><option value="mph">миль/ч</option><option value="ms">м/с</option><option value="kn">узлы</option></select></div>
+    <div class="field"><label for="wbxV">Скорость ветра</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>м/с</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>км/ч</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>миль/ч</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>узлы</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Сила ветра по Бофорту (0–12)</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>1 м/с = 3,6 км/ч = 2,2369 мили/ч = 1,9438 узла (1 узел = 1 852 м в час). Балл Бофорта определяется по таблице ВМО для среднего за 10 минут ветра на высоте 10 м: 3 балла от 3,4 м/с, 5 — от 8,0, 7 — от 13,9, 8 (шторм) — от 17,2, 10 (сильный шторм) — от 24,5, 12 (ураган) — от 32,7 м/с. Порывы бывают намного сильнее.</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>Что означает ветро-холодовой индекс</h2>
   <p>Он показывает, насколько холодно людям и животным на улице, исходя из скорости потери тепла открытой кожей. Формула NWS моделирует лицо человека, учитывает ветер на его высоте и предполагает отсутствие солнца. При 0 °F и ветре 15 миль/ч индекс около −19 °F.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Температура воздуха</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4,4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1,1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6,7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12,2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17,8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23,3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28,9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Определён ли индекс выше 10 °C?</div><div class="faq-a">Нет. Формула NWS применяется только при 50 °F (10 °C) и ниже и ветре сильнее 3 миль/ч.</div></div>
   <div class="faq-item"><div class="faq-q">Может ли ветер заморозить воду выше 0 °C?</div><div class="faq-a">Нет. Предметы остывают быстрее, но не ниже температуры воздуха.</div></div>
   <div class="faq-item"><div class="faq-q">Влияет ли солнце?</div><div class="faq-a">Да. По данным NWS, яркое солнце может повысить индекс на 10–18 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько баллов по Бофорту ветер 30 км/ч?</div><div class="faq-a">30 км/ч — это 8,33 м/с, 18,64 мили/ч или 16,2 узла, то есть 5 баллов, свежий ветер (8,0–10,7 м/с). Качаются тонкие деревья, на озёрах появляются барашки.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -186,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор ветро-холодового индекса","item":"https://calcrely.com/ru/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор ветро-холодового индекса","url":"https://calcrely.com/ru/wind-chill-calculator.html","description":"Бесплатный калькулятор ощущаемой температуры на ветру по формуле Национальной метеослужбы США: введите температуру и ветер в °C или °F, км/ч, миль/ч.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Каков индекс при 0 °F и 15 миль/ч?", "acceptedAnswer": {"@type": "Answer", "text": "Около −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Определён ли индекс выше 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формула NWS применяется только при 50 °F (10 °C) и ниже и ветре сильнее 3 миль/ч."}}, {"@type": "Question", "name": "Может ли ветер заморозить воду выше 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Предметы остывают быстрее, но не ниже температуры воздуха."}}, {"@type": "Question", "name": "Влияет ли солнце?", "acceptedAnswer": {"@type": "Answer", "text": "Да. По данным NWS, яркое солнце может повысить индекс на 10–18 °F."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Каков индекс при 0 °F и 15 миль/ч?", "acceptedAnswer": {"@type": "Answer", "text": "Около −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Определён ли индекс выше 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формула NWS применяется только при 50 °F (10 °C) и ниже и ветре сильнее 3 миль/ч."}}, {"@type": "Question", "name": "Может ли ветер заморозить воду выше 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Предметы остывают быстрее, но не ниже температуры воздуха."}}, {"@type": "Question", "name": "Влияет ли солнце?", "acceptedAnswer": {"@type": "Answer", "text": "Да. По данным NWS, яркое солнце может повысить индекс на 10–18 °F."}}, {"@type": "Question", "name": "Сколько баллов по Бофорту ветер 30 км/ч?", "acceptedAnswer": {"@type": "Answer", "text": "30 км/ч — это 8,33 м/с, 18,64 мили/ч или 16,2 узла, то есть 5 баллов, свежий ветер (8,0–10,7 м/с). Качаются тонкие деревья, на озёрах появляются барашки."}}]}</script>
 </body>
 </html>

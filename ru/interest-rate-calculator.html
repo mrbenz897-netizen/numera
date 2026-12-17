@@ -127,6 +127,24 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Месячная ставка r находится численно из уравнения Сумма = Платёж × (1 − (1 + r)^−n) ÷ r для аннуитетных платежей. Номинальная ставка = 12 × r (актуарный метод, приложение J к американскому Regulation Z); эффективная = (1 + r)^12 − 1. Плоская ставка f даёт Платёж = Сумма × (1 + f × n ÷ 12) ÷ n. С комиссиями те же платежи сопоставляются с суммой за вычетом комиссий.</span></p>
 </div>
 
+<!--dtx-->
+<div class="calc" id="dtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Когда деньги удвоятся</h2></div>
+  <p class="desc">Сколько лет при годовой ставке нужно, чтобы деньги удвоились или утроились со сложными процентами, и насколько точно правило 72.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtxR">Процентная ставка в год (%)</label><input id="dtxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Лет до удвоения (точно)</span><span class="big" id="dtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Оценка по правилу 72 (лет)</span><b id="dtx72" dir="ltr">—</b></div>
+    <div class="rrow"><span>Лет до утроения</span><b id="dtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>При ежегодной капитализации деньги удваиваются за ln 2 ÷ ln(1 + r) лет и утраиваются за ln 3 ÷ ln(1 + r). Правило 72 (72 ÷ ставка в %) — приём для устного счёта, точнее всего около 8 %, при очень высоких ставках занижает срок. Тот же расчёт подходит для растущего долга и для инфляции, уменьшающей ценность денег вдвое.</span></p>
+</div>
+<!--/dtx-->
+
 <article class="article"><div class="article-body">
   <h2>Таблица: плоская ставка → реальная</h2>
   <p>Плоская ставка выглядит низкой, потому что проценты начисляются на всю сумму, хотя долг уменьшается. Реальная годовая ставка при тех же платежах:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Плоская ставка</th><th>12 мес.</th><th>36 мес.</th><th>60 мес.</th><th>84 мес.</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">5,49 %</td><td dir="ltr">5,68 %</td><td dir="ltr">5,64 %</td><td dir="ltr">5,57 %</td></tr><tr><td dir="ltr">4 %</td><td dir="ltr">7,30 %</td><td dir="ltr">7,51 %</td><td dir="ltr">7,42 %</td><td dir="ltr">7,30 %</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">9,10 %</td><td dir="ltr">9,31 %</td><td dir="ltr">9,15 %</td><td dir="ltr">8,97 %</td></tr><tr><td dir="ltr">6 %</td><td dir="ltr">10,90 %</td><td dir="ltr">11,08 %</td><td dir="ltr">10,85 %</td><td dir="ltr">10,58 %</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">14,45 %</td><td dir="ltr">14,55 %</td><td dir="ltr">14,13 %</td><td dir="ltr">13,69 %</td></tr></tbody></table></div>
@@ -149,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Какой реальной ставке соответствует плоская 5 %?</div><div class="faq-a">На 60 месяцев около 9,15 %, на 12 месяцев около 9,10 %. Другие сроки — в таблице выше.</div></div>
   <div class="faq-item"><div class="faq-q">Чем номинальная ставка отличается от эффективной?</div><div class="faq-a">Номинальная — месячная × 12; эффективная учитывает капитализацию: (1 + r)^12 − 1, например 7,42 % ≈ 7,68 %.</div></div>
   <div class="faq-item"><div class="faq-q">Как влияют комиссии?</div><div class="faq-a">Они уменьшают полученную сумму. 1 000 комиссии в примере с плоской ставкой 5 % повышают ставку с 9,15 % до 9,59 %.</div></div>
+  <div class="faq-item"><div class="faq-q">За сколько лет удвоятся деньги под 6 %?</div><div class="faq-a">За 11,90 года при ежегодной капитализации; правило 72 даёт 12. Утроятся за 18,85 года. Под 10 % деньги удваиваются за 7,27 года (по правилу 72 — 7,2).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -191,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Расчёт процентной ставки по платежу","item":"https://calcrely.com/ru/interest-rate-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Расчёт процентной ставки по платежу","url":"https://calcrely.com/ru/interest-rate-calculator.html","description":"Бесплатный калькулятор процентной ставки: найдите реальную годовую и эффективную ставку кредита по сумме, сроку и ежемесячному платежу.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как узнать ставку по ежемесячному платежу?", "acceptedAnswer": {"@type": "Answer", "text": "Введите сумму, срок и платёж. Для 100 000 на 60 месяцев с платежом 2 000 номинальная ставка — 7,42 % годовых."}}, {"@type": "Question", "name": "Какой реальной ставке соответствует плоская 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "На 60 месяцев около 9,15 %, на 12 месяцев около 9,10 %. Другие сроки — в таблице выше."}}, {"@type": "Question", "name": "Чем номинальная ставка отличается от эффективной?", "acceptedAnswer": {"@type": "Answer", "text": "Номинальная — месячная × 12; эффективная учитывает капитализацию: (1 + r)^12 − 1, например 7,42 % ≈ 7,68 %."}}, {"@type": "Question", "name": "Как влияют комиссии?", "acceptedAnswer": {"@type": "Answer", "text": "Они уменьшают полученную сумму. 1 000 комиссии в примере с плоской ставкой 5 % повышают ставку с 9,15 % до 9,59 %."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как узнать ставку по ежемесячному платежу?", "acceptedAnswer": {"@type": "Answer", "text": "Введите сумму, срок и платёж. Для 100 000 на 60 месяцев с платежом 2 000 номинальная ставка — 7,42 % годовых."}}, {"@type": "Question", "name": "Какой реальной ставке соответствует плоская 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "На 60 месяцев около 9,15 %, на 12 месяцев около 9,10 %. Другие сроки — в таблице выше."}}, {"@type": "Question", "name": "Чем номинальная ставка отличается от эффективной?", "acceptedAnswer": {"@type": "Answer", "text": "Номинальная — месячная × 12; эффективная учитывает капитализацию: (1 + r)^12 − 1, например 7,42 % ≈ 7,68 %."}}, {"@type": "Question", "name": "Как влияют комиссии?", "acceptedAnswer": {"@type": "Answer", "text": "Они уменьшают полученную сумму. 1 000 комиссии в примере с плоской ставкой 5 % повышают ставку с 9,15 % до 9,59 %."}}, {"@type": "Question", "name": "За сколько лет удвоятся деньги под 6 %?", "acceptedAnswer": {"@type": "Answer", "text": "За 11,90 года при ежегодной капитализации; правило 72 даёт 12. Утроятся за 18,85 года. Под 10 % деньги удваиваются за 7,27 года (по правилу 72 — 7,2)."}}]}</script>
 </body>
 </html>

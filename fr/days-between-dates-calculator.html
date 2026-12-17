@@ -118,6 +118,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span data-i18n="how_dat_diff">Compte les jours calendaires de la première à la seconde date (le jour de départ n'est pas compté) et divise par 7 pour les semaines. Exemple : du 1er janvier 2026 au 31 décembre 2026, il y a 364 jours, soit 52,0 semaines. Ajoutez 1 pour inclure les deux dates.</span></p>
 </div>
 
+<!--adx-->
+<div class="calc" id="adx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ajouter ou soustraire des jours à une date</h2></div>
+  <p class="desc">Dans l’autre sens : partez d’une date et comptez un nombre de jours en avant ou en arrière, pour les délais, préavis, échéances et limites de 90 jours.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="adxS">Date de départ</label><input id="adxS" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="adxOp">Sens</label><select id="adxOp"><option value="add" selected>Ajouter des jours (après)</option><option value="sub">Soustraire des jours (avant)</option></select></div>
+    <div class="field"><label for="adxN">Nombre de jours</label><input id="adxN" type="number" step="1" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Date obtenue (AAAA-MM-JJ)</span><span class="big" id="adxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Jour de la semaine</span><b id="adxW">—</b></div>
+    <div class="rrow"><span>Semaines entières</span><b id="adxWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>plus jours</span><b id="adxDy" dir="ltr">—</b></div>
+    <p class="b3-msg" id="adxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le calcul compte des jours calendaires du calendrier grégorien, week-ends, jours fériés et 29 février compris. La date de départ est le jour 0 : un jour après lundi, c’est mardi. Pour les délais de procédure en France, le jour de l’événement ne compte pas (art. 641 du Code de procédure civile) et un délai qui expire un samedi, dimanche ou jour férié est prorogé au premier jour ouvrable suivant (art. 642).</span></p>
+</div>
+<!--/adx-->
+
 <article class="article"><div class="article-body">
   <h2>Comment les jours sont comptés</h2>
   <p>Le calculateur compte les jours calendaires de la première à la seconde date ; le jour de départ n’est pas compté. Du 1er janvier au 31 décembre 2026, il y a <b>364</b> jours (52,0 semaines). Pour <b>inclure les deux dates</b> — congés, réservations, contrats « du … au … » inclus — ajoutez 1 : 365 jours.</p>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Les années bissextiles sont-elles gérées ?</div><div class="faq-a">Oui : février 2028 compte 29 jours et l’année 2028 366 jours.</div></div>
   <div class="faq-item"><div class="faq-q">Peut-il compter seulement les jours ouvrés ?</div><div class="faq-a">Non, il compte les jours calendaires. Retirez week-ends et jours fériés ; mai 2027 a 21 jours ouvrés (lun.–ven.).</div></div>
   <div class="faq-item"><div class="faq-q">Mes données sont-elles enregistrées ?</div><div class="faq-a">Non. Tous les calculs se font dans votre navigateur ; rien n’est envoyé à un serveur.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle date tombe 90 jours après le 1er janvier 2027 ?</div><div class="faq-a">Le 1er avril 2027, un jeudi. 90 jours font 12 semaines entières et 6 jours. 100 jours avant le 1er janvier 2027, c’était le 23 septembre 2026, un mercredi.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Nombre de jours entre deux dates","item":"https://calcrely.com/fr/days-between-dates-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Nombre de jours entre deux dates","url":"https://calcrely.com/fr/days-between-dates-calculator.html","description":"Calculez gratuitement le nombre exact de jours et de semaines entre deux dates, années bissextiles comprises. Exemples, jours ouvrés et dates incluses.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours entre deux dates ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez les deux dates ci-dessus. Le résultat compte les jours calendaires sans le jour de départ : du 1er janvier au 31 décembre 2026 = 364 jours."}}, {"@type": "Question", "name": "Comment inclure la date de début et de fin ?", "acceptedAnswer": {"@type": "Answer", "text": "Ajoutez 1 au résultat, comme pour les congés, réservations et contrats « du … au … »."}}, {"@type": "Question", "name": "Combien de semaines entre deux dates ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez les jours par 7 : 364 jours font 52,0 semaines ; une année bissextile de 366 jours fait 52,3 semaines."}}, {"@type": "Question", "name": "Les années bissextiles sont-elles gérées ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : février 2028 compte 29 jours et l’année 2028 366 jours."}}, {"@type": "Question", "name": "Peut-il compter seulement les jours ouvrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il compte les jours calendaires. Retirez week-ends et jours fériés ; mai 2027 a 21 jours ouvrés (lun.–ven.)."}}, {"@type": "Question", "name": "Mes données sont-elles enregistrées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tous les calculs se font dans votre navigateur ; rien n’est envoyé à un serveur."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours entre deux dates ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez les deux dates ci-dessus. Le résultat compte les jours calendaires sans le jour de départ : du 1er janvier au 31 décembre 2026 = 364 jours."}}, {"@type": "Question", "name": "Comment inclure la date de début et de fin ?", "acceptedAnswer": {"@type": "Answer", "text": "Ajoutez 1 au résultat, comme pour les congés, réservations et contrats « du … au … »."}}, {"@type": "Question", "name": "Combien de semaines entre deux dates ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez les jours par 7 : 364 jours font 52,0 semaines ; une année bissextile de 366 jours fait 52,3 semaines."}}, {"@type": "Question", "name": "Les années bissextiles sont-elles gérées ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : février 2028 compte 29 jours et l’année 2028 366 jours."}}, {"@type": "Question", "name": "Peut-il compter seulement les jours ouvrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il compte les jours calendaires. Retirez week-ends et jours fériés ; mai 2027 a 21 jours ouvrés (lun.–ven.)."}}, {"@type": "Question", "name": "Mes données sont-elles enregistrées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tous les calculs se font dans votre navigateur ; rien n’est envoyé à un serveur."}}, {"@type": "Question", "name": "Quelle date tombe 90 jours après le 1er janvier 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le 1er avril 2027, un jeudi. 90 jours font 12 semaines entières et 6 jours. 100 jours avant le 1er janvier 2027, c’était le 23 septembre 2026, un mercredi."}}]}</script>
 </body>
 </html>

@@ -118,6 +118,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_dat_diff">计算从第一个日期到第二个日期的日历天数（不含起始日），再除以 7 得到周数。示例：2026 年 1 月 1 日到 2026 年 12 月 31 日为 364 天，即 52.0 周。若要同时计入起止两天，请加 1。</span></p>
 </div>
 
+<!--adx-->
+<div class="calc" id="adx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>日期加减天数</h2></div>
+  <p class="desc">反向计算：从某个日期出发向前或向后数若干天，适用于截止日期、通知期、到期日和 90 天限制。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="adxS">起始日期</label><input id="adxS" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="adxOp">方向</label><select id="adxOp"><option value="add" selected>加天数（往后）</option><option value="sub">减天数（往前）</option></select></div>
+    <div class="field"><label for="adxN">天数</label><input id="adxN" type="number" step="1" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">结果日期（年-月-日）</span><span class="big" id="adxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>星期</span><b id="adxW">—</b></div>
+    <div class="rrow"><span>整周数</span><b id="adxWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>另加天数</span><b id="adxDy" dir="ltr">—</b></div>
+    <p class="b3-msg" id="adxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>按公历自然日加减，包含周末、节假日和 2 月 29 日。起始日期为第 0 天，所以星期一之后 1 天是星期二。法律期限请核对规则：例如中国《民法典》第 201 条规定按日计算的期间开始当日不计入，第 203 条规定期间最后一日为法定休假日的，以休假日结束的次日为最后一日。</span></p>
+</div>
+<!--/adx-->
+
 <article class="article"><div class="article-body">
   <h2>天数是怎么计算的</h2>
   <p>本工具计算从第一个日期到第二个日期之间的日历天数，开始当天不计入。2026 年 1 月 1 日到 12 月 31 日相差 <b>364</b> 天（52.0 周）。如果要<b>把开始和结束两天都算进去</b>（例如请假、预订或写明“自……至……”的合同），请再加 1：365 天。</p>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">会考虑闰年吗？</div><div class="faq-a">会。2028 年 2 月为 29 天，2028 年全年为 366 天。</div></div>
   <div class="faq-item"><div class="faq-q">能只计算工作日吗？</div><div class="faq-a">不能，它计算日历天数。请自行扣除周末和节假日；2027 年 5 月有 21 个工作日（周一至周五）。</div></div>
   <div class="faq-item"><div class="faq-q">会保存我的数据吗？</div><div class="faq-a">不会。所有计算都在你的浏览器中完成，不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">2027 年 1 月 1 日之后 90 天是哪天？</div><div class="faq-a">2027 年 4 月 1 日，星期四。90 天等于 12 整周加 6 天。2027 年 1 月 1 日之前 100 天是 2026 年 9 月 23 日，星期三。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"日期间隔天数计算器","item":"https://calcrely.com/zh/days-between-dates-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"日期间隔天数计算器","url":"https://calcrely.com/zh/days-between-dates-calculator.html","description":"免费日期间隔计算器：精确计算两个日期之间相差多少天、多少周，自动处理闰年。附常见时间跨度、工作日计算和首尾日期计入方法。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "两个日期之间相差多少天？", "acceptedAnswer": {"@type": "Answer", "text": "在上方输入两个日期即可。结果为日历天数，不含开始当天：2026 年 1 月 1 日到 12 月 31 日为 364 天。"}}, {"@type": "Question", "name": "怎样把开始和结束日期都算进去？", "acceptedAnswer": {"@type": "Answer", "text": "在结果上加 1。请假、预订和“自……至……”的合同通常这样计算。"}}, {"@type": "Question", "name": "两个日期之间有几周？", "acceptedAnswer": {"@type": "Answer", "text": "天数除以 7：364 天为 52.0 周；366 天的闰年为 52.3 周。"}}, {"@type": "Question", "name": "会考虑闰年吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。2028 年 2 月为 29 天，2028 年全年为 366 天。"}}, {"@type": "Question", "name": "能只计算工作日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，它计算日历天数。请自行扣除周末和节假日；2027 年 5 月有 21 个工作日（周一至周五）。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "两个日期之间相差多少天？", "acceptedAnswer": {"@type": "Answer", "text": "在上方输入两个日期即可。结果为日历天数，不含开始当天：2026 年 1 月 1 日到 12 月 31 日为 364 天。"}}, {"@type": "Question", "name": "怎样把开始和结束日期都算进去？", "acceptedAnswer": {"@type": "Answer", "text": "在结果上加 1。请假、预订和“自……至……”的合同通常这样计算。"}}, {"@type": "Question", "name": "两个日期之间有几周？", "acceptedAnswer": {"@type": "Answer", "text": "天数除以 7：364 天为 52.0 周；366 天的闰年为 52.3 周。"}}, {"@type": "Question", "name": "会考虑闰年吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。2028 年 2 月为 29 天，2028 年全年为 366 天。"}}, {"@type": "Question", "name": "能只计算工作日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，它计算日历天数。请自行扣除周末和节假日；2027 年 5 月有 21 个工作日（周一至周五）。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}, {"@type": "Question", "name": "2027 年 1 月 1 日之后 90 天是哪天？", "acceptedAnswer": {"@type": "Answer", "text": "2027 年 4 月 1 日，星期四。90 天等于 12 整周加 6 天。2027 年 1 月 1 日之前 100 天是 2026 年 9 月 23 日，星期三。"}}]}</script>
 </body>
 </html>

@@ -119,6 +119,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span data-i18n="how_dat_diff">Counts the calendar days from the first date to the second (the start date itself is not counted) and divides by 7 for weeks. Example: 1 January 2026 to 31 December 2026 is 364 days, or 52.0 weeks. Add 1 if you want to include both the start and end dates.</span></p>
 </div>
 
+<!--adx-->
+<div class="calc" id="adx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Add or Subtract Days from a Date</h2></div>
+  <p class="desc">The other direction: start from a date and count a number of days forward or back, for deadlines, notice periods, due dates and 90-day limits.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="adxS">Start date</label><input id="adxS" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="adxOp">Direction</label><select id="adxOp"><option value="add" selected>Add days (later)</option><option value="sub">Subtract days (earlier)</option></select></div>
+    <div class="field"><label for="adxN">Number of days</label><input id="adxN" type="number" step="1" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resulting date (YYYY-MM-DD)</span><span class="big" id="adxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Day of the week</span><b id="adxW">—</b></div>
+    <div class="rrow"><span>Full weeks</span><b id="adxWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>Plus days</span><b id="adxDy" dir="ltr">—</b></div>
+    <p class="b3-msg" id="adxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The calculator adds or subtracts calendar days in the Gregorian calendar, including weekends, holidays and 29 February. The start date counts as day 0, so 1 day after Monday is Tuesday. For legal deadlines check the rule: some count from the next day, and a deadline that falls on a weekend or public holiday may move to the next working day.</span></p>
+</div>
+<!--/adx-->
+
 <article class="article"><div class="article-body">
   <h2>How the Days Are Counted</h2>
   <p>The calculator counts the calendar days from the first date to the second; the start date itself is not counted. From 1 January to 31 December 2026 is <b>364</b> days (52.0 weeks). If you want to <b>include both the start and the end date</b> — for example for a hotel booking counted in days, a leave request or a contract that runs “from … to …” inclusive — add 1: 365 days.</p>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Does it handle leap years?</div><div class="faq-a">Yes. It uses the real calendar, so February 2028 counts 29 days and 2028 counts 366 days.</div></div>
   <div class="faq-item"><div class="faq-q">Can it count working days only?</div><div class="faq-a">No — it counts calendar days. Remove weekends and public holidays yourself; May 2027 has 21 Monday–Friday or 22 Sunday–Thursday working days.</div></div>
   <div class="faq-item"><div class="faq-q">Is my data saved?</div><div class="faq-a">No. All calculations run in your browser; nothing is sent to a server.</div></div>
+  <div class="faq-item"><div class="faq-q">What date is 90 days after 1 January 2027?</div><div class="faq-a">1 April 2027, a Thursday. 90 days are 12 full weeks plus 6 days. 100 days before 1 January 2027 is 23 September 2026, a Wednesday.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,6 +213,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Days Between Dates Calculator","item":"https://calcrely.com/days-between-dates-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Days Between Dates Calculator","url":"https://calcrely.com/days-between-dates-calculator.html","description":"Free days between dates calculator: count the exact number of days and weeks between two dates, with leap years handled automatically. Examples and tips.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are there between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Enter both dates above. The result counts calendar days excluding the start date: 1 January to 31 December 2026 is 364 days."}}, {"@type": "Question", "name": "How do I include both the start and end date?", "acceptedAnswer": {"@type": "Answer", "text": "Add 1 to the result. Inclusive counting is common for leave, bookings and contracts written “from … to …”."}}, {"@type": "Question", "name": "How many weeks are between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the days by 7. 364 days are 52.0 weeks; a leap year of 366 days is 52.3 weeks."}}, {"@type": "Question", "name": "Does it handle leap years?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the real calendar, so February 2028 counts 29 days and 2028 counts 366 days."}}, {"@type": "Question", "name": "Can it count working days only?", "acceptedAnswer": {"@type": "Answer", "text": "No — it counts calendar days. Remove weekends and public holidays yourself; May 2027 has 21 Monday–Friday or 22 Sunday–Thursday working days."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. All calculations run in your browser; nothing is sent to a server."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days are there between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Enter both dates above. The result counts calendar days excluding the start date: 1 January to 31 December 2026 is 364 days."}}, {"@type": "Question", "name": "How do I include both the start and end date?", "acceptedAnswer": {"@type": "Answer", "text": "Add 1 to the result. Inclusive counting is common for leave, bookings and contracts written “from … to …”."}}, {"@type": "Question", "name": "How many weeks are between two dates?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the days by 7. 364 days are 52.0 weeks; a leap year of 366 days is 52.3 weeks."}}, {"@type": "Question", "name": "Does it handle leap years?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the real calendar, so February 2028 counts 29 days and 2028 counts 366 days."}}, {"@type": "Question", "name": "Can it count working days only?", "acceptedAnswer": {"@type": "Answer", "text": "No — it counts calendar days. Remove weekends and public holidays yourself; May 2027 has 21 Monday–Friday or 22 Sunday–Thursday working days."}}, {"@type": "Question", "name": "Is my data saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. All calculations run in your browser; nothing is sent to a server."}}, {"@type": "Question", "name": "What date is 90 days after 1 January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "1 April 2027, a Thursday. 90 days are 12 full weeks plus 6 days. 100 days before 1 January 2027 is 23 September 2026, a Wednesday."}}]}</script>
 </body>
 </html>

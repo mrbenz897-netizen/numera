@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La température est convertie en °F (T) et le vent en mph (V), puis : refroidissement éolien (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275T·V^0,16 (NWS). La formule n’est définie que pour T ≤ 50 °F et V > 3 mph ; le résultat est reconverti en °C.</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Convertisseur de vitesse du vent et échelle de Beaufort</h2></div>
+  <p class="desc">Les prévisions donnent le vent en km/h, mph, m/s ou nœuds. Convertissez-les et voyez la force Beaufort utilisée dans les bulletins marins et les alertes.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">Unité</label><select id="wbxU"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">nœuds</option></select></div>
+    <div class="field"><label for="wbxV">Vitesse du vent</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>m/s</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>km/h</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>mph</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>nœuds</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Force Beaufort (0–12)</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>1 m/s = 3,6 km/h = 2,2369 mph = 1,9438 nœud (1 nœud = 1 852 m par heure). La force Beaufort suit le tableau de l’OMM pour le vent moyen sur 10 minutes à 10 m : force 3 dès 3,4 m/s, 5 dès 8,0, 7 dès 13,9, 8 (coup de vent) dès 17,2, 10 (tempête) dès 24,5 et 12 (ouragan) dès 32,7 m/s. Les rafales peuvent être bien plus fortes.</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>Ce que signifie le refroidissement éolien</h2>
   <p>La température de refroidissement éolien décrit le froid ressenti par les personnes et les animaux dehors, d’après la perte de chaleur de la peau exposée. La formule du NWS modélise un visage, mesure le vent à sa hauteur et suppose l’absence de soleil. À 0 °F avec un vent de 15 mph, elle vaut environ −19 °F.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Température de l’air</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4,4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1,1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6,7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12,2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17,8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23,3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28,9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Est-il défini au-dessus de 10 °C ?</div><div class="faq-a">Non. La formule du NWS ne s’applique qu’à 50 °F (10 °C) ou moins et avec un vent de plus de 3 mph.</div></div>
   <div class="faq-item"><div class="faq-q">Le vent peut-il geler de l’eau au-dessus de 0 °C ?</div><div class="faq-a">Non. Les objets refroidissent plus vite mais jamais sous la température de l’air.</div></div>
   <div class="faq-item"><div class="faq-q">Le soleil change-t-il le ressenti ?</div><div class="faq-a">Oui. Selon le NWS, un soleil vif peut l’augmenter de 10 à 18 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">À quelle force Beaufort correspondent 30 km/h ?</div><div class="faq-a">30 km/h font 8,33 m/s, 18,64 mph ou 16,2 nœuds, soit force 5, bonne brise (8,0 à 10,7 m/s). Les petits arbres se balancent et des moutons se forment sur les lacs.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -186,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de refroidissement éolien","item":"https://calcrely.com/fr/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de refroidissement éolien","url":"https://calcrely.com/fr/wind-chill-calculator.html","description":"Calculateur de refroidissement éolien gratuit selon la formule du National Weather Service américain : saisissez la température et le vent en °C ou °F, km/h.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le refroidissement éolien à 0 °F et 15 mph ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Est-il défini au-dessus de 10 °C ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La formule du NWS ne s’applique qu’à 50 °F (10 °C) ou moins et avec un vent de plus de 3 mph."}}, {"@type": "Question", "name": "Le vent peut-il geler de l’eau au-dessus de 0 °C ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les objets refroidissent plus vite mais jamais sous la température de l’air."}}, {"@type": "Question", "name": "Le soleil change-t-il le ressenti ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Selon le NWS, un soleil vif peut l’augmenter de 10 à 18 °F."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le refroidissement éolien à 0 °F et 15 mph ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Est-il défini au-dessus de 10 °C ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La formule du NWS ne s’applique qu’à 50 °F (10 °C) ou moins et avec un vent de plus de 3 mph."}}, {"@type": "Question", "name": "Le vent peut-il geler de l’eau au-dessus de 0 °C ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les objets refroidissent plus vite mais jamais sous la température de l’air."}}, {"@type": "Question", "name": "Le soleil change-t-il le ressenti ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Selon le NWS, un soleil vif peut l’augmenter de 10 à 18 °F."}}, {"@type": "Question", "name": "À quelle force Beaufort correspondent 30 km/h ?", "acceptedAnswer": {"@type": "Answer", "text": "30 km/h font 8,33 m/s, 18,64 mph ou 16,2 nœuds, soit force 5, bonne brise (8,0 à 10,7 m/s). Les petits arbres se balancent et des moutons se forment sur les lacs."}}]}</script>
 </body>
 </html>

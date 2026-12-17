@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Temperatur wird in °F (T) und der Wind in mph (V) umgerechnet, dann gilt: Windchill (°F) = 35,74 + 0,6215T − 35,75V^0,16 + 0,4275T·V^0,16 (NWS). Die Formel gilt nur für T ≤ 50 °F und V > 3 mph; das Ergebnis wird in °C zurückgerechnet.</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Windgeschwindigkeit umrechnen und Beaufort-Skala</h2></div>
+  <p class="desc">Wetterberichte nennen Wind in km/h, mph, m/s oder Knoten. Rechnen Sie beliebig um und sehen Sie die Windstärke nach Beaufort aus See- und Unwetterwarnungen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">Einheit</label><select id="wbxU"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">Knoten</option></select></div>
+    <div class="field"><label for="wbxV">Windgeschwindigkeit</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>m/s</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>km/h</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>mph</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>Knoten</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Windstärke nach Beaufort (0–12)</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>1 m/s = 3,6 km/h = 2,2369 mph = 1,9438 Knoten (1 Knoten = 1.852 m pro Stunde). Die Beaufort-Stufe folgt der WMO-Tabelle für das 10-Minuten-Mittel in 10 m Höhe: Stärke 3 ab 3,4 m/s, 5 ab 8,0, 7 ab 13,9, 8 (stürmischer Wind) ab 17,2, 10 (schwerer Sturm) ab 24,5 und 12 (Orkan) ab 32,7 m/s. Böen können deutlich stärker sein.</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>Was der Windchill bedeutet</h2>
   <p>Die Windchill-Temperatur beschreibt, wie kalt Menschen und Tiere es draußen empfinden – abhängig vom Wärmeverlust unbedeckter Haut. Die NWS-Formel modelliert ein Gesicht, misst den Wind in Gesichtshöhe und nimmt keinen Sonnenschein an. Bei 0 °F und 15 mph Wind liegt der Windchill bei etwa −19 °F.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Lufttemperatur</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4,4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1,1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6,7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12,2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17,8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23,3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28,9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Gilt der Windchill über 10 °C?</div><div class="faq-a">Nein. Die NWS-Formel gilt nur bis 50 °F (10 °C) und bei Wind über 3 mph.</div></div>
   <div class="faq-item"><div class="faq-q">Kann Wind Wasser über 0 °C gefrieren lassen?</div><div class="faq-a">Nein. Gegenstände kühlen schneller ab, aber nie unter die Lufttemperatur.</div></div>
   <div class="faq-item"><div class="faq-q">Ändert Sonnenschein den Windchill?</div><div class="faq-a">Ja. Laut NWS kann helle Sonne den Windchill um 10 bis 18 °F erhöhen.</div></div>
+  <div class="faq-item"><div class="faq-q">Welche Windstärke sind 30 km/h?</div><div class="faq-a">30 km/h sind 8,33 m/s, 18,64 mph oder 16,2 Knoten – Windstärke 5, frische Brise (8,0–10,7 m/s). Kleine Bäume schwanken, auf Seen bilden sich Schaumköpfe.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Windchill-Rechner","item":"https://calcrely.com/de/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Windchill-Rechner","url":"https://calcrely.com/de/wind-chill-calculator.html","description":"Kostenloser Windchill-Rechner nach der Formel des US National Weather Service: Lufttemperatur und Windgeschwindigkeit in °C oder °F, km/h, mph.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch ist der Windchill bei 0 °F und 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Gilt der Windchill über 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die NWS-Formel gilt nur bis 50 °F (10 °C) und bei Wind über 3 mph."}}, {"@type": "Question", "name": "Kann Wind Wasser über 0 °C gefrieren lassen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gegenstände kühlen schneller ab, aber nie unter die Lufttemperatur."}}, {"@type": "Question", "name": "Ändert Sonnenschein den Windchill?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Laut NWS kann helle Sonne den Windchill um 10 bis 18 °F erhöhen."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch ist der Windchill bei 0 °F und 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Gilt der Windchill über 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die NWS-Formel gilt nur bis 50 °F (10 °C) und bei Wind über 3 mph."}}, {"@type": "Question", "name": "Kann Wind Wasser über 0 °C gefrieren lassen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Gegenstände kühlen schneller ab, aber nie unter die Lufttemperatur."}}, {"@type": "Question", "name": "Ändert Sonnenschein den Windchill?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Laut NWS kann helle Sonne den Windchill um 10 bis 18 °F erhöhen."}}, {"@type": "Question", "name": "Welche Windstärke sind 30 km/h?", "acceptedAnswer": {"@type": "Answer", "text": "30 km/h sind 8,33 m/s, 18,64 mph oder 16,2 Knoten – Windstärke 5, frische Brise (8,0–10,7 m/s). Kleine Bäume schwanken, auf Seen bilden sich Schaumköpfe."}}]}</script>
 </body>
 </html>

@@ -127,6 +127,25 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الدخل الشهري = الدخل السنوي ÷ 12؛ ميزانية السكن = الدخل الشهري × النسبة (30 % افتراضيًا)؛ أقصى إيجار = ميزانية السكن − الخدمات؛ الإيجار السنوي = أقصى إيجار × 12؛ حد العبء الشديد = 50 % من الدخل الشهري؛ المتبقي = الدخل الشهري − ميزانية السكن − الديون الأخرى.</span></p>
 </div>
 
+<!--rix-->
+<div class="calc" id="rix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>الدخل اللازم لإيجار معين</h2></div>
+  <p class="desc">وجدت سكنًا؟ اعرف الدخل الإجمالي اللازم ليبقى الإيجار في حدود نسبة من دخلك، وما يطلبه اختبار المؤجر «40 ضعف الإيجار».</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rixR">الإيجار الشهري</label><input id="rixR" type="number" step="any" min="0" value="1500" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rixP">نسبة الإيجار من الدخل الإجمالي</label><input id="rixP" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الدخل الشهري الإجمالي اللازم</span><span class="big" id="rixM" dir="ltr">—</span></div>
+    <div class="rrow"><span>الدخل السنوي الإجمالي اللازم</span><b id="rixY" dir="ltr">—</b></div>
+    <div class="rrow"><span>الدخل السنوي حسب قاعدة 40 ضعف الإيجار</span><b id="rix40" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الدخل الشهري اللازم = الإيجار ÷ النسبة، والسنوي = الشهري × 12. وكثير من الملاك في أمريكا يشترطون دخلًا سنويًا إجماليًا لا يقل عن 40 ضعف الإيجار الشهري، وهو ما يساوي 30 بالمئة من الدخل، وبعضهم يطلب دخلًا شهريًا 3 أضعاف الإيجار. وهذه قواعد فرز يستخدمها الملاك وليست قوانين.</span></p>
+</div>
+<!--/rix-->
+
 <article class="article"><div class="article-body">
   <h2>من أين جاءت قاعدة 30 %؟</h2>
   <p>تعتبر وزارة الإسكان الأمريكية المسكن ميسورًا إذا أنفقت الأسرة عليه 30 % أو أقل من دخلها قبل الضريبة؛ وما فوق 30 % «عبء سكني»، وما فوق 50 % «عبء شديد». على دخل 60,000 سنويًا (5,000 شهريًا) تكون 30 % = 1,500 للإيجار مع الخدمات. يعرض الجدول حدّي 30 % و50 % لدخول شائعة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>سنويًا</th><th>الدخل الشهري الإجمالي</th><th>30 %</th><th>50 %</th></tr></thead><tbody><tr><td>24,000</td><td dir="ltr">2,000</td><td dir="ltr">600</td><td dir="ltr">1,000</td></tr><tr><td>36,000</td><td dir="ltr">3,000</td><td dir="ltr">900</td><td dir="ltr">1,500</td></tr><tr><td>48,000</td><td dir="ltr">4,000</td><td dir="ltr">1,200</td><td dir="ltr">2,000</td></tr><tr><td>60,000</td><td dir="ltr">5,000</td><td dir="ltr">1,500</td><td dir="ltr">2,500</td></tr><tr><td>75,000</td><td dir="ltr">6,250</td><td dir="ltr">1,875</td><td dir="ltr">3,125</td></tr><tr><td>90,000</td><td dir="ltr">7,500</td><td dir="ltr">2,250</td><td dir="ltr">3,750</td></tr><tr><td>120,000</td><td dir="ltr">10,000</td><td dir="ltr">3,000</td><td dir="ltr">5,000</td></tr><tr><td>150,000</td><td dir="ltr">12,500</td><td dir="ltr">3,750</td><td dir="ltr">6,250</td></tr></tbody></table></div>
@@ -149,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">هل تُحسب القاعدة على الدخل الإجمالي أم الصافي؟</div><div class="faq-a">معيار HUD يستخدم الدخل قبل الضريبة (الإجمالي).</div></div>
   <div class="faq-item"><div class="faq-q">ماذا يعني العبء السكني؟</div><div class="faq-a">دفع أكثر من 30 % من الدخل على السكن؛ وأكثر من 50 % عبء شديد.</div></div>
   <div class="faq-item"><div class="faq-q">هل تُحسب فواتير الخدمات؟</div><div class="faq-a">نعم، كلفة السكن تشمل الخدمات التي تدفعها، لذا تقلل الإيجار الممكن.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يجب أن أكسب لأستأجر شقة بـ1500 شهريًا؟</div><div class="faq-a">إذا كان الإيجار 30 بالمئة من الدخل الإجمالي فتحتاج 5000 شهريًا أي 60000 سنويًا، وهذا يحقق أيضًا قاعدة 40 ضعف الإيجار. وبنسبة 25 بالمئة تحتاج 6000 شهريًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -191,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الإيجار المناسب","item":"https://calcrely.com/ar/rent-affordability-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة الإيجار المناسب","url":"https://calcrely.com/ar/rent-affordability-calculator.html","description":"حاسبة الإيجار المناسب مجانًا: اعرف أقصى إيجار شهري يناسب دخلك بقاعدة 30 % التي تعتمدها وزارة الإسكان الأمريكية بعد فواتير الخدمات.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم إيجارًا أتحمّل بدخل 60,000 سنويًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 1,500 شهريًا للإيجار مع الخدمات وفق قاعدة 30 %."}}, {"@type": "Question", "name": "هل تُحسب القاعدة على الدخل الإجمالي أم الصافي؟", "acceptedAnswer": {"@type": "Answer", "text": "معيار HUD يستخدم الدخل قبل الضريبة (الإجمالي)."}}, {"@type": "Question", "name": "ماذا يعني العبء السكني؟", "acceptedAnswer": {"@type": "Answer", "text": "دفع أكثر من 30 % من الدخل على السكن؛ وأكثر من 50 % عبء شديد."}}, {"@type": "Question", "name": "هل تُحسب فواتير الخدمات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، كلفة السكن تشمل الخدمات التي تدفعها، لذا تقلل الإيجار الممكن."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم إيجارًا أتحمّل بدخل 60,000 سنويًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 1,500 شهريًا للإيجار مع الخدمات وفق قاعدة 30 %."}}, {"@type": "Question", "name": "هل تُحسب القاعدة على الدخل الإجمالي أم الصافي؟", "acceptedAnswer": {"@type": "Answer", "text": "معيار HUD يستخدم الدخل قبل الضريبة (الإجمالي)."}}, {"@type": "Question", "name": "ماذا يعني العبء السكني؟", "acceptedAnswer": {"@type": "Answer", "text": "دفع أكثر من 30 % من الدخل على السكن؛ وأكثر من 50 % عبء شديد."}}, {"@type": "Question", "name": "هل تُحسب فواتير الخدمات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، كلفة السكن تشمل الخدمات التي تدفعها، لذا تقلل الإيجار الممكن."}}, {"@type": "Question", "name": "كم يجب أن أكسب لأستأجر شقة بـ1500 شهريًا؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كان الإيجار 30 بالمئة من الدخل الإجمالي فتحتاج 5000 شهريًا أي 60000 سنويًا، وهذا يحقق أيضًا قاعدة 40 ضعف الإيجار. وبنسبة 25 بالمئة تحتاج 6000 شهريًا."}}]}</script>
 </body>
 </html>

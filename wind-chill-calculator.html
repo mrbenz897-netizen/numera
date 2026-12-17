@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The temperature is converted to °F (T) and the wind to mph (V), then Wind chill (°F) = 35.74 + 0.6215T − 35.75V^0.16 + 0.4275T·V^0.16 (NWS). The formula is defined only for T ≤ 50 °F and V > 3 mph; the result is converted back to °C.</span></p>
 </div>
 
+<!--wbx-->
+<div class="calc" id="wbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wind Speed Converter and Beaufort Scale</h2></div>
+  <p class="desc">Forecasts give wind in km/h, mph, m/s or knots. Convert any of them and see the Beaufort force used in marine and weather warnings.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wbxU">Unit</label><select id="wbxU"><option value="kmh" selected>km/h</option><option value="mph">mph</option><option value="ms">m/s</option><option value="kn">knots</option></select></div>
+    <div class="field"><label for="wbxV">Wind speed</label><input id="wbxV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>m/s</span><b id="wbxMs" dir="ltr">—</b></div>
+    <div class="rrow"><span>km/h</span><b id="wbxKm" dir="ltr">—</b></div>
+    <div class="rrow"><span>mph</span><b id="wbxMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>knots</span><b id="wbxKn" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Beaufort force (0–12)</span><span class="big" id="wbxB" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>1 m/s = 3.6 km/h = 2.2369 mph = 1.9438 knots (1 knot = 1,852 m per hour, 1 mph = 0.44704 m/s). The Beaufort force follows the WMO table on the 10-minute mean wind at 10 m height: force 3 starts at 3.4 m/s, 5 at 8.0, 7 at 13.9, 8 (gale) at 17.2, 10 (storm) at 24.5 and 12 (hurricane force) at 32.7 m/s. Gusts can be much stronger than the mean wind.</span></p>
+</div>
+<!--/wbx-->
+
 <article class="article"><div class="article-body">
   <h2>What wind chill means</h2>
   <p>The wind chill temperature describes how cold people and animals feel outside, based on the rate of heat loss from exposed skin. The NWS formula models a human face, measures wind at face height and assumes no sun. At 0 °F with a 15 mph wind the wind chill is about −19 °F.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Air temperature</th><th>5 mph (8 km/h)</th><th>15 mph (24 km/h)</th><th>30 mph (48 km/h)</th></tr></thead><tbody><tr><td>40 °F / 4.4 °C</td><td dir="ltr">36 °F / 2 °C</td><td dir="ltr">32 °F / -0 °C</td><td dir="ltr">28 °F / -2 °C</td></tr><tr><td>30 °F / -1.1 °C</td><td dir="ltr">25 °F / -4 °C</td><td dir="ltr">19 °F / -7 °C</td><td dir="ltr">15 °F / -10 °C</td></tr><tr><td>20 °F / -6.7 °C</td><td dir="ltr">13 °F / -11 °C</td><td dir="ltr">6 °F / -14 °C</td><td dir="ltr">1 °F / -17 °C</td></tr><tr><td>10 °F / -12.2 °C</td><td dir="ltr">1 °F / -17 °C</td><td dir="ltr">-7 °F / -21 °C</td><td dir="ltr">-12 °F / -25 °C</td></tr><tr><td>0 °F / -17.8 °C</td><td dir="ltr">-11 °F / -24 °C</td><td dir="ltr">-19 °F / -29 °C</td><td dir="ltr">-26 °F / -32 °C</td></tr><tr><td>-10 °F / -23.3 °C</td><td dir="ltr">-22 °F / -30 °C</td><td dir="ltr">-32 °F / -36 °C</td><td dir="ltr">-39 °F / -40 °C</td></tr><tr><td>-20 °F / -28.9 °C</td><td dir="ltr">-34 °F / -37 °C</td><td dir="ltr">-45 °F / -43 °C</td><td dir="ltr">-53 °F / -47 °C</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Is wind chill defined above 10 °C?</div><div class="faq-a">No. The NWS formula applies only at or below 50 °F (10 °C) and with wind above 3 mph.</div></div>
   <div class="faq-item"><div class="faq-q">Can wind chill freeze water above 0 °C?</div><div class="faq-a">No. Objects cool faster in wind but never below the air temperature.</div></div>
   <div class="faq-item"><div class="faq-q">Does sunshine change wind chill?</div><div class="faq-a">Yes. The NWS says bright sunshine can raise the wind chill temperature by 10 °F to 18 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">What Beaufort force is 30 km/h?</div><div class="faq-a">30 km/h is 8.33 m/s, 18.64 mph or 16.2 knots, which is Beaufort force 5, a fresh breeze (8.0–10.7 m/s). Small trees sway and white horses form on lakes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -187,6 +209,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Wind Chill Calculator","item":"https://calcrely.com/wind-chill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Wind Chill Calculator","url":"https://calcrely.com/wind-chill-calculator.html","description":"Free wind chill calculator using the US National Weather Service formula: enter air temperature and wind speed in °C or °F, km/h, mph.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the wind chill at 0 °F and 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "About −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Is wind chill defined above 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. The NWS formula applies only at or below 50 °F (10 °C) and with wind above 3 mph."}}, {"@type": "Question", "name": "Can wind chill freeze water above 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. Objects cool faster in wind but never below the air temperature."}}, {"@type": "Question", "name": "Does sunshine change wind chill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The NWS says bright sunshine can raise the wind chill temperature by 10 °F to 18 °F."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the wind chill at 0 °F and 15 mph?", "acceptedAnswer": {"@type": "Answer", "text": "About −19 °F (−29 °C)."}}, {"@type": "Question", "name": "Is wind chill defined above 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. The NWS formula applies only at or below 50 °F (10 °C) and with wind above 3 mph."}}, {"@type": "Question", "name": "Can wind chill freeze water above 0 °C?", "acceptedAnswer": {"@type": "Answer", "text": "No. Objects cool faster in wind but never below the air temperature."}}, {"@type": "Question", "name": "Does sunshine change wind chill?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The NWS says bright sunshine can raise the wind chill temperature by 10 °F to 18 °F."}}, {"@type": "Question", "name": "What Beaufort force is 30 km/h?", "acceptedAnswer": {"@type": "Answer", "text": "30 km/h is 8.33 m/s, 18.64 mph or 16.2 knots, which is Beaufort force 5, a fresh breeze (8.0–10.7 m/s). Small trees sway and white horses form on lakes."}}]}</script>
 </body>
 </html>

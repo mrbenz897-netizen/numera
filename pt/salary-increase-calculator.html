@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Aumento em % = (novo − antigo) ÷ antigo × 100. Novo salário = antigo × (1 + aumento ÷ 100). O aumento anual é o mensal × 12 (sem considerar 13º salário). O aumento real desconta a inflação: (1 + aumento) ÷ (1 + inflação) − 1; 10 % com 3 % de inflação dá 6,80 % real. A projeção supõe a mesma porcentagem todo ano, de forma composta.</span></p>
 </div>
 
+<!--srx-->
+<div class="calc" id="srx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Aumento necessário para chegar a um salário-alvo</h2></div>
+  <p class="desc">Tem uma meta salarial? Veja o aumento total necessário e o aumento anual constante que leva você até ela em um número de anos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="srxC">Salário atual</label><input id="srxC" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="srxG">Salário-alvo</label><input id="srxG" type="number" step="any" min="0" value="60000" inputmode="decimal"></div>
+    <div class="field"><label for="srxY">Anos para chegar lá</label><input id="srxY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Aumento total necessário</span><b id="srxT" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Aumento anual necessário (composto)</span><span class="big" id="srxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Primeiro aumento em dinheiro</span><b id="srxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="srxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Aumento total = alvo ÷ atual − 1. Aumento anual = (alvo ÷ atual)^(1 ÷ anos) − 1, porque cada reajuste incide sobre o salário já reajustado. Primeiro aumento = salário atual × aumento anual. Para ganhar também da inflação, some aproximadamente a inflação esperada ao aumento anual.</span></p>
+</div>
+<!--/srx-->
+
 <article class="article"><div class="article-body">
   <h2>Os aumentos num relance</h2>
   <p>Novos salários e valor real de aumentos comuns com inflação de 3 % ou 6 % ao ano:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Aumento</th><th>Novo salário sobre 5.000</th><th>Novo salário sobre 10.000</th><th>Real com inflação de 3 %</th><th>Real com inflação de 6 %</th></tr></thead><tbody><tr><td dir="ltr">2 %</td><td dir="ltr">5.100</td><td dir="ltr">10.200</td><td dir="ltr">-0,97 %</td><td dir="ltr">-3,77 %</td></tr><tr><td dir="ltr">3 %</td><td dir="ltr">5.150</td><td dir="ltr">10.300</td><td dir="ltr">0,00 %</td><td dir="ltr">-2,83 %</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">5.250</td><td dir="ltr">10.500</td><td dir="ltr">1,94 %</td><td dir="ltr">-0,94 %</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">5.400</td><td dir="ltr">10.800</td><td dir="ltr">4,85 %</td><td dir="ltr">1,89 %</td></tr><tr><td dir="ltr">10 %</td><td dir="ltr">5.500</td><td dir="ltr">11.000</td><td dir="ltr">6,80 %</td><td dir="ltr">3,77 %</td></tr><tr><td dir="ltr">15 %</td><td dir="ltr">5.750</td><td dir="ltr">11.500</td><td dir="ltr">11,65 %</td><td dir="ltr">8,49 %</td></tr><tr><td dir="ltr">20 %</td><td dir="ltr">6.000</td><td dir="ltr">12.000</td><td dir="ltr">16,50 %</td><td dir="ltr">13,21 %</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Quanto fica meu salário com aumento de 10 %?</div><div class="faq-a">Multiplique por 1,10: 8.000 viram 8.800, ou seja, 800 a mais por mês ou 9.600 por ano.</div></div>
   <div class="faq-item"><div class="faq-q">O que é aumento real?</div><div class="faq-a">O aumento descontada a inflação: (1 + aumento) ÷ (1 + inflação) − 1. 10 % com 3 % de inflação é 6,80 %.</div></div>
   <div class="faq-item"><div class="faq-q">5 % a mais no bruto é 5 % a mais no líquido?</div><div class="faq-a">Nem sempre; a tabela progressiva do IR pode reduzir o aumento líquido. Compare com a calculadora de salário líquido.</div></div>
+  <div class="faq-item"><div class="faq-q">Que aumento preciso para ir de 5.000 para 6.000 em 3 anos?</div><div class="faq-a">20 % no total, ou 6,27 % ao ano compostos: cerca de 313 no primeiro ano. Em um só ano seriam necessários os 20 % inteiros.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de aumento salarial","item":"https://calcrely.com/pt/salary-increase-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de aumento salarial","url":"https://calcrely.com/pt/salary-increase-calculator.html","description":"Calculadora grátis de aumento salarial: calcule o novo salário a partir de uma porcentagem, ou a porcentagem a partir de um valor ou do novo salário.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo a porcentagem de aumento?", "acceptedAnswer": {"@type": "Answer", "text": "Subtraia o salário antigo do novo, divida pelo antigo e multiplique por 100. De 8.000 para 8.500 é um aumento de 6,25 %."}}, {"@type": "Question", "name": "Quanto fica meu salário com aumento de 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 1,10: 8.000 viram 8.800, ou seja, 800 a mais por mês ou 9.600 por ano."}}, {"@type": "Question", "name": "O que é aumento real?", "acceptedAnswer": {"@type": "Answer", "text": "O aumento descontada a inflação: (1 + aumento) ÷ (1 + inflação) − 1. 10 % com 3 % de inflação é 6,80 %."}}, {"@type": "Question", "name": "5 % a mais no bruto é 5 % a mais no líquido?", "acceptedAnswer": {"@type": "Answer", "text": "Nem sempre; a tabela progressiva do IR pode reduzir o aumento líquido. Compare com a calculadora de salário líquido."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo a porcentagem de aumento?", "acceptedAnswer": {"@type": "Answer", "text": "Subtraia o salário antigo do novo, divida pelo antigo e multiplique por 100. De 8.000 para 8.500 é um aumento de 6,25 %."}}, {"@type": "Question", "name": "Quanto fica meu salário com aumento de 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 1,10: 8.000 viram 8.800, ou seja, 800 a mais por mês ou 9.600 por ano."}}, {"@type": "Question", "name": "O que é aumento real?", "acceptedAnswer": {"@type": "Answer", "text": "O aumento descontada a inflação: (1 + aumento) ÷ (1 + inflação) − 1. 10 % com 3 % de inflação é 6,80 %."}}, {"@type": "Question", "name": "5 % a mais no bruto é 5 % a mais no líquido?", "acceptedAnswer": {"@type": "Answer", "text": "Nem sempre; a tabela progressiva do IR pode reduzir o aumento líquido. Compare com a calculadora de salário líquido."}}, {"@type": "Question", "name": "Que aumento preciso para ir de 5.000 para 6.000 em 3 anos?", "acceptedAnswer": {"@type": "Answer", "text": "20 % no total, ou 6,27 % ao ano compostos: cerca de 313 no primeiro ano. Em um só ano seriam necessários os 20 % inteiros."}}]}</script>
 </body>
 </html>

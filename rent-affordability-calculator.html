@@ -126,6 +126,25 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Monthly income = yearly income ÷ 12; housing budget = monthly income × share (default 30 %); maximum rent = housing budget − utilities; yearly rent = maximum rent × 12; severe burden line = 50 % of monthly income; left over = monthly income − housing budget − other debts.</span></p>
 </div>
 
+<!--rix-->
+<div class="calc" id="rix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Income Needed for a Rent</h2></div>
+  <p class="desc">Found a place? See the gross income it takes to keep the rent within a share of income, and what the landlord “40 times the rent” test asks for.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rixR">Monthly rent</label><input id="rixR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rixP">Rent as share of gross income (%)</label><input id="rixP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Gross monthly income needed</span><span class="big" id="rixM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gross yearly income needed</span><b id="rixY" dir="ltr">—</b></div>
+    <div class="rrow"><span>Yearly income for the 40× rent rule</span><b id="rix40" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Monthly income needed = rent ÷ share; yearly = that × 12. Many US landlords instead require a yearly gross income of at least 40 times the monthly rent, which equals 30 % of income; some ask 3 times the monthly rent per month (33 %). In the UK, letting agents commonly use 30 times the monthly rent per year. These are screening rules, not laws.</span></p>
+</div>
+<!--/rix-->
+
 <article class="article"><div class="article-body">
   <h2>Where the 30 % rule comes from</h2>
   <p>HUD considers a home affordable when a household spends no more than 30 % of its pretax income on housing; households above 30 % are cost-burdened, and above 50 % severely cost-burdened. On $60,000 a year ($5,000 a month), 30 % is $1,500 for rent plus utilities. The table shows the 30 % and 50 % lines for common incomes.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Per year</th><th>Gross monthly income</th><th>30 %</th><th>50 %</th></tr></thead><tbody><tr><td>24,000</td><td dir="ltr">2,000</td><td dir="ltr">600</td><td dir="ltr">1,000</td></tr><tr><td>36,000</td><td dir="ltr">3,000</td><td dir="ltr">900</td><td dir="ltr">1,500</td></tr><tr><td>48,000</td><td dir="ltr">4,000</td><td dir="ltr">1,200</td><td dir="ltr">2,000</td></tr><tr><td>60,000</td><td dir="ltr">5,000</td><td dir="ltr">1,500</td><td dir="ltr">2,500</td></tr><tr><td>75,000</td><td dir="ltr">6,250</td><td dir="ltr">1,875</td><td dir="ltr">3,125</td></tr><tr><td>90,000</td><td dir="ltr">7,500</td><td dir="ltr">2,250</td><td dir="ltr">3,750</td></tr><tr><td>120,000</td><td dir="ltr">10,000</td><td dir="ltr">3,000</td><td dir="ltr">5,000</td></tr><tr><td>150,000</td><td dir="ltr">12,500</td><td dir="ltr">3,750</td><td dir="ltr">6,250</td></tr></tbody></table></div>
@@ -148,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Is the 30 % rule based on gross or net income?</div><div class="faq-a">HUD’s benchmark uses pretax (gross) income.</div></div>
   <div class="faq-item"><div class="faq-q">What does cost-burdened mean?</div><div class="faq-a">Paying more than 30 % of income for housing; more than 50 % is severely cost-burdened.</div></div>
   <div class="faq-item"><div class="faq-q">Should utilities count?</div><div class="faq-a">Yes. Housing cost includes the utilities you pay, so they reduce the rent you can afford.</div></div>
+  <div class="faq-item"><div class="faq-q">How much do I need to earn to rent a $1,500 apartment?</div><div class="faq-a">At 30 % of gross income you need $5,000 a month, or $60,000 a year, which also passes the 40× rent rule. At 25 % you would need $6,000 a month.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -190,6 +210,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Rent Affordability Calculator","item":"https://calcrely.com/rent-affordability-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Rent Affordability Calculator","url":"https://calcrely.com/rent-affordability-calculator.html","description":"Free rent affordability calculator: find the maximum monthly rent for your income with the 30 % rule used by HUD, after utilities.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much rent can I afford on $60,000 a year?", "acceptedAnswer": {"@type": "Answer", "text": "About $1,500 a month for rent plus utilities under the 30 % rule."}}, {"@type": "Question", "name": "Is the 30 % rule based on gross or net income?", "acceptedAnswer": {"@type": "Answer", "text": "HUD’s benchmark uses pretax (gross) income."}}, {"@type": "Question", "name": "What does cost-burdened mean?", "acceptedAnswer": {"@type": "Answer", "text": "Paying more than 30 % of income for housing; more than 50 % is severely cost-burdened."}}, {"@type": "Question", "name": "Should utilities count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Housing cost includes the utilities you pay, so they reduce the rent you can afford."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much rent can I afford on $60,000 a year?", "acceptedAnswer": {"@type": "Answer", "text": "About $1,500 a month for rent plus utilities under the 30 % rule."}}, {"@type": "Question", "name": "Is the 30 % rule based on gross or net income?", "acceptedAnswer": {"@type": "Answer", "text": "HUD’s benchmark uses pretax (gross) income."}}, {"@type": "Question", "name": "What does cost-burdened mean?", "acceptedAnswer": {"@type": "Answer", "text": "Paying more than 30 % of income for housing; more than 50 % is severely cost-burdened."}}, {"@type": "Question", "name": "Should utilities count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Housing cost includes the utilities you pay, so they reduce the rent you can afford."}}, {"@type": "Question", "name": "How much do I need to earn to rent a $1,500 apartment?", "acceptedAnswer": {"@type": "Answer", "text": "At 30 % of gross income you need $5,000 a month, or $60,000 a year, which also passes the 40× rent rule. At 25 % you would need $6,000 a month."}}]}</script>
 </body>
 </html>

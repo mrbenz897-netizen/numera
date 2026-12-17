@@ -125,6 +125,25 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Revenu mensuel = revenu annuel ÷ 12 ; budget logement = revenu mensuel × part (30 % par défaut) ; loyer maximal = budget − charges ; loyer annuel = loyer maximal × 12 ; seuil de surcharge sévère = 50 % du revenu mensuel ; reste = revenu mensuel − budget logement − autres crédits.</span></p>
 </div>
 
+<!--rix-->
+<div class="calc" id="rix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Revenu nécessaire pour un loyer</h2></div>
+  <p class="desc">Logement trouvé ? Voyez le revenu nécessaire pour que le loyer reste dans une part du revenu, et ce que demandent les bailleurs.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rixR">Loyer mensuel charges comprises</label><input id="rixR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rixP">Loyer en part du revenu (%)</label><input id="rixP" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Revenu mensuel nécessaire</span><span class="big" id="rixM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Revenu annuel nécessaire</span><b id="rixY" dir="ltr">—</b></div>
+    <div class="rrow"><span>Revenu annuel selon la règle des 40 loyers (États-Unis)</span><b id="rix40" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Revenu mensuel nécessaire = loyer ÷ part ; annuel = celui-ci × 12. En France, beaucoup de bailleurs et d’agences demandent des revenus nets d’au moins 3 fois le loyer, soit un loyer d’environ 33 % des revenus : saisissez 33 % pour retrouver ce seuil. Aux États-Unis, la règle courante est un revenu brut annuel de 40 loyers mensuels. Ce sont des critères de sélection, pas des lois.</span></p>
+</div>
+<!--/rix-->
+
 <article class="article"><div class="article-body">
   <h2>D’où vient la règle des 30 %</h2>
   <p>Le HUD américain considère un logement abordable si le ménage y consacre au plus 30 % de son revenu avant impôt ; au-delà, il est surchargé, et au-delà de 50 %, sévèrement surchargé. Avec 60 000 par an (5 000 par mois), 30 % représentent 1 500 pour le loyer et les charges. Le tableau donne les seuils de 30 % et 50 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Par an</th><th>Revenu brut mensuel</th><th>30 %</th><th>50 %</th></tr></thead><tbody><tr><td>24 000</td><td dir="ltr">2 000</td><td dir="ltr">600</td><td dir="ltr">1 000</td></tr><tr><td>36 000</td><td dir="ltr">3 000</td><td dir="ltr">900</td><td dir="ltr">1 500</td></tr><tr><td>48 000</td><td dir="ltr">4 000</td><td dir="ltr">1 200</td><td dir="ltr">2 000</td></tr><tr><td>60 000</td><td dir="ltr">5 000</td><td dir="ltr">1 500</td><td dir="ltr">2 500</td></tr><tr><td>75 000</td><td dir="ltr">6 250</td><td dir="ltr">1 875</td><td dir="ltr">3 125</td></tr><tr><td>90 000</td><td dir="ltr">7 500</td><td dir="ltr">2 250</td><td dir="ltr">3 750</td></tr><tr><td>120 000</td><td dir="ltr">10 000</td><td dir="ltr">3 000</td><td dir="ltr">5 000</td></tr><tr><td>150 000</td><td dir="ltr">12 500</td><td dir="ltr">3 750</td><td dir="ltr">6 250</td></tr></tbody></table></div>
@@ -147,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Revenu brut ou net ?</div><div class="faq-a">Le repère du HUD utilise le revenu avant impôt (brut).</div></div>
   <div class="faq-item"><div class="faq-q">Que signifie « surchargé » ?</div><div class="faq-a">Consacrer plus de 30 % du revenu au logement ; plus de 50 % est une surcharge sévère.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il compter les charges ?</div><div class="faq-a">Oui : elles font partie du coût du logement et réduisent le loyer possible.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel salaire pour un loyer de 1 500 € ?</div><div class="faq-a">Avec la règle des 3 fois le loyer (33 %), il faut environ 4 545 € nets par mois ; à 30 %, 5 000 €. La règle américaine des 40 loyers correspondrait à 60 000 € par an.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -189,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de loyer abordable","item":"https://calcrely.com/fr/rent-affordability-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de loyer abordable","url":"https://calcrely.com/fr/rent-affordability-calculator.html","description":"Calculateur de loyer abordable gratuit : loyer mensuel maximal selon la règle des 30 % utilisée par le HUD américain, après charges.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel loyer avec 60 000 par an ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 1 500 par mois charges comprises selon la règle des 30 %."}}, {"@type": "Question", "name": "Revenu brut ou net ?", "acceptedAnswer": {"@type": "Answer", "text": "Le repère du HUD utilise le revenu avant impôt (brut)."}}, {"@type": "Question", "name": "Que signifie « surchargé » ?", "acceptedAnswer": {"@type": "Answer", "text": "Consacrer plus de 30 % du revenu au logement ; plus de 50 % est une surcharge sévère."}}, {"@type": "Question", "name": "Faut-il compter les charges ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : elles font partie du coût du logement et réduisent le loyer possible."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel loyer avec 60 000 par an ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 1 500 par mois charges comprises selon la règle des 30 %."}}, {"@type": "Question", "name": "Revenu brut ou net ?", "acceptedAnswer": {"@type": "Answer", "text": "Le repère du HUD utilise le revenu avant impôt (brut)."}}, {"@type": "Question", "name": "Que signifie « surchargé » ?", "acceptedAnswer": {"@type": "Answer", "text": "Consacrer plus de 30 % du revenu au logement ; plus de 50 % est une surcharge sévère."}}, {"@type": "Question", "name": "Faut-il compter les charges ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : elles font partie du coût du logement et réduisent le loyer possible."}}, {"@type": "Question", "name": "Quel salaire pour un loyer de 1 500 € ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec la règle des 3 fois le loyer (33 %), il faut environ 4 545 € nets par mois ; à 30 %, 5 000 €. La règle américaine des 40 loyers correspondrait à 60 000 € par an."}}]}</script>
 </body>
 </html>

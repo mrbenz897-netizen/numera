@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Eletricidade = distância × consumo ÷ 100 × (1 + perdas ÷ 100). Custo = eletricidade × preço do kWh; anual = mensal × 12; custo por 100 = consumo × (1 + perdas) × preço. Gasolina: litros = distância × L/100 km ÷ 100 (milhas: galões = distância ÷ mpg); custo = combustível × preço.</span></p>
 </div>
 
+<!--ecx-->
+<div class="calc" id="ecx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tempo de recarga de um carro elétrico</h2></div>
+  <p class="desc">Quanto tempo leva uma recarga: informe a capacidade útil da bateria, o nível atual e o desejado, a potência do carregador e a eficiência.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ecxB">Capacidade útil da bateria (kWh)</label><input id="ecxB" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="ecxF">Carga atual (%)</label><input id="ecxF" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ecxT">Carregar até (%)</label><input id="ecxT" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="ecxP">Potência do carregador (kW)</label><input id="ecxP" type="number" step="any" min="0" value="11" inputmode="decimal"></div>
+    <div class="field"><label for="ecxE">Eficiência de carga (%)</label><input id="ecxE" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Energia adicionada à bateria (kWh)</span><b id="ecxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Energia retirada da rede (kWh)</span><b id="ecxG" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tempo de recarga (h:mm)</span><span class="big" id="ecxH" dir="ltr">—</span></div>
+    <p class="b3-msg" id="ecxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Energia na bateria = capacidade × (% desejado − % atual) ÷ 100. Energia da rede = essa ÷ eficiência (cerca de 85–95 % em corrente alternada). Tempo = energia da rede ÷ potência do carregador. O carro carrega pela menor potência entre o carregador e o carregador de bordo, e carregadores rápidos desaceleram muito acima de 80 %, então o tempo acima disso é um mínimo.</span></p>
+</div>
+<!--/ecx-->
+
 <article class="article"><div class="article-body">
   <h2>O custo de recarga em uma linha</h2>
   <p>Um VE que consome 18 kWh por 100 km e roda 1.500 km por mês precisa de 270 kWh. A 0,18 por kWh, são 48,60 por mês, 583,20 por ano, ou 3,24 por 100 km. Um carro a gasolina com 7 L/100 km a 1,60 por litro gastaria 168 por mês. A tabela mostra o custo por 1.000 km conforme o preço.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>kWh por 100 km</th><th>kWh por 1.000 km</th><th>0,10 / kWh</th><th>0,20 / kWh</th><th>0,30 / kWh</th><th>0,40 / kWh</th></tr></thead><tbody><tr><td>14</td><td dir="ltr">140</td><td dir="ltr">14,00</td><td dir="ltr">28,00</td><td dir="ltr">42,00</td><td dir="ltr">56,00</td></tr><tr><td>16</td><td dir="ltr">160</td><td dir="ltr">16,00</td><td dir="ltr">32,00</td><td dir="ltr">48,00</td><td dir="ltr">64,00</td></tr><tr><td>18</td><td dir="ltr">180</td><td dir="ltr">18,00</td><td dir="ltr">36,00</td><td dir="ltr">54,00</td><td dir="ltr">72,00</td></tr><tr><td>20</td><td dir="ltr">200</td><td dir="ltr">20,00</td><td dir="ltr">40,00</td><td dir="ltr">60,00</td><td dir="ltr">80,00</td></tr><tr><td>22</td><td dir="ltr">220</td><td dir="ltr">22,00</td><td dir="ltr">44,00</td><td dir="ltr">66,00</td><td dir="ltr">88,00</td></tr><tr><td>25</td><td dir="ltr">250</td><td dir="ltr">25,00</td><td dir="ltr">50,00</td><td dir="ltr">75,00</td><td dir="ltr">100,00</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Qual é um bom consumo?</div><div class="faq-a">Quanto menor, melhor; veja a etiqueta oficial ou seus dados.</div></div>
   <div class="faq-item"><div class="faq-q">Devo somar perdas?</div><div class="faq-a">Sim, se o consumo vem do computador de bordo e não do medidor.</div></div>
   <div class="faq-item"><div class="faq-q">Recarregar é mais barato que abastecer?</div><div class="faq-a">Depende dos preços locais; informe ambos para comparar.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto tempo leva para carregar um carro de 60 kWh num wallbox de 11 kW?</div><div class="faq-a">De 20 % a 80 % a bateria recebe 36 kWh. Com 90 % de eficiência são 40 kWh da rede, cerca de 3 horas e 38 minutos a 11 kW. Num carregador monofásico de 7,4 kW leva cerca de 5 horas e 24 minutos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de custo de recarga de VE","item":"https://calcrely.com/pt/ev-charging-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de custo de recarga de VE","url":"https://calcrely.com/pt/ev-charging-cost-calculator.html","description":"Calculadora gratuita do custo de recarga de carro elétrico: custo por mês, por ano e por 100 km a partir de kWh/100 km e do preço do kWh.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa recarregar por mês?", "acceptedAnswer": {"@type": "Answer", "text": "Distância × kWh/100 km ÷ 100 × preço: 1.500 km com 18 kWh/100 km e 0,18 por kWh = 48,60."}}, {"@type": "Question", "name": "Qual é um bom consumo?", "acceptedAnswer": {"@type": "Answer", "text": "Quanto menor, melhor; veja a etiqueta oficial ou seus dados."}}, {"@type": "Question", "name": "Devo somar perdas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, se o consumo vem do computador de bordo e não do medidor."}}, {"@type": "Question", "name": "Recarregar é mais barato que abastecer?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos preços locais; informe ambos para comparar."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa recarregar por mês?", "acceptedAnswer": {"@type": "Answer", "text": "Distância × kWh/100 km ÷ 100 × preço: 1.500 km com 18 kWh/100 km e 0,18 por kWh = 48,60."}}, {"@type": "Question", "name": "Qual é um bom consumo?", "acceptedAnswer": {"@type": "Answer", "text": "Quanto menor, melhor; veja a etiqueta oficial ou seus dados."}}, {"@type": "Question", "name": "Devo somar perdas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, se o consumo vem do computador de bordo e não do medidor."}}, {"@type": "Question", "name": "Recarregar é mais barato que abastecer?", "acceptedAnswer": {"@type": "Answer", "text": "Depende dos preços locais; informe ambos para comparar."}}, {"@type": "Question", "name": "Quanto tempo leva para carregar um carro de 60 kWh num wallbox de 11 kW?", "acceptedAnswer": {"@type": "Answer", "text": "De 20 % a 80 % a bateria recebe 36 kWh. Com 90 % de eficiência são 40 kWh da rede, cerca de 3 horas e 38 minutos a 11 kW. Num carregador monofásico de 7,4 kW leva cerca de 5 horas e 24 minutos."}}]}</script>
 </body>
 </html>

@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>单根导体电阻 R = ρ·L/S，退火铜 ρ = 1/58 Ω·mm²/m（国际退火铜标准 IACS），铝 ρ = ρ(铜)/0.61（约 61 % IACS）。单相和直流：ΔU = 2·I·R（电流去回两程）；三相平衡：ΔU = √3·I·R。电缆损耗：2·I²·R 或 3·I²·R。未考虑电抗和温升，因此发热电缆的实际压降会略高。</span></p>
 </div>
 
+<!--vsx-->
+<div class="calc" id="vsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按压降限值求最小电缆截面</h2></div>
+  <p class="desc">反过来问：多大截面才能让压降不超过限值？输入线路参数和允许压降，得到最小截面和下一个标准截面。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="vsxPh">系统</label><select id="vsxPh"><option value="1" selected>单相 / 直流</option><option value="3">三相</option></select></div>
+    <div class="field"><label for="vsxM">导体</label><select id="vsxM"><option value="cu" selected>铜</option><option value="al">铝</option></select></div>
+    <div class="field"><label for="vsxV">电压（V）</label><input id="vsxV" type="number" step="any" min="0" value="230" inputmode="decimal"></div>
+    <div class="field"><label for="vsxI">电流（A）</label><input id="vsxI" type="number" step="any" min="0" value="16" inputmode="decimal"></div>
+    <div class="field"><label for="vsxLU">长度单位</label><select id="vsxLU"><option value="m" selected>米</option><option value="ft">英尺</option></select></div>
+    <div class="field"><label for="vsxL">电缆单程长度</label><input id="vsxL" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="vsxPct">允许压降（%）</label><input id="vsxPct" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>最小截面</span><b id="vsxA" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">下一个标准截面（IEC 60228）</span><span class="big" id="vsxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>采用该截面时的压降</span><b id="vsxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="vsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>截面 = k × L × I × ρ ÷ (U × 允许 % ÷ 100)，单相或直流 k = 2，三相 k = √3；铜 ρ = 0.017241 Ω·mm²/m（铝 = 铜 ÷ 0.61），与上方计算器一致。结果向上取到下一个标准截面。压降只是其中一项校核，还须按敷设方式核对载流量，并由断路器提供保护。</span></p>
+</div>
+<!--/vsx-->
+
 <article class="article"><div class="article-body">
   <h2>电缆为什么会损失电压</h2>
   <p>每根导体都有电阻，电流流过电阻就会产生电压降（欧姆定律 U = I·R）并发热。电阻随长度增加而增大，随截面积增大而减小，因此通往花园、车库或太阳能板的长距离线路，往往需要比单看电流更粗的电缆。在单相或直流电路中，电流从一根导线去、从另一根导线回，所以压降是单根导体的两倍。示例：230 V、16 A、30 米铜缆：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>导体截面积（mm²）</th><th>电压降</th><th>电压降（占电源 %）</th><th>电缆损耗功率</th></tr></thead><tbody><tr><td>1.5 mm²</td><td dir="ltr">11.03 V</td><td dir="ltr">4.80 %</td><td dir="ltr">176.5 W</td></tr><tr><td>2.5 mm²</td><td dir="ltr">6.62 V</td><td dir="ltr">2.88 %</td><td dir="ltr">105.9 W</td></tr><tr><td>4.0 mm²</td><td dir="ltr">4.14 V</td><td dir="ltr">1.80 %</td><td dir="ltr">66.2 W</td></tr><tr><td>6.0 mm²</td><td dir="ltr">2.76 V</td><td dir="ltr">1.20 %</td><td dir="ltr">44.1 W</td></tr><tr><td>10.0 mm²</td><td dir="ltr">1.66 V</td><td dir="ltr">0.72 %</td><td dir="ltr">26.5 W</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">长度是单程还是往返？</div><div class="faq-a">请输入从电源到负载的单程长度；对于单相和直流电路，计算器会自动乘以 2。</div></div>
   <div class="faq-item"><div class="faq-q">为什么铝缆更粗？</div><div class="faq-a">铝的导电能力约为铜的 61 %，因此要达到相同电阻，截面积约需铜的 1.6 倍。</div></div>
   <div class="faq-item"><div class="faq-q">如何减小电压降？</div><div class="faq-a">加大截面积、缩短线路、提高电压（同功率下电流更小），或用铜代替铝。</div></div>
+  <div class="faq-item"><div class="faq-q">230 V、16 A、30 米需要多大截面的电缆？</div><div class="faq-a">铜线压降不超过 3% 时最小需 2.40 mm²，因此取标准截面 2.5 mm²，压降为 2.88%。还需确认按你的敷设方式 2.5 mm² 可承载 16 A。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"电压降计算器","item":"https://calcrely.com/zh/voltage-drop-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"电压降计算器","url":"https://calcrely.com/zh/voltage-drop-calculator.html","description":"免费电压降计算器，适用于单相、直流和三相电路：输入电压、电流、电缆单程长度和截面积（mm²），即可得到以伏特和百分比表示的电压降、负载端电压、线路损耗以及 3 % 压降对应的长度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "电压降怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "单相：ΔU = 2 × I × ρ × L / S。16 A 电流通过 30 米 2.5 mm² 铜缆：2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 V，约为 230 V 的 2.9 %。"}}, {"@type": "Question", "name": "长度是单程还是往返？", "acceptedAnswer": {"@type": "Answer", "text": "请输入从电源到负载的单程长度；对于单相和直流电路，计算器会自动乘以 2。"}}, {"@type": "Question", "name": "为什么铝缆更粗？", "acceptedAnswer": {"@type": "Answer", "text": "铝的导电能力约为铜的 61 %，因此要达到相同电阻，截面积约需铜的 1.6 倍。"}}, {"@type": "Question", "name": "如何减小电压降？", "acceptedAnswer": {"@type": "Answer", "text": "加大截面积、缩短线路、提高电压（同功率下电流更小），或用铜代替铝。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "电压降怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "单相：ΔU = 2 × I × ρ × L / S。16 A 电流通过 30 米 2.5 mm² 铜缆：2 × 16 × 0.017241 × 30 / 2.5 ≈ 6.62 V，约为 230 V 的 2.9 %。"}}, {"@type": "Question", "name": "长度是单程还是往返？", "acceptedAnswer": {"@type": "Answer", "text": "请输入从电源到负载的单程长度；对于单相和直流电路，计算器会自动乘以 2。"}}, {"@type": "Question", "name": "为什么铝缆更粗？", "acceptedAnswer": {"@type": "Answer", "text": "铝的导电能力约为铜的 61 %，因此要达到相同电阻，截面积约需铜的 1.6 倍。"}}, {"@type": "Question", "name": "如何减小电压降？", "acceptedAnswer": {"@type": "Answer", "text": "加大截面积、缩短线路、提高电压（同功率下电流更小），或用铜代替铝。"}}, {"@type": "Question", "name": "230 V、16 A、30 米需要多大截面的电缆？", "acceptedAnswer": {"@type": "Answer", "text": "铜线压降不超过 3% 时最小需 2.40 mm²，因此取标准截面 2.5 mm²，压降为 2.88%。还需确认按你的敷设方式 2.5 mm² 可承载 16 A。"}}]}</script>
 </body>
 </html>
