@@ -1132,6 +1132,9 @@ V += [
     ('marks-percentage-calculator.html', {'mkpO1': 37, 'mkpM1': 40, 'mkpO2': 45, 'mkpM2': 50, 'mkpO3': '', 'mkpO4': '', 'mkpO5': ''}, {'mkpP': A(91.11, 0)}),   # different maxima: 82 / 90
  # marks needed (17 Dec): 85 % of 600 with 330/400 so far -> 180 of 200 = 90 %
  ('marks-percentage-calculator.html', {'mkrT': 85, 'mkrMax': 600, 'mkrHave': 330, 'mkrHaveMax': 400}, {'mkrPct': 90}),
+    ('egypt-fuel-price-calculator.html', {'efpF': '92', 'efpK': 1000, 'efpC': 8, 'efpA': 500}, {'efpP': A(24.50, 0.005), 'efpQ': A(80, 0.005), 'efpN': A(1960, 0.005), 'efpO': A(1780, 0.005), 'efpD': A(180, 0.005), 'efpKm': A(1.96, 0.005), 'efpL': A(20.41, 0.006)}),   # default: 92, 1,000 km at 8 L/100 km (prices from 10 Dec 2026)
+    ('egypt-fuel-price-calculator.html', {'efpF': 'd', 'efpK': 250, 'efpC': 10, 'efpA': 1000}, {'efpP': A(22.50, 0.005), 'efpN': A(562.50, 0.005), 'efpO': A(512.50, 0.005), 'efpD': A(50, 0.005), 'efpL': A(44.44, 0.006)}),   # diesel 22.50 (was 20.50)
+    ('egypt-fuel-price-calculator.html', {'efpF': '95', 'efpK': 400, 'efpC': 7, 'efpA': 300}, {'efpP': A(26.50, 0.005), 'efpQ': A(28, 0.005), 'efpN': A(742, 0.005), 'efpO': A(672, 0.005), 'efpD': A(70, 0.005), 'efpL': A(11.32, 0.006)}),   # 95: 26.50 (was 24)
 ]
 
 

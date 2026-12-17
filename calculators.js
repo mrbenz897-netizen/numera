@@ -9435,3 +9435,19 @@ function mkrCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^mkr[A-Z]/.test(e.target.id || '')) mkrCalc(); }));
 document.addEventListener('numera:languagechange', mkrCalc); document.addEventListener('DOMContentLoaded', mkrCalc);
+
+/* ===== Batch 74 (17 Dec 2026): Egypt fuel prices + fuel cost calculator — official station prices of the Automatic Fuel Pricing Committee, effective 00:00 Thu 10 Dec 2026 (old = prices from 10 Mar 2026 until 9 Dec 2026). fuel = km × L/100km ÷ 100; cost = fuel × price; per km = cost ÷ km; fuel for an amount = amount ÷ price. Update EFP_PRICES at the next committee decision (review due end of Mar 2027). */
+const EFP_PRICES = {'95': [26.50, 24.00], '92': [24.50, 22.25], '80': [22.75, 20.75], 'd': [22.50, 20.50], 'c': [15.50, 13.00]};
+function efpCalc(){
+  if(!$('efpK')) return;
+  const ids = ['efpP', 'efpQ', 'efpN', 'efpO', 'efpD', 'efpKm', 'efpL'], msg = $('efpMsg');
+  const pr = EFP_PRICES[$('efpF').value] || EFP_PRICES['92'];
+  const K = b4In('efpK'), C = b4In('efpC'), A = $('efpA').value === '' ? 0 : b4In('efpA');
+  if(!(K >= 0) || !(C > 0) || C > 100 || !(A >= 0) || K > 1e7 || A > 1e10) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const Q = K * C / 100, N = Q * pr[0], O = Q * pr[1];
+  setT('efpP', b4Fix(pr[0], 2)); setT('efpQ', b4Fix(Q, 2)); setT('efpN', b4Fix(N, 2)); setT('efpO', b4Fix(O, 2));
+  setT('efpD', b4Fix(N - O, 2)); setT('efpKm', K > 0 ? b4Fix(pr[0] * C / 100, 2) : '—'); setT('efpL', b4Fix(A / pr[0], 2));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^efp[A-Z]/.test(e.target.id || '')) efpCalc(); }));
+document.addEventListener('numera:languagechange', efpCalc); document.addEventListener('DOMContentLoaded', efpCalc);
