@@ -127,6 +127,26 @@
   <p class="how"><b data-i18n="howLbl">कैसे काम करता है:</b> <span>जितने महीने आपने किराया दिया, उनके लिए कैलकुलेटर तीन राशियाँ निकालता है: (a) मिला HRA; (b) दिया गया किराया घटा बेसिक + DA का दसवाँ हिस्सा; (c) नियम 279 में लिखे आठ शहरों में बेसिक + DA का 50%, बाक़ी जगह 40%। तीनों में सबसे छोटी राशि छूट है और बाक़ी HRA टैक्सेबल वेतन है। अगर साल के बीच वेतन, किराया या शहर बदला हो, तो हर अवधि अलग से निकालकर जोड़ें।</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>पूरी HRA छूट के लिए कितना किराया चाहिए</h2></div>
+  <p class="desc">पुरानी टैक्स व्यवस्था: वह मासिक किराया जानें जिस पर आपकी पूरी संभव HRA छूट मिल जाती है, ताकि पता रहे कि ज़्यादा किराया देने से टैक्स बचता है या नहीं।</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">बेसिक + DA (₹ प्रति माह)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxH">मिलने वाला HRA (₹ प्रति माह)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxM">शहर</label><select id="hrxM"><option value="m" selected>दिल्ली, मुंबई, कोलकाता या चेन्नई (50 %)</option><option value="n">कोई और शहर (40 %)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">अधिकतम छूट के लिए किराया (₹ प्रति माह)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>अधिकतम छूट (₹ प्रति माह)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>अधिकतम छूट (₹ प्रति वर्ष)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">कैसे काम करता है:</b> <span>छूट इन तीनों में सबसे कम होती है: मिला HRA, किराया − बेसिक + DA का 10 %, और बेसिक + DA का 50 % (मेट्रो) या 40 %। इसलिए अधिकतम छूट HRA और 50 %/40 % सीमा में से कम वाली है, और यह तब मिलती है जब किराया = वह रकम + वेतन का 10 %। इससे ज़्यादा किराया अतिरिक्त टैक्स नहीं बचाता; नई व्यवस्था में HRA छूट नहीं है।</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>HRA छूट टेबल</h2>
   <p>पूरे साल हर महीने एक जैसे वेतन और किराये पर छूट वाला HRA:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>बेसिक + DA प्रति माह (₹)</th><th>HRA प्रति माह (₹)</th><th>किराया प्रति माह (₹)</th><th>सालाना छूट, 8 शहर (₹)</th><th>सालाना छूट, दूसरे शहर (₹)</th></tr></thead><tbody><tr><td>30,000</td><td dir="ltr">15,000</td><td dir="ltr">20,000</td><td dir="ltr">1,80,000</td><td dir="ltr">1,44,000</td></tr><tr><td>50,000</td><td dir="ltr">25,000</td><td dir="ltr">30,000</td><td dir="ltr">3,00,000</td><td dir="ltr">2,40,000</td></tr><tr><td>60,000</td><td dir="ltr">30,000</td><td dir="ltr">40,000</td><td dir="ltr">3,60,000</td><td dir="ltr">2,88,000</td></tr><tr><td>1,00,000</td><td dir="ltr">50,000</td><td dir="ltr">60,000</td><td dir="ltr">6,00,000</td><td dir="ltr">4,80,000</td></tr></tbody></table></div><p>उदाहरण: बेंगलुरु में बेसिक ₹60,000 प्रति माह, HRA ₹30,000, किराया ₹40,000। साल की तीन राशियाँ हैं ₹3,60,000 (HRA), ₹4,08,000 (किराया − 10%) और ₹3,60,000 (50%), इसलिए ₹3,60,000 की छूट है और कुछ भी टैक्सेबल नहीं। 1 अप्रैल 2026 से पहले बेंगलुरु 40% में गिना जाता था, तब सीमा ₹2,88,000 होती, यानी ₹72,000 कम।</p>
@@ -149,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">क्या HRA के लिए बेंगलुरु मेट्रो शहर है?</div><div class="faq-a">हाँ, टैक्स वर्ष 2026-27 से। आयकर नियम, 2026 का नियम 279 बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद को 50% सीमा देता है, मुंबई, दिल्ली, कोलकाता और चेन्नई की तरह।</div></div>
   <div class="faq-item"><div class="faq-q">क्या नई टैक्स व्यवस्था में HRA छूट मिलती है?</div><div class="faq-a">नहीं। HRA छूट सिर्फ़ पुरानी टैक्स व्यवस्था में मिलती है।</div></div>
   <div class="faq-item"><div class="faq-q">क्या HRA के लिए वेतन में DA शामिल है?</div><div class="faq-a">हाँ, अगर आपकी नौकरी की शर्तों में ऐसा लिखा है। दूसरे भत्ते और सुविधाएँ (perquisites) शामिल नहीं होते।</div></div>
+  <div class="faq-item"><div class="faq-q">पूरा HRA क्लेम करने के लिए कितना किराया देना चाहिए?</div><div class="faq-a">मेट्रो में बेसिक ₹50,000 और HRA ₹20,000 हो तो: ₹20,000 + ₹50,000 का 10 % = ₹25,000 महीना। इससे साल का पूरा ₹2.4 लाख छूट में आ जाता है।</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">कोई नतीजा गलत लगे? <a href="/contact.html">हमें बताएँ</a> — हम हर रिपोर्ट जाँचते हैं। · <a href="/how-we-verify.html">हम अपने कैलकुलेटर कैसे टेस्ट करते हैं</a></p>
@@ -191,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://calcrely.com/hi/"},{"@type":"ListItem","position":2,"name":"एचआरए कैलकुलेटर (HRA छूट, टैक्स वर्ष 2026-27)","item":"https://calcrely.com/hi/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"एचआरए कैलकुलेटर (HRA छूट, टैक्स वर्ष 2026-27)","url":"https://calcrely.com/hi/hra-calculator.html","description":"एचआरए कैलकुलेटर: पुरानी टैक्स व्यवस्था में HRA का छूट वाला और टैक्सेबल हिस्सा, 2026-27 के नियम के साथ जिसमें बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद को 50% सीमा मिली है।","inLanguage":"hi","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HRA छूट कैसे निकाली जाती है?", "acceptedAnswer": {"@type": "Answer", "text": "जितने महीने किराया दिया, उनके लिए इनमें से सबसे कम: मिला HRA; दिया गया किराया घटा बेसिक + DA का 10%; और आठ शहरों में बेसिक + DA का 50%, बाक़ी जगह 40%।"}}, {"@type": "Question", "name": "क्या HRA के लिए बेंगलुरु मेट्रो शहर है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, टैक्स वर्ष 2026-27 से। आयकर नियम, 2026 का नियम 279 बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद को 50% सीमा देता है, मुंबई, दिल्ली, कोलकाता और चेन्नई की तरह।"}}, {"@type": "Question", "name": "क्या नई टैक्स व्यवस्था में HRA छूट मिलती है?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं। HRA छूट सिर्फ़ पुरानी टैक्स व्यवस्था में मिलती है।"}}, {"@type": "Question", "name": "क्या HRA के लिए वेतन में DA शामिल है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, अगर आपकी नौकरी की शर्तों में ऐसा लिखा है। दूसरे भत्ते और सुविधाएँ (perquisites) शामिल नहीं होते।"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HRA छूट कैसे निकाली जाती है?", "acceptedAnswer": {"@type": "Answer", "text": "जितने महीने किराया दिया, उनके लिए इनमें से सबसे कम: मिला HRA; दिया गया किराया घटा बेसिक + DA का 10%; और आठ शहरों में बेसिक + DA का 50%, बाक़ी जगह 40%।"}}, {"@type": "Question", "name": "क्या HRA के लिए बेंगलुरु मेट्रो शहर है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, टैक्स वर्ष 2026-27 से। आयकर नियम, 2026 का नियम 279 बेंगलुरु, हैदराबाद, पुणे और अहमदाबाद को 50% सीमा देता है, मुंबई, दिल्ली, कोलकाता और चेन्नई की तरह।"}}, {"@type": "Question", "name": "क्या नई टैक्स व्यवस्था में HRA छूट मिलती है?", "acceptedAnswer": {"@type": "Answer", "text": "नहीं। HRA छूट सिर्फ़ पुरानी टैक्स व्यवस्था में मिलती है।"}}, {"@type": "Question", "name": "क्या HRA के लिए वेतन में DA शामिल है?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, अगर आपकी नौकरी की शर्तों में ऐसा लिखा है। दूसरे भत्ते और सुविधाएँ (perquisites) शामिल नहीं होते।"}}, {"@type": "Question", "name": "पूरा HRA क्लेम करने के लिए कितना किराया देना चाहिए?", "acceptedAnswer": {"@type": "Answer", "text": "मेट्रो में बेसिक ₹50,000 और HRA ₹20,000 हो तो: ₹20,000 + ₹50,000 का 10 % = ₹25,000 महीना। इससे साल का पूरा ₹2.4 लाख छूट में आ जाता है।"}}]}</script>
 </body>
 </html>

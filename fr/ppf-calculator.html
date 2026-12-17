@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque mois, le solde après le 5 rapporte solde × taux ÷ 12. Les douze montants sont crédités en fin d’exercice puis produisent eux-mêmes des intérêts. Versement annuel supposé avant le 5 avril, mensuel avant le 5 de chaque mois. Après 15 ans, on peut prolonger par blocs de 5 ans ; le calculateur continue alors les versements.</span></p>
 </div>
 
+<!--pfe-->
+<div class="calc" id="pfe">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>PPF après l’échéance : prolongation par tranches de 5 ans</h2></div>
+  <p class="desc">Après 15 ans, le PPF peut continuer par tranches de 5 ans, avec ou sans nouveaux versements.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfeB">Solde à l’échéance (₹)</label><input id="pfeB" type="number" step="any" min="0" value="4000000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeD0">Versement annuel pendant la prolongation (₹, 0 = sans)</label><input id="pfeD0" type="number" step="any" min="0" value="150000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeR">Taux du PPF (% par an)</label><input id="pfeR" type="number" step="any" min="0" value="7.1" inputmode="decimal"></div>
+    <div class="field"><label for="pfeY">Prolongation</label><select id="pfeY"><option value="5" selected>1 tranche (5 ans)</option><option value="10">2 tranches (10 ans)</option><option value="15">3 tranches (15 ans)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Solde en fin de prolongation (₹)</span><span class="big" id="pfeV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Intérêts de la prolongation (₹, non imposables)</span><b id="pfeI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nouveaux versements (₹)</span><b id="pfeD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfeMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Valeur = solde × (1 + r)^années + versement × [(1 + r)^années − 1] ÷ r × (1 + r), versement avant le 5 avril, taux constant (fixé chaque trimestre par l’État). Pour continuer à verser, déposez le formulaire 4 dans l’année suivant l’échéance.</span></p>
+</div>
+<!--/pfe-->
+
 <article class="article"><div class="article-body">
   <h2>Tableau PPF à 7,1 %</h2>
   <p>Versement annuel avant le 5 avril, taux constant de 7,1 % :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Versement annuel (₹)</th><th>15 ans (₹)</th><th>20 ans (₹)</th><th>25 ans (₹)</th></tr></thead><tbody><tr><td>12 000</td><td dir="ltr">325 457</td><td dir="ltr">532 663</td><td dir="ltr">824 641</td></tr><tr><td>36 000</td><td dir="ltr">976 370</td><td dir="ltr">1 597 989</td><td dir="ltr">2 473 924</td></tr><tr><td>60 000</td><td dir="ltr">1 627 284</td><td dir="ltr">2 663 315</td><td dir="ltr">4 123 206</td></tr><tr><td>100 000</td><td dir="ltr">2 712 139</td><td dir="ltr">4 438 859</td><td dir="ltr">6 872 010</td></tr><tr><td>150 000</td><td dir="ltr">4 068 209</td><td dir="ltr">6 658 288</td><td dir="ltr">10 308 015</td></tr></tbody></table></div><p>Exemple : 150 000 ₹ par an pendant 15 ans, soit 2 250 000 ₹ versés, donnent environ 4 068 209 ₹, dont environ 1 818 209 ₹ d’intérêts.</p>
@@ -142,6 +163,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Comment sont calculés les intérêts PPF ?</div><div class="faq-a">Chaque mois sur le solde le plus bas entre la fin du 5 et la fin du mois, au taux ÷ 12, crédités en fin d’exercice.</div></div>
   <div class="faq-item"><div class="faq-q">Combien donnent 1,5 lakh ₹ par an pendant 15 ans ?</div><div class="faq-a">Environ 4 068 209 ₹ à 7,1 % si chaque versement est fait avant le 5 avril.</div></div>
+  <div class="faq-item"><div class="faq-q">Faut-il prolonger son PPF après 15 ans ?</div><div class="faq-a">Si vous n’avez pas besoin de l’argent, oui : les intérêts restent exonérés. ₹40 lakh à 7,1 % deviennent environ ₹56,4 lakh en 5 ans sans versement, ou ₹65,6 lakh avec ₹1,5 lakh par an.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,6 +206,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul PPF Inde (Public Provident Fund)","item":"https://calcrely.com/fr/ppf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul PPF Inde (Public Provident Fund)","url":"https://calcrely.com/fr/ppf-calculator.html","description":"Calcul PPF Inde : valeur à l’échéance et intérêts du Public Provident Fund pour des versements mensuels ou annuels à 7,1 %, selon la règle officielle du 5 du mois.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sont calculés les intérêts PPF ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque mois sur le solde le plus bas entre la fin du 5 et la fin du mois, au taux ÷ 12, crédités en fin d’exercice."}}, {"@type": "Question", "name": "Combien donnent 1,5 lakh ₹ par an pendant 15 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 4 068 209 ₹ à 7,1 % si chaque versement est fait avant le 5 avril."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sont calculés les intérêts PPF ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque mois sur le solde le plus bas entre la fin du 5 et la fin du mois, au taux ÷ 12, crédités en fin d’exercice."}}, {"@type": "Question", "name": "Combien donnent 1,5 lakh ₹ par an pendant 15 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 4 068 209 ₹ à 7,1 % si chaque versement est fait avant le 5 avril."}}, {"@type": "Question", "name": "Faut-il prolonger son PPF après 15 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Si vous n’avez pas besoin de l’argent, oui : les intérêts restent exonérés. ₹40 lakh à 7,1 % deviennent environ ₹56,4 lakh en 5 ans sans versement, ou ₹65,6 lakh avec ₹1,5 lakh par an."}}]}</script>
 </body>
 </html>

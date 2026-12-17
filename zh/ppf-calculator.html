@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月按 5 日后的余额 × 年利率 ÷ 12 计息；十二个月的利息在财年末计入余额并继续生息。按年存入假设在 4 月 5 日前，按月存入假设在每月 5 日前。满 15 年后可按 5 年为一期延期，计算器在延期期间继续存入。</span></p>
 </div>
 
+<!--pfe-->
+<div class="calc" id="pfe">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>PPF 到期后：按 5 年一段延期</h2></div>
+  <p class="desc">满 15 年后，PPF 可按每段 5 年延期，可以继续存也可以不存。看看余额会变成多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfeB">到期余额（卢比）</label><input id="pfeB" type="number" step="any" min="0" value="4000000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeD0">延期期间每年存入（卢比，0 = 不存）</label><input id="pfeD0" type="number" step="any" min="0" value="150000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeR">PPF 年利率（%）</label><input id="pfeR" type="number" step="any" min="0" value="7.1" inputmode="decimal"></div>
+    <div class="field"><label for="pfeY">延期</label><select id="pfeY"><option value="5" selected>1 段（5 年）</option><option value="10">2 段（10 年）</option><option value="15">3 段（15 年）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">延期结束时余额（卢比）</span><span class="big" id="pfeV" dir="ltr">—</span></div>
+    <div class="rrow"><span>延期期间利息（卢比，免税）</span><b id="pfeI" dir="ltr">—</b></div>
+    <div class="rrow"><span>新存入（卢比）</span><b id="pfeD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfeMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>余额 = 原余额 ×（1 + r）^年 + 每年存入 × [（1 + r）^年 − 1] ÷ r ×（1 + r），每年 4 月 5 日前存入，利率按不变计算（政府每季度调整）。要继续存入，须在到期后一年内提交 Form 4。</span></p>
+</div>
+<!--/pfe-->
+
 <article class="article"><div class="article-body">
   <h2>PPF 到期金额表（7.1%）</h2>
   <p>每年 4 月 5 日前存入一次，利率保持 7.1%：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每年存入（₹）</th><th>15 年（₹）</th><th>20 年（₹）</th><th>25 年（₹）</th></tr></thead><tbody><tr><td>12,000</td><td dir="ltr">325,457</td><td dir="ltr">532,663</td><td dir="ltr">824,641</td></tr><tr><td>36,000</td><td dir="ltr">976,370</td><td dir="ltr">1,597,989</td><td dir="ltr">2,473,924</td></tr><tr><td>60,000</td><td dir="ltr">1,627,284</td><td dir="ltr">2,663,315</td><td dir="ltr">4,123,206</td></tr><tr><td>100,000</td><td dir="ltr">2,712,139</td><td dir="ltr">4,438,859</td><td dir="ltr">6,872,010</td></tr><tr><td>150,000</td><td dir="ltr">4,068,209</td><td dir="ltr">6,658,288</td><td dir="ltr">10,308,015</td></tr></tbody></table></div><p>示例：每年存 150,000 ₹，存 15 年，累计 2,250,000 ₹，到期约 4,068,209 ₹，利息约 1,818,209 ₹。</p>
@@ -142,6 +163,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">PPF 利息怎么算？</div><div class="faq-a">每月按 5 日结束至月末之间的最低余额，以年利率 ÷ 12 计息，财年末一次计入。</div></div>
   <div class="faq-item"><div class="faq-q">每年存 15 万 ₹，15 年后有多少？</div><div class="faq-a">按 7.1%、每次在 4 月 5 日前存入，约 4,068,209 ₹。</div></div>
+  <div class="faq-item"><div class="faq-q">PPF 满 15 年后要不要延期？</div><div class="faq-a">如果暂时不用钱，延期划算：利息继续免税。40 lakh 按 7.1%，不存入 5 年后约 56.4 lakh，每年存 1.5 lakh 约 65.6 lakh。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,6 +206,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度 PPF 计算器（公共公积金）","item":"https://calcrely.com/zh/ppf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度 PPF 计算器（公共公积金）","url":"https://calcrely.com/zh/ppf-calculator.html","description":"印度 PPF 计算器：按 7.1% 计算公共公积金（Public Provident Fund）按月或按年存入的到期金额和利息，采用官方“每月 5 日”规则。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PPF 利息怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "每月按 5 日结束至月末之间的最低余额，以年利率 ÷ 12 计息，财年末一次计入。"}}, {"@type": "Question", "name": "每年存 15 万 ₹，15 年后有多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 7.1%、每次在 4 月 5 日前存入，约 4,068,209 ₹。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PPF 利息怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "每月按 5 日结束至月末之间的最低余额，以年利率 ÷ 12 计息，财年末一次计入。"}}, {"@type": "Question", "name": "每年存 15 万 ₹，15 年后有多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 7.1%、每次在 4 月 5 日前存入，约 4,068,209 ₹。"}}, {"@type": "Question", "name": "PPF 满 15 年后要不要延期？", "acceptedAnswer": {"@type": "Answer", "text": "如果暂时不用钱，延期划算：利息继续免税。40 lakh 按 7.1%，不存入 5 年后约 56.4 lakh，每年存 1.5 lakh 约 65.6 lakh。"}}]}</script>
 </body>
 </html>

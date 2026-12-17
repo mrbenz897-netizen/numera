@@ -129,6 +129,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>عن أشهر الإيجار تحسب الحاسبة ثلاثة مبالغ: (أ) بدل السكن المستلم؛ (ب) الإيجار ناقص عُشر الأساسي مع بدل الغلاء؛ (ج) 50٪ من الأساسي مع بدل الغلاء في المدن الثماني المذكورة في القاعدة، أو 40٪ في غيرها. أصغر الثلاثة هو المعفى، والباقي من بدل السكن يُضاف إلى الراتب الخاضع للضريبة. إذا تغير الراتب أو الإيجار أو المدينة خلال السنة فاحسب كل فترة وحدها ثم اجمعها.</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>الإيجار المطلوب لإعفاء بدل السكن كاملًا</h2></div>
+  <p class="desc">في النظام الضريبي القديم: اعرف الإيجار الشهري الذي يستنفد كامل إعفاء بدل السكن (HRA)، لتعرف هل يوفر إيجار أعلى ضريبة أكثر.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">الراتب الأساسي + بدل الغلاء (روبية شهريًا)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hrxH">بدل السكن المستلم (روبية شهريًا)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hrxM">المدينة</label><select id="hrxM"><option value="m" selected>دلهي أو مومباي أو كولكاتا أو تشيناي (50 بالمئة)</option><option value="n">مدينة أخرى (40 بالمئة)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الإيجار لأقصى إعفاء (روبية شهريًا)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>أقصى إعفاء (روبية شهريًا)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>أقصى إعفاء (روبية سنويًا)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الإعفاء هو الأقل بين: البدل المستلم، والإيجار ناقص 10 بالمئة من الراتب، و50 بالمئة (المدن الكبرى) أو 40 بالمئة من الراتب. فأقصى إعفاء هو الأقل بين البدل والحد، ويتحقق عندما يكون الإيجار = هذا المبلغ + 10 بالمئة من الراتب. ولا إعفاء في النظام الجديد.</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>جدول الإعفاء</h2>
   <p>المعفى عن سنة كاملة مع ثبات الراتب والإيجار كل شهر (بالروبية):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الأساسي مع بدل الغلاء شهريًا</th><th>بدل السكن شهريًا</th><th>الإيجار شهريًا</th><th>المعفى سنويًا، المدن الثماني</th><th>المعفى سنويًا، باقي المدن</th></tr></thead><tbody><tr><td>30,000</td><td dir="ltr">15,000</td><td dir="ltr">20,000</td><td dir="ltr">180,000</td><td dir="ltr">144,000</td></tr><tr><td>50,000</td><td dir="ltr">25,000</td><td dir="ltr">30,000</td><td dir="ltr">300,000</td><td dir="ltr">240,000</td></tr><tr><td>60,000</td><td dir="ltr">30,000</td><td dir="ltr">40,000</td><td dir="ltr">360,000</td><td dir="ltr">288,000</td></tr><tr><td>100,000</td><td dir="ltr">50,000</td><td dir="ltr">60,000</td><td dir="ltr">600,000</td><td dir="ltr">480,000</td></tr></tbody></table></div><p>مثال: أساسي 60,000 روبية شهريًا، وبدل سكن 30,000، وإيجار 40,000، في بنغالور. المبالغ الثلاثة عن السنة: 360,000 (البدل) و408,000 (الإيجار ناقص 10٪) و360,000 (50٪)، فيُعفى 360,000 ولا يخضع شيء للضريبة. وقبل 1 أبريل 2026 كانت بنغالور بنسبة 40٪، فكان الحد 288,000، أي أقل بمقدار 72,000 روبية.</p>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">كيف يُحسب إعفاء بدل السكن في الهند؟</div><div class="faq-a">هو الأقل بين: البدل المستلم، والإيجار ناقص 10٪ من الأساسي مع بدل الغلاء، و50٪ من الأساسي مع بدل الغلاء في المدن الثماني أو 40٪ في غيرها، عن أشهر الإيجار.</div></div>
   <div class="faq-item"><div class="faq-q">هل تُعد بنغالور مدينة كبرى لبدل السكن؟</div><div class="faq-a">نعم من السنة الضريبية 2026-27، إذ تمنح القاعدة 279 بنغالور وحيدر أباد وبونا وأحمد آباد نسبة 50٪ مثل مومباي ودلهي وكولكاتا وتشيناي.</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكن طلب الإعفاء في النظام الضريبي الجديد؟</div><div class="faq-a">لا، الإعفاء متاح في النظام القديم فقط.</div></div>
+  <div class="faq-item"><div class="faq-q">كم إيجارًا أدفع لأحصل على إعفاء بدل السكن كاملًا؟</div><div class="faq-a">براتب أساسي 50,000 وبدل 20,000 في مدينة كبرى: 20,000 + 10 بالمئة من 50,000 = 25,000 روبية شهريًا، فيُعفى كامل 240,000 سنويًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -192,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة إعفاء بدل السكن في الهند","item":"https://calcrely.com/ar/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة إعفاء بدل السكن في الهند","url":"https://calcrely.com/ar/hra-calculator.html","description":"حاسبة إعفاء بدل السكن من ضريبة الدخل في الهند: الجزء المعفى والخاضع للضريبة في النظام القديم، مع قاعدة 2026-27 التي تمنح بنغالور وحيدر أباد وبونا وأحمد آباد نسبة 50٪.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب إعفاء بدل السكن في الهند؟", "acceptedAnswer": {"@type": "Answer", "text": "هو الأقل بين: البدل المستلم، والإيجار ناقص 10٪ من الأساسي مع بدل الغلاء، و50٪ من الأساسي مع بدل الغلاء في المدن الثماني أو 40٪ في غيرها، عن أشهر الإيجار."}}, {"@type": "Question", "name": "هل تُعد بنغالور مدينة كبرى لبدل السكن؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم من السنة الضريبية 2026-27، إذ تمنح القاعدة 279 بنغالور وحيدر أباد وبونا وأحمد آباد نسبة 50٪ مثل مومباي ودلهي وكولكاتا وتشيناي."}}, {"@type": "Question", "name": "هل يمكن طلب الإعفاء في النظام الضريبي الجديد؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الإعفاء متاح في النظام القديم فقط."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب إعفاء بدل السكن في الهند؟", "acceptedAnswer": {"@type": "Answer", "text": "هو الأقل بين: البدل المستلم، والإيجار ناقص 10٪ من الأساسي مع بدل الغلاء، و50٪ من الأساسي مع بدل الغلاء في المدن الثماني أو 40٪ في غيرها، عن أشهر الإيجار."}}, {"@type": "Question", "name": "هل تُعد بنغالور مدينة كبرى لبدل السكن؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم من السنة الضريبية 2026-27، إذ تمنح القاعدة 279 بنغالور وحيدر أباد وبونا وأحمد آباد نسبة 50٪ مثل مومباي ودلهي وكولكاتا وتشيناي."}}, {"@type": "Question", "name": "هل يمكن طلب الإعفاء في النظام الضريبي الجديد؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الإعفاء متاح في النظام القديم فقط."}}, {"@type": "Question", "name": "كم إيجارًا أدفع لأحصل على إعفاء بدل السكن كاملًا؟", "acceptedAnswer": {"@type": "Answer", "text": "براتب أساسي 50,000 وبدل 20,000 في مدينة كبرى: 20,000 + 10 بالمئة من 50,000 = 25,000 روبية شهريًا، فيُعفى كامل 240,000 سنويًا."}}]}</script>
 </body>
 </html>

@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Compostos: valor final = C × (1 + i/n)^(períodos completos) × (1 + i × tempo restante), com n capitalizações por ano. Juros simples = C × i × anos. Com pagamento de juros: C × i/12 por mês ou C × i/4 por trimestre, e o capital C de volta no vencimento. Rendimento efetivo = (1 + i/n)^n − 1.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Retorno real do depósito a prazo após imposto e inflação</h2></div>
+  <p class="desc">Na Índia, os juros de FD pagam imposto pela sua faixa. Veja quanto a sua taxa rende de verdade após o imposto e a alta dos preços.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">Taxa do FD (% ao ano)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Sua faixa de imposto com cess (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Inflação (% ao ano)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Retorno real após imposto e inflação</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Taxa após o imposto</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Juros que ficam por ₹1 lakh ao ano (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Taxa líquida = taxa × (1 − faixa); retorno real = (1 + taxa líquida) ÷ (1 + inflação) − 1. Os juros entram na renda todo ano; o TDS de 10 % é só antecipação.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>Tabela do depósito a prazo</h2>
   <p>100.000 com juros compostos anuais, a taxas comuns:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taxa</th><th>1 ano(s)</th><th>3 ano(s)</th><th>5 ano(s)</th><th>10 ano(s)</th></tr></thead><tbody><tr><td>6,0%</td><td dir="ltr">106.000,00</td><td dir="ltr">119.101,60</td><td dir="ltr">133.822,56</td><td dir="ltr">179.084,77</td></tr><tr><td>6,5%</td><td dir="ltr">106.500,00</td><td dir="ltr">120.794,96</td><td dir="ltr">137.008,67</td><td dir="ltr">187.713,75</td></tr><tr><td>7,0%</td><td dir="ltr">107.000,00</td><td dir="ltr">122.504,30</td><td dir="ltr">140.255,17</td><td dir="ltr">196.715,14</td></tr><tr><td>7,5%</td><td dir="ltr">107.500,00</td><td dir="ltr">124.229,69</td><td dir="ltr">143.562,93</td><td dir="ltr">206.103,16</td></tr><tr><td>8,0%</td><td dir="ltr">108.000,00</td><td dir="ltr">125.971,20</td><td dir="ltr">146.932,81</td><td dir="ltr">215.892,50</td></tr></tbody></table></div><p>Exemplo: 100.000 a 7% por 5 anos viram 140.255,17, ou seja, 40.255,17 de juros; com juros simples seriam só 35.000.</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Como calcular os juros de um depósito a prazo?</div><div class="faq-a">Com capitalização anual: valor final = valor × (1 + taxa)^anos. 100.000 a 7% por 5 anos = 140.255,17.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença entre taxa nominal e efetiva?</div><div class="faq-a">A efetiva inclui a capitalização: 7% com capitalização mensal equivalem a 7,23% ao ano.</div></div>
+  <div class="faq-item"><div class="faq-q">O depósito a prazo vence a inflação após o imposto?</div><div class="faq-a">Muitas vezes não. A 7 % na faixa de 30 % sobram 4,9 %; com inflação de 5 % o retorno real fica em cerca de −0,1 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora depósito a prazo","item":"https://calcrely.com/pt/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora depósito a prazo","url":"https://calcrely.com/pt/fd-calculator.html","description":"Calculadora de depósito a prazo: valor final e juros com capitalização anual, trimestral ou mensal, juros simples ou pagos todo mês, com prazo em anos, meses e dias.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular os juros de um depósito a prazo?", "acceptedAnswer": {"@type": "Answer", "text": "Com capitalização anual: valor final = valor × (1 + taxa)^anos. 100.000 a 7% por 5 anos = 140.255,17."}}, {"@type": "Question", "name": "Qual a diferença entre taxa nominal e efetiva?", "acceptedAnswer": {"@type": "Answer", "text": "A efetiva inclui a capitalização: 7% com capitalização mensal equivalem a 7,23% ao ano."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular os juros de um depósito a prazo?", "acceptedAnswer": {"@type": "Answer", "text": "Com capitalização anual: valor final = valor × (1 + taxa)^anos. 100.000 a 7% por 5 anos = 140.255,17."}}, {"@type": "Question", "name": "Qual a diferença entre taxa nominal e efetiva?", "acceptedAnswer": {"@type": "Answer", "text": "A efetiva inclui a capitalização: 7% com capitalização mensal equivalem a 7,23% ao ano."}}, {"@type": "Question", "name": "O depósito a prazo vence a inflação após o imposto?", "acceptedAnswer": {"@type": "Answer", "text": "Muitas vezes não. A 7 % na faixa de 30 % sobram 4,9 %; com inflação de 5 % o retorno real fica em cerca de −0,1 %."}}]}</script>
 </body>
 </html>

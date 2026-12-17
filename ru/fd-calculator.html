@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>С капитализацией: итог = S × (1 + r/n)^(полных периодов) × (1 + r × остаток срока), n — число капитализаций в год. Простые проценты = S × r × лет. При выплате процентов вы получаете S × r/12 в месяц или S × r/4 в квартал, а в конце — сумму вклада S. Эффективная ставка = (1 + r/n)^n − 1.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Реальная доходность депозита после налога и инфляции</h2></div>
+  <p class="desc">В Индии проценты по FD облагаются по вашей ставке. Узнайте, сколько реально приносит депозит после налога и роста цен.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">Ставка депозита (% годовых)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Ваша ставка налога с cess (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Инфляция (% в год)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Реальная доходность после налога и инфляции</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ставка после налога</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Остаётся процентов с ₹1 лакха в год (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Ставка после налога = ставка × (1 − налог); реальная доходность = (1 + ставка после налога) ÷ (1 + инфляция) − 1. Проценты ежегодно включаются в доход; TDS 10 % — лишь аванс.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>Таблица дохода по вкладу</h2>
   <p>100 000 с ежемесячной капитализацией при типичных ставках:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ставка</th><th>1 г.</th><th>3 г.</th><th>5 г.</th><th>10 г.</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">106 167,78</td><td dir="ltr">119 668,05</td><td dir="ltr">134 885,02</td><td dir="ltr">181 939,67</td></tr><tr><td>6,5 %</td><td dir="ltr">106 697,19</td><td dir="ltr">121 467,16</td><td dir="ltr">138 281,73</td><td dir="ltr">191 218,38</td></tr><tr><td>7,0 %</td><td dir="ltr">107 229,01</td><td dir="ltr">123 292,56</td><td dir="ltr">141 762,53</td><td dir="ltr">200 966,14</td></tr><tr><td>7,5 %</td><td dir="ltr">107 763,26</td><td dir="ltr">125 144,61</td><td dir="ltr">145 329,44</td><td dir="ltr">211 206,46</td></tr><tr><td>8,0 %</td><td dir="ltr">108 299,95</td><td dir="ltr">127 023,71</td><td dir="ltr">148 984,57</td><td dir="ltr">221 964,02</td></tr></tbody></table></div><p>Пример: 100 000 под 7 % на 5 лет с ежемесячной капитализацией превращаются в 141 762,53, доход 41 762,53; без капитализации — 35 000.</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Как рассчитать вклад с капитализацией?</div><div class="faq-a">Итог = сумма × (1 + ставка/12)^(12 × лет) при ежемесячной капитализации. 100 000 под 7 % на 5 лет = 141 762,53.</div></div>
   <div class="faq-item"><div class="faq-q">Что выгоднее: капитализация или выплата процентов?</div><div class="faq-a">Капитализация: при 7 % годовых и ежемесячной капитализации эффективная ставка 7,23 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Обгоняет ли депозит инфляцию после налога?</div><div class="faq-a">Часто нет. При 7 % и налоге 30 % остаётся 4,9 %; при инфляции 5 % реальная доходность около −0,1 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор вклада с капитализацией","item":"https://calcrely.com/ru/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор вклада с капитализацией","url":"https://calcrely.com/ru/fd-calculator.html","description":"Калькулятор вклада с капитализацией: итоговая сумма и доход при ежемесячной, ежеквартальной, ежегодной капитализации или выплате процентов, срок в годах, месяцах, днях.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать вклад с капитализацией?", "acceptedAnswer": {"@type": "Answer", "text": "Итог = сумма × (1 + ставка/12)^(12 × лет) при ежемесячной капитализации. 100 000 под 7 % на 5 лет = 141 762,53."}}, {"@type": "Question", "name": "Что выгоднее: капитализация или выплата процентов?", "acceptedAnswer": {"@type": "Answer", "text": "Капитализация: при 7 % годовых и ежемесячной капитализации эффективная ставка 7,23 %."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать вклад с капитализацией?", "acceptedAnswer": {"@type": "Answer", "text": "Итог = сумма × (1 + ставка/12)^(12 × лет) при ежемесячной капитализации. 100 000 под 7 % на 5 лет = 141 762,53."}}, {"@type": "Question", "name": "Что выгоднее: капитализация или выплата процентов?", "acceptedAnswer": {"@type": "Answer", "text": "Капитализация: при 7 % годовых и ежемесячной капитализации эффективная ставка 7,23 %."}}, {"@type": "Question", "name": "Обгоняет ли депозит инфляцию после налога?", "acceptedAnswer": {"@type": "Answer", "text": "Часто нет. При 7 % и налоге 30 % остаётся 4,9 %; при инфляции 5 % реальная доходность около −0,1 %."}}]}</script>
 </body>
 </html>

@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Ajouter la GST : GST = prix HT × taux ÷ 100 ; total = HT + GST. Retirer la GST : HT = prix TTC ÷ (1 + taux ÷ 100) ; GST = TTC − HT. Dans un même État, CGST et SGST valent chacune la moitié (9 % + 9 % à 18 %) ; entre États, IGST = CGST + SGST en un seul montant.</span></p>
 </div>
 
+<!--gtc-->
+<div class="calc" id="gtc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GST nette à payer après crédit d’impôt</h2></div>
+  <p class="desc">Pour une entreprise immatriculée : la GST sur vos ventes moins la GST payée sur vos achats, c’est ce que vous versez réellement.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gtcS">Ventes de la période, hors GST (₹)</label><input id="gtcS" type="number" step="any" min="0" value="500000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcU">Achats professionnels, hors GST (₹)</label><input id="gtcU" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcR">Taux de GST (%)</label><input id="gtcR" type="number" step="any" min="0" value="18" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GST nette à payer (₹ ; négatif = crédit reporté)</span><span class="big" id="gtcN" dir="ltr">—</span></div>
+    <div class="rrow"><span>GST collectée sur les ventes (₹)</span><b id="gtcO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Crédit de GST sur les achats (₹)</span><b id="gtcC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gtcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>GST nette = GST collectée − crédit d’impôt. Le crédit n’est admis que sur des achats professionnels avec une facture valide déclarée par le fournisseur (GSTR-2B). Les redevables au régime de composition n’y ont pas droit.</span></p>
+</div>
+<!--/gtc-->
+
 <article class="article"><div class="article-body">
   <h2>Exemples de calcul de la GST</h2>
   <p>Un article à 1 000 ₹ HT taxé à 18 % porte 180 ₹ de GST, soit une facture de 1 180 ₹ : 90 ₹ de CGST et 90 ₹ de SGST dans un même État, ou 180 ₹ d’IGST vers un autre État. À l’inverse, un prix TTC de 1 180 ₹ à 18 % correspond à 1 180 ÷ 1,18 = 1 000 ₹ HT. Erreur fréquente : retirer 18 % du prix TTC, soit 212,40 ₹ au lieu des 180 ₹ réellement inclus.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taux de GST</th><th>CGST</th><th>SGST / UTGST</th><th>IGST (entre États)</th><th>Biens typiques</th></tr></thead><tbody><tr><td>5%</td><td dir="ltr">2,5%</td><td dir="ltr">2,5%</td><td dir="ltr">5%</td><td dir="ltr">La plupart des médicaments, aliments emballés comme le beurre et le ghee, savon, shampooing, dentifrice, vélos</td></tr><tr><td>18%</td><td dir="ltr">9%</td><td dir="ltr">9%</td><td dir="ltr">18%</td><td dir="ltr">La plupart des biens et services, dont climatiseurs, téléviseurs, ciment, petites voitures</td></tr><tr><td>40%</td><td dir="ltr">20%</td><td dir="ltr">20%</td><td dir="ltr">40%</td><td dir="ltr">Boissons gazeuses sucrées ou aromatisées, motos de plus de 350 cm³, yachts, avions privés</td></tr><tr><td>3%</td><td dir="ltr">1,5%</td><td dir="ltr">1,5%</td><td dir="ltr">3%</td><td dir="ltr">Or, argent, platine et bijoux</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Comment retirer la GST d’un prix TTC ?</div><div class="faq-a">Prix TTC ÷ (1 + taux). À 18 % : 1 180 ₹ ÷ 1,18 = 1 000 ₹ HT, dont 180 ₹ de GST.</div></div>
   <div class="faq-item"><div class="faq-q">Quels sont les taux de GST en Inde ?</div><div class="faq-a">Depuis le 22 septembre 2025, surtout 5 % ou 18 %, 40 % pour une courte liste de biens de luxe ou nocifs et 3 % pour l’or, l’argent et les bijoux ; certains biens sont exonérés.</div></div>
   <div class="faq-item"><div class="faq-q">Quand applique-t-on l’IGST ?</div><div class="faq-a">Aux livraisons entre États et aux importations ; CGST + SGST s’appliquent dans un même État. L’IGST est égale à leur somme.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la GST nette à payer ?</div><div class="faq-a">GST collectée moins crédit d’impôt. Ventes de ₹5 lakh et achats de ₹3 lakh à 18 % : ₹90 000 − ₹54 000 = ₹36 000 à payer.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"GST Inde : calculateur CGST, SGST et IGST","item":"https://calcrely.com/fr/gst-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"GST Inde : calculateur CGST, SGST et IGST","url":"https://calcrely.com/fr/gst-calculator.html","description":"GST Inde : calculez la taxe indienne sur les biens et services, ajoutez-la ou retirez-la (5 %, 18 %, 40 %, 3 % sur l’or) et répartissez-la en CGST/SGST ou IGST.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la GST ?", "acceptedAnswer": {"@type": "Answer", "text": "Montant HT × taux. À 18 % : 1 000 ₹ × 0,18 = 180 ₹ de GST, total 1 180 ₹ ; dans un même État, 90 ₹ de CGST et 90 ₹ de SGST."}}, {"@type": "Question", "name": "Comment retirer la GST d’un prix TTC ?", "acceptedAnswer": {"@type": "Answer", "text": "Prix TTC ÷ (1 + taux). À 18 % : 1 180 ₹ ÷ 1,18 = 1 000 ₹ HT, dont 180 ₹ de GST."}}, {"@type": "Question", "name": "Quels sont les taux de GST en Inde ?", "acceptedAnswer": {"@type": "Answer", "text": "Depuis le 22 septembre 2025, surtout 5 % ou 18 %, 40 % pour une courte liste de biens de luxe ou nocifs et 3 % pour l’or, l’argent et les bijoux ; certains biens sont exonérés."}}, {"@type": "Question", "name": "Quand applique-t-on l’IGST ?", "acceptedAnswer": {"@type": "Answer", "text": "Aux livraisons entre États et aux importations ; CGST + SGST s’appliquent dans un même État. L’IGST est égale à leur somme."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la GST ?", "acceptedAnswer": {"@type": "Answer", "text": "Montant HT × taux. À 18 % : 1 000 ₹ × 0,18 = 180 ₹ de GST, total 1 180 ₹ ; dans un même État, 90 ₹ de CGST et 90 ₹ de SGST."}}, {"@type": "Question", "name": "Comment retirer la GST d’un prix TTC ?", "acceptedAnswer": {"@type": "Answer", "text": "Prix TTC ÷ (1 + taux). À 18 % : 1 180 ₹ ÷ 1,18 = 1 000 ₹ HT, dont 180 ₹ de GST."}}, {"@type": "Question", "name": "Quels sont les taux de GST en Inde ?", "acceptedAnswer": {"@type": "Answer", "text": "Depuis le 22 septembre 2025, surtout 5 % ou 18 %, 40 % pour une courte liste de biens de luxe ou nocifs et 3 % pour l’or, l’argent et les bijoux ; certains biens sont exonérés."}}, {"@type": "Question", "name": "Quand applique-t-on l’IGST ?", "acceptedAnswer": {"@type": "Answer", "text": "Aux livraisons entre États et aux importations ; CGST + SGST s’appliquent dans un même État. L’IGST est égale à leur somme."}}, {"@type": "Question", "name": "Comment calculer la GST nette à payer ?", "acceptedAnswer": {"@type": "Answer", "text": "GST collectée moins crédit d’impôt. Ventes de ₹5 lakh et achats de ₹3 lakh à 18 % : ₹90 000 − ₹54 000 = ₹36 000 à payer."}}]}</script>
 </body>
 </html>

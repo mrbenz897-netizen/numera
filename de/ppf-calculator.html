@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jeden Monat bringt der Saldo nach dem 5. Zinsen von Saldo × Zinssatz ÷ 12. Die zwölf Monatsbeträge werden am Ende des Finanzjahres gutgeschrieben und dann mitverzinst. Jährliche Einzahlung bis 5. April, monatliche bis zum 5. jedes Monats. Nach 15 Jahren ist eine Verlängerung um je 5 Jahre möglich; der Rechner zahlt dabei weiter ein.</span></p>
 </div>
 
+<!--pfe-->
+<div class="calc" id="pfe">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>PPF nach Fälligkeit: Verlängerung in 5-Jahres-Blöcken</h2></div>
+  <p class="desc">Nach 15 Jahren kann der PPF in Blöcken von 5 Jahren weiterlaufen, mit oder ohne neue Einzahlungen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfeB">Guthaben bei Fälligkeit (₹)</label><input id="pfeB" type="number" step="any" min="0" value="4000000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeD0">Jährliche Einzahlung in der Verlängerung (₹, 0 = ohne)</label><input id="pfeD0" type="number" step="any" min="0" value="150000" inputmode="decimal"></div>
+    <div class="field"><label for="pfeR">PPF-Zinssatz (% p. a.)</label><input id="pfeR" type="number" step="any" min="0" value="7.1" inputmode="decimal"></div>
+    <div class="field"><label for="pfeY">Verlängerung</label><select id="pfeY"><option value="5" selected>1 Block (5 Jahre)</option><option value="10">2 Blöcke (10 Jahre)</option><option value="15">3 Blöcke (15 Jahre)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Guthaben am Ende (₹)</span><span class="big" id="pfeV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Zinsen in der Verlängerung (₹, steuerfrei)</span><b id="pfeI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Neue Einzahlungen (₹)</span><b id="pfeD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfeMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Wert = Guthaben × (1 + r)^Jahre + Einzahlung × [(1 + r)^Jahre − 1] ÷ r × (1 + r), Einzahlung bis 5. April, Zinssatz konstant (die Regierung legt ihn vierteljährlich fest). Für weitere Einzahlungen Formular 4 innerhalb eines Jahres nach Fälligkeit einreichen.</span></p>
+</div>
+<!--/pfe-->
+
 <article class="article"><div class="article-body">
   <h2>PPF-Tabelle zu 7,1 %</h2>
   <p>Einzahlung einmal jährlich bis 5. April, Zinssatz konstant 7,1 %:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Jährliche Einzahlung (₹)</th><th>15 Jahre (₹)</th><th>20 Jahre (₹)</th><th>25 Jahre (₹)</th></tr></thead><tbody><tr><td>12.000</td><td dir="ltr">325.457</td><td dir="ltr">532.663</td><td dir="ltr">824.641</td></tr><tr><td>36.000</td><td dir="ltr">976.370</td><td dir="ltr">1.597.989</td><td dir="ltr">2.473.924</td></tr><tr><td>60.000</td><td dir="ltr">1.627.284</td><td dir="ltr">2.663.315</td><td dir="ltr">4.123.206</td></tr><tr><td>100.000</td><td dir="ltr">2.712.139</td><td dir="ltr">4.438.859</td><td dir="ltr">6.872.010</td></tr><tr><td>150.000</td><td dir="ltr">4.068.209</td><td dir="ltr">6.658.288</td><td dir="ltr">10.308.015</td></tr></tbody></table></div><p>Beispiel: 150.000 ₹ pro Jahr über 15 Jahre ergeben bei 2.250.000 ₹ Einzahlung rund 4.068.209 ₹, also etwa 1.818.209 ₹ Zinsen.</p>
@@ -142,6 +163,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Wie werden PPF-Zinsen berechnet?</div><div class="faq-a">Monatlich auf den niedrigsten Saldo zwischen dem Ende des 5. und dem Monatsende, zu Zinssatz ÷ 12; gutgeschrieben am Ende des Finanzjahres.</div></div>
   <div class="faq-item"><div class="faq-q">Was ergeben 1,5 Lakh ₹ pro Jahr über 15 Jahre?</div><div class="faq-a">Rund 4.068.209 ₹ bei 7,1 %, wenn jede Einzahlung bis 5. April erfolgt.</div></div>
+  <div class="faq-item"><div class="faq-q">Lohnt es sich, den PPF nach 15 Jahren zu verlängern?</div><div class="faq-a">Wenn Sie das Geld nicht brauchen, ja – die Zinsen bleiben steuerfrei. ₹40 Lakh werden bei 7,1 % in 5 Jahren ohne Einzahlung zu etwa ₹56,4 Lakh, mit ₹1,5 Lakh jährlich zu etwa ₹65,6 Lakh.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -184,6 +206,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"PPF Rechner Indien (Public Provident Fund)","item":"https://calcrely.com/de/ppf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"PPF Rechner Indien (Public Provident Fund)","url":"https://calcrely.com/de/ppf-calculator.html","description":"PPF-Rechner für Indien: Endwert und Zinsen des Public Provident Fund bei monatlicher oder jährlicher Einzahlung zu 7,1 %, nach der offiziellen Regel zum 5. des Monats.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie werden PPF-Zinsen berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Monatlich auf den niedrigsten Saldo zwischen dem Ende des 5. und dem Monatsende, zu Zinssatz ÷ 12; gutgeschrieben am Ende des Finanzjahres."}}, {"@type": "Question", "name": "Was ergeben 1,5 Lakh ₹ pro Jahr über 15 Jahre?", "acceptedAnswer": {"@type": "Answer", "text": "Rund 4.068.209 ₹ bei 7,1 %, wenn jede Einzahlung bis 5. April erfolgt."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie werden PPF-Zinsen berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Monatlich auf den niedrigsten Saldo zwischen dem Ende des 5. und dem Monatsende, zu Zinssatz ÷ 12; gutgeschrieben am Ende des Finanzjahres."}}, {"@type": "Question", "name": "Was ergeben 1,5 Lakh ₹ pro Jahr über 15 Jahre?", "acceptedAnswer": {"@type": "Answer", "text": "Rund 4.068.209 ₹ bei 7,1 %, wenn jede Einzahlung bis 5. April erfolgt."}}, {"@type": "Question", "name": "Lohnt es sich, den PPF nach 15 Jahren zu verlängern?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn Sie das Geld nicht brauchen, ja – die Zinsen bleiben steuerfrei. ₹40 Lakh werden bei 7,1 % in 5 Jahren ohne Einzahlung zu etwa ₹56,4 Lakh, mit ₹1,5 Lakh jährlich zu etwa ₹65,6 Lakh."}}]}</script>
 </body>
 </html>

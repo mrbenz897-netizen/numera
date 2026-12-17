@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>复利：到期本息 = 本金 × (1 + 年利率/n)^(完整期数) × (1 + 年利率 × 剩余期限)，n 为每年复利次数。单利 = 本金 × 年利率 × 年数。定期付息：每月付本金 × 年利率/12，或每季付本金 × 年利率/4，到期返还本金。实际年化 = (1 + 年利率/n)^n − 1。</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>定期存款税后、扣除通胀的真实收益</h2></div>
+  <p class="desc">印度定期存款利息按你的税率计税。看看扣税和物价上涨后，利率实际赚多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">存款利率（年%）</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">你的所得税率（含 cess，%）</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">通胀率（年%）</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">税后扣除通胀的真实收益</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>税后利率</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>每 1 lakh 每年留下的利息（卢比）</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>税后利率 = 利率 ×（1 − 税率）；真实收益 =（1 + 税后利率）÷（1 + 通胀）− 1。利息每年计入收入；10% 的 TDS 只是预缴。</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>定期存款利息表</h2>
   <p>100,000 按年复利，常见利率下的到期本息：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年利率</th><th>1 年</th><th>3 年</th><th>5 年</th><th>10 年</th></tr></thead><tbody><tr><td>6.0%</td><td dir="ltr">106,000.00</td><td dir="ltr">119,101.60</td><td dir="ltr">133,822.56</td><td dir="ltr">179,084.77</td></tr><tr><td>6.5%</td><td dir="ltr">106,500.00</td><td dir="ltr">120,794.96</td><td dir="ltr">137,008.67</td><td dir="ltr">187,713.75</td></tr><tr><td>7.0%</td><td dir="ltr">107,000.00</td><td dir="ltr">122,504.30</td><td dir="ltr">140,255.17</td><td dir="ltr">196,715.14</td></tr><tr><td>7.5%</td><td dir="ltr">107,500.00</td><td dir="ltr">124,229.69</td><td dir="ltr">143,562.93</td><td dir="ltr">206,103.16</td></tr><tr><td>8.0%</td><td dir="ltr">108,000.00</td><td dir="ltr">125,971.20</td><td dir="ltr">146,932.81</td><td dir="ltr">215,892.50</td></tr></tbody></table></div><p>示例：100,000 按 7% 存 5 年、按年复利，到期 140,255.17，利息 40,255.17；单利只有 35,000。</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">定期存款利息怎么算？</div><div class="faq-a">单利：利息 = 本金 × 年利率 × 年数。按年复利：到期本息 = 本金 × (1 + 年利率)^年数，100,000 按 7% 存 5 年 = 140,255.17。</div></div>
   <div class="faq-item"><div class="faq-q">名义利率和实际年化有什么区别？</div><div class="faq-a">实际年化包含复利效果：7% 按月复利相当于 7.23%。</div></div>
+  <div class="faq-item"><div class="faq-q">税后定期存款能跑赢通胀吗？</div><div class="faq-a">常常不能。30% 税率下 7% 的利率只剩 4.9%；通胀 5% 时真实收益约 −0.1%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"定期存款计算器","item":"https://calcrely.com/zh/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"定期存款计算器","url":"https://calcrely.com/zh/fd-calculator.html","description":"定期存款计算器：按年、半年、季度或月复利，单利到期一次付息，或按月、按季付息，计算到期本息和利息；期限可按年、月、天输入。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "定期存款利息怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "单利：利息 = 本金 × 年利率 × 年数。按年复利：到期本息 = 本金 × (1 + 年利率)^年数，100,000 按 7% 存 5 年 = 140,255.17。"}}, {"@type": "Question", "name": "名义利率和实际年化有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "实际年化包含复利效果：7% 按月复利相当于 7.23%。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "定期存款利息怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "单利：利息 = 本金 × 年利率 × 年数。按年复利：到期本息 = 本金 × (1 + 年利率)^年数，100,000 按 7% 存 5 年 = 140,255.17。"}}, {"@type": "Question", "name": "名义利率和实际年化有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "实际年化包含复利效果：7% 按月复利相当于 7.23%。"}}, {"@type": "Question", "name": "税后定期存款能跑赢通胀吗？", "acceptedAnswer": {"@type": "Answer", "text": "常常不能。30% 税率下 7% 的利率只剩 4.9%；通胀 5% 时真实收益约 −0.1%。"}}]}</script>
 </body>
 </html>

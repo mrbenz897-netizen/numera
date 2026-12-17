@@ -128,6 +128,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>期末总额 = 每月金额 × [(1 + i)ⁿ − 1] ÷ i × (1 + i)，其中 i = 年化收益率 ÷ 12，n = 月数。设置递增后，每满 12 期定投金额按比例提高一次，每笔按剩余月数复利。一次性投入 = 金额 × (1 + 收益率)^年数。今天购买力 = 期末总额 ÷ (1 + 通胀率)^年数。</span></p>
 </div>
 
+<!--sgl-->
+<div class="calc" id="sgl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>达成目标需要多少定投</h2></div>
+  <p class="desc">输入目标金额和年限，按预期回报算出每月需要定投（SIP）多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sglG0">目标金额（卢比）</label><input id="sglG0" type="number" step="any" min="0" value="10000000" inputmode="decimal"></div>
+    <div class="field"><label for="sglY">距目标年数</label><input id="sglY" type="number" step="1" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="sglR">预期年回报（%）</label><input id="sglR" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每月需定投（卢比）</span><span class="big" id="sglP" dir="ltr">—</span></div>
+    <div class="rrow"><span>投入合计（卢比）</span><b id="sglI" dir="ltr">—</b></div>
+    <div class="rrow"><span>预计收益（卢比）</span><b id="sglG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sglMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>与上方定投计算器相同的公式（按月复利、每月月初投入），反解每期金额并向上取整到卢比。回报不保证，请每年复核目标。</span></p>
+</div>
+<!--/sgl-->
+
 <article class="article"><div class="article-body">
   <h2>一张表看懂定投收益</h2>
   <p>每月定投 5,000、假设年化 12%、投 10 年：共 120 期，累计投入 600,000。月收益率 1%，期末总额 = 5,000 × [(1.01)^120 − 1] ÷ 0.01 × 1.01 = 1,161,695，其中收益 561,695。若每年递增 10%（第 2 年每月 5,500，第 3 年 6,050……），累计投入 956,245，期末 1,687,163，与 AMFI 官方计算器结果一致。表中列出其他期限，适用于任何货币。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年数</th><th>投入（每月 5,000 固定）</th><th>12% 时期末总额</th><th>投入（每年递增 10%）</th><th>12% 时期末总额</th></tr></thead><tbody><tr><td>5</td><td dir="ltr">300,000</td><td dir="ltr">412,432</td><td dir="ltr">366,306</td><td dir="ltr">492,285</td></tr><tr><td>10</td><td dir="ltr">600,000</td><td dir="ltr">1,161,695</td><td dir="ltr">956,245</td><td dir="ltr">1,687,163</td></tr><tr><td>15</td><td dir="ltr">900,000</td><td dir="ltr">2,522,880</td><td dir="ltr">1,906,349</td><td dir="ltr">4,341,925</td></tr><tr><td>20</td><td dir="ltr">1,200,000</td><td dir="ltr">4,995,740</td><td dir="ltr">3,436,500</td><td dir="ltr">9,944,358</td></tr><tr><td>25</td><td dir="ltr">1,500,000</td><td dir="ltr">9,488,175</td><td dir="ltr">5,900,824</td><td dir="ltr">21,377,731</td></tr></tbody></table></div>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">什么是每年递增定投？</div><div class="faq-a">每月定投金额每年按固定比例提高。递增 10% 时，第二年每月 5,000 变为 5,500；按 12% 投 10 年，期末约 1,687,163，而不递增为 1,161,695。</div></div>
   <div class="faq-item"><div class="faq-q">计算结果有保证吗？</div><div class="faq-a">没有。计算器只按你输入的收益率复利计算。基金和 ETF 没有固定收益，过往业绩不代表未来表现。</div></div>
   <div class="faq-item"><div class="faq-q">定投还是一次性投入？</div><div class="faq-a">一次性投入从第一天起全部参与增值；定投分批买入，价格低时买到更多份额。计算器可以同时计算两者。</div></div>
+  <div class="faq-item"><div class="faq-q">攒 1 crore 卢比每月要定投多少？</div><div class="faq-a">按年化 12%：15 年约每月 19,819 卢比，10 年约每月 43,041 卢比（1 crore = 1,000 万）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -192,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"基金定投计算器（定投收益计算器）","item":"https://calcrely.com/zh/sip-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"基金定投计算器（定投收益计算器）","url":"https://calcrely.com/zh/sip-calculator.html","description":"基金定投计算器：按复利计算每月定投的期末总额、累计投入和收益，支持每年递增、初始一次性投入和通胀折算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "定投收益怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用期初年金公式：每月金额 × [(1 + i)ⁿ − 1] ÷ i × (1 + i)，i = 年化收益率 ÷ 12，n 为月数。每月 5,000、年化 12%、10 年，投入 600,000，期末约 1,161,695。"}}, {"@type": "Question", "name": "什么是每年递增定投？", "acceptedAnswer": {"@type": "Answer", "text": "每月定投金额每年按固定比例提高。递增 10% 时，第二年每月 5,000 变为 5,500；按 12% 投 10 年，期末约 1,687,163，而不递增为 1,161,695。"}}, {"@type": "Question", "name": "计算结果有保证吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。计算器只按你输入的收益率复利计算。基金和 ETF 没有固定收益，过往业绩不代表未来表现。"}}, {"@type": "Question", "name": "定投还是一次性投入？", "acceptedAnswer": {"@type": "Answer", "text": "一次性投入从第一天起全部参与增值；定投分批买入，价格低时买到更多份额。计算器可以同时计算两者。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "定投收益怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用期初年金公式：每月金额 × [(1 + i)ⁿ − 1] ÷ i × (1 + i)，i = 年化收益率 ÷ 12，n 为月数。每月 5,000、年化 12%、10 年，投入 600,000，期末约 1,161,695。"}}, {"@type": "Question", "name": "什么是每年递增定投？", "acceptedAnswer": {"@type": "Answer", "text": "每月定投金额每年按固定比例提高。递增 10% 时，第二年每月 5,000 变为 5,500；按 12% 投 10 年，期末约 1,687,163，而不递增为 1,161,695。"}}, {"@type": "Question", "name": "计算结果有保证吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有。计算器只按你输入的收益率复利计算。基金和 ETF 没有固定收益，过往业绩不代表未来表现。"}}, {"@type": "Question", "name": "定投还是一次性投入？", "acceptedAnswer": {"@type": "Answer", "text": "一次性投入从第一天起全部参与增值；定投分批买入，价格低时买到更多份额。计算器可以同时计算两者。"}}, {"@type": "Question", "name": "攒 1 crore 卢比每月要定投多少？", "acceptedAnswer": {"@type": "Answer", "text": "按年化 12%：15 年约每月 19,819 卢比，10 年约每月 43,041 卢比（1 crore = 1,000 万）。"}}]}</script>
 </body>
 </html>

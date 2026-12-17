@@ -192,6 +192,31 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Pendiente = desnivel ÷ distancia horizontal × 100 %. Cota a la distancia x = cota 1 + pendiente × x. Ejemplo: 100,000 → 101,500 en 60 m = 2,50 % = 1 : 40; a 20 m la cota es 100,500.</span></p>
 </div>
 
+<!--shl-->
+<div class="calc" id="shl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Superficie de un terreno con 4 coordenadas</h2></div>
+  <p class="desc">Introduce el este y el norte de las cuatro esquinas en orden: superficie (fórmula del cordón de zapato) y perímetro.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shlE1">Esquina 1: este (m)</label><input id="shlE1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN1">Esquina 1: norte (m)</label><input id="shlN1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE2">Esquina 2: este (m)</label><input id="shlE2" type="number" step="any" value="50"></div>
+    <div class="field"><label for="shlN2">Esquina 2: norte (m)</label><input id="shlN2" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE3">Esquina 3: este (m)</label><input id="shlE3" type="number" step="any" value="55"></div>
+    <div class="field"><label for="shlN3">Esquina 3: norte (m)</label><input id="shlN3" type="number" step="any" value="40"></div>
+    <div class="field"><label for="shlE4">Esquina 4: este (m)</label><input id="shlE4" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN4">Esquina 4: norte (m)</label><input id="shlN4" type="number" step="any" value="30"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Superficie (m²)</span><span class="big" id="shlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Superficie (hectáreas)</span><b id="shlH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Perímetro (m)</span><b id="shlP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Superficie = ½ × |Σ (Eᵢ × Nᵢ₊₁ − Eᵢ₊₁ × Nᵢ)|, fórmula de Gauss; las esquinas deben ir en orden, en sentido horario o antihorario. Perímetro = suma de los lados. 1 hectárea = 10.000 m².</span></p>
+</div>
+<!--/shl-->
+
   <div hidden></div>
 <article class="article"><div class="article-body">
   <h2>Azimut y rumbo</h2>
@@ -231,6 +256,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo convierto grados decimales a grados, minutos y segundos?</div><div class="faq-a">La parte entera son los grados; la parte decimal × 60 da los minutos; la parte decimal de los minutos × 60 da los segundos. 36,8699° = 36° 52′ 11,64″.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo paso una pendiente en % a grados?</div><div class="faq-a">Ángulo = arctan(porcentaje ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71° y 100 % = 45°.</div></div>
   <div class="faq-item"><div class="faq-q">¿Puedo introducir latitud y longitud?</div><div class="faq-a">No. Estas fórmulas son para coordenadas planas en metros (UTM, sistemas nacionales o locales de obra).</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo calculo la superficie de un terreno con coordenadas?</div><div class="faq-a">Con la fórmula del cordón de zapato. Las esquinas (0, 0), (50, 0), (55, 40) y (0, 30) dan ½ × |2.000 + 1.650| = 1.825 m², o 0,1825 hectáreas.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -273,6 +299,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora topográfica para ingenieros","item":"https://calcrely.com/es/surveying-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora topográfica para ingenieros","url":"https://calcrely.com/es/surveying-calculator.html","description":"Calculadora topográfica gratis: distancia y azimut entre dos coordenadas, punto nuevo por azimut y distancia, conversión grados-minutos-segundos.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el azimut entre dos coordenadas?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula ΔE y ΔN; azimut = atan2(ΔE, ΔN) en grados, sumando 360° si sale negativo. La distancia es √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre azimut y rumbo?", "acceptedAnswer": {"@type": "Answer", "text": "El azimut va de 0° a 360° en sentido horario desde el norte; el rumbo es un ángulo de hasta 90° desde el norte o el sur, como N 45° E o S 30° W."}}, {"@type": "Question", "name": "¿Cómo convierto grados decimales a grados, minutos y segundos?", "acceptedAnswer": {"@type": "Answer", "text": "La parte entera son los grados; la parte decimal × 60 da los minutos; la parte decimal de los minutos × 60 da los segundos. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "¿Cómo paso una pendiente en % a grados?", "acceptedAnswer": {"@type": "Answer", "text": "Ángulo = arctan(porcentaje ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71° y 100 % = 45°."}}, {"@type": "Question", "name": "¿Puedo introducir latitud y longitud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Estas fórmulas son para coordenadas planas en metros (UTM, sistemas nacionales o locales de obra)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el azimut entre dos coordenadas?", "acceptedAnswer": {"@type": "Answer", "text": "Calcula ΔE y ΔN; azimut = atan2(ΔE, ΔN) en grados, sumando 360° si sale negativo. La distancia es √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre azimut y rumbo?", "acceptedAnswer": {"@type": "Answer", "text": "El azimut va de 0° a 360° en sentido horario desde el norte; el rumbo es un ángulo de hasta 90° desde el norte o el sur, como N 45° E o S 30° W."}}, {"@type": "Question", "name": "¿Cómo convierto grados decimales a grados, minutos y segundos?", "acceptedAnswer": {"@type": "Answer", "text": "La parte entera son los grados; la parte decimal × 60 da los minutos; la parte decimal de los minutos × 60 da los segundos. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "¿Cómo paso una pendiente en % a grados?", "acceptedAnswer": {"@type": "Answer", "text": "Ángulo = arctan(porcentaje ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71° y 100 % = 45°."}}, {"@type": "Question", "name": "¿Puedo introducir latitud y longitud?", "acceptedAnswer": {"@type": "Answer", "text": "No. Estas fórmulas son para coordenadas planas en metros (UTM, sistemas nacionales o locales de obra)."}}, {"@type": "Question", "name": "¿Cómo calculo la superficie de un terreno con coordenadas?", "acceptedAnswer": {"@type": "Answer", "text": "Con la fórmula del cordón de zapato. Las esquinas (0, 0), (50, 0), (55, 40) y (0, 30) dan ½ × |2.000 + 1.650| = 1.825 m², o 0,1825 hectáreas."}}]}</script>
 </body>
 </html>

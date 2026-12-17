@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Cumulative: maturity = P × (1 + r/n)^(full periods) × (1 + r × remaining time), where n is 4 for quarterly compounding. Simple interest = P × r × years. With a payout, interest of P × r/4 (quarterly) or P × r/12 (monthly) is paid out and you get the deposit P back at maturity. Effective yield = (1 + r/n)^n − 1. Banks round interest to the nearest rupee and may pay a slightly discounted monthly payout.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Real FD Return After Tax and Inflation</h2></div>
+  <p class="desc">FD interest is taxed at your slab rate. See what your rate really earns after tax and after rising prices.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">FD interest rate (% a year)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Your income tax slab incl. cess (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Inflation (% a year)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Real return after tax and inflation</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Post-tax interest rate</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Interest kept per ₹1 lakh a year (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Post-tax rate = rate × (1 − slab); real return = (1 + post-tax) ÷ (1 + inflation) − 1. FD interest is added to your income every year, whether paid out or not; TDS of 10 % is only an advance, the rest is due at your slab. Tax-saving 5-year FDs give a deduction under section 80C in the old regime.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>FD maturity table</h2>
   <p>₹1,00,000 compounded quarterly, at common FD rates:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Rate</th><th>1 yr (₹)</th><th>3 yr (₹)</th><th>5 yr (₹)</th><th>10 yr (₹)</th></tr></thead><tbody><tr><td>6.0%</td><td dir="ltr">1,06,136</td><td dir="ltr">1,19,562</td><td dir="ltr">1,34,686</td><td dir="ltr">1,81,402</td></tr><tr><td>6.5%</td><td dir="ltr">1,06,660</td><td dir="ltr">1,21,341</td><td dir="ltr">1,38,042</td><td dir="ltr">1,90,556</td></tr><tr><td>7.0%</td><td dir="ltr">1,07,186</td><td dir="ltr">1,23,144</td><td dir="ltr">1,41,478</td><td dir="ltr">2,00,160</td></tr><tr><td>7.5%</td><td dir="ltr">1,07,714</td><td dir="ltr">1,24,972</td><td dir="ltr">1,44,995</td><td dir="ltr">2,10,235</td></tr><tr><td>8.0%</td><td dir="ltr">1,08,243</td><td dir="ltr">1,26,824</td><td dir="ltr">1,48,595</td><td dir="ltr">2,20,804</td></tr></tbody></table></div><p>Example: ₹1 lakh at 7% for 5 years grows to ₹1,41,478, so the interest is ₹41,478. The same deposit at 7% simple interest would earn ₹35,000.</p>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">How much monthly interest will I get on an FD of ₹1 lakh?</div><div class="faq-a">At 7% a year, about ₹583 a month (₹1,00,000 × 7% ÷ 12); banks pay a slightly discounted amount on monthly-payout FDs.</div></div>
   <div class="faq-item"><div class="faq-q">What is the effective yield of an FD?</div><div class="faq-a">With quarterly compounding, a 7% FD yields 7.19% a year; 7.5% yields 7.71%.</div></div>
   <div class="faq-item"><div class="faq-q">Can I break an FD early?</div><div class="faq-a">Yes for individual deposits up to ₹1 crore, but interest is recalculated at the rate for the shorter period, minus the bank’s penalty.</div></div>
+  <div class="faq-item"><div class="faq-q">Does an FD beat inflation after tax?</div><div class="faq-a">Often not. At 7 % in the 30 % slab you keep 4.9 %; with 5 % inflation the real return is about −0.1 %. In the 0 % slab, or with inflation near 3 %, it is clearly positive.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -190,6 +211,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"FD Calculator (Fixed Deposit)","item":"https://calcrely.com/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"FD Calculator (Fixed Deposit)","url":"https://calcrely.com/fd-calculator.html","description":"FD calculator: fixed deposit maturity value and interest with quarterly compounding, as Indian banks use, or monthly or quarterly payout, any term in years, months, days.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is FD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a cumulative FD, banks add interest to the deposit every quarter: maturity = P × (1 + r/4)^(4 × years). ₹1 lakh at 7% for 5 years gives ₹1,41,478."}}, {"@type": "Question", "name": "How much monthly interest will I get on an FD of ₹1 lakh?", "acceptedAnswer": {"@type": "Answer", "text": "At 7% a year, about ₹583 a month (₹1,00,000 × 7% ÷ 12); banks pay a slightly discounted amount on monthly-payout FDs."}}, {"@type": "Question", "name": "What is the effective yield of an FD?", "acceptedAnswer": {"@type": "Answer", "text": "With quarterly compounding, a 7% FD yields 7.19% a year; 7.5% yields 7.71%."}}, {"@type": "Question", "name": "Can I break an FD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for individual deposits up to ₹1 crore, but interest is recalculated at the rate for the shorter period, minus the bank’s penalty."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is FD interest calculated?", "acceptedAnswer": {"@type": "Answer", "text": "For a cumulative FD, banks add interest to the deposit every quarter: maturity = P × (1 + r/4)^(4 × years). ₹1 lakh at 7% for 5 years gives ₹1,41,478."}}, {"@type": "Question", "name": "How much monthly interest will I get on an FD of ₹1 lakh?", "acceptedAnswer": {"@type": "Answer", "text": "At 7% a year, about ₹583 a month (₹1,00,000 × 7% ÷ 12); banks pay a slightly discounted amount on monthly-payout FDs."}}, {"@type": "Question", "name": "What is the effective yield of an FD?", "acceptedAnswer": {"@type": "Answer", "text": "With quarterly compounding, a 7% FD yields 7.19% a year; 7.5% yields 7.71%."}}, {"@type": "Question", "name": "Can I break an FD early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for individual deposits up to ₹1 crore, but interest is recalculated at the rate for the shorter period, minus the bank’s penalty."}}, {"@type": "Question", "name": "Does an FD beat inflation after tax?", "acceptedAnswer": {"@type": "Answer", "text": "Often not. At 7 % in the 30 % slab you keep 4.9 %; with 5 % inflation the real return is about −0.1 %. In the 0 % slab, or with inflation near 3 %, it is clearly positive."}}]}</script>
 </body>
 </html>

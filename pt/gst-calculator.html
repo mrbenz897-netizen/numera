@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Somar GST: GST = preço sem GST × alíquota ÷ 100; total = preço + GST. Retirar GST: preço sem GST = preço com GST ÷ (1 + alíquota ÷ 100); GST = preço com GST − preço sem GST. Dentro de um estado, CGST e SGST são metade cada (9 % + 9 % a 18 %); entre estados, IGST = CGST + SGST num só valor.</span></p>
 </div>
 
+<!--gtc-->
+<div class="calc" id="gtc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GST líquido a pagar após o crédito</h2></div>
+  <p class="desc">Para empresa registrada: o GST das vendas menos o GST pago nas compras é o que você recolhe de fato.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gtcS">Vendas do período sem GST (₹)</label><input id="gtcS" type="number" step="any" min="0" value="500000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcU">Compras da empresa sem GST (₹)</label><input id="gtcU" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcR">Alíquota de GST (%)</label><input id="gtcR" type="number" step="any" min="0" value="18" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GST líquido a pagar (₹; negativo = crédito a compensar)</span><span class="big" id="gtcN" dir="ltr">—</span></div>
+    <div class="rrow"><span>GST sobre as vendas (₹)</span><b id="gtcO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Crédito de GST nas compras (₹)</span><b id="gtcC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gtcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>GST líquido = GST das vendas − crédito. Só há crédito em compras da empresa com nota fiscal válida declarada pelo fornecedor (GSTR-2B). Contribuintes do regime de composição não têm direito.</span></p>
+</div>
+<!--/gtc-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplos de cálculo do GST</h2>
   <p>Um item de 1.000 ₹ sem imposto a 18 % tem 180 ₹ de GST: nota de 1.180 ₹, com 90 ₹ de CGST e 90 ₹ de SGST dentro do estado, ou 180 ₹ de IGST para outro estado. Ao contrário, um preço de 1.180 ₹ com GST a 18 % equivale a 1.180 ÷ 1,18 = 1.000 ₹ sem imposto. Erro comum: tirar 18 % do preço final, que daria 212,40 ₹ em vez dos 180 ₹ incluídos.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Alíquota de GST</th><th>CGST</th><th>SGST / UTGST</th><th>IGST (entre estados)</th><th>Bens típicos</th></tr></thead><tbody><tr><td>5%</td><td dir="ltr">2,5%</td><td dir="ltr">2,5%</td><td dir="ltr">5%</td><td dir="ltr">A maioria dos medicamentos, alimentos embalados como manteiga e ghee, sabonete, xampu, creme dental, bicicletas</td></tr><tr><td>18%</td><td dir="ltr">9%</td><td dir="ltr">9%</td><td dir="ltr">18%</td><td dir="ltr">A maioria dos bens e serviços, como ar-condicionado, TVs, cimento e carros pequenos</td></tr><tr><td>40%</td><td dir="ltr">20%</td><td dir="ltr">20%</td><td dir="ltr">40%</td><td dir="ltr">Refrigerantes açucarados ou aromatizados, motos acima de 350 cc, iates, aviões particulares</td></tr><tr><td>3%</td><td dir="ltr">1,5%</td><td dir="ltr">1,5%</td><td dir="ltr">3%</td><td dir="ltr">Ouro, prata, platina e joias</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Como retirar o GST de um preço?</div><div class="faq-a">Preço com GST ÷ (1 + alíquota). A 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ sem GST, com 180 ₹ de GST incluído.</div></div>
   <div class="faq-item"><div class="faq-q">Quais são as alíquotas de GST na Índia?</div><div class="faq-a">Desde 22 de setembro de 2025, principalmente 5 % ou 18 %, 40 % para uma lista curta de bens de luxo ou nocivos e 3 % para ouro, prata e joias; alguns bens são isentos.</div></div>
   <div class="faq-item"><div class="faq-q">Quando se aplica o IGST?</div><div class="faq-a">Em fornecimentos entre estados e importações; dentro de um estado aplicam-se CGST + SGST. O IGST é igual à soma dos dois.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular o GST líquido a pagar?</div><div class="faq-a">GST das vendas menos o crédito. Vendas de ₹5 lakh e compras de ₹3 lakh a 18 %: ₹90.000 − ₹54.000 = ₹36.000 a pagar.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"GST Índia: calculadora de CGST, SGST e IGST","item":"https://calcrely.com/pt/gst-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"GST Índia: calculadora de CGST, SGST e IGST","url":"https://calcrely.com/pt/gst-calculator.html","description":"GST Índia: calcule o imposto indiano sobre bens e serviços, some ou retire (5 %, 18 %, 40 %, 3 % no ouro) e divida em CGST/SGST ou IGST.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o GST?", "acceptedAnswer": {"@type": "Answer", "text": "Valor sem imposto × alíquota. A 18 %: 1.000 ₹ × 0,18 = 180 ₹ de GST, total 1.180 ₹; dentro de um estado, 90 ₹ de CGST e 90 ₹ de SGST."}}, {"@type": "Question", "name": "Como retirar o GST de um preço?", "acceptedAnswer": {"@type": "Answer", "text": "Preço com GST ÷ (1 + alíquota). A 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ sem GST, com 180 ₹ de GST incluído."}}, {"@type": "Question", "name": "Quais são as alíquotas de GST na Índia?", "acceptedAnswer": {"@type": "Answer", "text": "Desde 22 de setembro de 2025, principalmente 5 % ou 18 %, 40 % para uma lista curta de bens de luxo ou nocivos e 3 % para ouro, prata e joias; alguns bens são isentos."}}, {"@type": "Question", "name": "Quando se aplica o IGST?", "acceptedAnswer": {"@type": "Answer", "text": "Em fornecimentos entre estados e importações; dentro de um estado aplicam-se CGST + SGST. O IGST é igual à soma dos dois."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o GST?", "acceptedAnswer": {"@type": "Answer", "text": "Valor sem imposto × alíquota. A 18 %: 1.000 ₹ × 0,18 = 180 ₹ de GST, total 1.180 ₹; dentro de um estado, 90 ₹ de CGST e 90 ₹ de SGST."}}, {"@type": "Question", "name": "Como retirar o GST de um preço?", "acceptedAnswer": {"@type": "Answer", "text": "Preço com GST ÷ (1 + alíquota). A 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ sem GST, com 180 ₹ de GST incluído."}}, {"@type": "Question", "name": "Quais são as alíquotas de GST na Índia?", "acceptedAnswer": {"@type": "Answer", "text": "Desde 22 de setembro de 2025, principalmente 5 % ou 18 %, 40 % para uma lista curta de bens de luxo ou nocivos e 3 % para ouro, prata e joias; alguns bens são isentos."}}, {"@type": "Question", "name": "Quando se aplica o IGST?", "acceptedAnswer": {"@type": "Answer", "text": "Em fornecimentos entre estados e importações; dentro de um estado aplicam-se CGST + SGST. O IGST é igual à soma dos dois."}}, {"@type": "Question", "name": "Como calcular o GST líquido a pagar?", "acceptedAnswer": {"@type": "Answer", "text": "GST das vendas menos o crédito. Vendas de ₹5 lakh e compras de ₹3 lakh a 18 %: ₹90.000 − ₹54.000 = ₹36.000 a pagar."}}]}</script>
 </body>
 </html>

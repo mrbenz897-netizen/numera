@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Mit Zinseszins: Endbetrag = K × (1 + p/n)^(volle Perioden) × (1 + p × Restlaufzeit), n = Gutschriften pro Jahr. Einfache Zinsen = K × p × Jahre. Bei Zinsauszahlung erhalten Sie K × p/12 monatlich bzw. K × p/4 vierteljährlich und am Ende das Kapital K zurück. Effektive Rendite = (1 + p/n)^n − 1.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Realer Festgeldertrag nach Steuer und Inflation</h2></div>
+  <p class="desc">FD-Zinsen werden in Indien mit Ihrem Grenzsteuersatz besteuert. Sehen Sie, was nach Steuer und Teuerung wirklich bleibt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">FD-Zinssatz (% p. a.)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Ihr Steuersatz inkl. Cess (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Inflation (% p. a.)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Realer Ertrag nach Steuer und Inflation</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Zinssatz nach Steuer</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Verbleibende Zinsen je ₹1 Lakh p. a. (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Zins nach Steuer = Zins × (1 − Steuersatz); realer Ertrag = (1 + Zins nach Steuer) ÷ (1 + Inflation) − 1. Die Zinsen zählen jedes Jahr zum Einkommen; 10 % TDS sind nur eine Vorauszahlung.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>Festgeld-Tabelle</h2>
   <p>100.000 mit jährlicher Zinsgutschrift bei üblichen Zinssätzen:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Zinssatz</th><th>1 J.</th><th>3 J.</th><th>5 J.</th><th>10 J.</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">106.000,00</td><td dir="ltr">119.101,60</td><td dir="ltr">133.822,56</td><td dir="ltr">179.084,77</td></tr><tr><td>6,5 %</td><td dir="ltr">106.500,00</td><td dir="ltr">120.794,96</td><td dir="ltr">137.008,67</td><td dir="ltr">187.713,75</td></tr><tr><td>7,0 %</td><td dir="ltr">107.000,00</td><td dir="ltr">122.504,30</td><td dir="ltr">140.255,17</td><td dir="ltr">196.715,14</td></tr><tr><td>7,5 %</td><td dir="ltr">107.500,00</td><td dir="ltr">124.229,69</td><td dir="ltr">143.562,93</td><td dir="ltr">206.103,16</td></tr><tr><td>8,0 %</td><td dir="ltr">108.000,00</td><td dir="ltr">125.971,20</td><td dir="ltr">146.932,81</td><td dir="ltr">215.892,50</td></tr></tbody></table></div><p>Beispiel: 100.000 zu 7 % über 5 Jahre ergeben 140.255,17, also 40.255,17 Zinsen; mit einfachen Zinsen wären es nur 35.000,00.</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Wie berechne ich Festgeldzinsen?</div><div class="faq-a">Bei jährlicher Gutschrift: Endbetrag = Betrag × (1 + Zins)^Jahre. 100.000 zu 7 % über 5 Jahre = 140.255,17.</div></div>
   <div class="faq-item"><div class="faq-q">Was bringt eine monatliche Zinsgutschrift?</div><div class="faq-a">Etwas mehr: 7 % monatlich verzinst entsprechen 7,23 % effektiv pro Jahr.</div></div>
+  <div class="faq-item"><div class="faq-q">Schlägt Festgeld nach Steuer die Inflation?</div><div class="faq-a">Oft nicht. Bei 7 % und 30 % Steuer bleiben 4,9 %; bei 5 % Inflation ist der reale Ertrag etwa −0,1 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Festgeldrechner","item":"https://calcrely.com/de/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Festgeldrechner","url":"https://calcrely.com/de/fd-calculator.html","description":"Festgeldrechner: Endbetrag und Zinsen bei jährlicher, vierteljährlicher oder monatlicher Zinsgutschrift oder Zinsauszahlung — Laufzeit in Jahren, Monaten und Tagen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich Festgeldzinsen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei jährlicher Gutschrift: Endbetrag = Betrag × (1 + Zins)^Jahre. 100.000 zu 7 % über 5 Jahre = 140.255,17."}}, {"@type": "Question", "name": "Was bringt eine monatliche Zinsgutschrift?", "acceptedAnswer": {"@type": "Answer", "text": "Etwas mehr: 7 % monatlich verzinst entsprechen 7,23 % effektiv pro Jahr."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich Festgeldzinsen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei jährlicher Gutschrift: Endbetrag = Betrag × (1 + Zins)^Jahre. 100.000 zu 7 % über 5 Jahre = 140.255,17."}}, {"@type": "Question", "name": "Was bringt eine monatliche Zinsgutschrift?", "acceptedAnswer": {"@type": "Answer", "text": "Etwas mehr: 7 % monatlich verzinst entsprechen 7,23 % effektiv pro Jahr."}}, {"@type": "Question", "name": "Schlägt Festgeld nach Steuer die Inflation?", "acceptedAnswer": {"@type": "Answer", "text": "Oft nicht. Bei 7 % und 30 % Steuer bleiben 4,9 %; bei 5 % Inflation ist der reale Ertrag etwa −0,1 %."}}]}</script>
 </body>
 </html>

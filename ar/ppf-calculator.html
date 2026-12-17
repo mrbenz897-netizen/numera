@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>كل شهر يكسب الرصيد بعد يوم 5 فائدة = الرصيد × الفائدة ÷ 12. تُجمع فوائد الأشهر الاثني عشر وتُضاف إلى الرصيد في نهاية السنة المالية لتكسب فائدة بدورها. الإيداع السنوي مفترض قبل 5 أبريل، والشهري قبل يوم 5 من كل شهر. بعد 15 سنة يمكن التمديد كل 5 سنوات، وتواصل الحاسبة الإيداع خلال التمديد.</span></p>
 </div>
 
+<!--pfe-->
+<div class="calc" id="pfe">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>صندوق PPF بعد الاستحقاق: تمديد 5 سنوات</h2></div>
+  <p class="desc">بعد 15 سنة يمكنك إبقاء حساب PPF في فترات من 5 سنوات بإيداعات جديدة أو بدونها. اعرف كم يصبح الرصيد.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pfeB">الرصيد عند الاستحقاق (روبية)</label><input id="pfeB" type="number" step="any" min="0" value="4000000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pfeD0">الإيداع السنوي أثناء التمديد (0 = بدون إيداع)</label><input id="pfeD0" type="number" step="any" min="0" value="150000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pfeR">فائدة PPF (% سنويًا)</label><input id="pfeR" type="number" step="any" min="0" value="7.1" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pfeY">التمديد</label><select id="pfeY"><option value="5" selected>فترة واحدة (5 سنوات)</option><option value="10">فترتان (10 سنوات)</option><option value="15">3 فترات (15 سنة)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الرصيد في نهاية التمديد (روبية)</span><span class="big" id="pfeV" dir="ltr">—</span></div>
+    <div class="rrow"><span>الفائدة خلال التمديد (معفاة من الضريبة)</span><b id="pfeI" dir="ltr">—</b></div>
+    <div class="rrow"><span>الإيداعات الجديدة (روبية)</span><b id="pfeD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pfeMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القيمة = الرصيد × (1 + r) أس السنوات + الإيداع × [(1 + r) أس السنوات − 1] ÷ r × (1 + r)، مع الإيداع قبل 5 أبريل كل سنة وثبات السعر (تحدده الحكومة كل ربع سنة). وللاستمرار في الإيداع قدّم النموذج 4 خلال سنة من الاستحقاق.</span></p>
+</div>
+<!--/pfe-->
+
 <article class="article"><div class="article-body">
   <h2>جدول الاستحقاق بفائدة 7.1٪</h2>
   <p>إيداع مرة في السنة قبل 5 أبريل، والفائدة ثابتة عند 7.1٪:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الإيداع السنوي (روبية)</th><th>15 سنة (روبية)</th><th>20 سنة (روبية)</th><th>25 سنة (روبية)</th></tr></thead><tbody><tr><td>12,000</td><td dir="ltr">325,457</td><td dir="ltr">532,663</td><td dir="ltr">824,641</td></tr><tr><td>36,000</td><td dir="ltr">976,370</td><td dir="ltr">1,597,989</td><td dir="ltr">2,473,924</td></tr><tr><td>60,000</td><td dir="ltr">1,627,284</td><td dir="ltr">2,663,315</td><td dir="ltr">4,123,206</td></tr><tr><td>100,000</td><td dir="ltr">2,712,139</td><td dir="ltr">4,438,859</td><td dir="ltr">6,872,010</td></tr><tr><td>150,000</td><td dir="ltr">4,068,209</td><td dir="ltr">6,658,288</td><td dir="ltr">10,308,015</td></tr></tbody></table></div><p>مثال: 150,000 روبية سنويًا لمدة 15 سنة: تودع 2,250,000 ويصل الحساب إلى نحو 4,068,209، أي فائدة نحو 1,818,209 روبية. ومع تمديد واحد لخمس سنوات مع الاستمرار في الإيداع يصل إلى نحو 6,658,288 بعد 20 سنة.</p>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">كيف تُحسب فائدة صندوق الادخار العام؟</div><div class="faq-a">كل شهر على أقل رصيد بين نهاية يوم 5 ونهاية الشهر، بنسبة الفائدة ÷ 12، وتُضاف مرة واحدة في نهاية السنة المالية.</div></div>
   <div class="faq-item"><div class="faq-q">كم يصبح إيداع 150,000 روبية سنويًا لمدة 15 سنة؟</div><div class="faq-a">نحو 4,068,209 روبية بفائدة 7.1٪ إذا تم كل إيداع قبل 5 أبريل: 2,250,000 إيداعات ونحو 1,818,209 فائدة.</div></div>
   <div class="faq-item"><div class="faq-q">هل الإيداع الشهري أفضل أم السنوي؟</div><div class="faq-a">للمجموع السنوي نفسه، الإيداع مرة واحدة قبل 5 أبريل يكسب أكثر. والإيداع الشهري جيد أيضًا بشرط أن يتم قبل يوم 5.</div></div>
+  <div class="faq-item"><div class="faq-q">هل أمدد حساب PPF بعد 15 سنة؟</div><div class="faq-a">إذا لم تحتج المال فنعم، فالفائدة تبقى معفاة. 40 لاك بفائدة 7.1 بالمئة تصبح نحو 56.4 لاك في 5 سنوات بدون إيداع، ونحو 65.6 لاك مع 1.5 لاك سنويًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -187,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة صندوق الادخار العام في الهند","item":"https://calcrely.com/ar/ppf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة صندوق الادخار العام في الهند","url":"https://calcrely.com/ar/ppf-calculator.html","description":"حاسبة صندوق الادخار العام في الهند: المبلغ عند الاستحقاق والفائدة لإيداع شهري أو سنوي بفائدة 7.1٪، حسب قاعدة يوم 5 من الشهر الرسمية، لمدة 15 سنة أو أكثر.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف تُحسب فائدة صندوق الادخار العام؟", "acceptedAnswer": {"@type": "Answer", "text": "كل شهر على أقل رصيد بين نهاية يوم 5 ونهاية الشهر، بنسبة الفائدة ÷ 12، وتُضاف مرة واحدة في نهاية السنة المالية."}}, {"@type": "Question", "name": "كم يصبح إيداع 150,000 روبية سنويًا لمدة 15 سنة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 4,068,209 روبية بفائدة 7.1٪ إذا تم كل إيداع قبل 5 أبريل: 2,250,000 إيداعات ونحو 1,818,209 فائدة."}}, {"@type": "Question", "name": "هل الإيداع الشهري أفضل أم السنوي؟", "acceptedAnswer": {"@type": "Answer", "text": "للمجموع السنوي نفسه، الإيداع مرة واحدة قبل 5 أبريل يكسب أكثر. والإيداع الشهري جيد أيضًا بشرط أن يتم قبل يوم 5."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف تُحسب فائدة صندوق الادخار العام؟", "acceptedAnswer": {"@type": "Answer", "text": "كل شهر على أقل رصيد بين نهاية يوم 5 ونهاية الشهر، بنسبة الفائدة ÷ 12، وتُضاف مرة واحدة في نهاية السنة المالية."}}, {"@type": "Question", "name": "كم يصبح إيداع 150,000 روبية سنويًا لمدة 15 سنة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 4,068,209 روبية بفائدة 7.1٪ إذا تم كل إيداع قبل 5 أبريل: 2,250,000 إيداعات ونحو 1,818,209 فائدة."}}, {"@type": "Question", "name": "هل الإيداع الشهري أفضل أم السنوي؟", "acceptedAnswer": {"@type": "Answer", "text": "للمجموع السنوي نفسه، الإيداع مرة واحدة قبل 5 أبريل يكسب أكثر. والإيداع الشهري جيد أيضًا بشرط أن يتم قبل يوم 5."}}, {"@type": "Question", "name": "هل أمدد حساب PPF بعد 15 سنة؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا لم تحتج المال فنعم، فالفائدة تبقى معفاة. 40 لاك بفائدة 7.1 بالمئة تصبح نحو 56.4 لاك في 5 سنوات بدون إيداع، ونحو 65.6 لاك مع 1.5 لاك سنويًا."}}]}</script>
 </body>
 </html>

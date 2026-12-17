@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">कैसे काम करता है:</b> <span>क्यूम्यलेटिव: मैच्योरिटी = P × (1 + r/n)^(पूरी अवधियाँ) × (1 + r × बचा समय), जहाँ तिमाही चक्रवृद्धि में n = 4। साधारण ब्याज = P × r × साल। ब्याज भुगतान वाली एफडी में हर तिमाही P × r/4 या हर महीने P × r/12 ब्याज मिलता है और मैच्योरिटी पर मूल राशि P वापस मिलती है। असरदार रिटर्न = (1 + r/n)^n − 1। बैंक ब्याज को नज़दीकी रुपये तक राउंड करते हैं और मासिक भुगतान थोड़ा डिस्काउंट करके दे सकते हैं।</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>टैक्स और महँगाई के बाद FD का असली रिटर्न</h2></div>
+  <p class="desc">FD ब्याज पर आपके स्लैब से टैक्स लगता है। देखें कि टैक्स और बढ़ती कीमतों के बाद आपकी दर असल में कितना कमाती है।</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">FD ब्याज दर (% सालाना)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">आपका टैक्स स्लैब सेस सहित (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">महँगाई (% सालाना)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">टैक्स और महँगाई के बाद असली रिटर्न</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>टैक्स के बाद ब्याज दर</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>हर ₹1 लाख पर सालाना बचा ब्याज (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">कैसे काम करता है:</b> <span>टैक्स के बाद दर = दर × (1 − स्लैब); असली रिटर्न = (1 + टैक्स के बाद दर) ÷ (1 + महँगाई) − 1। FD ब्याज हर साल आपकी आय में जुड़ता है, चाहे मिले या जमा हो; 10 % TDS सिर्फ़ अग्रिम है, बाकी टैक्स स्लैब से देना होता है। 5 साल की टैक्स-सेविंग FD पर पुरानी व्यवस्था में धारा 80C की छूट मिलती है।</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>एफडी मैच्योरिटी टेबल</h2>
   <p>₹1,00,000 पर तिमाही चक्रवृद्धि, आम एफडी दरों पर:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>दर</th><th>1 साल (₹)</th><th>3 साल (₹)</th><th>5 साल (₹)</th><th>10 साल (₹)</th></tr></thead><tbody><tr><td>6.0%</td><td dir="ltr">1,06,136</td><td dir="ltr">1,19,562</td><td dir="ltr">1,34,686</td><td dir="ltr">1,81,402</td></tr><tr><td>6.5%</td><td dir="ltr">1,06,660</td><td dir="ltr">1,21,341</td><td dir="ltr">1,38,042</td><td dir="ltr">1,90,556</td></tr><tr><td>7.0%</td><td dir="ltr">1,07,186</td><td dir="ltr">1,23,144</td><td dir="ltr">1,41,478</td><td dir="ltr">2,00,160</td></tr><tr><td>7.5%</td><td dir="ltr">1,07,714</td><td dir="ltr">1,24,972</td><td dir="ltr">1,44,995</td><td dir="ltr">2,10,235</td></tr><tr><td>8.0%</td><td dir="ltr">1,08,243</td><td dir="ltr">1,26,824</td><td dir="ltr">1,48,595</td><td dir="ltr">2,20,804</td></tr></tbody></table></div><p>उदाहरण: ₹1 लाख 7% पर 5 साल में ₹1,41,478 हो जाता है, यानी ब्याज ₹41,478। यही जमा 7% साधारण ब्याज पर ₹35,000 कमाती।</p>
@@ -147,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">₹1 लाख की एफडी पर मासिक ब्याज कितना मिलेगा?</div><div class="faq-a">7% सालाना पर लगभग ₹583 हर महीने (₹1,00,000 × 7% ÷ 12); मासिक भुगतान वाली एफडी पर बैंक थोड़ी डिस्काउंट की हुई राशि देते हैं।</div></div>
   <div class="faq-item"><div class="faq-q">एफडी का असरदार रिटर्न क्या है?</div><div class="faq-a">तिमाही चक्रवृद्धि पर 7% की एफडी सालाना 7.19% देती है; 7.5% की एफडी 7.71%।</div></div>
   <div class="faq-item"><div class="faq-q">क्या एफडी समय से पहले तोड़ सकते हैं?</div><div class="faq-a">हाँ, किसी व्यक्ति की ₹1 करोड़ तक की जमा पर, लेकिन ब्याज कम अवधि की दर से दोबारा गिना जाता है और बैंक का जुर्माना कटता है।</div></div>
+  <div class="faq-item"><div class="faq-q">क्या टैक्स के बाद FD महँगाई को हराती है?</div><div class="faq-a">अक्सर नहीं। 30 % स्लैब में 7 % पर 4.9 % बचता है; 5 % महँगाई पर असली रिटर्न लगभग −0.1 % है। 0 % स्लैब में या लगभग 3 % महँगाई पर यह साफ़ पॉज़िटिव है।</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">कोई नतीजा गलत लगे? <a href="/contact.html">हमें बताएँ</a> — हम हर रिपोर्ट जाँचते हैं। · <a href="/how-we-verify.html">हम अपने कैलकुलेटर कैसे टेस्ट करते हैं</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"होम","item":"https://calcrely.com/hi/"},{"@type":"ListItem","position":2,"name":"एफडी कैलकुलेटर (फिक्स्ड डिपॉज़िट, मासिक ब्याज के साथ)","item":"https://calcrely.com/hi/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"एफडी कैलकुलेटर (फिक्स्ड डिपॉज़िट, मासिक ब्याज के साथ)","url":"https://calcrely.com/hi/fd-calculator.html","description":"एफडी कैलकुलेटर: फिक्स्ड डिपॉज़िट की मैच्योरिटी राशि और ब्याज, बैंकों की तरह तिमाही चक्रवृद्धि से, या मासिक/तिमाही ब्याज भुगतान, साल, महीने और दिन में कोई भी अवधि।","inLanguage":"hi","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "एफडी का ब्याज कैसे निकाला जाता है?", "acceptedAnswer": {"@type": "Answer", "text": "क्यूम्यलेटिव एफडी में बैंक हर तिमाही ब्याज जमा राशि में जोड़ते हैं: मैच्योरिटी = P × (1 + r/4)^(4 × साल)। ₹1 लाख 7% पर 5 साल में ₹1,41,478।"}}, {"@type": "Question", "name": "₹1 लाख की एफडी पर मासिक ब्याज कितना मिलेगा?", "acceptedAnswer": {"@type": "Answer", "text": "7% सालाना पर लगभग ₹583 हर महीने (₹1,00,000 × 7% ÷ 12); मासिक भुगतान वाली एफडी पर बैंक थोड़ी डिस्काउंट की हुई राशि देते हैं।"}}, {"@type": "Question", "name": "एफडी का असरदार रिटर्न क्या है?", "acceptedAnswer": {"@type": "Answer", "text": "तिमाही चक्रवृद्धि पर 7% की एफडी सालाना 7.19% देती है; 7.5% की एफडी 7.71%।"}}, {"@type": "Question", "name": "क्या एफडी समय से पहले तोड़ सकते हैं?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, किसी व्यक्ति की ₹1 करोड़ तक की जमा पर, लेकिन ब्याज कम अवधि की दर से दोबारा गिना जाता है और बैंक का जुर्माना कटता है।"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "एफडी का ब्याज कैसे निकाला जाता है?", "acceptedAnswer": {"@type": "Answer", "text": "क्यूम्यलेटिव एफडी में बैंक हर तिमाही ब्याज जमा राशि में जोड़ते हैं: मैच्योरिटी = P × (1 + r/4)^(4 × साल)। ₹1 लाख 7% पर 5 साल में ₹1,41,478।"}}, {"@type": "Question", "name": "₹1 लाख की एफडी पर मासिक ब्याज कितना मिलेगा?", "acceptedAnswer": {"@type": "Answer", "text": "7% सालाना पर लगभग ₹583 हर महीने (₹1,00,000 × 7% ÷ 12); मासिक भुगतान वाली एफडी पर बैंक थोड़ी डिस्काउंट की हुई राशि देते हैं।"}}, {"@type": "Question", "name": "एफडी का असरदार रिटर्न क्या है?", "acceptedAnswer": {"@type": "Answer", "text": "तिमाही चक्रवृद्धि पर 7% की एफडी सालाना 7.19% देती है; 7.5% की एफडी 7.71%।"}}, {"@type": "Question", "name": "क्या एफडी समय से पहले तोड़ सकते हैं?", "acceptedAnswer": {"@type": "Answer", "text": "हाँ, किसी व्यक्ति की ₹1 करोड़ तक की जमा पर, लेकिन ब्याज कम अवधि की दर से दोबारा गिना जाता है और बैंक का जुर्माना कटता है।"}}, {"@type": "Question", "name": "क्या टैक्स के बाद FD महँगाई को हराती है?", "acceptedAnswer": {"@type": "Answer", "text": "अक्सर नहीं। 30 % स्लैब में 7 % पर 4.9 % बचता है; 5 % महँगाई पर असली रिटर्न लगभग −0.1 % है। 0 % स्लैब में या लगभग 3 % महँगाई पर यह साफ़ पॉज़िटिव है।"}}]}</script>
 </body>
 </html>

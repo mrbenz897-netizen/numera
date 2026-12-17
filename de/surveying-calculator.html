@@ -192,6 +192,31 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Gefälle = Höhenunterschied ÷ Horizontalabstand × 100 %. Höhe bei Abstand x = Höhe 1 + Gefälle × x. Beispiel: 100,000 → 101,500 auf 60 m = 2,50 % = 1 : 40; bei 20 m Höhe 100,500.</span></p>
 </div>
 
+<!--shl-->
+<div class="calc" id="shl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Grundstücksfläche aus 4 Eckkoordinaten</h2></div>
+  <p class="desc">Rechts- und Hochwert der vier Ecken der Reihe nach eingeben: Fläche (Gaußsche Trapezformel) und Umfang.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shlE1">Ecke 1 Rechtswert (m)</label><input id="shlE1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN1">Ecke 1 Hochwert (m)</label><input id="shlN1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE2">Ecke 2 Rechtswert (m)</label><input id="shlE2" type="number" step="any" value="50"></div>
+    <div class="field"><label for="shlN2">Ecke 2 Hochwert (m)</label><input id="shlN2" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE3">Ecke 3 Rechtswert (m)</label><input id="shlE3" type="number" step="any" value="55"></div>
+    <div class="field"><label for="shlN3">Ecke 3 Hochwert (m)</label><input id="shlN3" type="number" step="any" value="40"></div>
+    <div class="field"><label for="shlE4">Ecke 4 Rechtswert (m)</label><input id="shlE4" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN4">Ecke 4 Hochwert (m)</label><input id="shlN4" type="number" step="any" value="30"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fläche (m²)</span><span class="big" id="shlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Fläche (Hektar)</span><b id="shlH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Umfang (m)</span><b id="shlP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Fläche = ½ × |Σ (Eᵢ × Nᵢ₊₁ − Eᵢ₊₁ × Nᵢ)| (Gaußsche Trapezformel); Ecken der Reihe nach, im oder gegen den Uhrzeigersinn. Umfang = Summe der Seitenlängen. 1 Hektar = 10.000 m².</span></p>
+</div>
+<!--/shl-->
+
   <div hidden></div>
 <article class="article"><div class="article-body">
   <h2>Richtungswinkel und Quadrantenrichtung</h2>
@@ -231,6 +256,7 @@
   <div class="faq-item"><div class="faq-q">Wie wandle ich Dezimalgrad in Grad-Minuten-Sekunden um?</div><div class="faq-a">Ganze Zahl = Grad; Nachkommaanteil × 60 = Minuten; deren Nachkommaanteil × 60 = Sekunden. 36,8699° = 36° 52′ 11,64″.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich Prozent-Gefälle in Grad um?</div><div class="faq-a">Winkel = arctan(Prozent ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°.</div></div>
   <div class="faq-item"><div class="faq-q">Kann ich geografische Koordinaten eingeben?</div><div class="faq-a">Nein. Die Formeln gelten für ebene Gitterkoordinaten in Metern (UTM, Gauß-Krüger oder lokale Baustellensysteme).</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Fläche eines Grundstücks aus Koordinaten?</div><div class="faq-a">Mit der Gaußschen Trapezformel. Die Ecken (0, 0), (50, 0), (55, 40) und (0, 30) ergeben ½ × |2.000 + 1.650| = 1.825 m² bzw. 0,1825 Hektar.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -273,6 +299,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Vermessungsrechner für Ingenieure","item":"https://calcrely.com/de/surveying-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-15","name":"Vermessungsrechner für Ingenieure","url":"https://calcrely.com/de/surveying-calculator.html","description":"Kostenloser Vermessungsrechner: Strecke und Richtungswinkel zwischen zwei Koordinaten, Neupunkt aus Richtung und Strecke.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man den Richtungswinkel zwischen zwei Koordinaten?", "acceptedAnswer": {"@type": "Answer", "text": "ΔE und ΔN bilden, dann Richtungswinkel = atan2(ΔE, ΔN) in Grad, bei negativem Ergebnis 360° addieren. Die Strecke ist √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "Wie rechne ich Grad in Gon um?", "acceptedAnswer": {"@type": "Answer", "text": "Gon = Grad × 400 ÷ 360, also Grad × 1,1111. 90° = 100 gon, 36,8699° = 40,9666 gon."}}, {"@type": "Question", "name": "Wie wandle ich Dezimalgrad in Grad-Minuten-Sekunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Ganze Zahl = Grad; Nachkommaanteil × 60 = Minuten; deren Nachkommaanteil × 60 = Sekunden. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "Wie rechne ich Prozent-Gefälle in Grad um?", "acceptedAnswer": {"@type": "Answer", "text": "Winkel = arctan(Prozent ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°."}}, {"@type": "Question", "name": "Kann ich geografische Koordinaten eingeben?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Formeln gelten für ebene Gitterkoordinaten in Metern (UTM, Gauß-Krüger oder lokale Baustellensysteme)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man den Richtungswinkel zwischen zwei Koordinaten?", "acceptedAnswer": {"@type": "Answer", "text": "ΔE und ΔN bilden, dann Richtungswinkel = atan2(ΔE, ΔN) in Grad, bei negativem Ergebnis 360° addieren. Die Strecke ist √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "Wie rechne ich Grad in Gon um?", "acceptedAnswer": {"@type": "Answer", "text": "Gon = Grad × 400 ÷ 360, also Grad × 1,1111. 90° = 100 gon, 36,8699° = 40,9666 gon."}}, {"@type": "Question", "name": "Wie wandle ich Dezimalgrad in Grad-Minuten-Sekunden um?", "acceptedAnswer": {"@type": "Answer", "text": "Ganze Zahl = Grad; Nachkommaanteil × 60 = Minuten; deren Nachkommaanteil × 60 = Sekunden. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "Wie rechne ich Prozent-Gefälle in Grad um?", "acceptedAnswer": {"@type": "Answer", "text": "Winkel = arctan(Prozent ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°."}}, {"@type": "Question", "name": "Kann ich geografische Koordinaten eingeben?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Formeln gelten für ebene Gitterkoordinaten in Metern (UTM, Gauß-Krüger oder lokale Baustellensysteme)."}}, {"@type": "Question", "name": "Wie berechne ich die Fläche eines Grundstücks aus Koordinaten?", "acceptedAnswer": {"@type": "Answer", "text": "Mit der Gaußschen Trapezformel. Die Ecken (0, 0), (50, 0), (55, 40) und (0, 30) ergeben ½ × |2.000 + 1.650| = 1.825 m² bzw. 0,1825 Hektar."}}]}</script>
 </body>
 </html>

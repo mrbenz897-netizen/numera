@@ -123,6 +123,25 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القيمة عند الاستحقاق = المبلغ × (1 + الفائدة)^5. تُضاف الفائدة مرة كل سنة وتكسب فائدة في السنوات التالية، ولا يُصرف شيء قبل 5 سنوات. وفائدة كل سنة هي النسبة السنوية على القيمة في أول تلك السنة.</span></p>
 </div>
 
+<!--nsx-->
+<div class="calc" id="nsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>فائدة NSC التي تُخصم ضمن المادة 80C</h2></div>
+  <p class="desc">فائدة شهادة NSC لا تُصرف بل يُعاد استثمارها كل سنة، وفي النظام القديم تُحسب فائدة السنوات 1 إلى 4 استثمارًا جديدًا ضمن 80C.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="nsxA0">المبلغ المستثمر (روبية)</label><input id="nsxA0" type="number" step="any" min="0" value="100000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="nsxR">فائدة NSC (% سنويًا)</label><input id="nsxR" type="number" step="any" min="0" value="7.7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الفائدة القابلة للخصم ضمن 80C للسنوات 1 إلى 4 (روبية)</span><span class="big" id="nsxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>فائدة السنة الأولى (روبية)</span><b id="nsxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>فائدة السنة الخامسة، خاضعة دون خصم (روبية)</span><b id="nsxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="nsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>فائدة السنة k = المبلغ × (1 + r) أس (k − 1) × r بتركيب سنوي. وفائدة السنوات 1 إلى 4 خاضعة للضريبة لكنها تُعد مُعاد استثمارها فتدخل في خصم 80C ضمن حد 1.5 لاك، أما فائدة السنة الخامسة فخاضعة فقط. ولا يوجد خصم 80C في النظام الجديد.</span></p>
+</div>
+<!--/nsx-->
+
 <article class="article"><div class="article-body">
   <h2>القيمة حسب المبلغ</h2>
   <p>بفائدة 7.7٪ مركبة سنويًا، بالروبية:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الاستثمار</th><th>القيمة عند الاستحقاق</th><th>الفائدة</th></tr></thead><tbody><tr><td>10,000</td><td dir="ltr">14,490</td><td dir="ltr">4,490</td></tr><tr><td>50,000</td><td dir="ltr">72,452</td><td dir="ltr">22,452</td></tr><tr><td>100,000</td><td dir="ltr">144,903</td><td dir="ltr">44,903</td></tr><tr><td>150,000</td><td dir="ltr">217,355</td><td dir="ltr">67,355</td></tr><tr><td>500,000</td><td dir="ltr">724,517</td><td dir="ltr">224,517</td></tr><tr><td>1,000,000</td><td dir="ltr">1,449,034</td><td dir="ltr">449,034</td></tr></tbody></table></div><p>مثال: 100,000 روبية تصبح 144,903 بعد 5 سنوات، منها 44,903 فائدة.</p>
@@ -143,6 +162,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">كم تصبح 1 لاخ روبية؟</div><div class="faq-a">بفائدة 7.7٪ مركبة سنويًا تصبح 144,903 روبية بعد 5 سنوات.</div></div>
   <div class="faq-item"><div class="faq-q">هل يوجد حد أقصى؟</div><div class="faq-a">لا، الحد الأدنى 1,000 روبية ولا حد أقصى.</div></div>
+  <div class="faq-item"><div class="faq-q">هل فائدة NSC مؤهلة لخصم 80C كل سنة؟</div><div class="faq-a">في السنوات 1 إلى 4 نعم في النظام القديم. لاك روبية بفائدة 7.7 بالمئة يكسب 7,700 في السنة الأولى ونحو 34,544 في السنوات 1 إلى 4، وفائدة السنة الخامسة 10,360 خاضعة دون خصم.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,6 +205,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة شهادات التوفير الهندية (NSC)","item":"https://calcrely.com/ar/nsc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة شهادات التوفير الهندية (NSC)","url":"https://calcrely.com/ar/nsc-calculator.html","description":"حاسبة شهادات التوفير الهندية NSC من البريد الهندي: القيمة بعد 5 سنوات بفائدة 7.7٪ مركبة سنويًا، ومجموع الفائدة وفائدة كل سنة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تصبح 1 لاخ روبية؟", "acceptedAnswer": {"@type": "Answer", "text": "بفائدة 7.7٪ مركبة سنويًا تصبح 144,903 روبية بعد 5 سنوات."}}, {"@type": "Question", "name": "هل يوجد حد أقصى؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الحد الأدنى 1,000 روبية ولا حد أقصى."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تصبح 1 لاخ روبية؟", "acceptedAnswer": {"@type": "Answer", "text": "بفائدة 7.7٪ مركبة سنويًا تصبح 144,903 روبية بعد 5 سنوات."}}, {"@type": "Question", "name": "هل يوجد حد أقصى؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الحد الأدنى 1,000 روبية ولا حد أقصى."}}, {"@type": "Question", "name": "هل فائدة NSC مؤهلة لخصم 80C كل سنة؟", "acceptedAnswer": {"@type": "Answer", "text": "في السنوات 1 إلى 4 نعم في النظام القديم. لاك روبية بفائدة 7.7 بالمئة يكسب 7,700 في السنة الأولى ونحو 34,544 في السنوات 1 إلى 4، وفائدة السنة الخامسة 10,360 خاضعة دون خصم."}}]}</script>
 </body>
 </html>

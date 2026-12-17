@@ -192,6 +192,31 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Уклон = превышение ÷ горизонтальное расстояние × 100 %. Отметка на расстоянии x = отметка 1 + уклон × x. Пример: 100,000 → 101,500 на 60 м = 2,50 % = 25 ‰ = 1 : 40; на 20 м отметка 100,500.</span></p>
 </div>
 
+<!--shl-->
+<div class="calc" id="shl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Площадь участка по координатам 4 углов</h2></div>
+  <p class="desc">Введите координаты X (восток) и Y (север) четырёх углов по порядку обхода — получите площадь (формула Гаусса) и периметр.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shlE1">Угол 1: восток (м)</label><input id="shlE1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN1">Угол 1: север (м)</label><input id="shlN1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE2">Угол 2: восток (м)</label><input id="shlE2" type="number" step="any" value="50"></div>
+    <div class="field"><label for="shlN2">Угол 2: север (м)</label><input id="shlN2" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE3">Угол 3: восток (м)</label><input id="shlE3" type="number" step="any" value="55"></div>
+    <div class="field"><label for="shlN3">Угол 3: север (м)</label><input id="shlN3" type="number" step="any" value="40"></div>
+    <div class="field"><label for="shlE4">Угол 4: восток (м)</label><input id="shlE4" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN4">Угол 4: север (м)</label><input id="shlN4" type="number" step="any" value="30"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Площадь (м²)</span><span class="big" id="shlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Площадь (га)</span><b id="shlH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Периметр (м)</span><b id="shlP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Площадь = ½ × |Σ (Eᵢ × Nᵢ₊₁ − Eᵢ₊₁ × Nᵢ)| — формула Гаусса (шнурования); углы вводятся по порядку, по или против часовой стрелки. Периметр — сумма сторон. 1 га = 10 000 м².</span></p>
+</div>
+<!--/shl-->
+
   <div hidden></div>
 <article class="article"><div class="article-body">
   <h2>Дирекционный угол и румб</h2>
@@ -231,6 +256,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести десятичные градусы в градусы, минуты и секунды?</div><div class="faq-a">Целая часть — градусы; дробная часть × 60 — минуты; дробная часть минут × 60 — секунды. 36,8699° = 36° 52′ 11,64″.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести уклон в процентах в градусы?</div><div class="faq-a">Угол = arctg(процент ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°.</div></div>
   <div class="faq-item"><div class="faq-q">Можно ли вводить широту и долготу?</div><div class="faq-a">Нет. Формулы рассчитаны на плоские прямоугольные координаты в метрах.</div></div>
+  <div class="faq-item"><div class="faq-q">Как вычислить площадь участка по координатам?</div><div class="faq-a">По формуле Гаусса. Углы (0, 0), (50, 0), (55, 40) и (0, 30) дают ½ × |2 000 + 1 650| = 1 825 м², или 0,1825 га.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -273,6 +299,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Геодезический калькулятор для инженеров","item":"https://calcrely.com/ru/surveying-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Геодезический калькулятор для инженеров","url":"https://calcrely.com/ru/surveying-calculator.html","description":"Бесплатный геодезический калькулятор: расстояние и дирекционный угол по координатам (обратная задача), новая точка по углу и расстоянию (прямая задача).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как вычислить дирекционный угол по координатам двух точек?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите приращения ΔE и ΔN, затем угол = atan2(ΔE, ΔN) в градусах; если результат отрицательный, прибавьте 360°. Расстояние = √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "Чем дирекционный угол отличается от румба?", "acceptedAnswer": {"@type": "Answer", "text": "Дирекционный угол — от 0° до 360° по часовой стрелке от севера; румб — угол до 90° от севера или юга, например СВ 45° или ЮЗ 30°."}}, {"@type": "Question", "name": "Как перевести десятичные градусы в градусы, минуты и секунды?", "acceptedAnswer": {"@type": "Answer", "text": "Целая часть — градусы; дробная часть × 60 — минуты; дробная часть минут × 60 — секунды. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "Как перевести уклон в процентах в градусы?", "acceptedAnswer": {"@type": "Answer", "text": "Угол = arctg(процент ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°."}}, {"@type": "Question", "name": "Можно ли вводить широту и долготу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формулы рассчитаны на плоские прямоугольные координаты в метрах."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как вычислить дирекционный угол по координатам двух точек?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите приращения ΔE и ΔN, затем угол = atan2(ΔE, ΔN) в градусах; если результат отрицательный, прибавьте 360°. Расстояние = √(ΔE² + ΔN²)."}}, {"@type": "Question", "name": "Чем дирекционный угол отличается от румба?", "acceptedAnswer": {"@type": "Answer", "text": "Дирекционный угол — от 0° до 360° по часовой стрелке от севера; румб — угол до 90° от севера или юга, например СВ 45° или ЮЗ 30°."}}, {"@type": "Question", "name": "Как перевести десятичные градусы в градусы, минуты и секунды?", "acceptedAnswer": {"@type": "Answer", "text": "Целая часть — градусы; дробная часть × 60 — минуты; дробная часть минут × 60 — секунды. 36,8699° = 36° 52′ 11,64″."}}, {"@type": "Question", "name": "Как перевести уклон в процентах в градусы?", "acceptedAnswer": {"@type": "Answer", "text": "Угол = arctg(процент ÷ 100). 2,5 % ≈ 1,43°, 10 % ≈ 5,71°, 100 % = 45°."}}, {"@type": "Question", "name": "Можно ли вводить широту и долготу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формулы рассчитаны на плоские прямоугольные координаты в метрах."}}, {"@type": "Question", "name": "Как вычислить площадь участка по координатам?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле Гаусса. Углы (0, 0), (50, 0), (55, 40) и (0, 30) дают ½ × |2 000 + 1 650| = 1 825 м², или 0,1825 га."}}]}</script>
 </body>
 </html>

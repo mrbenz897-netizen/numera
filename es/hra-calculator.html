@@ -127,6 +127,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Para los meses de alquiler se calculan tres importes: (a) HRA recibida; (b) alquiler menos una décima parte de base + DA; (c) 50 % de base + DA en las ocho ciudades citadas, o 40 % en otras. El menor queda exento; el resto de la HRA es salario sujeto a impuesto.</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Alquiler necesario para la exención HRA completa</h2></div>
+  <p class="desc">Régimen fiscal antiguo: el alquiler mensual con el que se aprovecha toda la exención HRA posible.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">Salario base + DA (₹ al mes)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxH">HRA recibido (₹ al mes)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxM">Ciudad</label><select id="hrxM"><option value="m" selected>Delhi, Bombay, Calcuta o Chennai (50 %)</option><option value="n">Otra ciudad (40 %)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Alquiler para la exención máxima (₹ al mes)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Exención máxima (₹ al mes)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Exención máxima (₹ al año)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La exención es la menor de: HRA recibido, alquiler − 10 % del salario base + DA, y 50 % (metrópoli) o 40 % del salario. El máximo se alcanza cuando el alquiler = ese importe + 10 % del salario. El régimen nuevo no tiene exención HRA.</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>Tabla HRA</h2>
   <p>HRA exenta en un año completo, con salario y alquiler constantes:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Base + DA al mes (₹)</th><th>HRA al mes (₹)</th><th>Alquiler al mes (₹)</th><th>Exento/año, 8 ciudades (₹)</th><th>Exento/año, otras (₹)</th></tr></thead><tbody><tr><td>30.000</td><td dir="ltr">15.000</td><td dir="ltr">20.000</td><td dir="ltr">180.000</td><td dir="ltr">144.000</td></tr><tr><td>50.000</td><td dir="ltr">25.000</td><td dir="ltr">30.000</td><td dir="ltr">300.000</td><td dir="ltr">240.000</td></tr><tr><td>60.000</td><td dir="ltr">30.000</td><td dir="ltr">40.000</td><td dir="ltr">360.000</td><td dir="ltr">288.000</td></tr><tr><td>100.000</td><td dir="ltr">50.000</td><td dir="ltr">60.000</td><td dir="ltr">600.000</td><td dir="ltr">480.000</td></tr></tbody></table></div><p>Ejemplo: base 60.000 ₹, HRA 30.000 ₹, alquiler 40.000 ₹ al mes en Bangalore: 360.000 ₹ exentos al año. Antes del 1 de abril de 2026, Bangalore tenía el 40 %, es decir 288.000 ₹.</p>
@@ -147,6 +167,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula la exención HRA?</div><div class="faq-a">Es el menor importe entre la HRA recibida, el alquiler menos el 10 % de base + DA, y el 50 % (ocho ciudades) o 40 % de base + DA.</div></div>
   <div class="faq-item"><div class="faq-q">¿Existe la exención en el régimen nuevo?</div><div class="faq-a">No, solo en el régimen antiguo.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto alquiler pagar para la exención HRA completa?</div><div class="faq-a">Con base de ₹50.000 y HRA de ₹20.000 en una metrópoli: ₹20.000 + 10 % de ₹50.000 = ₹25.000 al mes; quedan exentos ₹2,4 lakh al año.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora HRA India (House Rent Allowance)","item":"https://calcrely.com/es/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora HRA India (House Rent Allowance)","url":"https://calcrely.com/es/hra-calculator.html","description":"Calculadora HRA India: parte exenta y sujeta de la House Rent Allowance en el régimen antiguo, con el límite del 50 % para ocho ciudades desde 2026-27.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la exención HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Es el menor importe entre la HRA recibida, el alquiler menos el 10 % de base + DA, y el 50 % (ocho ciudades) o 40 % de base + DA."}}, {"@type": "Question", "name": "¿Existe la exención en el régimen nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "No, solo en el régimen antiguo."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la exención HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Es el menor importe entre la HRA recibida, el alquiler menos el 10 % de base + DA, y el 50 % (ocho ciudades) o 40 % de base + DA."}}, {"@type": "Question", "name": "¿Existe la exención en el régimen nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "No, solo en el régimen antiguo."}}, {"@type": "Question", "name": "¿Cuánto alquiler pagar para la exención HRA completa?", "acceptedAnswer": {"@type": "Answer", "text": "Con base de ₹50.000 y HRA de ₹20.000 en una metrópoli: ₹20.000 + 10 % de ₹50.000 = ₹25.000 al mes; quedan exentos ₹2,4 lakh al año."}}]}</script>
 </body>
 </html>

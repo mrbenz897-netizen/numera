@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>GST hinzufügen: GST = Nettopreis × Satz ÷ 100; Gesamt = Netto + GST. GST herausrechnen: Netto = Bruttopreis ÷ (1 + Satz ÷ 100); GST = Brutto − Netto. Innerhalb eines Bundesstaats sind CGST und SGST je die Hälfte (9 % + 9 % bei 18 %); zwischen Bundesstaaten gilt IGST = CGST + SGST als ein Betrag.</span></p>
 </div>
 
+<!--gtc-->
+<div class="calc" id="gtc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GST-Zahllast nach Vorsteuerabzug</h2></div>
+  <p class="desc">Für GST-registrierte Unternehmen: GST auf Verkäufe minus gezahlte GST auf Einkäufe ist das, was Sie tatsächlich abführen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gtcS">Umsatz der Periode ohne GST (₹)</label><input id="gtcS" type="number" step="any" min="0" value="500000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcU">Betriebliche Einkäufe ohne GST (₹)</label><input id="gtcU" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcR">GST-Satz (%)</label><input id="gtcR" type="number" step="any" min="0" value="18" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GST-Zahllast (₹; negativ = Guthaben-Vortrag)</span><span class="big" id="gtcN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ausgangs-GST auf Verkäufe (₹)</span><b id="gtcO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Vorsteuer (Input Tax Credit) (₹)</span><b id="gtcC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gtcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Zahllast = Ausgangs-GST − Vorsteuer. Abzugsfähig nur bei betrieblichen Einkäufen mit gültiger Rechnung, die der Lieferant gemeldet hat (GSTR-2B). Kompositions-Händler haben keinen Vorsteuerabzug.</span></p>
+</div>
+<!--/gtc-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiele zur GST-Berechnung</h2>
   <p>Eine Ware für 1.000 ₹ netto trägt bei 18 % genau 180 ₹ GST, die Rechnung lautet also 1.180 ₹. Innerhalb eines Bundesstaats sind das 90 ₹ CGST und 90 ₹ SGST, beim Verkauf in einen anderen Bundesstaat 180 ₹ IGST. Umgekehrt hat ein Bruttopreis von 1.180 ₹ bei 18 % einen Nettowert von 1.180 ÷ 1,18 = 1.000 ₹. Häufiger Fehler: 18 % vom Bruttopreis abziehen – das wären 212,40 ₹ statt der enthaltenen 180 ₹.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>GST-Satz</th><th>CGST</th><th>SGST / UTGST</th><th>IGST (zwischenstaatlich)</th><th>Typische Waren</th></tr></thead><tbody><tr><td>5%</td><td dir="ltr">2,5%</td><td dir="ltr">2,5%</td><td dir="ltr">5%</td><td dir="ltr">Die meisten Medikamente, abgepackte Lebensmittel wie Butter und Ghee, Seife, Shampoo, Zahnpasta, Fahrräder</td></tr><tr><td>18%</td><td dir="ltr">9%</td><td dir="ltr">9%</td><td dir="ltr">18%</td><td dir="ltr">Die meisten Waren und Dienstleistungen, u. a. Klimaanlagen, Fernseher, Zement, Kleinwagen</td></tr><tr><td>40%</td><td dir="ltr">20%</td><td dir="ltr">20%</td><td dir="ltr">40%</td><td dir="ltr">Gezuckerte oder aromatisierte Limonaden, Motorräder über 350 cm³, Jachten, Privatflugzeuge</td></tr><tr><td>3%</td><td dir="ltr">1,5%</td><td dir="ltr">1,5%</td><td dir="ltr">3%</td><td dir="ltr">Gold, Silber, Platin und Schmuck</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechnet man die GST aus einem Bruttopreis heraus?</div><div class="faq-a">Bruttopreis ÷ (1 + Satz). Bei 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ netto, enthaltene GST 180 ₹.</div></div>
   <div class="faq-item"><div class="faq-q">Welche GST-Sätze gelten in Indien?</div><div class="faq-a">Seit 22. September 2025 meist 5 % oder 18 %, 40 % für eine kurze Liste von Luxus- und „Sünden“-Gütern und 3 % für Gold, Silber und Schmuck; manches ist steuerfrei.</div></div>
   <div class="faq-item"><div class="faq-q">Wann fällt IGST statt CGST und SGST an?</div><div class="faq-a">IGST gilt für Lieferungen zwischen Bundesstaaten und Importe, CGST + SGST für Lieferungen innerhalb eines Bundesstaats. IGST entspricht der Summe beider.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechnet man die GST-Zahllast?</div><div class="faq-a">Ausgangs-GST minus Vorsteuer. ₹5 Lakh Umsatz und ₹3 Lakh Einkauf bei 18 %: ₹90.000 − ₹54.000 = ₹36.000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"GST Indien Rechner: CGST, SGST und IGST","item":"https://calcrely.com/de/gst-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"GST Indien Rechner: CGST, SGST und IGST","url":"https://calcrely.com/de/gst-calculator.html","description":"GST Indien: Rechner für die indische Goods and Services Tax – GST hinzufügen oder herausrechnen (5 %, 18 %, 40 %, 3 % auf Gold) und in CGST/SGST oder IGST aufteilen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die GST?", "acceptedAnswer": {"@type": "Answer", "text": "Nettobetrag × GST-Satz. Bei 18 %: 1.000 ₹ × 0,18 = 180 ₹ GST, gesamt 1.180 ₹; innerhalb eines Bundesstaats 90 ₹ CGST und 90 ₹ SGST."}}, {"@type": "Question", "name": "Wie rechnet man die GST aus einem Bruttopreis heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Bruttopreis ÷ (1 + Satz). Bei 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ netto, enthaltene GST 180 ₹."}}, {"@type": "Question", "name": "Welche GST-Sätze gelten in Indien?", "acceptedAnswer": {"@type": "Answer", "text": "Seit 22. September 2025 meist 5 % oder 18 %, 40 % für eine kurze Liste von Luxus- und „Sünden“-Gütern und 3 % für Gold, Silber und Schmuck; manches ist steuerfrei."}}, {"@type": "Question", "name": "Wann fällt IGST statt CGST und SGST an?", "acceptedAnswer": {"@type": "Answer", "text": "IGST gilt für Lieferungen zwischen Bundesstaaten und Importe, CGST + SGST für Lieferungen innerhalb eines Bundesstaats. IGST entspricht der Summe beider."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die GST?", "acceptedAnswer": {"@type": "Answer", "text": "Nettobetrag × GST-Satz. Bei 18 %: 1.000 ₹ × 0,18 = 180 ₹ GST, gesamt 1.180 ₹; innerhalb eines Bundesstaats 90 ₹ CGST und 90 ₹ SGST."}}, {"@type": "Question", "name": "Wie rechnet man die GST aus einem Bruttopreis heraus?", "acceptedAnswer": {"@type": "Answer", "text": "Bruttopreis ÷ (1 + Satz). Bei 18 %: 1.180 ₹ ÷ 1,18 = 1.000 ₹ netto, enthaltene GST 180 ₹."}}, {"@type": "Question", "name": "Welche GST-Sätze gelten in Indien?", "acceptedAnswer": {"@type": "Answer", "text": "Seit 22. September 2025 meist 5 % oder 18 %, 40 % für eine kurze Liste von Luxus- und „Sünden“-Gütern und 3 % für Gold, Silber und Schmuck; manches ist steuerfrei."}}, {"@type": "Question", "name": "Wann fällt IGST statt CGST und SGST an?", "acceptedAnswer": {"@type": "Answer", "text": "IGST gilt für Lieferungen zwischen Bundesstaaten und Importe, CGST + SGST für Lieferungen innerhalb eines Bundesstaats. IGST entspricht der Summe beider."}}, {"@type": "Question", "name": "Wie berechnet man die GST-Zahllast?", "acceptedAnswer": {"@type": "Answer", "text": "Ausgangs-GST minus Vorsteuer. ₹5 Lakh Umsatz und ₹3 Lakh Einkauf bei 18 %: ₹90.000 − ₹54.000 = ₹36.000."}}]}</script>
 </body>
 </html>

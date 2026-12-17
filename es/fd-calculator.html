@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Capitalizable: monto = C × (1 + i/n)^(periodos completos) × (1 + i × tiempo restante), con n capitalizaciones al año. Interés simple = C × i × años. Con pago de intereses: C × i/12 al mes o C × i/4 al trimestre, y el capital C al vencimiento. Rendimiento efectivo = (1 + i/n)^n − 1.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Rentabilidad real del depósito tras impuestos e inflación</h2></div>
+  <p class="desc">En India, los intereses de un FD tributan a tu tramo. Mira lo que de verdad gana tu tipo tras impuestos y la subida de precios.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">Tipo del depósito (% anual)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Tu tramo de impuesto con cess (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Inflación (% anual)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rentabilidad real tras impuestos e inflación</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Tipo después de impuestos</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Interés que conservas por ₹1 lakh al año (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Tipo neto = tipo × (1 − tramo); rentabilidad real = (1 + tipo neto) ÷ (1 + inflación) − 1. Los intereses se suman a tu renta cada año; el TDS del 10 % es solo un anticipo.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>Tabla de plazo fijo</h2>
   <p>100.000 capitalizables cada año, a tipos habituales:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Interés</th><th>1 año(s)</th><th>3 año(s)</th><th>5 año(s)</th><th>10 año(s)</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">106.000,00</td><td dir="ltr">119.101,60</td><td dir="ltr">133.822,56</td><td dir="ltr">179.084,77</td></tr><tr><td>6,5 %</td><td dir="ltr">106.500,00</td><td dir="ltr">120.794,96</td><td dir="ltr">137.008,67</td><td dir="ltr">187.713,75</td></tr><tr><td>7,0 %</td><td dir="ltr">107.000,00</td><td dir="ltr">122.504,30</td><td dir="ltr">140.255,17</td><td dir="ltr">196.715,14</td></tr><tr><td>7,5 %</td><td dir="ltr">107.500,00</td><td dir="ltr">124.229,69</td><td dir="ltr">143.562,93</td><td dir="ltr">206.103,16</td></tr><tr><td>8,0 %</td><td dir="ltr">108.000,00</td><td dir="ltr">125.971,20</td><td dir="ltr">146.932,81</td><td dir="ltr">215.892,50</td></tr></tbody></table></div><p>Ejemplo: 100.000 al 7 % durante 5 años se convierten en 140.255,17, es decir, 40.255,17 de intereses; con interés simple serían solo 35.000.</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">¿Cómo se calculan los intereses de un plazo fijo?</div><div class="faq-a">Con capitalización anual: monto = importe × (1 + interés)^años. 100.000 al 7 % durante 5 años = 140.255,17.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué diferencia hay entre interés nominal y efectivo?</div><div class="faq-a">El efectivo incluye la capitalización: un 7 % capitalizable mensual equivale al 7,23 % anual.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Un depósito a plazo gana a la inflación tras impuestos?</div><div class="faq-a">A menudo no. Al 7 % en el tramo del 30 % te queda un 4,9 %; con un 5 % de inflación la rentabilidad real es de un −0,1 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora plazo fijo","item":"https://calcrely.com/es/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora plazo fijo","url":"https://calcrely.com/es/fd-calculator.html","description":"Calculadora de plazo fijo: monto final e intereses con capitalización anual, trimestral o mensual, o pago mensual de intereses, plazo en años, meses y días.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calculan los intereses de un plazo fijo?", "acceptedAnswer": {"@type": "Answer", "text": "Con capitalización anual: monto = importe × (1 + interés)^años. 100.000 al 7 % durante 5 años = 140.255,17."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre interés nominal y efectivo?", "acceptedAnswer": {"@type": "Answer", "text": "El efectivo incluye la capitalización: un 7 % capitalizable mensual equivale al 7,23 % anual."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calculan los intereses de un plazo fijo?", "acceptedAnswer": {"@type": "Answer", "text": "Con capitalización anual: monto = importe × (1 + interés)^años. 100.000 al 7 % durante 5 años = 140.255,17."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre interés nominal y efectivo?", "acceptedAnswer": {"@type": "Answer", "text": "El efectivo incluye la capitalización: un 7 % capitalizable mensual equivale al 7,23 % anual."}}, {"@type": "Question", "name": "¿Un depósito a plazo gana a la inflación tras impuestos?", "acceptedAnswer": {"@type": "Answer", "text": "A menudo no. Al 7 % en el tramo del 30 % te queda un 4,9 %; con un 5 % de inflación la rentabilidad real es de un −0,1 %."}}]}</script>
 </body>
 </html>

@@ -128,6 +128,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>For the months you rented, the calculator works out three amounts: (a) HRA received; (b) rent paid minus one-tenth of basic + DA; (c) 50% of basic + DA in the eight cities named in rule 279, or 40% elsewhere. The smallest of the three is exempt and the rest of the HRA is taxable salary. If your pay, rent or city changed during the year, work out each period separately and add them up.</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Rent Needed for the Full HRA Exemption</h2></div>
+  <p class="desc">Old tax regime: find the monthly rent at which your whole possible HRA exemption is used, so you know whether paying more rent saves more tax.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">Basic + DA (₹ a month)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxH">HRA received (₹ a month)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxM">City</label><select id="hrxM"><option value="m" selected>Delhi, Mumbai, Kolkata or Chennai (50 %)</option><option value="n">Any other city (40 %)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rent for the maximum exemption (₹ a month)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Maximum exemption (₹ a month)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Maximum exemption (₹ a year)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The exemption is the lowest of HRA received, rent − 10 % of basic + DA, and 50 % (metro) or 40 % of basic + DA. So the most you can exempt is the lower of HRA and that 50 %/40 % cap, and you reach it when rent = that amount + 10 % of salary. Rent above it saves no extra tax; the new regime gives no HRA exemption.</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>HRA exemption table</h2>
   <p>Exempt HRA for a full year with the same pay and rent every month:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Basic + DA a month (₹)</th><th>HRA a month (₹)</th><th>Rent a month (₹)</th><th>Exempt a year, 8 cities (₹)</th><th>Exempt a year, other cities (₹)</th></tr></thead><tbody><tr><td>30,000</td><td dir="ltr">15,000</td><td dir="ltr">20,000</td><td dir="ltr">1,80,000</td><td dir="ltr">1,44,000</td></tr><tr><td>50,000</td><td dir="ltr">25,000</td><td dir="ltr">30,000</td><td dir="ltr">3,00,000</td><td dir="ltr">2,40,000</td></tr><tr><td>60,000</td><td dir="ltr">30,000</td><td dir="ltr">40,000</td><td dir="ltr">3,60,000</td><td dir="ltr">2,88,000</td></tr><tr><td>1,00,000</td><td dir="ltr">50,000</td><td dir="ltr">60,000</td><td dir="ltr">6,00,000</td><td dir="ltr">4,80,000</td></tr></tbody></table></div><p>Example: basic ₹60,000 a month, HRA ₹30,000, rent ₹40,000, in Bengaluru. The three amounts for the year are ₹3,60,000 (HRA), ₹4,08,000 (rent minus 10%) and ₹3,60,000 (50%), so ₹3,60,000 is exempt and nothing is taxed. Before 1 April 2026, Bengaluru counted at 40%, so the limit would have been ₹2,88,000, which is ₹72,000 less.</p>
@@ -150,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Is Bengaluru a metro city for HRA?</div><div class="faq-a">Yes, from tax year 2026-27. Rule 279 of the Income-tax Rules, 2026 gives Bengaluru, Hyderabad, Pune and Ahmedabad the 50% limit, the same as Mumbai, Delhi, Kolkata and Chennai.</div></div>
   <div class="faq-item"><div class="faq-q">Can I claim HRA in the new tax regime?</div><div class="faq-a">No. The HRA exemption is available only under the old tax regime.</div></div>
   <div class="faq-item"><div class="faq-q">Is DA included in salary for HRA?</div><div class="faq-a">Yes, if your terms of employment provide for it. Other allowances and perquisites are not included.</div></div>
+  <div class="faq-item"><div class="faq-q">How much rent should I pay to claim full HRA?</div><div class="faq-a">With basic ₹50,000 and HRA ₹20,000 in a metro: ₹20,000 + 10 % of ₹50,000 = ₹25,000 a month. That exempts the full ₹2.4 lakh a year.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -192,6 +213,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HRA Calculator (HRA Exemption, Tax Year 2026-27)","item":"https://calcrely.com/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"HRA Calculator (HRA Exemption, Tax Year 2026-27)","url":"https://calcrely.com/hra-calculator.html","description":"HRA calculator for income tax: exempt and taxable HRA under the old regime, with the 2026-27 rule that gives Bengaluru, Hyderabad, Pune and Ahmedabad the 50% limit.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is HRA exemption calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It is the least of: HRA received; rent paid minus 10% of basic + DA; and 50% of basic + DA in the eight listed cities or 40% elsewhere, for the months you paid rent."}}, {"@type": "Question", "name": "Is Bengaluru a metro city for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from tax year 2026-27. Rule 279 of the Income-tax Rules, 2026 gives Bengaluru, Hyderabad, Pune and Ahmedabad the 50% limit, the same as Mumbai, Delhi, Kolkata and Chennai."}}, {"@type": "Question", "name": "Can I claim HRA in the new tax regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. The HRA exemption is available only under the old tax regime."}}, {"@type": "Question", "name": "Is DA included in salary for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if your terms of employment provide for it. Other allowances and perquisites are not included."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is HRA exemption calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It is the least of: HRA received; rent paid minus 10% of basic + DA; and 50% of basic + DA in the eight listed cities or 40% elsewhere, for the months you paid rent."}}, {"@type": "Question", "name": "Is Bengaluru a metro city for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from tax year 2026-27. Rule 279 of the Income-tax Rules, 2026 gives Bengaluru, Hyderabad, Pune and Ahmedabad the 50% limit, the same as Mumbai, Delhi, Kolkata and Chennai."}}, {"@type": "Question", "name": "Can I claim HRA in the new tax regime?", "acceptedAnswer": {"@type": "Answer", "text": "No. The HRA exemption is available only under the old tax regime."}}, {"@type": "Question", "name": "Is DA included in salary for HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if your terms of employment provide for it. Other allowances and perquisites are not included."}}, {"@type": "Question", "name": "How much rent should I pay to claim full HRA?", "acceptedAnswer": {"@type": "Answer", "text": "With basic ₹50,000 and HRA ₹20,000 in a metro: ₹20,000 + 10 % of ₹50,000 = ₹25,000 a month. That exempts the full ₹2.4 lakh a year."}}]}</script>
 </body>
 </html>

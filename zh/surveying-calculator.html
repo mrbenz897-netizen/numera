@@ -192,6 +192,31 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>坡度 = 高差 ÷ 水平距离 × 100%。距离 x 处高程 = 高程 1 + 坡度 × x。示例：100.000 → 101.500，距离 60 m，坡度 2.50% = 1 : 40；20 m 处高程 100.500。</span></p>
 </div>
 
+<!--shl-->
+<div class="calc" id="shl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>由 4 个角点坐标计算地块面积</h2></div>
+  <p class="desc">按顺序输入地块四个角点的东坐标和北坐标，得到面积（鞋带公式）和周长。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shlE1">角点 1 东坐标（米）</label><input id="shlE1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN1">角点 1 北坐标（米）</label><input id="shlN1" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE2">角点 2 东坐标（米）</label><input id="shlE2" type="number" step="any" value="50"></div>
+    <div class="field"><label for="shlN2">角点 2 北坐标（米）</label><input id="shlN2" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlE3">角点 3 东坐标（米）</label><input id="shlE3" type="number" step="any" value="55"></div>
+    <div class="field"><label for="shlN3">角点 3 北坐标（米）</label><input id="shlN3" type="number" step="any" value="40"></div>
+    <div class="field"><label for="shlE4">角点 4 东坐标（米）</label><input id="shlE4" type="number" step="any" value="0"></div>
+    <div class="field"><label for="shlN4">角点 4 北坐标（米）</label><input id="shlN4" type="number" step="any" value="30"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">面积（平方米）</span><span class="big" id="shlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>面积（公顷）</span><b id="shlH" dir="ltr">—</b></div>
+    <div class="rrow"><span>周长（米）</span><b id="shlP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>面积 = ½ × |Σ（Eᵢ × Nᵢ₊₁ − Eᵢ₊₁ × Nᵢ）|，即高斯鞋带公式；角点须按顺时针或逆时针顺序输入。周长 = 各边长之和。1 公顷 = 10,000 平方米。</span></p>
+</div>
+<!--/shl-->
+
   <div hidden></div>
 <article class="article"><div class="article-body">
   <h2>方位角与象限角</h2>
@@ -231,6 +256,7 @@
   <div class="faq-item"><div class="faq-q">十进制度如何换算成度分秒？</div><div class="faq-a">整数部分为度，小数部分 × 60 为分，分的小数部分 × 60 为秒。36.8699° = 36° 52′ 11.64″。</div></div>
   <div class="faq-item"><div class="faq-q">坡度百分比怎么换算成角度？</div><div class="faq-a">角度 = arctan(百分比 ÷ 100)。2.5% ≈ 1.43°，10% ≈ 5.71°，100% = 45°。</div></div>
   <div class="faq-item"><div class="faq-q">可以输入经纬度吗？</div><div class="faq-a">不可以。这些公式适用于以米为单位的平面坐标。</div></div>
+  <div class="faq-item"><div class="faq-q">如何用坐标计算地块面积？</div><div class="faq-a">用鞋带公式。角点 (0, 0)、(50, 0)、(55, 40)、(0, 30) 得 ½ × |2,000 + 1,650| = 1,825 平方米，即 0.1825 公顷。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -273,6 +299,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"工程测量计算器","item":"https://calcrely.com/zh/surveying-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"工程测量计算器","url":"https://calcrely.com/zh/surveying-calculator.html","description":"免费工程测量计算器：两点坐标反算距离和方位角，按方位角和距离正算新点坐标，度分秒与十进制度换算，以及两点高程间的坡度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由两点坐标计算方位角？", "acceptedAnswer": {"@type": "Answer", "text": "先求 ΔE 和 ΔN，方位角 = atan2(ΔE, ΔN)（度），若为负则加 360°。距离为 √(ΔE² + ΔN²)。"}}, {"@type": "Question", "name": "方位角和象限角有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "方位角自北顺时针 0°–360°；象限角是自北或南不超过 90° 的角，如 N 45° E 或 S 30° W。"}}, {"@type": "Question", "name": "十进制度如何换算成度分秒？", "acceptedAnswer": {"@type": "Answer", "text": "整数部分为度，小数部分 × 60 为分，分的小数部分 × 60 为秒。36.8699° = 36° 52′ 11.64″。"}}, {"@type": "Question", "name": "坡度百分比怎么换算成角度？", "acceptedAnswer": {"@type": "Answer", "text": "角度 = arctan(百分比 ÷ 100)。2.5% ≈ 1.43°，10% ≈ 5.71°，100% = 45°。"}}, {"@type": "Question", "name": "可以输入经纬度吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。这些公式适用于以米为单位的平面坐标。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由两点坐标计算方位角？", "acceptedAnswer": {"@type": "Answer", "text": "先求 ΔE 和 ΔN，方位角 = atan2(ΔE, ΔN)（度），若为负则加 360°。距离为 √(ΔE² + ΔN²)。"}}, {"@type": "Question", "name": "方位角和象限角有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "方位角自北顺时针 0°–360°；象限角是自北或南不超过 90° 的角，如 N 45° E 或 S 30° W。"}}, {"@type": "Question", "name": "十进制度如何换算成度分秒？", "acceptedAnswer": {"@type": "Answer", "text": "整数部分为度，小数部分 × 60 为分，分的小数部分 × 60 为秒。36.8699° = 36° 52′ 11.64″。"}}, {"@type": "Question", "name": "坡度百分比怎么换算成角度？", "acceptedAnswer": {"@type": "Answer", "text": "角度 = arctan(百分比 ÷ 100)。2.5% ≈ 1.43°，10% ≈ 5.71°，100% = 45°。"}}, {"@type": "Question", "name": "可以输入经纬度吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。这些公式适用于以米为单位的平面坐标。"}}, {"@type": "Question", "name": "如何用坐标计算地块面积？", "acceptedAnswer": {"@type": "Answer", "text": "用鞋带公式。角点 (0, 0)、(50, 0)、(55, 40)、(0, 30) 得 ½ × |2,000 + 1,650| = 1,825 平方米，即 0.1825 公顷。"}}]}</script>
 </body>
 </html>

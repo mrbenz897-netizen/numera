@@ -127,6 +127,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>За месяцы аренды считаются три суммы: (a) полученная HRA; (b) аренда минус десятая часть оклада + DA; (c) 50 % оклада + DA в восьми названных городах, иначе 40 %. Наименьшая не облагается, остаток HRA — облагаемая зарплата.</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Аренда для полного освобождения HRA</h2></div>
+  <p class="desc">Старый налоговый режим: какая ежемесячная аренда использует всё возможное освобождение HRA.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">Оклад + DA (₹ в месяц)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxH">Полученный HRA (₹ в месяц)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxM">Город</label><select id="hrxM"><option value="m" selected>Дели, Мумбаи, Калькутта или Ченнаи (50 %)</option><option value="n">Другой город (40 %)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Аренда для максимального освобождения (₹ в месяц)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Максимальное освобождение (₹ в месяц)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Максимальное освобождение (₹ в год)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Освобождается наименьшее из: полученный HRA, аренда − 10 % оклада + DA, 50 % (мегаполис) или 40 % оклада. Максимум достигается, когда аренда = эта сумма + 10 % оклада. В новом режиме освобождения HRA нет.</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>Таблица HRA</h2>
   <p>Необлагаемая HRA за полный год при неизменных зарплате и аренде:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Оклад + DA в месяц (₹)</th><th>HRA в месяц (₹)</th><th>Аренда в месяц (₹)</th><th>Без налога/год, 8 городов (₹)</th><th>Без налога/год, другие (₹)</th></tr></thead><tbody><tr><td>30 000</td><td dir="ltr">15 000</td><td dir="ltr">20 000</td><td dir="ltr">180 000</td><td dir="ltr">144 000</td></tr><tr><td>50 000</td><td dir="ltr">25 000</td><td dir="ltr">30 000</td><td dir="ltr">300 000</td><td dir="ltr">240 000</td></tr><tr><td>60 000</td><td dir="ltr">30 000</td><td dir="ltr">40 000</td><td dir="ltr">360 000</td><td dir="ltr">288 000</td></tr><tr><td>100 000</td><td dir="ltr">50 000</td><td dir="ltr">60 000</td><td dir="ltr">600 000</td><td dir="ltr">480 000</td></tr></tbody></table></div><p>Пример: оклад 60 000 ₹, HRA 30 000 ₹, аренда 40 000 ₹ в месяц в Бангалоре: 360 000 ₹ в год без налога. До 1 апреля 2026 г. для Бангалора было 40 %, то есть 288 000 ₹.</p>
@@ -147,6 +167,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Как рассчитывается льгота HRA?</div><div class="faq-a">Наименьшая из сумм: полученная HRA, аренда минус 10 % оклада + DA и 50 % (восемь городов) или 40 % оклада + DA.</div></div>
   <div class="faq-item"><div class="faq-q">Есть ли льгота в новом режиме?</div><div class="faq-a">Нет, только в старом режиме.</div></div>
+  <div class="faq-item"><div class="faq-q">Какую аренду платить для полного вычета HRA?</div><div class="faq-a">При окладе ₹50 000 и HRA ₹20 000 в мегаполисе: ₹20 000 + 10 % от ₹50 000 = ₹25 000 в месяц; освобождается ₹2,4 лакха в год.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HRA Индия (House Rent Allowance)","item":"https://calcrely.com/ru/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор HRA Индия (House Rent Allowance)","url":"https://calcrely.com/ru/hra-calculator.html","description":"Калькулятор HRA для Индии: необлагаемая и облагаемая часть House Rent Allowance в старом налоговом режиме, с лимитом 50 % для восьми городов с 2026-27.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается льгота HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Наименьшая из сумм: полученная HRA, аренда минус 10 % оклада + DA и 50 % (восемь городов) или 40 % оклада + DA."}}, {"@type": "Question", "name": "Есть ли льгота в новом режиме?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, только в старом режиме."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается льгота HRA?", "acceptedAnswer": {"@type": "Answer", "text": "Наименьшая из сумм: полученная HRA, аренда минус 10 % оклада + DA и 50 % (восемь городов) или 40 % оклада + DA."}}, {"@type": "Question", "name": "Есть ли льгота в новом режиме?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, только в старом режиме."}}, {"@type": "Question", "name": "Какую аренду платить для полного вычета HRA?", "acceptedAnswer": {"@type": "Answer", "text": "При окладе ₹50 000 и HRA ₹20 000 в мегаполисе: ₹20 000 + 10 % от ₹50 000 = ₹25 000 в месяц; освобождается ₹2,4 лакха в год."}}]}</script>
 </body>
 </html>

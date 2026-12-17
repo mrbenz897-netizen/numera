@@ -127,6 +127,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Pour les mois de location, trois montants : (a) HRA reçue ; (b) loyer moins un dixième de base + DA ; (c) 50 % de base + DA dans les huit villes citées, sinon 40 %. Le plus petit est exonéré ; le reste de la HRA est un salaire imposable.</span></p>
 </div>
 
+<!--hrx-->
+<div class="calc" id="hrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Loyer nécessaire pour l’exonération HRA maximale</h2></div>
+  <p class="desc">Ancien régime fiscal : trouvez le loyer mensuel à partir duquel toute l’exonération HRA possible est utilisée.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hrxS">Salaire de base + DA (₹ par mois)</label><input id="hrxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxH">HRA reçue (₹ par mois)</label><input id="hrxH" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="hrxM">Ville</label><select id="hrxM"><option value="m" selected>Delhi, Mumbai, Kolkata ou Chennai (50 %)</option><option value="n">Autre ville (40 %)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Loyer pour l’exonération maximale (₹ par mois)</span><span class="big" id="hrxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Exonération maximale (₹ par mois)</span><b id="hrxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Exonération maximale (₹ par an)</span><b id="hrxY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’exonération est le plus faible de : HRA reçue, loyer − 10 % du salaire de base + DA, 50 % (métropole) ou 40 % du salaire. Le maximum est atteint quand loyer = ce montant + 10 % du salaire. Le nouveau régime n’accorde pas d’exonération HRA.</span></p>
+</div>
+<!--/hrx-->
+
 <article class="article"><div class="article-body">
   <h2>Tableau HRA</h2>
   <p>HRA exonérée sur une année complète, salaire et loyer constants :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Base + DA par mois (₹)</th><th>HRA par mois (₹)</th><th>Loyer par mois (₹)</th><th>Exonéré/an, 8 villes (₹)</th><th>Exonéré/an, autres (₹)</th></tr></thead><tbody><tr><td>30 000</td><td dir="ltr">15 000</td><td dir="ltr">20 000</td><td dir="ltr">180 000</td><td dir="ltr">144 000</td></tr><tr><td>50 000</td><td dir="ltr">25 000</td><td dir="ltr">30 000</td><td dir="ltr">300 000</td><td dir="ltr">240 000</td></tr><tr><td>60 000</td><td dir="ltr">30 000</td><td dir="ltr">40 000</td><td dir="ltr">360 000</td><td dir="ltr">288 000</td></tr><tr><td>100 000</td><td dir="ltr">50 000</td><td dir="ltr">60 000</td><td dir="ltr">600 000</td><td dir="ltr">480 000</td></tr></tbody></table></div><p>Exemple : base 60 000 ₹, HRA 30 000 ₹, loyer 40 000 ₹ par mois à Bengaluru : 360 000 ₹ exonérés par an. Avant le 1er avril 2026, Bengaluru était à 40 %, soit 288 000 ₹.</p>
@@ -147,6 +167,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Comment calcule-t-on l’exonération HRA ?</div><div class="faq-a">Plus petit montant entre la HRA reçue, le loyer moins 10 % de base + DA, et 50 % (huit villes) ou 40 % de base + DA.</div></div>
   <div class="faq-item"><div class="faq-q">L’exonération existe-t-elle dans le nouveau régime ?</div><div class="faq-a">Non, seulement dans l’ancien régime.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel loyer pour obtenir toute l’exonération HRA ?</div><div class="faq-a">Avec ₹50 000 de base et ₹20 000 de HRA en métropole : ₹20 000 + 10 % de ₹50 000 = ₹25 000 par mois, soit ₹2,4 lakh exonérés par an.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul HRA Inde (House Rent Allowance)","item":"https://calcrely.com/fr/hra-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul HRA Inde (House Rent Allowance)","url":"https://calcrely.com/fr/hra-calculator.html","description":"Calcul HRA Inde : part exonérée et imposable de la House Rent Allowance dans l’ancien régime fiscal, avec le plafond de 50 % pour huit villes à partir de 2026-27.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on l’exonération HRA ?", "acceptedAnswer": {"@type": "Answer", "text": "Plus petit montant entre la HRA reçue, le loyer moins 10 % de base + DA, et 50 % (huit villes) ou 40 % de base + DA."}}, {"@type": "Question", "name": "L’exonération existe-t-elle dans le nouveau régime ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, seulement dans l’ancien régime."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on l’exonération HRA ?", "acceptedAnswer": {"@type": "Answer", "text": "Plus petit montant entre la HRA reçue, le loyer moins 10 % de base + DA, et 50 % (huit villes) ou 40 % de base + DA."}}, {"@type": "Question", "name": "L’exonération existe-t-elle dans le nouveau régime ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, seulement dans l’ancien régime."}}, {"@type": "Question", "name": "Quel loyer pour obtenir toute l’exonération HRA ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec ₹50 000 de base et ₹20 000 de HRA en métropole : ₹20 000 + 10 % de ₹50 000 = ₹25 000 par mois, soit ₹2,4 lakh exonérés par an."}}]}</script>
 </body>
 </html>

@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Capitalisés : capital final = C × (1 + t/n)^(périodes complètes) × (1 + t × durée restante), n = nombre de capitalisations par an. Intérêts simples = C × t × années. Avec versement : C × t/12 par mois ou C × t/4 par trimestre, et le capital C rendu à l’échéance. Rendement effectif = (1 + t/n)^n − 1.</span></p>
 </div>
 
+<!--fdx-->
+<div class="calc" id="fdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Rendement réel d’un dépôt à terme après impôt et inflation</h2></div>
+  <p class="desc">En Inde, les intérêts d’un FD sont imposés à votre tranche. Voyez ce que rapporte vraiment votre taux après impôt et hausse des prix.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdxR">Taux du FD (% par an)</label><input id="fdxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="fdxT">Votre tranche d’impôt, cess compris (%)</label><input id="fdxT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fdxN">Inflation (% par an)</label><input id="fdxN" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rendement réel après impôt et inflation</span><span class="big" id="fdxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Taux après impôt</span><b id="fdxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intérêts conservés pour ₹1 lakh par an (₹)</span><b id="fdxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Taux après impôt = taux × (1 − tranche) ; rendement réel = (1 + taux après impôt) ÷ (1 + inflation) − 1. Les intérêts s’ajoutent au revenu chaque année ; le TDS de 10 % n’est qu’un acompte.</span></p>
+</div>
+<!--/fdx-->
+
 <article class="article"><div class="article-body">
   <h2>Tableau du dépôt à terme</h2>
   <p>100 000 capitalisés chaque année, aux taux courants :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taux</th><th>1 an(s)</th><th>3 an(s)</th><th>5 an(s)</th><th>10 an(s)</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">106 000,00</td><td dir="ltr">119 101,60</td><td dir="ltr">133 822,56</td><td dir="ltr">179 084,77</td></tr><tr><td>6,5 %</td><td dir="ltr">106 500,00</td><td dir="ltr">120 794,96</td><td dir="ltr">137 008,67</td><td dir="ltr">187 713,75</td></tr><tr><td>7,0 %</td><td dir="ltr">107 000,00</td><td dir="ltr">122 504,30</td><td dir="ltr">140 255,17</td><td dir="ltr">196 715,14</td></tr><tr><td>7,5 %</td><td dir="ltr">107 500,00</td><td dir="ltr">124 229,69</td><td dir="ltr">143 562,93</td><td dir="ltr">206 103,16</td></tr><tr><td>8,0 %</td><td dir="ltr">108 000,00</td><td dir="ltr">125 971,20</td><td dir="ltr">146 932,81</td><td dir="ltr">215 892,50</td></tr></tbody></table></div><p>Exemple : 100 000 à 7 % pendant 5 ans donnent 140 255,17, soit 40 255,17 d’intérêts ; en intérêts simples, 35 000 seulement.</p>
@@ -145,6 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Comment calculer les intérêts d’un dépôt à terme ?</div><div class="faq-a">Capitalisés chaque année : capital final = montant × (1 + taux)^années. 100 000 à 7 % sur 5 ans = 140 255,17.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence entre taux nominal et rendement effectif ?</div><div class="faq-a">Le rendement effectif tient compte de la capitalisation : 7 % capitalisés chaque mois = 7,23 % par an.</div></div>
+  <div class="faq-item"><div class="faq-q">Un dépôt à terme bat-il l’inflation après impôt ?</div><div class="faq-a">Souvent non. À 7 % dans la tranche de 30 %, il reste 4,9 % ; avec 5 % d’inflation, le rendement réel est d’environ −0,1 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul dépôt à terme","item":"https://calcrely.com/fr/fd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul dépôt à terme","url":"https://calcrely.com/fr/fd-calculator.html","description":"Calcul de dépôt à terme : capital à l’échéance et intérêts, capitalisation annuelle, trimestrielle ou mensuelle ou intérêts versés, durée en années, mois, jours.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les intérêts d’un dépôt à terme ?", "acceptedAnswer": {"@type": "Answer", "text": "Capitalisés chaque année : capital final = montant × (1 + taux)^années. 100 000 à 7 % sur 5 ans = 140 255,17."}}, {"@type": "Question", "name": "Quelle différence entre taux nominal et rendement effectif ?", "acceptedAnswer": {"@type": "Answer", "text": "Le rendement effectif tient compte de la capitalisation : 7 % capitalisés chaque mois = 7,23 % par an."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les intérêts d’un dépôt à terme ?", "acceptedAnswer": {"@type": "Answer", "text": "Capitalisés chaque année : capital final = montant × (1 + taux)^années. 100 000 à 7 % sur 5 ans = 140 255,17."}}, {"@type": "Question", "name": "Quelle différence entre taux nominal et rendement effectif ?", "acceptedAnswer": {"@type": "Answer", "text": "Le rendement effectif tient compte de la capitalisation : 7 % capitalisés chaque mois = 7,23 % par an."}}, {"@type": "Question", "name": "Un dépôt à terme bat-il l’inflation après impôt ?", "acceptedAnswer": {"@type": "Answer", "text": "Souvent non. À 7 % dans la tranche de 30 %, il reste 4,9 % ; avec 5 % d’inflation, le rendement réel est d’environ −0,1 %."}}]}</script>
 </body>
 </html>

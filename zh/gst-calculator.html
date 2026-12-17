@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>加税：GST = 不含税价 × 税率 ÷ 100；总额 = 不含税价 + GST。扣税：不含税价 = 含税价 ÷（1 + 税率 ÷ 100）；GST = 含税价 − 不含税价。同一邦内 CGST 和 SGST 各占一半（18% 时为 9% + 9%）；跨邦时 IGST = CGST + SGST，作为一笔税额收取。</span></p>
 </div>
 
+<!--gtc-->
+<div class="calc" id="gtc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>抵扣进项税后应缴 GST</h2></div>
+  <p class="desc">已注册 GST 的企业：销项 GST 减去采购时支付的进项 GST，就是实际要缴的税。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gtcS">本期销售额（不含 GST，卢比）</label><input id="gtcS" type="number" step="any" min="0" value="500000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcU">经营采购额（不含 GST，卢比）</label><input id="gtcU" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcR">GST 税率（%）</label><input id="gtcR" type="number" step="any" min="0" value="18" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">应缴 GST（卢比；负数 = 留抵结转）</span><span class="big" id="gtcN" dir="ltr">—</span></div>
+    <div class="rrow"><span>销项 GST（卢比）</span><b id="gtcO" dir="ltr">—</b></div>
+    <div class="rrow"><span>进项税抵扣（卢比）</span><b id="gtcC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gtcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>应缴 = 销项 GST − 进项抵扣。只有凭供应商已申报（显示在 GSTR-2B）的合格发票采购的经营用品才可抵扣；简易征收（composition）纳税人不能抵扣。</span></p>
+</div>
+<!--/gtc-->
+
 <article class="article"><div class="article-body">
   <h2>GST 计算示例</h2>
   <p>不含税价 1,000 卢比、税率 18% 的商品，GST 为 180 卢比，发票总额 1,180 卢比：同一邦内为 90 卢比 CGST 加 90 卢比 SGST，跨邦销售则为 180 卢比 IGST。反过来，含税价 1,180 卢比、税率 18%，不含税价为 1,180 ÷ 1.18 = 1,000 卢比。常见错误是直接从含税价中减去 18%，那样得到 212.40 卢比，而实际所含税额是 180 卢比。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>GST 税率</th><th>CGST</th><th>SGST / UTGST</th><th>IGST（跨邦）</th><th>典型商品</th></tr></thead><tbody><tr><td>5%</td><td dir="ltr">2.5%</td><td dir="ltr">2.5%</td><td dir="ltr">5%</td><td dir="ltr">大多数药品、黄油和酥油等包装食品、肥皂、洗发水、牙膏、自行车</td></tr><tr><td>18%</td><td dir="ltr">9%</td><td dir="ltr">9%</td><td dir="ltr">18%</td><td dir="ltr">大多数商品和服务，包括空调、电视、水泥和小型汽车</td></tr><tr><td>40%</td><td dir="ltr">20%</td><td dir="ltr">20%</td><td dir="ltr">40%</td><td dir="ltr">含糖或调味碳酸饮料、350cc 以上摩托车、游艇、私人飞机</td></tr><tr><td>3%</td><td dir="ltr">1.5%</td><td dir="ltr">1.5%</td><td dir="ltr">3%</td><td dir="ltr">黄金、白银、铂金和珠宝</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">如何从含税价中扣出 GST？</div><div class="faq-a">含税价 ÷（1 + 税率）。18% 时：1,180 ÷ 1.18 = 1,000 卢比不含税，所含 GST 为 180 卢比。</div></div>
   <div class="faq-item"><div class="faq-q">印度现在的 GST 税率是多少？</div><div class="faq-a">自2025年9月22日起，大多数商品和服务为 5% 或 18%，少数奢侈品和有害商品为 40%，黄金、白银和珠宝为 3%，部分商品免税。</div></div>
   <div class="faq-item"><div class="faq-q">什么时候征收 IGST？</div><div class="faq-a">跨邦供应和进口征收 IGST；同一邦内征收 CGST + SGST。IGST 等于两者之和。</div></div>
+  <div class="faq-item"><div class="faq-q">应缴 GST 怎么算？</div><div class="faq-a">销项减进项。18% 税率下销售 5 lakh、采购 3 lakh：90,000 − 54,000 = 36,000 卢比应缴。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度GST税率计算器（CGST、SGST、IGST）","item":"https://calcrely.com/zh/gst-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度GST税率计算器（CGST、SGST、IGST）","url":"https://calcrely.com/zh/gst-calculator.html","description":"印度GST税率计算器：按 5%、18%、40%（黄金 3%）加税或从含税价中扣税，并拆分为 CGST/SGST 或 IGST，采用2025年9月22日起的新税率。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GST 怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "不含税金额 × 税率。18% 时：1,000 卢比 × 0.18 = 180 卢比 GST，总额 1,180 卢比；邦内为 90 卢比 CGST 和 90 卢比 SGST。"}}, {"@type": "Question", "name": "如何从含税价中扣出 GST？", "acceptedAnswer": {"@type": "Answer", "text": "含税价 ÷（1 + 税率）。18% 时：1,180 ÷ 1.18 = 1,000 卢比不含税，所含 GST 为 180 卢比。"}}, {"@type": "Question", "name": "印度现在的 GST 税率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "自2025年9月22日起，大多数商品和服务为 5% 或 18%，少数奢侈品和有害商品为 40%，黄金、白银和珠宝为 3%，部分商品免税。"}}, {"@type": "Question", "name": "什么时候征收 IGST？", "acceptedAnswer": {"@type": "Answer", "text": "跨邦供应和进口征收 IGST；同一邦内征收 CGST + SGST。IGST 等于两者之和。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GST 怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "不含税金额 × 税率。18% 时：1,000 卢比 × 0.18 = 180 卢比 GST，总额 1,180 卢比；邦内为 90 卢比 CGST 和 90 卢比 SGST。"}}, {"@type": "Question", "name": "如何从含税价中扣出 GST？", "acceptedAnswer": {"@type": "Answer", "text": "含税价 ÷（1 + 税率）。18% 时：1,180 ÷ 1.18 = 1,000 卢比不含税，所含 GST 为 180 卢比。"}}, {"@type": "Question", "name": "印度现在的 GST 税率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "自2025年9月22日起，大多数商品和服务为 5% 或 18%，少数奢侈品和有害商品为 40%，黄金、白银和珠宝为 3%，部分商品免税。"}}, {"@type": "Question", "name": "什么时候征收 IGST？", "acceptedAnswer": {"@type": "Answer", "text": "跨邦供应和进口征收 IGST；同一邦内征收 CGST + SGST。IGST 等于两者之和。"}}, {"@type": "Question", "name": "应缴 GST 怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "销项减进项。18% 税率下销售 5 lakh、采购 3 lakh：90,000 − 54,000 = 36,000 卢比应缴。"}}]}</script>
 </body>
 </html>

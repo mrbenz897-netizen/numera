@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Начислить GST: GST = цена без налога × ставка ÷ 100; итого = цена + GST. Выделить GST: цена без налога = цена с GST ÷ (1 + ставка ÷ 100); GST = цена с GST − цена без налога. Внутри штата CGST и SGST — по половине (9 % + 9 % при 18 %); между штатами IGST = CGST + SGST одной суммой.</span></p>
 </div>
 
+<!--gtc-->
+<div class="calc" id="gtc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GST к уплате после вычета входного налога</h2></div>
+  <p class="desc">Для зарегистрированного бизнеса: GST с продаж минус GST, уплаченный при покупках, — это то, что реально платится в бюджет.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gtcS">Продажи за период без GST (₹)</label><input id="gtcS" type="number" step="any" min="0" value="500000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcU">Закупки для бизнеса без GST (₹)</label><input id="gtcU" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="gtcR">Ставка GST (%)</label><input id="gtcR" type="number" step="any" min="0" value="18" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GST к уплате (₹; минус — переносимый кредит)</span><span class="big" id="gtcN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Исходящий GST с продаж (₹)</span><b id="gtcO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Входной налоговый кредит (₹)</span><b id="gtcC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gtcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>К уплате = исходящий GST − входной кредит. Вычет разрешён только по закупкам для бизнеса с корректным счётом, который поставщик отразил в отчётности (GSTR-2B). На упрощённой схеме (composition) вычета нет.</span></p>
+</div>
+<!--/gtc-->
+
 <article class="article"><div class="article-body">
   <h2>Примеры расчёта GST</h2>
   <p>Товар за 1 000 ₹ без налога при ставке 18 % несёт 180 ₹ GST — счёт на 1 180 ₹: 90 ₹ CGST и 90 ₹ SGST внутри штата или 180 ₹ IGST при продаже в другой штат. Наоборот, цена 1 180 ₹ с GST 18 % — это 1 180 ÷ 1,18 = 1 000 ₹ без налога. Частая ошибка — вычесть 18 % из итоговой цены: получится 212,40 ₹ вместо фактических 180 ₹.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ставка GST</th><th>CGST</th><th>SGST / UTGST</th><th>IGST (между штатами)</th><th>Типичные товары</th></tr></thead><tbody><tr><td>5%</td><td dir="ltr">2,5%</td><td dir="ltr">2,5%</td><td dir="ltr">5%</td><td dir="ltr">Большинство лекарств, упакованные продукты вроде масла и гхи, мыло, шампунь, зубная паста, велосипеды</td></tr><tr><td>18%</td><td dir="ltr">9%</td><td dir="ltr">9%</td><td dir="ltr">18%</td><td dir="ltr">Большинство товаров и услуг, в том числе кондиционеры, телевизоры, цемент, малолитражные автомобили</td></tr><tr><td>40%</td><td dir="ltr">20%</td><td dir="ltr">20%</td><td dir="ltr">40%</td><td dir="ltr">Сладкие или ароматизированные газированные напитки, мотоциклы свыше 350 см³, яхты, частные самолёты</td></tr><tr><td>3%</td><td dir="ltr">1,5%</td><td dir="ltr">1,5%</td><td dir="ltr">3%</td><td dir="ltr">Золото, серебро, платина и ювелирные изделия</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Как выделить GST из цены?</div><div class="faq-a">Цена с GST ÷ (1 + ставка). При 18 %: 1 180 ₹ ÷ 1,18 = 1 000 ₹ без налога, GST в цене — 180 ₹.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько НДС (GST) в Индии?</div><div class="faq-a">С 22 сентября 2025 года в основном 5 % или 18 %, 40 % для короткого списка вредных и роскошных товаров и 3 % для золота, серебра и украшений; часть товаров освобождена.</div></div>
   <div class="faq-item"><div class="faq-q">Когда применяется IGST?</div><div class="faq-a">При поставках между штатами и импорте; внутри штата — CGST + SGST. IGST равен их сумме.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать GST к уплате?</div><div class="faq-a">Исходящий GST минус входной кредит. Продажи ₹5 лакхов и закупки ₹3 лакха по 18 %: ₹90 000 − ₹54 000 = ₹36 000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"НДС в Индии (GST): калькулятор CGST, SGST и IGST","item":"https://calcrely.com/ru/gst-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"НДС в Индии (GST): калькулятор CGST, SGST и IGST","url":"https://calcrely.com/ru/gst-calculator.html","description":"НДС в Индии (GST): начислите или выделите налог на товары и услуги по ставкам 5, 18, 40 % (3 % на золото) и разделите его на CGST и SGST или IGST.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать GST?", "acceptedAnswer": {"@type": "Answer", "text": "Сумма без налога × ставка. При 18 %: 1 000 ₹ × 0,18 = 180 ₹ GST, итого 1 180 ₹; внутри штата 90 ₹ CGST и 90 ₹ SGST."}}, {"@type": "Question", "name": "Как выделить GST из цены?", "acceptedAnswer": {"@type": "Answer", "text": "Цена с GST ÷ (1 + ставка). При 18 %: 1 180 ₹ ÷ 1,18 = 1 000 ₹ без налога, GST в цене — 180 ₹."}}, {"@type": "Question", "name": "Сколько НДС (GST) в Индии?", "acceptedAnswer": {"@type": "Answer", "text": "С 22 сентября 2025 года в основном 5 % или 18 %, 40 % для короткого списка вредных и роскошных товаров и 3 % для золота, серебра и украшений; часть товаров освобождена."}}, {"@type": "Question", "name": "Когда применяется IGST?", "acceptedAnswer": {"@type": "Answer", "text": "При поставках между штатами и импорте; внутри штата — CGST + SGST. IGST равен их сумме."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать GST?", "acceptedAnswer": {"@type": "Answer", "text": "Сумма без налога × ставка. При 18 %: 1 000 ₹ × 0,18 = 180 ₹ GST, итого 1 180 ₹; внутри штата 90 ₹ CGST и 90 ₹ SGST."}}, {"@type": "Question", "name": "Как выделить GST из цены?", "acceptedAnswer": {"@type": "Answer", "text": "Цена с GST ÷ (1 + ставка). При 18 %: 1 180 ₹ ÷ 1,18 = 1 000 ₹ без налога, GST в цене — 180 ₹."}}, {"@type": "Question", "name": "Сколько НДС (GST) в Индии?", "acceptedAnswer": {"@type": "Answer", "text": "С 22 сентября 2025 года в основном 5 % или 18 %, 40 % для короткого списка вредных и роскошных товаров и 3 % для золота, серебра и украшений; часть товаров освобождена."}}, {"@type": "Question", "name": "Когда применяется IGST?", "acceptedAnswer": {"@type": "Answer", "text": "При поставках между штатами и импорте; внутри штата — CGST + SGST. IGST равен их сумме."}}, {"@type": "Question", "name": "Как рассчитать GST к уплате?", "acceptedAnswer": {"@type": "Answer", "text": "Исходящий GST минус входной кредит. Продажи ₹5 лакхов и закупки ₹3 лакха по 18 %: ₹90 000 − ₹54 000 = ₹36 000."}}]}</script>
 </body>
 </html>
