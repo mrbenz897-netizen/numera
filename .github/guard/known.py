@@ -436,6 +436,11 @@ V = [
   {'zkDue': T('0')}),
  ('zakat-calculator.html', {'zkCash': 5000, 'zkGoldG': 0, 'zkGoldK': '21', 'zkGoldPrice': 120.43, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'silver'},
   {'zkNisabVal': 595 * 1.6, 'zkDue': 125}),
+ ('zakat-calculator.html', {'zkCash': 0, 'zkGoldG': 50, 'zkGoldK': '21', 'zkGold2G': 50, 'zkGold2K': '18', 'zkGoldPrice': 100, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'gold'},
+  {'zkPure': 81.25, 'zkGoldVal': 8125, 'zkDue': T('0')}),
+ ('zakat-calculator.html', {'zkCash': 0, 'zkGoldG': 60, 'zkGoldK': '21', 'zkGold2G': 50, 'zkGold2K': '18', 'zkGoldPrice': 100, 'zkJewelG': 0, 'zkJewelRule': 'include', 'zkSilverG': 0, 'zkSilverPrice': 1.6, 'zkInvest': 0, 'zkRecv': 0, 'zkDebts': 0, 'zkNisab': 'gold'},
+  {'zkPure': 90, 'zkGoldVal': 9000, 'zkDue': 225}),
+ ('age-calculator.html', {'agBirth': '1990-05-15', 'agTo': '2027-03-01', 'agBirth2': '1993-11-03'}, {'agDays': 13439}),
  ('hijri-date-converter.html', {'hjHDay': 1, 'hjHMonth': '9', 'hjHYear': 1448}, {'hjHNum': T('2027-02-08')}),
  ('ramadan-countdown.html', {'rdYear': 1448}, {'rdYStart': T('8'), 'rdYEid': T('9')}),
 ]

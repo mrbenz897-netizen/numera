@@ -1653,7 +1653,7 @@ function vatCalc(){
    scholarly opinions that the visitor chooses; nothing here marks one of them as the only valid view. */
 const ZK_MAX = {money: 1e13, grams: 1e7, price: 1e9};
 const ZK_KARATS = [24, 22, 21, 18, 14];
-const ZK_NUM_KEYS = ['cash', 'goldG', 'goldPrice', 'jewelG', 'silverG', 'silverPrice', 'invest', 'recv', 'debts'];
+const ZK_NUM_KEYS = ['cash', 'goldG', 'gold2G', 'goldPrice', 'jewelG', 'silverG', 'silverPrice', 'invest', 'recv', 'debts'];
 function zkParseNumber(raw, opts){
   opts = opts || {};
   let s = String(raw == null ? '' : raw)
@@ -1684,7 +1684,7 @@ function zkParseNumber(raw, opts){
   return {ok: true, empty: false, value: v};
 }
 function zkCents(x){ return Math.round(+(x * 100).toPrecision(15)); }
-/* input: {cash, goldG, karat, goldPrice, jewelG, jewelRule:'include'|'exclude', silverG, silverPrice, invest, recv, debts,
+/* input: {cash, goldG, karat, gold2G, karat2 (optional second karat), goldPrice, jewelG, jewelRule:'include'|'exclude', silverG, silverPrice, invest, recv, debts,
            nisabStd:'gold'|'gold21'|'silver'}; numbers >= 0, or null/undefined for an empty field.
    Prices are per gram in the visitor's currency (24K gold, silver). All money results are integer cents. */
 function zakatEngine(inp){
@@ -1699,6 +1699,8 @@ function zakatEngine(inp){
   });
   const karat = Number(inp.karat == null ? 24 : inp.karat);
   if(ZK_KARATS.indexOf(karat) < 0) errors.push({field: 'karat', code: 'invalid'});
+  const karat2 = Number(inp.karat2 == null ? 18 : inp.karat2);
+  if(ZK_KARATS.indexOf(karat2) < 0) errors.push({field: 'karat2', code: 'invalid'});
   const rule = inp.jewelRule === 'exclude' ? 'exclude' : 'include';
   const std = ['gold', 'gold21', 'silver'].indexOf(inp.nisabStd) >= 0 ? inp.nisabStd : 'gold';
   if(!errors.length && v.jewelG > v.goldG) errors.push({field: 'jewelG', code: 'jewelGtGold'});
@@ -1706,10 +1708,10 @@ function zakatEngine(inp){
   if(errors.length) return base;
   const taxableG = rule === 'exclude' ? v.goldG - v.jewelG : v.goldG;
   const r = Object.assign(base, {ok: true,
-    pureGoldG: taxableG * karat / 24, totalPureGoldG: v.goldG * karat / 24,
+    pureGoldG: taxableG * karat / 24 + v.gold2G * karat2 / 24, totalPureGoldG: v.goldG * karat / 24 + v.gold2G * karat2 / 24,
     excludedPureG: rule === 'exclude' ? v.jewelG * karat / 24 : 0,
     goldValueC: null, silverValueC: null, assetsC: null, debtsC: zkCents(v.debts), netC: null, nisabC: null, zakatC: null});
-  const needGold = taxableG > 0 && !(v.goldPrice > 0), needSilver = v.silverG > 0 && !(v.silverPrice > 0);
+  const needGold = (taxableG > 0 || v.gold2G > 0) && !(v.goldPrice > 0), needSilver = v.silverG > 0 && !(v.silverPrice > 0);
   const nisabPrice = std === 'silver' ? v.silverPrice : v.goldPrice;
   if(needGold) warnings.push({field: 'goldPrice', code: 'needGoldPrice'});
   if(needSilver) warnings.push({field: 'silverPrice', code: 'needSilverPrice'});
@@ -1921,7 +1923,7 @@ function zkMsg(key, vars){
 }
 
 /* ---- DOM binding ---- */
-const ZK_FIELDS = {cash: ['zkCash', 'money'], goldG: ['zkGoldG', 'grams'], goldPrice: ['zkGoldPrice', 'price'], jewelG: ['zkJewelG', 'grams'],
+const ZK_FIELDS = {cash: ['zkCash', 'money'], goldG: ['zkGoldG', 'grams'], gold2G: ['zkGold2G', 'grams'], goldPrice: ['zkGoldPrice', 'price'], jewelG: ['zkJewelG', 'grams'],
   silverG: ['zkSilverG', 'grams'], silverPrice: ['zkSilverPrice', 'price'], invest: ['zkInvest', 'money'], recv: ['zkRecv', 'money'], debts: ['zkDebts', 'money']};
 function zkCur(){ return (typeof window.numeraCurrency === 'function') ? window.numeraCurrency() : 'USD'; }
 function zakatRead(){
@@ -1933,6 +1935,7 @@ function zakatRead(){
     if(!r.ok){ parseErrors.push({field: k, code: r.code}); inp[k] = null; } else inp[k] = r.empty ? null : r.value;
   });
   inp.karat = parseFloat($('zkGoldK') ? $('zkGoldK').value : 24);
+  inp.karat2 = parseFloat($('zkGold2K') ? $('zkGold2K').value : 18);
   inp.jewelRule = $('zkJewelRule') ? $('zkJewelRule').value : 'include';
   inp.nisabStd = $('zkNisab') ? $('zkNisab').value : 'gold';
   return {inp, parseErrors};
