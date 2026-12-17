@@ -2192,6 +2192,20 @@ function hijriMonthLength(y, m){
   const ny = m === 12 ? y + 1 : y, nm = m === 12 ? 1 : m + 1;
   const b = fromHijri(ny, nm, 1); return b ? Math.round((b - a) / 864e5) : 30;
 }
+/* Zakat hawl helper (17 Dec 2026): same Umm al-Qura date one Hijri year later; if that day does not exist, the month's last day. */
+function zkHawlCalc(){
+  const inp = $('zkHawlStart'); if(!inp) return;
+  const ids = ['zkHawlH', 'zkHawlEnd', 'zkHawlLeft'], none = () => ids.forEach(i => setT(i, '—'));
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(inp.value || ''); if(!m) return none();
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)), h = toHijri(d); if(!h) return none();
+  const end = fromHijri(h.y + 1, h.m, Math.min(h.d, hijriMonthLength(h.y + 1, h.m))); if(!end) return none();
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate(), 12), left = Math.round((end - today) / 864e5);
+  const l = pageLangCode(), hf = x => { try { return new Intl.DateTimeFormat(l === 'ar' ? 'ar-SA-u-ca-islamic-umalqura-nu-latn' : l + '-u-ca-islamic-umalqura-nu-latn', {timeZone:'UTC', year:'numeric', month:'long', day:'numeric'}).format(x); } catch(_) { return fmtHijri(x); } };
+  /* Arabic number agreement: 1 يوم واحد, 2 يومان, 3-10 أيام, 11+ يومًا */
+  const days = n => l !== 'ar' ? String(n) : n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? n + ' أيام' : n + ' يومًا';
+  setT('zkHawlH', hf(d)); setT('zkHawlEnd', fmtGreg(end) + ' — ' + hf(end));
+  setT('zkHawlLeft', left > 0 ? tr('zkHawlN').replace('{n}', days(left)) : left === 0 ? tr('zkHawlToday') : tr('zkHawlDone').replace('{n}', days(-left)));
+}
 function pageLangCode(){ return (document.documentElement && document.documentElement.lang) || 'en'; }
 function fmtHijri(date){
   const l = pageLangCode();
@@ -3173,7 +3187,7 @@ const CALCULATORS = ['calcFx',
   ,'wcCalc','dewCalc','ciCalc','zscoreCalc','carLoan','ccPayoff','leasePay','fvAnnuity'
   ,'rule72','sphereCalc','arcSector','bacCalc','paceCalc','corrCalc','sampleSize','ltvCac'
   ,'solarCalc','mpgCalc','wordCount','distPointsCalc'
-  ,'vatCalc','zakatCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc','ugGpaCalc','ugMarkCalc','ugTargetCalc','ramadanCalc','ramadanYearCalc','zakatFitrCalc','fidyaCalc'];
+  ,'vatCalc','zakatCalc','zkHawlCalc','eosCalc','hijriCalc','weightedCalc','calPageCalc','bmiPageCalc','pctPageCalc','agePageCalc','sciCalc','landCoordsCalc','landQuadCalc','landTriCalc','landTrapCalc','rebarCalc','brickCalc','concreteMixCalc','plasterCalc','tileBoxCalc','svInverseCalc','svPolarCalc','svAngleCalc','svGradeCalc','cutFillCalc','trenchCalc','pitCalc','ugGpaCalc','ugMarkCalc','ugTargetCalc','ramadanCalc','ramadanYearCalc','zakatFitrCalc','fidyaCalc'];
 function syncShapeFields(){
   document.querySelectorAll('[data-shape]').forEach(el => {
     const [selId, list] = el.getAttribute('data-shape').split(':');
