@@ -131,6 +131,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Volume = length × width × thickness (or π/4 × diameter² × height) × count × (1 + waste). Cement-content mixes use 0.4 m³ sand and 0.8 m³ gravel per m³; nominal mixes 1 : s : 2s use a dry-volume factor of 1.54. Example: 5 × 4 × 0.15 m slab + 5% = 3.15 m³ → 350 kg/m³ = 1,103 kg cement = 23 bags of 50 kg.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Concrete Strength by Age</h2></div>
+  <p class="desc">Estimate how strong moist-cured concrete is after a number of days compared with its 28-day design strength.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">28-day design strength (MPa or psi)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="gkxD">Age of the concrete (days)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gkxC">Cement type</label><select id="gkxC"><option value="I" selected>Ordinary Portland cement (Type I / CEM I 42.5N)</option><option value="III">Rapid-hardening cement (Type III / CEM I 52.5R)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Estimated strength at this age</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Share of 28-day strength</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Days to reach 70 % (a common stripping level)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Uses the ACI 209 curve for moist-cured concrete: strength at t days = f28 × t ÷ (a + b·t), with a = 4 and b = 0.85 for ordinary cement or a = 2.3 and b = 0.92 for rapid-hardening cement. Ordinary concrete reaches roughly 70 % at 7 days and about 88 % at 14 days. Cold weather, dry curing and admixtures change this a lot; for formwork removal follow your engineer and test cubes or cylinders.</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBags">bags</span><span data-tr="btLiters">L</span></div>
 <article class="article"><div class="article-body">
   <h2>How Much Cement, Sand and Gravel in 1 m³ of Concrete?</h2>
@@ -175,6 +195,7 @@
   <div class="faq-item"><div class="faq-q">Why is 1.54 used in concrete calculations?</div><div class="faq-a">It converts the wet volume to the dry volume of materials: when water is added, the voids between particles fill and the mix shrinks by roughly a third.</div></div>
   <div class="faq-item"><div class="faq-q">How much water does concrete need?</div><div class="faq-a">Roughly 0.45–0.55 L per kg of cement. Less water gives stronger concrete; do not add extra water to make it flow.</div></div>
   <div class="faq-item"><div class="faq-q">How much waste should I add?</div><div class="faq-a">Usually 3–5% for formwork elements and 5–10% for footings on uneven ground.</div></div>
+  <div class="faq-item"><div class="faq-q">How strong is concrete after 7 days?</div><div class="faq-a">With ordinary cement, about 70 % of its 28-day strength: a 30 MPa mix gives roughly 21.1 MPa after 7 days and 26.4 MPa after 14 days when kept moist.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -217,6 +238,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Concrete Mix Calculator (Cement, Sand, Gravel, Water)","item":"https://calcrely.com/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Concrete Mix Calculator (Cement, Sand, Gravel, Water)","url":"https://calcrely.com/concrete-mix-calculator.html","description":"Free concrete mix calculator: volume of slabs, footings, beams and round columns, then cement in kg and bags, sand.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of cement are in 1 m³ of concrete?", "acceptedAnswer": {"@type": "Answer", "text": "At 350 kg/m³: 7 bags of 50 kg. For a 1 : 2 : 4 mix: about 6.3 bags. For plain concrete at 250 kg/m³: 5 bags."}}, {"@type": "Question", "name": "How much sand and gravel per cubic metre?", "acceptedAnswer": {"@type": "Answer", "text": "For cement-content mixes, about 0.4 m³ of sand and 0.8 m³ of gravel. For 1 : 2 : 4, about 0.44 m³ of sand and 0.88 m³ of gravel."}}, {"@type": "Question", "name": "Why is 1.54 used in concrete calculations?", "acceptedAnswer": {"@type": "Answer", "text": "It converts the wet volume to the dry volume of materials: when water is added, the voids between particles fill and the mix shrinks by roughly a third."}}, {"@type": "Question", "name": "How much water does concrete need?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 0.45–0.55 L per kg of cement. Less water gives stronger concrete; do not add extra water to make it flow."}}, {"@type": "Question", "name": "How much waste should I add?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 3–5% for formwork elements and 5–10% for footings on uneven ground."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of cement are in 1 m³ of concrete?", "acceptedAnswer": {"@type": "Answer", "text": "At 350 kg/m³: 7 bags of 50 kg. For a 1 : 2 : 4 mix: about 6.3 bags. For plain concrete at 250 kg/m³: 5 bags."}}, {"@type": "Question", "name": "How much sand and gravel per cubic metre?", "acceptedAnswer": {"@type": "Answer", "text": "For cement-content mixes, about 0.4 m³ of sand and 0.8 m³ of gravel. For 1 : 2 : 4, about 0.44 m³ of sand and 0.88 m³ of gravel."}}, {"@type": "Question", "name": "Why is 1.54 used in concrete calculations?", "acceptedAnswer": {"@type": "Answer", "text": "It converts the wet volume to the dry volume of materials: when water is added, the voids between particles fill and the mix shrinks by roughly a third."}}, {"@type": "Question", "name": "How much water does concrete need?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 0.45–0.55 L per kg of cement. Less water gives stronger concrete; do not add extra water to make it flow."}}, {"@type": "Question", "name": "How much waste should I add?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 3–5% for formwork elements and 5–10% for footings on uneven ground."}}, {"@type": "Question", "name": "How strong is concrete after 7 days?", "acceptedAnswer": {"@type": "Answer", "text": "With ordinary cement, about 70 % of its 28-day strength: a 30 MPa mix gives roughly 21.1 MPa after 7 days and 26.4 MPa after 14 days when kept moist."}}]}</script>
 </body>
 </html>

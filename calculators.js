@@ -9962,3 +9962,37 @@ const U15_CALCS = {pnx: pnxCalc, vbx: vbxCalc, qdx: qdxCalc, bte: bteCalc, mpb: 
 function u15All(){ Object.values(U15_CALCS).forEach(f => f()); }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(pnx|vbx|qdx|bte|mpb|psx)[A-Z0-9]/.exec(e.target.id || ''); if(m) U15_CALCS[m[1]](); }));
 document.addEventListener('numera:languagechange', u15All); document.addEventListener('DOMContentLoaded', u15All);
+
+/* ===== 17 Dec 2026 upgrades batch 16 (#pft #gkx #kmx #sbx). Uses uxN/uxV/uxDash (batch 1), u2F (batch 2), u15Tr/u15D/u15Fmt/u15Today (batch 15). ===== */
+function pftCalc(){
+  if(!$('pft')) return; const ids = ['pftL', 'pftK', 'pftR', 'pftE'], N = uxV('pftN'), P = uxV('pftP'), W = uxV('pftW'), T = uxV('pftT');
+  if(!(N > 0 && N < 1e8 && P >= 1 && W > 0 && W < 100 && T > 0)) return uxDash(ids);
+  const pal = Math.ceil(N / P - 1e-9), kg = N * W;
+  setT('pftL', uxN(pal, 0)); setT('pftK', u2F(kg / 1000, 1)); setT('pftR', uxN(Math.ceil(kg / 1000 / T - 1e-9), 0)); setT('pftE', uxN(Math.round(pal * P - N), 0));
+}
+const U16_CEM = {I: [4, 0.85], III: [2.3, 0.92]};
+function gkxCalc(){
+  if(!$('gkx')) return; const ids = ['gkxS', 'gkxP', 'gkxT'], F = uxV('gkxF'), D = uxV('gkxD'), c = U16_CEM[$('gkxC').value];
+  if(!(c && F > 0 && F < 1e5 && D >= 1 && D <= 365)) return uxDash(ids);
+  const p = D / (c[0] + c[1] * D);
+  setT('gkxS', u2F(F * p, 1)); setT('gkxP', u2F(p * 100, 1) + ' %'); setT('gkxT', u2F(c[0] * 0.7 / (1 - c[1] * 0.7), 1));
+}
+function kmxCalc(){
+  if(!$('kmx')) return; const ids = ['kmxC', 'kmxI', 'kmxM'], s0 = uxV('kmxS'), um = $('kmxU').value === 'u', A = uxV('kmxA'), W = uxV('kmxW'), H = uxV('kmxH'), f = $('kmxX').value === 'f';
+  const s = um ? s0 / 88.42 : s0;
+  if(!(s > 0.05 && s < 30 && A >= 18 && A < 120 && W > 20 && W < 400)) return uxDash(ids);
+  const k = (140 - A) / (72 * s) * (f ? 0.85 : 1);
+  setT('kmxC', uxN(Math.round(k * W), 0)); setT('kmxM', u2F(s, 2));
+  if(H > 120 && H < 250){ const ibw = (f ? 45.5 : 50) + 2.3 * (H - 152.4) / 2.54; setT('kmxI', ibw > 0 ? uxN(Math.round(k * Math.min(W, ibw)), 0) : '—'); } else setT('kmxI', '—');
+}
+function sbxCalc(){
+  if(!$('sbx')) return; const ids = ['sbxDue', 'sbxL', 'sbxG'], t = u15D('sbxD'), e = +$('sbxE').value;
+  if(isNaN(t) || !(e >= 2 && e <= 7)) return uxDash(ids);
+  const due = t + (266 - e) * 864e5, lmp = due - 280 * 864e5, g = Math.round((u15Today() - lmp) / 864e5);
+  setT('sbxDue', u15Fmt(due, true)); setT('sbxL', u15Fmt(lmp, false));
+  setT('sbxG', g < 0 || g > 300 ? '—' : uxN(Math.floor(g / 7), 0) + ' ' + u15Tr('sbx', 'w') + ' ' + uxN(g % 7, 0) + ' ' + u15Tr('sbx', 'd'));
+}
+const U16_CALCS = {pft: pftCalc, gkx: gkxCalc, kmx: kmxCalc, sbx: sbxCalc};
+function u16All(){ Object.values(U16_CALCS).forEach(f => f()); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(pft|gkx|kmx|sbx)[A-Z0-9]/.exec(e.target.id || ''); if(m) U16_CALCS[m[1]](); }));
+document.addEventListener('numera:languagechange', u16All); document.addEventListener('DOMContentLoaded', u16All);

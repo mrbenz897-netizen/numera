@@ -119,6 +119,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span data-i18n="how_hea_hd">Regra de Naegele: a data provável do parto é 280 dias (40 semanas) após o primeiro dia da última menstruação, supondo um ciclo regular de 28 dias. Exemplo: uma última menstruação em 1º de janeiro dá uma data provável por volta de 8 de outubro. Apenas uma pequena parte dos bebês nasce exatamente nesse dia.</span></p>
 </div>
 
+<!--sbx-->
+<div class="calc" id="sbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Data provável do parto após FIV</h2></div>
+  <p class="desc">Grávida após fertilização in vitro? A data provável vem da data da transferência e da idade do embrião, não da última menstruação.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sbxD">Data da transferência</label><input id="sbxD" type="date" value="2026-12-01"></div>
+    <div class="field"><label for="sbxE">Idade do embrião na transferência</label><select id="sbxE"><option value="3">Embrião de D3</option><option value="5" selected>Blastocisto de D5</option><option value="6">Blastocisto de D6</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Data provável do parto</span><span class="big" id="sbxDue">—</span></div>
+    <div class="rrow"><span>DUM equivalente</span><b id="sbxL">—</b></div>
+    <div class="rrow"><span>Gestação hoje</span><b id="sbxG">—</b></div>
+    <p class="b3-msg" id="sbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>DPP = data da transferência + 266 dias − idade do embrião (261 dias após transferência em D5 e 263 após D3). A gestação continua contada a partir de uma DUM equivalente 280 dias antes da DPP, então no dia de uma transferência em D5 você já está com 2 semanas e 5 dias. A regra é a mesma para embriões frescos ou congelados; a clínica pode ajustar após o primeiro ultrassom.</span></p>
+  <div hidden><span data-tr="w">semanas</span><span data-tr="d">dias</span></div>
+</div>
+<!--/sbx-->
+
 <article class="article"><div class="article-body">
   <h2>Como a data provável do parto é calculada</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">Data provável = primeiro dia da última menstruação + 280 dias<br>(ciclo diferente de 28 dias: somar duração do ciclo − 28)</p>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">E se meu ciclo for de 35 dias?</div><div class="faq-a">A ovulação ocorre cerca de 7 dias depois do que num ciclo de 28 dias, então a data atrasa 7 dias: 2026-01-01 dá 2026-10-15.</div></div>
   <div class="faq-item"><div class="faq-q">Como calcular após FIV?</div><div class="faq-a">A partir da data da transferência: mais 261 dias para embrião de dia 5 ou 263 dias para embrião de dia 3.</div></div>
   <div class="faq-item"><div class="faq-q">Meus dados são salvos?</div><div class="faq-a">Não. O cálculo acontece inteiramente no seu navegador; nada é enviado a um servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">Com quantas semanas estou após a transferência de embriões?</div><div class="faq-a">No dia de uma transferência em D5 você está com 2 semanas e 5 dias (2 semanas e 3 dias com embrião de D3). No beta-hCG, cerca de 9 a 11 dias depois, está com cerca de 4 semanas.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -196,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de data provável do parto","item":"https://calcrely.com/pt/due-date-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de data provável do parto","url":"https://calcrely.com/pt/due-date-calculator.html","description":"Data do parto = primeiro dia da última menstruação + 280 dias. Calculadora com duração do ciclo, semanas de gestação e tabela de datas prováveis.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a data provável do parto?", "acceptedAnswer": {"@type": "Answer", "text": "Some 280 dias ao primeiro dia da última menstruação. Se o seu ciclo for mais longo ou mais curto que 28 dias, some ou subtraia a diferença. Menstruação em 2026-01-01 dá 2026-10-08."}}, {"@type": "Question", "name": "Estou com quantas semanas?", "acceptedAnswer": {"@type": "Answer", "text": "A gravidez é contada a partir do primeiro dia da última menstruação, não da concepção. A calculadora mostra semanas + dias na data de hoje."}}, {"@type": "Question", "name": "A data é exata?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A maioria dos bebês nasce entre 37 e 42 semanas. Um ultrassom precoce dá uma data mais precisa."}}, {"@type": "Question", "name": "E se meu ciclo for de 35 dias?", "acceptedAnswer": {"@type": "Answer", "text": "A ovulação ocorre cerca de 7 dias depois do que num ciclo de 28 dias, então a data atrasa 7 dias: 2026-01-01 dá 2026-10-15."}}, {"@type": "Question", "name": "Como calcular após FIV?", "acceptedAnswer": {"@type": "Answer", "text": "A partir da data da transferência: mais 261 dias para embrião de dia 5 ou 263 dias para embrião de dia 3."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O cálculo acontece inteiramente no seu navegador; nada é enviado a um servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a data provável do parto?", "acceptedAnswer": {"@type": "Answer", "text": "Some 280 dias ao primeiro dia da última menstruação. Se o seu ciclo for mais longo ou mais curto que 28 dias, some ou subtraia a diferença. Menstruação em 2026-01-01 dá 2026-10-08."}}, {"@type": "Question", "name": "Estou com quantas semanas?", "acceptedAnswer": {"@type": "Answer", "text": "A gravidez é contada a partir do primeiro dia da última menstruação, não da concepção. A calculadora mostra semanas + dias na data de hoje."}}, {"@type": "Question", "name": "A data é exata?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A maioria dos bebês nasce entre 37 e 42 semanas. Um ultrassom precoce dá uma data mais precisa."}}, {"@type": "Question", "name": "E se meu ciclo for de 35 dias?", "acceptedAnswer": {"@type": "Answer", "text": "A ovulação ocorre cerca de 7 dias depois do que num ciclo de 28 dias, então a data atrasa 7 dias: 2026-01-01 dá 2026-10-15."}}, {"@type": "Question", "name": "Como calcular após FIV?", "acceptedAnswer": {"@type": "Answer", "text": "A partir da data da transferência: mais 261 dias para embrião de dia 5 ou 263 dias para embrião de dia 3."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O cálculo acontece inteiramente no seu navegador; nada é enviado a um servidor."}}, {"@type": "Question", "name": "Com quantas semanas estou após a transferência de embriões?", "acceptedAnswer": {"@type": "Answer", "text": "No dia de uma transferência em D5 você está com 2 semanas e 5 dias (2 semanas e 3 dias com embrião de D3). No beta-hCG, cerca de 9 a 11 dias depois, está com cerca de 4 semanas."}}]}</script>
 </body>
 </html>

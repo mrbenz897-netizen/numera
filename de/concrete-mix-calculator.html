@@ -130,6 +130,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Volumen = Länge × Breite × Dicke (oder π/4 × Durchmesser² × Höhe) × Anzahl × (1 + Zuschlag). Mischungen nach Zementgehalt: 0,4 m³ Sand und 0,8 m³ Kies je m³; Volumenmischungen 1 : s : 2s mit Trockenfaktor 1,54. Beispiel: Platte 5 × 4 × 0,15 m + 5 % = 3,15 m³ → 350 kg/m³ = 1.103 kg Zement = 23 Säcke à 50 kg.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Betonfestigkeit nach Alter</h2></div>
+  <p class="desc">Schätzen Sie die Festigkeit von feucht nachbehandeltem Beton nach einigen Tagen im Verhältnis zur 28-Tage-Festigkeit.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">28-Tage-Festigkeit (N/mm²)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="gkxD">Betonalter (Tage)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gkxC">Zementart</label><select id="gkxC"><option value="I" selected>Normal erhärtend (CEM I 42,5 N)</option><option value="III">Schnell erhärtend (CEM I 52,5 R)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Geschätzte Festigkeit in diesem Alter</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Anteil der 28-Tage-Festigkeit</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tage bis 70 % (übliche Ausschalfestigkeit)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Verwendet wird die ACI-209-Kurve für feucht nachbehandelten Beton: Festigkeit nach t Tagen = f28 × t ÷ (a + b·t), mit a = 4 und b = 0,85 für normal erhärtenden bzw. a = 2,3 und b = 0,92 für schnell erhärtenden Zement. Normaler Beton erreicht nach 7 Tagen rund 70 %, nach 14 Tagen etwa 88 %. Kälte, mangelnde Nachbehandlung und Zusatzmittel verändern das stark; maßgeblich sind Statiker und Prüfkörper (DIN EN 206 / DIN 1045-2).</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBags">Säcke</span><span data-tr="btLiters">L</span></div>
 <article class="article"><div class="article-body">
   <h2>Wie viel Zement, Sand und Kies für 1 m³ Beton?</h2>
@@ -173,6 +193,7 @@
   <div class="faq-item"><div class="faq-q">Warum rechnet man mit dem Faktor 1,54?</div><div class="faq-a">Er rechnet das fertige Volumen in Trockenmaterial um: Mit Wasser füllen sich die Hohlräume und das Gemisch schrumpft um etwa ein Drittel.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel Wasser braucht Beton?</div><div class="faq-a">Etwa 0,45–0,55 L je kg Zement. Weniger Wasser ergibt festeren Beton.</div></div>
   <div class="faq-item"><div class="faq-q">Selbst mischen oder Transportbeton?</div><div class="faq-a">Für kleine Fundamente und Ausbesserungen lohnt das Selbstmischen; für Bodenplatten und tragende Bauteile ist Transportbeton mit definierter Festigkeitsklasse üblich.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie fest ist Beton nach 7 Tagen?</div><div class="faq-a">Mit normal erhärtendem Zement etwa 70 % der 28-Tage-Festigkeit: Ein C25/30 mit 30 N/mm² erreicht nach 7 Tagen rund 21,1 N/mm² und nach 14 Tagen 26,4 N/mm².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -215,6 +236,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Betonrechner (Zement, Sand, Kies, Wasser)","item":"https://calcrely.com/de/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Betonrechner (Zement, Sand, Kies, Wasser)","url":"https://calcrely.com/de/concrete-mix-calculator.html","description":"Kostenloser Betonrechner: Volumen von Platten, Fundamenten, Balken und runden Stützen, dazu Zement in kg und Säcken, Sand.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Säcke Zement für 1 m³ Beton?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 350 kg/m³: 7 Säcke à 50 kg oder 14 à 25 kg. Bei 1 : 2 : 4 rund 6,3 Säcke à 50 kg."}}, {"@type": "Question", "name": "Wie viel Sand und Kies pro Kubikmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Mischungen nach Zementgehalt etwa 0,4 m³ Sand und 0,8 m³ Kies; bei 1 : 2 : 4 etwa 0,44 m³ Sand und 0,88 m³ Kies."}}, {"@type": "Question", "name": "Warum rechnet man mit dem Faktor 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Er rechnet das fertige Volumen in Trockenmaterial um: Mit Wasser füllen sich die Hohlräume und das Gemisch schrumpft um etwa ein Drittel."}}, {"@type": "Question", "name": "Wie viel Wasser braucht Beton?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 0,45–0,55 L je kg Zement. Weniger Wasser ergibt festeren Beton."}}, {"@type": "Question", "name": "Selbst mischen oder Transportbeton?", "acceptedAnswer": {"@type": "Answer", "text": "Für kleine Fundamente und Ausbesserungen lohnt das Selbstmischen; für Bodenplatten und tragende Bauteile ist Transportbeton mit definierter Festigkeitsklasse üblich."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Säcke Zement für 1 m³ Beton?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 350 kg/m³: 7 Säcke à 50 kg oder 14 à 25 kg. Bei 1 : 2 : 4 rund 6,3 Säcke à 50 kg."}}, {"@type": "Question", "name": "Wie viel Sand und Kies pro Kubikmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Mischungen nach Zementgehalt etwa 0,4 m³ Sand und 0,8 m³ Kies; bei 1 : 2 : 4 etwa 0,44 m³ Sand und 0,88 m³ Kies."}}, {"@type": "Question", "name": "Warum rechnet man mit dem Faktor 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Er rechnet das fertige Volumen in Trockenmaterial um: Mit Wasser füllen sich die Hohlräume und das Gemisch schrumpft um etwa ein Drittel."}}, {"@type": "Question", "name": "Wie viel Wasser braucht Beton?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 0,45–0,55 L je kg Zement. Weniger Wasser ergibt festeren Beton."}}, {"@type": "Question", "name": "Selbst mischen oder Transportbeton?", "acceptedAnswer": {"@type": "Answer", "text": "Für kleine Fundamente und Ausbesserungen lohnt das Selbstmischen; für Bodenplatten und tragende Bauteile ist Transportbeton mit definierter Festigkeitsklasse üblich."}}, {"@type": "Question", "name": "Wie fest ist Beton nach 7 Tagen?", "acceptedAnswer": {"@type": "Answer", "text": "Mit normal erhärtendem Zement etwa 70 % der 28-Tage-Festigkeit: Ein C25/30 mit 30 N/mm² erreicht nach 7 Tagen rund 21,1 N/mm² und nach 14 Tagen 26,4 N/mm²."}}]}</script>
 </body>
 </html>

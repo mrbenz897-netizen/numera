@@ -130,6 +130,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Volumen = largo × ancho × espesor (o π/4 × diámetro² × altura) × cantidad × (1 + desperdicio). Las mezclas por contenido de cemento usan 0,4 m³ de arena y 0,8 m³ de grava por m³; las mezclas volumétricas 1 : s : 2s usan un factor seco de 1,54. Ejemplo: losa 5 × 4 × 0,15 m + 5 % = 3,15 m³ → 350 kg/m³ = 1.103 kg de cemento = 23 sacos de 50 kg.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Resistencia del hormigón según su edad</h2></div>
+  <p class="desc">Estima la resistencia de un hormigón curado en húmedo tras unos días, en relación con su resistencia a 28 días.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">Resistencia a 28 días (MPa)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="gkxD">Edad del hormigón (días)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gkxC">Tipo de cemento</label><select id="gkxC"><option value="I" selected>Cemento normal (CEM I 42,5 N)</option><option value="III">Cemento de alta resistencia inicial (CEM I 52,5 R)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resistencia estimada a esta edad</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Porcentaje de la resistencia a 28 días</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Días hasta el 70 % (nivel habitual de desencofrado)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Curva ACI 209 para hormigón curado en húmedo: resistencia a t días = f28 × t ÷ (a + b·t), con a = 4 y b = 0,85 para cemento normal, o a = 2,3 y b = 0,92 para cemento rápido. Un hormigón normal alcanza un 70 % a los 7 días y un 88 % a los 14. El frío, un mal curado y los aditivos cambian mucho el resultado; para desencofrar sigue a la dirección facultativa y las probetas (Código Estructural).</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBags">sacos</span><span data-tr="btLiters">L</span></div>
 <article class="article"><div class="article-body">
   <h2>¿Cuánto cemento, arena y grava lleva 1 m³ de concreto?</h2>
@@ -173,6 +193,7 @@
   <div class="faq-item"><div class="faq-q">¿Por qué se usa 1,54?</div><div class="faq-a">Convierte el volumen terminado en volumen de materiales secos, porque la mezcla se reduce cerca de un tercio al añadir agua.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánta agua necesita el concreto?</div><div class="faq-a">Unos 0,45–0,55 L por kg de cemento. Menos agua da un concreto más resistente.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto desperdicio añadir?</div><div class="faq-a">Normalmente 3–5 % en elementos con cimbra y 5–10 % en zapatas sobre terreno irregular.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué resistencia tiene el hormigón a los 7 días?</div><div class="faq-a">Con cemento normal, cerca del 70 % de la de 28 días: un HA-30 alcanza unos 21,1 MPa a los 7 días y 26,4 MPa a los 14.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -215,6 +236,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de concreto (cemento, arena, grava, agua)","item":"https://calcrely.com/es/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de concreto (cemento, arena, grava, agua)","url":"https://calcrely.com/es/concrete-mix-calculator.html","description":"Calculadora gratis de concreto (hormigón): volumen de losas, zapatas, vigas y columnas redondas, y cemento en kg y sacos, arena.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos sacos de cemento lleva 1 m³ de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Con 350 kg/m³: 7 sacos de 50 kg. Con la mezcla 1 : 2 : 4: unos 6,3 sacos. Con concreto simple de 250 kg/m³: 5 sacos."}}, {"@type": "Question", "name": "¿Cuánta arena y grava por metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "En mezclas por contenido de cemento, unos 0,4 m³ de arena y 0,8 m³ de grava; en 1 : 2 : 4, unos 0,44 m³ de arena y 0,88 m³ de grava."}}, {"@type": "Question", "name": "¿Por qué se usa 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Convierte el volumen terminado en volumen de materiales secos, porque la mezcla se reduce cerca de un tercio al añadir agua."}}, {"@type": "Question", "name": "¿Cuánta agua necesita el concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 0,45–0,55 L por kg de cemento. Menos agua da un concreto más resistente."}}, {"@type": "Question", "name": "¿Cuánto desperdicio añadir?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5 % en elementos con cimbra y 5–10 % en zapatas sobre terreno irregular."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos sacos de cemento lleva 1 m³ de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Con 350 kg/m³: 7 sacos de 50 kg. Con la mezcla 1 : 2 : 4: unos 6,3 sacos. Con concreto simple de 250 kg/m³: 5 sacos."}}, {"@type": "Question", "name": "¿Cuánta arena y grava por metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "En mezclas por contenido de cemento, unos 0,4 m³ de arena y 0,8 m³ de grava; en 1 : 2 : 4, unos 0,44 m³ de arena y 0,88 m³ de grava."}}, {"@type": "Question", "name": "¿Por qué se usa 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Convierte el volumen terminado en volumen de materiales secos, porque la mezcla se reduce cerca de un tercio al añadir agua."}}, {"@type": "Question", "name": "¿Cuánta agua necesita el concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 0,45–0,55 L por kg de cemento. Menos agua da un concreto más resistente."}}, {"@type": "Question", "name": "¿Cuánto desperdicio añadir?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5 % en elementos con cimbra y 5–10 % en zapatas sobre terreno irregular."}}, {"@type": "Question", "name": "¿Qué resistencia tiene el hormigón a los 7 días?", "acceptedAnswer": {"@type": "Answer", "text": "Con cemento normal, cerca del 70 % de la de 28 días: un HA-30 alcanza unos 21,1 MPa a los 7 días y 26,4 MPa a los 14."}}]}</script>
 </body>
 </html>

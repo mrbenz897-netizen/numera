@@ -314,6 +314,12 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 16 (#pft..#sbx)
+ ('brick-calculator.html', {'pftN': 5200, 'pftP': 500, 'pftW': 2.5, 'pftT': 10}, {'pftL': A(11, 0), 'pftK': A(13.0, 0.05), 'pftR': A(2, 0), 'pftE': A(300, 0)}),
+ ('concrete-mix-calculator.html', {'gkxF': 30, 'gkxD': 14, 'gkxC': 'I'}, {'gkxS': A(26.4, 0.05), 'gkxT': A(6.9, 0.05)}),
+ ('egfr-calculator.html', {'kmxS': 1.0, 'kmxU': 'm', 'kmxA': 60, 'kmxW': 80, 'kmxH': 175, 'kmxX': 'f'}, {'kmxC': A(76, 0), 'kmxI': A(62, 0), 'kmxM': A(1.00, 0.005)}),
+ ('egfr-calculator.html', {'kmxS': 88.42, 'kmxU': 'u', 'kmxA': 60, 'kmxW': 80, 'kmxH': 175, 'kmxX': 'm'}, {'kmxC': A(89, 0), 'kmxM': A(1.00, 0.005)}),
+ ('due-date-calculator.html', {'sbxD': '2026-12-01', 'sbxE': '3'}, {'sbxDue': T('21 August 2027'), 'sbxL': T('14 November 2026')}),
     # 17 Dec 2026 upgrades batch 15 (#pnx..#psx)
  ('pregnancy-weight-gain-calculator.html', {'pnxC': 'n', 'pnxW': 30, 'pnxU': 'lb'}, {'pnxT': T('25.0–35.0')}),
  ('ovulation-calculator.html', {'vbxD1': '2026-10-01', 'vbxD2': '2026-10-29', 'vbxD3': '2026-11-29'}, {'vbxA': A(29.5, 0.05), 'vbxV': A(3, 0)}),

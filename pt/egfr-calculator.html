@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>CKD-EPI 2021: TFGe = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1,200 × 0,9938^idade × 1,012 (mulheres). Scr = creatinina em mg/dL (µmol/L ÷ 88,4); K = 0,7 para mulheres e 0,9 para homens; α = −0,241 para mulheres e −0,302 para homens. Resultado em mL/min/1,73 m², arredondado para inteiro.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Clearance de creatinina (Cockcroft-Gault)</h2></div>
+  <p class="desc">Estime o clearance de creatinina em mL/min, valor que muitas bulas usam para ajuste de dose, com o peso real e o peso ideal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Creatinina sérica</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Unidade</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">Idade (anos)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Peso (kg)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Altura (cm, para o peso ideal)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Sexo</label><select id="kmxX"><option value="m" selected>Masculino</option><option value="f">Feminino</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Clearance com peso real (mL/min)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Clearance com peso ideal, se menor (mL/min)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Creatinina usada (mg/dL)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Cockcroft-Gault: ClCr = (140 − idade) × peso ÷ (72 × creatinina em mg/dL), × 0,85 para mulheres; µmol/L é dividido por 88,4. Peso ideal (Devine) = 50 kg (homens) ou 45,5 kg (mulheres) + 2,3 kg por polegada acima de 152,4 cm; o segundo resultado o usa quando é menor que o peso real. Diferente da TFGe, não é ajustado a 1,73 m². Apenas adultos; a dose é decisão do médico ou farmacêutico.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplos de TFG</h2>
   <p>Resultados da mesma equação, em mL/min/1,73 m². Com a mesma creatinina, a TFG cai com a idade.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pessoa</th><th>Creatinina</th><th>TFG estimada</th></tr></thead><tbody><tr><td>Masculino, 40 anos</td><td dir="ltr">0,8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Masculino, 60 anos</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Masculino, 50 anos</td><td dir="ltr">1,2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Masculino, 70 anos</td><td dir="ltr">2,5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Feminino, 30 anos</td><td dir="ltr">0,6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Feminino, 60 anos</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Como converter creatinina de µmol/L para mg/dL?</div><div class="faq-a">Divida por 88,4. Exemplo: 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL.</div></div>
   <div class="faq-item"><div class="faq-q">Por que a calculadora não pergunta a raça?</div><div class="faq-a">A equação CKD-EPI 2021 recomendada pela National Kidney Foundation não usa raça; as versões antigas usavam.</div></div>
   <div class="faq-item"><div class="faq-q">Serve para crianças?</div><div class="faq-a">Não. A equação é validada para adultos com 18 anos ou mais; crianças usam outras fórmulas.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular o clearance de creatinina?</div><div class="faq-a">Homem de 60 anos, 80 kg e creatinina 1,0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Com o peso ideal de cerca de 70,5 kg (175 cm), cerca de 78 mL/min.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de TFG estimada (CKD-EPI 2021)","item":"https://calcrely.com/pt/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de TFG estimada (CKD-EPI 2021)","url":"https://calcrely.com/pt/egfr-calculator.html","description":"Calculadora de TFG grátis (CKD-EPI 2021, sem coeficiente de raça): creatinina, idade e sexo para estimar a função renal e ver a categoria.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é uma TFG normal?", "acceptedAnswer": {"@type": "Answer", "text": "TFG de 90 ou mais está na faixa normal e de 60 a 89 está levemente diminuída. Abaixo de 60 por 3 meses ou mais sugere doença renal crônica."}}, {"@type": "Question", "name": "Como converter creatinina de µmol/L para mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divida por 88,4. Exemplo: 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "Por que a calculadora não pergunta a raça?", "acceptedAnswer": {"@type": "Answer", "text": "A equação CKD-EPI 2021 recomendada pela National Kidney Foundation não usa raça; as versões antigas usavam."}}, {"@type": "Question", "name": "Serve para crianças?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A equação é validada para adultos com 18 anos ou mais; crianças usam outras fórmulas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é uma TFG normal?", "acceptedAnswer": {"@type": "Answer", "text": "TFG de 90 ou mais está na faixa normal e de 60 a 89 está levemente diminuída. Abaixo de 60 por 3 meses ou mais sugere doença renal crônica."}}, {"@type": "Question", "name": "Como converter creatinina de µmol/L para mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divida por 88,4. Exemplo: 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "Por que a calculadora não pergunta a raça?", "acceptedAnswer": {"@type": "Answer", "text": "A equação CKD-EPI 2021 recomendada pela National Kidney Foundation não usa raça; as versões antigas usavam."}}, {"@type": "Question", "name": "Serve para crianças?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A equação é validada para adultos com 18 anos ou mais; crianças usam outras fórmulas."}}, {"@type": "Question", "name": "Como calcular o clearance de creatinina?", "acceptedAnswer": {"@type": "Answer", "text": "Homem de 60 anos, 80 kg e creatinina 1,0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Com o peso ideal de cerca de 70,5 kg (175 cm), cerca de 78 mL/min."}}]}</script>
 </body>
 </html>

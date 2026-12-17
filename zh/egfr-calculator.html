@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>CKD-EPI 2021：eGFR = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1.200 × 0.9938^年龄 × 1.012（女性）。Scr 为血肌酐（mg/dL，µmol/L ÷ 88.4）；女性 K = 0.7、男性 0.9；女性 α = −0.241、男性 −0.302。结果单位 mL/min/1.73 m²，取整。</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>肌酐清除率（Cockcroft-Gault 公式）</h2></div>
+  <p class="desc">估算肌酐清除率（mL/min），许多药品说明书仍以此调整剂量；同时给出按实际体重和理想体重的结果。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">血清肌酐</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">肌酐单位</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">年龄（岁）</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">体重（千克）</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">身高（厘米，用于理想体重）</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">性别</label><select id="kmxX"><option value="m" selected>男</option><option value="f">女</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">按实际体重的清除率（mL/min）</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>按理想体重的清除率（若更低，mL/min）</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>计算所用肌酐（mg/dL）</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Cockcroft-Gault：CrCl =（140 − 年龄）× 体重 ÷（72 × 肌酐 mg/dL），女性 × 0.85；µmol/L 除以 88.4 换算。理想体重（Devine）= 男 50 千克 / 女 45.5 千克 + 身高超过 152.4 厘米部分每英寸 2.3 千克；当其低于实际体重时第二个结果采用它。与 eGFR 不同，不按 1.73 m² 校正。仅适用于成人；用药剂量请由医生或药师决定。</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>eGFR 示例</h2>
   <p>同一公式的计算结果（mL/min/1.73 m²）。肌酐相同时，年龄越大 eGFR 越低。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>人员</th><th>肌酐</th><th>估算肾小球滤过率</th></tr></thead><tbody><tr><td>男, 40 岁</td><td dir="ltr">0.8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>男, 60 岁</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>男, 50 岁</td><td dir="ltr">1.2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>男, 70 岁</td><td dir="ltr">2.5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>女, 30 岁</td><td dir="ltr">0.6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>女, 60 岁</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">肌酐 µmol/L 怎么换算成 mg/dL？</div><div class="faq-a">除以 88.4。例如 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL。</div></div>
   <div class="faq-item"><div class="faq-q">为什么不需要填写种族？</div><div class="faq-a">美国国家肾脏基金会推荐的 CKD-EPI 2021 公式不再使用种族，旧版本才使用。</div></div>
   <div class="faq-item"><div class="faq-q">儿童可以用吗？</div><div class="faq-a">不可以。该公式适用于 18 岁及以上成人，儿童使用其他公式。</div></div>
+  <div class="faq-item"><div class="faq-q">肌酐清除率怎么算？</div><div class="faq-a">60 岁男性，体重 80 千克，肌酐 1.0 mg/dL（88 µmol/L）：（140 − 60）× 80 ÷ 72 ≈ 89 mL/min；按理想体重约 70.5 千克（身高 175 厘米）约为 78 mL/min。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"eGFR 计算器（CKD-EPI 2021）","item":"https://calcrely.com/zh/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"eGFR 计算器（CKD-EPI 2021）","url":"https://calcrely.com/zh/egfr-calculator.html","description":"免费 eGFR 计算器，采用美国国家肾脏基金会推荐的不含种族系数的 CKD-EPI 2021 肌酐公式：输入血肌酐（mg/dL 或 µmol/L）、年龄和性别，估算肾功能并查看 GFR 分期。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "eGFR 多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "eGFR 90 及以上属正常范围，60–89 为轻度下降；低于 60 持续 3 个月或以上提示慢性肾病。"}}, {"@type": "Question", "name": "肌酐 µmol/L 怎么换算成 mg/dL？", "acceptedAnswer": {"@type": "Answer", "text": "除以 88.4。例如 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL。"}}, {"@type": "Question", "name": "为什么不需要填写种族？", "acceptedAnswer": {"@type": "Answer", "text": "美国国家肾脏基金会推荐的 CKD-EPI 2021 公式不再使用种族，旧版本才使用。"}}, {"@type": "Question", "name": "儿童可以用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。该公式适用于 18 岁及以上成人，儿童使用其他公式。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "eGFR 多少算正常？", "acceptedAnswer": {"@type": "Answer", "text": "eGFR 90 及以上属正常范围，60–89 为轻度下降；低于 60 持续 3 个月或以上提示慢性肾病。"}}, {"@type": "Question", "name": "肌酐 µmol/L 怎么换算成 mg/dL？", "acceptedAnswer": {"@type": "Answer", "text": "除以 88.4。例如 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL。"}}, {"@type": "Question", "name": "为什么不需要填写种族？", "acceptedAnswer": {"@type": "Answer", "text": "美国国家肾脏基金会推荐的 CKD-EPI 2021 公式不再使用种族，旧版本才使用。"}}, {"@type": "Question", "name": "儿童可以用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。该公式适用于 18 岁及以上成人，儿童使用其他公式。"}}, {"@type": "Question", "name": "肌酐清除率怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "60 岁男性，体重 80 千克，肌酐 1.0 mg/dL（88 µmol/L）：（140 − 60）× 80 ÷ 72 ≈ 89 mL/min；按理想体重约 70.5 千克（身高 175 厘米）约为 78 mL/min。"}}]}</script>
 </body>
 </html>

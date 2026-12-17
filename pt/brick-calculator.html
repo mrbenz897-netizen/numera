@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Tijolos por m² = 1 ÷ ((comprimento + junta) × (altura + junta)); uma parede de um tijolo usa cerca do dobro. Argamassa = volume da parede − volume dos tijolos; materiais secos = argamassa × 1,33. Exemplo: bloco 40×20×20 cm com junta de 1 cm = 11,6 por m².</span></p>
 </div>
 
+<!--pft-->
+<div class="calc" id="pft">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Paletes, peso e viagens de caminhão</h2></div>
+  <p class="desc">Transforme a quantidade de tijolos ou blocos em paletes inteiros, peso total e número de viagens do caminhão.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pftN">Tijolos ou blocos necessários</label><input id="pftN" type="number" step="1" min="0" value="5000" inputmode="decimal"></div>
+    <div class="field"><label for="pftP">Peças por palete</label><input id="pftP" type="number" step="1" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="pftW">Peso por peça (kg)</label><input id="pftW" type="number" step="any" min="0" value="2.5" inputmode="decimal"></div>
+    <div class="field"><label for="pftT">Capacidade do caminhão (t)</label><input id="pftT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Paletes a pedir</span><span class="big" id="pftL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Peso total (t)</span><b id="pftK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Viagens do caminhão</span><b id="pftR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Peças sobrando no último palete</span><b id="pftE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pftMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Paletes = peças ÷ peças por palete, arredondado para cima, pois em geral se compram paletes inteiros. Peso = peças × peso unitário; viagens = peso ÷ capacidade, arredondado para cima. No Brasil o tijolo baiano de 8 furos pesa cerca de 2–3 kg e o bloco de concreto 14×19×39 cerca de 10–13 kg; confira os dados do fornecedor (muitos vendem por milheiro).</span></p>
+</div>
+<!--/pft-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBricks">peças</span><span data-tr="btPerM2">peças/m²</span><span data-tr="btBags50">sacos de 50 kg</span></div>
 <article class="article"><div class="article-body">
   <h2>Como calcular a quantidade de tijolos</h2>
@@ -176,6 +198,7 @@
   <div class="faq-item"><div class="faq-q">Quanto de perda devo considerar?</div><div class="faq-a">Normalmente 3–5%, e até 10% com muitos cantos, cortes ou peças frágeis.</div></div>
   <div class="faq-item"><div class="faq-q">Qual traço de argamassa usar?</div><div class="faq-a">1 : 3 ou 1 : 4 para paredes estruturais, externas e áreas úmidas; 1 : 5 ou 1 : 6 para divisórias. Siga o projeto.</div></div>
   <div class="faq-item"><div class="faq-q">Serve para blocos de concreto?</div><div class="faq-a">Sim. Escolha o tamanho do bloco na lista ou digite as medidas da sua peça.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos paletes preciso para 5.000 tijolos?</div><div class="faq-a">Com 500 tijolos por palete, 5.000 tijolos são 10 paletes. A 2,5 kg cada, pesam 12,5 t, então um caminhão de 10 t precisa de 2 viagens.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -218,6 +241,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de tijolos e blocos (tijolos, argamassa, cimento, areia)","item":"https://calcrely.com/pt/brick-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de tijolos e blocos (tijolos, argamassa, cimento, areia)","url":"https://calcrely.com/pt/brick-calculator.html","description":"Calculadora grátis de tijolos e blocos: quantidade por m² e por parede, volume de argamassa, sacos de cimento e areia para qualquer tamanho.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos tijolos vão em um metro quadrado?", "acceptedAnswer": {"@type": "Answer", "text": "Com tijolo 25×12×6 cm e junta de 1 cm: cerca de 55 em meio tijolo e 110 em um tijolo. Com bloco 40×20 cm: cerca de 11,6."}}, {"@type": "Question", "name": "Quanto cimento preciso para assentar tijolos?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do traço. No 1 : 4, uma parede de 30 m² com tijolo 25×12×6 cm precisa de cerca de 242 kg de cimento: 5 sacos de 50 kg."}}, {"@type": "Question", "name": "Quanto de perda devo considerar?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5%, e até 10% com muitos cantos, cortes ou peças frágeis."}}, {"@type": "Question", "name": "Qual traço de argamassa usar?", "acceptedAnswer": {"@type": "Answer", "text": "1 : 3 ou 1 : 4 para paredes estruturais, externas e áreas úmidas; 1 : 5 ou 1 : 6 para divisórias. Siga o projeto."}}, {"@type": "Question", "name": "Serve para blocos de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha o tamanho do bloco na lista ou digite as medidas da sua peça."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos tijolos vão em um metro quadrado?", "acceptedAnswer": {"@type": "Answer", "text": "Com tijolo 25×12×6 cm e junta de 1 cm: cerca de 55 em meio tijolo e 110 em um tijolo. Com bloco 40×20 cm: cerca de 11,6."}}, {"@type": "Question", "name": "Quanto cimento preciso para assentar tijolos?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do traço. No 1 : 4, uma parede de 30 m² com tijolo 25×12×6 cm precisa de cerca de 242 kg de cimento: 5 sacos de 50 kg."}}, {"@type": "Question", "name": "Quanto de perda devo considerar?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5%, e até 10% com muitos cantos, cortes ou peças frágeis."}}, {"@type": "Question", "name": "Qual traço de argamassa usar?", "acceptedAnswer": {"@type": "Answer", "text": "1 : 3 ou 1 : 4 para paredes estruturais, externas e áreas úmidas; 1 : 5 ou 1 : 6 para divisórias. Siga o projeto."}}, {"@type": "Question", "name": "Serve para blocos de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha o tamanho do bloco na lista ou digite as medidas da sua peça."}}, {"@type": "Question", "name": "Quantos paletes preciso para 5.000 tijolos?", "acceptedAnswer": {"@type": "Answer", "text": "Com 500 tijolos por palete, 5.000 tijolos são 10 paletes. A 2,5 kg cada, pesam 12,5 t, então um caminhão de 10 t precisa de 2 viagens."}}]}</script>
 </body>
 </html>

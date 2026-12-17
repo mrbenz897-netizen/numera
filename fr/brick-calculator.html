@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Briques par m² = 1 ÷ ((longueur + joint) × (hauteur + joint)) ; un mur d’une brique d’épaisseur en demande environ deux fois plus. Mortier = volume du mur − volume des briques ; matériaux secs = mortier × 1,33. Exemple : parpaing 40×20×20 cm, joint 1 cm = 11,6 par m².</span></p>
 </div>
 
+<!--pft-->
+<div class="calc" id="pft">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Palettes, poids et livraisons</h2></div>
+  <p class="desc">Convertissez le nombre de briques ou de parpaings en palettes entières à commander, poids total et nombre de livraisons.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pftN">Briques ou parpaings nécessaires</label><input id="pftN" type="number" step="1" min="0" value="5000" inputmode="decimal"></div>
+    <div class="field"><label for="pftP">Pièces par palette</label><input id="pftP" type="number" step="1" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="pftW">Poids par pièce (kg)</label><input id="pftW" type="number" step="any" min="0" value="2.5" inputmode="decimal"></div>
+    <div class="field"><label for="pftT">Charge utile du camion (t)</label><input id="pftT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Palettes à commander</span><span class="big" id="pftL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Poids total (t)</span><b id="pftK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Trajets du camion</span><b id="pftR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pièces en trop sur la dernière palette</span><b id="pftE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pftMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Palettes = nombre de pièces ÷ pièces par palette, arrondi au-dessus, car on achète en général des palettes complètes. Poids = nombre × poids unitaire ; trajets = poids ÷ charge utile, arrondi au-dessus. Une brique pleine pèse environ 2 à 3 kg, un parpaing creux de 20 cm environ 18 à 20 kg ; vérifiez les données du fournisseur et la consigne des palettes.</span></p>
+</div>
+<!--/pft-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBricks">pièces</span><span data-tr="btPerM2">pièces/m²</span><span data-tr="btBags50">sacs de 50 kg</span></div>
 <article class="article"><div class="article-body">
   <h2>Comment calculer le nombre de briques</h2>
@@ -177,6 +199,7 @@
   <div class="faq-item"><div class="faq-q">Quelle quantité de ciment pour le mortier ?</div><div class="faq-a">Elle dépend du dosage. En 1 : 4, un mur de 30 m² en briques 25×12×6 cm demande environ 242 kg de ciment, soit 5 sacs de 50 kg.</div></div>
   <div class="faq-item"><div class="faq-q">Quel pourcentage de pertes prévoir ?</div><div class="faq-a">En général 3 à 5 %, jusqu’à 10 % avec beaucoup d’angles, de coupes ou des briques fragiles.</div></div>
   <div class="faq-item"><div class="faq-q">Quel dosage de mortier choisir ?</div><div class="faq-a">1 : 3 à 1 : 4 pour les murs porteurs, extérieurs et zones humides ; 1 : 5 à 1 : 6 pour les cloisons. Suivez les prescriptions du projet.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de palettes pour 5 000 briques ?</div><div class="faq-a">À 500 briques par palette, 5 000 briques font 10 palettes. À 2,5 kg pièce, elles pèsent 12,5 t : un camion de 10 t doit faire 2 trajets.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -219,6 +242,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul de briques et parpaings (briques, mortier, ciment, sable)","item":"https://calcrely.com/fr/brick-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul de briques et parpaings (briques, mortier, ciment, sable)","url":"https://calcrely.com/fr/brick-calculator.html","description":"Calculateur gratuit de briques et parpaings : nombre au m² et par mur, volume de mortier, sacs de ciment et sable pour tout format, épaisseur de mur et dosage. Avec pertes et coût.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de parpaings au m² ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec le parpaing courant 50×20 cm : environ 9,3 par m² avec un joint de 1 cm, et 10 par m² en pose collée. Avec un parpaing 40×20 cm : environ 11,6 par m²."}}, {"@type": "Question", "name": "Combien de briques au m² ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour une brique 25×12×6 cm avec joint de 1 cm : environ 55 en demi-brique et 110 pour un mur d’une brique."}}, {"@type": "Question", "name": "Quelle quantité de ciment pour le mortier ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle dépend du dosage. En 1 : 4, un mur de 30 m² en briques 25×12×6 cm demande environ 242 kg de ciment, soit 5 sacs de 50 kg."}}, {"@type": "Question", "name": "Quel pourcentage de pertes prévoir ?", "acceptedAnswer": {"@type": "Answer", "text": "En général 3 à 5 %, jusqu’à 10 % avec beaucoup d’angles, de coupes ou des briques fragiles."}}, {"@type": "Question", "name": "Quel dosage de mortier choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "1 : 3 à 1 : 4 pour les murs porteurs, extérieurs et zones humides ; 1 : 5 à 1 : 6 pour les cloisons. Suivez les prescriptions du projet."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de parpaings au m² ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec le parpaing courant 50×20 cm : environ 9,3 par m² avec un joint de 1 cm, et 10 par m² en pose collée. Avec un parpaing 40×20 cm : environ 11,6 par m²."}}, {"@type": "Question", "name": "Combien de briques au m² ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour une brique 25×12×6 cm avec joint de 1 cm : environ 55 en demi-brique et 110 pour un mur d’une brique."}}, {"@type": "Question", "name": "Quelle quantité de ciment pour le mortier ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle dépend du dosage. En 1 : 4, un mur de 30 m² en briques 25×12×6 cm demande environ 242 kg de ciment, soit 5 sacs de 50 kg."}}, {"@type": "Question", "name": "Quel pourcentage de pertes prévoir ?", "acceptedAnswer": {"@type": "Answer", "text": "En général 3 à 5 %, jusqu’à 10 % avec beaucoup d’angles, de coupes ou des briques fragiles."}}, {"@type": "Question", "name": "Quel dosage de mortier choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "1 : 3 à 1 : 4 pour les murs porteurs, extérieurs et zones humides ; 1 : 5 à 1 : 6 pour les cloisons. Suivez les prescriptions du projet."}}, {"@type": "Question", "name": "Combien de palettes pour 5 000 briques ?", "acceptedAnswer": {"@type": "Answer", "text": "À 500 briques par palette, 5 000 briques font 10 palettes. À 2,5 kg pièce, elles pèsent 12,5 t : un camion de 10 t doit faire 2 trajets."}}]}</script>
 </body>
 </html>

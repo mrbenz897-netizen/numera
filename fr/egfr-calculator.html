@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>CKD-EPI 2021 : DFGe = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1,200 × 0,9938^âge × 1,012 (femmes). Scr = créatinine en mg/dL (µmol/L ÷ 88,4) ; K = 0,7 pour les femmes, 0,9 pour les hommes ; α = −0,241 pour les femmes, −0,302 pour les hommes. Résultat en mL/min/1,73 m², arrondi à l’entier.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Clairance de la créatinine (Cockcroft-Gault)</h2></div>
+  <p class="desc">Estimez la clairance de la créatinine en mL/min, valeur encore utilisée par de nombreux RCP pour adapter les doses, avec le poids réel et le poids idéal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Créatininémie</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Unité</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">Âge (ans)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Poids (kg)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Taille (cm, pour le poids idéal)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Sexe</label><select id="kmxX"><option value="m" selected>Homme</option><option value="f">Femme</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Clairance avec le poids réel (mL/min)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Clairance avec le poids idéal s’il est inférieur (mL/min)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Créatinine utilisée (mg/dL)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Cockcroft-Gault : ClCr = (140 − âge) × poids ÷ (72 × créatinine en mg/dL), × 0,85 chez la femme ; les µmol/L sont divisés par 88,4. Poids idéal (Devine) = 50 kg (homme) ou 45,5 kg (femme) + 2,3 kg par pouce au-delà de 152,4 cm ; le second résultat l’utilise s’il est inférieur au poids réel. Contrairement au DFG estimé, la valeur n’est pas rapportée à 1,73 m². Adultes uniquement ; les doses relèvent du médecin ou du pharmacien.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemples de DFG</h2>
   <p>Résultats de la même équation, en mL/min/1,73 m². À créatinine égale, le DFG baisse avec l’âge.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Personne</th><th>Créatinine</th><th>DFG estimé</th></tr></thead><tbody><tr><td>Homme, 40 ans</td><td dir="ltr">0,8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Homme, 60 ans</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Homme, 50 ans</td><td dir="ltr">1,2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Homme, 70 ans</td><td dir="ltr">2,5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Femme, 30 ans</td><td dir="ltr">0,6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Femme, 60 ans</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Comment convertir la créatinine de µmol/L en mg/dL ?</div><div class="faq-a">Divisez par 88,4. Exemple : 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi le calculateur ne demande-t-il pas l’origine ethnique ?</div><div class="faq-a">L’équation CKD-EPI 2021 recommandée par la National Kidney Foundation ne l’utilise plus, contrairement aux versions antérieures.</div></div>
   <div class="faq-item"><div class="faq-q">Est-il valable pour les enfants ?</div><div class="faq-a">Non. L’équation est validée pour les adultes de 18 ans et plus ; les enfants ont leurs propres formules.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la clairance de la créatinine ?</div><div class="faq-a">Homme de 60 ans, 80 kg, créatinine 1,0 mg/dL (88 µmol/L) : (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Avec son poids idéal d’environ 70,5 kg (175 cm), environ 78 mL/min.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de DFG estimé (CKD-EPI 2021)","item":"https://calcrely.com/fr/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de DFG estimé (CKD-EPI 2021)","url":"https://calcrely.com/fr/egfr-calculator.html","description":"Calculateur de DFG gratuit (CKD-EPI 2021, sans coefficient ethnique) : créatinine, âge et sexe pour estimer la fonction rénale et la catégorie.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est un DFG normal ?", "acceptedAnswer": {"@type": "Answer", "text": "Un DFG de 90 ou plus est dans la normale, 60 à 89 est légèrement diminué. En dessous de 60 pendant 3 mois ou plus, cela évoque une maladie rénale chronique."}}, {"@type": "Question", "name": "Comment convertir la créatinine de µmol/L en mg/dL ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 88,4. Exemple : 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "Pourquoi le calculateur ne demande-t-il pas l’origine ethnique ?", "acceptedAnswer": {"@type": "Answer", "text": "L’équation CKD-EPI 2021 recommandée par la National Kidney Foundation ne l’utilise plus, contrairement aux versions antérieures."}}, {"@type": "Question", "name": "Est-il valable pour les enfants ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’équation est validée pour les adultes de 18 ans et plus ; les enfants ont leurs propres formules."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est un DFG normal ?", "acceptedAnswer": {"@type": "Answer", "text": "Un DFG de 90 ou plus est dans la normale, 60 à 89 est légèrement diminué. En dessous de 60 pendant 3 mois ou plus, cela évoque une maladie rénale chronique."}}, {"@type": "Question", "name": "Comment convertir la créatinine de µmol/L en mg/dL ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 88,4. Exemple : 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "Pourquoi le calculateur ne demande-t-il pas l’origine ethnique ?", "acceptedAnswer": {"@type": "Answer", "text": "L’équation CKD-EPI 2021 recommandée par la National Kidney Foundation ne l’utilise plus, contrairement aux versions antérieures."}}, {"@type": "Question", "name": "Est-il valable pour les enfants ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’équation est validée pour les adultes de 18 ans et plus ; les enfants ont leurs propres formules."}}, {"@type": "Question", "name": "Comment calculer la clairance de la créatinine ?", "acceptedAnswer": {"@type": "Answer", "text": "Homme de 60 ans, 80 kg, créatinine 1,0 mg/dL (88 µmol/L) : (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Avec son poids idéal d’environ 70,5 kg (175 cm), environ 78 mL/min."}}]}</script>
 </body>
 </html>

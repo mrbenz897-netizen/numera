@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>CKD-EPI 2021: eGFR = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1,200 × 0,9938^Alter × 1,012 (bei Frauen). Scr = Serumkreatinin in mg/dl (µmol/l ÷ 88,4); K = 0,7 für Frauen, 0,9 für Männer; α = −0,241 für Frauen, −0,302 für Männer. Ergebnis in ml/min/1,73 m², auf ganze Zahlen gerundet.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Kreatinin-Clearance (Cockcroft-Gault)</h2></div>
+  <p class="desc">Schätzt die Kreatinin-Clearance in ml/min – der Wert, den viele Fachinformationen zur Dosisanpassung nutzen –, mit tatsächlichem und idealem Körpergewicht.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Serumkreatinin</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Einheit</label><select id="kmxU"><option value="m" selected>mg/dl</option><option value="u">µmol/l</option></select></div>
+    <div class="field"><label for="kmxA">Alter (Jahre)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Gewicht (kg)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Größe (cm, für Idealgewicht)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Geschlecht</label><select id="kmxX"><option value="m" selected>Männlich</option><option value="f">Weiblich</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CrCl mit tatsächlichem Gewicht (ml/min)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>CrCl mit Idealgewicht, falls niedriger (ml/min)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Verwendetes Kreatinin (mg/dl)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Cockcroft-Gault: CrCl = (140 − Alter) × Gewicht ÷ (72 × Kreatinin in mg/dl), bei Frauen × 0,85; µmol/l wird durch 88,4 geteilt. Idealgewicht nach Devine = 50 kg (Männer) bzw. 45,5 kg (Frauen) + 2,3 kg je Zoll über 152,4 cm; das zweite Ergebnis nutzt es, wenn es unter dem tatsächlichen Gewicht liegt. Anders als die eGFR nicht auf 1,73 m² bezogen. Nur für Erwachsene; Dosierungen legen Arzt oder Apotheke fest.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>eGFR-Beispiele</h2>
   <p>Ergebnisse derselben Formel in ml/min/1,73 m². Gleiches Kreatinin ergibt im höheren Alter eine niedrigere eGFR.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Person</th><th>Kreatinin</th><th>Geschätzte GFR</th></tr></thead><tbody><tr><td>Männlich, 40 Jahre</td><td dir="ltr">0,8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Männlich, 60 Jahre</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Männlich, 50 Jahre</td><td dir="ltr">1,2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Männlich, 70 Jahre</td><td dir="ltr">2,5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Weiblich, 30 Jahre</td><td dir="ltr">0,6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Weiblich, 60 Jahre</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechne ich Kreatinin von µmol/l in mg/dl um?</div><div class="faq-a">Teilen Sie durch 88,4. Beispiel: 90 µmol/l ÷ 88,4 ≈ 1,02 mg/dl.</div></div>
   <div class="faq-item"><div class="faq-q">Warum fragt der Rechner nicht nach der Ethnie?</div><div class="faq-a">Die von der National Kidney Foundation empfohlene CKD-EPI-Gleichung von 2021 verwendet keine Ethnie mehr; ältere Versionen taten das.</div></div>
   <div class="faq-item"><div class="faq-q">Gilt der Rechner für Kinder?</div><div class="faq-a">Nein. Die Formel ist für Erwachsene ab 18 Jahren validiert; für Kinder gibt es eigene Formeln.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Kreatinin-Clearance?</div><div class="faq-a">Mann, 60 Jahre, 80 kg, Kreatinin 1,0 mg/dl: (140 − 60) × 80 ÷ 72 ≈ 89 ml/min. Mit dem Idealgewicht von etwa 70,5 kg (175 cm) sind es etwa 78 ml/min.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"eGFR-Rechner (CKD-EPI 2021)","item":"https://calcrely.com/de/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"eGFR-Rechner (CKD-EPI 2021)","url":"https://calcrely.com/de/egfr-calculator.html","description":"Kostenloser eGFR-Rechner mit CKD-EPI 2021 (ohne Ethnie-Faktor): Kreatinin, Alter und Geschlecht eingeben, Nierenfunktion und GFR-Kategorie sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist eine normale eGFR?", "acceptedAnswer": {"@type": "Answer", "text": "Eine eGFR ab 90 liegt im Normalbereich, 60–89 ist leicht vermindert. Unter 60 über mindestens 3 Monate spricht für eine chronische Nierenerkrankung."}}, {"@type": "Question", "name": "Wie rechne ich Kreatinin von µmol/l in mg/dl um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie durch 88,4. Beispiel: 90 µmol/l ÷ 88,4 ≈ 1,02 mg/dl."}}, {"@type": "Question", "name": "Warum fragt der Rechner nicht nach der Ethnie?", "acceptedAnswer": {"@type": "Answer", "text": "Die von der National Kidney Foundation empfohlene CKD-EPI-Gleichung von 2021 verwendet keine Ethnie mehr; ältere Versionen taten das."}}, {"@type": "Question", "name": "Gilt der Rechner für Kinder?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Formel ist für Erwachsene ab 18 Jahren validiert; für Kinder gibt es eigene Formeln."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist eine normale eGFR?", "acceptedAnswer": {"@type": "Answer", "text": "Eine eGFR ab 90 liegt im Normalbereich, 60–89 ist leicht vermindert. Unter 60 über mindestens 3 Monate spricht für eine chronische Nierenerkrankung."}}, {"@type": "Question", "name": "Wie rechne ich Kreatinin von µmol/l in mg/dl um?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie durch 88,4. Beispiel: 90 µmol/l ÷ 88,4 ≈ 1,02 mg/dl."}}, {"@type": "Question", "name": "Warum fragt der Rechner nicht nach der Ethnie?", "acceptedAnswer": {"@type": "Answer", "text": "Die von der National Kidney Foundation empfohlene CKD-EPI-Gleichung von 2021 verwendet keine Ethnie mehr; ältere Versionen taten das."}}, {"@type": "Question", "name": "Gilt der Rechner für Kinder?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Formel ist für Erwachsene ab 18 Jahren validiert; für Kinder gibt es eigene Formeln."}}, {"@type": "Question", "name": "Wie berechne ich die Kreatinin-Clearance?", "acceptedAnswer": {"@type": "Answer", "text": "Mann, 60 Jahre, 80 kg, Kreatinin 1,0 mg/dl: (140 − 60) × 80 ÷ 72 ≈ 89 ml/min. Mit dem Idealgewicht von etwa 70,5 kg (175 cm) sind es etwa 78 ml/min."}}]}</script>
 </body>
 </html>

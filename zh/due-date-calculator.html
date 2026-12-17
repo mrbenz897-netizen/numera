@@ -119,6 +119,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_hea_hd">内格莱法则：预产期为末次月经第一天后 280 天（40 周），假设月经周期规律、为 28 天。示例：末次月经始于 1 月 1 日，预产期约为 10 月 8 日。只有少数婴儿恰好在这一天出生。</span></p>
 </div>
 
+<!--sbx-->
+<div class="calc" id="sbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>试管婴儿（IVF）预产期</h2></div>
+  <p class="desc">通过试管婴儿怀孕？预产期按胚胎移植日期和移植时胚胎天数计算，而不是末次月经。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sbxD">胚胎移植日期</label><input id="sbxD" type="date" value="2026-12-01"></div>
+    <div class="field"><label for="sbxE">移植时胚胎天数</label><select id="sbxE"><option value="3">第 3 天胚胎</option><option value="5" selected>第 5 天囊胚</option><option value="6">第 6 天囊胚</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">预产期</span><span class="big" id="sbxDue">—</span></div>
+    <div class="rrow"><span>相当的末次月经第一天</span><b id="sbxL">—</b></div>
+    <div class="rrow"><span>今天的孕周</span><b id="sbxG">—</b></div>
+    <p class="b3-msg" id="sbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>预产期 = 移植日期 + 266 天 − 胚胎天数（第 5 天囊胚移植后加 261 天，第 3 天胚胎加 263 天）。孕周仍从预产期前 280 天的“相当末次月经”算起，所以移植第 5 天囊胚当天已孕 2 周 5 天。新鲜和冷冻移植规则相同；医院可能在首次 B 超后调整日期。</span></p>
+  <div hidden><span data-tr="w">周</span><span data-tr="d">天</span></div>
+</div>
+<!--/sbx-->
+
 <article class="article"><div class="article-body">
   <h2>预产期如何计算</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">预产期 = 末次月经第一天 + 280 天<br>（周期不是 28 天时：再加上 周期天数 − 28）</p>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">如果我的周期是 35 天呢？</div><div class="faq-a">排卵比 28 天周期约晚 7 天，因此预产期推迟 7 天：2026-01-01 对应 2026-10-15。</div></div>
   <div class="faq-item"><div class="faq-q">试管婴儿的预产期怎么算？</div><div class="faq-a">从移植日算起：第 5 天胚胎加 261 天，第 3 天胚胎加 263 天。</div></div>
   <div class="faq-item"><div class="faq-q">会保存我的数据吗？</div><div class="faq-a">不会。计算完全在您的浏览器中进行，不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">胚胎移植后怀孕几周了？</div><div class="faq-a">移植第 5 天囊胚当天按孕 2 周 5 天计算（第 3 天胚胎为 2 周 3 天）。约 9–11 天后验血时大约孕 4 周。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -196,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"预产期计算器","item":"https://calcrely.com/zh/due-date-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"预产期计算器","url":"https://calcrely.com/zh/due-date-calculator.html","description":"预产期 = 末次月经第一天 + 280 天。可按月经周期计算预产期和当前孕周，并附按末次月经日期的预产期对照表。免费。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "预产期怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "在末次月经第一天加上 280 天。如果周期长于或短于 28 天，再加上或减去差值。末次月经 2026-01-01，预产期为 2026-10-08。"}}, {"@type": "Question", "name": "我怀孕几周了？", "acceptedAnswer": {"@type": "Answer", "text": "孕周从末次月经第一天算起，而不是从受孕日算起。计算器显示截至今天的周数 + 天数。"}}, {"@type": "Question", "name": "预产期准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全准确。大多数婴儿在第 37 至 42 周之间出生。早期超声可以给出更准确的日期。"}}, {"@type": "Question", "name": "如果我的周期是 35 天呢？", "acceptedAnswer": {"@type": "Answer", "text": "排卵比 28 天周期约晚 7 天，因此预产期推迟 7 天：2026-01-01 对应 2026-10-15。"}}, {"@type": "Question", "name": "试管婴儿的预产期怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "从移植日算起：第 5 天胚胎加 261 天，第 3 天胚胎加 263 天。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在您的浏览器中进行，不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "预产期怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "在末次月经第一天加上 280 天。如果周期长于或短于 28 天，再加上或减去差值。末次月经 2026-01-01，预产期为 2026-10-08。"}}, {"@type": "Question", "name": "我怀孕几周了？", "acceptedAnswer": {"@type": "Answer", "text": "孕周从末次月经第一天算起，而不是从受孕日算起。计算器显示截至今天的周数 + 天数。"}}, {"@type": "Question", "name": "预产期准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全准确。大多数婴儿在第 37 至 42 周之间出生。早期超声可以给出更准确的日期。"}}, {"@type": "Question", "name": "如果我的周期是 35 天呢？", "acceptedAnswer": {"@type": "Answer", "text": "排卵比 28 天周期约晚 7 天，因此预产期推迟 7 天：2026-01-01 对应 2026-10-15。"}}, {"@type": "Question", "name": "试管婴儿的预产期怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "从移植日算起：第 5 天胚胎加 261 天，第 3 天胚胎加 263 天。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在您的浏览器中进行，不会发送到服务器。"}}, {"@type": "Question", "name": "胚胎移植后怀孕几周了？", "acceptedAnswer": {"@type": "Answer", "text": "移植第 5 天囊胚当天按孕 2 周 5 天计算（第 3 天胚胎为 2 周 3 天）。约 9–11 天后验血时大约孕 4 周。"}}]}</script>
 </body>
 </html>

@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الحجم = الطول × العرض × السمك (أو π/4 × القطر² × الارتفاع) × العدد × (1 + الهالك). خلطات المحتوى الأسمنتي تستخدم 0.4 م³ رمل و0.8 م³ زلط لكل م³، والخلطات الحجمية 1 : س : 2س تستخدم معامل الحجم الجاف 1.54. مثال: سقف 5 × 4 × 0.15 م + 5% = 3.15 م³، وبخلطة 350 كجم/م³ = 1,103 كجم أسمنت = 23 كيس 50 كجم.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>مقاومة الخرسانة حسب عمرها</h2></div>
+  <p class="desc">قدّر مقاومة الخرسانة المعالجة بالماء بعد عدد من الأيام مقارنة بمقاومتها التصميمية بعد 28 يومًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">المقاومة التصميمية بعد 28 يومًا (ميجاباسكال أو كجم/سم²)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gkxD">عمر الخرسانة (أيام)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gkxC">نوع الأسمنت</label><select id="gkxC"><option value="I" selected>أسمنت بورتلاندي عادي (42.5)</option><option value="III">أسمنت سريع التصلد (52.5R)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المقاومة التقديرية في هذا العمر</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>النسبة من مقاومة 28 يومًا</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>أيام الوصول إلى 70 بالمئة (مستوى شائع لفك الشدات)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يعتمد الحساب على منحنى معهد الخرسانة الأمريكي ACI 209 للخرسانة المعالجة بالماء: المقاومة بعد t يوم = مقاومة 28 يومًا × t ÷ (a + b × t)، حيث a = 4 وb = 0.85 للأسمنت العادي، وa = 2.3 وb = 0.92 للأسمنت سريع التصلد. تصل الخرسانة العادية إلى نحو 70 بالمئة بعد 7 أيام ونحو 88 بالمئة بعد 14 يومًا. والحر الشديد في الخليج وقلة المعالجة بالماء يغيّران النتيجة كثيرًا، فاتبع تعليمات المهندس واختبار المكعبات قبل فك الشدات.</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">كجم</span><span data-tr="btBags">كيس</span><span data-tr="btLiters">لتر</span></div>
 <article class="article"><div class="article-body">
   <h2>كم أسمنت ورمل وزلط في المتر المكعب من الخرسانة؟</h2>
@@ -176,6 +196,7 @@
   <div class="faq-item"><div class="faq-q">لماذا نضرب في 1.54؟</div><div class="faq-a">لتحويل الحجم الرطب إلى حجم المواد الجافة، لأن الخلطة تنكمش بنحو الثلث عند إضافة الماء وامتلاء الفراغات.</div></div>
   <div class="faq-item"><div class="faq-q">كم مياه تحتاج الخرسانة؟</div><div class="faq-a">نحو 0.45 إلى 0.55 لتر لكل كيلو أسمنت. الماء الأقل يعطي خرسانة أقوى، ولا تزد الماء لتسهيل الصب.</div></div>
   <div class="faq-item"><div class="faq-q">كم نسبة الهالك في الخرسانة؟</div><div class="faq-a">عادة 3 إلى 5% للعناصر داخل الشدات، و5 إلى 10% للقواعد على أرض غير مستوية.</div></div>
+  <div class="faq-item"><div class="faq-q">كم تكون مقاومة الخرسانة بعد 7 أيام؟</div><div class="faq-a">مع الأسمنت العادي نحو 70 بالمئة من مقاومة 28 يومًا: خلطة 30 ميجاباسكال تعطي نحو 21.1 بعد 7 أيام و26.4 بعد 14 يومًا مع المعالجة الجيدة بالماء.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -218,6 +239,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حساب كميات الخرسانة (أسمنت ورمل وزلط ومياه)","item":"https://calcrely.com/ar/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حساب كميات الخرسانة (أسمنت ورمل وزلط ومياه)","url":"https://calcrely.com/ar/concrete-mix-calculator.html","description":"حاسبة كميات الخرسانة: حجم السقف والقواعد والكمرات والأعمدة الدائرية، ثم الأسمنت بالكيلو والأكياس والرمل والزلط.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم كيس أسمنت في المتر المكعب من الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "بخلطة 350 كجم/م³: 7 أكياس 50 كجم. وبخلطة 1 : 2 : 4: نحو 6.3 كيس. وللخرسانة العادية 250 كجم/م³: 5 أكياس."}}, {"@type": "Question", "name": "كم رمل وزلط في المتر المكعب؟", "acceptedAnswer": {"@type": "Answer", "text": "لخلطات المحتوى الأسمنتي نحو 0.4 م³ رمل و0.8 م³ زلط. ولخلطة 1 : 2 : 4 نحو 0.44 م³ رمل و0.88 م³ زلط."}}, {"@type": "Question", "name": "لماذا نضرب في 1.54؟", "acceptedAnswer": {"@type": "Answer", "text": "لتحويل الحجم الرطب إلى حجم المواد الجافة، لأن الخلطة تنكمش بنحو الثلث عند إضافة الماء وامتلاء الفراغات."}}, {"@type": "Question", "name": "كم مياه تحتاج الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 0.45 إلى 0.55 لتر لكل كيلو أسمنت. الماء الأقل يعطي خرسانة أقوى، ولا تزد الماء لتسهيل الصب."}}, {"@type": "Question", "name": "كم نسبة الهالك في الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "عادة 3 إلى 5% للعناصر داخل الشدات، و5 إلى 10% للقواعد على أرض غير مستوية."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم كيس أسمنت في المتر المكعب من الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "بخلطة 350 كجم/م³: 7 أكياس 50 كجم. وبخلطة 1 : 2 : 4: نحو 6.3 كيس. وللخرسانة العادية 250 كجم/م³: 5 أكياس."}}, {"@type": "Question", "name": "كم رمل وزلط في المتر المكعب؟", "acceptedAnswer": {"@type": "Answer", "text": "لخلطات المحتوى الأسمنتي نحو 0.4 م³ رمل و0.8 م³ زلط. ولخلطة 1 : 2 : 4 نحو 0.44 م³ رمل و0.88 م³ زلط."}}, {"@type": "Question", "name": "لماذا نضرب في 1.54؟", "acceptedAnswer": {"@type": "Answer", "text": "لتحويل الحجم الرطب إلى حجم المواد الجافة، لأن الخلطة تنكمش بنحو الثلث عند إضافة الماء وامتلاء الفراغات."}}, {"@type": "Question", "name": "كم مياه تحتاج الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 0.45 إلى 0.55 لتر لكل كيلو أسمنت. الماء الأقل يعطي خرسانة أقوى، ولا تزد الماء لتسهيل الصب."}}, {"@type": "Question", "name": "كم نسبة الهالك في الخرسانة؟", "acceptedAnswer": {"@type": "Answer", "text": "عادة 3 إلى 5% للعناصر داخل الشدات، و5 إلى 10% للقواعد على أرض غير مستوية."}}, {"@type": "Question", "name": "كم تكون مقاومة الخرسانة بعد 7 أيام؟", "acceptedAnswer": {"@type": "Answer", "text": "مع الأسمنت العادي نحو 70 بالمئة من مقاومة 28 يومًا: خلطة 30 ميجاباسكال تعطي نحو 21.1 بعد 7 أيام و26.4 بعد 14 يومًا مع المعالجة الجيدة بالماء."}}]}</script>
 </body>
 </html>

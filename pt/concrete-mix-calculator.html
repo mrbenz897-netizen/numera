@@ -130,6 +130,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Volume = comprimento × largura × espessura (ou π/4 × diâmetro² × altura) × quantidade × (1 + perdas). Traços por consumo de cimento usam 0,4 m³ de areia e 0,8 m³ de brita por m³; traços em volume 1 : a : 2a usam fator seco de 1,54. Exemplo: laje 5 × 4 × 0,15 m + 5% = 3,15 m³ → 350 kg/m³ = 1.103 kg de cimento = 23 sacos de 50 kg.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Resistência do concreto pela idade</h2></div>
+  <p class="desc">Estime a resistência do concreto curado úmido após alguns dias, em relação à resistência de 28 dias (fck).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">Resistência aos 28 dias (MPa)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="gkxD">Idade do concreto (dias)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gkxC">Tipo de cimento</label><select id="gkxC"><option value="I" selected>Cimento comum (CP II / CEM I 42,5)</option><option value="III">Alta resistência inicial (CP V-ARI)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resistência estimada nesta idade</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Parcela da resistência aos 28 dias</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dias até 70 % (nível comum para desforma)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Curva ACI 209 para concreto curado úmido: resistência aos t dias = fck × t ÷ (a + b·t), com a = 4 e b = 0,85 para cimento comum, ou a = 2,3 e b = 0,92 para CP V-ARI. O concreto comum chega a cerca de 70 % aos 7 dias e 88 % aos 14. Frio, cura deficiente e aditivos mudam muito o resultado; para desforma siga o engenheiro e os corpos de prova (NBR 6118).</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">kg</span><span data-tr="btBags">sacos</span><span data-tr="btLiters">L</span></div>
 <article class="article"><div class="article-body">
   <h2>Quanto cimento, areia e brita em 1 m³ de concreto?</h2>
@@ -173,6 +193,7 @@
   <div class="faq-item"><div class="faq-q">Por que se usa 1,54?</div><div class="faq-a">Converte o volume pronto em volume de materiais secos, pois a mistura diminui cerca de um terço com a água.</div></div>
   <div class="faq-item"><div class="faq-q">Quanta água o concreto precisa?</div><div class="faq-a">Cerca de 0,45–0,55 L por kg de cimento. Menos água deixa o concreto mais resistente.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto de perda considerar?</div><div class="faq-a">Normalmente 3–5% em elementos com fôrma e 5–10% em sapatas sobre terreno irregular.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual a resistência do concreto aos 7 dias?</div><div class="faq-a">Com cimento comum, cerca de 70 % da resistência aos 28 dias: um concreto de 30 MPa chega a cerca de 21,1 MPa aos 7 dias e 26,4 MPa aos 14.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -215,6 +236,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de concreto (cimento, areia, brita, água)","item":"https://calcrely.com/pt/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de concreto (cimento, areia, brita, água)","url":"https://calcrely.com/pt/concrete-mix-calculator.html","description":"Calculadora grátis de concreto: volume de lajes, sapatas, vigas e pilares redondos, e cimento em kg e sacos, areia, brita e água para 350 kg/m³ ou traço 1:2:4. Com perdas e custo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos sacos de cimento vão em 1 m³ de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Com 350 kg/m³: 7 sacos de 50 kg. No traço 1 : 2 : 4: cerca de 6,3 sacos. Concreto magro com 250 kg/m³: 5 sacos."}}, {"@type": "Question", "name": "Quanta areia e brita por metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Em traços por consumo de cimento, cerca de 0,4 m³ de areia e 0,8 m³ de brita; no 1 : 2 : 4, cerca de 0,44 m³ de areia e 0,88 m³ de brita."}}, {"@type": "Question", "name": "Por que se usa 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Converte o volume pronto em volume de materiais secos, pois a mistura diminui cerca de um terço com a água."}}, {"@type": "Question", "name": "Quanta água o concreto precisa?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 0,45–0,55 L por kg de cimento. Menos água deixa o concreto mais resistente."}}, {"@type": "Question", "name": "Quanto de perda considerar?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5% em elementos com fôrma e 5–10% em sapatas sobre terreno irregular."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos sacos de cimento vão em 1 m³ de concreto?", "acceptedAnswer": {"@type": "Answer", "text": "Com 350 kg/m³: 7 sacos de 50 kg. No traço 1 : 2 : 4: cerca de 6,3 sacos. Concreto magro com 250 kg/m³: 5 sacos."}}, {"@type": "Question", "name": "Quanta areia e brita por metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Em traços por consumo de cimento, cerca de 0,4 m³ de areia e 0,8 m³ de brita; no 1 : 2 : 4, cerca de 0,44 m³ de areia e 0,88 m³ de brita."}}, {"@type": "Question", "name": "Por que se usa 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Converte o volume pronto em volume de materiais secos, pois a mistura diminui cerca de um terço com a água."}}, {"@type": "Question", "name": "Quanta água o concreto precisa?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 0,45–0,55 L por kg de cimento. Menos água deixa o concreto mais resistente."}}, {"@type": "Question", "name": "Quanto de perda considerar?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 3–5% em elementos com fôrma e 5–10% em sapatas sobre terreno irregular."}}, {"@type": "Question", "name": "Qual a resistência do concreto aos 7 dias?", "acceptedAnswer": {"@type": "Answer", "text": "Com cimento comum, cerca de 70 % da resistência aos 28 dias: um concreto de 30 MPa chega a cerca de 21,1 MPa aos 7 dias e 26,4 MPa aos 14."}}]}</script>
 </body>
 </html>

@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>CKD-EPI 2021: FGe = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1,200 × 0,9938^edad × 1,012 (mujeres). Scr = creatinina en mg/dL (µmol/L ÷ 88,4); K = 0,7 en mujeres y 0,9 en hombres; α = −0,241 en mujeres y −0,302 en hombres. Resultado en mL/min/1,73 m², redondeado a entero.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Aclaramiento de creatinina (Cockcroft-Gault)</h2></div>
+  <p class="desc">Estima el aclaramiento de creatinina en mL/min, el valor que muchas fichas técnicas usan para ajustar dosis, con el peso real y el ideal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Creatinina sérica</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Unidad</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">Edad (años)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Peso (kg)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Talla (cm, para el peso ideal)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Sexo</label><select id="kmxX"><option value="m" selected>Hombre</option><option value="f">Mujer</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Aclaramiento con peso real (mL/min)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Aclaramiento con peso ideal si es menor (mL/min)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Creatinina usada (mg/dL)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cockcroft-Gault: ClCr = (140 − edad) × peso ÷ (72 × creatinina en mg/dL), × 0,85 en mujeres; los µmol/L se dividen entre 88,4. Peso ideal (Devine) = 50 kg (hombres) o 45,5 kg (mujeres) + 2,3 kg por pulgada por encima de 152,4 cm; el segundo resultado lo usa si es menor que el peso real. A diferencia del FGe, no se ajusta a 1,73 m². Solo adultos; la dosis la decide tu médico o farmacéutico.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplos de filtrado glomerular</h2>
   <p>Resultados de la misma ecuación, en mL/min/1,73 m². Con la misma creatinina, el FG baja con la edad.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Persona</th><th>Creatinina</th><th>Filtrado glomerular estimado</th></tr></thead><tbody><tr><td>Hombre, 40 años</td><td dir="ltr">0,8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Hombre, 60 años</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Hombre, 50 años</td><td dir="ltr">1,2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Hombre, 70 años</td><td dir="ltr">2,5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Mujer, 30 años</td><td dir="ltr">0,6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Mujer, 60 años</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo paso la creatinina de µmol/L a mg/dL?</div><div class="faq-a">Divide entre 88,4. Por ejemplo, 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué no pregunta la raza?</div><div class="faq-a">La ecuación CKD-EPI 2021 recomendada por la National Kidney Foundation ya no usa la raza; las versiones antiguas sí.</div></div>
   <div class="faq-item"><div class="faq-q">¿Sirve para niños?</div><div class="faq-a">No. La ecuación está validada para adultos de 18 años o más; en niños se usan otras fórmulas.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se calcula el aclaramiento de creatinina?</div><div class="faq-a">Hombre de 60 años, 80 kg y creatinina 1,0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Con su peso ideal de unos 70,5 kg (175 cm), unos 78 mL/min.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de filtrado glomerular (CKD-EPI 2021)","item":"https://calcrely.com/es/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de filtrado glomerular (CKD-EPI 2021)","url":"https://calcrely.com/es/egfr-calculator.html","description":"Calculadora gratuita de filtrado glomerular estimado con la ecuación CKD-EPI 2021 de creatinina, sin coeficiente de raza.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es un filtrado glomerular normal?", "acceptedAnswer": {"@type": "Answer", "text": "Un FG de 90 o más está en rango normal y de 60 a 89 está levemente disminuido. Por debajo de 60 durante 3 meses o más sugiere enfermedad renal crónica."}}, {"@type": "Question", "name": "¿Cómo paso la creatinina de µmol/L a mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre 88,4. Por ejemplo, 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "¿Por qué no pregunta la raza?", "acceptedAnswer": {"@type": "Answer", "text": "La ecuación CKD-EPI 2021 recomendada por la National Kidney Foundation ya no usa la raza; las versiones antiguas sí."}}, {"@type": "Question", "name": "¿Sirve para niños?", "acceptedAnswer": {"@type": "Answer", "text": "No. La ecuación está validada para adultos de 18 años o más; en niños se usan otras fórmulas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es un filtrado glomerular normal?", "acceptedAnswer": {"@type": "Answer", "text": "Un FG de 90 o más está en rango normal y de 60 a 89 está levemente disminuido. Por debajo de 60 durante 3 meses o más sugiere enfermedad renal crónica."}}, {"@type": "Question", "name": "¿Cómo paso la creatinina de µmol/L a mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre 88,4. Por ejemplo, 90 µmol/L ÷ 88,4 ≈ 1,02 mg/dL."}}, {"@type": "Question", "name": "¿Por qué no pregunta la raza?", "acceptedAnswer": {"@type": "Answer", "text": "La ecuación CKD-EPI 2021 recomendada por la National Kidney Foundation ya no usa la raza; las versiones antiguas sí."}}, {"@type": "Question", "name": "¿Sirve para niños?", "acceptedAnswer": {"@type": "Answer", "text": "No. La ecuación está validada para adultos de 18 años o más; en niños se usan otras fórmulas."}}, {"@type": "Question", "name": "¿Cómo se calcula el aclaramiento de creatinina?", "acceptedAnswer": {"@type": "Answer", "text": "Hombre de 60 años, 80 kg y creatinina 1,0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Con su peso ideal de unos 70,5 kg (175 cm), unos 78 mL/min."}}]}</script>
 </body>
 </html>

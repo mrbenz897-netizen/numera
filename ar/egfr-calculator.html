@@ -123,6 +123,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>معادلة CKD-EPI 2021: <span dir="ltr">eGFR = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1.200 × 0.9938^age</span> × 1.012 للإناث. حيث Scr هو الكرياتينين بوحدة mg/dL (قيمة µmol/L ÷ 88.4)، وK = 0.7 للنساء و0.9 للرجال، وα = −0.241 للنساء و−0.302 للرجال. الناتج بوحدة <span dir="ltr">mL/min/1.73 m²</span> مقربًا لأقرب عدد صحيح.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تصفية الكرياتينين (معادلة كوكروفت-غولت)</h2></div>
+  <p class="desc">قدّر تصفية الكرياتينين بالمليلتر في الدقيقة، وهي القيمة التي تعتمدها نشرات كثير من الأدوية لتعديل الجرعة، بالوزن الفعلي والمثالي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">كرياتينين الدم</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kmxU">وحدة الكرياتينين</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">العمر (سنوات)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kmxW">الوزن (كجم)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kmxH">الطول (سم، للوزن المثالي)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kmxX">الجنس</label><select id="kmxX"><option value="m" selected>ذكر</option><option value="f">أنثى</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">التصفية بالوزن الفعلي (مل/دقيقة)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>التصفية بالوزن المثالي إذا كان أقل (مل/دقيقة)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>الكرياتينين المستخدم (mg/dL)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>معادلة كوكروفت-غولت: التصفية = (140 ناقص العمر) × الوزن ÷ (72 × الكرياتينين بوحدة mg/dL)، وتُضرب في 0.85 للنساء، وتُقسم قيمة µmol/L على 88.4 للتحويل. والوزن المثالي (معادلة ديفاين) = 50 كجم للرجل أو 45.5 كجم للمرأة + 2.3 كجم لكل بوصة فوق 152.4 سم، وتُستخدم النتيجة الثانية عندما يكون أقل من وزنك كما يفعل كثير من الصيادلة مع زيادة الوزن. ولا تُعدّل على مساحة 1.73 م² مثل eGFR. للبالغين فقط، وقرار الجرعة للطبيب أو الصيدلي.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>أمثلة على معدل الترشيح</h2>
   <p>نتائج المعادلة نفسها بوحدة <span dir="ltr">mL/min/1.73 m²</span>. القيمة نفسها من الكرياتينين تعطي معدلًا أقل مع تقدم العمر.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الشخص</th><th>الكرياتينين</th><th>معدل الترشيح الكبيبي التقديري</th></tr></thead><tbody><tr><td>ذكر, العمر 40</td><td dir="ltr">0.8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>ذكر, العمر 60</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>ذكر, العمر 50</td><td dir="ltr">1.2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>ذكر, العمر 70</td><td dir="ltr">2.5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>أنثى, العمر 30</td><td dir="ltr">0.6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>أنثى, العمر 60</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -145,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل الكرياتينين من µmol/L إلى mg/dL؟</div><div class="faq-a">اقسم على 88.4؛ فمثلًا 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا لا تسأل الحاسبة عن العرق؟</div><div class="faq-a">لأن معادلة CKD-EPI 2021 التي توصي بها المؤسسة الوطنية للكلى لا تستخدم العرق، بخلاف الإصدارات الأقدم.</div></div>
   <div class="faq-item"><div class="faq-q">هل تصلح للأطفال؟</div><div class="faq-a">لا، فالمعادلة معتمدة للبالغين من 18 عامًا فأكثر، ويُحسب معدل الأطفال بمعادلات أخرى.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب تصفية الكرياتينين؟</div><div class="faq-a">رجل عمره 60 سنة ووزنه 80 كجم والكرياتينين 1.0 mg/dL: (140 ناقص 60) × 80 ÷ 72 ≈ 89 مل/دقيقة. وبوزنه المثالي نحو 70.5 كجم (طوله 175 سم) تكون نحو 78 مل/دقيقة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -187,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة معدل الترشيح الكبيبي (eGFR)","item":"https://calcrely.com/ar/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة معدل الترشيح الكبيبي (eGFR)","url":"https://calcrely.com/ar/egfr-calculator.html","description":"حاسبة eGFR مجانًا بمعادلة CKD-EPI 2021 للكرياتينين (دون معامل العرق) التي توصي بها المؤسسة الوطنية للكلى: أدخل الكرياتينين في الدم (mg/dL أو µmol/L) والعمر.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما المعدل الطبيعي للترشيح الكبيبي؟", "acceptedAnswer": {"@type": "Answer", "text": "المعدل 90 فأكثر ضمن النطاق الطبيعي، ومن 60 إلى 89 انخفاض بسيط، وما دون 60 لمدة 3 أشهر أو أكثر يشير إلى مرض الكلى المزمن."}}, {"@type": "Question", "name": "كيف أحوّل الكرياتينين من µmol/L إلى mg/dL؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 88.4؛ فمثلًا 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL."}}, {"@type": "Question", "name": "لماذا لا تسأل الحاسبة عن العرق؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن معادلة CKD-EPI 2021 التي توصي بها المؤسسة الوطنية للكلى لا تستخدم العرق، بخلاف الإصدارات الأقدم."}}, {"@type": "Question", "name": "هل تصلح للأطفال؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فالمعادلة معتمدة للبالغين من 18 عامًا فأكثر، ويُحسب معدل الأطفال بمعادلات أخرى."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما المعدل الطبيعي للترشيح الكبيبي؟", "acceptedAnswer": {"@type": "Answer", "text": "المعدل 90 فأكثر ضمن النطاق الطبيعي، ومن 60 إلى 89 انخفاض بسيط، وما دون 60 لمدة 3 أشهر أو أكثر يشير إلى مرض الكلى المزمن."}}, {"@type": "Question", "name": "كيف أحوّل الكرياتينين من µmol/L إلى mg/dL؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 88.4؛ فمثلًا 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL."}}, {"@type": "Question", "name": "لماذا لا تسأل الحاسبة عن العرق؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن معادلة CKD-EPI 2021 التي توصي بها المؤسسة الوطنية للكلى لا تستخدم العرق، بخلاف الإصدارات الأقدم."}}, {"@type": "Question", "name": "هل تصلح للأطفال؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فالمعادلة معتمدة للبالغين من 18 عامًا فأكثر، ويُحسب معدل الأطفال بمعادلات أخرى."}}, {"@type": "Question", "name": "كيف أحسب تصفية الكرياتينين؟", "acceptedAnswer": {"@type": "Answer", "text": "رجل عمره 60 سنة ووزنه 80 كجم والكرياتينين 1.0 mg/dL: (140 ناقص 60) × 80 ÷ 72 ≈ 89 مل/دقيقة. وبوزنه المثالي نحو 70.5 كجم (طوله 175 سم) تكون نحو 78 مل/دقيقة."}}]}</script>
 </body>
 </html>

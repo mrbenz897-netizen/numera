@@ -122,6 +122,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>CKD-EPI 2021: eGFR = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1.200 × 0.9938^age × 1.012 (if female). Scr = serum creatinine in mg/dL (µmol/L ÷ 88.4); K = 0.7 for women, 0.9 for men; α = −0.241 for women, −0.302 for men. Result in mL/min/1.73 m², rounded to a whole number.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Creatinine Clearance (Cockcroft-Gault)</h2></div>
+  <p class="desc">Estimate creatinine clearance in mL/min, the value many drug labels still use for dose adjustment, with actual and ideal body weight.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Serum creatinine</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Creatinine unit</label><select id="kmxU"><option value="m" selected>mg/dL</option><option value="u">µmol/L</option></select></div>
+    <div class="field"><label for="kmxA">Age (years)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Weight (kg)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Height (cm, for ideal weight)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Sex</label><select id="kmxX"><option value="m" selected>Male</option><option value="f">Female</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CrCl with actual weight (mL/min)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>CrCl with ideal weight if lower (mL/min)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Creatinine used (mg/dL)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Cockcroft-Gault: CrCl = (140 − age) × weight ÷ (72 × creatinine in mg/dL), × 0.85 for women; µmol/L is divided by 88.4. Ideal body weight (Devine) = 50 kg for men or 45.5 kg for women + 2.3 kg per inch above 5 feet; the second result uses it when it is below your actual weight, as many pharmacists do for overweight patients. Unlike eGFR it is not adjusted to 1.73 m². For adults only; dosing decisions belong to your doctor or pharmacist.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>eGFR examples</h2>
   <p>Results from the same equation, in mL/min/1.73 m². The same creatinine gives a lower eGFR at older ages.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Person</th><th>Creatinine</th><th>Estimated GFR</th></tr></thead><tbody><tr><td>Male, age 40</td><td dir="ltr">0.8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Male, age 60</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Male, age 50</td><td dir="ltr">1.2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Male, age 70</td><td dir="ltr">2.5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Female, age 30</td><td dir="ltr">0.6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Female, age 60</td><td dir="ltr">1.0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -144,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert creatinine from µmol/L to mg/dL?</div><div class="faq-a">Divide by 88.4. For example, 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL.</div></div>
   <div class="faq-item"><div class="faq-q">Why doesn’t the calculator ask for race?</div><div class="faq-a">The CKD-EPI 2021 equation recommended by the National Kidney Foundation does not use race; older versions did.</div></div>
   <div class="faq-item"><div class="faq-q">Can I use this for children?</div><div class="faq-a">No. The equation is validated for adults 18 and older; children’s eGFR uses different formulas.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I calculate creatinine clearance?</div><div class="faq-a">A 60-year-old man weighing 80 kg with creatinine 1.0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Using his ideal weight of about 70.5 kg (175 cm) gives about 78 mL/min.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -186,6 +210,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"eGFR Calculator (CKD-EPI 2021)","item":"https://calcrely.com/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"eGFR Calculator (CKD-EPI 2021)","url":"https://calcrely.com/egfr-calculator.html","description":"Free eGFR calculator using the race-free CKD-EPI 2021 creatinine equation: enter creatinine, age and sex to estimate kidney function and GFR category.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal eGFR?", "acceptedAnswer": {"@type": "Answer", "text": "An eGFR of 90 or more is in the normal range, and 60–89 is mildly decreased. Below 60 for 3 months or more suggests chronic kidney disease."}}, {"@type": "Question", "name": "How do I convert creatinine from µmol/L to mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 88.4. For example, 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL."}}, {"@type": "Question", "name": "Why doesn’t the calculator ask for race?", "acceptedAnswer": {"@type": "Answer", "text": "The CKD-EPI 2021 equation recommended by the National Kidney Foundation does not use race; older versions did."}}, {"@type": "Question", "name": "Can I use this for children?", "acceptedAnswer": {"@type": "Answer", "text": "No. The equation is validated for adults 18 and older; children’s eGFR uses different formulas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a normal eGFR?", "acceptedAnswer": {"@type": "Answer", "text": "An eGFR of 90 or more is in the normal range, and 60–89 is mildly decreased. Below 60 for 3 months or more suggests chronic kidney disease."}}, {"@type": "Question", "name": "How do I convert creatinine from µmol/L to mg/dL?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 88.4. For example, 90 µmol/L ÷ 88.4 ≈ 1.02 mg/dL."}}, {"@type": "Question", "name": "Why doesn’t the calculator ask for race?", "acceptedAnswer": {"@type": "Answer", "text": "The CKD-EPI 2021 equation recommended by the National Kidney Foundation does not use race; older versions did."}}, {"@type": "Question", "name": "Can I use this for children?", "acceptedAnswer": {"@type": "Answer", "text": "No. The equation is validated for adults 18 and older; children’s eGFR uses different formulas."}}, {"@type": "Question", "name": "How do I calculate creatinine clearance?", "acceptedAnswer": {"@type": "Answer", "text": "A 60-year-old man weighing 80 kg with creatinine 1.0 mg/dL: (140 − 60) × 80 ÷ 72 ≈ 89 mL/min. Using his ideal weight of about 70.5 kg (175 cm) gives about 78 mL/min."}}]}</script>
 </body>
 </html>

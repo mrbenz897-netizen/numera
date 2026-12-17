@@ -130,6 +130,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Объём = длина × ширина × толщина (или π/4 × диаметр² × высота) × количество × (1 + запас). Составы по расходу цемента: 0,4 м³ песка и 0,8 м³ щебня на 1 м³; объёмные составы 1 : s : 2s — с коэффициентом 1,54. Пример: плита 5 × 4 × 0,15 м + 5 % = 3,15 м³ → 350 кг/м³ = 1 103 кг цемента = 23 мешка по 50 кг.</span></p>
 </div>
 
+<!--gkx-->
+<div class="calc" id="gkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Прочность бетона в зависимости от возраста</h2></div>
+  <p class="desc">Оцените прочность бетона во влажных условиях через несколько дней относительно его 28-суточной прочности.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gkxF">Прочность в 28 суток (МПа)</label><input id="gkxF" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="gkxD">Возраст бетона (суток)</label><input id="gkxD" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gkxC">Тип цемента</label><select id="gkxC"><option value="I" selected>Обычный портландцемент (ЦЕМ I 42,5Н)</option><option value="III">Быстротвердеющий (ЦЕМ I 52,5Б)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ожидаемая прочность в этом возрасте</span><span class="big" id="gkxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Доля 28-суточной прочности</span><b id="gkxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Суток до 70 % (частый уровень распалубки)</span><b id="gkxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Используется кривая ACI 209 для бетона во влажных условиях: прочность в t суток = R28 × t ÷ (a + b·t), где a = 4 и b = 0,85 для обычного цемента, a = 2,3 и b = 0,92 для быстротвердеющего. Обычный бетон набирает около 70 % за 7 суток и около 88 % за 14. Холод, плохой уход и добавки сильно меняют результат; распалубку согласуйте с проектировщиком по испытаниям образцов (СП 70.13330).</span></p>
+</div>
+<!--/gkx-->
+
   <div hidden><span data-tr="btKg">кг</span><span data-tr="btBags">мешков</span><span data-tr="btLiters">л</span></div>
 <article class="article"><div class="article-body">
   <h2>Сколько цемента, песка и щебня на 1 м³ бетона?</h2>
@@ -173,6 +193,7 @@
   <div class="faq-item"><div class="faq-q">Зачем умножать на 1,54?</div><div class="faq-a">Коэффициент переводит объём готового бетона в объём сухих материалов: с водой смесь уменьшается примерно на треть.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько воды нужно для бетона?</div><div class="faq-a">Около 0,45–0,55 л на 1 кг цемента. Чем меньше воды, тем прочнее бетон.</div></div>
   <div class="faq-item"><div class="faq-q">Какой запас закладывать?</div><div class="faq-a">Обычно 3–5 % для элементов в опалубке и 5–10 % для фундаментов на неровном грунте.</div></div>
+  <div class="faq-item"><div class="faq-q">Какую прочность набирает бетон за 7 дней?</div><div class="faq-a">С обычным цементом — около 70 % от 28-суточной: бетон класса B22,5 (около 30 МПа) набирает примерно 21,1 МПа за 7 суток и 26,4 МПа за 14.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -215,6 +236,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор бетона (цемент, песок, щебень, вода)","item":"https://calcrely.com/ru/concrete-mix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор бетона (цемент, песок, щебень, вода)","url":"https://calcrely.com/ru/concrete-mix-calculator.html","description":"Бесплатный калькулятор бетона: объём плиты, фундамента, балки и круглой колонны, цемент в кг и мешках, песок, щебень и вода для 350 кг/м³ или 1:2:4. С запасом и стоимостью.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько мешков цемента на 1 м³ бетона?", "acceptedAnswer": {"@type": "Answer", "text": "При 350 кг/м³ — 7 мешков по 50 кг. При пропорции 1 : 2 : 4 — около 6,3 мешка. Для подбетонки 250 кг/м³ — 5 мешков."}}, {"@type": "Question", "name": "Сколько песка и щебня на кубометр?", "acceptedAnswer": {"@type": "Answer", "text": "Для составов по расходу цемента — около 0,4 м³ песка и 0,8 м³ щебня; для 1 : 2 : 4 — около 0,44 м³ песка и 0,88 м³ щебня."}}, {"@type": "Question", "name": "Зачем умножать на 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Коэффициент переводит объём готового бетона в объём сухих материалов: с водой смесь уменьшается примерно на треть."}}, {"@type": "Question", "name": "Сколько воды нужно для бетона?", "acceptedAnswer": {"@type": "Answer", "text": "Около 0,45–0,55 л на 1 кг цемента. Чем меньше воды, тем прочнее бетон."}}, {"@type": "Question", "name": "Какой запас закладывать?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно 3–5 % для элементов в опалубке и 5–10 % для фундаментов на неровном грунте."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько мешков цемента на 1 м³ бетона?", "acceptedAnswer": {"@type": "Answer", "text": "При 350 кг/м³ — 7 мешков по 50 кг. При пропорции 1 : 2 : 4 — около 6,3 мешка. Для подбетонки 250 кг/м³ — 5 мешков."}}, {"@type": "Question", "name": "Сколько песка и щебня на кубометр?", "acceptedAnswer": {"@type": "Answer", "text": "Для составов по расходу цемента — около 0,4 м³ песка и 0,8 м³ щебня; для 1 : 2 : 4 — около 0,44 м³ песка и 0,88 м³ щебня."}}, {"@type": "Question", "name": "Зачем умножать на 1,54?", "acceptedAnswer": {"@type": "Answer", "text": "Коэффициент переводит объём готового бетона в объём сухих материалов: с водой смесь уменьшается примерно на треть."}}, {"@type": "Question", "name": "Сколько воды нужно для бетона?", "acceptedAnswer": {"@type": "Answer", "text": "Около 0,45–0,55 л на 1 кг цемента. Чем меньше воды, тем прочнее бетон."}}, {"@type": "Question", "name": "Какой запас закладывать?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно 3–5 % для элементов в опалубке и 5–10 % для фундаментов на неровном грунте."}}, {"@type": "Question", "name": "Какую прочность набирает бетон за 7 дней?", "acceptedAnswer": {"@type": "Answer", "text": "С обычным цементом — около 70 % от 28-суточной: бетон класса B22,5 (около 30 МПа) набирает примерно 21,1 МПа за 7 суток и 26,4 МПа за 14."}}]}</script>
 </body>
 </html>

@@ -121,6 +121,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>CKD-EPI 2021: рСКФ = 142 × min(Scr/K, 1)^α × max(Scr/K, 1)^−1,200 × 0,9938^возраст × 1,012 (для женщин). Scr — креатинин в мг/дл (мкмоль/л ÷ 88,4); K = 0,7 для женщин и 0,9 для мужчин; α = −0,241 для женщин и −0,302 для мужчин. Результат в мл/мин/1,73 м², округлён до целого.</span></p>
 </div>
 
+<!--kmx-->
+<div class="calc" id="kmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Клиренс креатинина (Кокрофт — Голт)</h2></div>
+  <p class="desc">Оценка клиренса креатинина в мл/мин — величины, по которой во многих инструкциях корректируют дозу, — по фактической и идеальной массе тела.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kmxS">Креатинин сыворотки</label><input id="kmxS" type="number" step="any" min="0" value="1.0" inputmode="decimal"></div>
+    <div class="field"><label for="kmxU">Единицы</label><select id="kmxU"><option value="m" selected>мг/дл</option><option value="u">мкмоль/л</option></select></div>
+    <div class="field"><label for="kmxA">Возраст (лет)</label><input id="kmxA" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="kmxW">Масса тела (кг)</label><input id="kmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="kmxH">Рост (см, для идеальной массы)</label><input id="kmxH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="kmxX">Пол</label><select id="kmxX"><option value="m" selected>Мужской</option><option value="f">Женский</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Клиренс по фактической массе (мл/мин)</span><span class="big" id="kmxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Клиренс по идеальной массе, если она меньше (мл/мин)</span><b id="kmxI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Креатинин в расчёте (мг/дл)</span><b id="kmxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Формула Кокрофта — Голта: КК = (140 − возраст) × масса ÷ (72 × креатинин в мг/дл), для женщин × 0,85; мкмоль/л делятся на 88,4. Идеальная масса (Девайн) = 50 кг для мужчин или 45,5 кг для женщин + 2,3 кг на каждый дюйм роста выше 152,4 см; второй результат использует её, если она меньше фактической. В отличие от СКФ, значение не пересчитывается на 1,73 м². Только для взрослых; дозу определяет врач или фармацевт.</span></p>
+</div>
+<!--/kmx-->
+
 <article class="article"><div class="article-body">
   <h2>Примеры расчёта СКФ</h2>
   <p>Результаты той же формулы в мл/мин/1,73 м². При одинаковом креатинине СКФ с возрастом ниже.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Человек</th><th>Креатинин</th><th>Расчётная СКФ</th></tr></thead><tbody><tr><td>Мужской, 40 лет</td><td dir="ltr">0,8 mg/dL</td><td dir="ltr">115</td></tr><tr><td>Мужской, 60 лет</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">86</td></tr><tr><td>Мужской, 50 лет</td><td dir="ltr">1,2 mg/dL</td><td dir="ltr">74</td></tr><tr><td>Мужской, 70 лет</td><td dir="ltr">2,5 mg/dL</td><td dir="ltr">27</td></tr><tr><td>Женский, 30 лет</td><td dir="ltr">0,6 mg/dL</td><td dir="ltr">124</td></tr><tr><td>Женский, 60 лет</td><td dir="ltr">1,0 mg/dL</td><td dir="ltr">64</td></tr></tbody></table></div>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести креатинин из мкмоль/л в мг/дл?</div><div class="faq-a">Разделите на 88,4. Например, 90 мкмоль/л ÷ 88,4 ≈ 1,02 мг/дл.</div></div>
   <div class="faq-item"><div class="faq-q">Почему калькулятор не спрашивает расу?</div><div class="faq-a">Формула CKD-EPI 2021, рекомендованная National Kidney Foundation, не использует расу, в отличие от прежних версий.</div></div>
   <div class="faq-item"><div class="faq-q">Подходит ли он для детей?</div><div class="faq-a">Нет. Формула проверена для взрослых от 18 лет; для детей используют другие формулы.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать клиренс креатинина?</div><div class="faq-a">Мужчина 60 лет, 80 кг, креатинин 1,0 мг/дл (88 мкмоль/л): (140 − 60) × 80 ÷ 72 ≈ 89 мл/мин. По идеальной массе около 70,5 кг (рост 175 см) — около 78 мл/мин.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -185,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор СКФ (CKD-EPI 2021)","item":"https://calcrely.com/ru/egfr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор СКФ (CKD-EPI 2021)","url":"https://calcrely.com/ru/egfr-calculator.html","description":"Бесплатный калькулятор расчётной скорости клубочковой фильтрации по формуле CKD-EPI 2021 для креатинина без поправки на расу.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая СКФ считается нормальной?", "acceptedAnswer": {"@type": "Answer", "text": "СКФ 90 и выше — в пределах нормы, 60–89 — незначительно снижена. Ниже 60 на протяжении 3 месяцев и дольше указывает на хроническую болезнь почек."}}, {"@type": "Question", "name": "Как перевести креатинин из мкмоль/л в мг/дл?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 88,4. Например, 90 мкмоль/л ÷ 88,4 ≈ 1,02 мг/дл."}}, {"@type": "Question", "name": "Почему калькулятор не спрашивает расу?", "acceptedAnswer": {"@type": "Answer", "text": "Формула CKD-EPI 2021, рекомендованная National Kidney Foundation, не использует расу, в отличие от прежних версий."}}, {"@type": "Question", "name": "Подходит ли он для детей?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формула проверена для взрослых от 18 лет; для детей используют другие формулы."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая СКФ считается нормальной?", "acceptedAnswer": {"@type": "Answer", "text": "СКФ 90 и выше — в пределах нормы, 60–89 — незначительно снижена. Ниже 60 на протяжении 3 месяцев и дольше указывает на хроническую болезнь почек."}}, {"@type": "Question", "name": "Как перевести креатинин из мкмоль/л в мг/дл?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 88,4. Например, 90 мкмоль/л ÷ 88,4 ≈ 1,02 мг/дл."}}, {"@type": "Question", "name": "Почему калькулятор не спрашивает расу?", "acceptedAnswer": {"@type": "Answer", "text": "Формула CKD-EPI 2021, рекомендованная National Kidney Foundation, не использует расу, в отличие от прежних версий."}}, {"@type": "Question", "name": "Подходит ли он для детей?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Формула проверена для взрослых от 18 лет; для детей используют другие формулы."}}, {"@type": "Question", "name": "Как рассчитать клиренс креатинина?", "acceptedAnswer": {"@type": "Answer", "text": "Мужчина 60 лет, 80 кг, креатинин 1,0 мг/дл (88 мкмоль/л): (140 − 60) × 80 ÷ 72 ≈ 89 мл/мин. По идеальной массе около 70,5 кг (рост 175 см) — около 78 мл/мин."}}]}</script>
 </body>
 </html>
