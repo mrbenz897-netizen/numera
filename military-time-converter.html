@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>Military Time Converter (12-Hour ↔ 24-Hour)</h1>
   <p>Type a time in any common format — 3:30 pm, 15:30, 1530 or 15.30 — and get it in 24-hour time, 12-hour AM/PM time and military notation, plus the minutes since midnight. Midnight, noon and 24:00 are explained so there is no ambiguity.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Last updated: December 12, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -119,6 +119,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>From 12-hour to 24-hour time: 12 AM becomes 00, hours 1–11 AM stay the same, 12 PM stays 12 and hours 1–11 PM get 12 added. From 24-hour time back: 00 becomes 12 AM, 13–23 have 12 subtracted and become PM. Military time writes the same 24-hour time as four digits without a colon (1530, spoken “fifteen thirty hours”).</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Shift Length Between Two Times</h2></div>
+  <p class="desc">Working a shift that crosses midnight? Enter the start and end in 24-hour time, your unpaid break and, if you like, your hourly rate.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">Start time</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">End time</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">Unpaid break (minutes)</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">Hourly rate (optional)</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Time worked (h:mm)</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>In decimal hours</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>In minutes</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pay for the shift</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Minutes worked = end − start, plus 24 hours when the end is earlier than the start (the shift ran past midnight), minus the break. Decimal hours = minutes ÷ 60, the format most timesheets and payroll systems use: 8 h 30 min is 8.5 hours, not 8.30.</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>24-hour to 12-hour conversion chart</h2>
@@ -142,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Is 12 AM midnight or noon?</div><div class="faq-a">12 AM is commonly midnight (00:00) and 12 PM noon (12:00), but both are ambiguous; 00:00 and 12:00 are clear.</div></div>
   <div class="faq-item"><div class="faq-q">What is 2400?</div><div class="faq-a">The end of the day. 24:00 on Monday is the same moment as 00:00 on Tuesday.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert 1900 to regular time?</div><div class="faq-a">Subtract 12 from hours above 12: 1900 is 7:00 PM.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I calculate hours worked on a night shift?</div><div class="faq-a">If the end time is earlier than the start, add 24 hours. From 22:00 to 06:30 is 8 h 30 min; minus a 30-minute break that is 8:00, or 8.00 decimal hours. At 20 an hour the shift pays 160.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -183,7 +206,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Military Time Converter (12-Hour ↔ 24-Hour)","item":"https://calcrely.com/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Military Time Converter (12-Hour ↔ 24-Hour)","url":"https://calcrely.com/military-time-converter.html","description":"Free military time converter: convert 12-hour AM/PM time to 24-hour time and military time and back, with minutes since midnight.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 3:30 PM in military time?", "acceptedAnswer": {"@type": "Answer", "text": "1530 (15:30). For PM hours from 1 to 11, add 12."}}, {"@type": "Question", "name": "Is 12 AM midnight or noon?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM is commonly midnight (00:00) and 12 PM noon (12:00), but both are ambiguous; 00:00 and 12:00 are clear."}}, {"@type": "Question", "name": "What is 2400?", "acceptedAnswer": {"@type": "Answer", "text": "The end of the day. 24:00 on Monday is the same moment as 00:00 on Tuesday."}}, {"@type": "Question", "name": "How do I convert 1900 to regular time?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract 12 from hours above 12: 1900 is 7:00 PM."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Military Time Converter (12-Hour ↔ 24-Hour)","item":"https://calcrely.com/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Military Time Converter (12-Hour ↔ 24-Hour)","url":"https://calcrely.com/military-time-converter.html","description":"Free military time converter: convert 12-hour AM/PM time to 24-hour time and military time and back, with minutes since midnight.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is 3:30 PM in military time?", "acceptedAnswer": {"@type": "Answer", "text": "1530 (15:30). For PM hours from 1 to 11, add 12."}}, {"@type": "Question", "name": "Is 12 AM midnight or noon?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM is commonly midnight (00:00) and 12 PM noon (12:00), but both are ambiguous; 00:00 and 12:00 are clear."}}, {"@type": "Question", "name": "What is 2400?", "acceptedAnswer": {"@type": "Answer", "text": "The end of the day. 24:00 on Monday is the same moment as 00:00 on Tuesday."}}, {"@type": "Question", "name": "How do I convert 1900 to regular time?", "acceptedAnswer": {"@type": "Answer", "text": "Subtract 12 from hours above 12: 1900 is 7:00 PM."}}, {"@type": "Question", "name": "How do I calculate hours worked on a night shift?", "acceptedAnswer": {"@type": "Answer", "text": "If the end time is earlier than the start, add 24 hours. From 22:00 to 06:30 is 8 h 30 min; minus a 30-minute break that is 8:00, or 8.00 decimal hours. At 20 an hour the shift pays 160."}}]}</script>
 </body>
 </html>

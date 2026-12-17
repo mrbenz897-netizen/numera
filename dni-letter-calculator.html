@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2M14 10h4M14 13h3"/></svg></div>
   <h1>Spanish DNI and NIE Letter Calculator</h1>
   <p>Enter a Spanish DNI number (up to 8 digits) or a foreigner’s NIE (X, Y or Z plus 7 digits) to get its control letter. Type the letter as well and the calculator tells you whether it is correct. Everything runs in your browser; the number is not sent anywhere.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Last updated: December 14, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dni">
@@ -119,6 +119,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>According to Spain’s Ministry of the Interior, the number is divided by 23 and the remainder (0–22) is replaced by a letter from the table TRWAGMYFPDXBNJZSQVHLCKE. For an NIE, the first letter is replaced by a digit (X → 0, Y → 1, Z → 2) and the same algorithm is applied.</span></p>
 </div>
+
+<!--dnb-->
+<div class="calc" id="dnb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Check a List of DNI / NIE Numbers</h2></div>
+  <p class="desc">Checking staff, client or tenant records? Paste several DNI or NIE numbers separated by commas, spaces or new lines to see which letters are wrong and what they should be.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dnbL">DNI / NIE numbers</label><input id="dnbL" type="text" value="12345678Z, X1234567L, 87654321A, 00000001R" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valid</span><span class="big" id="dnbV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Wrong letter</span><b id="dnbI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Corrections</span><b id="dnbFix" dir="ltr">—</b></div>
+    <div class="rrow"><span>Not a DNI/NIE format</span><b id="dnbX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dnbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each entry is checked with the official rule shown above: the 8-digit number (for an NIE, X = 0, Y = 1, Z = 2 in front of its 7 digits) is divided by 23 and the remainder picks the letter from TRWAGMYFPDXBNJZSQVHLCKE. If an entry has no letter, the correct one is shown under Corrections. Everything runs in your browser; nothing is sent or stored.</span></p>
+</div>
+<!--/dnb-->
 
 <article class="article"><div class="article-body">
   <h2>Official example</h2>
@@ -142,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">How is the NIE letter calculated?</div><div class="faq-a">Replace the first letter with a digit (X = 0, Y = 1, Z = 2) and apply the same calculation to the resulting 8 digits.</div></div>
   <div class="faq-item"><div class="faq-q">How can I check whether a DNI is valid?</div><div class="faq-a">Type the number with its letter; the calculator shows whether the letter matches.</div></div>
   <div class="faq-item"><div class="faq-q">Which letters are never used?</div><div class="faq-a">I, Ñ, O and U are not in the table, to avoid confusion.</div></div>
+  <div class="faq-item"><div class="faq-q">How can I check many DNI or NIE numbers at once?</div><div class="faq-a">Paste them into the list checker separated by commas or spaces. For 12345678Z, X1234567L, 87654321A and 00000001R it reports 3 valid and 1 wrong letter: 87654321A should be 87654321X, because 87654321 ÷ 23 leaves remainder 10, which is X.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -183,7 +203,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Spanish DNI and NIE Letter Calculator","item":"https://calcrely.com/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Spanish DNI and NIE Letter Calculator","url":"https://calcrely.com/dni-letter-calculator.html","description":"Find the control letter of a Spanish DNI, NIF or NIE and check whether a number is valid, using the official Ministry of the Interior algorithm (remainder of division by 23).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the DNI letter calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the number by 23 and look up the remainder in TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R …). 12345678 leaves 14 → Z."}}, {"@type": "Question", "name": "How is the NIE letter calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Replace the first letter with a digit (X = 0, Y = 1, Z = 2) and apply the same calculation to the resulting 8 digits."}}, {"@type": "Question", "name": "How can I check whether a DNI is valid?", "acceptedAnswer": {"@type": "Answer", "text": "Type the number with its letter; the calculator shows whether the letter matches."}}, {"@type": "Question", "name": "Which letters are never used?", "acceptedAnswer": {"@type": "Answer", "text": "I, Ñ, O and U are not in the table, to avoid confusion."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Spanish DNI and NIE Letter Calculator","item":"https://calcrely.com/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Spanish DNI and NIE Letter Calculator","url":"https://calcrely.com/dni-letter-calculator.html","description":"Find the control letter of a Spanish DNI, NIF or NIE and check whether a number is valid, using the official Ministry of the Interior algorithm (remainder of division by 23).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the DNI letter calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the number by 23 and look up the remainder in TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R …). 12345678 leaves 14 → Z."}}, {"@type": "Question", "name": "How is the NIE letter calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Replace the first letter with a digit (X = 0, Y = 1, Z = 2) and apply the same calculation to the resulting 8 digits."}}, {"@type": "Question", "name": "How can I check whether a DNI is valid?", "acceptedAnswer": {"@type": "Answer", "text": "Type the number with its letter; the calculator shows whether the letter matches."}}, {"@type": "Question", "name": "Which letters are never used?", "acceptedAnswer": {"@type": "Answer", "text": "I, Ñ, O and U are not in the table, to avoid confusion."}}, {"@type": "Question", "name": "How can I check many DNI or NIE numbers at once?", "acceptedAnswer": {"@type": "Answer", "text": "Paste them into the list checker separated by commas or spaces. For 12345678Z, X1234567L, 87654321A and 00000001R it reports 3 valid and 1 wrong letter: 87654321A should be 87654321X, because 87654321 ÷ 23 leaves remainder 10, which is X."}}]}</script>
 </body>
 </html>

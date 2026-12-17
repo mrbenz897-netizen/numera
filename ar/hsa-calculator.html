@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>حاسبة مساهمات حساب التوفير الصحي (HSA)</h1>
   <p>يتيح حساب التوفير الصحي لمن لديهم خطة تأمين صحي بخصم مرتفع (HDHP) ادخار أموال قبل الضريبة للتكاليف الطبية. تطبّق هذه الحاسبة حدود 2026 من الإجراء الضريبي 2025-19 والمساهمة التعويضية لسن 55 من النشرة 969.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الحد = (4,400 فردي أو 8,750 عائلي + 1,000 لمن بلغ 55) × الأشهر المؤهلة ÷ 12. المتبقي = الحد − مساهمات صاحب العمل. التوفير الضريبي ≈ المتبقي × شريحتك الفيدرالية. لا يشمل ذلك ضرائب الرواتب (FICA) ولا ضرائب الولايات.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>نمو حساب التوفير الصحي HSA والتوفير الضريبي</h2></div>
+  <p class="desc">إلى كم يمكن أن يصل حساب HSA إذا استثمرته بدل صرفه؟ أدخل مساهمة سنوية في حدود سقفك ونسبة ضريبة الدخل الإجمالية عليك والعائد المتوقع وعدد السنوات.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">المساهمة في السنة</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hsgT">نسبة ضريبة الدخل الإجمالية عليك %</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hsgR">العائد السنوي المتوقع %</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hsgY">عدد السنوات</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الرصيد في النهاية</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>الضريبة الموفّرة سنويًا</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>إجمالي الضريبة الموفّرة</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>أرباح الاستثمار</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الرصيد = المساهمة × مجموع نمو كل سنة، مع إضافة مساهمة كل سنة في نهايتها وتراكم العائد سنويًا. والضريبة الموفّرة = المساهمة × نسبتك، فاستخدم نسبة الضريبة الفيدرالية مع ضريبة الولاية المطبقة عليك. والعائد افتراض منك وليس توقعًا، وقد تنخفض قيمة الاستثمار.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>حدود HSA لعام 2026</h2>
   <p>يحدد الإجراء الضريبي 2025-19 حدود 2026 بـ 4,400 للتغطية الفردية و8,750 للعائلية. وللتأهل يجب ألا يقل خصم الخطة عن 1,700 (فردي) أو 3,400 (عائلي)، مع سقف للتكاليف الذاتية 8,500 أو 17,000. وتضيف النشرة 969 مبلغ 1,000 لمن بلغ 55 بنهاية السنة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>التغطية</th><th>حد 2026</th><th>مع المساهمة التعويضية لسن 55</th></tr></thead><tbody><tr><td>فردية</td><td dir="ltr">4,400</td><td dir="ltr">5,400</td></tr><tr><td>عائلية</td><td dir="ltr">8,750</td><td dir="ltr">9,750</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">ما المساهمة التعويضية في HSA؟</div><div class="faq-a">إذا كان عمرك 55 أو أكثر بنهاية السنة يمكنك إضافة 1,000 (النشرة 969).</div></div>
   <div class="faq-item"><div class="faq-q">هل تُحسب مساهمات صاحب العمل ضمن الحد؟</div><div class="faq-a">نعم، فمساهماتك ومساهمات صاحب العمل تشترك في حد سنوي واحد.</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكنني المساهمة بعد التسجيل في ميديكير؟</div><div class="faq-a">لا، فمن أول شهر تسجيل يصبح حدك صفرًا.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يمكن أن ينمو حساب HSA إذا استثمرته؟</div><div class="faq-a">إيداع 4000 دولار سنويًا لمدة 20 سنة بعائد 5% يعطي نحو 132264 دولارًا، منها 80000 من مالك ونحو 52264 أرباح. ومع ضريبة إجمالية 30% توفر مساهمة كل سنة أيضًا 1200 دولار من ضريبة الدخل، أي 24000 خلال 20 سنة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -189,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة مساهمات حساب التوفير الصحي (HSA)","item":"https://calcrely.com/ar/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة مساهمات حساب التوفير الصحي (HSA)","url":"https://calcrely.com/ar/hsa-calculator.html","description":"حاسبة HSA مجانية لعام 2026: اعرف حد حساب التوفير الصحي (4,400 فردي، 8,750 عائلي، +1,000 لمن بلغ 55)، والمتبقي بعد مساهمة صاحب العمل، والمبلغ الشهري.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما حد HSA لعام 2026؟", "acceptedAnswer": {"@type": "Answer", "text": "4,400 للتغطية الفردية و8,750 للعائلية (الإجراء الضريبي 2025-19)."}}, {"@type": "Question", "name": "ما المساهمة التعويضية في HSA؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كان عمرك 55 أو أكثر بنهاية السنة يمكنك إضافة 1,000 (النشرة 969)."}}, {"@type": "Question", "name": "هل تُحسب مساهمات صاحب العمل ضمن الحد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فمساهماتك ومساهمات صاحب العمل تشترك في حد سنوي واحد."}}, {"@type": "Question", "name": "هل يمكنني المساهمة بعد التسجيل في ميديكير؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فمن أول شهر تسجيل يصبح حدك صفرًا."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة مساهمات حساب التوفير الصحي (HSA)","item":"https://calcrely.com/ar/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة مساهمات حساب التوفير الصحي (HSA)","url":"https://calcrely.com/ar/hsa-calculator.html","description":"حاسبة HSA مجانية لعام 2026: اعرف حد حساب التوفير الصحي (4,400 فردي، 8,750 عائلي، +1,000 لمن بلغ 55)، والمتبقي بعد مساهمة صاحب العمل، والمبلغ الشهري.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما حد HSA لعام 2026؟", "acceptedAnswer": {"@type": "Answer", "text": "4,400 للتغطية الفردية و8,750 للعائلية (الإجراء الضريبي 2025-19)."}}, {"@type": "Question", "name": "ما المساهمة التعويضية في HSA؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا كان عمرك 55 أو أكثر بنهاية السنة يمكنك إضافة 1,000 (النشرة 969)."}}, {"@type": "Question", "name": "هل تُحسب مساهمات صاحب العمل ضمن الحد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فمساهماتك ومساهمات صاحب العمل تشترك في حد سنوي واحد."}}, {"@type": "Question", "name": "هل يمكنني المساهمة بعد التسجيل في ميديكير؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فمن أول شهر تسجيل يصبح حدك صفرًا."}}, {"@type": "Question", "name": "كم يمكن أن ينمو حساب HSA إذا استثمرته؟", "acceptedAnswer": {"@type": "Answer", "text": "إيداع 4000 دولار سنويًا لمدة 20 سنة بعائد 5% يعطي نحو 132264 دولارًا، منها 80000 من مالك ونحو 52264 أرباح. ومع ضريبة إجمالية 30% توفر مساهمة كل سنة أيضًا 1200 دولار من ضريبة الدخل، أي 24000 خلال 20 سنة."}}]}</script>
 </body>
 </html>

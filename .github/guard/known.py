@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 5 (#dnb..#dnm)
+ ('dni-letter-calculator.html', {'dnbL': '12345678Z, X1234567L, 87654321A, 00000001R'}, {'dnbV': A(3, 0), 'dnbI': A(1, 0), 'dnbFix': T('87654321X')}),
+ ('hsa-calculator.html', {'hsgC': 4000, 'hsgT': 30, 'hsgR': 5, 'hsgY': 20}, {'hsgB': A(132263.82, 0.005), 'hsgS': A(1200, 0.005), 'hsgG': A(52263.82, 0.005)}),
+ ('mileage-reimbursement-calculator.html', {'mlvF': 3.5, 'mlvE': 30, 'mlvO': 0.1, 'mlvR': 0.65}, {'mlvM': A(0.433, 0.0005), 'mlvC': A(0.217, 0.0005), 'mlvK': A(433.33, 0.005)}),
+ ('password-generator.html', {'pwcL': 12, 'pwcS': '94', 'pwcG': '1e10'}, {'pwcB': A(78.7, 0.05), 'pwcT': A(754050, 0.5)}),
+ ('scientific-notation-calculator.html', {'xpaA': 3, 'xpaE': 8, 'xpaO': 'mul', 'xpaB': 2, 'xpaF': 5}, {'xpaR': T('6 × 10¹³'), 'xpaEn': T('6E13'), 'xpaEng': T('60 × 10¹²')}),
+ ('square-footage-calculator.html', {'sqbA': 250, 'sqbC': 20, 'sqbW': 10, 'sqbP': 45}, {'sqbN': A(14, 0), 'sqbT': A(630, 0.005), 'sqbL': A(5, 0.005)}),
+ ('mulch-soil-calculator.html', {'mlrU': 'imp', 'mlrD': 6, 'mlrI': 0, 'mlrH': 3}, {'mlrV': A(0.26, 0.005), 'mlrF': A(7.07, 0.005), 'mlrA': A(28.27, 0.005)}),
+ ('credit-utilization-calculator.html', {'crpB': 3000, 'crpL': 10000, 'crpT': 10, 'crpP': 300, 'crpA': 24}, {'crpM': A(8, 0), 'crpU': A(30, 0.05), 'crpI': A(340.09, 0.005)}),
+ ('military-time-converter.html', {'mtdS': '22:00', 'mtdE': '06:30', 'mtdB': 30, 'mtdR': 20}, {'mtdD': T('8:00'), 'mtdH': A(8, 0.005), 'mtdP': A(160, 0.005)}),
+ ('density-calculator.html', {'dnmD1': 1, 'dnmV1': 700, 'dnmD2': 0.8, 'dnmV2': 300}, {'dnmD': A(0.94, 0.00005), 'dnmM': A(940, 0.005), 'dnmW': A(74.47, 0.005)}),
     # 17 Dec 2026 upgrades batch 4 (#enb..#bwd)
  ('energy-converter.html', {'enbW': 1000, 'enbH': 3, 'enbP': 0.3}, {'enbK': A(3, 0.0005), 'enbDay': A(0.9, 0.005), 'enbM': A(27, 0.005), 'enbY': A(328.5, 0.005)}),
  ('pythagorean-theorem-calculator.html', {'pydX1': -1, 'pydY1': 0, 'pydX2': 3, 'pydY2': 4}, {'pydD': A(5.656854, 0.000001), 'pydM': T('(1, 2)'), 'pydAng': A(45, 0.005)}),

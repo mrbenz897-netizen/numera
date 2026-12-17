@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>Calculateur HSA (compte épargne santé américain)</h1>
   <p>Le Health Savings Account permet aux assurés d’un plan à franchise élevée (HDHP) aux États-Unis d’épargner avant impôt pour leurs frais médicaux. Ce calculateur applique les plafonds 2026 de la Revenue Procedure 2025-19 et le rattrapage dès 55 ans de la publication IRS 969.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Plafond = (4 400 individuel ou 8 750 famille + 1 000 dès 55 ans) × mois admissibles ÷ 12. Marge = plafond − cotisations employeur. Impôt économisé ≈ marge × tranche fédérale. Charges sociales (FICA) et impôts d’État non inclus.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Croissance d’un HSA et économie d’impôt dans le temps</h2></div>
+  <p class="desc">Combien votre HSA peut-il atteindre si vous l’investissez au lieu de le dépenser ? Saisissez une cotisation annuelle dans votre plafond, votre taux d’impôt sur le revenu combiné, un rendement attendu et la durée.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">Cotisation par an</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal"></div>
+    <div class="field"><label for="hsgT">Taux d’impôt sur le revenu combiné (%)</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hsgR">Rendement annuel attendu (%)</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hsgY">Années</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Solde final</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Impôt économisé par an</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Impôt économisé au total</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gains de placement</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Solde = cotisation × ((1 + r)^années − 1) ÷ r, chaque cotisation étant versée en fin d’année avec capitalisation annuelle. Impôt économisé = cotisation × votre taux ; utilisez le taux fédéral plus celui de l’État qui s’applique à vous. Le rendement est votre hypothèse, pas une prévision, et un placement peut perdre de la valeur.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>Plafonds HSA 2026</h2>
   <p>La Revenue Procedure 2025-19 fixe pour 2026 4 400 (individuel) et 8 750 (famille). Le plan doit avoir une franchise d’au moins 1 700 ou 3 400 et un reste à charge plafonné à 8 500 ou 17 000. La publication 969 ajoute 1 000 si vous avez 55 ans ou plus en fin d’année.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Couverture</th><th>Plafond 2026</th><th>Avec rattrapage 55 ans</th></tr></thead><tbody><tr><td>Individuelle</td><td dir="ltr">4 400</td><td dir="ltr">5 400</td></tr><tr><td>Familiale</td><td dir="ltr">8 750</td><td dir="ltr">9 750</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le rattrapage ?</div><div class="faq-a">À 55 ans ou plus en fin d’année, vous pouvez ajouter 1 000 (publication IRS 969).</div></div>
   <div class="faq-item"><div class="faq-q">Les versements de l’employeur comptent-ils ?</div><div class="faq-a">Oui, employeur et salarié partagent un seul plafond annuel.</div></div>
   <div class="faq-item"><div class="faq-q">Verser après Medicare ?</div><div class="faq-a">Non. Dès le premier mois d’inscription, le plafond est nul.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien un HSA peut-il rapporter si je l’investis ?</div><div class="faq-a">4 000 par an pendant 20 ans à 5 % donnent environ 132 264, dont 80 000 de versements et environ 52 264 de gains. Avec un taux d’impôt combiné de 30 %, chaque cotisation annuelle économise aussi 1 200 d’impôt sur le revenu, soit 24 000 sur 20 ans.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur HSA (compte épargne santé américain)","item":"https://calcrely.com/fr/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur HSA (compte épargne santé américain)","url":"https://calcrely.com/fr/hsa-calculator.html","description":"Calculateur HSA 2026 gratuit : plafond du compte épargne santé américain (4 400 individuel, 8 750 famille, +1 000 dès 55 ans).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond HSA 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "4 400 en individuel et 8 750 en famille (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Qu’est-ce que le rattrapage ?", "acceptedAnswer": {"@type": "Answer", "text": "À 55 ans ou plus en fin d’année, vous pouvez ajouter 1 000 (publication IRS 969)."}}, {"@type": "Question", "name": "Les versements de l’employeur comptent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, employeur et salarié partagent un seul plafond annuel."}}, {"@type": "Question", "name": "Verser après Medicare ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dès le premier mois d’inscription, le plafond est nul."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur HSA (compte épargne santé américain)","item":"https://calcrely.com/fr/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur HSA (compte épargne santé américain)","url":"https://calcrely.com/fr/hsa-calculator.html","description":"Calculateur HSA 2026 gratuit : plafond du compte épargne santé américain (4 400 individuel, 8 750 famille, +1 000 dès 55 ans).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond HSA 2026 ?", "acceptedAnswer": {"@type": "Answer", "text": "4 400 en individuel et 8 750 en famille (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Qu’est-ce que le rattrapage ?", "acceptedAnswer": {"@type": "Answer", "text": "À 55 ans ou plus en fin d’année, vous pouvez ajouter 1 000 (publication IRS 969)."}}, {"@type": "Question", "name": "Les versements de l’employeur comptent-ils ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, employeur et salarié partagent un seul plafond annuel."}}, {"@type": "Question", "name": "Verser après Medicare ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dès le premier mois d’inscription, le plafond est nul."}}, {"@type": "Question", "name": "Combien un HSA peut-il rapporter si je l’investis ?", "acceptedAnswer": {"@type": "Answer", "text": "4 000 par an pendant 20 ans à 5 % donnent environ 132 264, dont 80 000 de versements et environ 52 264 de gains. Avec un taux d’impôt combiné de 30 %, chaque cotisation annuelle économise aussi 1 200 d’impôt sur le revenu, soit 24 000 sur 20 ans."}}]}</script>
 </body>
 </html>

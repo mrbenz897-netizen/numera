@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
   <h1>信用额度使用率计算器</h1>
   <p>信用额度使用率是您已使用的循环信用额度占可用总额度的比例，是美国信用评分的重要因素。输入每张卡的欠款和额度，即可看到总使用率、使用最多的卡，以及降到目标以下需还多少。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -129,6 +129,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>总使用率 = 欠款合计 ÷ 额度合计 × 100。单卡使用率 = 该卡欠款 ÷ 该卡额度 × 100。可用额度 = 额度 − 欠款。达到目标需还 = 欠款合计 − 额度合计 × 目标比例。</span></p>
 </div>
 
+<!--crp-->
+<div class="calc" id="crp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>降到目标信用卡使用率的还款计划</h2></div>
+  <p class="desc">信用卡额度使用率多久能降到目标？输入欠款、信用额度、目标比例、每月还款额和年利率。假设不再新增消费。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="crpB">当前欠款</label><input id="crpB" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="crpL">信用额度</label><input id="crpL" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="crpT">目标使用率（%）</label><input id="crpT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="crpP">每月还款</label><input id="crpP" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="crpA">年利率（%）</label><input id="crpA" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">达到目标所需月数</span><span class="big" id="crpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>当前使用率</span><b id="crpU" dir="ltr">—</b></div>
+    <div class="rrow"><span>需要还掉的金额</span><b id="crpN" dir="ltr">—</b></div>
+    <div class="rrow"><span>期间支付的利息</span><b id="crpI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="crpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月先加上利息（欠款 × 年利率 ÷ 12），再减去还款，直到欠款不超过目标比例 × 额度。如果还款额不超过第一个月的利息，就永远达不到目标。发卡机构通常按账单日欠款上报，在账单日前还款能更早体现下降。</span></p>
+</div>
+<!--/crp-->
+
 <article class="article"><div class="article-body">
   <h2>使用率衡量什么</h2>
   <p>美国消费者金融保护局（CFPB）将其描述为已用信用占可用信用的比例：欠款合计除以额度合计。默认示例中，欠款 1,200 + 800 + 0、额度 5,000 + 3,000 + 2,000，即 2,000 ÷ 10,000 = 20.0%；卡 2 使用最多，为 26.7%。</p>
@@ -151,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">多少算好的使用率？</div><div class="faq-a">常见建议是低于 30%；一般越低越好。</div></div>
   <div class="faq-item"><div class="faq-q">注销信用卡会提高使用率吗？</div><div class="faq-a">可能会，因为该卡额度从总额度中消失，而欠款不变。</div></div>
   <div class="faq-item"><div class="faq-q">降到 10% 需要还多少？</div><div class="faq-a">欠款合计减去额度合计的 10%：示例中 2,000 − 1,000 = 1,000。</div></div>
+  <div class="faq-item"><div class="faq-q">信用卡使用率降到 10% 需要多久？</div><div class="faq-a">需要逐月计算。额度 10,000、欠款 3,000 即使用率 30%；降到 10% 就要低于 1,000。每月还 300、年利率 24% 时，需要 8 个月，期间利息约 340。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -192,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"信用额度使用率计算器","item":"https://calcrely.com/zh/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"信用额度使用率计算器","url":"https://calcrely.com/zh/credit-utilization-calculator.html","description":"免费信用额度使用率计算器：输入最多 4 张信用卡的欠款和额度，查看总使用率、单卡最高使用率、可用额度，以及降到 30% 或 10% 等目标需要还多少。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "信用额度使用率怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用信用卡欠款总和除以额度总和再乘以 100。额度 10,000、欠款 2,000 即 20%。"}}, {"@type": "Question", "name": "多少算好的使用率？", "acceptedAnswer": {"@type": "Answer", "text": "常见建议是低于 30%；一般越低越好。"}}, {"@type": "Question", "name": "注销信用卡会提高使用率吗？", "acceptedAnswer": {"@type": "Answer", "text": "可能会，因为该卡额度从总额度中消失，而欠款不变。"}}, {"@type": "Question", "name": "降到 10% 需要还多少？", "acceptedAnswer": {"@type": "Answer", "text": "欠款合计减去额度合计的 10%：示例中 2,000 − 1,000 = 1,000。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"信用额度使用率计算器","item":"https://calcrely.com/zh/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"信用额度使用率计算器","url":"https://calcrely.com/zh/credit-utilization-calculator.html","description":"免费信用额度使用率计算器：输入最多 4 张信用卡的欠款和额度，查看总使用率、单卡最高使用率、可用额度，以及降到 30% 或 10% 等目标需要还多少。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "信用额度使用率怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用信用卡欠款总和除以额度总和再乘以 100。额度 10,000、欠款 2,000 即 20%。"}}, {"@type": "Question", "name": "多少算好的使用率？", "acceptedAnswer": {"@type": "Answer", "text": "常见建议是低于 30%；一般越低越好。"}}, {"@type": "Question", "name": "注销信用卡会提高使用率吗？", "acceptedAnswer": {"@type": "Answer", "text": "可能会，因为该卡额度从总额度中消失，而欠款不变。"}}, {"@type": "Question", "name": "降到 10% 需要还多少？", "acceptedAnswer": {"@type": "Answer", "text": "欠款合计减去额度合计的 10%：示例中 2,000 − 1,000 = 1,000。"}}, {"@type": "Question", "name": "信用卡使用率降到 10% 需要多久？", "acceptedAnswer": {"@type": "Answer", "text": "需要逐月计算。额度 10,000、欠款 3,000 即使用率 30%；降到 10% 就要低于 1,000。每月还 300、年利率 24% 时，需要 8 个月，期间利息约 340。"}}]}</script>
 </body>
 </html>

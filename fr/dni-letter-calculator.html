@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2M14 10h4M14 13h3"/></svg></div>
   <h1>Lettre du DNI et du NIE espagnols</h1>
   <p>Saisissez un numéro de DNI espagnol (jusqu’à 8 chiffres) ou de NIE pour étrangers (X, Y ou Z et 7 chiffres) pour obtenir sa lettre de contrôle. Avec la lettre, le calculateur vérifie si elle est correcte. Tout se fait dans votre navigateur ; le numéro n’est envoyé nulle part.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Dernière mise à jour : 14 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="dni">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Selon le ministère espagnol de l’Intérieur, on divise le numéro par 23 et on remplace le reste (0–22) par une lettre du tableau TRWAGMYFPDXBNJZSQVHLCKE. Pour un NIE, la lettre initiale est remplacée par un chiffre (X → 0, Y → 1, Z → 2), puis le même algorithme s’applique.</span></p>
 </div>
+
+<!--dnb-->
+<div class="calc" id="dnb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Vérifier une liste de numéros DNI / NIE</h2></div>
+  <p class="desc">Vous contrôlez un fichier de salariés, de clients ou de locataires ? Collez plusieurs numéros DNI ou NIE séparés par des virgules, des espaces ou des retours à la ligne pour voir quelles lettres sont fausses et lesquelles conviennent.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dnbL">Numéros DNI / NIE</label><input id="dnbL" type="text" value="12345678Z, X1234567L, 87654321A, 00000001R" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valides</span><span class="big" id="dnbV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Lettre erronée</span><b id="dnbI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Corrections</span><b id="dnbFix" dir="ltr">—</b></div>
+    <div class="rrow"><span>Format non DNI/NIE</span><b id="dnbX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dnbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque entrée est vérifiée avec la règle officielle présentée plus haut : le nombre à 8 chiffres (pour un NIE, X = 0, Y = 1, Z = 2 devant ses 7 chiffres) est divisé par 23 et le reste désigne la lettre dans TRWAGMYFPDXBNJZSQVHLCKE. Tout se passe dans votre navigateur ; rien n’est envoyé ni enregistré.</span></p>
+</div>
+<!--/dnb-->
 
 <article class="article"><div class="article-body">
   <h2>Exemple officiel</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Comment calcule-t-on la lettre du NIE ?</div><div class="faq-a">Remplacez la lettre initiale par un chiffre (X = 0, Y = 1, Z = 2) et appliquez le même calcul aux 8 chiffres obtenus.</div></div>
   <div class="faq-item"><div class="faq-q">Comment vérifier qu’un NIE est valide ?</div><div class="faq-a">Saisissez le numéro avec sa lettre : le calculateur indique si elle correspond.</div></div>
   <div class="faq-item"><div class="faq-q">Quelles lettres ne sont jamais utilisées ?</div><div class="faq-a">I, Ñ, O et U ne figurent pas dans le tableau, pour éviter les confusions.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment vérifier plusieurs numéros DNI ou NIE en une fois ?</div><div class="faq-a">Collez-les dans le vérificateur de liste, séparés par des virgules ou des espaces. Pour 12345678Z, X1234567L, 87654321A et 00000001R, il indique 3 valides et 1 lettre erronée : 87654321A doit être 87654321X, car 87654321 ÷ 23 laisse un reste de 10, soit X.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Lettre du DNI et du NIE espagnols","item":"https://calcrely.com/fr/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Lettre du DNI et du NIE espagnols","url":"https://calcrely.com/fr/dni-letter-calculator.html","description":"Calculez la lettre de contrôle d’un DNI, NIF ou NIE espagnol et vérifiez si un numéro est valide, selon l’algorithme officiel du ministère de l’Intérieur (reste de la division par 23).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on la lettre du DNI ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le numéro par 23 et cherchez le reste dans TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R…). 12345678 a pour reste 14 → Z."}}, {"@type": "Question", "name": "Comment calcule-t-on la lettre du NIE ?", "acceptedAnswer": {"@type": "Answer", "text": "Remplacez la lettre initiale par un chiffre (X = 0, Y = 1, Z = 2) et appliquez le même calcul aux 8 chiffres obtenus."}}, {"@type": "Question", "name": "Comment vérifier qu’un NIE est valide ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez le numéro avec sa lettre : le calculateur indique si elle correspond."}}, {"@type": "Question", "name": "Quelles lettres ne sont jamais utilisées ?", "acceptedAnswer": {"@type": "Answer", "text": "I, Ñ, O et U ne figurent pas dans le tableau, pour éviter les confusions."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Lettre du DNI et du NIE espagnols","item":"https://calcrely.com/fr/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Lettre du DNI et du NIE espagnols","url":"https://calcrely.com/fr/dni-letter-calculator.html","description":"Calculez la lettre de contrôle d’un DNI, NIF ou NIE espagnol et vérifiez si un numéro est valide, selon l’algorithme officiel du ministère de l’Intérieur (reste de la division par 23).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on la lettre du DNI ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le numéro par 23 et cherchez le reste dans TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R…). 12345678 a pour reste 14 → Z."}}, {"@type": "Question", "name": "Comment calcule-t-on la lettre du NIE ?", "acceptedAnswer": {"@type": "Answer", "text": "Remplacez la lettre initiale par un chiffre (X = 0, Y = 1, Z = 2) et appliquez le même calcul aux 8 chiffres obtenus."}}, {"@type": "Question", "name": "Comment vérifier qu’un NIE est valide ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez le numéro avec sa lettre : le calculateur indique si elle correspond."}}, {"@type": "Question", "name": "Quelles lettres ne sont jamais utilisées ?", "acceptedAnswer": {"@type": "Answer", "text": "I, Ñ, O et U ne figurent pas dans le tableau, pour éviter les confusions."}}, {"@type": "Question", "name": "Comment vérifier plusieurs numéros DNI ou NIE en une fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez-les dans le vérificateur de liste, séparés par des virgules ou des espaces. Pour 12345678Z, X1234567L, 87654321A et 00000001R, il indique 3 valides et 1 lettre erronée : 87654321A doit être 87654321X, car 87654321 ÷ 23 laisse un reste de 10, soit X."}}]}</script>
 </body>
 </html>

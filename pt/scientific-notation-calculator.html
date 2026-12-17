@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4"/><path d="M5 15v4"/><path d="M10 13l5 6M15 13l-5 6"/><path d="M17 5h4l-4 5h4"/></svg></div>
   <h1>Calculadora de notação científica</h1>
   <p>Digite um número em qualquer forma – 0,000345, 6 371 000, 3,45e-4 ou 3,45 × 10^-4 – e veja a notação científica, E e de engenharia e o decimal completo. Arredondamento opcional a algarismos significativos.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="xpn">
@@ -120,6 +120,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A conversão usa aritmética decimal exata. A notação científica usa coeficiente entre 1 e 10; a de engenharia, expoente múltiplo de 3 (quilo, mega, mili, micro…). O arredondamento a algarismos significativos é meio para cima.</span></p>
 </div>
+
+<!--xpa-->
+<div class="calc" id="xpa">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Contas em notação científica</h2></div>
+  <p class="desc">Trabalhando com números como 3 × 10⁸ e 2 × 10⁵? Informe cada coeficiente e potência de dez e escolha a operação.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="xpaA">Primeiro coeficiente (a)</label><input id="xpaA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="xpaE">Primeira potência de dez</label><input id="xpaE" type="number" step="1" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="xpaO">Operação</label><select id="xpaO"><option value="mul" selected>Multiplicar ×</option><option value="div">Dividir ÷</option><option value="add">Somar +</option><option value="sub">Subtrair −</option></select></div>
+    <div class="field"><label for="xpaB">Segundo coeficiente (b)</label><input id="xpaB" type="number" step="any" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="xpaF">Segunda potência de dez</label><input id="xpaF" type="number" step="1" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resultado</span><span class="big" id="xpaR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Notação E</span><b id="xpaEn" dir="ltr">—</b></div>
+    <div class="rrow"><span>Notação de engenharia</span><b id="xpaEng" dir="ltr">—</b></div>
+    <div class="rrow"><span>Número comum</span><b id="xpaD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="xpaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Multiplicar: multiplique os coeficientes e some as potências. Dividir: divida os coeficientes e subtraia as potências. Somar ou subtrair: primeiro escreva os dois números com a mesma potência de dez. Depois o resultado é normalizado, com coeficiente de 1 até menos de 10 (10 algarismos significativos).</span></p>
+</div>
+<!--/xpa-->
 
 <article class="article"><div class="article-body">
   <h2>Como funciona a notação científica</h2>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">O que significa o E em 6,02E23?</div><div class="faq-a">E significa “vezes 10 elevado a”: 6,02E23 = 6,02 × 10²³.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença entre notação científica e de engenharia?</div><div class="faq-a">A científica mantém o coeficiente entre 1 e 10; a de engenharia, o expoente múltiplo de 3, com coeficiente entre 1 e 1000.</div></div>
   <div class="faq-item"><div class="faq-q">O coeficiente pode ser 10 ou mais?</div><div class="faq-a">Não na notação normalizada: 12 × 10³ é escrito 1,2 × 10⁴.</div></div>
+  <div class="faq-item"><div class="faq-q">Como multiplicar números em notação científica?</div><div class="faq-a">Multiplique os coeficientes e some os expoentes: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Se o coeficiente chegar a 10 ou mais, desloque a vírgula: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Na divisão, subtraia os expoentes: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -184,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de notação científica","item":"https://calcrely.com/pt/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de notação científica","url":"https://calcrely.com/pt/scientific-notation-calculator.html","description":"Calculadora de notação científica grátis: converta qualquer número para notação científica (a × 10ⁿ), notação E e notação de engenharia.","inLanguage":"pt","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como escrever 0,000345 em notação científica?", "acceptedAnswer": {"@type": "Answer", "text": "Mova a vírgula 4 casas para a direita para obter 3,45: 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "O que significa o E em 6,02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E significa “vezes 10 elevado a”: 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Qual a diferença entre notação científica e de engenharia?", "acceptedAnswer": {"@type": "Answer", "text": "A científica mantém o coeficiente entre 1 e 10; a de engenharia, o expoente múltiplo de 3, com coeficiente entre 1 e 1000."}}, {"@type": "Question", "name": "O coeficiente pode ser 10 ou mais?", "acceptedAnswer": {"@type": "Answer", "text": "Não na notação normalizada: 12 × 10³ é escrito 1,2 × 10⁴."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de notação científica","item":"https://calcrely.com/pt/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de notação científica","url":"https://calcrely.com/pt/scientific-notation-calculator.html","description":"Calculadora de notação científica grátis: converta qualquer número para notação científica (a × 10ⁿ), notação E e notação de engenharia.","inLanguage":"pt","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como escrever 0,000345 em notação científica?", "acceptedAnswer": {"@type": "Answer", "text": "Mova a vírgula 4 casas para a direita para obter 3,45: 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "O que significa o E em 6,02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E significa “vezes 10 elevado a”: 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Qual a diferença entre notação científica e de engenharia?", "acceptedAnswer": {"@type": "Answer", "text": "A científica mantém o coeficiente entre 1 e 10; a de engenharia, o expoente múltiplo de 3, com coeficiente entre 1 e 1000."}}, {"@type": "Question", "name": "O coeficiente pode ser 10 ou mais?", "acceptedAnswer": {"@type": "Answer", "text": "Não na notação normalizada: 12 × 10³ é escrito 1,2 × 10⁴."}}, {"@type": "Question", "name": "Como multiplicar números em notação científica?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique os coeficientes e some os expoentes: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Se o coeficiente chegar a 10 ou mais, desloque a vírgula: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Na divisão, subtraia os expoentes: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶."}}]}</script>
 </body>
 </html>

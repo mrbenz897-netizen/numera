@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>Convertir l’heure AM/PM en format 24 heures</h1>
   <p>Saisissez une heure dans un format courant – 3:30 pm, 15:30, 15 h 30, 1530 ou 15.30 – et obtenez-la au format 24 heures, 12 heures (AM/PM) et militaire, ainsi que le nombre de minutes depuis minuit. Minuit, midi et 24 h sont expliqués sans ambiguïté.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -118,6 +118,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Du format 12 h au format 24 h : 12 AM devient 00, de 1 à 11 AM rien ne change, 12 PM reste 12, et l’on ajoute 12 de 1 à 11 PM. Retour : 00 devient 12 AM, on retire 12 de 13 à 23 (PM). L’heure militaire écrit l’heure sur 24 h en quatre chiffres sans deux-points (1530).</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Durée d’un poste entre deux heures</h2></div>
+  <p class="desc">Vous travaillez de nuit, au-delà de minuit ? Saisissez le début et la fin au format 24 h, la pause non payée et, si vous voulez, votre taux horaire.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">Heure de début</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">Heure de fin</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">Pause non payée (minutes)</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">Taux horaire (facultatif)</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Temps travaillé (h:mm)</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>En heures décimales</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>En minutes</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Paie du poste</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Minutes travaillées = fin − début, plus 24 heures si la fin est avant le début (poste après minuit), moins la pause. Heures décimales = minutes ÷ 60, le format des feuilles de temps et de la paie : 8 h 30 min font 8,5 heures, pas 8,30.</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>Tableau de conversion 24 h → 12 h</h2>
@@ -141,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">12 AM, c’est minuit ou midi ?</div><div class="faq-a">12 AM désigne en général minuit (00:00) et 12 PM midi (12:00), mais les deux sont ambigus ; 00:00 et 12:00 sont clairs.</div></div>
   <div class="faq-item"><div class="faq-q">Que signifie 24:00 ?</div><div class="faq-a">La fin de la journée : 24:00 le lundi est le même instant que 00:00 le mardi.</div></div>
   <div class="faq-item"><div class="faq-q">Comment écrire 19 h en anglais ?</div><div class="faq-a">7:00 PM – on retire 12 aux heures supérieures à 12.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer les heures d’un poste de nuit ?</div><div class="faq-a">Si l’heure de fin est avant le début, ajoutez 24 heures. De 22:00 à 06:30, cela fait 8 h 30 min ; moins 30 minutes de pause, 8:00, soit 8,00 heures décimales. À 20 de l’heure, le poste rapporte 160.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -182,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertir l’heure AM/PM en format 24 heures","item":"https://calcrely.com/fr/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Convertir l’heure AM/PM en format 24 heures","url":"https://calcrely.com/fr/military-time-converter.html","description":"Convertisseur gratuit de l’heure au format 12 heures (AM/PM) vers le format 24 heures et l’heure militaire, et inversement, avec les minutes depuis minuit.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle heure est 3:30 PM ?", "acceptedAnswer": {"@type": "Answer", "text": "15 h 30. Pour les heures PM de 1 à 11, ajoutez 12."}}, {"@type": "Question", "name": "12 AM, c’est minuit ou midi ?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM désigne en général minuit (00:00) et 12 PM midi (12:00), mais les deux sont ambigus ; 00:00 et 12:00 sont clairs."}}, {"@type": "Question", "name": "Que signifie 24:00 ?", "acceptedAnswer": {"@type": "Answer", "text": "La fin de la journée : 24:00 le lundi est le même instant que 00:00 le mardi."}}, {"@type": "Question", "name": "Comment écrire 19 h en anglais ?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM – on retire 12 aux heures supérieures à 12."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertir l’heure AM/PM en format 24 heures","item":"https://calcrely.com/fr/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertir l’heure AM/PM en format 24 heures","url":"https://calcrely.com/fr/military-time-converter.html","description":"Convertisseur gratuit de l’heure au format 12 heures (AM/PM) vers le format 24 heures et l’heure militaire, et inversement, avec les minutes depuis minuit.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle heure est 3:30 PM ?", "acceptedAnswer": {"@type": "Answer", "text": "15 h 30. Pour les heures PM de 1 à 11, ajoutez 12."}}, {"@type": "Question", "name": "12 AM, c’est minuit ou midi ?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM désigne en général minuit (00:00) et 12 PM midi (12:00), mais les deux sont ambigus ; 00:00 et 12:00 sont clairs."}}, {"@type": "Question", "name": "Que signifie 24:00 ?", "acceptedAnswer": {"@type": "Answer", "text": "La fin de la journée : 24:00 le lundi est le même instant que 00:00 le mardi."}}, {"@type": "Question", "name": "Comment écrire 19 h en anglais ?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM – on retire 12 aux heures supérieures à 12."}}, {"@type": "Question", "name": "Comment calculer les heures d’un poste de nuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Si l’heure de fin est avant le début, ajoutez 24 heures. De 22:00 à 06:30, cela fait 8 h 30 min ; moins 30 minutes de pause, 8:00, soit 8,00 heures décimales. À 20 de l’heure, le poste rapporte 160."}}]}</script>
 </body>
 </html>

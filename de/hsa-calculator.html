@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>HSA-Rechner (US-Gesundheitssparkonto)</h1>
   <p>Mit einem Health Savings Account sparen Versicherte mit Hochselbstbehalt-Tarif (HDHP) in den USA steuerfrei für Gesundheitskosten. Der Rechner nutzt die Limits 2026 aus IRS Revenue Procedure 2025-19 und den Nachholbetrag ab 55 aus IRS-Publikation 969.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Die Ergebnisse sind Schätzungen zur allgemeinen Information und keine Finanz-, Steuer- oder Anlageberatung. Zinsen, Preise und Gebühren variieren – prüfen Sie wichtige Zahlen vor einer Entscheidung mit Ihrer Bank oder einer qualifizierten Beratung.</span> <a href="disclaimer.html" data-i18n="ymylMore">Vollständigen Haftungsausschluss lesen</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Limit = (4.400 Einzel oder 8.750 Familie + 1.000 ab 55) × berechtigte Monate ÷ 12. Spielraum = Limit − Arbeitgeberbeiträge. Steuerersparnis ≈ Spielraum × Bundessteuersatz. Lohnsteuern (FICA) und Steuern der Bundesstaaten sind nicht enthalten.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HSA-Wachstum und Steuerersparnis über die Jahre</h2></div>
+  <p class="desc">Wie groß kann dein HSA werden, wenn du es anlegst statt ausgibst? Gib einen jährlichen Beitrag innerhalb deines Limits, deinen kombinierten Einkommensteuersatz, eine erwartete Rendite und die Jahre ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">Beitrag pro Jahr</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal"></div>
+    <div class="field"><label for="hsgT">Kombinierter Einkommensteuersatz (%)</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hsgR">Erwartete Rendite pro Jahr (%)</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hsgY">Jahre</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Guthaben am Ende</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gesparte Einkommensteuer pro Jahr</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gesparte Einkommensteuer gesamt</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Anlageertrag</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Guthaben = Beitrag × ((1 + r)^Jahre − 1) ÷ r, wobei jeder Jahresbeitrag am Jahresende eingezahlt wird und jährlich Zinseszins entsteht. Steuerersparnis = Beitrag × dein Satz; nimm den für dich geltenden Bundes- plus Bundesstaatssatz. Die Rendite ist deine Annahme, keine Prognose, und Anlagen können an Wert verlieren.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>HSA-Limits 2026</h2>
   <p>Revenue Procedure 2025-19 legt für 2026 4.400 (Einzel) und 8.750 (Familie) fest. Der Tarif braucht einen Selbstbehalt von mindestens 1.700 bzw. 3.400 und eine Obergrenze der Eigenkosten von 8.500 bzw. 17.000. Publikation 969 erlaubt ab 55 zusätzlich 1.000.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Versicherung</th><th>Limit 2026</th><th>Mit Nachholbetrag ab 55</th></tr></thead><tbody><tr><td>Einzelperson</td><td dir="ltr">4.400</td><td dir="ltr">5.400</td></tr><tr><td>Familie</td><td dir="ltr">8.750</td><td dir="ltr">9.750</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Was ist der Nachholbetrag?</div><div class="faq-a">Wer am Jahresende 55 oder älter ist, darf 1.000 zusätzlich einzahlen (IRS-Publikation 969).</div></div>
   <div class="faq-item"><div class="faq-q">Zählen Arbeitgeberbeiträge zum Limit?</div><div class="faq-a">Ja, Arbeitgeber- und Eigenbeiträge teilen sich ein Jahreslimit.</div></div>
   <div class="faq-item"><div class="faq-q">Einzahlen nach Medicare-Beginn?</div><div class="faq-a">Nein. Ab dem ersten Medicare-Monat ist das Limit null.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie stark kann ein HSA wachsen, wenn ich es anlege?</div><div class="faq-a">4.000 pro Jahr über 20 Jahre bei 5 % Rendite ergeben etwa 132.264, davon 80.000 eigenes Geld und etwa 52.264 Ertrag. Bei 30 % kombiniertem Steuersatz spart jeder Jahresbeitrag außerdem 1.200 Einkommensteuer, über 20 Jahre also 24.000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"HSA-Rechner (US-Gesundheitssparkonto)","item":"https://calcrely.com/de/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HSA-Rechner (US-Gesundheitssparkonto)","url":"https://calcrely.com/de/hsa-calculator.html","description":"HSA-Rechner 2026: Limit des US-Gesundheitssparkontos (4.400 Einzel, 8.750 Familie, +1.000 ab 55), Spielraum, Monatsbetrag und Steuerersparnis.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch ist das HSA-Limit 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4.400 für Einzel- und 8.750 für Familien-HDHP (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Was ist der Nachholbetrag?", "acceptedAnswer": {"@type": "Answer", "text": "Wer am Jahresende 55 oder älter ist, darf 1.000 zusätzlich einzahlen (IRS-Publikation 969)."}}, {"@type": "Question", "name": "Zählen Arbeitgeberbeiträge zum Limit?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, Arbeitgeber- und Eigenbeiträge teilen sich ein Jahreslimit."}}, {"@type": "Question", "name": "Einzahlen nach Medicare-Beginn?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Ab dem ersten Medicare-Monat ist das Limit null."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"HSA-Rechner (US-Gesundheitssparkonto)","item":"https://calcrely.com/de/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HSA-Rechner (US-Gesundheitssparkonto)","url":"https://calcrely.com/de/hsa-calculator.html","description":"HSA-Rechner 2026: Limit des US-Gesundheitssparkontos (4.400 Einzel, 8.750 Familie, +1.000 ab 55), Spielraum, Monatsbetrag und Steuerersparnis.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch ist das HSA-Limit 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4.400 für Einzel- und 8.750 für Familien-HDHP (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Was ist der Nachholbetrag?", "acceptedAnswer": {"@type": "Answer", "text": "Wer am Jahresende 55 oder älter ist, darf 1.000 zusätzlich einzahlen (IRS-Publikation 969)."}}, {"@type": "Question", "name": "Zählen Arbeitgeberbeiträge zum Limit?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, Arbeitgeber- und Eigenbeiträge teilen sich ein Jahreslimit."}}, {"@type": "Question", "name": "Einzahlen nach Medicare-Beginn?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Ab dem ersten Medicare-Monat ist das Limit null."}}, {"@type": "Question", "name": "Wie stark kann ein HSA wachsen, wenn ich es anlege?", "acceptedAnswer": {"@type": "Answer", "text": "4.000 pro Jahr über 20 Jahre bei 5 % Rendite ergeben etwa 132.264, davon 80.000 eigenes Geld und etwa 52.264 Ertrag. Bei 30 % kombiniertem Steuersatz spart jeder Jahresbeitrag außerdem 1.200 Einkommensteuer, über 20 Jahre also 24.000."}}]}</script>
 </body>
 </html>

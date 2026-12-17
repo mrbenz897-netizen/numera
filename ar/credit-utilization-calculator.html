@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
   <h1>حاسبة نسبة استخدام الائتمان</h1>
   <p>نسبة استخدام الائتمان هي الجزء الذي تستخدمه من حدود بطاقاتك الائتمانية المتاحة. أدخل رصيد كل بطاقة وحدها لترى النسبة الإجمالية وأكثر بطاقة استخدامًا وكم تحتاج أن تسدد لتنزل تحت هدفك.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -131,6 +131,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>النسبة الإجمالية = إجمالي الأرصدة ÷ إجمالي الحدود × 100. نسبة البطاقة = رصيدها ÷ حدها × 100. الائتمان المتاح = الحدود − الأرصدة. السداد للهدف = إجمالي الأرصدة − إجمالي الحدود × النسبة المستهدفة.</span></p>
 </div>
 
+<!--crp-->
+<div class="calc" id="crp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>خطة السداد للوصول إلى نسبة استخدام ائتماني مستهدفة</h2></div>
+  <p class="desc">متى تنخفض نسبة استخدامك لحد البطاقة إلى هدفك؟ أدخل رصيد البطاقة والحد الائتماني والنسبة المستهدفة والقسط الشهري ونسبة الفائدة السنوية، مع افتراض عدم وجود مشتريات جديدة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="crpB">الرصيد الحالي</label><input id="crpB" type="number" step="any" min="0" value="3000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="crpL">الحد الائتماني</label><input id="crpL" type="number" step="any" min="0" value="10000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="crpT">النسبة المستهدفة %</label><input id="crpT" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="crpP">القسط الشهري</label><input id="crpP" type="number" step="any" min="0" value="300" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="crpA">الفائدة السنوية %</label><input id="crpA" type="number" step="any" min="0" value="24" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">عدد الأشهر للوصول إلى الهدف</span><span class="big" id="crpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>نسبة الاستخدام الآن</span><b id="crpU" dir="ltr">—</b></div>
+    <div class="rrow"><span>المبلغ المطلوب سداده</span><b id="crpN" dir="ltr">—</b></div>
+    <div class="rrow"><span>الفوائد المدفوعة خلال الفترة</span><b id="crpI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="crpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>كل شهر تُضاف فائدة = الرصيد × الفائدة السنوية ÷ 12 ثم يُخصم القسط، حتى يصل الرصيد إلى النسبة المستهدفة × الحد أو أقل. وإذا لم يتجاوز القسط فائدة الشهر الأول فلن يتحقق الهدف. وغالبًا تُبلغ جهة الإصدار برصيد كشف الحساب، فالسداد قبل تاريخ الكشف يُظهر الانخفاض أسرع.</span></p>
+</div>
+<!--/crp-->
+
 <article class="article"><div class="article-body">
   <h2>ماذا تقيس نسبة استخدام الائتمان</h2>
   <p>يصف مكتب حماية المستهلك المالي الأمريكي (CFPB) نسبة الاستخدام بأنها حصة ما تستخدمه من الائتمان المتاح: إجمالي الأرصدة مقسومًا على إجمالي الحدود. في المثال الافتراضي أرصدة 1,200 + 800 + 0 على حدود 5,000 + 3,000 + 2,000 تعطي 2,000 ÷ 10,000 = 20.0 %، والبطاقة 2 هي الأعلى بنسبة 26.7 %.</p>
@@ -153,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">ما النسبة الجيدة؟</div><div class="faq-a">من الإرشادات الشائعة البقاء تحت 30 %، والأقل أفضل عمومًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل إغلاق بطاقة يرفع النسبة؟</div><div class="faq-a">قد يرفعها، لأن حد البطاقة يختفي من إجمالي الائتمان المتاح بينما تبقى الأرصدة كما هي.</div></div>
   <div class="faq-item"><div class="faq-q">كم أسدد للوصول إلى 10 %؟</div><div class="faq-a">اطرح 10 % من إجمالي الحدود من إجمالي الأرصدة: ‏2,000 − 1,000 = 1,000 في المثال.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يستغرق خفض نسبة استخدام البطاقة إلى 10%؟</div><div class="faq-a">يُحسب الأمر شهرًا بشهر. فرصيد 3000 على حد 10000 يعني 30%، والوصول إلى 10% يعني النزول تحت 1000. ومع قسط 300 شهريًا وفائدة سنوية 24% يستغرق ذلك 8 أشهر مع فوائد نحو 340.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -194,7 +218,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة استخدام الائتمان","item":"https://calcrely.com/ar/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة نسبة استخدام الائتمان","url":"https://calcrely.com/ar/credit-utilization-calculator.html","description":"حاسبة نسبة استخدام الائتمان مجانًا: أدخل الأرصدة وحدود الائتمان لأربع بطاقات لترى النسبة الإجمالية وأعلى نسبة لبطاقة واحدة والائتمان المتاح.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف تُحسب نسبة استخدام الائتمان؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم مجموع أرصدة البطاقات على مجموع حدودها واضرب في 100. رصيد 2,000 على حدود 10,000 يساوي 20 %."}}, {"@type": "Question", "name": "ما النسبة الجيدة؟", "acceptedAnswer": {"@type": "Answer", "text": "من الإرشادات الشائعة البقاء تحت 30 %، والأقل أفضل عمومًا."}}, {"@type": "Question", "name": "هل إغلاق بطاقة يرفع النسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "قد يرفعها، لأن حد البطاقة يختفي من إجمالي الائتمان المتاح بينما تبقى الأرصدة كما هي."}}, {"@type": "Question", "name": "كم أسدد للوصول إلى 10 %؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح 10 % من إجمالي الحدود من إجمالي الأرصدة: ‏2,000 − 1,000 = 1,000 في المثال."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة استخدام الائتمان","item":"https://calcrely.com/ar/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة نسبة استخدام الائتمان","url":"https://calcrely.com/ar/credit-utilization-calculator.html","description":"حاسبة نسبة استخدام الائتمان مجانًا: أدخل الأرصدة وحدود الائتمان لأربع بطاقات لترى النسبة الإجمالية وأعلى نسبة لبطاقة واحدة والائتمان المتاح.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف تُحسب نسبة استخدام الائتمان؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم مجموع أرصدة البطاقات على مجموع حدودها واضرب في 100. رصيد 2,000 على حدود 10,000 يساوي 20 %."}}, {"@type": "Question", "name": "ما النسبة الجيدة؟", "acceptedAnswer": {"@type": "Answer", "text": "من الإرشادات الشائعة البقاء تحت 30 %، والأقل أفضل عمومًا."}}, {"@type": "Question", "name": "هل إغلاق بطاقة يرفع النسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "قد يرفعها، لأن حد البطاقة يختفي من إجمالي الائتمان المتاح بينما تبقى الأرصدة كما هي."}}, {"@type": "Question", "name": "كم أسدد للوصول إلى 10 %؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح 10 % من إجمالي الحدود من إجمالي الأرصدة: ‏2,000 − 1,000 = 1,000 في المثال."}}, {"@type": "Question", "name": "كم يستغرق خفض نسبة استخدام البطاقة إلى 10%؟", "acceptedAnswer": {"@type": "Answer", "text": "يُحسب الأمر شهرًا بشهر. فرصيد 3000 على حد 10000 يعني 30%، والوصول إلى 10% يعني النزول تحت 1000. ومع قسط 300 شهريًا وفائدة سنوية 24% يستغرق ذلك 8 أشهر مع فوائد نحو 340."}}]}</script>
 </body>
 </html>

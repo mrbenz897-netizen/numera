@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 12h9v9"/><path d="M7 3v3M12 3v3M17 3v3"/></svg></div>
   <h1>Quadratfuß-Rechner (Square Footage)</h1>
   <p>Raum für Boden, Farbe oder Teppich ausmessen — etwa für US-Angebote in Quadratfuß? Länge und Breite jedes rechteckigen Bereichs eingeben (L-förmige Räume in Rechtecke teilen) und Gesamtfläche, metrisches Äquivalent, Verschnitt und Kosten erhalten.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="sqf">
@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Fläche je Rechteck = Länge × Breite. Gesamt = Summe, umgerechnet mit 1 ft = 0,3048 m (exakt), also 1 ft² = 0,09290304 m² und 1 yd² = 9 ft². Mit Verschnitt = Gesamt × (1 + Verschnitt ÷ 100). Kosten = Fläche mit Verschnitt × Preis pro ft² bzw. m².</span></p>
 </div>
 
+<!--sqb-->
+<div class="calc" id="sqb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wie viele Pakete Bodenbelag?</h2></div>
+  <p class="desc">Laminat, Parkett und Fliesen werden paketweise verkauft. Gib die Bodenfläche, die Fläche pro Paket, deinen Verschnitt und den Paketpreis ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqbA">Bodenfläche (m² oder sq ft)</label><input id="sqbA" type="number" step="any" min="0" value="250" inputmode="decimal"></div>
+    <div class="field"><label for="sqbC">Fläche pro Paket (gleiche Einheit)</label><input id="sqbC" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="sqbW">Verschnitt (%)</label><input id="sqbW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="sqbP">Preis pro Paket</label><input id="sqbP" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Benötigte Pakete</span><span class="big" id="sqbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gesamtkosten</span><b id="sqbT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Abgedeckte Fläche</span><b id="sqbCov" dir="ltr">—</b></div>
+    <div class="rrow"><span>Reserve nach Verschnitt</span><b id="sqbL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Zu deckende Fläche = Bodenfläche × (1 + Verschnitt ÷ 100). Pakete = diese Fläche ÷ Fläche pro Paket, immer aufgerundet, weil nur ganze Pakete verkauft werden. Reserve = Pakete × Paketfläche − zu deckende Fläche. Kaufe alle Pakete aus derselben Charge, damit der Farbton passt.</span></p>
+</div>
+<!--/sqb-->
+
 <article class="article"><div class="article-body">
   <h2>So misst man Quadratfuß</h2>
   <p>Fläche ist Länge mal Breite. Ein Raum mit 12 × 10 ft hat 120 ft², eine Nische mit 8 × 6 ft kommt mit 48 ft² dazu — zusammen 168 ft², etwa 15,61 m² oder 18,67 yd². Unregelmäßige Räume in Rechtecke zu teilen und zu addieren ist die einfachste genaue Methode.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Raum (ft × ft)</th><th>ft²</th><th>m²</th><th>yd²</th></tr></thead><tbody><tr><td>10 × 10</td><td dir="ltr">100</td><td dir="ltr">9,29</td><td dir="ltr">11,11</td></tr><tr><td>12 × 12</td><td dir="ltr">144</td><td dir="ltr">13,38</td><td dir="ltr">16,00</td></tr><tr><td>12 × 15</td><td dir="ltr">180</td><td dir="ltr">16,72</td><td dir="ltr">20,00</td></tr><tr><td>15 × 20</td><td dir="ltr">300</td><td dir="ltr">27,87</td><td dir="ltr">33,33</td></tr><tr><td>20 × 25</td><td dir="ltr">500</td><td dir="ltr">46,45</td><td dir="ltr">55,56</td></tr><tr><td>30 × 40</td><td dir="ltr">1.200</td><td dir="ltr">111,48</td><td dir="ltr">133,33</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Wie misst man einen L-förmigen Raum?</div><div class="faq-a">In Rechtecke teilen, einzeln berechnen und addieren: 12 × 10 + 8 × 6 = 168 ft².</div></div>
   <div class="faq-item"><div class="faq-q">Wie viele Quadratfuß hat ein Quadratmeter?</div><div class="faq-a">Etwa 10,764 ft², denn 1 ft² = exakt 0,09290304 m².</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel Bodenbelag extra kaufen?</div><div class="faq-a">Meist 5–10 % bei gerader Verlegung, bis 15 % bei diagonaler oder gemusterter.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Pakete Laminat brauche ich?</div><div class="faq-a">Verschnitt zur Bodenfläche addieren, durch die Fläche pro Paket teilen und aufrunden. 25 m² mit 10 % Verschnitt ergeben 27,5 m²; bei 2,22 m² pro Paket sind das 12,39, also 13 Pakete. Bei 30 pro Paket kostet das 390, mit etwa 1,4 m² Reserve.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -191,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Quadratfuß-Rechner (Square Footage)","item":"https://calcrely.com/de/square-footage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Quadratfuß-Rechner (Square Footage)","url":"https://calcrely.com/de/square-footage-calculator.html","description":"Kostenloser Quadratfuß-Rechner: Länge und Breite von bis zu 3 rechteckigen Flächen in Fuß, Zoll, Yard, Meter oder Zentimeter eingeben.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man Quadratfuß?", "acceptedAnswer": {"@type": "Answer", "text": "Länge mal Breite in Fuß. 12 × 10 ft = 120 Quadratfuß."}}, {"@type": "Question", "name": "Wie misst man einen L-förmigen Raum?", "acceptedAnswer": {"@type": "Answer", "text": "In Rechtecke teilen, einzeln berechnen und addieren: 12 × 10 + 8 × 6 = 168 ft²."}}, {"@type": "Question", "name": "Wie viele Quadratfuß hat ein Quadratmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 10,764 ft², denn 1 ft² = exakt 0,09290304 m²."}}, {"@type": "Question", "name": "Wie viel Bodenbelag extra kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Meist 5–10 % bei gerader Verlegung, bis 15 % bei diagonaler oder gemusterter."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Quadratfuß-Rechner (Square Footage)","item":"https://calcrely.com/de/square-footage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Quadratfuß-Rechner (Square Footage)","url":"https://calcrely.com/de/square-footage-calculator.html","description":"Kostenloser Quadratfuß-Rechner: Länge und Breite von bis zu 3 rechteckigen Flächen in Fuß, Zoll, Yard, Meter oder Zentimeter eingeben.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man Quadratfuß?", "acceptedAnswer": {"@type": "Answer", "text": "Länge mal Breite in Fuß. 12 × 10 ft = 120 Quadratfuß."}}, {"@type": "Question", "name": "Wie misst man einen L-förmigen Raum?", "acceptedAnswer": {"@type": "Answer", "text": "In Rechtecke teilen, einzeln berechnen und addieren: 12 × 10 + 8 × 6 = 168 ft²."}}, {"@type": "Question", "name": "Wie viele Quadratfuß hat ein Quadratmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 10,764 ft², denn 1 ft² = exakt 0,09290304 m²."}}, {"@type": "Question", "name": "Wie viel Bodenbelag extra kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Meist 5–10 % bei gerader Verlegung, bis 15 % bei diagonaler oder gemusterter."}}, {"@type": "Question", "name": "Wie viele Pakete Laminat brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Verschnitt zur Bodenfläche addieren, durch die Fläche pro Paket teilen und aufrunden. 25 m² mit 10 % Verschnitt ergeben 27,5 m²; bei 2,22 m² pro Paket sind das 12,39, also 13 Pakete. Bei 30 pro Paket kostet das 390, mit etwa 1,4 m² Reserve."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2M14 10h4M14 13h3"/></svg></div>
   <h1>Буква испанского NIE и DNI</h1>
   <p>Введите номер NIE для иностранцев (X, Y или Z и 7 цифр) или испанского DNI (до 8 цифр) и получите контрольную букву. Если ввести и букву, калькулятор проверит её. Расчёт выполняется в браузере, номер никуда не отправляется.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Последнее обновление: 14 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="dni">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>По данным МВД Испании, номер делят на 23, а остаток (0–22) заменяют буквой из таблицы TRWAGMYFPDXBNJZSQVHLCKE. В NIE первую букву заменяют цифрой (X → 0, Y → 1, Z → 2) и применяют тот же алгоритм.</span></p>
 </div>
+
+<!--dnb-->
+<div class="calc" id="dnb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Проверка списка номеров DNI / NIE</h2></div>
+  <p class="desc">Проверяете данные сотрудников, клиентов или арендаторов в Испании? Вставьте несколько номеров DNI или NIE через запятую, пробел или с новой строки — увидите, где буква неверна и какой она должна быть.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dnbL">Номера DNI / NIE</label><input id="dnbL" type="text" value="12345678Z, X1234567L, 87654321A, 00000001R" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Верных</span><span class="big" id="dnbV" dir="ltr">—</span></div>
+    <div class="rrow"><span>С неверной буквой</span><b id="dnbI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Исправления</span><b id="dnbFix" dir="ltr">—</b></div>
+    <div class="rrow"><span>Не формат DNI/NIE</span><b id="dnbX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dnbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждая запись проверяется по официальному правилу, описанному выше: 8-значное число (у NIE X = 0, Y = 1, Z = 2 перед 7 цифрами) делится на 23, а остаток выбирает букву из TRWAGMYFPDXBNJZSQVHLCKE. Всё выполняется в браузере; ничего не отправляется и не сохраняется.</span></p>
+</div>
+<!--/dnb-->
 
 <article class="article"><div class="article-body">
   <h2>Официальный пример</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Как рассчитать букву NIE?</div><div class="faq-a">Замените первую букву цифрой (X = 0, Y = 1, Z = 2) и примените тот же расчёт к получившимся 8 цифрам.</div></div>
   <div class="faq-item"><div class="faq-q">Как проверить, правильный ли NIE?</div><div class="faq-a">Введите номер вместе с буквой — калькулятор покажет, совпадает ли она.</div></div>
   <div class="faq-item"><div class="faq-q">Какие буквы не используются?</div><div class="faq-a">В таблице нет I, Ñ, O и U, чтобы избежать путаницы.</div></div>
+  <div class="faq-item"><div class="faq-q">Как проверить сразу много номеров DNI или NIE?</div><div class="faq-a">Вставьте их в проверку списка через запятую или пробел. Для 12345678Z, X1234567L, 87654321A и 00000001R она покажет 3 верных и 1 с неверной буквой: 87654321A должен быть 87654321X, потому что 87654321 ÷ 23 даёт остаток 10, а это X.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Буква испанского NIE и DNI","item":"https://calcrely.com/ru/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Буква испанского NIE и DNI","url":"https://calcrely.com/ru/dni-letter-calculator.html","description":"Рассчитайте контрольную букву испанского DNI, NIF или NIE и проверьте номер по официальному алгоритму Министерства внутренних дел Испании (остаток от деления на 23).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать букву DNI?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите номер на 23 и найдите остаток в таблице TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R…). У 12345678 остаток 14 → Z."}}, {"@type": "Question", "name": "Как рассчитать букву NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Замените первую букву цифрой (X = 0, Y = 1, Z = 2) и примените тот же расчёт к получившимся 8 цифрам."}}, {"@type": "Question", "name": "Как проверить, правильный ли NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Введите номер вместе с буквой — калькулятор покажет, совпадает ли она."}}, {"@type": "Question", "name": "Какие буквы не используются?", "acceptedAnswer": {"@type": "Answer", "text": "В таблице нет I, Ñ, O и U, чтобы избежать путаницы."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Буква испанского NIE и DNI","item":"https://calcrely.com/ru/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Буква испанского NIE и DNI","url":"https://calcrely.com/ru/dni-letter-calculator.html","description":"Рассчитайте контрольную букву испанского DNI, NIF или NIE и проверьте номер по официальному алгоритму Министерства внутренних дел Испании (остаток от деления на 23).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать букву DNI?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите номер на 23 и найдите остаток в таблице TRWAGMYFPDXBNJZSQVHLCKE (0 = T, 1 = R…). У 12345678 остаток 14 → Z."}}, {"@type": "Question", "name": "Как рассчитать букву NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Замените первую букву цифрой (X = 0, Y = 1, Z = 2) и примените тот же расчёт к получившимся 8 цифрам."}}, {"@type": "Question", "name": "Как проверить, правильный ли NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Введите номер вместе с буквой — калькулятор покажет, совпадает ли она."}}, {"@type": "Question", "name": "Какие буквы не используются?", "acceptedAnswer": {"@type": "Answer", "text": "В таблице нет I, Ñ, O и U, чтобы избежать путаницы."}}, {"@type": "Question", "name": "Как проверить сразу много номеров DNI или NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Вставьте их в проверку списка через запятую или пробел. Для 12345678Z, X1234567L, 87654321A и 00000001R она покажет 3 верных и 1 с неверной буквой: 87654321A должен быть 87654321X, потому что 87654321 ÷ 23 даёт остаток 10, а это X."}}]}</script>
 </body>
 </html>

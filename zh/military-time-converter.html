@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>12小时制与24小时制时间换算</h1>
   <p>输入常见格式的时间——下午 3:30、3:30 pm、15:30、1530 或 15.30——即可得到 24 小时制、12 小时制和军用时间写法，以及距午夜的分钟数。午夜、正午和 24:00 也有明确说明。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -118,6 +118,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>12 小时制转 24 小时制：上午 12 点为 00，上午 1–11 点不变，下午 12 点仍为 12，下午 1–11 点加 12。反向：00 为上午 12 点，13–23 点减 12 为下午。军用时间把 24 小时制写成不带冒号的四位数（1530）。</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>两个时间之间的班次时长</h2></div>
+  <p class="desc">上夜班要跨过午夜？用 24 小时制输入上班和下班时间、不计薪的休息时间，也可以填时薪。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">上班时间</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">下班时间</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">不计薪休息（分钟）</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">时薪（可选）</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">工作时长（时:分）</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>十进制小时</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>分钟数</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>本班工资</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>工作分钟 = 下班 − 上班；下班早于上班时（跨过午夜）加 24 小时，再减去休息。十进制小时 = 分钟 ÷ 60，大多数考勤和工资系统都用这种格式：8 小时 30 分是 8.5 小时，而不是 8.30。</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>24小时制与12小时制对照表</h2>
@@ -141,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">12 AM 是午夜还是中午？</div><div class="faq-a">通常 12 AM 指午夜（00:00），12 PM 指中午（12:00），但两者都有歧义；00:00 和 12:00 才清楚。</div></div>
   <div class="faq-item"><div class="faq-q">2400 是什么意思？</div><div class="faq-a">一天的结束。周一 24:00 与周二 00:00 是同一时刻。</div></div>
   <div class="faq-item"><div class="faq-q">1900 换成 12 小时制是几点？</div><div class="faq-a">大于 12 的小时数减 12：1900 是下午 7:00。</div></div>
+  <div class="faq-item"><div class="faq-q">夜班的工作时长怎么算？</div><div class="faq-a">下班时间早于上班时间时要加 24 小时。22:00 到 06:30 是 8 小时 30 分，减去 30 分钟休息为 8:00，即 8.00 小时。时薪 20 时本班工资 160。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -182,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"12小时制与24小时制时间换算","item":"https://calcrely.com/zh/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"12小时制与24小时制时间换算","url":"https://calcrely.com/zh/military-time-converter.html","description":"免费时间换算器：把 12 小时制（上午/下午、AM/PM）时间换算为 24 小时制和军用时间，或反向换算；显示距午夜的分钟数、完整换算表，并说明 12 AM、12 PM、午夜和 24:00 的规则。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "下午 3:30 用 24 小时制怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "15:30（军用写法 1530）。下午 1–11 点加 12。"}}, {"@type": "Question", "name": "12 AM 是午夜还是中午？", "acceptedAnswer": {"@type": "Answer", "text": "通常 12 AM 指午夜（00:00），12 PM 指中午（12:00），但两者都有歧义；00:00 和 12:00 才清楚。"}}, {"@type": "Question", "name": "2400 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "一天的结束。周一 24:00 与周二 00:00 是同一时刻。"}}, {"@type": "Question", "name": "1900 换成 12 小时制是几点？", "acceptedAnswer": {"@type": "Answer", "text": "大于 12 的小时数减 12：1900 是下午 7:00。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"12小时制与24小时制时间换算","item":"https://calcrely.com/zh/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"12小时制与24小时制时间换算","url":"https://calcrely.com/zh/military-time-converter.html","description":"免费时间换算器：把 12 小时制（上午/下午、AM/PM）时间换算为 24 小时制和军用时间，或反向换算；显示距午夜的分钟数、完整换算表，并说明 12 AM、12 PM、午夜和 24:00 的规则。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "下午 3:30 用 24 小时制怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "15:30（军用写法 1530）。下午 1–11 点加 12。"}}, {"@type": "Question", "name": "12 AM 是午夜还是中午？", "acceptedAnswer": {"@type": "Answer", "text": "通常 12 AM 指午夜（00:00），12 PM 指中午（12:00），但两者都有歧义；00:00 和 12:00 才清楚。"}}, {"@type": "Question", "name": "2400 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "一天的结束。周一 24:00 与周二 00:00 是同一时刻。"}}, {"@type": "Question", "name": "1900 换成 12 小时制是几点？", "acceptedAnswer": {"@type": "Answer", "text": "大于 12 的小时数减 12：1900 是下午 7:00。"}}, {"@type": "Question", "name": "夜班的工作时长怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "下班时间早于上班时间时要加 24 小时。22:00 到 06:30 是 8 小时 30 分，减去 30 分钟休息为 8:00，即 8.00 小时。时薪 20 时本班工资 160。"}}]}</script>
 </body>
 </html>

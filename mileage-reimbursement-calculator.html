@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M12 3v3"/><path d="M9 4.5h6"/></svg></div>
   <h1>Mileage Reimbursement Calculator</h1>
   <p>The IRS publishes standard mileage rates that employers often use for reimbursements and that taxpayers can use instead of actual car costs. For 2026 the business rate rose mid-year — from 72.5 to 76 cents per mile on July 1.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Amount = miles × IRS standard mileage rate for the purpose and period. Kilometers are converted with 1 mile = 1.609344 km. Charity is fixed by law at 14 cents per mile. Parking fees and tolls can be added separately.</span></p>
 </div>
 
+<!--mlv-->
+<div class="calc" id="mlv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Does the Mileage Rate Cover Your Real Costs?</h2></div>
+  <p class="desc">Is the per-mile rate you are paid enough for your car? Enter your fuel price, fuel economy, other running costs per mile and the rate you receive. Works the same with kilometres and litres.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mlvF">Fuel price per gallon (or litre)</label><input id="mlvF" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="mlvE">Miles per gallon (or km per litre)</label><input id="mlvE" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mlvO">Other costs per mile (tyres, servicing)</label><input id="mlvO" type="number" step="any" min="0" value="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="mlvR">Rate you are paid per mile</label><input id="mlvR" type="number" step="any" min="0" value="0.65" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Left over per mile</span><span class="big" id="mlvM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Your cost per mile</span><b id="mlvC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Fuel cost per mile</span><b id="mlvFu" dir="ltr">—</b></div>
+    <div class="rrow"><span>Left over per 1,000 miles</span><b id="mlvK" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mlvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Fuel cost per mile = fuel price ÷ fuel economy. Your cost = fuel + other running costs. Left over = rate − cost; a negative result means the rate does not cover your running costs. Standard rates are meant to also cover depreciation and insurance, so include those in “other costs” for a full picture.</span></p>
+</div>
+<!--/mlv-->
+
 <article class="article"><div class="article-body">
   <h2>IRS standard mileage rates</h2>
   <p>From July 1 to December 31, 2026 the rates are 76 cents per mile for business, 23.5 cents for medical or qualifying military moving and 14 cents for charity. From January 1 to June 30, 2026 they were 72.5, 20.5 and 14 cents. The IRS changed the 2026 rates mid-year, so log the date of every trip.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Period</th><th>Business ¢/mi</th><th>Medical / moving ¢/mi</th><th>Charity ¢/mi</th></tr></thead><tbody><tr><td>2026, July 1 – December 31</td><td dir="ltr">76</td><td dir="ltr">23.5</td><td dir="ltr">14</td></tr><tr><td>2026, January 1 – June 30</td><td dir="ltr">72.5</td><td dir="ltr">20.5</td><td dir="ltr">14</td></tr><tr><td>2025</td><td dir="ltr">70</td><td dir="ltr">21</td><td dir="ltr">14</td></tr><tr><td>2024</td><td dir="ltr">67</td><td dir="ltr">21</td><td dir="ltr">14</td></tr><tr><td>2023</td><td dir="ltr">65.5</td><td dir="ltr">22</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">What are the medical and charity rates?</div><div class="faq-a">Medical or military moving: 20.5 cents (first half of 2026) and 23.5 cents (second half). Charity: 14 cents.</div></div>
   <div class="faq-item"><div class="faq-q">How much is 1,000 business miles?</div><div class="faq-a">At 76 cents per mile it is 760.</div></div>
   <div class="faq-item"><div class="faq-q">Can I use kilometers?</div><div class="faq-a">Yes. The calculator converts kilometers to miles (1 mile = 1.609344 km) before applying the rate.</div></div>
+  <div class="faq-item"><div class="faq-q">Does a mileage reimbursement rate cover the cost of driving?</div><div class="faq-a">With fuel at 3.50 a gallon, 30 mpg and 0.10 a mile for tyres and servicing, your running cost is about 0.217 a mile. At a rate of 0.65 a mile about 0.433 a mile is left, or 433 per 1,000 miles, to cover wear, depreciation and insurance.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,7 +212,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Mileage Reimbursement Calculator","item":"https://calcrely.com/mileage-reimbursement-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Mileage Reimbursement Calculator","url":"https://calcrely.com/mileage-reimbursement-calculator.html","description":"Free IRS mileage calculator: business, medical/moving and charity rates for 2023–2026, including the new 76¢ business rate from July 1, 2026. Enter miles or kilometers and get your reimbursement or deduction.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the IRS mileage rate for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "72.5 cents per business mile from January 1 to June 30 and 76 cents from July 1 to December 31, 2026."}}, {"@type": "Question", "name": "What are the medical and charity rates?", "acceptedAnswer": {"@type": "Answer", "text": "Medical or military moving: 20.5 cents (first half of 2026) and 23.5 cents (second half). Charity: 14 cents."}}, {"@type": "Question", "name": "How much is 1,000 business miles?", "acceptedAnswer": {"@type": "Answer", "text": "At 76 cents per mile it is 760."}}, {"@type": "Question", "name": "Can I use kilometers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The calculator converts kilometers to miles (1 mile = 1.609344 km) before applying the rate."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Mileage Reimbursement Calculator","item":"https://calcrely.com/mileage-reimbursement-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Mileage Reimbursement Calculator","url":"https://calcrely.com/mileage-reimbursement-calculator.html","description":"Free IRS mileage calculator: business, medical/moving and charity rates for 2023–2026, including the new 76¢ business rate from July 1, 2026. Enter miles or kilometers and get your reimbursement or deduction.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the IRS mileage rate for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "72.5 cents per business mile from January 1 to June 30 and 76 cents from July 1 to December 31, 2026."}}, {"@type": "Question", "name": "What are the medical and charity rates?", "acceptedAnswer": {"@type": "Answer", "text": "Medical or military moving: 20.5 cents (first half of 2026) and 23.5 cents (second half). Charity: 14 cents."}}, {"@type": "Question", "name": "How much is 1,000 business miles?", "acceptedAnswer": {"@type": "Answer", "text": "At 76 cents per mile it is 760."}}, {"@type": "Question", "name": "Can I use kilometers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The calculator converts kilometers to miles (1 mile = 1.609344 km) before applying the rate."}}, {"@type": "Question", "name": "Does a mileage reimbursement rate cover the cost of driving?", "acceptedAnswer": {"@type": "Answer", "text": "With fuel at 3.50 a gallon, 30 mpg and 0.10 a mile for tyres and servicing, your running cost is about 0.217 a mile. At a rate of 0.65 a mile about 0.433 a mile is left, or 433 per 1,000 miles, to cover wear, depreciation and insurance."}}]}</script>
 </body>
 </html>

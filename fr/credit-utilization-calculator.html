@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
   <h1>Calculateur de taux d’utilisation du crédit</h1>
   <p>Le taux d’utilisation du crédit (credit utilization) est la part de votre crédit renouvelable disponible que vous utilisez — un critère important des scores de crédit américains. Saisissez solde et plafond de chaque carte pour voir le taux et le remboursement nécessaire.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -129,6 +129,29 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Taux global = soldes ÷ plafonds × 100. Taux par carte = solde ÷ plafond × 100. Disponible = plafonds − soldes. Remboursement = soldes − plafonds × objectif %.</span></p>
 </div>
 
+<!--crp-->
+<div class="calc" id="crp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plan de remboursement vers un taux d’utilisation cible</h2></div>
+  <p class="desc">Quand votre taux d’utilisation du crédit atteindra-t-il votre objectif ? Saisissez le solde, le plafond, l’objectif, le versement mensuel et le TAEG. Sans nouveaux achats.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="crpB">Solde actuel</label><input id="crpB" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="crpL">Plafond de crédit</label><input id="crpL" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="crpT">Utilisation visée (%)</label><input id="crpT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="crpP">Versement mensuel</label><input id="crpP" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="crpA">Taux annuel (%)</label><input id="crpA" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mois pour atteindre l’objectif</span><span class="big" id="crpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Utilisation actuelle</span><b id="crpU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Montant à rembourser</span><b id="crpN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intérêts payés en route</span><b id="crpI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="crpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque mois, des intérêts de solde × taux annuel ÷ 12 s’ajoutent puis votre versement est déduit, jusqu’à ce que le solde soit au plus objectif × plafond. Si le versement ne dépasse pas les intérêts du premier mois, l’objectif n’est jamais atteint. L’émetteur déclare souvent le solde du relevé : payer avant la date de relevé montre la baisse plus tôt.</span></p>
+</div>
+<!--/crp-->
+
 <article class="article"><div class="article-body">
   <h2>Ce que mesure le taux d’utilisation</h2>
   <p>Le CFPB américain le définit comme la part du crédit disponible utilisée : total des soldes divisé par total des plafonds. Dans l’exemple, des soldes de 1 200 + 800 + 0 pour des plafonds de 5 000 + 3 000 + 2 000 donnent 2 000 ÷ 10 000 = 20,0 %. La carte 2 est la plus utilisée, à 26,7 %.</p>
@@ -151,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Quel est un bon taux ?</div><div class="faq-a">Une recommandation courante est de rester sous 30 % ; plus bas est généralement mieux.</div></div>
   <div class="faq-item"><div class="faq-q">Fermer une carte augmente-t-il le taux ?</div><div class="faq-a">Cela peut, car son plafond disparaît alors que les soldes restent.</div></div>
   <div class="faq-item"><div class="faq-q">Combien rembourser pour 10 % ?</div><div class="faq-a">Soldes moins 10 % des plafonds : 2 000 − 1 000 = 1 000 dans l’exemple.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps pour ramener mon taux d’utilisation à 10 % ?</div><div class="faq-a">On le calcule mois par mois. Un solde de 3 000 sur un plafond de 10 000 représente 30 % ; pour 10 %, il faut passer sous 1 000. En versant 300 par mois à 24 % de taux annuel, il faut 8 mois et environ 340 d’intérêts.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de taux d’utilisation du crédit","item":"https://calcrely.com/fr/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de taux d’utilisation du crédit","url":"https://calcrely.com/fr/credit-utilization-calculator.html","description":"Calculateur gratuit du taux d’utilisation du crédit : saisissez soldes et plafonds de 4 cartes au maximum pour obtenir le taux global.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le taux d’utilisation ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le total des soldes par le total des plafonds et multipliez par 100. 2 000 sur 10 000 donnent 20 %."}}, {"@type": "Question", "name": "Quel est un bon taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Une recommandation courante est de rester sous 30 % ; plus bas est généralement mieux."}}, {"@type": "Question", "name": "Fermer une carte augmente-t-il le taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela peut, car son plafond disparaît alors que les soldes restent."}}, {"@type": "Question", "name": "Combien rembourser pour 10 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Soldes moins 10 % des plafonds : 2 000 − 1 000 = 1 000 dans l’exemple."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de taux d’utilisation du crédit","item":"https://calcrely.com/fr/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de taux d’utilisation du crédit","url":"https://calcrely.com/fr/credit-utilization-calculator.html","description":"Calculateur gratuit du taux d’utilisation du crédit : saisissez soldes et plafonds de 4 cartes au maximum pour obtenir le taux global.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le taux d’utilisation ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le total des soldes par le total des plafonds et multipliez par 100. 2 000 sur 10 000 donnent 20 %."}}, {"@type": "Question", "name": "Quel est un bon taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Une recommandation courante est de rester sous 30 % ; plus bas est généralement mieux."}}, {"@type": "Question", "name": "Fermer une carte augmente-t-il le taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela peut, car son plafond disparaît alors que les soldes restent."}}, {"@type": "Question", "name": "Combien rembourser pour 10 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Soldes moins 10 % des plafonds : 2 000 − 1 000 = 1 000 dans l’exemple."}}, {"@type": "Question", "name": "Combien de temps pour ramener mon taux d’utilisation à 10 % ?", "acceptedAnswer": {"@type": "Answer", "text": "On le calcule mois par mois. Un solde de 3 000 sur un plafond de 10 000 représente 30 % ; pour 10 %, il faut passer sous 1 000. En versant 300 par mois à 24 % de taux annuel, il faut 8 mois et environ 340 d’intérêts."}}]}</script>
 </body>
 </html>

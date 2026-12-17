@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M12 3v3"/><path d="M9 4.5h6"/></svg></div>
   <h1>里程报销计算器（IRS 标准里程费率）</h1>
   <p>美国国税局公布的标准里程费率常被雇主用于报销，纳税人也可用其代替实际用车成本。2026 年商务费率年中上调——7 月 1 日起由每英里 72.5 美分升至 76 美分。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -125,6 +125,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>金额 = 英里数 × 对应用途和期间的 IRS 标准费率。公里按 1 英里 = 1.609344 公里换算。慈善费率由法律固定为每英里 14 美分。停车费和过路费可另行加计。</span></p>
 </div>
 
+<!--mlv-->
+<div class="calc" id="mlv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>里程补贴够不够覆盖真实用车成本？</h2></div>
+  <p class="desc">每公里或每英里拿到的补贴够你的车用吗？输入油价、每升油能跑的公里数、每公里其他费用以及补贴标准。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mlvF">每升油价（或每加仑）</label><input id="mlvF" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="mlvE">每升公里数（或每加仑英里数）</label><input id="mlvE" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mlvO">每公里其他费用（轮胎、保养）</label><input id="mlvO" type="number" step="any" min="0" value="0.1" inputmode="decimal"></div>
+    <div class="field"><label for="mlvR">每公里补贴</label><input id="mlvR" type="number" step="any" min="0" value="0.65" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每公里结余</span><span class="big" id="mlvM" dir="ltr">—</span></div>
+    <div class="rrow"><span>每公里成本</span><b id="mlvC" dir="ltr">—</b></div>
+    <div class="rrow"><span>每公里油费</span><b id="mlvFu" dir="ltr">—</b></div>
+    <div class="rrow"><span>每 1,000 公里结余</span><b id="mlvK" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mlvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每公里油费 = 油价 ÷ 每升公里数（百公里 8 升即每升 12.5 公里）。你的成本 = 油费 + 其他使用费用。结余 = 补贴 − 成本；结果为负说明补贴连使用成本都不够。标准补贴通常还包含折旧和保险，想看完整成本请把它们算进其他费用。</span></p>
+</div>
+<!--/mlv-->
+
 <article class="article"><div class="article-body">
   <h2>IRS 标准里程费率</h2>
   <p>2026 年 7 月 1 日至 12 月 31 日：商务每英里 76 美分，医疗或符合条件的军人搬迁 23.5 美分，慈善 14 美分。2026 年 1 月 1 日至 6 月 30 日为 72.5、20.5 和 14 美分。由于年中调整，请记录每次出行的日期。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>期间</th><th>商务 美分/英里</th><th>医疗 / 搬迁 美分/英里</th><th>慈善 美分/英里</th></tr></thead><tbody><tr><td>2026 年 7 月 1 日 – 12 月 31 日</td><td dir="ltr">76</td><td dir="ltr">23.5</td><td dir="ltr">14</td></tr><tr><td>2026 年 1 月 1 日 – 6 月 30 日</td><td dir="ltr">72.5</td><td dir="ltr">20.5</td><td dir="ltr">14</td></tr><tr><td>2025</td><td dir="ltr">70</td><td dir="ltr">21</td><td dir="ltr">14</td></tr><tr><td>2024</td><td dir="ltr">67</td><td dir="ltr">21</td><td dir="ltr">14</td></tr><tr><td>2023</td><td dir="ltr">65.5</td><td dir="ltr">22</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -147,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">医疗和慈善费率呢？</div><div class="faq-a">医疗/军人搬迁：2026 年上半年 20.5 美分，下半年 23.5 美分。慈善：14 美分。</div></div>
   <div class="faq-item"><div class="faq-q">1,000 商务英里是多少？</div><div class="faq-a">按每英里 76 美分为 760。</div></div>
   <div class="faq-item"><div class="faq-q">可以输入公里吗？</div><div class="faq-a">可以，计算器会先按 1 英里 = 1.609344 公里换算。</div></div>
+  <div class="faq-item"><div class="faq-q">里程补贴能覆盖开车的成本吗？</div><div class="faq-a">油价每升 8 元、每升跑 12.5 公里、轮胎保养每公里 0.15 元时，使用成本约每公里 0.79 元。若补贴每公里 1.50 元，每公里结余约 0.71 元，即每 1,000 公里约 710 元，用于磨损、折旧和保险。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,7 +211,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"里程报销计算器（IRS 标准里程费率）","item":"https://calcrely.com/zh/mileage-reimbursement-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"里程报销计算器（IRS 标准里程费率）","url":"https://calcrely.com/zh/mileage-reimbursement-calculator.html","description":"免费 IRS 里程计算器：2023–2026 年商务、医疗/搬迁和慈善费率，包括 2026 年 7 月 1 日起的 76 美分商务新费率。输入英里或公里即可得到报销或扣除金额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年 IRS 里程费率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "1 月 1 日至 6 月 30 日每商务英里 72.5 美分，7 月 1 日至 12 月 31 日为 76 美分。"}}, {"@type": "Question", "name": "医疗和慈善费率呢？", "acceptedAnswer": {"@type": "Answer", "text": "医疗/军人搬迁：2026 年上半年 20.5 美分，下半年 23.5 美分。慈善：14 美分。"}}, {"@type": "Question", "name": "1,000 商务英里是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每英里 76 美分为 760。"}}, {"@type": "Question", "name": "可以输入公里吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，计算器会先按 1 英里 = 1.609344 公里换算。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"里程报销计算器（IRS 标准里程费率）","item":"https://calcrely.com/zh/mileage-reimbursement-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"里程报销计算器（IRS 标准里程费率）","url":"https://calcrely.com/zh/mileage-reimbursement-calculator.html","description":"免费 IRS 里程计算器：2023–2026 年商务、医疗/搬迁和慈善费率，包括 2026 年 7 月 1 日起的 76 美分商务新费率。输入英里或公里即可得到报销或扣除金额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年 IRS 里程费率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "1 月 1 日至 6 月 30 日每商务英里 72.5 美分，7 月 1 日至 12 月 31 日为 76 美分。"}}, {"@type": "Question", "name": "医疗和慈善费率呢？", "acceptedAnswer": {"@type": "Answer", "text": "医疗/军人搬迁：2026 年上半年 20.5 美分，下半年 23.5 美分。慈善：14 美分。"}}, {"@type": "Question", "name": "1,000 商务英里是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每英里 76 美分为 760。"}}, {"@type": "Question", "name": "可以输入公里吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，计算器会先按 1 英里 = 1.609344 公里换算。"}}, {"@type": "Question", "name": "里程补贴能覆盖开车的成本吗？", "acceptedAnswer": {"@type": "Answer", "text": "油价每升 8 元、每升跑 12.5 公里、轮胎保养每公里 0.15 元时，使用成本约每公里 0.79 元。若补贴每公里 1.50 元，每公里结余约 0.71 元，即每 1,000 公里约 710 元，用于磨损、折旧和保险。"}}]}</script>
 </body>
 </html>

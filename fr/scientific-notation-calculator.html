@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4"/><path d="M5 15v4"/><path d="M10 13l5 6M15 13l-5 6"/><path d="M17 5h4l-4 5h4"/></svg></div>
   <h1>Convertisseur de notation scientifique</h1>
   <p>Saisissez un nombre sous n’importe quelle forme – 0,000345, 6 371 000, 3,45e-4 ou 3,45 × 10^-4 – et obtenez les notations scientifique, E et ingénieur ainsi que l’écriture décimale complète. Arrondi facultatif aux chiffres significatifs.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="xpn">
@@ -120,6 +120,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La conversion utilise une arithmétique décimale exacte. La notation scientifique a une mantisse entre 1 et 10 ; la notation ingénieur un exposant multiple de 3 (kilo, méga, milli, micro…). L’arrondi aux chiffres significatifs se fait au plus proche, demi vers le haut.</span></p>
 </div>
+
+<!--xpa-->
+<div class="calc" id="xpa">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Calculer en notation scientifique</h2></div>
+  <p class="desc">Vous manipulez des nombres comme 3 × 10⁸ et 2 × 10⁵ ? Saisissez chaque mantisse et puissance de dix, puis choisissez l’opération.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="xpaA">Première mantisse (a)</label><input id="xpaA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="xpaE">Première puissance de dix</label><input id="xpaE" type="number" step="1" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="xpaO">Opération</label><select id="xpaO"><option value="mul" selected>Multiplier ×</option><option value="div">Diviser ÷</option><option value="add">Additionner +</option><option value="sub">Soustraire −</option></select></div>
+    <div class="field"><label for="xpaB">Deuxième mantisse (b)</label><input id="xpaB" type="number" step="any" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="xpaF">Deuxième puissance de dix</label><input id="xpaF" type="number" step="1" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Résultat</span><span class="big" id="xpaR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Notation E</span><b id="xpaEn" dir="ltr">—</b></div>
+    <div class="rrow"><span>Notation ingénieur</span><b id="xpaEng" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nombre ordinaire</span><b id="xpaD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="xpaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Multiplication : on multiplie les mantisses et on additionne les puissances. Division : on divise les mantisses et on soustrait les puissances. Addition ou soustraction : on écrit d’abord les deux nombres avec la même puissance de dix. Le résultat est ensuite normalisé, mantisse entre 1 inclus et 10 exclu (10 chiffres significatifs).</span></p>
+</div>
+<!--/xpa-->
 
 <article class="article"><div class="article-body">
   <h2>Comment fonctionne la notation scientifique</h2>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Que signifie le E dans 6,02E23 ?</div><div class="faq-a">E signifie « fois 10 puissance » : 6,02E23 = 6,02 × 10²³.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence entre notation scientifique et ingénieur ?</div><div class="faq-a">La notation scientifique garde la mantisse entre 1 et 10 ; la notation ingénieur garde l’exposant multiple de 3, avec une mantisse entre 1 et 1000.</div></div>
   <div class="faq-item"><div class="faq-q">La mantisse peut-elle valoir 10 ou plus ?</div><div class="faq-a">Pas en notation normalisée : 12 × 10³ s’écrit 1,2 × 10⁴.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment multiplier des nombres en notation scientifique ?</div><div class="faq-a">On multiplie les mantisses et on additionne les exposants : (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Si la mantisse atteint 10 ou plus, on décale la virgule : (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Pour diviser, on soustrait les exposants : (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de notation scientifique","item":"https://calcrely.com/fr/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Convertisseur de notation scientifique","url":"https://calcrely.com/fr/scientific-notation-calculator.html","description":"Convertisseur de notation scientifique gratuit : écrivez un nombre en notation scientifique (a × 10ⁿ), en notation E et en notation ingénieur.","inLanguage":"fr","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment écrire 0,000345 en notation scientifique ?", "acceptedAnswer": {"@type": "Answer", "text": "Déplacez la virgule de 4 rangs vers la droite pour obtenir 3,45 : 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "Que signifie le E dans 6,02E23 ?", "acceptedAnswer": {"@type": "Answer", "text": "E signifie « fois 10 puissance » : 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Quelle différence entre notation scientifique et ingénieur ?", "acceptedAnswer": {"@type": "Answer", "text": "La notation scientifique garde la mantisse entre 1 et 10 ; la notation ingénieur garde l’exposant multiple de 3, avec une mantisse entre 1 et 1000."}}, {"@type": "Question", "name": "La mantisse peut-elle valoir 10 ou plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas en notation normalisée : 12 × 10³ s’écrit 1,2 × 10⁴."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de notation scientifique","item":"https://calcrely.com/fr/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur de notation scientifique","url":"https://calcrely.com/fr/scientific-notation-calculator.html","description":"Convertisseur de notation scientifique gratuit : écrivez un nombre en notation scientifique (a × 10ⁿ), en notation E et en notation ingénieur.","inLanguage":"fr","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment écrire 0,000345 en notation scientifique ?", "acceptedAnswer": {"@type": "Answer", "text": "Déplacez la virgule de 4 rangs vers la droite pour obtenir 3,45 : 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "Que signifie le E dans 6,02E23 ?", "acceptedAnswer": {"@type": "Answer", "text": "E signifie « fois 10 puissance » : 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Quelle différence entre notation scientifique et ingénieur ?", "acceptedAnswer": {"@type": "Answer", "text": "La notation scientifique garde la mantisse entre 1 et 10 ; la notation ingénieur garde l’exposant multiple de 3, avec une mantisse entre 1 et 1000."}}, {"@type": "Question", "name": "La mantisse peut-elle valoir 10 ou plus ?", "acceptedAnswer": {"@type": "Answer", "text": "Pas en notation normalisée : 12 × 10³ s’écrit 1,2 × 10⁴."}}, {"@type": "Question", "name": "Comment multiplier des nombres en notation scientifique ?", "acceptedAnswer": {"@type": "Answer", "text": "On multiplie les mantisses et on additionne les exposants : (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Si la mantisse atteint 10 ou plus, on décale la virgule : (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Pour diviser, on soustrait les exposants : (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶."}}]}</script>
 </body>
 </html>

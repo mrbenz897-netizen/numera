@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
   <h1>Калькулятор использования кредитного лимита</h1>
   <p>Коэффициент использования кредита (credit utilization) — доля доступного возобновляемого лимита, которую вы используете; важный фактор американских кредитных рейтингов. Введите долг и лимит каждой карты, чтобы увидеть коэффициент и сумму погашения до цели.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -129,6 +129,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Общий коэффициент = долги ÷ лимиты × 100. По карте = долг ÷ лимит × 100. Доступно = лимиты − долги. Погашение до цели = долги − лимиты × цель %.</span></p>
 </div>
 
+<!--crp-->
+<div class="calc" id="crp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>План погашения до целевой загрузки кредитного лимита</h2></div>
+  <p class="desc">Когда загрузка кредитной карты снизится до цели? Введите долг, кредитный лимит, цель, ежемесячный платёж и годовую ставку. Без новых покупок.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="crpB">Текущий долг</label><input id="crpB" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="crpL">Кредитный лимит</label><input id="crpL" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="crpT">Целевая загрузка (%)</label><input id="crpT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="crpP">Платёж в месяц</label><input id="crpP" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="crpA">Годовая ставка (%)</label><input id="crpA" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Месяцев до цели</span><span class="big" id="crpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Загрузка сейчас</span><b id="crpU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Сколько нужно погасить</span><b id="crpN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Проценты за это время</span><b id="crpI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="crpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый месяц начисляются проценты: долг × годовая ставка ÷ 12, затем вычитается платёж — пока долг не станет не больше цели × лимит. Если платёж не превышает проценты первого месяца, цель недостижима. Банки обычно передают долг на дату выписки, поэтому платёж до неё покажет снижение раньше.</span></p>
+</div>
+<!--/crp-->
+
 <article class="article"><div class="article-body">
   <h2>Что показывает коэффициент</h2>
   <p>Американское бюро CFPB определяет его как долю доступного кредита, которую вы используете: сумма долгов, делённая на сумму лимитов. В примере долги 1 200 + 800 + 0 при лимитах 5 000 + 3 000 + 2 000 дают 2 000 ÷ 10 000 = 20,0 %. Сильнее всего загружена карта 2 — 26,7 %.</p>
@@ -151,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Какой коэффициент хороший?</div><div class="faq-a">Распространённая рекомендация — ниже 30 %; чем меньше, тем обычно лучше.</div></div>
   <div class="faq-item"><div class="faq-q">Повышает ли закрытие карты коэффициент?</div><div class="faq-a">Может: лимит карты исчезает из общего, а долги остаются.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько погасить до 10 %?</div><div class="faq-a">Долги минус 10 % лимитов: 2 000 − 1 000 = 1 000 в примере.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько времени нужно, чтобы снизить загрузку карты до 10 %?</div><div class="faq-a">Считается помесячно. Долг 3000 при лимите 10 000 — это 30 %; для 10 % нужно опуститься ниже 1000. При платеже 300 в месяц и ставке 24 % годовых это займёт 8 месяцев и около 340 процентов.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор использования кредитного лимита","item":"https://calcrely.com/ru/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор использования кредитного лимита","url":"https://calcrely.com/ru/credit-utilization-calculator.html","description":"Бесплатный калькулятор коэффициента использования кредита: введите долги и лимиты до 4 карт и узнайте общий коэффициент, максимальный по одной карте.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать коэффициент использования?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите сумму долгов по картам на сумму лимитов и умножьте на 100. 2 000 при лимите 10 000 — это 20 %."}}, {"@type": "Question", "name": "Какой коэффициент хороший?", "acceptedAnswer": {"@type": "Answer", "text": "Распространённая рекомендация — ниже 30 %; чем меньше, тем обычно лучше."}}, {"@type": "Question", "name": "Повышает ли закрытие карты коэффициент?", "acceptedAnswer": {"@type": "Answer", "text": "Может: лимит карты исчезает из общего, а долги остаются."}}, {"@type": "Question", "name": "Сколько погасить до 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Долги минус 10 % лимитов: 2 000 − 1 000 = 1 000 в примере."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор использования кредитного лимита","item":"https://calcrely.com/ru/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор использования кредитного лимита","url":"https://calcrely.com/ru/credit-utilization-calculator.html","description":"Бесплатный калькулятор коэффициента использования кредита: введите долги и лимиты до 4 карт и узнайте общий коэффициент, максимальный по одной карте.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать коэффициент использования?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите сумму долгов по картам на сумму лимитов и умножьте на 100. 2 000 при лимите 10 000 — это 20 %."}}, {"@type": "Question", "name": "Какой коэффициент хороший?", "acceptedAnswer": {"@type": "Answer", "text": "Распространённая рекомендация — ниже 30 %; чем меньше, тем обычно лучше."}}, {"@type": "Question", "name": "Повышает ли закрытие карты коэффициент?", "acceptedAnswer": {"@type": "Answer", "text": "Может: лимит карты исчезает из общего, а долги остаются."}}, {"@type": "Question", "name": "Сколько погасить до 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Долги минус 10 % лимитов: 2 000 − 1 000 = 1 000 в примере."}}, {"@type": "Question", "name": "Сколько времени нужно, чтобы снизить загрузку карты до 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Считается помесячно. Долг 3000 при лимите 10 000 — это 30 %; для 10 % нужно опуститься ниже 1000. При платеже 300 в месяц и ставке 24 % годовых это займёт 8 месяцев и около 340 процентов."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>AM/PM in 24-Stunden-Zeit umrechnen</h1>
   <p>Geben Sie eine Uhrzeit in einem gängigen Format ein – 3:30 pm, 15:30, 1530 oder 15.30 – und erhalten Sie 24-Stunden-Zeit, 12-Stunden-Zeit und Militärschreibweise sowie die Minuten seit Mitternacht. Mitternacht, Mittag und 24:00 werden eindeutig erklärt.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -118,6 +118,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Von 12- in 24-Stunden-Zeit: 12 AM wird 00, 1–11 AM bleiben gleich, 12 PM bleibt 12, zu 1–11 PM werden 12 Stunden addiert. Zurück: 00 wird 12 AM, von 13–23 werden 12 abgezogen (PM). Die Militärzeit schreibt die 24-Stunden-Zeit vierstellig ohne Doppelpunkt (1530).</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Schichtdauer zwischen zwei Uhrzeiten</h2></div>
+  <p class="desc">Arbeitest du eine Schicht über Mitternacht? Gib Beginn und Ende im 24-Stunden-Format, deine unbezahlte Pause und optional deinen Stundenlohn ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">Beginn</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">Ende</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">Unbezahlte Pause (Minuten)</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">Stundenlohn (optional)</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Arbeitszeit (h:mm)</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>In Industriestunden</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>In Minuten</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Lohn für die Schicht</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Arbeitsminuten = Ende − Beginn, plus 24 Stunden, wenn das Ende vor dem Beginn liegt (Schicht über Mitternacht), minus Pause. Industriestunden = Minuten ÷ 60 – das Format der meisten Stundenzettel und Lohnabrechnungen: 8 h 30 min sind 8,5 Stunden, nicht 8,30.</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>Umrechnungstabelle 24 h → 12 h</h2>
@@ -141,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Ist 12 AM Mitternacht oder Mittag?</div><div class="faq-a">12 AM ist üblicherweise Mitternacht (00:00), 12 PM Mittag (12:00); beides ist jedoch mehrdeutig – 00:00 und 12:00 sind klar.</div></div>
   <div class="faq-item"><div class="faq-q">Was bedeutet 24:00?</div><div class="faq-a">Das Tagesende. 24:00 am Montag ist derselbe Zeitpunkt wie 00:00 am Dienstag.</div></div>
   <div class="faq-item"><div class="faq-q">Wie schreibe ich 19 Uhr auf Englisch?</div><div class="faq-a">7:00 PM – von Stunden über 12 werden 12 abgezogen.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Arbeitszeit einer Nachtschicht?</div><div class="faq-a">Liegt das Ende vor dem Beginn, addiere 24 Stunden. Von 22:00 bis 06:30 sind es 8 h 30 min; abzüglich 30 Minuten Pause 8:00 Stunden, also 8,00 Industriestunden. Bei 20 pro Stunde bringt die Schicht 160.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -182,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"AM/PM in 24-Stunden-Zeit umrechnen","item":"https://calcrely.com/de/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"AM/PM in 24-Stunden-Zeit umrechnen","url":"https://calcrely.com/de/military-time-converter.html","description":"Kostenloser Umrechner für AM/PM-Zeit in 24-Stunden-Zeit und Militärzeit und zurück – mit Minuten seit Mitternacht.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Uhr ist 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15:30 Uhr. Bei PM-Stunden von 1 bis 11 addieren Sie 12."}}, {"@type": "Question", "name": "Ist 12 AM Mitternacht oder Mittag?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM ist üblicherweise Mitternacht (00:00), 12 PM Mittag (12:00); beides ist jedoch mehrdeutig – 00:00 und 12:00 sind klar."}}, {"@type": "Question", "name": "Was bedeutet 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "Das Tagesende. 24:00 am Montag ist derselbe Zeitpunkt wie 00:00 am Dienstag."}}, {"@type": "Question", "name": "Wie schreibe ich 19 Uhr auf Englisch?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM – von Stunden über 12 werden 12 abgezogen."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"AM/PM in 24-Stunden-Zeit umrechnen","item":"https://calcrely.com/de/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"AM/PM in 24-Stunden-Zeit umrechnen","url":"https://calcrely.com/de/military-time-converter.html","description":"Kostenloser Umrechner für AM/PM-Zeit in 24-Stunden-Zeit und Militärzeit und zurück – mit Minuten seit Mitternacht.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Uhr ist 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15:30 Uhr. Bei PM-Stunden von 1 bis 11 addieren Sie 12."}}, {"@type": "Question", "name": "Ist 12 AM Mitternacht oder Mittag?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM ist üblicherweise Mitternacht (00:00), 12 PM Mittag (12:00); beides ist jedoch mehrdeutig – 00:00 und 12:00 sind klar."}}, {"@type": "Question", "name": "Was bedeutet 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "Das Tagesende. 24:00 am Montag ist derselbe Zeitpunkt wie 00:00 am Dienstag."}}, {"@type": "Question", "name": "Wie schreibe ich 19 Uhr auf Englisch?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM – von Stunden über 12 werden 12 abgezogen."}}, {"@type": "Question", "name": "Wie berechne ich die Arbeitszeit einer Nachtschicht?", "acceptedAnswer": {"@type": "Answer", "text": "Liegt das Ende vor dem Beginn, addiere 24 Stunden. Von 22:00 bis 06:30 sind es 8 h 30 min; abzüglich 30 Minuten Pause 8:00 Stunden, also 8,00 Industriestunden. Bei 20 pro Stunde bringt die Schicht 160."}}]}</script>
 </body>
 </html>

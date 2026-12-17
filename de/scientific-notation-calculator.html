@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4"/><path d="M5 15v4"/><path d="M10 13l5 6M15 13l-5 6"/><path d="M17 5h4l-4 5h4"/></svg></div>
   <h1>Wissenschaftliche Schreibweise umrechnen</h1>
   <p>Geben Sie eine Zahl in beliebiger Form ein – 0,000345, 6 371 000, 3,45e-4 oder 3,45 × 10^-4 – und erhalten Sie wissenschaftliche, E- und technische Notation sowie die vollständige Dezimalzahl. Optional mit Rundung auf signifikante Stellen.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="xpn">
@@ -120,6 +120,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Umrechnung erfolgt mit exakter Dezimalarithmetik. Die wissenschaftliche Schreibweise nutzt eine Mantisse zwischen 1 und 10, die technische einen Exponenten als Vielfaches von 3 (passend zu Kilo, Mega, Milli, Mikro …). Gerundet wird kaufmännisch.</span></p>
 </div>
+
+<!--xpa-->
+<div class="calc" id="xpa">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Rechnen in wissenschaftlicher Schreibweise</h2></div>
+  <p class="desc">Du rechnest mit Zahlen wie 3 × 10⁸ und 2 × 10⁵? Gib jeweils Mantisse und Zehnerpotenz ein und wähle die Rechenart.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="xpaA">Erste Mantisse (a)</label><input id="xpaA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="xpaE">Erste Zehnerpotenz</label><input id="xpaE" type="number" step="1" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="xpaO">Rechenart</label><select id="xpaO"><option value="mul" selected>Multiplizieren ×</option><option value="div">Dividieren ÷</option><option value="add">Addieren +</option><option value="sub">Subtrahieren −</option></select></div>
+    <div class="field"><label for="xpaB">Zweite Mantisse (b)</label><input id="xpaB" type="number" step="any" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="xpaF">Zweite Zehnerpotenz</label><input id="xpaF" type="number" step="1" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ergebnis</span><span class="big" id="xpaR" dir="ltr">—</span></div>
+    <div class="rrow"><span>E-Schreibweise</span><b id="xpaEn" dir="ltr">—</b></div>
+    <div class="rrow"><span>Technische Schreibweise</span><b id="xpaEng" dir="ltr">—</b></div>
+    <div class="rrow"><span>Normale Zahl</span><b id="xpaD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="xpaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Multiplizieren: Mantissen multiplizieren, Exponenten addieren. Dividieren: Mantissen dividieren, Exponenten subtrahieren. Addieren oder Subtrahieren: beide Zahlen zuerst auf dieselbe Zehnerpotenz bringen. Danach wird normiert, sodass die Mantisse mindestens 1 und kleiner als 10 ist (auf 10 gültige Ziffern).</span></p>
+</div>
+<!--/xpa-->
 
 <article class="article"><div class="article-body">
   <h2>So funktioniert die wissenschaftliche Schreibweise</h2>
@@ -143,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet das E in 6,02E23?</div><div class="faq-a">E steht für „mal 10 hoch“: 6,02E23 = 6,02 × 10²³.</div></div>
   <div class="faq-item"><div class="faq-q">Was unterscheidet wissenschaftliche und technische Notation?</div><div class="faq-a">Wissenschaftlich liegt die Mantisse zwischen 1 und 10; technisch ist der Exponent ein Vielfaches von 3 und die Mantisse liegt zwischen 1 und 1000.</div></div>
   <div class="faq-item"><div class="faq-q">Darf die Mantisse 10 oder größer sein?</div><div class="faq-a">In normierter Schreibweise nicht: 12 × 10³ schreibt man als 1,2 × 10⁴.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie multipliziert man Zahlen in wissenschaftlicher Schreibweise?</div><div class="faq-a">Mantissen multiplizieren, Exponenten addieren: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Wird die Mantisse 10 oder größer, verschiebt man das Komma: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Beim Dividieren subtrahiert man die Exponenten: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -184,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wissenschaftliche Schreibweise umrechnen","item":"https://calcrely.com/de/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Wissenschaftliche Schreibweise umrechnen","url":"https://calcrely.com/de/scientific-notation-calculator.html","description":"Kostenloser Rechner für die wissenschaftliche Schreibweise: Zahlen in Zehnerpotenz-Schreibweise (a × 10ⁿ), E-Notation.","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schreibt man 0,000345 wissenschaftlich?", "acceptedAnswer": {"@type": "Answer", "text": "Komma um 4 Stellen nach rechts verschieben: 3,45. Also 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "Was bedeutet das E in 6,02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E steht für „mal 10 hoch“: 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Was unterscheidet wissenschaftliche und technische Notation?", "acceptedAnswer": {"@type": "Answer", "text": "Wissenschaftlich liegt die Mantisse zwischen 1 und 10; technisch ist der Exponent ein Vielfaches von 3 und die Mantisse liegt zwischen 1 und 1000."}}, {"@type": "Question", "name": "Darf die Mantisse 10 oder größer sein?", "acceptedAnswer": {"@type": "Answer", "text": "In normierter Schreibweise nicht: 12 × 10³ schreibt man als 1,2 × 10⁴."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wissenschaftliche Schreibweise umrechnen","item":"https://calcrely.com/de/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Wissenschaftliche Schreibweise umrechnen","url":"https://calcrely.com/de/scientific-notation-calculator.html","description":"Kostenloser Rechner für die wissenschaftliche Schreibweise: Zahlen in Zehnerpotenz-Schreibweise (a × 10ⁿ), E-Notation.","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schreibt man 0,000345 wissenschaftlich?", "acceptedAnswer": {"@type": "Answer", "text": "Komma um 4 Stellen nach rechts verschieben: 3,45. Also 0,000345 = 3,45 × 10⁻⁴ (3,45E-4)."}}, {"@type": "Question", "name": "Was bedeutet das E in 6,02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E steht für „mal 10 hoch“: 6,02E23 = 6,02 × 10²³."}}, {"@type": "Question", "name": "Was unterscheidet wissenschaftliche und technische Notation?", "acceptedAnswer": {"@type": "Answer", "text": "Wissenschaftlich liegt die Mantisse zwischen 1 und 10; technisch ist der Exponent ein Vielfaches von 3 und die Mantisse liegt zwischen 1 und 1000."}}, {"@type": "Question", "name": "Darf die Mantisse 10 oder größer sein?", "acceptedAnswer": {"@type": "Answer", "text": "In normierter Schreibweise nicht: 12 × 10³ schreibt man als 1,2 × 10⁴."}}, {"@type": "Question", "name": "Wie multipliziert man Zahlen in wissenschaftlicher Schreibweise?", "acceptedAnswer": {"@type": "Answer", "text": "Mantissen multiplizieren, Exponenten addieren: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. Wird die Mantisse 10 oder größer, verschiebt man das Komma: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. Beim Dividieren subtrahiert man die Exponenten: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶."}}]}</script>
 </body>
 </html>

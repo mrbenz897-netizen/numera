@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>Calculadora HSA (conta poupança saúde dos EUA)</h1>
   <p>A Health Savings Account permite a quem tem plano de franquia alta (HDHP) nos EUA poupar antes dos impostos para despesas médicas. Esta calculadora aplica os limites de 2026 da Revenue Procedure 2025-19 e o complemento aos 55 da publicação 969 do IRS.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Limite = (4.400 individual ou 8.750 familiar + 1.000 a partir dos 55) × meses elegíveis ÷ 12. Espaço = limite − contribuições do empregador. Economia ≈ espaço × faixa federal. Não inclui tributos sobre a folha (FICA) nem estaduais.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Crescimento da HSA e economia de imposto ao longo dos anos</h2></div>
+  <p class="desc">Quanto sua HSA pode crescer se você investir em vez de gastar? Informe uma contribuição anual dentro do seu limite, sua alíquota combinada de imposto de renda, um retorno esperado e os anos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">Contribuição por ano</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal"></div>
+    <div class="field"><label for="hsgT">Alíquota combinada de imposto (%)</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hsgR">Retorno anual esperado (%)</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hsgY">Anos</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Saldo no final</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Imposto economizado por ano</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Imposto economizado no total</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ganho do investimento</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Saldo = contribuição × ((1 + r)^anos − 1) ÷ r, com cada contribuição feita no fim do ano e juros compostos anuais. Imposto economizado = contribuição × sua alíquota; use a alíquota federal mais a estadual que se aplica a você. O retorno é uma suposição sua, não uma previsão, e investimentos podem perder valor.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>Limites HSA 2026</h2>
   <p>A Revenue Procedure 2025-19 fixa para 2026 4.400 (individual) e 8.750 (familiar). O plano precisa de franquia de pelo menos 1.700 ou 3.400 e teto de gastos próprios de 8.500 ou 17.000. A publicação 969 soma 1.000 a quem tem 55 anos ou mais no fim do ano.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Cobertura</th><th>Limite 2026</th><th>Com complemento aos 55</th></tr></thead><tbody><tr><td>Individual</td><td dir="ltr">4.400</td><td dir="ltr">5.400</td></tr><tr><td>Familiar</td><td dir="ltr">8.750</td><td dir="ltr">9.750</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">O que é o complemento?</div><div class="faq-a">Com 55 anos ou mais no fim do ano, você pode somar 1.000 (publicação 969 do IRS).</div></div>
   <div class="faq-item"><div class="faq-q">As contribuições do empregador contam?</div><div class="faq-a">Sim; empregador e empregado dividem um único limite anual.</div></div>
   <div class="faq-item"><div class="faq-q">Posso contribuir após entrar no Medicare?</div><div class="faq-a">Não. A partir do primeiro mês de Medicare o limite é zero.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto uma HSA pode crescer se eu investir?</div><div class="faq-a">Aplicar 4.000 por ano durante 20 anos a 5% dá cerca de 132.264, sendo 80.000 seus aportes e cerca de 52.264 de ganho. Com alíquota combinada de 30%, cada contribuição anual também economiza 1.200 de imposto de renda, ou 24.000 em 20 anos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora HSA (conta poupança saúde dos EUA)","item":"https://calcrely.com/pt/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora HSA (conta poupança saúde dos EUA)","url":"https://calcrely.com/pt/hsa-calculator.html","description":"Calculadora HSA 2026 grátis: limite da conta poupança saúde (4.400 individual, 8.750 familiar, +1.000 a partir dos 55), espaço restante após o empregador.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o limite HSA de 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4.400 individual e 8.750 familiar (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "O que é o complemento?", "acceptedAnswer": {"@type": "Answer", "text": "Com 55 anos ou mais no fim do ano, você pode somar 1.000 (publicação 969 do IRS)."}}, {"@type": "Question", "name": "As contribuições do empregador contam?", "acceptedAnswer": {"@type": "Answer", "text": "Sim; empregador e empregado dividem um único limite anual."}}, {"@type": "Question", "name": "Posso contribuir após entrar no Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A partir do primeiro mês de Medicare o limite é zero."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora HSA (conta poupança saúde dos EUA)","item":"https://calcrely.com/pt/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora HSA (conta poupança saúde dos EUA)","url":"https://calcrely.com/pt/hsa-calculator.html","description":"Calculadora HSA 2026 grátis: limite da conta poupança saúde (4.400 individual, 8.750 familiar, +1.000 a partir dos 55), espaço restante após o empregador.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o limite HSA de 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4.400 individual e 8.750 familiar (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "O que é o complemento?", "acceptedAnswer": {"@type": "Answer", "text": "Com 55 anos ou mais no fim do ano, você pode somar 1.000 (publicação 969 do IRS)."}}, {"@type": "Question", "name": "As contribuições do empregador contam?", "acceptedAnswer": {"@type": "Answer", "text": "Sim; empregador e empregado dividem um único limite anual."}}, {"@type": "Question", "name": "Posso contribuir após entrar no Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A partir do primeiro mês de Medicare o limite é zero."}}, {"@type": "Question", "name": "Quanto uma HSA pode crescer se eu investir?", "acceptedAnswer": {"@type": "Answer", "text": "Aplicar 4.000 por ano durante 20 anos a 5% dá cerca de 132.264, sendo 80.000 seus aportes e cerca de 52.264 de ganho. Com alíquota combinada de 30%, cada contribuição anual também economiza 1.200 de imposto de renda, ou 24.000 em 20 anos."}}]}</script>
 </body>
 </html>

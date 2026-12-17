@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>Калькулятор HSA (медицинский сберегательный счёт США)</h1>
   <p>Health Savings Account позволяет владельцам страховки с высокой франшизой (HDHP) в США копить на медицину до налогов. Калькулятор применяет лимиты 2026 года из Revenue Procedure 2025-19 и доплату с 55 лет из публикации IRS 969.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Лимит = (4 400 индивидуально или 8 750 для семьи + 1 000 с 55 лет) × месяцы права ÷ 12. Остаток = лимит − взносы работодателя. Экономия ≈ остаток × федеральная ставка. Налоги на зарплату (FICA) и штатов не учтены.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Рост HSA и экономия на налогах за годы</h2></div>
+  <p class="desc">Сколько может накопиться на HSA, если инвестировать деньги, а не тратить? Введите годовой взнос в пределах лимита, совокупную ставку подоходного налога, ожидаемую доходность и срок.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">Взнос в год</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal"></div>
+    <div class="field"><label for="hsgT">Совокупная ставка подоходного налога (%)</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hsgR">Ожидаемая доходность в год (%)</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hsgY">Лет</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Остаток в конце</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Экономия налога в год</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Экономия налога всего</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Инвестиционный доход</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Остаток = взнос × ((1 + r)^лет − 1) ÷ r: взнос каждого года вносится в конце года, проценты капитализируются ежегодно. Экономия налога = взнос × ваша ставка; используйте федеральную ставку плюс ставку своего штата. Доходность — ваше допущение, а не прогноз, и инвестиции могут подешеветь.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>Лимиты HSA на 2026 год</h2>
   <p>Revenue Procedure 2025-19 устанавливает на 2026 год 4 400 (индивидуально) и 8 750 (семья). Франшиза плана должна быть не ниже 1 700 или 3 400, а предел собственных расходов — 8 500 или 17 000. Публикация 969 добавляет 1 000 тем, кому к концу года 55 или больше.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Покрытие</th><th>Лимит 2026</th><th>С доплатой с 55 лет</th></tr></thead><tbody><tr><td>Индивидуальное</td><td dir="ltr">4 400</td><td dir="ltr">5 400</td></tr><tr><td>Семейное</td><td dir="ltr">8 750</td><td dir="ltr">9 750</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Что такое доплата с 55 лет?</div><div class="faq-a">Если к концу года вам 55 или больше, можно внести ещё 1 000 (публикация IRS 969).</div></div>
   <div class="faq-item"><div class="faq-q">Учитываются ли взносы работодателя?</div><div class="faq-a">Да, у работодателя и работника один общий годовой лимит.</div></div>
   <div class="faq-item"><div class="faq-q">Можно ли вносить после записи в Medicare?</div><div class="faq-a">Нет. С первого месяца Medicare лимит равен нулю.</div></div>
+  <div class="faq-item"><div class="faq-q">Насколько может вырасти HSA, если её инвестировать?</div><div class="faq-a">4000 в год в течение 20 лет при доходности 5 % дают около 132 264, из них 80 000 — ваши взносы и около 52 264 — доход. При совокупной ставке 30 % каждый годовой взнос ещё и экономит 1200 подоходного налога, за 20 лет — 24 000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HSA (медицинский сберегательный счёт США)","item":"https://calcrely.com/ru/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор HSA (медицинский сберегательный счёт США)","url":"https://calcrely.com/ru/hsa-calculator.html","description":"Бесплатный калькулятор HSA на 2026 год: лимит медицинского сберегательного счёта (4 400 индивидуально, 8 750 для семьи, +1 000 с 55 лет).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Каков лимит HSA на 2026 год?", "acceptedAnswer": {"@type": "Answer", "text": "4 400 для индивидуального и 8 750 для семейного HDHP (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Что такое доплата с 55 лет?", "acceptedAnswer": {"@type": "Answer", "text": "Если к концу года вам 55 или больше, можно внести ещё 1 000 (публикация IRS 969)."}}, {"@type": "Question", "name": "Учитываются ли взносы работодателя?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у работодателя и работника один общий годовой лимит."}}, {"@type": "Question", "name": "Можно ли вносить после записи в Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. С первого месяца Medicare лимит равен нулю."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HSA (медицинский сберегательный счёт США)","item":"https://calcrely.com/ru/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор HSA (медицинский сберегательный счёт США)","url":"https://calcrely.com/ru/hsa-calculator.html","description":"Бесплатный калькулятор HSA на 2026 год: лимит медицинского сберегательного счёта (4 400 индивидуально, 8 750 для семьи, +1 000 с 55 лет).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Каков лимит HSA на 2026 год?", "acceptedAnswer": {"@type": "Answer", "text": "4 400 для индивидуального и 8 750 для семейного HDHP (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "Что такое доплата с 55 лет?", "acceptedAnswer": {"@type": "Answer", "text": "Если к концу года вам 55 или больше, можно внести ещё 1 000 (публикация IRS 969)."}}, {"@type": "Question", "name": "Учитываются ли взносы работодателя?", "acceptedAnswer": {"@type": "Answer", "text": "Да, у работодателя и работника один общий годовой лимит."}}, {"@type": "Question", "name": "Можно ли вносить после записи в Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. С первого месяца Medicare лимит равен нулю."}}, {"@type": "Question", "name": "Насколько может вырасти HSA, если её инвестировать?", "acceptedAnswer": {"@type": "Answer", "text": "4000 в год в течение 20 лет при доходности 5 % дают около 132 264, из них 80 000 — ваши взносы и около 52 264 — доход. При совокупной ставке 30 % каждый годовой взнос ещё и экономит 1200 подоходного налога, за 20 лет — 24 000."}}]}</script>
 </body>
 </html>

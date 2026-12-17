@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h4"/><path d="M5 15v4"/><path d="M10 13l5 6M15 13l-5 6"/><path d="M17 5h4l-4 5h4"/></svg></div>
   <h1>Scientific Notation Converter</h1>
   <p>Type a number in any form — 0.000345, 6 371 000, 3.45e-4 or 3.45 × 10^-4 — and get scientific, E and engineering notation plus the full decimal. Optionally round to a number of significant figures.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="xpn">
@@ -121,6 +121,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The number is converted with exact decimal arithmetic. Scientific notation uses a coefficient between 1 and 10; engineering notation uses an exponent that is a multiple of 3 (matching kilo, mega, milli, micro…). Rounding to significant figures uses round-half-up.</span></p>
 </div>
+
+<!--xpa-->
+<div class="calc" id="xpa">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Multiply, Divide, Add or Subtract in Scientific Notation</h2></div>
+  <p class="desc">Working with numbers like 3 × 10⁸ and 2 × 10⁵? Enter each coefficient and power of ten and pick the operation.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="xpaA">First coefficient (a)</label><input id="xpaA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="xpaE">First power of ten</label><input id="xpaE" type="number" step="1" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="xpaO">Operation</label><select id="xpaO"><option value="mul" selected>Multiply ×</option><option value="div">Divide ÷</option><option value="add">Add +</option><option value="sub">Subtract −</option></select></div>
+    <div class="field"><label for="xpaB">Second coefficient (b)</label><input id="xpaB" type="number" step="any" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="xpaF">Second power of ten</label><input id="xpaF" type="number" step="1" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Result</span><span class="big" id="xpaR" dir="ltr">—</span></div>
+    <div class="rrow"><span>E notation</span><b id="xpaEn" dir="ltr">—</b></div>
+    <div class="rrow"><span>Engineering notation</span><b id="xpaEng" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ordinary number</span><b id="xpaD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="xpaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Multiplying: multiply the coefficients and add the powers. Dividing: divide the coefficients and subtract the powers. Adding or subtracting: first rewrite both numbers with the same power of ten. The result is then normalised so the coefficient is at least 1 and below 10 (shown to 10 significant figures).</span></p>
+</div>
+<!--/xpa-->
 
 <article class="article"><div class="article-body">
   <h2>How scientific notation works</h2>
@@ -144,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">What does E mean in a number like 6.02E23?</div><div class="faq-a">E stands for "× 10 to the power of": 6.02E23 = 6.02 × 10²³.</div></div>
   <div class="faq-item"><div class="faq-q">What is the difference between scientific and engineering notation?</div><div class="faq-a">Scientific notation keeps the coefficient between 1 and 10; engineering notation keeps the exponent a multiple of 3, so the coefficient is between 1 and 1000.</div></div>
   <div class="faq-item"><div class="faq-q">Can the coefficient be 10 or more?</div><div class="faq-a">Not in normalised scientific notation: 12 × 10³ should be written 1.2 × 10⁴.</div></div>
+  <div class="faq-item"><div class="faq-q">How do you multiply numbers in scientific notation?</div><div class="faq-a">Multiply the coefficients and add the exponents: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. If the coefficient reaches 10 or more, shift it: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. For division, subtract the exponents: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -185,7 +209,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Scientific Notation Converter","item":"https://calcrely.com/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Scientific Notation Converter","url":"https://calcrely.com/scientific-notation-calculator.html","description":"Free scientific notation calculator: convert any number to scientific notation (a × 10ⁿ), E notation and engineering notation, or back to a plain decimal.","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you write 0.000345 in scientific notation?", "acceptedAnswer": {"@type": "Answer", "text": "Move the decimal point 4 places to the right to get 3.45, so 0.000345 = 3.45 × 10⁻⁴ (3.45E-4)."}}, {"@type": "Question", "name": "What does E mean in a number like 6.02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E stands for \"× 10 to the power of\": 6.02E23 = 6.02 × 10²³."}}, {"@type": "Question", "name": "What is the difference between scientific and engineering notation?", "acceptedAnswer": {"@type": "Answer", "text": "Scientific notation keeps the coefficient between 1 and 10; engineering notation keeps the exponent a multiple of 3, so the coefficient is between 1 and 1000."}}, {"@type": "Question", "name": "Can the coefficient be 10 or more?", "acceptedAnswer": {"@type": "Answer", "text": "Not in normalised scientific notation: 12 × 10³ should be written 1.2 × 10⁴."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Scientific Notation Converter","item":"https://calcrely.com/scientific-notation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Scientific Notation Converter","url":"https://calcrely.com/scientific-notation-calculator.html","description":"Free scientific notation calculator: convert any number to scientific notation (a × 10ⁿ), E notation and engineering notation, or back to a plain decimal.","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you write 0.000345 in scientific notation?", "acceptedAnswer": {"@type": "Answer", "text": "Move the decimal point 4 places to the right to get 3.45, so 0.000345 = 3.45 × 10⁻⁴ (3.45E-4)."}}, {"@type": "Question", "name": "What does E mean in a number like 6.02E23?", "acceptedAnswer": {"@type": "Answer", "text": "E stands for \"× 10 to the power of\": 6.02E23 = 6.02 × 10²³."}}, {"@type": "Question", "name": "What is the difference between scientific and engineering notation?", "acceptedAnswer": {"@type": "Answer", "text": "Scientific notation keeps the coefficient between 1 and 10; engineering notation keeps the exponent a multiple of 3, so the coefficient is between 1 and 1000."}}, {"@type": "Question", "name": "Can the coefficient be 10 or more?", "acceptedAnswer": {"@type": "Answer", "text": "Not in normalised scientific notation: 12 × 10³ should be written 1.2 × 10⁴."}}, {"@type": "Question", "name": "How do you multiply numbers in scientific notation?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the coefficients and add the exponents: (3 × 10⁸) × (2 × 10⁵) = 6 × 10¹³. If the coefficient reaches 10 or more, shift it: (5 × 10³) × (4 × 10²) = 20 × 10⁵ = 2 × 10⁶. For division, subtract the exponents: (6 × 10⁸) ÷ (3 × 10²) = 2 × 10⁶."}}]}</script>
 </body>
 </html>

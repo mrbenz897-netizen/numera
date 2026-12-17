@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>Перевод времени AM/PM в 24-часовой формат</h1>
   <p>Введите время в любом привычном виде — 3:30 pm, 15:30, 1530 или 15.30 — и получите его в 24-часовом, 12-часовом (AM/PM) и военном формате, а также число минут с полуночи. Полночь, полдень и 24:00 разъясняются однозначно.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -118,6 +118,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Из 12-часового в 24-часовой: 12 AM — это 00, с 1 до 11 AM без изменений, 12 PM остаётся 12, к часам с 1 до 11 PM прибавляется 12. Обратно: 00 — это 12 AM, из часов 13–23 вычитается 12 (PM). Военный формат записывает 24-часовое время четырьмя цифрами без двоеточия (1530).</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Продолжительность смены между двумя временами</h2></div>
+  <p class="desc">Смена переходит через полночь? Введите начало и конец в 24-часовом формате, неоплачиваемый перерыв и, при желании, почасовую ставку.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">Начало</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">Конец</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">Неоплачиваемый перерыв (мин)</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">Ставка в час (необязательно)</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Отработано (ч:мм)</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>В десятичных часах</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>В минутах</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Оплата за смену</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Отработанные минуты = конец − начало, плюс 24 часа, если конец раньше начала (смена через полночь), минус перерыв. Десятичные часы = минуты ÷ 60 — так считают в большинстве табелей: 8 ч 30 мин — это 8,5 часа, а не 8,30.</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>Таблица перевода 24 → 12 часов</h2>
@@ -141,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">12 AM — это полночь или полдень?</div><div class="faq-a">Обычно 12 AM — полночь (00:00), а 12 PM — полдень (12:00), но обе записи двусмысленны; 00:00 и 12:00 однозначны.</div></div>
   <div class="faq-item"><div class="faq-q">Что означает 24:00?</div><div class="faq-a">Конец суток: 24:00 понедельника — тот же момент, что 00:00 вторника.</div></div>
   <div class="faq-item"><div class="faq-q">Как записать 19:00 в формате AM/PM?</div><div class="faq-a">7:00 PM — из часов больше 12 вычитается 12.</div></div>
+  <div class="faq-item"><div class="faq-q">Как посчитать часы ночной смены?</div><div class="faq-a">Если конец раньше начала, прибавьте 24 часа. С 22:00 до 06:30 — 8 ч 30 мин; минус перерыв 30 минут — 8:00, то есть 8,00 десятичных часа. При ставке 20 в час смена стоит 160.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -182,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Перевод времени AM/PM в 24-часовой формат","item":"https://calcrely.com/ru/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Перевод времени AM/PM в 24-часовой формат","url":"https://calcrely.com/ru/military-time-converter.html","description":"Бесплатный конвертер времени из 12-часового формата AM/PM в 24-часовой и военный формат и обратно: минуты с полуночи, полная таблица перевода.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько это — 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15:30. К часам PM с 1 до 11 прибавьте 12."}}, {"@type": "Question", "name": "12 AM — это полночь или полдень?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно 12 AM — полночь (00:00), а 12 PM — полдень (12:00), но обе записи двусмысленны; 00:00 и 12:00 однозначны."}}, {"@type": "Question", "name": "Что означает 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "Конец суток: 24:00 понедельника — тот же момент, что 00:00 вторника."}}, {"@type": "Question", "name": "Как записать 19:00 в формате AM/PM?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM — из часов больше 12 вычитается 12."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Перевод времени AM/PM в 24-часовой формат","item":"https://calcrely.com/ru/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Перевод времени AM/PM в 24-часовой формат","url":"https://calcrely.com/ru/military-time-converter.html","description":"Бесплатный конвертер времени из 12-часового формата AM/PM в 24-часовой и военный формат и обратно: минуты с полуночи, полная таблица перевода.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько это — 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15:30. К часам PM с 1 до 11 прибавьте 12."}}, {"@type": "Question", "name": "12 AM — это полночь или полдень?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно 12 AM — полночь (00:00), а 12 PM — полдень (12:00), но обе записи двусмысленны; 00:00 и 12:00 однозначны."}}, {"@type": "Question", "name": "Что означает 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "Конец суток: 24:00 понедельника — тот же момент, что 00:00 вторника."}}, {"@type": "Question", "name": "Как записать 19:00 в формате AM/PM?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM — из часов больше 12 вычитается 12."}}, {"@type": "Question", "name": "Как посчитать часы ночной смены?", "acceptedAnswer": {"@type": "Answer", "text": "Если конец раньше начала, прибавьте 24 часа. С 22:00 до 06:30 — 8 ч 30 мин; минус перерыв 30 минут — 8:00, то есть 8,00 десятичных часа. При ставке 20 в час смена стоит 160."}}]}</script>
 </body>
 </html>

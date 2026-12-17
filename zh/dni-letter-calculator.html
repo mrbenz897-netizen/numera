@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2M14 10h4M14 13h3"/></svg></div>
   <h1>西班牙 DNI / NIE 字母计算器</h1>
   <p>输入外国人 NIE 号码（X、Y 或 Z 加 7 位数字）或西班牙 DNI 号码（最多 8 位），即可得到校验字母。若同时输入字母，计算器会检查是否正确。计算在浏览器内完成，号码不会被发送。</p>
-  <p class="t2-upd"><time datetime="2026-12-14">最后更新：2026年12月14日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="dni">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>根据西班牙内政部，用号码除以 23，余数（0–22）对应表 TRWAGMYFPDXBNJZSQVHLCKE 中的字母。NIE 的首字母先换成数字（X → 0，Y → 1，Z → 2），再用同样算法。</span></p>
 </div>
+
+<!--dnb-->
+<div class="calc" id="dnb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>批量校验 DNI / NIE 号码</h2></div>
+  <p class="desc">在核对西班牙员工、客户或租户资料？粘贴多个 DNI 或 NIE 号码（用逗号、空格或换行分隔），即可看到哪些字母有误以及正确的字母。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dnbL">DNI / NIE 号码</label><input id="dnbL" type="text" value="12345678Z, X1234567L, 87654321A, 00000001R" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">有效</span><span class="big" id="dnbV" dir="ltr">—</span></div>
+    <div class="rrow"><span>字母错误</span><b id="dnbI" dir="ltr">—</b></div>
+    <div class="rrow"><span>更正</span><b id="dnbFix" dir="ltr">—</b></div>
+    <div class="rrow"><span>不是 DNI/NIE 格式</span><b id="dnbX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dnbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个号码都按上文的官方规则校验：8 位数字（NIE 的首字母 X = 0、Y = 1、Z = 2 放在 7 位数字前）除以 23，余数对应 TRWAGMYFPDXBNJZSQVHLCKE 中的字母。全部在浏览器内完成，不会发送或保存任何号码。</span></p>
+</div>
+<!--/dnb-->
 
 <article class="article"><div class="article-body">
   <h2>官方示例</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">NIE 字母怎么算？</div><div class="faq-a">把首字母换成数字（X = 0，Y = 1，Z = 2），对得到的 8 位数字做同样计算。</div></div>
   <div class="faq-item"><div class="faq-q">怎么检查 NIE 是否有效？</div><div class="faq-a">输入号码及末尾字母，计算器会显示是否匹配。</div></div>
   <div class="faq-item"><div class="faq-q">哪些字母不会出现？</div><div class="faq-a">表中没有 I、Ñ、O、U，以免混淆。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样一次校验多个 DNI 或 NIE 号码？</div><div class="faq-a">把号码用逗号或空格分隔粘贴到批量校验工具。输入 12345678Z、X1234567L、87654321A、00000001R 时，结果为 3 个有效、1 个字母错误：87654321A 应为 87654321X，因为 87654321 ÷ 23 余 10，对应字母 X。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"西班牙 DNI / NIE 字母计算器","item":"https://calcrely.com/zh/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"西班牙 DNI / NIE 字母计算器","url":"https://calcrely.com/zh/dni-letter-calculator.html","description":"计算西班牙 DNI、NIF 或 NIE 的校验字母并检查号码是否有效，采用西班牙内政部官方算法（除以 23 取余数）。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DNI 字母怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "号码除以 23，在 TRWAGMYFPDXBNJZSQVHLCKE 中查余数（0 = T，1 = R……）。12345678 余 14 → Z。"}}, {"@type": "Question", "name": "NIE 字母怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把首字母换成数字（X = 0，Y = 1，Z = 2），对得到的 8 位数字做同样计算。"}}, {"@type": "Question", "name": "怎么检查 NIE 是否有效？", "acceptedAnswer": {"@type": "Answer", "text": "输入号码及末尾字母，计算器会显示是否匹配。"}}, {"@type": "Question", "name": "哪些字母不会出现？", "acceptedAnswer": {"@type": "Answer", "text": "表中没有 I、Ñ、O、U，以免混淆。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"西班牙 DNI / NIE 字母计算器","item":"https://calcrely.com/zh/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"西班牙 DNI / NIE 字母计算器","url":"https://calcrely.com/zh/dni-letter-calculator.html","description":"计算西班牙 DNI、NIF 或 NIE 的校验字母并检查号码是否有效，采用西班牙内政部官方算法（除以 23 取余数）。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "DNI 字母怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "号码除以 23，在 TRWAGMYFPDXBNJZSQVHLCKE 中查余数（0 = T，1 = R……）。12345678 余 14 → Z。"}}, {"@type": "Question", "name": "NIE 字母怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把首字母换成数字（X = 0，Y = 1，Z = 2），对得到的 8 位数字做同样计算。"}}, {"@type": "Question", "name": "怎么检查 NIE 是否有效？", "acceptedAnswer": {"@type": "Answer", "text": "输入号码及末尾字母，计算器会显示是否匹配。"}}, {"@type": "Question", "name": "哪些字母不会出现？", "acceptedAnswer": {"@type": "Answer", "text": "表中没有 I、Ñ、O、U，以免混淆。"}}, {"@type": "Question", "name": "怎样一次校验多个 DNI 或 NIE 号码？", "acceptedAnswer": {"@type": "Answer", "text": "把号码用逗号或空格分隔粘贴到批量校验工具。输入 12345678Z、X1234567L、87654321A、00000001R 时，结果为 3 个有效、1 个字母错误：87654321A 应为 87654321X，因为 87654321 ÷ 23 余 10，对应字母 X。"}}]}</script>
 </body>
 </html>

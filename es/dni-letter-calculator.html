@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.2 1.7-2 3-2s2.4.8 3 2M14 10h4M14 13h3"/></svg></div>
   <h1>Calcular la letra del DNI y del NIE</h1>
   <p>Escribe el número de tu DNI (hasta 8 cifras) o tu NIE (X, Y o Z y 7 cifras) y obtén la letra de control. Si escribes también la letra, la calculadora comprueba si es correcta. El cálculo se hace en tu navegador: el número no se envía a ningún sitio.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Última actualización: 14 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="dni">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Según el Ministerio del Interior, se divide el número entre 23 y el resto (0–22) se sustituye por la letra de la tabla TRWAGMYFPDXBNJZSQVHLCKE. En el NIE, la letra inicial se sustituye por una cifra (X → 0, Y → 1, Z → 2) y se aplica el mismo algoritmo.</span></p>
 </div>
+
+<!--dnb-->
+<div class="calc" id="dnb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Comprobar una lista de DNI / NIE</h2></div>
+  <p class="desc">¿Revisas datos de empleados, clientes o inquilinos? Pega varios DNI o NIE separados por comas, espacios o saltos de línea y verás qué letras son incorrectas y cuál corresponde.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dnbL">Números de DNI / NIE</label><input id="dnbL" type="text" value="12345678Z, X1234567L, 87654321A, 00000001R" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Válidos</span><span class="big" id="dnbV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Letra incorrecta</span><b id="dnbI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Correcciones</span><b id="dnbFix" dir="ltr">—</b></div>
+    <div class="rrow"><span>Sin formato de DNI/NIE</span><b id="dnbX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dnbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada número se comprueba con la regla oficial explicada arriba: el número de 8 cifras (en el NIE, X = 0, Y = 1, Z = 2 delante de sus 7 cifras) se divide entre 23 y el resto elige la letra de TRWAGMYFPDXBNJZSQVHLCKE. Todo se hace en tu navegador; no se envía ni se guarda nada.</span></p>
+</div>
+<!--/dnb-->
 
 <article class="article"><div class="article-body">
   <h2>Ejemplo oficial</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula la letra del NIE?</div><div class="faq-a">Cambia la letra inicial por una cifra (X = 0, Y = 1, Z = 2) y aplica el mismo cálculo a las 8 cifras resultantes.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo sé si un DNI es correcto?</div><div class="faq-a">Escribe el número con su letra: la calculadora indica si la letra coincide con la que corresponde.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué letras no se usan?</div><div class="faq-a">La tabla no incluye I, Ñ, O ni U, para evitar confusiones.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo compruebo varios DNI o NIE a la vez?</div><div class="faq-a">Pégalos en el comprobador de listas separados por comas o espacios. Con 12345678Z, X1234567L, 87654321A y 00000001R indica 3 válidos y 1 con letra incorrecta: 87654321A debería ser 87654321X, porque 87654321 ÷ 23 da resto 10, que corresponde a la X.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calcular la letra del DNI y del NIE","item":"https://calcrely.com/es/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calcular la letra del DNI y del NIE","url":"https://calcrely.com/es/dni-letter-calculator.html","description":"Calcula la letra del DNI o NIE al instante y comprueba si un DNI es correcto, con el algoritmo oficial del Ministerio del Interior (resto de dividir entre 23).","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la letra del DNI?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el número entre 23 y busca el resto en la tabla TRWAGMYFPDXBNJZSQVHLCKE (resto 0 = T, 1 = R…). 12345678 tiene resto 14 → Z."}}, {"@type": "Question", "name": "¿Cómo se calcula la letra del NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Cambia la letra inicial por una cifra (X = 0, Y = 1, Z = 2) y aplica el mismo cálculo a las 8 cifras resultantes."}}, {"@type": "Question", "name": "¿Cómo sé si un DNI es correcto?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe el número con su letra: la calculadora indica si la letra coincide con la que corresponde."}}, {"@type": "Question", "name": "¿Qué letras no se usan?", "acceptedAnswer": {"@type": "Answer", "text": "La tabla no incluye I, Ñ, O ni U, para evitar confusiones."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calcular la letra del DNI y del NIE","item":"https://calcrely.com/es/dni-letter-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calcular la letra del DNI y del NIE","url":"https://calcrely.com/es/dni-letter-calculator.html","description":"Calcula la letra del DNI o NIE al instante y comprueba si un DNI es correcto, con el algoritmo oficial del Ministerio del Interior (resto de dividir entre 23).","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la letra del DNI?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el número entre 23 y busca el resto en la tabla TRWAGMYFPDXBNJZSQVHLCKE (resto 0 = T, 1 = R…). 12345678 tiene resto 14 → Z."}}, {"@type": "Question", "name": "¿Cómo se calcula la letra del NIE?", "acceptedAnswer": {"@type": "Answer", "text": "Cambia la letra inicial por una cifra (X = 0, Y = 1, Z = 2) y aplica el mismo cálculo a las 8 cifras resultantes."}}, {"@type": "Question", "name": "¿Cómo sé si un DNI es correcto?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe el número con su letra: la calculadora indica si la letra coincide con la que corresponde."}}, {"@type": "Question", "name": "¿Qué letras no se usan?", "acceptedAnswer": {"@type": "Answer", "text": "La tabla no incluye I, Ñ, O ni U, para evitar confusiones."}}, {"@type": "Question", "name": "¿Cómo compruebo varios DNI o NIE a la vez?", "acceptedAnswer": {"@type": "Answer", "text": "Pégalos en el comprobador de listas separados por comas o espacios. Con 12345678Z, X1234567L, 87654321A y 00000001R indica 3 válidos y 1 con letra incorrecta: 87654321A debería ser 87654321X, porque 87654321 ÷ 23 da resto 10, que corresponde a la X."}}]}</script>
 </body>
 </html>

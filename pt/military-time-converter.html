@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
   <h1>Converter hora de 12 para 24 horas (e vice-versa)</h1>
   <p>Digite um horário em qualquer formato comum — 3:30 pm, 15:30, 15h30, 1530 ou 15.30 — e veja-o no formato de 24 horas, de 12 horas e militar, além dos minutos desde a meia-noite. Meia-noite, meio-dia e 24:00 são explicados sem ambiguidade.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="mtc">
@@ -118,6 +118,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>De 12 para 24 horas: 12 AM vira 00, de 1 a 11 AM nada muda, 12 PM continua 12 e de 1 a 11 PM somam-se 12. No sentido inverso: 00 vira 12 AM e de 13 a 23 subtraem-se 12 (PM). A hora militar escreve o horário de 24 horas com quatro dígitos sem dois-pontos (1530).</span></p>
 </div>
+
+<!--mtd-->
+<div class="calc" id="mtd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Duração do turno entre dois horários</h2></div>
+  <p class="desc">Seu turno passa da meia-noite? Informe a entrada e a saída no formato 24 horas, o intervalo não pago e, se quiser, o valor da hora.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mtdS">Entrada</label><input id="mtdS" type="time" step="60" value="22:00"></div>
+    <div class="field"><label for="mtdE">Saída</label><input id="mtdE" type="time" step="60" value="06:30"></div>
+    <div class="field"><label for="mtdB">Intervalo não pago (minutos)</label><input id="mtdB" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mtdR">Valor da hora (opcional)</label><input id="mtdR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tempo trabalhado (h:mm)</span><span class="big" id="mtdD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Em horas decimais</span><b id="mtdH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Em minutos</span><b id="mtdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pagamento do turno</span><b id="mtdP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mtdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Minutos trabalhados = saída − entrada, mais 24 horas se a saída for antes da entrada (turno após a meia-noite), menos o intervalo. Horas decimais = minutos ÷ 60, o formato da maioria das folhas de ponto: 8 h 30 min são 8,5 horas, não 8,30.</span></p>
+</div>
+<!--/mtd-->
 
 <article class="article"><div class="article-body">
   <h2>Tabela de conversão de 24 para 12 horas</h2>
@@ -141,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">12 AM é meia-noite ou meio-dia?</div><div class="faq-a">12 AM costuma ser meia-noite (00:00) e 12 PM meio-dia (12:00), mas ambos são ambíguos; 00:00 e 12:00 são claros.</div></div>
   <div class="faq-item"><div class="faq-q">O que significa 24:00?</div><div class="faq-a">O fim do dia: 24:00 de segunda-feira é o mesmo instante que 00:00 de terça.</div></div>
   <div class="faq-item"><div class="faq-q">Como escrevo 19h em inglês?</div><div class="faq-a">7:00 PM — subtraia 12 das horas acima de 12.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular as horas de um turno da noite?</div><div class="faq-a">Se a saída for antes da entrada, some 24 horas. Das 22:00 às 06:30 são 8 h 30 min; tirando 30 minutos de intervalo ficam 8:00, ou 8,00 horas decimais. A 20 por hora, o turno paga 160.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -182,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Converter hora de 12 para 24 horas (e vice-versa)","item":"https://calcrely.com/pt/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Converter hora de 12 para 24 horas (e vice-versa)","url":"https://calcrely.com/pt/military-time-converter.html","description":"Conversor grátis de hora no formato de 12 horas (AM/PM) para o formato de 24 horas e hora militar, e vice-versa, com minutos desde a meia-noite.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas são 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15h30. Para as horas PM de 1 a 11, some 12."}}, {"@type": "Question", "name": "12 AM é meia-noite ou meio-dia?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM costuma ser meia-noite (00:00) e 12 PM meio-dia (12:00), mas ambos são ambíguos; 00:00 e 12:00 são claros."}}, {"@type": "Question", "name": "O que significa 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "O fim do dia: 24:00 de segunda-feira é o mesmo instante que 00:00 de terça."}}, {"@type": "Question", "name": "Como escrevo 19h em inglês?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM — subtraia 12 das horas acima de 12."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Converter hora de 12 para 24 horas (e vice-versa)","item":"https://calcrely.com/pt/military-time-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Converter hora de 12 para 24 horas (e vice-versa)","url":"https://calcrely.com/pt/military-time-converter.html","description":"Conversor grátis de hora no formato de 12 horas (AM/PM) para o formato de 24 horas e hora militar, e vice-versa, com minutos desde a meia-noite.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que horas são 3:30 PM?", "acceptedAnswer": {"@type": "Answer", "text": "15h30. Para as horas PM de 1 a 11, some 12."}}, {"@type": "Question", "name": "12 AM é meia-noite ou meio-dia?", "acceptedAnswer": {"@type": "Answer", "text": "12 AM costuma ser meia-noite (00:00) e 12 PM meio-dia (12:00), mas ambos são ambíguos; 00:00 e 12:00 são claros."}}, {"@type": "Question", "name": "O que significa 24:00?", "acceptedAnswer": {"@type": "Answer", "text": "O fim do dia: 24:00 de segunda-feira é o mesmo instante que 00:00 de terça."}}, {"@type": "Question", "name": "Como escrevo 19h em inglês?", "acceptedAnswer": {"@type": "Answer", "text": "7:00 PM — subtraia 12 das horas acima de 12."}}, {"@type": "Question", "name": "Como calcular as horas de um turno da noite?", "acceptedAnswer": {"@type": "Answer", "text": "Se a saída for antes da entrada, some 24 horas. Das 22:00 às 06:30 são 8 h 30 min; tirando 30 minutos de intervalo ficam 8:00, ou 8,00 horas decimais. A 20 por hora, o turno paga 160."}}]}</script>
 </body>
 </html>

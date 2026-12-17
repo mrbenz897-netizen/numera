@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div>
   <h1>Calculadora de utilización de crédito</h1>
   <p>La utilización de crédito es la parte de tu crédito rotativo disponible que estás usando. Introduce el saldo y el límite de cada tarjeta para ver tu porcentaje total, la tarjeta más usada y cuánto pagar para quedar bajo tu objetivo.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -129,6 +129,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Utilización total = saldos ÷ límites × 100. Por tarjeta = saldo ÷ límite × 100. Disponible = límites − saldos. Pago al objetivo = saldos − límites × objetivo %.</span></p>
 </div>
 
+<!--crp-->
+<div class="calc" id="crp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plan de pago para llegar a una utilización objetivo</h2></div>
+  <p class="desc">¿Cuándo bajará tu utilización de crédito a tu objetivo? Introduce el saldo, el límite, el objetivo, el pago mensual y la TAE. Supone que no haces compras nuevas.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="crpB">Saldo actual</label><input id="crpB" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="crpL">Límite de crédito</label><input id="crpL" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="crpT">Utilización objetivo (%)</label><input id="crpT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="crpP">Pago mensual</label><input id="crpP" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="crpA">Interés anual (%)</label><input id="crpA" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Meses hasta el objetivo</span><span class="big" id="crpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Utilización actual</span><b id="crpU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Saldo a reducir</span><b id="crpN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intereses pagados mientras tanto</span><b id="crpI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="crpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada mes se suman intereses de saldo × interés anual ÷ 12 y se resta tu pago, hasta que el saldo queda en objetivo × límite o menos. Si el pago no supera los intereses del primer mes, nunca se llega. El emisor suele reportar el saldo del extracto, así que pagar antes de la fecha de corte muestra la bajada antes.</span></p>
+</div>
+<!--/crp-->
+
 <article class="article"><div class="article-body">
   <h2>Qué mide la utilización de crédito</h2>
   <p>La CFPB de EE. UU. la describe como la parte del crédito disponible que usas: saldos totales entre límites totales. En el ejemplo, saldos de 1.200 + 800 + 0 con límites de 5.000 + 3.000 + 2.000 dan 2.000 ÷ 10.000 = 20,0 %. La tarjeta 2 es la más usada, con 26,7 %.</p>
@@ -151,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué porcentaje es bueno?</div><div class="faq-a">Una pauta común es estar por debajo del 30 %; más bajo suele ser mejor.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cerrar una tarjeta sube la utilización?</div><div class="faq-a">Puede, porque su límite desaparece del total y los saldos siguen igual.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto pagar para llegar al 10 %?</div><div class="faq-a">Saldos menos el 10 % de los límites: 2.000 − 1.000 = 1.000 en el ejemplo.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto tardo en bajar mi utilización de crédito al 10 %?</div><div class="faq-a">Se calcula mes a mes. Un saldo de 3.000 con un límite de 10.000 es un 30 %; llegar al 10 % es bajar de 1.000. Pagando 300 al mes al 24 % anual, se tarda 8 meses y unos 340 de intereses.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -192,7 +216,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de utilización de crédito","item":"https://calcrely.com/es/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de utilización de crédito","url":"https://calcrely.com/es/credit-utilization-calculator.html","description":"Calculadora de utilización de crédito gratis: introduce saldos y límites de hasta 4 tarjetas para ver la utilización total, la mayor por tarjeta.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la utilización de crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la suma de saldos entre la suma de límites y multiplica por 100. 2.000 sobre 10.000 es 20 %."}}, {"@type": "Question", "name": "¿Qué porcentaje es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Una pauta común es estar por debajo del 30 %; más bajo suele ser mejor."}}, {"@type": "Question", "name": "¿Cerrar una tarjeta sube la utilización?", "acceptedAnswer": {"@type": "Answer", "text": "Puede, porque su límite desaparece del total y los saldos siguen igual."}}, {"@type": "Question", "name": "¿Cuánto pagar para llegar al 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Saldos menos el 10 % de los límites: 2.000 − 1.000 = 1.000 en el ejemplo."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de utilización de crédito","item":"https://calcrely.com/es/credit-utilization-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de utilización de crédito","url":"https://calcrely.com/es/credit-utilization-calculator.html","description":"Calculadora de utilización de crédito gratis: introduce saldos y límites de hasta 4 tarjetas para ver la utilización total, la mayor por tarjeta.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la utilización de crédito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la suma de saldos entre la suma de límites y multiplica por 100. 2.000 sobre 10.000 es 20 %."}}, {"@type": "Question", "name": "¿Qué porcentaje es bueno?", "acceptedAnswer": {"@type": "Answer", "text": "Una pauta común es estar por debajo del 30 %; más bajo suele ser mejor."}}, {"@type": "Question", "name": "¿Cerrar una tarjeta sube la utilización?", "acceptedAnswer": {"@type": "Answer", "text": "Puede, porque su límite desaparece del total y los saldos siguen igual."}}, {"@type": "Question", "name": "¿Cuánto pagar para llegar al 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Saldos menos el 10 % de los límites: 2.000 − 1.000 = 1.000 en el ejemplo."}}, {"@type": "Question", "name": "¿Cuánto tardo en bajar mi utilización de crédito al 10 %?", "acceptedAnswer": {"@type": "Answer", "text": "Se calcula mes a mes. Un saldo de 3.000 con un límite de 10.000 es un 30 %; llegar al 10 % es bajar de 1.000. Pagando 300 al mes al 24 % anual, se tarda 8 meses y unos 340 de intereses."}}]}</script>
 </body>
 </html>

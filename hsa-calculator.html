@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/><path d="M12 10v5"/><path d="M9.5 12.5h5"/></svg></div>
   <h1>HSA Contribution Calculator</h1>
   <p>A health savings account lets people with a high-deductible health plan (HDHP) save pre-tax money for medical costs. This calculator applies the 2026 limits from IRS Revenue Procedure 2025-19 and the age-55 catch-up from IRS Publication 969.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -125,6 +125,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Limit = (4,400 self-only or 8,750 family + 1,000 if 55 or older) × eligible months ÷ 12. Room = limit − employer contributions. Tax saved ≈ room × your federal bracket. Payroll (FICA) savings and state taxes are not included.</span></p>
 </div>
 
+<!--hsg-->
+<div class="calc" id="hsg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HSA Growth and Tax Savings Over Time</h2></div>
+  <p class="desc">What could your HSA grow to if you invest it instead of spending it? Enter a yearly contribution within your limit, your combined income tax rate, an expected return and the years.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hsgC">Contribution per year</label><input id="hsgC" type="number" step="any" min="0" value="4000" inputmode="decimal"></div>
+    <div class="field"><label for="hsgT">Your combined income tax rate (%)</label><input id="hsgT" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hsgR">Expected yearly return (%)</label><input id="hsgR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hsgY">Years</label><input id="hsgY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Balance at the end</span><span class="big" id="hsgB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Income tax saved per year</span><b id="hsgS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Income tax saved in total</span><b id="hsgTot" dir="ltr">—</b></div>
+    <div class="rrow"><span>Investment growth</span><b id="hsgG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hsgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Balance = contribution × ((1 + r)^years − 1) ÷ r, with each year’s contribution added at the year end and growth compounding yearly. Tax saved = contribution × your rate; use the federal plus state rate that applies to you. The return is your own assumption, not a forecast, and investments can lose value.</span></p>
+</div>
+<!--/hsg-->
+
 <article class="article"><div class="article-body">
   <h2>2026 HSA limits</h2>
   <p>Revenue Procedure 2025-19 sets the 2026 limits at 4,400 for self-only and 8,750 for family HDHP coverage. To qualify, the plan’s deductible must be at least 1,700 (self-only) or 3,400 (family), with out-of-pocket costs capped at 8,500 or 17,000. Publication 969 adds 1,000 if you are 55 or older at year-end.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Coverage</th><th>2026 limit</th><th>With age-55 catch-up</th></tr></thead><tbody><tr><td>Self-only</td><td dir="ltr">4,400</td><td dir="ltr">5,400</td></tr><tr><td>Family</td><td dir="ltr">8,750</td><td dir="ltr">9,750</td></tr></tbody></table></div>
@@ -147,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">What is the HSA catch-up contribution?</div><div class="faq-a">If you are 55 or older at the end of the year, you can add 1,000 (IRS Publication 969).</div></div>
   <div class="faq-item"><div class="faq-q">Do employer contributions count toward the limit?</div><div class="faq-a">Yes. Employer and employee contributions share one annual limit.</div></div>
   <div class="faq-item"><div class="faq-q">Can I contribute after enrolling in Medicare?</div><div class="faq-a">No. From the first month of Medicare enrollment, your limit is zero.</div></div>
+  <div class="faq-item"><div class="faq-q">How much can an HSA grow if I invest it?</div><div class="faq-a">Putting in 4,000 a year for 20 years at a 5% return gives about 132,264, of which 80,000 is your money and about 52,264 is growth. At a 30% combined tax rate, each year’s contribution also saves 1,200 in income tax, or 24,000 over the 20 years.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -188,7 +211,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HSA Contribution Calculator","item":"https://calcrely.com/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HSA Contribution Calculator","url":"https://calcrely.com/hsa-calculator.html","description":"Free HSA calculator for 2026: see your health savings account limit (4,400 self-only, 8,750 family, +1,000 at 55+).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the HSA limit for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4,400 for self-only and 8,750 for family HDHP coverage (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "What is the HSA catch-up contribution?", "acceptedAnswer": {"@type": "Answer", "text": "If you are 55 or older at the end of the year, you can add 1,000 (IRS Publication 969)."}}, {"@type": "Question", "name": "Do employer contributions count toward the limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Employer and employee contributions share one annual limit."}}, {"@type": "Question", "name": "Can I contribute after enrolling in Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "No. From the first month of Medicare enrollment, your limit is zero."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HSA Contribution Calculator","item":"https://calcrely.com/hsa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HSA Contribution Calculator","url":"https://calcrely.com/hsa-calculator.html","description":"Free HSA calculator for 2026: see your health savings account limit (4,400 self-only, 8,750 family, +1,000 at 55+).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the HSA limit for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "4,400 for self-only and 8,750 for family HDHP coverage (IRS Rev. Proc. 2025-19)."}}, {"@type": "Question", "name": "What is the HSA catch-up contribution?", "acceptedAnswer": {"@type": "Answer", "text": "If you are 55 or older at the end of the year, you can add 1,000 (IRS Publication 969)."}}, {"@type": "Question", "name": "Do employer contributions count toward the limit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Employer and employee contributions share one annual limit."}}, {"@type": "Question", "name": "Can I contribute after enrolling in Medicare?", "acceptedAnswer": {"@type": "Answer", "text": "No. From the first month of Medicare enrollment, your limit is zero."}}, {"@type": "Question", "name": "How much can an HSA grow if I invest it?", "acceptedAnswer": {"@type": "Answer", "text": "Putting in 4,000 a year for 20 years at a 5% return gives about 132,264, of which 80,000 is your money and about 52,264 is growth. At a 30% combined tax rate, each year’s contribution also saves 1,200 in income tax, or 24,000 over the 20 years."}}]}</script>
 </body>
 </html>
