@@ -784,6 +784,9 @@ V += [
  ('fraction-calculator.html', {'frcA': '3/4', 'frcOp': 'add', 'frcB': '1 1/2'}, {'frcRes': T('9/4'), 'frcMix': T('2 1/4'), 'frcDec': A(2.25, 1e-6)}),
  ('fraction-calculator.html', {'frcA': '5/8', 'frcOp': 'div', 'frcB': '1/4'}, {'frcRes': T('5/2'), 'frcMix': T('2 1/2')}),
  ('fraction-calculator.html', {'frcA': '1/2', 'frcOp': 'sub', 'frcB': '3/4'}, {'frcRes': T('−1/4'), 'frcDec': A(-0.25, 1e-6)}),
+ # fraction upgrade (17 Dec): 0.1(6) = (16 - 1)/90 = 1/6; 62.5% = 625/1000 = 5/8
+ ('fraction-calculator.html', {'frxIn': '0.1(6)'}, {'frxFrac': T('1/6')}),
+ ('fraction-calculator.html', {'frxIn': '62.5%'}, {'frxFrac': T('5/8')}),
 ]
 
 

@@ -6981,6 +6981,49 @@ function frcCalc(){
   if(R[0] !== n || R[1] !== q) step += ' = ' + b21S(R);
   setT('frcRes', b21S(R)); setT('frcMix', b21Mix(R)); setT('frcDec', fnM(R[0] / R[1], 6)); setT('frcStep', step);
 }
+/* Fraction upgrade (17 Dec 2026): decimal / fraction / mixed / percent converter, repeating decimals 0.(3) = 1/3. */
+function frxParse(s){
+  s = String(s || '').trim().replace(/[\u2212\u2013]/g, '-').replace(/\s+/g, ' ').replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660)).replace(/\u066b/g, '.');
+  let pct = false; if(/%$/.test(s)){ pct = true; s = s.replace(/\s*%$/, ''); }
+  let n, d, m;
+  if((m = s.match(/^(-?)(\d+) (\d+)\/(\d+)$/))){ d = +m[4]; n = (m[1] ? -1 : 1) * (+m[2] * d + +m[3]); }
+  else if((m = s.match(/^(-?\d+)\/(-?\d+)$/))){ n = +m[1]; d = +m[2]; if(d < 0){ n = -n; d = -d; } }
+  else if((m = s.match(/^-?\d+$/))){ n = +s; d = 1; }
+  else if((m = s.replace(',', '.').match(/^(-?)(\d*)\.(\d*)(?:\((\d+)\))?$/)) && (m[2] || m[3] || m[4])){
+    const I = m[2] || '0', A = m[3] || '', B = m[4] || '';
+    if((I + A + B).length > 15) return null;
+    if(B){ n = Number(I + A + B) - Number(I + A); d = Math.pow(10, A.length) * (Math.pow(10, B.length) - 1); }
+    else { n = Number(I + A); d = Math.pow(10, A.length); }
+    if(m[1]) n = -n;
+  } else return null;
+  if(d === 0) return 'z';
+  if(pct) d *= 100;
+  if(!(Math.abs(n) < 1e15 && d < 1e15)) return null;
+  return {n: n, d: d, src: s + (pct ? '%' : '')};
+}
+function frxRep(n, d, sep){   /* exact decimal of n/d with the repeating block in brackets (up to 60 digits) */
+  const neg = n < 0; n = Math.abs(n);
+  let ip = Math.floor(n / d), r = n % d, out = '', seen = new Map();
+  while(r && !seen.has(r) && out.length < 60){ seen.set(r, out.length); r *= 10; out += Math.floor(r / d); r %= d; }
+  let frac = out;
+  if(r && seen.has(r)){ const k = seen.get(r); frac = out.slice(0, k) + '(' + out.slice(k) + ')'; }
+  else if(r) frac = out + '…';
+  return (neg && (ip || frac.replace(/[^1-9]/g, '')) ? '−' : '') + ip + (frac ? sep + frac : '');
+}
+function frxCalc(){
+  if(!$('frx')) return;
+  const ids = ['frxFrac', 'frxMix', 'frxDec', 'frxPct', 'frxStep'], msg = $('frxMsg');
+  const P = frxParse($('frxIn').value);
+  if(!P || P === 'z') return b4Fail(ids, msg, 'v');
+  b4Ok(msg);
+  const g = b21Gcd(P.n, P.d), R = [P.n / g, P.d / g], sep = fnM(1.5, 1).replace(/[0-9\s]/g, '') || '.';
+  const raw = (P.n + '/' + P.d).replace(/^-/, '−'), src = P.src.replace(/^-/, '−');
+  let step = src === raw ? raw : src + ' = ' + raw;
+  if(g > 1) step += ' = ' + b21S(R) + ' (÷' + g + ')';
+  setT('frxFrac', b21S(R)); setT('frxMix', b21Mix(R)); setT('frxDec', frxRep(R[0], R[1], sep)); setT('frxPct', frxRep(R[0] * 100, R[1], sep) + ' %'); setT('frxStep', step);
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && e.target.id === 'frxIn') frxCalc(); }));
+document.addEventListener('numera:languagechange', frxCalc); document.addEventListener('DOMContentLoaded', frxCalc);
 [['enc', encCalc], ['fec', fecCalc], ['wch', wchCalc], ['lse', lseCalc], ['rna', rnaCalc], ['frc', frcCalc]].forEach(([p, fn]) => {
   const re = new RegExp('^' + p + '[A-Z]');
   document.addEventListener('input', e => { if(e.target && re.test(e.target.id || '')) fn(); });

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M10 3h3v6"/><path d="M9 15h4l-4 6h4"/></svg></div>
   <h1>Calculateur de fractions</h1>
   <p>Additionnez, soustrayez, multipliez ou divisez deux fractions ou nombres fractionnaires. Le résultat est simplifié automatiquement et affiché en fraction, en nombre fractionnaire et en décimal, avec les étapes pour vérifier devoirs ou recettes.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="frc">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les nombres fractionnaires deviennent des fractions impropres. Addition/soustraction : réduire au plus petit dénominateur commun, puis additionner ou soustraire les numérateurs. Multiplication : numérateur × numérateur sur dénominateur × dénominateur. Division : multiplier par l’inverse de la deuxième fraction. Enfin, diviser par le plus grand commun diviseur.</span></p>
 </div>
+
+<!--frx-->
+<div class="calc" id="frx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></div>
+  <h2>Décimal en fraction, simplifier et pourcentage</h2></div>
+  <p class="desc">Saisissez un nombre décimal (0,375), une fraction (18/24), un nombre mixte (1 1/2) ou un pourcentage (62,5 %). Pour un décimal périodique, mettez la période entre parenthèses : 0,(3) ou 0,1(6).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="frxIn">Nombre à convertir</label><input id="frxIn" type="text" value="0,375" placeholder="ex. 0,375, 18/24, 0,(3) ou 62,5%" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Fraction irréductible</span><span class="big" id="frxFrac" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nombre mixte</span><b id="frxMix" dir="ltr">—</b></div>
+    <div class="rrow"><span>Décimal</span><b id="frxDec" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pourcentage</span><b id="frxPct" dir="ltr">—</b></div>
+    <div class="rrow rrow-stack"><span>Étapes</span><b id="frxStep" dir="ltr">—</b></div>
+    <p class="b3-msg" id="frxMsg" aria-live="polite" data-v="Saisissez un décimal, une fraction, un nombre mixte ou un pourcentage."></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Décimal → fraction : écrire les chiffres sur 10, 100, 1000…, puis diviser numérateur et dénominateur par leur PGCD. Période de b chiffres : valeur = (tous les chiffres − chiffres avant la période) ÷ (10^a × (10^b − 1)).</span></p>
+</div>
+<!--/frx-->
 
 <article class="article"><div class="article-body">
   <h2>Additionner des fractions de dénominateurs différents</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Comment diviser des fractions ?</div><div class="faq-a">Multiplier par l’inverse : 5/8 ÷ 1/4 = 5/8 × 4 = 5/2.</div></div>
   <div class="faq-item"><div class="faq-q">Comment saisir un nombre fractionnaire ?</div><div class="faq-a">Avec une espace entre l’entier et la fraction, par ex. 2 3/4.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi le résultat est-il simplifié ?</div><div class="faq-a">Le calculateur divise numérateur et dénominateur par leur PGCD.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment convertir un nombre décimal en fraction ?</div><div class="faq-a">Écrivez le décimal sur une puissance de dix puis simplifiez : 0,375 = 375/1000 ; le PGCD vaut 125, donc 0,375 = 3/8, soit 37,5 %. Pour un décimal périodique, mettez la période entre parenthèses dans l’outil « Décimal en fraction, simplifier et pourcentage » : 0,(3) = 1/3 et 0,1(6) = 1/6.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de fractions","item":"https://calcrely.com/fr/fraction-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de fractions","url":"https://calcrely.com/fr/fraction-calculator.html","description":"Calculateur de fractions gratuit : additionnez, soustrayez, multipliez et divisez des fractions et des nombres fractionnaires, avec résultat simplifié.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment additionner des fractions ?", "acceptedAnswer": {"@type": "Answer", "text": "Les mettre au même dénominateur, additionner les numérateurs et simplifier : 1/2 + 1/3 = 3/6 + 2/6 = 5/6."}}, {"@type": "Question", "name": "Comment diviser des fractions ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplier par l’inverse : 5/8 ÷ 1/4 = 5/8 × 4 = 5/2."}}, {"@type": "Question", "name": "Comment saisir un nombre fractionnaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec une espace entre l’entier et la fraction, par ex. 2 3/4."}}, {"@type": "Question", "name": "Pourquoi le résultat est-il simplifié ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calculateur divise numérateur et dénominateur par leur PGCD."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de fractions","item":"https://calcrely.com/fr/fraction-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de fractions","url":"https://calcrely.com/fr/fraction-calculator.html","description":"Calculateur de fractions gratuit : additionnez, soustrayez, multipliez et divisez des fractions et des nombres fractionnaires, avec résultat simplifié.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment additionner des fractions ?", "acceptedAnswer": {"@type": "Answer", "text": "Les mettre au même dénominateur, additionner les numérateurs et simplifier : 1/2 + 1/3 = 3/6 + 2/6 = 5/6."}}, {"@type": "Question", "name": "Comment diviser des fractions ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplier par l’inverse : 5/8 ÷ 1/4 = 5/8 × 4 = 5/2."}}, {"@type": "Question", "name": "Comment saisir un nombre fractionnaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec une espace entre l’entier et la fraction, par ex. 2 3/4."}}, {"@type": "Question", "name": "Pourquoi le résultat est-il simplifié ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calculateur divise numérateur et dénominateur par leur PGCD."}}, {"@type": "Question", "name": "Comment convertir un nombre décimal en fraction ?", "acceptedAnswer": {"@type": "Answer", "text": "Écrivez le décimal sur une puissance de dix puis simplifiez : 0,375 = 375/1000 ; le PGCD vaut 125, donc 0,375 = 3/8, soit 37,5 %. Pour un décimal périodique, mettez la période entre parenthèses dans l’outil « Décimal en fraction, simplifier et pourcentage » : 0,(3) = 1/3 et 0,1(6) = 1/6."}}]}</script>
 </body>
 </html>
