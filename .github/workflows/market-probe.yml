@@ -1,0 +1,43 @@
+# حارس الكلمات: يجمع كلام البحث من جوجل لكل حاسبة في كل دولة (دولة دولة، بالراحة)، ويكمل من مكان ما وقف.
+# Never fails, never alerts the owner; data lives on the orphan branch `market-state`, read by qa/market/pull.sh.
+name: Market keyword probe
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: calcrely-market-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Load state
+        run: |
+          mkdir -p /tmp/ms
+          if git fetch -q origin market-state 2>/dev/null; then git archive FETCH_HEAD | tar -x -C /tmp/ms || true; fi
+          ls /tmp/ms | head
+      - name: Probe
+        continue-on-error: true
+        timeout-minutes: 300
+        env:
+          MARKET_DIR: /tmp/ms
+          TMAX: '17000'
+          DELAY: '1.3'
+        run: python3 .github/market/probe_gh.py || true
+      - name: Save state
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd /tmp/ms && [ -n "$(ls -A)" ] || exit 0
+          rm -rf .git && git init -q && git checkout -q -b market-state
+          git add -A && git -c user.name="Calcrely" -c user.email="calcrely@local" commit -qm "market probe $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" market-state || true
