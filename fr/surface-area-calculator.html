@@ -121,6 +121,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Aire totale = aire latérale + base(s). Cube : 6a² ; pavé : 2(lw + lh + wh) ; cylindre : 2πr(r + h) ; cône : πr(r + s) avec la génératrice s = √(r² + h²) ; sphère : 4πr² ; demi-boule pleine : 3πr² ; pyramide carrée : a² + 2a·√(h² + a²/4). Pour la sphère, l’aire latérale est l’aire totale et il n’y a pas de base.</span></p>
 </div>
 
+<!--sax-->
+<div class="calc" id="sax">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Agrandir un solide : aire et volume</h2></div>
+  <p class="desc">Agrandissez ou réduisez une forme du même facteur dans toutes les directions. Saisissez son aire, son volume (par exemple issus du calculateur ci-dessus) et le facteur d’échelle.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="saxA">Aire totale (unité² quelconque)</label><input id="saxA" type="number" step="any" min="0" value="94" inputmode="decimal"></div>
+    <div class="field"><label for="saxV">Volume (même unité³)</label><input id="saxV" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="saxK">Facteur d’échelle (2 = deux fois plus long, 0,5 = moitié)</label><input id="saxK" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Nouvelle aire</span><span class="big" id="saxA2" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nouveau volume</span><b id="saxV2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rapport aire/volume avant</span><b id="saxR1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rapport aire/volume après</span><b id="saxR2" dir="ltr">—</b></div>
+    <p class="b3-msg" id="saxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Quand toutes les longueurs sont multipliées par k, les aires sont multipliées par k² et les volumes par k³, quelle que soit la forme. Le rapport aire/volume est donc divisé par k : les gros objets ont moins de surface pour leur volume, d’où la meilleure conservation de la chaleur chez les grands animaux et la fonte plus rapide de la glace pilée.</span></p>
+</div>
+<!--/sax-->
+
 <article class="article"><div class="article-body">
   <h2>Les formules d’aire</h2>
   <p>L’aire d’un solide est la somme des aires de toutes les faces ou surfaces courbes qui l’enveloppent — la quantité de peinture, d’emballage ou de tôle nécessaire pour le couvrir. Pour les solides à faces planes, on additionne les faces ; pour les solides courbes, on déroule la surface : la face latérale d’un cylindre devient un rectangle de largeur 2πr et de hauteur h, celle d’un cône un secteur circulaire de rayon égal à la génératrice. Les formules utilisées :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Solide</th><th>Aire totale (unités²)</th><th>Volume (unités³)</th></tr></thead><tbody><tr><td>Cube</td><td dir="ltr">6a²</td><td dir="ltr">a³</td></tr><tr><td>Pavé droit</td><td dir="ltr">2(lw + lh + wh)</td><td dir="ltr">lwh</td></tr><tr><td>Cylindre</td><td dir="ltr">2πr(r + h)</td><td dir="ltr">πr²h</td></tr><tr><td>Cône</td><td dir="ltr">πr(r + s), s = √(r² + h²)</td><td dir="ltr">πr²h / 3</td></tr><tr><td>Sphère</td><td dir="ltr">4πr²</td><td dir="ltr">4πr³ / 3</td></tr><tr><td>Demi-boule (pleine, avec base plane)</td><td dir="ltr">3πr²</td><td dir="ltr">2πr³ / 3</td></tr><tr><td>Pyramide à base carrée</td><td dir="ltr">a² + 2a·√(h² + a²/4)</td><td dir="ltr">a²h / 3</td></tr></tbody></table></div>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Comment calculer l’aire d’un cône ?</div><div class="faq-a">A = πr(r + s), où s = √(r² + h²) est la génératrice. Sans la base, l’aire latérale vaut πrs.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle est l’aire d’une sphère ?</div><div class="faq-a">A = 4πr², exactement quatre fois l’aire d’un disque de même rayon.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence entre aire et volume ?</div><div class="faq-a">L’aire mesure l’enveloppe extérieure (unités carrées) ; le volume mesure l’espace intérieur (unités cubes).</div></div>
+  <div class="faq-item"><div class="faq-q">Si on double les dimensions d’une boîte, que deviennent son aire et son volume ?</div><div class="faq-a">Une boîte de 3 × 4 × 5 a une aire de 94 unités carrées et un volume de 60 unités cubes. En doublant chaque arête, on obtient 376 (4 fois) et 480 (8 fois). Le rapport aire/volume passe de 1,5667 à 0,7833.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -185,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de surface des solides","item":"https://calcrely.com/fr/surface-area-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de surface des solides","url":"https://calcrely.com/fr/surface-area-calculator.html","description":"Calculateur gratuit de surface pour cube, pavé droit, cylindre, cône, sphère, demi-sphère et pyramide à base carrée : aire totale, aire latérale.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est l’aire d’un cylindre ?", "acceptedAnswer": {"@type": "Answer", "text": "A = 2πr(r + h) : deux disques de πr² plus une face latérale de 2πrh. Pour r = 3 et h = 5, on obtient 48π ≈ 150,80 unités carrées."}}, {"@type": "Question", "name": "Comment calculer l’aire d’un cône ?", "acceptedAnswer": {"@type": "Answer", "text": "A = πr(r + s), où s = √(r² + h²) est la génératrice. Sans la base, l’aire latérale vaut πrs."}}, {"@type": "Question", "name": "Quelle est l’aire d’une sphère ?", "acceptedAnswer": {"@type": "Answer", "text": "A = 4πr², exactement quatre fois l’aire d’un disque de même rayon."}}, {"@type": "Question", "name": "Quelle différence entre aire et volume ?", "acceptedAnswer": {"@type": "Answer", "text": "L’aire mesure l’enveloppe extérieure (unités carrées) ; le volume mesure l’espace intérieur (unités cubes)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est l’aire d’un cylindre ?", "acceptedAnswer": {"@type": "Answer", "text": "A = 2πr(r + h) : deux disques de πr² plus une face latérale de 2πrh. Pour r = 3 et h = 5, on obtient 48π ≈ 150,80 unités carrées."}}, {"@type": "Question", "name": "Comment calculer l’aire d’un cône ?", "acceptedAnswer": {"@type": "Answer", "text": "A = πr(r + s), où s = √(r² + h²) est la génératrice. Sans la base, l’aire latérale vaut πrs."}}, {"@type": "Question", "name": "Quelle est l’aire d’une sphère ?", "acceptedAnswer": {"@type": "Answer", "text": "A = 4πr², exactement quatre fois l’aire d’un disque de même rayon."}}, {"@type": "Question", "name": "Quelle différence entre aire et volume ?", "acceptedAnswer": {"@type": "Answer", "text": "L’aire mesure l’enveloppe extérieure (unités carrées) ; le volume mesure l’espace intérieur (unités cubes)."}}, {"@type": "Question", "name": "Si on double les dimensions d’une boîte, que deviennent son aire et son volume ?", "acceptedAnswer": {"@type": "Answer", "text": "Une boîte de 3 × 4 × 5 a une aire de 94 unités carrées et un volume de 60 unités cubes. En doublant chaque arête, on obtient 376 (4 fois) et 480 (8 fois). Le rapport aire/volume passe de 1,5667 à 0,7833."}}]}</script>
 </body>
 </html>

@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Cada dia da data inicial à final (final opcional) é verificado: excluem-se os dias do fim de semana escolhido e depois os feriados informados que caem em dia útil; o restante são dias úteis. “Somar dias úteis” começa no dia seguinte à data inicial e conta apenas dias úteis.</span></p>
 </div>
 
+<!--bdx-->
+<div class="calc" id="bdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dias úteis em um mês</h2></div>
+  <p class="desc">Escolha qualquer dia do mês e o seu fim de semana para ver quantos dias e horas úteis o mês tem, antes dos feriados.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bdxM">Qualquer data do mês</label><input id="bdxM" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="bdxWe">Fim de semana</label><select id="bdxWe"><option value="satsun" selected>Sábado + domingo</option><option value="frisat">Sexta + sábado</option><option value="fri">Só sexta-feira</option><option value="sun">Só domingo</option></select></div>
+    <div class="field"><label for="bdxHd">Horas de trabalho por dia</label><input id="bdxHd" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Dias do mês</span><b id="bdxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dias de fim de semana</span><b id="bdxE" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dias úteis (antes dos feriados)</span><span class="big" id="bdxW" dir="ltr">—</span></div>
+    <div class="rrow"><span>Horas de trabalho</span><b id="bdxH" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>São contados todos os dias do mês escolhido, menos os de fim de semana. Os feriados variam por país, estado e cidade: subtraia os que caem em dia útil ou use a calculadora acima com uma lista de feriados. Horas = dias úteis × horas por dia.</span></p>
+</div>
+<!--/bdx-->
+
 <article class="article"><div class="article-body">
   <h2>Como contar dias úteis</h2>
   <p>De segunda, 14 de dezembro de 2026, a quinta, 31 de dezembro de 2026, são 18 dias corridos. Com fim de semana sábado–domingo, 4 são de fim de semana e restam 14 dias úteis; se 25 de dezembro for feriado, restam 13. A tabela mostra os dias úteis de cada mês de 2027 antes dos feriados.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Mês</th><th>Sábado + domingo</th><th>Sexta + sábado</th><th>Só sexta-feira</th></tr></thead><tbody><tr><td>2027-01</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-02</td><td dir="ltr">20</td><td dir="ltr">20</td><td dir="ltr">24</td></tr><tr><td>2027-03</td><td dir="ltr">23</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-04</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">25</td></tr><tr><td>2027-05</td><td dir="ltr">21</td><td dir="ltr">22</td><td dir="ltr">27</td></tr><tr><td>2027-06</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-07</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-08</td><td dir="ltr">22</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-09</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-10</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-11</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-12</td><td dir="ltr">23</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>Total 2027</td><td dir="ltr">261</td><td dir="ltr">260</td><td dir="ltr">312</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">A data inicial conta?</div><div class="faq-a">No período, sim. Ao somar dias, a contagem começa no próximo dia útil.</div></div>
   <div class="faq-item"><div class="faq-q">Sábado é dia útil?</div><div class="faq-a">Depende da regra aplicável; se for, escolha “só domingo”.</div></div>
   <div class="faq-item"><div class="faq-q">Feriado no fim de semana é descontado?</div><div class="faq-a">Não, não é descontado duas vezes.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos dias úteis tem janeiro de 2027?</div><div class="faq-a">Janeiro de 2027 tem 31 dias e começa numa sexta-feira. Com fim de semana sábado–domingo, tem 10 dias de fim de semana e 21 dias úteis (168 horas a 8 horas por dia), antes de feriados como 1º de janeiro.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -189,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de dias úteis","item":"https://calcrely.com/pt/business-days-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de dias úteis","url":"https://calcrely.com/pt/business-days-calculator.html","description":"Calculadora de dias úteis gratuita: conte os dias de trabalho entre duas datas, exclua fins de semana (sábado–domingo ou sexta–sábado) e feriados.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias úteis tem 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Com fim de semana sábado–domingo, 261 dias de semana antes dos feriados; com sexta–sábado, 260."}}, {"@type": "Question", "name": "A data inicial conta?", "acceptedAnswer": {"@type": "Answer", "text": "No período, sim. Ao somar dias, a contagem começa no próximo dia útil."}}, {"@type": "Question", "name": "Sábado é dia útil?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da regra aplicável; se for, escolha “só domingo”."}}, {"@type": "Question", "name": "Feriado no fim de semana é descontado?", "acceptedAnswer": {"@type": "Answer", "text": "Não, não é descontado duas vezes."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias úteis tem 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Com fim de semana sábado–domingo, 261 dias de semana antes dos feriados; com sexta–sábado, 260."}}, {"@type": "Question", "name": "A data inicial conta?", "acceptedAnswer": {"@type": "Answer", "text": "No período, sim. Ao somar dias, a contagem começa no próximo dia útil."}}, {"@type": "Question", "name": "Sábado é dia útil?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da regra aplicável; se for, escolha “só domingo”."}}, {"@type": "Question", "name": "Feriado no fim de semana é descontado?", "acceptedAnswer": {"@type": "Answer", "text": "Não, não é descontado duas vezes."}}, {"@type": "Question", "name": "Quantos dias úteis tem janeiro de 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Janeiro de 2027 tem 31 dias e começa numa sexta-feira. Com fim de semana sábado–domingo, tem 10 dias de fim de semana e 21 dias úteis (168 horas a 8 horas por dia), antes de feriados como 1º de janeiro."}}]}</script>
 </body>
 </html>

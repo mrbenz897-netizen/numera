@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Erro padrão SE = s ÷ √n. Margem de erro EBM = valor crítico × SE. Intervalo = x̄ − EBM a x̄ + EBM. O valor crítico deixa (1 − NC) ÷ 2 em cada cauda: z* = 1,645, 1,960 ou 2,576 para 90, 95 ou 99 %, ou t* da distribuição t com n − 1 graus de liberdade.</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tamanho da amostra para uma pesquisa</h2></div>
+  <p class="desc">Planeje uma pesquisa: escolha o nível de confiança e a margem de erro desejada e veja quantas respostas são necessárias. Informe o tamanho da população se ela for pequena.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">Nível de confiança</label><select id="cixC"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+    <div class="field"><label for="cixE">Margem de erro (± %)</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cixP">Proporção esperada (%), 50 se desconhecida</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="cixN">Tamanho da população (0 = muito grande)</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Respostas necessárias</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Necessárias para uma população muito grande</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Valor crítico z</span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>n₀ = z² × p × (1 − p) ÷ E², com a proporção esperada p e a margem E em decimais. Para uma população de N pessoas, n = n₀ ÷ (1 + (n₀ − 1) ÷ N). Os resultados são arredondados para cima. p = 50% dá a amostra maior e mais segura. Supõe-se uma amostra aleatória simples; não corrige o viés de quem escolhe responder.</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>Valores críticos a 95 %</h2>
   <p>Em amostras pequenas, t* é bem maior que z*, e o intervalo fica mais largo.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t* (95 %, gl = n − 1)</th><th>z* (95 %)</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2,7764</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2,2622</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2,0639</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2,0452</td><td dir="ltr">1,9600</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Quando usar t em vez de z?</div><div class="faq-a">Use t quando o desvio padrão populacional é desconhecido e estimado pelo desvio padrão amostral s — o caso comum. Use z só se σ for conhecido.</div></div>
   <div class="faq-item"><div class="faq-q">O que é a margem de erro?</div><div class="faq-a">Metade da largura do intervalo: valor crítico × erro padrão, também chamada limite de erro da média (EBM).</div></div>
   <div class="faq-item"><div class="faq-q">Como deixar o intervalo mais estreito?</div><div class="faq-a">Com uma amostra maior (a margem cai com √n) ou aceitando um nível de confiança menor.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantas pessoas preciso entrevistar para uma margem de erro de 5%?</div><div class="faq-a">Com 95% de confiança e a hipótese mais prudente p = 50%, são necessárias 385 respostas para uma população grande. Para uma população de apenas 1.000 pessoas, 278 respostas bastam.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de intervalo de confiança (média)","item":"https://calcrely.com/pt/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de intervalo de confiança (média)","url":"https://calcrely.com/pt/confidence-interval-calculator.html","description":"Calculadora grátis de intervalo de confiança para a média: informe a média, o desvio padrão e o tamanho da amostra e obtenha o intervalo, a margem de erro.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular um intervalo de confiança de 95 %?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule o erro padrão s ÷ √n, multiplique pelo valor crítico (1,96 para z, ou t* com n − 1 graus de liberdade) e some e subtraia o resultado da média da amostra."}}, {"@type": "Question", "name": "Quando usar t em vez de z?", "acceptedAnswer": {"@type": "Answer", "text": "Use t quando o desvio padrão populacional é desconhecido e estimado pelo desvio padrão amostral s — o caso comum. Use z só se σ for conhecido."}}, {"@type": "Question", "name": "O que é a margem de erro?", "acceptedAnswer": {"@type": "Answer", "text": "Metade da largura do intervalo: valor crítico × erro padrão, também chamada limite de erro da média (EBM)."}}, {"@type": "Question", "name": "Como deixar o intervalo mais estreito?", "acceptedAnswer": {"@type": "Answer", "text": "Com uma amostra maior (a margem cai com √n) ou aceitando um nível de confiança menor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular um intervalo de confiança de 95 %?", "acceptedAnswer": {"@type": "Answer", "text": "Calcule o erro padrão s ÷ √n, multiplique pelo valor crítico (1,96 para z, ou t* com n − 1 graus de liberdade) e some e subtraia o resultado da média da amostra."}}, {"@type": "Question", "name": "Quando usar t em vez de z?", "acceptedAnswer": {"@type": "Answer", "text": "Use t quando o desvio padrão populacional é desconhecido e estimado pelo desvio padrão amostral s — o caso comum. Use z só se σ for conhecido."}}, {"@type": "Question", "name": "O que é a margem de erro?", "acceptedAnswer": {"@type": "Answer", "text": "Metade da largura do intervalo: valor crítico × erro padrão, também chamada limite de erro da média (EBM)."}}, {"@type": "Question", "name": "Como deixar o intervalo mais estreito?", "acceptedAnswer": {"@type": "Answer", "text": "Com uma amostra maior (a margem cai com √n) ou aceitando um nível de confiança menor."}}, {"@type": "Question", "name": "Quantas pessoas preciso entrevistar para uma margem de erro de 5%?", "acceptedAnswer": {"@type": "Answer", "text": "Com 95% de confiança e a hipótese mais prudente p = 50%, são necessárias 385 respostas para uma população grande. Para uma população de apenas 1.000 pessoas, 278 respostas bastam."}}]}</script>
 </body>
 </html>

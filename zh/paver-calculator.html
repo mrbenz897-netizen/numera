@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>面积 = 长 × 宽。单砖面积 = 砖长 × 砖宽（cm² ÷ 10,000 = m²；in² ÷ 144 = ft²）。砖数 = 面积 ÷ 单砖面积；购买数 = 加上损耗后向上取整。碎石 = 面积 × 厚度；砂 = 面积 × 厚度（ft³ ÷ 27 = yd³）。未扣除砖缝，因此数量略有富余。</span></p>
 </div>
 
+<!--pvx-->
+<div class="calc" id="pvx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>露台的镶边砖与路缘</h2></div>
+  <p class="desc">沿边缘铺一圈砖可框住露台并固定内部铺装。输入露台和砖块尺寸，即可得到路缘长度、镶边砖数量以及内部铺装面积。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pvxU">单位</label><select id="pvxU"><option value="m" selected>公制（m、cm）</option><option value="ft">英制（ft、in）</option></select></div>
+    <div class="field"><label for="pvxL">露台长度（m 或 ft）</label><input id="pvxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="pvxW">露台宽度（m 或 ft）</label><input id="pvxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="pvxPl">砖长（cm 或 in）</label><input id="pvxPl" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="pvxPw">砖宽（cm 或 in）</label><input id="pvxPw" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>周长 = 路缘长度（m 或 ft）</span><b id="pvxP" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">镶边砖数量（顺长铺）</span><span class="big" id="pvxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>镶边内面积（m² 或 ft²）</span><b id="pvxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pvxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>周长 = 2 × (长 + 宽)。沿边顺长铺设时，所需砖数 = (周长 − 4 × 砖宽) ÷ 砖长，向上取整，因为每个角只铺一次。内部面积 = (长 − 2 × 砖宽) × (宽 − 2 × 砖宽)。未计灰缝，切割需另备几块。</span></p>
+</div>
+<!--/pvx-->
+
 <article class="article"><div class="article-body">
   <h2>示例：4 × 3 米露台</h2>
   <p>4 × 3 米露台面积 12 m²。20 × 10 厘米的砖每块 0.02 m²，即每平方米 50 块，共 600 块；加 10% 切割和破损损耗需购买 660 块。15 厘米碎石基层为 1.8 m³，3 厘米垫层砂为 0.36 m³。下表列出美国常见规格。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>砖规格</th><th>每 ft² 块数</th><th>100 ft²（+10%）</th><th>300 ft²（+10%）</th></tr></thead><tbody><tr><td>4 × 8 in</td><td dir="ltr">4.50</td><td dir="ltr">495</td><td dir="ltr">1,485</td></tr><tr><td>6 × 6 in</td><td dir="ltr">4.00</td><td dir="ltr">440</td><td dir="ltr">1,320</td></tr><tr><td>6 × 9 in</td><td dir="ltr">2.67</td><td dir="ltr">294</td><td dir="ltr">880</td></tr><tr><td>12 × 12 in</td><td dir="ltr">1.00</td><td dir="ltr">110</td><td dir="ltr">330</td></tr><tr><td>16 × 16 in</td><td dir="ltr">0.56</td><td dir="ltr">62</td><td dir="ltr">186</td></tr><tr><td>24 × 24 in</td><td dir="ltr">0.25</td><td dir="ltr">28</td><td dir="ltr">83</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">4 × 3 米需要多少块？</div><div class="faq-a">20 × 10 厘米的砖 600 块，加 10% 损耗约 660 块。</div></div>
   <div class="faq-item"><div class="faq-q">应该多买多少？</div><div class="faq-a">简单铺法通常多买 5–10%，斜铺、人字形或弧形需要更多。</div></div>
   <div class="faq-item"><div class="faq-q">碎石怎么算？</div><div class="faq-a">面积 × 厚度：12 m²、15 厘米 = 1.8 m³。</div></div>
+  <div class="faq-item"><div class="faq-q">4 × 3 米的露台需要多少块镶边砖？</div><div class="faq-a">周长 14 米。使用 20 × 10 cm 的砖顺长铺设，镶边需要 68 块，路缘 14 米。镶边内面积为 3.8 × 2.8 = 10.64 平方米。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"铺路砖计算器","item":"https://calcrely.com/zh/paver-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"铺路砖计算器","url":"https://calcrely.com/zh/paver-calculator.html","description":"免费铺路砖计算器：根据铺装面积和砖规格计算露台、步道或车道所需砖数，加上切割损耗，并估算碎石基层、垫层砂体积和费用。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "每平方米需要多少块 20 × 10 厘米的砖？", "acceptedAnswer": {"@type": "Answer", "text": "50 块（10,000 cm² ÷ 200 cm²）。"}}, {"@type": "Question", "name": "4 × 3 米需要多少块？", "acceptedAnswer": {"@type": "Answer", "text": "20 × 10 厘米的砖 600 块，加 10% 损耗约 660 块。"}}, {"@type": "Question", "name": "应该多买多少？", "acceptedAnswer": {"@type": "Answer", "text": "简单铺法通常多买 5–10%，斜铺、人字形或弧形需要更多。"}}, {"@type": "Question", "name": "碎石怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "面积 × 厚度：12 m²、15 厘米 = 1.8 m³。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "每平方米需要多少块 20 × 10 厘米的砖？", "acceptedAnswer": {"@type": "Answer", "text": "50 块（10,000 cm² ÷ 200 cm²）。"}}, {"@type": "Question", "name": "4 × 3 米需要多少块？", "acceptedAnswer": {"@type": "Answer", "text": "20 × 10 厘米的砖 600 块，加 10% 损耗约 660 块。"}}, {"@type": "Question", "name": "应该多买多少？", "acceptedAnswer": {"@type": "Answer", "text": "简单铺法通常多买 5–10%，斜铺、人字形或弧形需要更多。"}}, {"@type": "Question", "name": "碎石怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "面积 × 厚度：12 m²、15 厘米 = 1.8 m³。"}}, {"@type": "Question", "name": "4 × 3 米的露台需要多少块镶边砖？", "acceptedAnswer": {"@type": "Answer", "text": "周长 14 米。使用 20 × 10 cm 的砖顺长铺设，镶边需要 68 块，路缘 14 米。镶边内面积为 3.8 × 2.8 = 10.64 平方米。"}}]}</script>
 </body>
 </html>

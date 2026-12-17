@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>На каждом шаге сносится следующая цифра делимого, текущее число делится на делитель, затем умножается обратно и вычитается. Дробная часть продолжается сносом нулей; когда остаток повторяется, цифры с этого места повторяются и показываются в скобках. Округление — по правилам арифметики (половина вверх).</span></p>
 </div>
 
+<!--ldx-->
+<div class="calc" id="ldx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Частное, остаток, смешанное число и периодическая дробь</h2></div>
+  <p class="desc">Одно и то же деление целых чисел четырьмя способами: частное с остатком, сокращённое смешанное число и точная десятичная дробь с периодом в скобках.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ldxA">Делимое (целое число)</label><input id="ldxA" type="number" step="1" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="ldxB">Делитель (целое число)</label><input id="ldxB" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Частное</span><b id="ldxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Остаток</span><b id="ldxR" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Смешанное число</span><span class="big" id="ldxMx" dir="ltr">—</span></div>
+    <div class="rrow"><span>Точная десятичная дробь (период в скобках)</span><b id="ldxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ldxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Делимое = делитель × частное + остаток, 0 ≤ остаток < делителя. Смешанное число = частное и остаток ÷ делитель, сокращённые на НОД. Десятичные знаки получаются продолжением деления; как только остаток повторяется, цифры между повторами идут бесконечно: 22 ÷ 7 = 3,(142857) означает 3,142857142857… Показывается до 60 знаков после запятой.</span></p>
+</div>
+<!--/ldx-->
+
 <article class="article"><div class="article-body">
   <h2>Как делить в столбик</h2>
   <p>Деление в столбик разбивает большое деление на маленькие. Берём из начала делимого столько цифр, чтобы получилось не меньше делителя, и определяем, сколько раз делитель в нём помещается. Записываем цифру в частное, умножаем на делитель, вычитаем и сносим следующую цифру. Повторяем до последней цифры: то, что осталось, — остаток. Для 1234 : 7: 12 : 7 = 1, остаток 5; 53 : 7 = 7, остаток 4; 44 : 7 = 6, остаток 2 — ответ 176, остаток 2.</p><p>Ещё несколько примеров, период в скобках:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>#</th><th>Деление</th><th>Частное</th><th>Остаток</th><th>Точная десятичная дробь (период в скобках)</th></tr></thead><tbody><tr><td>Пример 1</td><td dir="ltr">100 ÷ 8</td><td dir="ltr">12</td><td dir="ltr">4</td><td dir="ltr">12,5</td></tr><tr><td>Пример 2</td><td dir="ltr">22 ÷ 7</td><td dir="ltr">3</td><td dir="ltr">1</td><td dir="ltr">3,(142857)</td></tr><tr><td>Пример 3</td><td dir="ltr">1 ÷ 6</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0,1(6)</td></tr><tr><td>Пример 4</td><td dir="ltr">1000 ÷ 37</td><td dir="ltr">27</td><td dir="ltr">1</td><td dir="ltr">27,(027)</td></tr><tr><td>Пример 5</td><td dir="ltr">7 ÷ 12</td><td dir="ltr">0</td><td dir="ltr">7</td><td dir="ltr">0,58(3)</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести остаток в десятичную дробь?</div><div class="faq-a">Разделите остаток на делитель: 2 : 7 = 0,285714…, значит 1234 : 7 = 176,285714… Или продолжайте деление в столбик с нулями после запятой.</div></div>
   <div class="faq-item"><div class="faq-q">Что означают скобки в десятичной дроби?</div><div class="faq-a">Цифры в скобках повторяются бесконечно (период): 22 : 7 = 3,(142857) означает 3,142857142857…</div></div>
   <div class="faq-item"><div class="faq-q">Можно ли делить десятичные дроби?</div><div class="faq-a">Умножьте оба числа на одну и ту же степень 10, чтобы они стали целыми: 12,5 : 0,25 — то же, что 1250 : 25 = 50.</div></div>
+  <div class="faq-item"><div class="faq-q">Как записать 22 ÷ 7 с остатком и десятичной дробью?</div><div class="faq-a">22 ÷ 7 = 3, остаток 1, смешанное число 3 1/7. Десятичной дробью — 3,(142857): шесть цифр 142857 повторяются бесконечно. Это близко к π, но не равно ему.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Деление в столбик","item":"https://calcrely.com/ru/long-division-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Деление в столбик","url":"https://calcrely.com/ru/long-division-calculator.html","description":"Бесплатный калькулятор деления в столбик: делите целые числа пошагово и получайте частное, остаток, точную десятичную дробь с периодом в скобках.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое остаток от деления?", "acceptedAnswer": {"@type": "Answer", "text": "То, что остаётся, когда делитель больше не помещается в оставшееся число. Остаток не меньше 0 и меньше делителя. В 1234 : 7 остаток равен 2."}}, {"@type": "Question", "name": "Как перевести остаток в десятичную дробь?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите остаток на делитель: 2 : 7 = 0,285714…, значит 1234 : 7 = 176,285714… Или продолжайте деление в столбик с нулями после запятой."}}, {"@type": "Question", "name": "Что означают скобки в десятичной дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Цифры в скобках повторяются бесконечно (период): 22 : 7 = 3,(142857) означает 3,142857142857…"}}, {"@type": "Question", "name": "Можно ли делить десятичные дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте оба числа на одну и ту же степень 10, чтобы они стали целыми: 12,5 : 0,25 — то же, что 1250 : 25 = 50."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое остаток от деления?", "acceptedAnswer": {"@type": "Answer", "text": "То, что остаётся, когда делитель больше не помещается в оставшееся число. Остаток не меньше 0 и меньше делителя. В 1234 : 7 остаток равен 2."}}, {"@type": "Question", "name": "Как перевести остаток в десятичную дробь?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите остаток на делитель: 2 : 7 = 0,285714…, значит 1234 : 7 = 176,285714… Или продолжайте деление в столбик с нулями после запятой."}}, {"@type": "Question", "name": "Что означают скобки в десятичной дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Цифры в скобках повторяются бесконечно (период): 22 : 7 = 3,(142857) означает 3,142857142857…"}}, {"@type": "Question", "name": "Можно ли делить десятичные дроби?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте оба числа на одну и ту же степень 10, чтобы они стали целыми: 12,5 : 0,25 — то же, что 1250 : 25 = 50."}}, {"@type": "Question", "name": "Как записать 22 ÷ 7 с остатком и десятичной дробью?", "acceptedAnswer": {"@type": "Answer", "text": "22 ÷ 7 = 3, остаток 1, смешанное число 3 1/7. Десятичной дробью — 3,(142857): шесть цифр 142857 повторяются бесконечно. Это близко к π, но не равно ему."}}]}</script>
 </body>
 </html>

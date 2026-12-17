@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Pago anual = sueldo × periodos al año (12 meses, semanas ÷ 2, semanas o semanas × días). Salario por hora = pago anual ÷ (horas semanales × semanas pagadas): 60.000 ÷ (40 × 52 = 2.080 h) = 28,85. Pago mensual = anual ÷ 12. La tarifa efectiva divide el mismo sueldo entre las horas realmente trabajadas: se restan los días libres × (horas semanales ÷ días por semana).</span></p>
 </div>
 
+<!--shx-->
+<div class="calc" id="shx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Salario por hora con horas extra: semana, mes y año</h2></div>
+  <p class="desc">Al revés: parte de un precio por hora, añade tus horas extra habituales y mira tu sueldo bruto por semana, mes y año.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shxR">Precio por hora</label><input id="shxR" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="shxH">Horas ordinarias por semana</label><input id="shxH" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="shxO">Horas extra por semana</label><input id="shxO" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="shxM">Multiplicador de horas extra (1,5 = +50 %)</label><input id="shxM" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+    <div class="field"><label for="shxW">Semanas pagadas al año</label><input id="shxW" type="number" step="any" min="0" value="52" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Bruto por semana</span><span class="big" id="shxWk" dir="ltr">—</span></div>
+    <div class="rrow"><span>Bruto al año</span><b id="shxY" dir="ltr">—</b></div>
+    <div class="rrow"><span>Bruto al mes (año ÷ 12)</span><b id="shxMo" dir="ltr">—</b></div>
+    <div class="rrow"><span>Media por hora trabajada</span><b id="shxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Sueldo semanal = precio × horas ordinarias + precio × multiplicador × horas extra. Año = semana × semanas pagadas; mes = año ÷ 12. La media reparte el recargo entre todas las horas trabajadas. En España las horas extra se pagan según el convenio, nunca por debajo de la hora ordinaria, o se compensan con descanso (Estatuto de los Trabajadores, art. 35).</span></p>
+</div>
+<!--/shx-->
+
 <article class="article"><div class="article-body">
   <h2>Sueldos habituales en salario por hora</h2>
   <p>Sueldo anual convertido con 52 semanas pagadas a 40 horas (2.080 horas) y a 48 horas (2.496 horas) semanales:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Sueldo anual</th><th>Mensual</th><th>Semanal</th><th>Por hora (40 h/semana)</th><th>Por hora (48 h/semana)</th></tr></thead><tbody><tr><td dir="ltr">24.000</td><td dir="ltr">2.000,00</td><td dir="ltr">461,54</td><td dir="ltr">11,54</td><td dir="ltr">9,62</td></tr><tr><td dir="ltr">36.000</td><td dir="ltr">3.000,00</td><td dir="ltr">692,31</td><td dir="ltr">17,31</td><td dir="ltr">14,42</td></tr><tr><td dir="ltr">48.000</td><td dir="ltr">4.000,00</td><td dir="ltr">923,08</td><td dir="ltr">23,08</td><td dir="ltr">19,23</td></tr><tr><td dir="ltr">60.000</td><td dir="ltr">5.000,00</td><td dir="ltr">1.153,85</td><td dir="ltr">28,85</td><td dir="ltr">24,04</td></tr><tr><td dir="ltr">75.000</td><td dir="ltr">6.250,00</td><td dir="ltr">1.442,31</td><td dir="ltr">36,06</td><td dir="ltr">30,05</td></tr><tr><td dir="ltr">100.000</td><td dir="ltr">8.333,33</td><td dir="ltr">1.923,08</td><td dir="ltr">48,08</td><td dir="ltr">40,06</td></tr><tr><td dir="ltr">150.000</td><td dir="ltr">12.500,00</td><td dir="ltr">2.884,62</td><td dir="ltr">72,12</td><td dir="ltr">60,10</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo calculo la hora a partir del sueldo mensual?</div><div class="faq-a">Multiplica por 12 y divide entre las horas anuales. 2.000 al mes a 40 horas: 24.000 ÷ 2.080 = 11,54 la hora, no 2.000 ÷ 160 = 12,50.</div></div>
   <div class="faq-item"><div class="faq-q">¿Y si cobro 14 pagas?</div><div class="faq-a">Introduce el total anual (por ejemplo, 14 × 1.800 = 25.200) con el periodo «Año».</div></div>
   <div class="faq-item"><div class="faq-q">¿Debo incluir festivos y vacaciones?</div><div class="faq-a">El salario por hora del contrato ya los incluye. Escríbelos en el campo de días libres para ver la tarifa efectiva por hora realmente trabajada.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto son 25 € la hora con 5 horas extra a la semana?</div><div class="faq-a">Con multiplicador 1,5: 40 horas a 25 € más 5 horas a 37,50 € suman 1.187,50 € a la semana; en 52 semanas, 61.750 € al año, unos 5.145,83 € al mes, una media de 26,39 € por hora trabajada.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,6 +214,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sueldo a salario por hora","item":"https://calcrely.com/es/salary-to-hourly-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de sueldo a salario por hora","url":"https://calcrely.com/es/salary-to-hourly-calculator.html","description":"Calculadora gratuita de sueldo a salario por hora: convierte un sueldo anual, mensual, quincenal, semanal o diario en salario por hora.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo convierto un sueldo anual en salario por hora?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el sueldo anual entre las horas trabajadas al año. A 40 horas y 52 semanas son 2.080 horas: 60.000 al año equivalen a 28,85 la hora."}}, {"@type": "Question", "name": "¿Cómo calculo la hora a partir del sueldo mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 12 y divide entre las horas anuales. 2.000 al mes a 40 horas: 24.000 ÷ 2.080 = 11,54 la hora, no 2.000 ÷ 160 = 12,50."}}, {"@type": "Question", "name": "¿Y si cobro 14 pagas?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce el total anual (por ejemplo, 14 × 1.800 = 25.200) con el periodo «Año»."}}, {"@type": "Question", "name": "¿Debo incluir festivos y vacaciones?", "acceptedAnswer": {"@type": "Answer", "text": "El salario por hora del contrato ya los incluye. Escríbelos en el campo de días libres para ver la tarifa efectiva por hora realmente trabajada."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo convierto un sueldo anual en salario por hora?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el sueldo anual entre las horas trabajadas al año. A 40 horas y 52 semanas son 2.080 horas: 60.000 al año equivalen a 28,85 la hora."}}, {"@type": "Question", "name": "¿Cómo calculo la hora a partir del sueldo mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 12 y divide entre las horas anuales. 2.000 al mes a 40 horas: 24.000 ÷ 2.080 = 11,54 la hora, no 2.000 ÷ 160 = 12,50."}}, {"@type": "Question", "name": "¿Y si cobro 14 pagas?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce el total anual (por ejemplo, 14 × 1.800 = 25.200) con el periodo «Año»."}}, {"@type": "Question", "name": "¿Debo incluir festivos y vacaciones?", "acceptedAnswer": {"@type": "Answer", "text": "El salario por hora del contrato ya los incluye. Escríbelos en el campo de días libres para ver la tarifa efectiva por hora realmente trabajada."}}, {"@type": "Question", "name": "¿Cuánto son 25 € la hora con 5 horas extra a la semana?", "acceptedAnswer": {"@type": "Answer", "text": "Con multiplicador 1,5: 40 horas a 25 € más 5 horas a 37,50 € suman 1.187,50 € a la semana; en 52 semanas, 61.750 € al año, unos 5.145,83 € al mes, una media de 26,39 € por hora trabajada."}}]}</script>
 </body>
 </html>

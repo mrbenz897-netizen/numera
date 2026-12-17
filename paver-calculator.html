@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Area = length × width. Paver face = paver length × width (in² ÷ 144 = ft², or cm² ÷ 10,000 = m²). Pavers = area ÷ paver face; to buy = rounded up after adding waste. Base volume = area × base depth (ft³ ÷ 27 = yd³); sand volume = area × sand depth. Joint gaps are ignored, which slightly overestimates the count.</span></p>
 </div>
 
+<!--pvx-->
+<div class="calc" id="pvx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Border Pavers and Edging for a Patio</h2></div>
+  <p class="desc">A border course of pavers laid end to end frames the patio and holds the field in place. Enter the patio and paver sizes to get the edging length, border pavers and the area left for the field pattern.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pvxU">Units</label><select id="pvxU"><option value="m" selected>Metric (m, cm)</option><option value="ft">Imperial (ft, in)</option></select></div>
+    <div class="field"><label for="pvxL">Patio length (m or ft)</label><input id="pvxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="pvxW">Patio width (m or ft)</label><input id="pvxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="pvxPl">Paver length (cm or in)</label><input id="pvxPl" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="pvxPw">Paver width (cm or in)</label><input id="pvxPw" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Perimeter = edge restraint length (m or ft)</span><b id="pvxP" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Border pavers, laid lengthwise</span><span class="big" id="pvxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Area inside the border (m² or ft²)</span><b id="pvxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pvxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Perimeter = 2 × (length + width). Laid lengthwise along the edges, the border needs (perimeter − 4 × paver width) ÷ paver length pavers, rounded up, because each corner is covered once. The field inside is (length − 2 × paver width) × (width − 2 × paver width). Joints are ignored; add a few spare pavers for cuts.</span></p>
+</div>
+<!--/pvx-->
+
 <article class="article"><div class="article-body">
   <h2>Example: a 12 × 10 ft patio</h2>
   <p>A 12 × 10 ft patio is 120 ft². Standard 4 × 8 in pavers cover 32 in² each, so 4.5 pavers per square foot and 540 pavers in total; with 10 % for cuts and breakage you would buy 594. A 4 in gravel base is 40 ft³ (about 1.48 yd³) and a 1 in sand bed 10 ft³ (0.37 yd³). The table shows counts for common sizes.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Paver size</th><th>Pavers per ft²</th><th>For 100 ft² (+10 %)</th><th>For 300 ft² (+10 %)</th></tr></thead><tbody><tr><td>4 × 8 in</td><td dir="ltr">4.50</td><td dir="ltr">495</td><td dir="ltr">1,485</td></tr><tr><td>6 × 6 in</td><td dir="ltr">4.00</td><td dir="ltr">440</td><td dir="ltr">1,320</td></tr><tr><td>6 × 9 in</td><td dir="ltr">2.67</td><td dir="ltr">294</td><td dir="ltr">880</td></tr><tr><td>12 × 12 in</td><td dir="ltr">1.00</td><td dir="ltr">110</td><td dir="ltr">330</td></tr><tr><td>16 × 16 in</td><td dir="ltr">0.56</td><td dir="ltr">62</td><td dir="ltr">186</td></tr><tr><td>24 × 24 in</td><td dir="ltr">0.25</td><td dir="ltr">28</td><td dir="ltr">83</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">How many pavers for a 12 × 12 patio?</div><div class="faq-a">144 ft² × 4.5 = 648 pavers with 4 × 8 in pavers, about 713 with 10 % waste.</div></div>
   <div class="faq-item"><div class="faq-q">How much extra should I buy?</div><div class="faq-a">Commonly 5–10 % for simple layouts and more for diagonal or herringbone patterns and curves.</div></div>
   <div class="faq-item"><div class="faq-q">How do I work out base gravel?</div><div class="faq-a">Area × depth: 120 ft² at 4 in = 40 ft³ ≈ 1.48 yd³.</div></div>
+  <div class="faq-item"><div class="faq-q">How many border pavers do I need for a 4 × 3 m patio?</div><div class="faq-a">The perimeter is 14 m. With 20 × 10 cm pavers laid lengthwise, the border takes 68 pavers, and 14 m of edge restraint holds it. The field inside the border is 3.8 × 2.8 m = 10.64 m².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,6 +217,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Paver Calculator","item":"https://calcrely.com/paver-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Paver Calculator","url":"https://calcrely.com/paver-calculator.html","description":"Free paver calculator: work out how many pavers you need for a patio, walkway or driveway from the area and paver size, add waste for cuts.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 4 × 8 pavers per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "4.5 (144 in² ÷ 32 in²)."}}, {"@type": "Question", "name": "How many pavers for a 12 × 12 patio?", "acceptedAnswer": {"@type": "Answer", "text": "144 ft² × 4.5 = 648 pavers with 4 × 8 in pavers, about 713 with 10 % waste."}}, {"@type": "Question", "name": "How much extra should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 5–10 % for simple layouts and more for diagonal or herringbone patterns and curves."}}, {"@type": "Question", "name": "How do I work out base gravel?", "acceptedAnswer": {"@type": "Answer", "text": "Area × depth: 120 ft² at 4 in = 40 ft³ ≈ 1.48 yd³."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 4 × 8 pavers per square foot?", "acceptedAnswer": {"@type": "Answer", "text": "4.5 (144 in² ÷ 32 in²)."}}, {"@type": "Question", "name": "How many pavers for a 12 × 12 patio?", "acceptedAnswer": {"@type": "Answer", "text": "144 ft² × 4.5 = 648 pavers with 4 × 8 in pavers, about 713 with 10 % waste."}}, {"@type": "Question", "name": "How much extra should I buy?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly 5–10 % for simple layouts and more for diagonal or herringbone patterns and curves."}}, {"@type": "Question", "name": "How do I work out base gravel?", "acceptedAnswer": {"@type": "Answer", "text": "Area × depth: 120 ft² at 4 in = 40 ft³ ≈ 1.48 yd³."}}, {"@type": "Question", "name": "How many border pavers do I need for a 4 × 3 m patio?", "acceptedAnswer": {"@type": "Answer", "text": "The perimeter is 14 m. With 20 × 10 cm pavers laid lengthwise, the border takes 68 pavers, and 14 m of edge restraint holds it. The field inside the border is 3.8 × 2.8 m = 10.64 m²."}}]}</script>
 </body>
 </html>

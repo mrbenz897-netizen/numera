@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Todas las medidas se pasan a decímetros, porque 1 dm³ = 1 litro. Caja: L × A × H. Cilindro vertical: π × r² × H. Cilindro horizontal: π × r² × L; con un nivel parcial h, la sección mojada es el segmento circular r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 galón EE. UU. = 3,785412 L, 1 galón imperial = 4,54609 L. Días = agua ÷ consumo diario.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tiempo de llenado y vaciado de un depósito</h2></div>
+  <p class="desc">Cuánto tarda en llenarse el depósito y cuánto dura el agua que tiene a un caudal dado. Introduce la capacidad, el caudal por minuto y el nivel actual.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Unidad de volumen</label><select id="wtxU"><option value="l" selected>Litros</option><option value="gal">Galones EE. UU.</option></select></div>
+    <div class="field"><label for="wtxV">Capacidad del depósito</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Caudal por minuto (misma unidad)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Nivel actual (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Agua en el depósito</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Falta para llenarlo</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tiempo de llenado (h:mm)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Tiempo de vaciado a este caudal (h:mm)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Agua actual = capacidad × nivel ÷ 100; falta = capacidad − agua actual. Llenado = falta ÷ caudal; vaciado = agua actual ÷ caudal, en horas y minutos. Para medir el caudal, cronometra un cubo: 10 litros en 40 segundos son 15 litros por minuto.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Tamaños de tanque habituales</h2>
   <p>Los tanques y tinacos se venden por capacidad nominal, pero el volumen útil depende de las medidas interiores. Tamaños típicos calculados con las fórmulas anteriores:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Tanque</th><th>Capacidad total</th><th>Capacidad en metros cúbicos</th><th>Galones EE. UU.</th></tr></thead><tbody><tr><td>Caja · 200 × 100 × 150 cm</td><td dir="ltr">3.000 L</td><td dir="ltr">3,00 m³</td><td dir="ltr">793</td></tr><tr><td>Caja · 150 × 100 × 100 cm</td><td dir="ltr">1.500 L</td><td dir="ltr">1,50 m³</td><td dir="ltr">396</td></tr><tr><td>Vertical · Ø 120 × 150 cm</td><td dir="ltr">1.696 L</td><td dir="ltr">1,70 m³</td><td dir="ltr">448</td></tr><tr><td>Vertical · Ø 155 × 200 cm</td><td dir="ltr">3.774 L</td><td dir="ltr">3,77 m³</td><td dir="ltr">997</td></tr><tr><td>Horizontal · Ø 100 × 200 cm</td><td dir="ltr">1.571 L</td><td dir="ltr">1,57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo mido el nivel de un tanque horizontal?</div><div class="faq-a">Introduce una varilla vertical hasta el fondo y mide la parte mojada. La calculadora aplica la fórmula del segmento circular.</div></div>
   <div class="faq-item"><div class="faq-q">¿Galones de EE. UU. o imperiales?</div><div class="faq-a">Un galón de EE. UU. son 3,785 L y uno imperial 4,546 L. Se muestran ambos.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué mi tanque tiene menos que la etiqueta?</div><div class="faq-a">La etiqueta suele estar redondeada y es el volumen bruto; las paredes y el aire bajo la tapa reducen el agua útil.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto tarda en llenarse un depósito de 1.000 litros?</div><div class="faq-a">A 15 litros por minuto, un depósito a un cuarto (250 litros) necesita 750 litros más, que tardan 50 minutos. Sus 250 litros se acabarían en unos 17 minutos al mismo caudal. Desde vacío tardaría 1 hora y 7 minutos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de capacidad de tanque de agua","item":"https://calcrely.com/es/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de capacidad de tanque de agua","url":"https://calcrely.com/es/water-tank-calculator.html","description":"Calculadora de tanque de agua gratis: capacidad de tanques rectangulares, cilíndricos verticales y horizontales en litros, m³ y galones EE. UU./UK, agua al nivel actual, porcentaje de llenado y días de reserva.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros tiene un metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Exactamente 1.000 litros; 1 litro es un decímetro cúbico."}}, {"@type": "Question", "name": "¿Cómo mido el nivel de un tanque horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce una varilla vertical hasta el fondo y mide la parte mojada. La calculadora aplica la fórmula del segmento circular."}}, {"@type": "Question", "name": "¿Galones de EE. UU. o imperiales?", "acceptedAnswer": {"@type": "Answer", "text": "Un galón de EE. UU. son 3,785 L y uno imperial 4,546 L. Se muestran ambos."}}, {"@type": "Question", "name": "¿Por qué mi tanque tiene menos que la etiqueta?", "acceptedAnswer": {"@type": "Answer", "text": "La etiqueta suele estar redondeada y es el volumen bruto; las paredes y el aire bajo la tapa reducen el agua útil."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros tiene un metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Exactamente 1.000 litros; 1 litro es un decímetro cúbico."}}, {"@type": "Question", "name": "¿Cómo mido el nivel de un tanque horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce una varilla vertical hasta el fondo y mide la parte mojada. La calculadora aplica la fórmula del segmento circular."}}, {"@type": "Question", "name": "¿Galones de EE. UU. o imperiales?", "acceptedAnswer": {"@type": "Answer", "text": "Un galón de EE. UU. son 3,785 L y uno imperial 4,546 L. Se muestran ambos."}}, {"@type": "Question", "name": "¿Por qué mi tanque tiene menos que la etiqueta?", "acceptedAnswer": {"@type": "Answer", "text": "La etiqueta suele estar redondeada y es el volumen bruto; las paredes y el aire bajo la tapa reducen el agua útil."}}, {"@type": "Question", "name": "¿Cuánto tarda en llenarse un depósito de 1.000 litros?", "acceptedAnswer": {"@type": "Answer", "text": "A 15 litros por minuto, un depósito a un cuarto (250 litros) necesita 750 litros más, que tardan 50 minutos. Sus 250 litros se acabarían en unos 17 minutos al mismo caudal. Desde vacío tardaría 1 hora y 7 minutos."}}]}</script>
 </body>
 </html>

@@ -121,6 +121,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Полная поверхность = боковая + основание(я). Куб: 6a²; параллелепипед: 2(lw + lh + wh); цилиндр: 2πr(r + h); конус: πr(r + l) с образующей l = √(r² + h²); шар: 4πr²; сплошной полушар: 3πr²; четырёхугольная пирамида: a² + 2a·√(h² + a²/4). У шара боковая поверхность совпадает с полной, основания нет.</span></p>
 </div>
 
+<!--sax-->
+<div class="calc" id="sax">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Масштабирование тела: площадь и объём</h2></div>
+  <p class="desc">Увеличьте или уменьшите любую фигуру в одно и то же число раз по всем направлениям. Введите площадь поверхности, объём (например, из калькулятора выше) и коэффициент.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="saxA">Площадь поверхности (любые ед.²)</label><input id="saxA" type="number" step="any" min="0" value="94" inputmode="decimal"></div>
+    <div class="field"><label for="saxV">Объём (те же ед.³)</label><input id="saxV" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="saxK">Коэффициент подобия (2 = вдвое длиннее, 0,5 = вдвое короче)</label><input id="saxK" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Новая площадь</span><span class="big" id="saxA2" dir="ltr">—</span></div>
+    <div class="rrow"><span>Новый объём</span><b id="saxV2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Отношение площади к объёму до</span><b id="saxR1" dir="ltr">—</b></div>
+    <div class="rrow"><span>Отношение площади к объёму после</span><b id="saxR2" dir="ltr">—</b></div>
+    <p class="b3-msg" id="saxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Если все длины умножить на k, все площади умножатся на k², а объёмы — на k³, какой бы ни была форма. Поэтому отношение площади к объёму делится на k: у крупных тел поверхность меньше относительно объёма — вот почему крупные животные лучше сохраняют тепло, а колотый лёд тает быстрее куска.</span></p>
+</div>
+<!--/sax-->
+
 <article class="article"><div class="article-body">
   <h2>Формулы площади поверхности</h2>
   <p>Площадь поверхности — это сумма площадей всех граней или кривых поверхностей, ограничивающих тело: сколько нужно краски, упаковки или листового материала, чтобы его покрыть. Для многогранников это сумма площадей граней, для тел вращения — площадь развёртки: боковая поверхность цилиндра разворачивается в прямоугольник шириной 2πr и высотой h, конуса — в круговой сектор с радиусом, равным образующей. Используемые формулы:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Тело</th><th>Полная поверхность (ед.²)</th><th>Объём (ед.³)</th></tr></thead><tbody><tr><td>Куб</td><td dir="ltr">6a²</td><td dir="ltr">a³</td></tr><tr><td>Прямоугольный параллелепипед</td><td dir="ltr">2(lw + lh + wh)</td><td dir="ltr">lwh</td></tr><tr><td>Цилиндр</td><td dir="ltr">2πr(r + h)</td><td dir="ltr">πr²h</td></tr><tr><td>Конус</td><td dir="ltr">πr(r + s), s = √(r² + h²)</td><td dir="ltr">πr²h / 3</td></tr><tr><td>Шар (сфера)</td><td dir="ltr">4πr²</td><td dir="ltr">4πr³ / 3</td></tr><tr><td>Полушар (сплошной, с плоским основанием)</td><td dir="ltr">3πr²</td><td dir="ltr">2πr³ / 3</td></tr><tr><td>Правильная четырёхугольная пирамида</td><td dir="ltr">a² + 2a·√(h² + a²/4)</td><td dir="ltr">a²h / 3</td></tr></tbody></table></div>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Как найти площадь поверхности конуса?</div><div class="faq-a">S = πr(r + l), где l = √(r² + h²) — образующая. Без основания боковая поверхность равна πrl.</div></div>
   <div class="faq-item"><div class="faq-q">Чему равна площадь поверхности шара?</div><div class="faq-a">S = 4πr² — ровно в четыре раза больше площади круга того же радиуса.</div></div>
   <div class="faq-item"><div class="faq-q">Чем площадь поверхности отличается от объёма?</div><div class="faq-a">Площадь измеряет внешнюю оболочку (квадратные единицы), объём — внутреннее пространство (кубические единицы).</div></div>
+  <div class="faq-item"><div class="faq-q">Что будет с площадью и объёмом коробки, если увеличить её вдвое?</div><div class="faq-a">У коробки 3 × 4 × 5 площадь поверхности 94 квадратные единицы, объём 60 кубических. Если удвоить каждое ребро, получится 376 (в 4 раза) и 480 (в 8 раз). Отношение площади к объёму упадёт с 1,5667 до 0,7833.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -185,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор площади поверхности","item":"https://calcrely.com/ru/surface-area-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор площади поверхности","url":"https://calcrely.com/ru/surface-area-calculator.html","description":"Бесплатный калькулятор площади поверхности куба, прямоугольного параллелепипеда, цилиндра, конуса, шара, полушара.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равна площадь поверхности цилиндра?", "acceptedAnswer": {"@type": "Answer", "text": "S = 2πr(r + h): два круга по πr² плюс боковая поверхность 2πrh. При r = 3 и h = 5 это 48π ≈ 150,80 кв. ед."}}, {"@type": "Question", "name": "Как найти площадь поверхности конуса?", "acceptedAnswer": {"@type": "Answer", "text": "S = πr(r + l), где l = √(r² + h²) — образующая. Без основания боковая поверхность равна πrl."}}, {"@type": "Question", "name": "Чему равна площадь поверхности шара?", "acceptedAnswer": {"@type": "Answer", "text": "S = 4πr² — ровно в четыре раза больше площади круга того же радиуса."}}, {"@type": "Question", "name": "Чем площадь поверхности отличается от объёма?", "acceptedAnswer": {"@type": "Answer", "text": "Площадь измеряет внешнюю оболочку (квадратные единицы), объём — внутреннее пространство (кубические единицы)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равна площадь поверхности цилиндра?", "acceptedAnswer": {"@type": "Answer", "text": "S = 2πr(r + h): два круга по πr² плюс боковая поверхность 2πrh. При r = 3 и h = 5 это 48π ≈ 150,80 кв. ед."}}, {"@type": "Question", "name": "Как найти площадь поверхности конуса?", "acceptedAnswer": {"@type": "Answer", "text": "S = πr(r + l), где l = √(r² + h²) — образующая. Без основания боковая поверхность равна πrl."}}, {"@type": "Question", "name": "Чему равна площадь поверхности шара?", "acceptedAnswer": {"@type": "Answer", "text": "S = 4πr² — ровно в четыре раза больше площади круга того же радиуса."}}, {"@type": "Question", "name": "Чем площадь поверхности отличается от объёма?", "acceptedAnswer": {"@type": "Answer", "text": "Площадь измеряет внешнюю оболочку (квадратные единицы), объём — внутреннее пространство (кубические единицы)."}}, {"@type": "Question", "name": "Что будет с площадью и объёмом коробки, если увеличить её вдвое?", "acceptedAnswer": {"@type": "Answer", "text": "У коробки 3 × 4 × 5 площадь поверхности 94 квадратные единицы, объём 60 кубических. Если удвоить каждое ребро, получится 376 (в 4 раза) и 480 (в 8 раз). Отношение площади к объёму упадёт с 1,5667 до 0,7833."}}]}</script>
 </body>
 </html>

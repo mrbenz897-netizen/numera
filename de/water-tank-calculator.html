@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Alle Maße werden in Dezimeter umgerechnet, denn 1 dm³ = 1 Liter. Quader: L × B × H. Stehender Zylinder: π × r² × H. Liegender Zylinder: π × r² × L; bei Teilfüllung h ist der benetzte Querschnitt das Kreissegment r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 US-Gallone = 3,785412 L, 1 Imperial-Gallone = 4,54609 L. Tage = Wasser ÷ Tagesverbrauch.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Füll- und Entleerzeit eines Tanks</h2></div>
+  <p class="desc">Wie lange bis der Tank voll ist und wie lange das Wasser darin bei einem bestimmten Durchfluss reicht. Geben Sie Fassungsvermögen, Durchfluss pro Minute und aktuellen Füllstand ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Volumeneinheit</label><select id="wtxU"><option value="l" selected>Liter</option><option value="gal">US-Gallonen</option></select></div>
+    <div class="field"><label for="wtxV">Fassungsvermögen</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Durchfluss pro Minute (gleiche Einheit)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Aktueller Füllstand (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Wasser jetzt im Tank</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Noch bis voll</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Füllzeit (h:mm)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Entleerzeit bei diesem Durchfluss (h:mm)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Wasser jetzt = Fassungsvermögen × Füllstand ÷ 100; noch nötig = Fassungsvermögen − Wasser jetzt. Füllzeit = noch nötig ÷ Durchfluss, Entleerzeit = Wasser jetzt ÷ Durchfluss, in Stunden und Minuten. Den Durchfluss messen Sie mit einem Eimer: 10 Liter in 40 Sekunden sind 15 Liter pro Minute.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Gängige Tankgrößen</h2>
   <p>Tanks werden mit Nennvolumen verkauft, das nutzbare Volumen hängt aber von den Innenmaßen ab. Typische Größen nach den obigen Formeln:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Tank</th><th>Gesamtvolumen</th><th>Volumen in Kubikmetern</th><th>US-Gallonen</th></tr></thead><tbody><tr><td>Quader · 200 × 100 × 150 cm</td><td dir="ltr">3.000 L</td><td dir="ltr">3,00 m³</td><td dir="ltr">793</td></tr><tr><td>Quader · 150 × 100 × 100 cm</td><td dir="ltr">1.500 L</td><td dir="ltr">1,50 m³</td><td dir="ltr">396</td></tr><tr><td>Stehend · Ø 120 × 150 cm</td><td dir="ltr">1.696 L</td><td dir="ltr">1,70 m³</td><td dir="ltr">448</td></tr><tr><td>Stehend · Ø 155 × 200 cm</td><td dir="ltr">3.774 L</td><td dir="ltr">3,77 m³</td><td dir="ltr">997</td></tr><tr><td>Liegend · Ø 100 × 200 cm</td><td dir="ltr">1.571 L</td><td dir="ltr">1,57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Wie messe ich den Füllstand eines liegenden Tanks?</div><div class="faq-a">Stab senkrecht bis zum Boden einführen und den nassen Teil messen. Der Rechner nutzt dafür die Kreissegment-Formel.</div></div>
   <div class="faq-item"><div class="faq-q">US- oder Imperial-Gallonen?</div><div class="faq-a">Eine US-Gallone sind 3,785 L, eine Imperial-Gallone 4,546 L. Beide werden angezeigt.</div></div>
   <div class="faq-item"><div class="faq-q">Warum fasst mein Tank weniger als angegeben?</div><div class="faq-a">Angaben sind oft gerundet und meinen das Bruttovolumen; Wandstärke und Luftraum unter dem Deckel verringern die nutzbare Menge.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie lange dauert es, einen 1.000-Liter-Tank zu füllen?</div><div class="faq-a">Bei 15 Litern pro Minute braucht ein zu einem Viertel gefüllter Tank (250 Liter) noch 750 Liter, das dauert 50 Minuten. Die 250 Liter wären bei gleichem Durchfluss in etwa 17 Minuten aufgebraucht. Leer gefüllt dauert es 1 Stunde 7 Minuten.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wassertank-Rechner","item":"https://calcrely.com/de/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Wassertank-Rechner","url":"https://calcrely.com/de/water-tank-calculator.html","description":"Kostenloser Wassertank-Rechner: Fassungsvermögen von rechteckigen, stehenden und liegenden zylindrischen Tanks in Litern, m³ und US-/UK-Gallonen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Liter hat ein Kubikmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Genau 1.000 Liter; 1 Liter ist ein Kubikdezimeter."}}, {"@type": "Question", "name": "Wie messe ich den Füllstand eines liegenden Tanks?", "acceptedAnswer": {"@type": "Answer", "text": "Stab senkrecht bis zum Boden einführen und den nassen Teil messen. Der Rechner nutzt dafür die Kreissegment-Formel."}}, {"@type": "Question", "name": "US- oder Imperial-Gallonen?", "acceptedAnswer": {"@type": "Answer", "text": "Eine US-Gallone sind 3,785 L, eine Imperial-Gallone 4,546 L. Beide werden angezeigt."}}, {"@type": "Question", "name": "Warum fasst mein Tank weniger als angegeben?", "acceptedAnswer": {"@type": "Answer", "text": "Angaben sind oft gerundet und meinen das Bruttovolumen; Wandstärke und Luftraum unter dem Deckel verringern die nutzbare Menge."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Liter hat ein Kubikmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Genau 1.000 Liter; 1 Liter ist ein Kubikdezimeter."}}, {"@type": "Question", "name": "Wie messe ich den Füllstand eines liegenden Tanks?", "acceptedAnswer": {"@type": "Answer", "text": "Stab senkrecht bis zum Boden einführen und den nassen Teil messen. Der Rechner nutzt dafür die Kreissegment-Formel."}}, {"@type": "Question", "name": "US- oder Imperial-Gallonen?", "acceptedAnswer": {"@type": "Answer", "text": "Eine US-Gallone sind 3,785 L, eine Imperial-Gallone 4,546 L. Beide werden angezeigt."}}, {"@type": "Question", "name": "Warum fasst mein Tank weniger als angegeben?", "acceptedAnswer": {"@type": "Answer", "text": "Angaben sind oft gerundet und meinen das Bruttovolumen; Wandstärke und Luftraum unter dem Deckel verringern die nutzbare Menge."}}, {"@type": "Question", "name": "Wie lange dauert es, einen 1.000-Liter-Tank zu füllen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 15 Litern pro Minute braucht ein zu einem Viertel gefüllter Tank (250 Liter) noch 750 Liter, das dauert 50 Minuten. Die 250 Liter wären bei gleichem Durchfluss in etwa 17 Minuten aufgebraucht. Leer gefüllt dauert es 1 Stunde 7 Minuten."}}]}</script>
 </body>
 </html>

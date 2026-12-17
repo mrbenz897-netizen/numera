@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>All dimensions are converted to decimetres, because 1 dm³ = 1 litre. Box: L × W × H. Upright cylinder: π × r² × H. Horizontal cylinder: π × r² × L; for a partial level h the wet cross-section is the circular segment r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 US gallon = 3.785412 L, 1 imperial gallon = 4.54609 L. Days = water ÷ daily use.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tank Fill and Drain Time</h2></div>
+  <p class="desc">How long until the tank is full, and how long the water in it lasts at a given flow. Enter the capacity, the flow rate per minute and how full it is now.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Volume unit</label><select id="wtxU"><option value="l" selected>Litres</option><option value="gal">US gallons</option></select></div>
+    <div class="field"><label for="wtxV">Tank capacity</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Flow rate per minute (same unit)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Current level (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Water in the tank now</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Still needed to fill it</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Time to fill (h:mm)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Time to empty at this flow (h:mm)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Water now = capacity × level ÷ 100; still needed = capacity − water now. Time to fill = needed ÷ flow rate, and time to empty = water now ÷ flow rate, shown in hours and minutes. To measure your flow, time how long a bucket of known size takes to fill: a 10-litre bucket in 40 seconds is 15 litres per minute.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Common tank sizes</h2>
   <p>Roof and ground tanks are sold by nominal capacity, but the usable volume depends on the inside dimensions. Typical sizes worked out with the formulas above:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Tank</th><th>Total capacity</th><th>Capacity in cubic metres</th><th>US gallons</th></tr></thead><tbody><tr><td>Box · 200 × 100 × 150 cm</td><td dir="ltr">3,000 L</td><td dir="ltr">3.00 m³</td><td dir="ltr">793</td></tr><tr><td>Box · 150 × 100 × 100 cm</td><td dir="ltr">1,500 L</td><td dir="ltr">1.50 m³</td><td dir="ltr">396</td></tr><tr><td>Upright · Ø 120 × 150 cm</td><td dir="ltr">1,696 L</td><td dir="ltr">1.70 m³</td><td dir="ltr">448</td></tr><tr><td>Upright · Ø 155 × 200 cm</td><td dir="ltr">3,774 L</td><td dir="ltr">3.77 m³</td><td dir="ltr">997</td></tr><tr><td>Horizontal · Ø 100 × 200 cm</td><td dir="ltr">1,571 L</td><td dir="ltr">1.57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">How do I measure a horizontal tank level?</div><div class="faq-a">Put a stick straight down to the bottom and measure the wet part. The calculator uses the circular-segment formula for that height.</div></div>
   <div class="faq-item"><div class="faq-q">US or imperial gallons?</div><div class="faq-a">A US gallon is 3.785 L, an imperial (UK) gallon is 4.546 L. Both are shown.</div></div>
   <div class="faq-item"><div class="faq-q">Why does my tank hold less than its label?</div><div class="faq-a">Labels are often rounded and refer to the gross volume. Wall thickness and the free space under the lid reduce the usable water.</div></div>
+  <div class="faq-item"><div class="faq-q">How long does a 1,000-litre tank take to fill?</div><div class="faq-a">At 15 litres per minute a tank that is a quarter full (250 litres) needs 750 more litres, which takes 50 minutes. Its 250 litres would run out in about 17 minutes at the same rate. From empty it would take 1 hour 7 minutes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,6 +216,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Water Tank Calculator","item":"https://calcrely.com/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Water Tank Calculator","url":"https://calcrely.com/water-tank-calculator.html","description":"Free water tank calculator: capacity of rectangular, vertical and horizontal cylindrical tanks in litres, m³ and US/UK gallons.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many litres are in one cubic metre?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1,000 litres; 1 litre is one cubic decimetre."}}, {"@type": "Question", "name": "How do I measure a horizontal tank level?", "acceptedAnswer": {"@type": "Answer", "text": "Put a stick straight down to the bottom and measure the wet part. The calculator uses the circular-segment formula for that height."}}, {"@type": "Question", "name": "US or imperial gallons?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is 3.785 L, an imperial (UK) gallon is 4.546 L. Both are shown."}}, {"@type": "Question", "name": "Why does my tank hold less than its label?", "acceptedAnswer": {"@type": "Answer", "text": "Labels are often rounded and refer to the gross volume. Wall thickness and the free space under the lid reduce the usable water."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many litres are in one cubic metre?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1,000 litres; 1 litre is one cubic decimetre."}}, {"@type": "Question", "name": "How do I measure a horizontal tank level?", "acceptedAnswer": {"@type": "Answer", "text": "Put a stick straight down to the bottom and measure the wet part. The calculator uses the circular-segment formula for that height."}}, {"@type": "Question", "name": "US or imperial gallons?", "acceptedAnswer": {"@type": "Answer", "text": "A US gallon is 3.785 L, an imperial (UK) gallon is 4.546 L. Both are shown."}}, {"@type": "Question", "name": "Why does my tank hold less than its label?", "acceptedAnswer": {"@type": "Answer", "text": "Labels are often rounded and refer to the gross volume. Wall thickness and the free space under the lid reduce the usable water."}}, {"@type": "Question", "name": "How long does a 1,000-litre tank take to fill?", "acceptedAnswer": {"@type": "Answer", "text": "At 15 litres per minute a tank that is a quarter full (250 litres) needs 750 more litres, which takes 50 minutes. Its 250 litres would run out in about 17 minutes at the same rate. From empty it would take 1 hour 7 minutes."}}]}</script>
 </body>
 </html>

@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>年薪 = 工资 × 每年周期数（12 个月、周数 ÷ 2、周数，或周数 × 天数）。时薪 = 年薪 ÷（每周小时 × 带薪周数），例如 60,000 ÷（40 × 52 = 2,080 小时）= 28.85。月薪 = 年薪 ÷ 12。实际时薪用同样的工资除以实际工作小时：扣除休假天数 ×（每周小时 ÷ 每周天数）。</span></p>
 </div>
 
+<!--shx-->
+<div class="calc" id="shx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>含加班的时薪：周薪、月薪和年薪</h2></div>
+  <p class="desc">反向计算：从时薪出发，加上平时的加班时数，得到每周、每月和每年的税前收入。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="shxR">时薪</label><input id="shxR" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="shxH">每周正常工时</label><input id="shxH" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="shxO">每周加班时数</label><input id="shxO" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="shxM">加班倍数（1.5 = 1.5 倍工资）</label><input id="shxM" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+    <div class="field"><label for="shxW">每年计薪周数</label><input id="shxW" type="number" step="any" min="0" value="52" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每周税前收入</span><span class="big" id="shxWk" dir="ltr">—</span></div>
+    <div class="rrow"><span>每年税前收入</span><b id="shxY" dir="ltr">—</b></div>
+    <div class="rrow"><span>每月税前收入（年 ÷ 12）</span><b id="shxMo" dir="ltr">—</b></div>
+    <div class="rrow"><span>每工作小时平均收入</span><b id="shxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="shxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>周薪 = 时薪 × 正常工时 + 时薪 × 加班倍数 × 加班时数。年薪 = 周薪 × 计薪周数；月薪 = 年薪 ÷ 12。平均时薪把加班溢价分摊到全部工时上。中国《劳动法》第四十四条规定：延长工作时间支付不低于工资的 150%，休息日安排工作又不能补休的支付不低于 200%，法定休假日支付不低于 300%；本计算只用一个倍数。</span></p>
+</div>
+<!--/shx-->
+
 <article class="article"><div class="article-body">
   <h2>常见年薪对应的时薪</h2>
   <p>按每年 52 个带薪周、每周 40 小时（2,080 小时）和 48 小时（2,496 小时）换算：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年薪</th><th>月薪</th><th>周薪</th><th>时薪（每周 40 小时）</th><th>时薪（每周 48 小时）</th></tr></thead><tbody><tr><td dir="ltr">24,000</td><td dir="ltr">2,000.00</td><td dir="ltr">461.54</td><td dir="ltr">11.54</td><td dir="ltr">9.62</td></tr><tr><td dir="ltr">36,000</td><td dir="ltr">3,000.00</td><td dir="ltr">692.31</td><td dir="ltr">17.31</td><td dir="ltr">14.42</td></tr><tr><td dir="ltr">48,000</td><td dir="ltr">4,000.00</td><td dir="ltr">923.08</td><td dir="ltr">23.08</td><td dir="ltr">19.23</td></tr><tr><td dir="ltr">60,000</td><td dir="ltr">5,000.00</td><td dir="ltr">1,153.85</td><td dir="ltr">28.85</td><td dir="ltr">24.04</td></tr><tr><td dir="ltr">75,000</td><td dir="ltr">6,250.00</td><td dir="ltr">1,442.31</td><td dir="ltr">36.06</td><td dir="ltr">30.05</td></tr><tr><td dir="ltr">100,000</td><td dir="ltr">8,333.33</td><td dir="ltr">1,923.08</td><td dir="ltr">48.08</td><td dir="ltr">40.06</td></tr><tr><td dir="ltr">150,000</td><td dir="ltr">12,500.00</td><td dir="ltr">2,884.62</td><td dir="ltr">72.12</td><td dir="ltr">60.10</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">月薪怎么算时薪？</div><div class="faq-a">月薪 × 12 得到年薪，再除以年工作小时。月薪 10,000、每周 40 小时：120,000 ÷ 2,080 = 57.69 元/小时，而不是 10,000 ÷ 160 = 62.5。</div></div>
   <div class="faq-item"><div class="faq-q">21.75 天是什么？</div><div class="faq-a">按 (365 − 104 个周末) ÷ 12 得出的月计薪天数，日工资 = 月薪 ÷ 21.75，时薪 = 日工资 ÷ 8。与本计算器默认设置的结果非常接近。</div></div>
   <div class="faq-item"><div class="faq-q">要不要计入年假和节假日？</div><div class="faq-a">合同时薪已包含带薪假期。把天数填入休假栏，可以看到每个实际工作小时的收入。</div></div>
+  <div class="faq-item"><div class="faq-q">时薪 25、每周加班 5 小时，收入是多少？</div><div class="faq-a">按 1.5 倍计算：40 小时 × 25 加 5 小时 × 37.50，每周 1,187.50；按 52 周计每年 61,750，约每月 5,145.83，平均每工作小时 26.39。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +214,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"工资换算时薪计算器","item":"https://calcrely.com/zh/salary-to-hourly-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"工资换算时薪计算器","url":"https://calcrely.com/zh/salary-to-hourly-calculator.html","description":"免费工资换算时薪计算器：把年薪、月薪、双周薪、周薪或日薪换算成时薪，同时显示日薪、周薪、月薪、年薪，以及扣除带薪假期后的实际时薪。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年薪怎么换算成时薪？", "acceptedAnswer": {"@type": "Answer", "text": "用年薪除以一年的工作小时数。每周 40 小时、52 周共 2,080 小时，年薪 60,000 即每小时 28.85。"}}, {"@type": "Question", "name": "月薪怎么算时薪？", "acceptedAnswer": {"@type": "Answer", "text": "月薪 × 12 得到年薪，再除以年工作小时。月薪 10,000、每周 40 小时：120,000 ÷ 2,080 = 57.69 元/小时，而不是 10,000 ÷ 160 = 62.5。"}}, {"@type": "Question", "name": "21.75 天是什么？", "acceptedAnswer": {"@type": "Answer", "text": "按 (365 − 104 个周末) ÷ 12 得出的月计薪天数，日工资 = 月薪 ÷ 21.75，时薪 = 日工资 ÷ 8。与本计算器默认设置的结果非常接近。"}}, {"@type": "Question", "name": "要不要计入年假和节假日？", "acceptedAnswer": {"@type": "Answer", "text": "合同时薪已包含带薪假期。把天数填入休假栏，可以看到每个实际工作小时的收入。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "年薪怎么换算成时薪？", "acceptedAnswer": {"@type": "Answer", "text": "用年薪除以一年的工作小时数。每周 40 小时、52 周共 2,080 小时，年薪 60,000 即每小时 28.85。"}}, {"@type": "Question", "name": "月薪怎么算时薪？", "acceptedAnswer": {"@type": "Answer", "text": "月薪 × 12 得到年薪，再除以年工作小时。月薪 10,000、每周 40 小时：120,000 ÷ 2,080 = 57.69 元/小时，而不是 10,000 ÷ 160 = 62.5。"}}, {"@type": "Question", "name": "21.75 天是什么？", "acceptedAnswer": {"@type": "Answer", "text": "按 (365 − 104 个周末) ÷ 12 得出的月计薪天数，日工资 = 月薪 ÷ 21.75，时薪 = 日工资 ÷ 8。与本计算器默认设置的结果非常接近。"}}, {"@type": "Question", "name": "要不要计入年假和节假日？", "acceptedAnswer": {"@type": "Answer", "text": "合同时薪已包含带薪假期。把天数填入休假栏，可以看到每个实际工作小时的收入。"}}, {"@type": "Question", "name": "时薪 25、每周加班 5 小时，收入是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 1.5 倍计算：40 小时 × 25 加 5 小时 × 37.50，每周 1,187.50；按 52 周计每年 61,750，约每月 5,145.83，平均每工作小时 26.39。"}}]}</script>
 </body>
 </html>

@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每一步把被除数的下一位数字落下来，用当前的数除以除数，再乘回去并相减。小数部分通过补零继续计算；当余数重复出现时，此后的数字就会循环，并用括号标出。四舍五入采用“五入”规则。</span></p>
 </div>
 
+<!--ldx-->
+<div class="calc" id="ldx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>商、余数、带分数与循环小数</h2></div>
+  <p class="desc">同一个整数除法的四种写法：带余数的商、最简带分数，以及把循环节写在括号里的精确小数。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ldxA">被除数（整数）</label><input id="ldxA" type="number" step="1" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="ldxB">除数（整数）</label><input id="ldxB" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>商</span><b id="ldxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>余数</span><b id="ldxR" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">带分数</span><span class="big" id="ldxMx" dir="ltr">—</span></div>
+    <div class="rrow"><span>精确小数（括号内为循环节）</span><b id="ldxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ldxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>被除数 = 除数 × 商 + 余数，且 0 ≤ 余数 < 除数。带分数 = 商加上余数 ÷ 除数，并用最大公约数约分。小数位由继续做长除法得到；一旦余数重复，两者之间的数字就无限循环，所以 22 ÷ 7 = 3.(142857) 表示 3.142857142857…。最多显示 60 位小数。</span></p>
+</div>
+<!--/ldx-->
+
 <article class="article"><div class="article-body">
   <h2>长除法的计算方法</h2>
   <p>长除法把一个大的除法拆成若干个小除法：从被除数的最高位开始，取足够的位数使其不小于除数，看除数能商几；把这个数字写进商里，与除数相乘后相减，再落下下一位数字。重复直到所有数字用完，剩下的就是余数。以 1234 ÷ 7 为例：12 ÷ 7 = 1 余 5，53 ÷ 7 = 7 余 4，44 ÷ 7 = 6 余 2，所以结果是 176 余 2。</p><p>更多示例（括号内为循环节）：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>#</th><th>除法</th><th>商</th><th>余数</th><th>精确小数（括号内为循环节）</th></tr></thead><tbody><tr><td>示例 1</td><td dir="ltr">100 ÷ 8</td><td dir="ltr">12</td><td dir="ltr">4</td><td dir="ltr">12.5</td></tr><tr><td>示例 2</td><td dir="ltr">22 ÷ 7</td><td dir="ltr">3</td><td dir="ltr">1</td><td dir="ltr">3.(142857)</td></tr><tr><td>示例 3</td><td dir="ltr">1 ÷ 6</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0.1(6)</td></tr><tr><td>示例 4</td><td dir="ltr">1000 ÷ 37</td><td dir="ltr">27</td><td dir="ltr">1</td><td dir="ltr">27.(027)</td></tr><tr><td>示例 5</td><td dir="ltr">7 ÷ 12</td><td dir="ltr">0</td><td dir="ltr">7</td><td dir="ltr">0.58(3)</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">如何把余数化成小数？</div><div class="faq-a">用余数除以除数：2 ÷ 7 = 0.285714…，所以 1234 ÷ 7 = 176.285714…；也可以在小数点后补零继续做长除法。</div></div>
   <div class="faq-item"><div class="faq-q">小数中的括号是什么意思？</div><div class="faq-a">括号内的数字无限循环：22 ÷ 7 = 3.(142857) 表示 3.142857142857…</div></div>
   <div class="faq-item"><div class="faq-q">可以除小数吗？</div><div class="faq-a">把两个数同时乘以相同的 10 的幂，直到都变成整数：12.5 ÷ 0.25 等同于 1250 ÷ 25 = 50。</div></div>
+  <div class="faq-item"><div class="faq-q">22 ÷ 7 用余数和小数分别怎么写？</div><div class="faq-a">22 ÷ 7 = 3 余 1，带分数为 3 1/7。写成小数是 3.(142857)，六位数字 142857 无限循环。它接近 π，但不等于 π。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"长除法计算器","item":"https://calcrely.com/zh/long-division-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"长除法计算器","url":"https://calcrely.com/zh/long-division-calculator.html","description":"免费长除法计算器：逐步计算整数除法，得出商和余数、括号标出循环节的精确小数、四舍五入后的小数、带分数以及验算式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "除法中的余数是什么？", "acceptedAnswer": {"@type": "Answer", "text": "当除数不能再从剩下的数中商出时剩余的部分。余数总是大于或等于 0 且小于除数。1234 ÷ 7 的余数是 2。"}}, {"@type": "Question", "name": "如何把余数化成小数？", "acceptedAnswer": {"@type": "Answer", "text": "用余数除以除数：2 ÷ 7 = 0.285714…，所以 1234 ÷ 7 = 176.285714…；也可以在小数点后补零继续做长除法。"}}, {"@type": "Question", "name": "小数中的括号是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "括号内的数字无限循环：22 ÷ 7 = 3.(142857) 表示 3.142857142857…"}}, {"@type": "Question", "name": "可以除小数吗？", "acceptedAnswer": {"@type": "Answer", "text": "把两个数同时乘以相同的 10 的幂，直到都变成整数：12.5 ÷ 0.25 等同于 1250 ÷ 25 = 50。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "除法中的余数是什么？", "acceptedAnswer": {"@type": "Answer", "text": "当除数不能再从剩下的数中商出时剩余的部分。余数总是大于或等于 0 且小于除数。1234 ÷ 7 的余数是 2。"}}, {"@type": "Question", "name": "如何把余数化成小数？", "acceptedAnswer": {"@type": "Answer", "text": "用余数除以除数：2 ÷ 7 = 0.285714…，所以 1234 ÷ 7 = 176.285714…；也可以在小数点后补零继续做长除法。"}}, {"@type": "Question", "name": "小数中的括号是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "括号内的数字无限循环：22 ÷ 7 = 3.(142857) 表示 3.142857142857…"}}, {"@type": "Question", "name": "可以除小数吗？", "acceptedAnswer": {"@type": "Answer", "text": "把两个数同时乘以相同的 10 的幂，直到都变成整数：12.5 ÷ 0.25 等同于 1250 ÷ 25 = 50。"}}, {"@type": "Question", "name": "22 ÷ 7 用余数和小数分别怎么写？", "acceptedAnswer": {"@type": "Answer", "text": "22 ÷ 7 = 3 余 1，带分数为 3 1/7。写成小数是 3.(142857)，六位数字 142857 无限循环。它接近 π，但不等于 π。"}}]}</script>
 </body>
 </html>

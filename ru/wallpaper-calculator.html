@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Периметр = 2 × (длина + ширина). Проёмы переводятся в ширину стены (площадь ÷ высота) и вычитаются. Полосы = ширина оклейки ÷ ширина рулона, с округлением вверх. Длина полосы = высота + раппорт; полос из рулона = длина рулона ÷ длина полосы, вниз. Рулоны = полосы ÷ полос из рулона, вверх. Расчёт только по площади — нижняя граница.</span></p>
 </div>
 
+<!--wlx-->
+<div class="calc" id="wlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Обои на потолок</h2></div>
+  <p class="desc">На потолке полосы идут поперёк комнаты: их число зависит от длины, а каждая полоса равна ширине комнаты. Введите размеры потолка и рулона — получите число полос и рулонов.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wlxU">Единицы</label><select id="wlxU"><option value="m" selected>Метрические (м, см)</option><option value="ft">Имперские (ft, in)</option></select></div>
+    <div class="field"><label for="wlxL">Длина потолка (м или ft)</label><input id="wlxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="wlxW">Ширина потолка по направлению полос (м или ft)</label><input id="wlxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRw">Ширина рулона (см или in)</label><input id="wlxRw" type="number" step="any" min="0" value="53" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRl">Длина рулона (м или ft)</label><input id="wlxRl" type="number" step="any" min="0" value="10.05" inputmode="decimal"></div>
+    <div class="field"><label for="wlxP">Раппорт (см или in, 0 если нет)</label><input id="wlxP" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Нужно полос</span><b id="wlxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Длина одной полосы (м или ft)</span><b id="wlxSl" dir="ltr">—</b></div>
+    <div class="rrow"><span>Полос из рулона</span><b id="wlxPr" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Купить рулонов</span><span class="big" id="wlxR" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Полосы = длина потолка ÷ ширина рулона, с округлением вверх. Полоса = ширина потолка + 10 см (4 in) на подрезку, с округлением вверх до целого числа раппортов. Полос из рулона = длина рулона ÷ длина полосы, с округлением вниз; рулоны = полосы ÷ полос из рулона, вверх. Клейте полосы параллельно главному окну, чтобы стыки не давали тени.</span></p>
+</div>
+<!--/wlx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример: комната 4 × 3,5 м</h2>
   <p>У комнаты 4 × 3,5 м со стенами 2,5 м периметр 15 м и 37,5 м² стен; без 3,5 м² дверей и окон остаётся 34 м². Рулоны 53 см × 10,05 м: нужно 26 полос, из рулона выходит 4 — итого 7 рулонов; при раппорте 64 см — 3 полосы из рулона и 9 рулонов.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Комната (стены 2,5 м, если не указано)</th><th>Рулонов без раппорта</th><th>Рулонов, раппорт 64 см</th><th>Рулонов, стены 2,7 м</th></tr></thead><tbody><tr><td>3 × 3,0 m</td><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">8</td></tr><tr><td>4 × 3,5 m</td><td dir="ltr">8</td><td dir="ltr">10</td><td dir="ltr">10</td></tr><tr><td>5 × 4,0 m</td><td dir="ltr">9</td><td dir="ltr">12</td><td dir="ltr">12</td></tr><tr><td>6 × 5,0 m</td><td dir="ltr">11</td><td dir="ltr">14</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Почему не поделить площадь стен на площадь рулона?</div><div class="faq-a">Полосы должны быть во всю высоту, обрезки пропадают; метод полос считает реальные отрезы.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое раппорт?</div><div class="faq-a">Расстояние по вертикали, через которое рисунок повторяется; его добавляют к каждой полосе.</div></div>
   <div class="faq-item"><div class="faq-q">Нужен ли запасной рулон?</div><div class="faq-a">Обычно оставляют один из той же партии для ремонта.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько рулонов обоев нужно на потолок 4 × 3 м?</div><div class="faq-a">Со стандартными рулонами 53 см × 10,05 м и полосами поперёк 3 м нужно 8 полос по 3,10 м. Из рулона выходит 3 полосы, значит нужно 3 рулона (больше при крупном раппорте).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор обоев","item":"https://calcrely.com/ru/wallpaper-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор обоев","url":"https://calcrely.com/ru/wallpaper-calculator.html","description":"Бесплатный калькулятор обоев: количество рулонов по размерам комнаты, высоте стен, дверям и окнам, ширине и длине рулона и раппорту — методом подсчёта полос.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рулонов на комнату 4 × 3,5 м?", "acceptedAnswer": {"@type": "Answer", "text": "Около 7 рулонов 53 см × 10,05 м при стенах 2,5 м за вычетом 3,5 м² проёмов; 9 при раппорте 64 см."}}, {"@type": "Question", "name": "Почему не поделить площадь стен на площадь рулона?", "acceptedAnswer": {"@type": "Answer", "text": "Полосы должны быть во всю высоту, обрезки пропадают; метод полос считает реальные отрезы."}}, {"@type": "Question", "name": "Что такое раппорт?", "acceptedAnswer": {"@type": "Answer", "text": "Расстояние по вертикали, через которое рисунок повторяется; его добавляют к каждой полосе."}}, {"@type": "Question", "name": "Нужен ли запасной рулон?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно оставляют один из той же партии для ремонта."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рулонов на комнату 4 × 3,5 м?", "acceptedAnswer": {"@type": "Answer", "text": "Около 7 рулонов 53 см × 10,05 м при стенах 2,5 м за вычетом 3,5 м² проёмов; 9 при раппорте 64 см."}}, {"@type": "Question", "name": "Почему не поделить площадь стен на площадь рулона?", "acceptedAnswer": {"@type": "Answer", "text": "Полосы должны быть во всю высоту, обрезки пропадают; метод полос считает реальные отрезы."}}, {"@type": "Question", "name": "Что такое раппорт?", "acceptedAnswer": {"@type": "Answer", "text": "Расстояние по вертикали, через которое рисунок повторяется; его добавляют к каждой полосе."}}, {"@type": "Question", "name": "Нужен ли запасной рулон?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно оставляют один из той же партии для ремонта."}}, {"@type": "Question", "name": "Сколько рулонов обоев нужно на потолок 4 × 3 м?", "acceptedAnswer": {"@type": "Answer", "text": "Со стандартными рулонами 53 см × 10,05 м и полосами поперёк 3 м нужно 8 полос по 3,10 м. Из рулона выходит 3 полосы, значит нужно 3 рулона (больше при крупном раппорте)."}}]}</script>
 </body>
 </html>

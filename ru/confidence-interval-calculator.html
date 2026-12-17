@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Стандартная ошибка SE = s ÷ √n. Предельная ошибка EBM = критическое значение × SE. Интервал: от x̄ − EBM до x̄ + EBM. Критическое значение оставляет (1 − CL) ÷ 2 в каждом хвосте: z* = 1,645, 1,960 или 2,576 для 90, 95 или 99 % либо t* распределения Стьюдента с n − 1 степенями свободы.</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Размер выборки для опроса</h2></div>
+  <p class="desc">Спланируйте опрос: выберите уровень доверия и нужную погрешность и узнайте, сколько ответов нужно. Если генеральная совокупность небольшая, укажите её размер.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">Уровень доверия</label><select id="cixC"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></div>
+    <div class="field"><label for="cixE">Погрешность (± %)</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cixP">Ожидаемая доля (%), 50 если неизвестна</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="cixN">Размер совокупности (0 = очень большая)</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужно ответов</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужно для очень большой совокупности</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Критическое значение z</span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>n₀ = z² × p × (1 − p) ÷ E², где p — ожидаемая доля, E — погрешность, обе в долях единицы. Для совокупности из N человек n = n₀ ÷ (1 + (n₀ − 1) ÷ N). Результаты округляются вверх. p = 50 % даёт самую большую и надёжную выборку. Предполагается простая случайная выборка; смещение из-за того, кто соглашается отвечать, не учитывается.</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>Критические значения при 95 %</h2>
   <p>Для малых выборок t* заметно больше z*, поэтому интервал шире.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t* (95 %, df = n − 1)</th><th>z* (95 %)</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2,7764</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2,2622</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2,0639</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2,0452</td><td dir="ltr">1,9600</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Когда использовать t вместо z?</div><div class="faq-a">Когда стандартное отклонение генеральной совокупности неизвестно и оценивается выборочным s — это обычный случай. z — только если σ известно.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое предельная ошибка?</div><div class="faq-a">Половина ширины интервала: критическое значение × стандартная ошибка (EBM).</div></div>
   <div class="faq-item"><div class="faq-q">Как сузить интервал?</div><div class="faq-a">Увеличить выборку (ошибка уменьшается с √n) или согласиться на меньший уровень доверия.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько человек опросить для погрешности 5 %?</div><div class="faq-a">При уровне доверия 95 % и самом осторожном допущении p = 50 % для большой совокупности нужно 385 ответов. Если всего 1 000 человек, достаточно 278 ответов.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор доверительного интервала (среднее)","item":"https://calcrely.com/ru/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор доверительного интервала (среднее)","url":"https://calcrely.com/ru/confidence-interval-calculator.html","description":"Бесплатный калькулятор доверительного интервала для среднего: введите выборочное среднее, стандартное отклонение и объём выборки и получите интервал.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать 95-процентный доверительный интервал?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите стандартную ошибку s ÷ √n, умножьте её на критическое значение (1,96 для z или t* с n − 1 степенями свободы) и прибавьте результат к выборочному среднему и вычтите из него."}}, {"@type": "Question", "name": "Когда использовать t вместо z?", "acceptedAnswer": {"@type": "Answer", "text": "Когда стандартное отклонение генеральной совокупности неизвестно и оценивается выборочным s — это обычный случай. z — только если σ известно."}}, {"@type": "Question", "name": "Что такое предельная ошибка?", "acceptedAnswer": {"@type": "Answer", "text": "Половина ширины интервала: критическое значение × стандартная ошибка (EBM)."}}, {"@type": "Question", "name": "Как сузить интервал?", "acceptedAnswer": {"@type": "Answer", "text": "Увеличить выборку (ошибка уменьшается с √n) или согласиться на меньший уровень доверия."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать 95-процентный доверительный интервал?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите стандартную ошибку s ÷ √n, умножьте её на критическое значение (1,96 для z или t* с n − 1 степенями свободы) и прибавьте результат к выборочному среднему и вычтите из него."}}, {"@type": "Question", "name": "Когда использовать t вместо z?", "acceptedAnswer": {"@type": "Answer", "text": "Когда стандартное отклонение генеральной совокупности неизвестно и оценивается выборочным s — это обычный случай. z — только если σ известно."}}, {"@type": "Question", "name": "Что такое предельная ошибка?", "acceptedAnswer": {"@type": "Answer", "text": "Половина ширины интервала: критическое значение × стандартная ошибка (EBM)."}}, {"@type": "Question", "name": "Как сузить интервал?", "acceptedAnswer": {"@type": "Answer", "text": "Увеличить выборку (ошибка уменьшается с √n) или согласиться на меньший уровень доверия."}}, {"@type": "Question", "name": "Сколько человек опросить для погрешности 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "При уровне доверия 95 % и самом осторожном допущении p = 50 % для большой совокупности нужно 385 ответов. Если всего 1 000 человек, достаточно 278 ответов."}}]}</script>
 </body>
 </html>

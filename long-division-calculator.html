@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each step brings down the next digit of the dividend, divides the running number by the divisor, multiplies back and subtracts. The decimal part continues by bringing down zeros; when a remainder repeats, the digits repeat from there on, and they are shown in brackets. The rounded decimal uses round half up.</span></p>
 </div>
 
+<!--ldx-->
+<div class="calc" id="ldx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quotient, Remainder, Mixed Number and Repeating Decimal</h2></div>
+  <p class="desc">Write the same division of whole numbers four ways: quotient with remainder, a simplified mixed number, and the exact decimal with its repeating digits in brackets.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ldxA">Dividend (whole number)</label><input id="ldxA" type="number" step="1" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="ldxB">Divisor (whole number)</label><input id="ldxB" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Quotient</span><b id="ldxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Remainder</span><b id="ldxR" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mixed number</span><span class="big" id="ldxMx" dir="ltr">—</span></div>
+    <div class="rrow"><span>Exact decimal (repeating part in brackets)</span><b id="ldxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ldxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Quotient and remainder: dividend = divisor × quotient + remainder, with 0 ≤ remainder < divisor. Mixed number = quotient and remainder ÷ divisor, reduced by their greatest common divisor. The decimal digits come from continuing the long division; as soon as a remainder repeats, the digits between repeat forever, so 22 ÷ 7 = 3.(142857) means 3.142857142857… Up to 60 decimals are shown.</span></p>
+</div>
+<!--/ldx-->
+
 <article class="article"><div class="article-body">
   <h2>How long division works</h2>
   <p>Long division breaks a large division into small ones. Write the dividend, take as few leading digits as needed to reach at least the divisor, and ask how many times the divisor fits. Write that digit in the quotient, multiply it by the divisor, subtract, and bring down the next digit. Repeat until all digits are used: what is left is the remainder. For 1234 ÷ 7: 12 ÷ 7 = 1 rest 5, 53 ÷ 7 = 7 rest 4, 44 ÷ 7 = 6 rest 2, so the answer is 176 remainder 2.</p><p>A few more examples, with repeating decimals in brackets:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>#</th><th>Division</th><th>Quotient</th><th>Remainder</th><th>Exact decimal (repeating part in brackets)</th></tr></thead><tbody><tr><td>Example 1</td><td dir="ltr">100 ÷ 8</td><td dir="ltr">12</td><td dir="ltr">4</td><td dir="ltr">12.5</td></tr><tr><td>Example 2</td><td dir="ltr">22 ÷ 7</td><td dir="ltr">3</td><td dir="ltr">1</td><td dir="ltr">3.(142857)</td></tr><tr><td>Example 3</td><td dir="ltr">1 ÷ 6</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0.1(6)</td></tr><tr><td>Example 4</td><td dir="ltr">1000 ÷ 37</td><td dir="ltr">27</td><td dir="ltr">1</td><td dir="ltr">27.(027)</td></tr><tr><td>Example 5</td><td dir="ltr">7 ÷ 12</td><td dir="ltr">0</td><td dir="ltr">7</td><td dir="ltr">0.58(3)</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">How do I turn a remainder into a decimal?</div><div class="faq-a">Divide the remainder by the divisor: 2 ÷ 7 = 0.285714…, so 1234 ÷ 7 = 176.285714… Or continue the long division with zeros after the decimal point.</div></div>
   <div class="faq-item"><div class="faq-q">What do the brackets in the decimal mean?</div><div class="faq-a">The digits in brackets repeat forever. 22 ÷ 7 = 3.(142857) means 3.142857142857…</div></div>
   <div class="faq-item"><div class="faq-q">Can I divide decimals?</div><div class="faq-a">Multiply both numbers by the same power of 10 until both are whole: 12.5 ÷ 0.25 is the same as 1250 ÷ 25 = 50.</div></div>
+  <div class="faq-item"><div class="faq-q">How do you write 22 ÷ 7 with a remainder and as a decimal?</div><div class="faq-a">22 ÷ 7 = 3 remainder 1, so the mixed number is 3 1/7. As a decimal it is 3.(142857): the six digits 142857 repeat forever. It is close to π but not equal to it.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -188,6 +209,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Long Division Calculator","item":"https://calcrely.com/long-division-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Long Division Calculator","url":"https://calcrely.com/long-division-calculator.html","description":"Free long division calculator: divide whole numbers step by step, get the quotient and remainder, the exact decimal with the repeating part in brackets.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the remainder in division?", "acceptedAnswer": {"@type": "Answer", "text": "The amount left over when the divisor no longer fits into what remains. It is always at least 0 and less than the divisor. In 1234 ÷ 7 the remainder is 2."}}, {"@type": "Question", "name": "How do I turn a remainder into a decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the remainder by the divisor: 2 ÷ 7 = 0.285714…, so 1234 ÷ 7 = 176.285714… Or continue the long division with zeros after the decimal point."}}, {"@type": "Question", "name": "What do the brackets in the decimal mean?", "acceptedAnswer": {"@type": "Answer", "text": "The digits in brackets repeat forever. 22 ÷ 7 = 3.(142857) means 3.142857142857…"}}, {"@type": "Question", "name": "Can I divide decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply both numbers by the same power of 10 until both are whole: 12.5 ÷ 0.25 is the same as 1250 ÷ 25 = 50."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the remainder in division?", "acceptedAnswer": {"@type": "Answer", "text": "The amount left over when the divisor no longer fits into what remains. It is always at least 0 and less than the divisor. In 1234 ÷ 7 the remainder is 2."}}, {"@type": "Question", "name": "How do I turn a remainder into a decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the remainder by the divisor: 2 ÷ 7 = 0.285714…, so 1234 ÷ 7 = 176.285714… Or continue the long division with zeros after the decimal point."}}, {"@type": "Question", "name": "What do the brackets in the decimal mean?", "acceptedAnswer": {"@type": "Answer", "text": "The digits in brackets repeat forever. 22 ÷ 7 = 3.(142857) means 3.142857142857…"}}, {"@type": "Question", "name": "Can I divide decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply both numbers by the same power of 10 until both are whole: 12.5 ÷ 0.25 is the same as 1250 ÷ 25 = 50."}}, {"@type": "Question", "name": "How do you write 22 ÷ 7 with a remainder and as a decimal?", "acceptedAnswer": {"@type": "Answer", "text": "22 ÷ 7 = 3 remainder 1, so the mixed number is 3 1/7. As a decimal it is 3.(142857): the six digits 142857 repeat forever. It is close to π but not equal to it."}}]}</script>
 </body>
 </html>

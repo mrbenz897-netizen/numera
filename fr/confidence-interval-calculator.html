@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Erreur type SE = s ÷ √n. Marge d’erreur EBM = valeur critique × SE. Intervalle = x̄ − EBM à x̄ + EBM. La valeur critique laisse (1 − NC) ÷ 2 dans chaque queue : z* = 1,645, 1,960 ou 2,576 pour 90, 95 ou 99 %, ou t* de la loi de Student à n − 1 degrés de liberté.</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Taille d’échantillon pour un sondage</h2></div>
+  <p class="desc">Préparez un sondage : choisissez le niveau de confiance et la marge d’erreur voulue, et voyez combien de réponses il faut. Indiquez la taille de la population si elle est petite.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">Niveau de confiance</label><select id="cixC"><option value="90">90 %</option><option value="95" selected>95 %</option><option value="99">99 %</option></select></div>
+    <div class="field"><label for="cixE">Marge d’erreur (± %)</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cixP">Proportion attendue (%), 50 si inconnue</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="cixN">Taille de la population (0 = très grande)</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Réponses nécessaires</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nécessaires pour une très grande population</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Valeur critique z</span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>n₀ = z² × p × (1 − p) ÷ E², avec la proportion attendue p et la marge E en décimales. Pour une population de N personnes, n = n₀ ÷ (1 + (n₀ − 1) ÷ N). Les résultats sont arrondis au-dessus. p = 50 % donne l’échantillon le plus grand et le plus sûr. Le calcul suppose un échantillon aléatoire simple ; il ne corrige pas le biais lié à qui choisit de répondre.</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>Valeurs critiques à 95 %</h2>
   <p>Pour les petits échantillons, t* est nettement plus grand que z*, d’où un intervalle plus large.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t* (95 %, ddl = n − 1)</th><th>z* (95 %)</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2,7764</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2,2622</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2,0639</td><td dir="ltr">1,9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2,0452</td><td dir="ltr">1,9600</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Quand utiliser t plutôt que z ?</div><div class="faq-a">Utilisez t quand l’écart type de la population est inconnu et estimé par l’écart type s de l’échantillon – le cas habituel. z seulement si σ est connu.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que la marge d’erreur ?</div><div class="faq-a">La demi-largeur de l’intervalle : valeur critique × erreur type, aussi appelée borne d’erreur de la moyenne (EBM).</div></div>
   <div class="faq-item"><div class="faq-q">Comment réduire la largeur de l’intervalle ?</div><div class="faq-a">Avec un échantillon plus grand (la marge diminue avec √n) ou un niveau de confiance plus faible.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de personnes interroger pour une marge d’erreur de 5 % ?</div><div class="faq-a">Avec 95 % de confiance et l’hypothèse la plus prudente p = 50 %, il faut 385 réponses pour une grande population. Pour une population de 1 000 personnes seulement, 278 réponses suffisent.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’intervalle de confiance (moyenne)","item":"https://calcrely.com/fr/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur d’intervalle de confiance (moyenne)","url":"https://calcrely.com/fr/confidence-interval-calculator.html","description":"Calculateur gratuit d’intervalle de confiance pour une moyenne : saisissez la moyenne, l’écart type et la taille de l’échantillon pour obtenir l’intervalle.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer un intervalle de confiance à 95 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Calculez l’erreur type s ÷ √n, multipliez par la valeur critique (1,96 pour z, ou t* à n − 1 degrés de liberté), puis ajoutez et retranchez le résultat de la moyenne."}}, {"@type": "Question", "name": "Quand utiliser t plutôt que z ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez t quand l’écart type de la population est inconnu et estimé par l’écart type s de l’échantillon – le cas habituel. z seulement si σ est connu."}}, {"@type": "Question", "name": "Qu’est-ce que la marge d’erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "La demi-largeur de l’intervalle : valeur critique × erreur type, aussi appelée borne d’erreur de la moyenne (EBM)."}}, {"@type": "Question", "name": "Comment réduire la largeur de l’intervalle ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec un échantillon plus grand (la marge diminue avec √n) ou un niveau de confiance plus faible."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer un intervalle de confiance à 95 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Calculez l’erreur type s ÷ √n, multipliez par la valeur critique (1,96 pour z, ou t* à n − 1 degrés de liberté), puis ajoutez et retranchez le résultat de la moyenne."}}, {"@type": "Question", "name": "Quand utiliser t plutôt que z ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez t quand l’écart type de la population est inconnu et estimé par l’écart type s de l’échantillon – le cas habituel. z seulement si σ est connu."}}, {"@type": "Question", "name": "Qu’est-ce que la marge d’erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "La demi-largeur de l’intervalle : valeur critique × erreur type, aussi appelée borne d’erreur de la moyenne (EBM)."}}, {"@type": "Question", "name": "Comment réduire la largeur de l’intervalle ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec un échantillon plus grand (la marge diminue avec √n) ou un niveau de confiance plus faible."}}, {"@type": "Question", "name": "Combien de personnes interroger pour une marge d’erreur de 5 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec 95 % de confiance et l’hypothèse la plus prudente p = 50 %, il faut 385 réponses pour une grande population. Pour une population de 1 000 personnes seulement, 278 réponses suffisent."}}]}</script>
 </body>
 </html>

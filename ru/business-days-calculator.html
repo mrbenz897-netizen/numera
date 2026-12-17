@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Проверяется каждый день от начальной до конечной даты (конечная — по выбору): исключаются дни выбранных выходных, затем указанные праздники, выпавшие на рабочие дни; остальное — рабочие дни. «Прибавить рабочие дни» начинает отсчёт со следующего дня после начальной даты и считает только рабочие дни.</span></p>
 </div>
 
+<!--bdx-->
+<div class="calc" id="bdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Рабочие дни в месяце</h2></div>
+  <p class="desc">Выберите любой день месяца и свои выходные — узнаете, сколько в месяце рабочих дней и часов без учёта праздников.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bdxM">Любая дата месяца</label><input id="bdxM" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="bdxWe">Выходные</label><select id="bdxWe"><option value="satsun" selected>Суббота + воскресенье</option><option value="frisat">Пятница + суббота</option><option value="fri">Только пятница</option><option value="sun">Только воскресенье</option></select></div>
+    <div class="field"><label for="bdxHd">Рабочих часов в день</label><input id="bdxHd" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Дней в месяце</span><b id="bdxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Выходных дней</span><b id="bdxE" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Рабочих дней (без учёта праздников)</span><span class="big" id="bdxW" dir="ltr">—</span></div>
+    <div class="rrow"><span>Рабочих часов</span><b id="bdxH" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Считаются все дни выбранного месяца за вычетом выходных. Праздники и переносы зависят от страны и производственного календаря — вычтите приходящиеся на будни сами или воспользуйтесь калькулятором выше со списком праздников. Часы = рабочие дни × часы в день.</span></p>
+</div>
+<!--/bdx-->
+
 <article class="article"><div class="article-body">
   <h2>Как считать рабочие дни</h2>
   <p>С понедельника 14 декабря 2026 года по четверг 31 декабря 2026 года — 18 календарных дней. При выходных сб–вс 4 из них — выходные, остаётся 14 рабочих дней; если 25 декабря праздник — 13. В таблице — рабочие дни по месяцам 2027 года без учёта праздников.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Месяц</th><th>Суббота + воскресенье</th><th>Пятница + суббота</th><th>Только пятница</th></tr></thead><tbody><tr><td>2027-01</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-02</td><td dir="ltr">20</td><td dir="ltr">20</td><td dir="ltr">24</td></tr><tr><td>2027-03</td><td dir="ltr">23</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-04</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">25</td></tr><tr><td>2027-05</td><td dir="ltr">21</td><td dir="ltr">22</td><td dir="ltr">27</td></tr><tr><td>2027-06</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-07</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-08</td><td dir="ltr">22</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-09</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-10</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-11</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-12</td><td dir="ltr">23</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>Итого 2027</td><td dir="ltr">261</td><td dir="ltr">260</td><td dir="ltr">312</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Учитывается ли начальная дата?</div><div class="faq-a">В подсчёте периода — да. При прибавлении отсчёт начинается со следующего рабочего дня.</div></div>
   <div class="faq-item"><div class="faq-q">Как учесть переносы выходных?</div><div class="faq-a">Внесите перенесённые нерабочие дни в поле праздников.</div></div>
   <div class="faq-item"><div class="faq-q">Вычитается ли праздник в выходной?</div><div class="faq-a">Нет, он не вычитается дважды.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько рабочих дней в январе 2027 года без учёта праздников?</div><div class="faq-a">В январе 2027 года 31 день, месяц начинается с пятницы. При выходных в субботу и воскресенье — 10 выходных и 21 рабочий день (168 часов при 8-часовом дне) до вычета праздников. По производственному календарю России новогодние каникулы сократят это число.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор рабочих дней","item":"https://calcrely.com/ru/business-days-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор рабочих дней","url":"https://calcrely.com/ru/business-days-calculator.html","description":"Бесплатный калькулятор рабочих дней: считайте рабочие дни между двумя датами, исключайте выходные (сб–вс или пт–сб) и свои праздники.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рабочих дней в 2027 году?", "acceptedAnswer": {"@type": "Answer", "text": "При выходных сб–вс — 261 будний день без учёта праздников; при пт–сб — 260."}}, {"@type": "Question", "name": "Учитывается ли начальная дата?", "acceptedAnswer": {"@type": "Answer", "text": "В подсчёте периода — да. При прибавлении отсчёт начинается со следующего рабочего дня."}}, {"@type": "Question", "name": "Как учесть переносы выходных?", "acceptedAnswer": {"@type": "Answer", "text": "Внесите перенесённые нерабочие дни в поле праздников."}}, {"@type": "Question", "name": "Вычитается ли праздник в выходной?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, он не вычитается дважды."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рабочих дней в 2027 году?", "acceptedAnswer": {"@type": "Answer", "text": "При выходных сб–вс — 261 будний день без учёта праздников; при пт–сб — 260."}}, {"@type": "Question", "name": "Учитывается ли начальная дата?", "acceptedAnswer": {"@type": "Answer", "text": "В подсчёте периода — да. При прибавлении отсчёт начинается со следующего рабочего дня."}}, {"@type": "Question", "name": "Как учесть переносы выходных?", "acceptedAnswer": {"@type": "Answer", "text": "Внесите перенесённые нерабочие дни в поле праздников."}}, {"@type": "Question", "name": "Вычитается ли праздник в выходной?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, он не вычитается дважды."}}, {"@type": "Question", "name": "Сколько рабочих дней в январе 2027 года без учёта праздников?", "acceptedAnswer": {"@type": "Answer", "text": "В январе 2027 года 31 день, месяц начинается с пятницы. При выходных в субботу и воскресенье — 10 выходных и 21 рабочий день (168 часов при 8-часовом дне) до вычета праздников. По производственному календарю России новогодние каникулы сократят это число."}}]}</script>
 </body>
 </html>

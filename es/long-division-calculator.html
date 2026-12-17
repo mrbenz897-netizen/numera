@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>En cada paso se baja la siguiente cifra del dividendo, se divide el número actual entre el divisor, se multiplica y se resta. La parte decimal continúa bajando ceros; cuando un resto se repite, las cifras se repiten desde ahí y se muestran entre paréntesis. El redondeo es al más cercano (la mitad hacia arriba).</span></p>
 </div>
 
+<!--ldx-->
+<div class="calc" id="ldx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cociente, resto, número mixto y decimal periódico</h2></div>
+  <p class="desc">La misma división de enteros de cuatro formas: cociente y resto, número mixto simplificado y decimal exacto con el periodo entre paréntesis.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ldxA">Dividendo (entero)</label><input id="ldxA" type="number" step="1" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="ldxB">Divisor (entero)</label><input id="ldxB" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Cociente</span><b id="ldxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Resto</span><b id="ldxR" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Número mixto</span><span class="big" id="ldxMx" dir="ltr">—</span></div>
+    <div class="rrow"><span>Decimal exacto (periodo entre paréntesis)</span><b id="ldxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ldxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Dividendo = divisor × cociente + resto, con 0 ≤ resto < divisor. Número mixto = cociente y resto ÷ divisor, simplificado con el máximo común divisor. Los decimales salen de seguir dividiendo; en cuanto un resto se repite, las cifras entre ambos se repiten sin fin: 22 ÷ 7 = 3,(142857) significa 3,142857142857… Se muestran hasta 60 decimales.</span></p>
+</div>
+<!--/ldx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo funciona la división larga</h2>
   <p>La división larga convierte una división grande en varias pequeñas. Toma del principio del dividendo las cifras necesarias para llegar al menos al divisor y pregunta cuántas veces cabe. Escribe esa cifra en el cociente, multiplícala por el divisor, resta y baja la siguiente cifra. Repite hasta usar todas las cifras: lo que queda es el resto. Para 1234 ÷ 7: 12 ÷ 7 = 1 resto 5, 53 ÷ 7 = 7 resto 4, 44 ÷ 7 = 6 resto 2, así que el resultado es 176 resto 2.</p><p>Más ejemplos, con los periodos entre paréntesis:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>#</th><th>División</th><th>Cociente</th><th>Resto</th><th>Decimal exacto (periodo entre paréntesis)</th></tr></thead><tbody><tr><td>Ejemplo 1</td><td dir="ltr">100 ÷ 8</td><td dir="ltr">12</td><td dir="ltr">4</td><td dir="ltr">12,5</td></tr><tr><td>Ejemplo 2</td><td dir="ltr">22 ÷ 7</td><td dir="ltr">3</td><td dir="ltr">1</td><td dir="ltr">3,(142857)</td></tr><tr><td>Ejemplo 3</td><td dir="ltr">1 ÷ 6</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0,1(6)</td></tr><tr><td>Ejemplo 4</td><td dir="ltr">1000 ÷ 37</td><td dir="ltr">27</td><td dir="ltr">1</td><td dir="ltr">27,(027)</td></tr><tr><td>Ejemplo 5</td><td dir="ltr">7 ÷ 12</td><td dir="ltr">0</td><td dir="ltr">7</td><td dir="ltr">0,58(3)</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo paso el resto a decimal?</div><div class="faq-a">Divide el resto entre el divisor: 2 ÷ 7 = 0,285714…, así que 1234 ÷ 7 = 176,285714… O continúa la división larga con ceros después de la coma.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué significan los paréntesis en el decimal?</div><div class="faq-a">Las cifras entre paréntesis se repiten indefinidamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…</div></div>
   <div class="faq-item"><div class="faq-q">¿Puedo dividir decimales?</div><div class="faq-a">Multiplica ambos números por la misma potencia de 10 hasta que sean enteros: 12,5 ÷ 0,25 es lo mismo que 1250 ÷ 25 = 50.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se escribe 22 ÷ 7 con resto y en decimal?</div><div class="faq-a">22 ÷ 7 = 3 y resto 1, es decir, el número mixto 3 1/7. En decimal es 3,(142857): las seis cifras 142857 se repiten sin fin. Se parece a π, pero no es π.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de división larga","item":"https://calcrely.com/es/long-division-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de división larga","url":"https://calcrely.com/es/long-division-calculator.html","description":"Calculadora de división larga gratis: divide paso a paso y obtén cociente, resto, decimal exacto con período, número mixto y comprobación.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el resto de una división?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que sobra cuando el divisor ya no cabe en lo que queda. Siempre es 0 o más y menor que el divisor. En 1234 ÷ 7 el resto es 2."}}, {"@type": "Question", "name": "¿Cómo paso el resto a decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el resto entre el divisor: 2 ÷ 7 = 0,285714…, así que 1234 ÷ 7 = 176,285714… O continúa la división larga con ceros después de la coma."}}, {"@type": "Question", "name": "¿Qué significan los paréntesis en el decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Las cifras entre paréntesis se repiten indefinidamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…"}}, {"@type": "Question", "name": "¿Puedo dividir decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica ambos números por la misma potencia de 10 hasta que sean enteros: 12,5 ÷ 0,25 es lo mismo que 1250 ÷ 25 = 50."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es el resto de una división?", "acceptedAnswer": {"@type": "Answer", "text": "Lo que sobra cuando el divisor ya no cabe en lo que queda. Siempre es 0 o más y menor que el divisor. En 1234 ÷ 7 el resto es 2."}}, {"@type": "Question", "name": "¿Cómo paso el resto a decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el resto entre el divisor: 2 ÷ 7 = 0,285714…, así que 1234 ÷ 7 = 176,285714… O continúa la división larga con ceros después de la coma."}}, {"@type": "Question", "name": "¿Qué significan los paréntesis en el decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Las cifras entre paréntesis se repiten indefinidamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…"}}, {"@type": "Question", "name": "¿Puedo dividir decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica ambos números por la misma potencia de 10 hasta que sean enteros: 12,5 ÷ 0,25 es lo mismo que 1250 ÷ 25 = 50."}}, {"@type": "Question", "name": "¿Cómo se escribe 22 ÷ 7 con resto y en decimal?", "acceptedAnswer": {"@type": "Answer", "text": "22 ÷ 7 = 3 y resto 1, es decir, el número mixto 3 1/7. En decimal es 3,(142857): las seis cifras 142857 se repiten sin fin. Se parece a π, pero no es π."}}]}</script>
 </body>
 </html>

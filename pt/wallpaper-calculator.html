@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Perímetro = 2 × (comprimento + largura). As aberturas viram largura de parede (área ÷ altura) e são descontadas. Faixas = largura a cobrir ÷ largura do rolo, para cima. Comprimento da faixa = altura + repetição; faixas por rolo = comprimento do rolo ÷ comprimento da faixa, para baixo. Rolos = faixas ÷ faixas por rolo, para cima. O cálculo só pela área é um mínimo.</span></p>
 </div>
 
+<!--wlx-->
+<div class="calc" id="wlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Papel de parede para o teto</h2></div>
+  <p class="desc">No teto as faixas atravessam o cômodo: a quantidade depende do comprimento e cada faixa tem a largura do cômodo. Informe as medidas do teto e do rolo para obter faixas e rolos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wlxU">Unidades</label><select id="wlxU"><option value="m" selected>Métrico (m, cm)</option><option value="ft">Imperial (ft, in)</option></select></div>
+    <div class="field"><label for="wlxL">Comprimento do teto (m ou ft)</label><input id="wlxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="wlxW">Largura do teto, sentido das faixas (m ou ft)</label><input id="wlxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRw">Largura do rolo (cm ou in)</label><input id="wlxRw" type="number" step="any" min="0" value="53" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRl">Comprimento do rolo (m ou ft)</label><input id="wlxRl" type="number" step="any" min="0" value="10.05" inputmode="decimal"></div>
+    <div class="field"><label for="wlxP">Repetição da estampa (cm ou in, 0 se não houver)</label><input id="wlxP" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Faixas necessárias</span><b id="wlxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Comprimento de cada faixa (m ou ft)</span><b id="wlxSl" dir="ltr">—</b></div>
+    <div class="rrow"><span>Faixas por rolo</span><b id="wlxPr" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rolos a comprar</span><span class="big" id="wlxR" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Faixas = comprimento do teto ÷ largura do rolo, arredondado para cima. Cada faixa = largura do teto + 10 cm (4 in) para corte, arredondada a um número inteiro de repetições. Faixas por rolo = comprimento do rolo ÷ comprimento da faixa, para baixo; rolos = faixas ÷ faixas por rolo, para cima. Aplique as faixas paralelas à janela principal para que as emendas não façam sombra.</span></p>
+</div>
+<!--/wlx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo: cômodo de 4 × 3,5 m</h2>
   <p>Um cômodo de 4 × 3,5 m com paredes de 2,5 m tem 15 m de perímetro e 37,5 m² de parede; descontando 3,5 m² de portas e janelas, sobram 34 m². Com rolos de 53 cm × 10,05 m são 26 faixas e cada rolo rende 4: 7 rolos; com repetição de 64 cm, 3 faixas por rolo e 9 rolos.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Cômodo (paredes de 2,5 m salvo indicação)</th><th>Rolos sem repetição</th><th>Rolos, repetição 64 cm</th><th>Rolos, paredes de 2,7 m</th></tr></thead><tbody><tr><td>3 × 3,0 m</td><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">8</td></tr><tr><td>4 × 3,5 m</td><td dir="ltr">8</td><td dir="ltr">10</td><td dir="ltr">10</td></tr><tr><td>5 × 4,0 m</td><td dir="ltr">9</td><td dir="ltr">12</td><td dir="ltr">12</td></tr><tr><td>6 × 5,0 m</td><td dir="ltr">11</td><td dir="ltr">14</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Por que não dividir a área pela área do rolo?</div><div class="faq-a">As faixas precisam ter altura inteira e as sobras se perdem; o método das faixas conta cortes reais.</div></div>
   <div class="faq-item"><div class="faq-q">O que é repetição da estampa?</div><div class="faq-a">A distância vertical até a estampa se repetir; soma-se a cada faixa.</div></div>
   <div class="faq-item"><div class="faq-q">Devo comprar um rolo extra?</div><div class="faq-a">É comum guardar um do mesmo lote para reparos.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos rolos de papel de parede preciso para um teto de 4 × 3 m?</div><div class="faq-a">Com rolos padrão de 53 cm × 10,05 m e faixas no sentido dos 3 m, são 8 faixas de 3,10 m. Cada rolo rende 3 faixas, então são 3 rolos (mais se a estampa tiver repetição grande).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -192,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de papel de parede","item":"https://calcrely.com/pt/wallpaper-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de papel de parede","url":"https://calcrely.com/pt/wallpaper-calculator.html","description":"Calculadora de papel de parede gratuita: rolos necessários conforme medidas do cômodo, altura, portas e janelas, tamanho do rolo e repetição da estampa.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos rolos para um cômodo de 4 × 3,5 m?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 7 rolos de 53 cm × 10,05 m com paredes de 2,5 m após descontar 3,5 m² de aberturas; 9 com repetição de 64 cm."}}, {"@type": "Question", "name": "Por que não dividir a área pela área do rolo?", "acceptedAnswer": {"@type": "Answer", "text": "As faixas precisam ter altura inteira e as sobras se perdem; o método das faixas conta cortes reais."}}, {"@type": "Question", "name": "O que é repetição da estampa?", "acceptedAnswer": {"@type": "Answer", "text": "A distância vertical até a estampa se repetir; soma-se a cada faixa."}}, {"@type": "Question", "name": "Devo comprar um rolo extra?", "acceptedAnswer": {"@type": "Answer", "text": "É comum guardar um do mesmo lote para reparos."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos rolos para um cômodo de 4 × 3,5 m?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 7 rolos de 53 cm × 10,05 m com paredes de 2,5 m após descontar 3,5 m² de aberturas; 9 com repetição de 64 cm."}}, {"@type": "Question", "name": "Por que não dividir a área pela área do rolo?", "acceptedAnswer": {"@type": "Answer", "text": "As faixas precisam ter altura inteira e as sobras se perdem; o método das faixas conta cortes reais."}}, {"@type": "Question", "name": "O que é repetição da estampa?", "acceptedAnswer": {"@type": "Answer", "text": "A distância vertical até a estampa se repetir; soma-se a cada faixa."}}, {"@type": "Question", "name": "Devo comprar um rolo extra?", "acceptedAnswer": {"@type": "Answer", "text": "É comum guardar um do mesmo lote para reparos."}}, {"@type": "Question", "name": "Quantos rolos de papel de parede preciso para um teto de 4 × 3 m?", "acceptedAnswer": {"@type": "Answer", "text": "Com rolos padrão de 53 cm × 10,05 m e faixas no sentido dos 3 m, são 8 faixas de 3,10 m. Cada rolo rende 3 faixas, então são 3 rolos (mais se a estampa tiver repetição grande)."}}]}</script>
 </body>
 </html>

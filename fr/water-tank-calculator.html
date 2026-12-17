@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Toutes les dimensions sont converties en décimètres, car 1 dm³ = 1 litre. Pavé : L × l × H. Cylindre vertical : π × r² × H. Cylindre horizontal : π × r² × L ; pour un niveau partiel h, la section mouillée est le segment circulaire r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 gallon US = 3,785412 L, 1 gallon impérial = 4,54609 L. Jours = eau ÷ consommation quotidienne.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Temps de remplissage et de vidange d’une cuve</h2></div>
+  <p class="desc">Combien de temps pour remplir la cuve, et combien de temps dure l’eau qu’elle contient à un débit donné. Saisissez la capacité, le débit par minute et le niveau actuel.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Unité de volume</label><select id="wtxU"><option value="l" selected>Litres</option><option value="gal">Gallons US</option></select></div>
+    <div class="field"><label for="wtxV">Capacité de la cuve</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Débit par minute (même unité)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Niveau actuel (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Eau dans la cuve</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Reste à remplir</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Temps de remplissage (h:mm)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Temps de vidange à ce débit (h:mm)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Eau actuelle = capacité × niveau ÷ 100 ; reste = capacité − eau actuelle. Remplissage = reste ÷ débit ; vidange = eau actuelle ÷ débit, en heures et minutes. Pour mesurer votre débit, chronométrez un seau : 10 litres en 40 secondes font 15 litres par minute.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Tailles de cuves courantes</h2>
   <p>Les cuves sont vendues avec une capacité nominale, mais le volume utile dépend des dimensions intérieures. Quelques tailles typiques calculées avec les formules ci-dessus :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Cuve</th><th>Capacité totale</th><th>Capacité en mètres cubes</th><th>Gallons US</th></tr></thead><tbody><tr><td>Pavé · 200 × 100 × 150 cm</td><td dir="ltr">3 000 L</td><td dir="ltr">3,00 m³</td><td dir="ltr">793</td></tr><tr><td>Pavé · 150 × 100 × 100 cm</td><td dir="ltr">1 500 L</td><td dir="ltr">1,50 m³</td><td dir="ltr">396</td></tr><tr><td>Verticale · Ø 120 × 150 cm</td><td dir="ltr">1 696 L</td><td dir="ltr">1,70 m³</td><td dir="ltr">448</td></tr><tr><td>Verticale · Ø 155 × 200 cm</td><td dir="ltr">3 774 L</td><td dir="ltr">3,77 m³</td><td dir="ltr">997</td></tr><tr><td>Horizontale · Ø 100 × 200 cm</td><td dir="ltr">1 571 L</td><td dir="ltr">1,57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Comment mesurer le niveau d’une cuve horizontale ?</div><div class="faq-a">Descendez une règle verticalement jusqu’au fond et mesurez la partie mouillée. Le calculateur applique la formule du segment circulaire.</div></div>
   <div class="faq-item"><div class="faq-q">Gallons US ou impériaux ?</div><div class="faq-a">Un gallon US vaut 3,785 L, un gallon impérial 4,546 L. Les deux sont affichés.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi ma cuve contient moins que l’étiquette ?</div><div class="faq-a">L’étiquette est souvent arrondie et indique le volume brut ; parois et espace d’air sous le couvercle réduisent l’eau utile.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps pour remplir une cuve de 1 000 litres ?</div><div class="faq-a">À 15 litres par minute, une cuve remplie au quart (250 litres) a besoin de 750 litres, soit 50 minutes. Ses 250 litres s’épuiseraient en 17 minutes environ au même débit. À partir de vide, il faut 1 heure 7 minutes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de capacité de cuve d’eau","item":"https://calcrely.com/fr/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de capacité de cuve d’eau","url":"https://calcrely.com/fr/water-tank-calculator.html","description":"Calculateur de cuve d’eau gratuit : capacité des cuves rectangulaires, cylindriques verticales et horizontales en litres, m³ et gallons US/UK.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de litres dans un mètre cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 1 000 litres ; 1 litre vaut un décimètre cube."}}, {"@type": "Question", "name": "Comment mesurer le niveau d’une cuve horizontale ?", "acceptedAnswer": {"@type": "Answer", "text": "Descendez une règle verticalement jusqu’au fond et mesurez la partie mouillée. Le calculateur applique la formule du segment circulaire."}}, {"@type": "Question", "name": "Gallons US ou impériaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Un gallon US vaut 3,785 L, un gallon impérial 4,546 L. Les deux sont affichés."}}, {"@type": "Question", "name": "Pourquoi ma cuve contient moins que l’étiquette ?", "acceptedAnswer": {"@type": "Answer", "text": "L’étiquette est souvent arrondie et indique le volume brut ; parois et espace d’air sous le couvercle réduisent l’eau utile."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de litres dans un mètre cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 1 000 litres ; 1 litre vaut un décimètre cube."}}, {"@type": "Question", "name": "Comment mesurer le niveau d’une cuve horizontale ?", "acceptedAnswer": {"@type": "Answer", "text": "Descendez une règle verticalement jusqu’au fond et mesurez la partie mouillée. Le calculateur applique la formule du segment circulaire."}}, {"@type": "Question", "name": "Gallons US ou impériaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Un gallon US vaut 3,785 L, un gallon impérial 4,546 L. Les deux sont affichés."}}, {"@type": "Question", "name": "Pourquoi ma cuve contient moins que l’étiquette ?", "acceptedAnswer": {"@type": "Answer", "text": "L’étiquette est souvent arrondie et indique le volume brut ; parois et espace d’air sous le couvercle réduisent l’eau utile."}}, {"@type": "Question", "name": "Combien de temps pour remplir une cuve de 1 000 litres ?", "acceptedAnswer": {"@type": "Answer", "text": "À 15 litres par minute, une cuve remplie au quart (250 litres) a besoin de 750 litres, soit 50 minutes. Ses 250 litres s’épuiseraient en 17 minutes environ au même débit. À partir de vide, il faut 1 heure 7 minutes."}}]}</script>
 </body>
 </html>

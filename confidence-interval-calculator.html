@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Standard error SE = s ÷ √n. Margin of error EBM = critical value × SE. Interval = x̄ − EBM to x̄ + EBM. The critical value leaves (1 − CL) ÷ 2 in each tail: z* = 1.645, 1.960 or 2.576 for 90, 95 or 99 %, or t* from the t distribution with n − 1 degrees of freedom.</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Sample Size for a Survey</h2></div>
+  <p class="desc">Plan a survey or poll: choose the confidence level and the margin of error you want, and see how many responses you need. Enter the population size if it is small.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">Confidence level</label><select id="cixC"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+    <div class="field"><label for="cixE">Margin of error (± %)</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cixP">Expected proportion (%), 50 if unknown</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="cixN">Population size (0 = very large)</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Responses needed</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Needed for a very large population</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Critical value z</span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>n₀ = z² × p × (1 − p) ÷ E², where p is the expected proportion and E the margin of error, both as decimals. For a population of N people, n = n₀ ÷ (1 + (n₀ − 1) ÷ N). Results are rounded up. p = 50% gives the largest, safest sample. This assumes a simple random sample; it does not fix bias from who chooses to answer.</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>Critical values at 95 % confidence</h2>
   <p>For small samples t* is noticeably larger than z*, giving a wider interval.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t* (95 %, df = n − 1)</th><th>z* (95 %)</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2.7764</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2.2622</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2.0639</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2.0452</td><td dir="ltr">1.9600</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">When should I use t instead of z?</div><div class="faq-a">Use t when the population standard deviation is unknown and you estimate it with the sample standard deviation s — the usual case. Use z only when σ is known.</div></div>
   <div class="faq-item"><div class="faq-q">What is the margin of error?</div><div class="faq-a">Half the width of the interval: critical value × standard error. It is also called the error bound for the mean (EBM).</div></div>
   <div class="faq-item"><div class="faq-q">How can I make the interval narrower?</div><div class="faq-a">Collect a larger sample (the margin shrinks with √n) or accept a lower confidence level.</div></div>
+  <div class="faq-item"><div class="faq-q">How many people do I need to survey for a 5% margin of error?</div><div class="faq-a">At 95% confidence and the safest assumption of p = 50%, you need 385 responses for a large population. For a population of only 1,000 people, 278 responses are enough.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,6 +211,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Confidence Interval Calculator (Mean)","item":"https://calcrely.com/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Confidence Interval Calculator (Mean)","url":"https://calcrely.com/confidence-interval-calculator.html","description":"Free confidence interval calculator for a mean: enter the sample mean, standard deviation and sample size to get the interval, margin of error (EBM).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate a 95 % confidence interval?", "acceptedAnswer": {"@type": "Answer", "text": "Compute the standard error s ÷ √n, multiply by the critical value (1.96 for z, or t* with n − 1 degrees of freedom) and add and subtract the result from the sample mean."}}, {"@type": "Question", "name": "When should I use t instead of z?", "acceptedAnswer": {"@type": "Answer", "text": "Use t when the population standard deviation is unknown and you estimate it with the sample standard deviation s — the usual case. Use z only when σ is known."}}, {"@type": "Question", "name": "What is the margin of error?", "acceptedAnswer": {"@type": "Answer", "text": "Half the width of the interval: critical value × standard error. It is also called the error bound for the mean (EBM)."}}, {"@type": "Question", "name": "How can I make the interval narrower?", "acceptedAnswer": {"@type": "Answer", "text": "Collect a larger sample (the margin shrinks with √n) or accept a lower confidence level."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate a 95 % confidence interval?", "acceptedAnswer": {"@type": "Answer", "text": "Compute the standard error s ÷ √n, multiply by the critical value (1.96 for z, or t* with n − 1 degrees of freedom) and add and subtract the result from the sample mean."}}, {"@type": "Question", "name": "When should I use t instead of z?", "acceptedAnswer": {"@type": "Answer", "text": "Use t when the population standard deviation is unknown and you estimate it with the sample standard deviation s — the usual case. Use z only when σ is known."}}, {"@type": "Question", "name": "What is the margin of error?", "acceptedAnswer": {"@type": "Answer", "text": "Half the width of the interval: critical value × standard error. It is also called the error bound for the mean (EBM)."}}, {"@type": "Question", "name": "How can I make the interval narrower?", "acceptedAnswer": {"@type": "Answer", "text": "Collect a larger sample (the margin shrinks with √n) or accept a lower confidence level."}}, {"@type": "Question", "name": "How many people do I need to survey for a 5% margin of error?", "acceptedAnswer": {"@type": "Answer", "text": "At 95% confidence and the safest assumption of p = 50%, you need 385 responses for a large population. For a population of only 1,000 people, 278 responses are enough."}}]}</script>
 </body>
 </html>

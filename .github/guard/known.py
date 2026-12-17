@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 9 (#wlx..#pvx)
+ ('wallpaper-calculator.html', {'wlxU': 'ft', 'wlxL': 14, 'wlxW': 11, 'wlxRw': 20.5, 'wlxRl': 33, 'wlxP': 0}, {'wlxS': A(9, 0), 'wlxSl': A(11.33, 0.005), 'wlxPr': A(2, 0), 'wlxR': A(5, 0)}),
+ ('carb-calculator.html', {'cbxT': 30, 'cbxF': 8, 'cbxS': 6, 'cbxK': 250}, {'cbxN': A(16, 0.05), 'cbxH': A(19, 0.05), 'cbxP': A(48, 0)}),
+ ('confidence-interval-calculator.html', {'cixC': '99', 'cixE': 3, 'cixP': 50, 'cixN': 0}, {'cixS': A(1844, 0), 'cixZ': A(2.576, 0.0005)}),
+ ('salary-to-hourly-calculator.html', {'shxR': 25, 'shxH': 40, 'shxO': 5, 'shxM': 1.5, 'shxW': 52}, {'shxWk': A(1187.5, 0.005), 'shxY': A(61750, 0.005), 'shxMo': A(5145.83, 0.005), 'shxE': A(26.39, 0.005)}),
+ ('business-days-calculator.html', {'bdxM': '2027-02-10', 'bdxWe': 'frisat', 'bdxHd': 8}, {'bdxD': A(28, 0), 'bdxE': A(8, 0), 'bdxW': A(20, 0), 'bdxH': A(160, 0)}),
+ ('long-division-calculator.html', {'ldxA': 22, 'ldxB': 7}, {'ldxQ': A(3, 0), 'ldxR': A(1, 0), 'ldxMx': T('1/7'), 'ldxD': T('(142857)')}),
+ ('surface-area-calculator.html', {'saxA': 94, 'saxV': 60, 'saxK': 0.5}, {'saxA2': A(23.5, 0.00005), 'saxV2': A(7.5, 0.00005), 'saxR2': A(3.1333, 0.00005)}),
+ ('water-tank-calculator.html', {'wtxV': 2000, 'wtxF': 20, 'wtxP': 40}, {'wtxNow': A(800, 0.005), 'wtxNeed': A(1200, 0.005), 'wtxT': T('1:00'), 'wtxE': T('0:40')}),
+ ('cat-age-calculator.html', {'ctxH': 60}, {'ctxY': A(11, 0), 'ctxM': A(0, 0)}),
+ ('paver-calculator.html', {'pvxU': 'ft', 'pvxL': 12, 'pvxW': 10, 'pvxPl': 8, 'pvxPw': 4}, {'pvxP': A(44, 0.005), 'pvxN': A(64, 0), 'pvxI': A(105.78, 0.005)}),
     # 17 Dec 2026 upgrades batch 8 (#gpx..#pfx)
  ('wire-gauge-calculator.html', {'gpxG': '10', 'gpxN': 3}, {'gpxA': A(15.78, 0.005), 'gpxS': T('5 AWG'), 'gpxM': A(16, 0)}),
  ('molecular-weight-calculator.html', {'mlxM': 58.44, 'mlxG': 10, 'mlxT': 2}, {'mlxN': A(0.1711, 0.00005), 'mlxW': A(116.88, 0.005)}),

@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Every calendar day from the start date to the end date (end date optional) is checked: days that fall on the chosen weekend are skipped, then listed holidays that fall on working days are skipped; the rest are business days. “Add business days” moves forward from the day after the start date and counts only working days.</span></p>
 </div>
 
+<!--bdx-->
+<div class="calc" id="bdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Working Days in a Month</h2></div>
+  <p class="desc">Pick any day of the month and your weekend to see how many working days and working hours the month has, before public holidays.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bdxM">Any date in the month</label><input id="bdxM" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="bdxWe">Weekend</label><select id="bdxWe"><option value="satsun" selected>Saturday + Sunday</option><option value="frisat">Friday + Saturday</option><option value="fri">Friday only</option><option value="sun">Sunday only</option></select></div>
+    <div class="field"><label for="bdxHd">Working hours per day</label><input id="bdxHd" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Days in the month</span><b id="bdxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Weekend days</span><b id="bdxE" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Working days (before holidays)</span><span class="big" id="bdxW" dir="ltr">—</span></div>
+    <div class="rrow"><span>Working hours</span><b id="bdxH" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The calculator counts every day of the chosen month and removes the weekend days. Public holidays differ by country and region, so subtract the ones that fall on working days yourself, or use the calculator above with a holiday list. Working hours = working days × hours per day.</span></p>
+</div>
+<!--/bdx-->
+
 <article class="article"><div class="article-body">
   <h2>Counting business days</h2>
   <p>From Monday 14 December 2026 to Thursday 31 December 2026 there are 18 calendar days. With a Saturday–Sunday weekend, 4 of them are weekend days, leaving 14 business days; if 25 December is a holiday, 13 remain. The table shows working days in each month of 2027 for common weekend patterns, before holidays.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Month</th><th>Saturday + Sunday</th><th>Friday + Saturday</th><th>Friday only</th></tr></thead><tbody><tr><td>2027-01</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-02</td><td dir="ltr">20</td><td dir="ltr">20</td><td dir="ltr">24</td></tr><tr><td>2027-03</td><td dir="ltr">23</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-04</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">25</td></tr><tr><td>2027-05</td><td dir="ltr">21</td><td dir="ltr">22</td><td dir="ltr">27</td></tr><tr><td>2027-06</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-07</td><td dir="ltr">22</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-08</td><td dir="ltr">22</td><td dir="ltr">23</td><td dir="ltr">27</td></tr><tr><td>2027-09</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-10</td><td dir="ltr">21</td><td dir="ltr">21</td><td dir="ltr">26</td></tr><tr><td>2027-11</td><td dir="ltr">22</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>2027-12</td><td dir="ltr">23</td><td dir="ltr">22</td><td dir="ltr">26</td></tr><tr><td>Total 2027</td><td dir="ltr">261</td><td dir="ltr">260</td><td dir="ltr">312</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Does the start date count?</div><div class="faq-a">In the range count, yes. When adding business days, counting starts on the next working day.</div></div>
   <div class="faq-item"><div class="faq-q">How do I handle Islamic holidays?</div><div class="faq-a">Type their dates for the year you need in the holidays box, separated by commas.</div></div>
   <div class="faq-item"><div class="faq-q">Are holidays on a weekend subtracted?</div><div class="faq-a">No. A holiday that falls on a weekend day is not removed twice.</div></div>
+  <div class="faq-item"><div class="faq-q">How many working days are there in January 2027?</div><div class="faq-a">January 2027 has 31 days and starts on a Friday. With a Saturday–Sunday weekend it has 10 weekend days and 21 working days (168 hours at 8 hours a day) before public holidays such as 1 January. With a Friday–Saturday weekend it also has 21.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -190,6 +212,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Business Days Calculator","item":"https://calcrely.com/business-days-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Business Days Calculator","url":"https://calcrely.com/business-days-calculator.html","description":"Free business days calculator: count working days between two dates, skip Saturday–Sunday or Friday–Saturday weekends and your own holidays.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many business days are in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With a Saturday–Sunday weekend there are 261 weekdays before public holidays; with a Friday–Saturday weekend, 260."}}, {"@type": "Question", "name": "Does the start date count?", "acceptedAnswer": {"@type": "Answer", "text": "In the range count, yes. When adding business days, counting starts on the next working day."}}, {"@type": "Question", "name": "How do I handle Islamic holidays?", "acceptedAnswer": {"@type": "Answer", "text": "Type their dates for the year you need in the holidays box, separated by commas."}}, {"@type": "Question", "name": "Are holidays on a weekend subtracted?", "acceptedAnswer": {"@type": "Answer", "text": "No. A holiday that falls on a weekend day is not removed twice."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many business days are in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With a Saturday–Sunday weekend there are 261 weekdays before public holidays; with a Friday–Saturday weekend, 260."}}, {"@type": "Question", "name": "Does the start date count?", "acceptedAnswer": {"@type": "Answer", "text": "In the range count, yes. When adding business days, counting starts on the next working day."}}, {"@type": "Question", "name": "How do I handle Islamic holidays?", "acceptedAnswer": {"@type": "Answer", "text": "Type their dates for the year you need in the holidays box, separated by commas."}}, {"@type": "Question", "name": "Are holidays on a weekend subtracted?", "acceptedAnswer": {"@type": "Answer", "text": "No. A holiday that falls on a weekend day is not removed twice."}}, {"@type": "Question", "name": "How many working days are there in January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "January 2027 has 31 days and starts on a Friday. With a Saturday–Sunday weekend it has 10 weekend days and 21 working days (168 hours at 8 hours a day) before public holidays such as 1 January. With a Friday–Saturday weekend it also has 21."}}]}</script>
 </body>
 </html>

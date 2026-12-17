@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Umfang = 2 × (Länge + Breite). Öffnungen werden in Wandbreite umgerechnet (Fläche ÷ Höhe) und abgezogen. Bahnen = zu tapezierende Breite ÷ Rollenbreite, aufgerundet. Bahnlänge = Wandhöhe + Rapport; Bahnen pro Rolle = Rollenlänge ÷ Bahnlänge, abgerundet. Rollen = Bahnen ÷ Bahnen pro Rolle, aufgerundet. Der reine Flächenwert (Nettofläche ÷ Rollenfläche) ist eine Untergrenze.</span></p>
 </div>
 
+<!--wlx-->
+<div class="calc" id="wlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tapete für die Decke</h2></div>
+  <p class="desc">Deckenbahnen laufen quer durch den Raum: Ihre Zahl hängt von der Raumlänge ab, jede Bahn ist so lang wie der Raum breit. Geben Sie Decken- und Rollenmaße ein und erhalten Sie Bahnen und Rollen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wlxU">Einheiten</label><select id="wlxU"><option value="m" selected>Metrisch (m, cm)</option><option value="ft">Imperial (ft, in)</option></select></div>
+    <div class="field"><label for="wlxL">Deckenlänge (m oder ft)</label><input id="wlxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="wlxW">Deckenbreite in Bahnrichtung (m oder ft)</label><input id="wlxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRw">Rollenbreite (cm oder in)</label><input id="wlxRw" type="number" step="any" min="0" value="53" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRl">Rollenlänge (m oder ft)</label><input id="wlxRl" type="number" step="any" min="0" value="10.05" inputmode="decimal"></div>
+    <div class="field"><label for="wlxP">Rapport (cm oder in, 0 ohne)</label><input id="wlxP" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Benötigte Bahnen</span><b id="wlxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Länge je Bahn (m oder ft)</span><b id="wlxSl" dir="ltr">—</b></div>
+    <div class="rrow"><span>Bahnen je Rolle</span><b id="wlxPr" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rollen kaufen</span><span class="big" id="wlxR" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Bahnen = Deckenlänge ÷ Rollenbreite, aufgerundet. Jede Bahn = Deckenbreite + 10 cm (4 in) Zugabe, aufgerundet auf ganze Rapporte. Bahnen je Rolle = Rollenlänge ÷ Bahnlänge, abgerundet; Rollen = Bahnen ÷ Bahnen je Rolle, aufgerundet. Deckenbahnen parallel zum Hauptfenster kleben, damit die Nähte keine Schatten werfen.</span></p>
+</div>
+<!--/wlx-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiel: Raum 4 × 3,5 m</h2>
   <p>Ein Raum von 4 × 3,5 m mit 2,5 m hohen Wänden hat 15 m Umfang und 37,5 m² Wand; abzüglich 3,5 m² Türen und Fenster bleiben 34 m². Mit Rollen 53 cm × 10,05 m brauchen Sie 26 Bahnen, jede Rolle liefert 4 volle Bahnen – also 7 Rollen; bei 64 cm Rapport nur 3 Bahnen pro Rolle und 9 Rollen.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Raum (2,5 m Wände, sofern nicht anders)</th><th>Rollen ohne Rapport</th><th>Rollen, 64 cm Rapport</th><th>Rollen, 2,7 m Wände</th></tr></thead><tbody><tr><td>3 × 3,0 m</td><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">8</td></tr><tr><td>4 × 3,5 m</td><td dir="ltr">8</td><td dir="ltr">10</td><td dir="ltr">10</td></tr><tr><td>5 × 4,0 m</td><td dir="ltr">9</td><td dir="ltr">12</td><td dir="ltr">12</td></tr><tr><td>6 × 5,0 m</td><td dir="ltr">11</td><td dir="ltr">14</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Warum nicht einfach Fläche ÷ Rollenfläche?</div><div class="faq-a">Bahnen müssen raumhoch sein, Reste gehen verloren; die Bahnenmethode zählt echte Bahnen.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Rapport?</div><div class="faq-a">Der senkrechte Abstand, nach dem sich das Muster wiederholt; er kommt zu jeder Bahnlänge hinzu.</div></div>
   <div class="faq-item"><div class="faq-q">Eine Reserverolle kaufen?</div><div class="faq-a">Üblich ist eine Rolle derselben Charge für Reparaturen.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Tapetenrollen brauche ich für eine Decke von 4 × 3 m?</div><div class="faq-a">Mit Standardrollen 53 cm × 10,05 m und Bahnen quer über die 3 m Breite brauchen Sie 8 Bahnen zu 3,10 m. Jede Rolle ergibt 3 Bahnen, also 3 Rollen (mehr bei großem Rapport).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -192,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Tapetenrechner","item":"https://calcrely.com/de/wallpaper-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Tapetenrechner","url":"https://calcrely.com/de/wallpaper-calculator.html","description":"Kostenloser Tapetenrechner: Rollenbedarf aus Raummaßen, Wandhöhe, Türen und Fenstern, Rollenbreite und -länge sowie Rapport berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Rollen für 4 × 3,5 m?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 7 Rollen 53 cm × 10,05 m bei 2,5 m Wänden nach Abzug von 3,5 m² Öffnungen, 9 bei 64 cm Rapport."}}, {"@type": "Question", "name": "Warum nicht einfach Fläche ÷ Rollenfläche?", "acceptedAnswer": {"@type": "Answer", "text": "Bahnen müssen raumhoch sein, Reste gehen verloren; die Bahnenmethode zählt echte Bahnen."}}, {"@type": "Question", "name": "Was ist der Rapport?", "acceptedAnswer": {"@type": "Answer", "text": "Der senkrechte Abstand, nach dem sich das Muster wiederholt; er kommt zu jeder Bahnlänge hinzu."}}, {"@type": "Question", "name": "Eine Reserverolle kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Üblich ist eine Rolle derselben Charge für Reparaturen."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Rollen für 4 × 3,5 m?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 7 Rollen 53 cm × 10,05 m bei 2,5 m Wänden nach Abzug von 3,5 m² Öffnungen, 9 bei 64 cm Rapport."}}, {"@type": "Question", "name": "Warum nicht einfach Fläche ÷ Rollenfläche?", "acceptedAnswer": {"@type": "Answer", "text": "Bahnen müssen raumhoch sein, Reste gehen verloren; die Bahnenmethode zählt echte Bahnen."}}, {"@type": "Question", "name": "Was ist der Rapport?", "acceptedAnswer": {"@type": "Answer", "text": "Der senkrechte Abstand, nach dem sich das Muster wiederholt; er kommt zu jeder Bahnlänge hinzu."}}, {"@type": "Question", "name": "Eine Reserverolle kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Üblich ist eine Rolle derselben Charge für Reparaturen."}}, {"@type": "Question", "name": "Wie viele Tapetenrollen brauche ich für eine Decke von 4 × 3 m?", "acceptedAnswer": {"@type": "Answer", "text": "Mit Standardrollen 53 cm × 10,05 m und Bahnen quer über die 3 m Breite brauchen Sie 8 Bahnen zu 3,10 m. Jede Rolle ergibt 3 Bahnen, also 3 Rollen (mehr bei großem Rapport)."}}]}</script>
 </body>
 </html>

@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Все размеры переводятся в дециметры, так как 1 дм³ = 1 литр. Прямоугольный: Д × Ш × В. Вертикальный цилиндр: π × r² × В. Горизонтальный цилиндр: π × r² × Д; при частичном уровне h смоченное сечение — круговой сегмент r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 галлон США = 3,785412 л, 1 имперский галлон = 4,54609 л. Дни = вода ÷ суточный расход.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Время наполнения и опорожнения бака</h2></div>
+  <p class="desc">Сколько времени нужно, чтобы наполнить бак, и на сколько хватит воды в нём при заданном расходе. Введите объём, расход в минуту и текущий уровень.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Единица объёма</label><select id="wtxU"><option value="l" selected>Литры</option><option value="gal">Галлоны США</option></select></div>
+    <div class="field"><label for="wtxV">Объём бака</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Расход в минуту (те же единицы)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Текущий уровень (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Воды в баке сейчас</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Осталось долить</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Время наполнения (ч:мм)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Время опорожнения при этом расходе (ч:мм)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Вода сейчас = объём × уровень ÷ 100; осталось = объём − вода сейчас. Наполнение = осталось ÷ расход, опорожнение = вода сейчас ÷ расход, в часах и минутах. Чтобы измерить расход, засеките время наполнения ведра: 10 литров за 40 секунд — это 15 литров в минуту.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Типичные размеры баков</h2>
   <p>Баки продаются по номинальному объёму, но полезный объём зависит от внутренних размеров. Типичные варианты, рассчитанные по формулам выше:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Бак</th><th>Полный объём</th><th>Объём в кубометрах</th><th>Галлоны США</th></tr></thead><tbody><tr><td>Прямоугольный · 200 × 100 × 150 cm</td><td dir="ltr">3 000 L</td><td dir="ltr">3,00 m³</td><td dir="ltr">793</td></tr><tr><td>Прямоугольный · 150 × 100 × 100 cm</td><td dir="ltr">1 500 L</td><td dir="ltr">1,50 m³</td><td dir="ltr">396</td></tr><tr><td>Вертикальный · Ø 120 × 150 cm</td><td dir="ltr">1 696 L</td><td dir="ltr">1,70 m³</td><td dir="ltr">448</td></tr><tr><td>Вертикальный · Ø 155 × 200 cm</td><td dir="ltr">3 774 L</td><td dir="ltr">3,77 m³</td><td dir="ltr">997</td></tr><tr><td>Горизонтальный · Ø 100 × 200 cm</td><td dir="ltr">1 571 L</td><td dir="ltr">1,57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Как измерить уровень в горизонтальном баке?</div><div class="faq-a">Опустите рейку вертикально до дна и измерьте мокрую часть. Калькулятор применяет формулу кругового сегмента.</div></div>
   <div class="faq-item"><div class="faq-q">Галлоны США или имперские?</div><div class="faq-a">Галлон США — 3,785 л, имперский — 4,546 л. Показаны оба.</div></div>
   <div class="faq-item"><div class="faq-q">Почему мой бак вмещает меньше, чем указано?</div><div class="faq-a">Маркировка часто округлена и означает полный объём; стенки и воздух под крышкой уменьшают полезный запас.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько наполняется бак на 1 000 литров?</div><div class="faq-a">При 15 литрах в минуту баку, заполненному на четверть (250 литров), нужно ещё 750 литров — это 50 минут. Его 250 литров при том же расходе закончатся примерно за 17 минут. С нуля наполнение займёт 1 час 7 минут.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор объёма бака для воды","item":"https://calcrely.com/ru/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор объёма бака для воды","url":"https://calcrely.com/ru/water-tank-calculator.html","description":"Бесплатный калькулятор объёма бака для воды: вместимость прямоугольных, вертикальных и горизонтальных цилиндрических ёмкостей в литрах, м³ и галлонах США/UK.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько литров в кубометре?", "acceptedAnswer": {"@type": "Answer", "text": "Ровно 1 000 литров; 1 литр — это один кубический дециметр."}}, {"@type": "Question", "name": "Как измерить уровень в горизонтальном баке?", "acceptedAnswer": {"@type": "Answer", "text": "Опустите рейку вертикально до дна и измерьте мокрую часть. Калькулятор применяет формулу кругового сегмента."}}, {"@type": "Question", "name": "Галлоны США или имперские?", "acceptedAnswer": {"@type": "Answer", "text": "Галлон США — 3,785 л, имперский — 4,546 л. Показаны оба."}}, {"@type": "Question", "name": "Почему мой бак вмещает меньше, чем указано?", "acceptedAnswer": {"@type": "Answer", "text": "Маркировка часто округлена и означает полный объём; стенки и воздух под крышкой уменьшают полезный запас."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько литров в кубометре?", "acceptedAnswer": {"@type": "Answer", "text": "Ровно 1 000 литров; 1 литр — это один кубический дециметр."}}, {"@type": "Question", "name": "Как измерить уровень в горизонтальном баке?", "acceptedAnswer": {"@type": "Answer", "text": "Опустите рейку вертикально до дна и измерьте мокрую часть. Калькулятор применяет формулу кругового сегмента."}}, {"@type": "Question", "name": "Галлоны США или имперские?", "acceptedAnswer": {"@type": "Answer", "text": "Галлон США — 3,785 л, имперский — 4,546 л. Показаны оба."}}, {"@type": "Question", "name": "Почему мой бак вмещает меньше, чем указано?", "acceptedAnswer": {"@type": "Answer", "text": "Маркировка часто округлена и означает полный объём; стенки и воздух под крышкой уменьшают полезный запас."}}, {"@type": "Question", "name": "Сколько наполняется бак на 1 000 литров?", "acceptedAnswer": {"@type": "Answer", "text": "При 15 литрах в минуту баку, заполненному на четверть (250 литров), нужно ещё 750 литров — это 50 минут. Его 250 литров при том же расходе закончатся примерно за 17 минут. С нуля наполнение займёт 1 час 7 минут."}}]}</script>
 </body>
 </html>

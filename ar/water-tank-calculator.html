@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحوَّل كل الأبعاد إلى ديسيمتر لأن 1 دسم³ = 1 لتر. المستطيل: الطول × العرض × الارتفاع. الأسطوانة القائمة: π × نق² × الارتفاع. الأسطوانة الأفقية: π × نق² × الطول، ولمنسوب جزئي h تُحسب مساحة المقطع المبلل بمعادلة القطعة الدائرية نق²·acos((نق − h)/نق) − (نق − h)·√(2·نق·h − h²). الجالون الأمريكي = 3.785412 لتر، والبريطاني = 4.54609 لتر. الأيام = الماء ÷ الاستهلاك اليومي.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>زمن ملء الخزان وتفريغه</h2></div>
+  <p class="desc">كم يستغرق ملء الخزان، وكم تكفي المياه الموجودة فيه بمعدل تدفق معين. أدخل السعة ومعدل التدفق في الدقيقة ونسبة الامتلاء الحالية.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">وحدة الحجم</label><select id="wtxU"><option value="l" selected>لتر</option><option value="gal">جالون أمريكي</option></select></div>
+    <div class="field"><label for="wtxV">سعة الخزان</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wtxF">معدل التدفق في الدقيقة بالوحدة نفسها</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wtxP">نسبة الامتلاء الحالية بالنسبة المئوية</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>المياه في الخزان الآن</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>الكمية الباقية لملئه</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">زمن الملء بالساعات والدقائق</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>زمن التفريغ بهذا المعدل بالساعات والدقائق</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المياه الآن = السعة × نسبة الامتلاء ÷ 100، والباقي = السعة − المياه الآن. وزمن الملء = الباقي ÷ معدل التدفق، وزمن التفريغ = المياه الآن ÷ معدل التدفق، ويُعرضان بالساعات والدقائق. ولقياس التدفق احسب زمن ملء جردل معروف السعة: جردل 10 لترات في 40 ثانية يعني 15 لترًا في الدقيقة.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>مقاسات خزانات شائعة</h2>
   <p>تُباع خزانات الأسطح والأرضية بسعة اسمية، لكن الحجم الفعلي يتوقف على الأبعاد الداخلية. هذه مقاسات شائعة محسوبة بالمعادلات أعلاه:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الخزان</th><th>السعة الكلية</th><th>السعة بالمتر المكعب</th><th>جالون أمريكي</th></tr></thead><tbody><tr><td>مستطيل · 200 × 100 × 150 cm</td><td dir="ltr">3,000 L</td><td dir="ltr">3.00 m³</td><td dir="ltr">793</td></tr><tr><td>مستطيل · 150 × 100 × 100 cm</td><td dir="ltr">1,500 L</td><td dir="ltr">1.50 m³</td><td dir="ltr">396</td></tr><tr><td>قائم · Ø 120 × 150 cm</td><td dir="ltr">1,696 L</td><td dir="ltr">1.70 m³</td><td dir="ltr">448</td></tr><tr><td>قائم · Ø 155 × 200 cm</td><td dir="ltr">3,774 L</td><td dir="ltr">3.77 m³</td><td dir="ltr">997</td></tr><tr><td>أفقي · Ø 100 × 200 cm</td><td dir="ltr">1,571 L</td><td dir="ltr">1.57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">كيف أقيس منسوب الماء في خزان أفقي؟</div><div class="faq-a">أنزل عصا عموديًا حتى القاع وقِس الجزء المبلل. تستخدم الحاسبة معادلة القطعة الدائرية لهذا الارتفاع.</div></div>
   <div class="faq-item"><div class="faq-q">جالون أمريكي أم بريطاني؟</div><div class="faq-a">الجالون الأمريكي 3.785 لتر والبريطاني (الإمبراطوري) 4.546 لتر، والحاسبة تعرض الاثنين.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا يسع خزاني أقل من المكتوب عليه؟</div><div class="faq-a">السعة المكتوبة غالبًا مقرّبة وتعبّر عن الحجم الإجمالي، وسُمك الجدار والفراغ تحت الغطاء يقللان الماء المفيد.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يستغرق ملء خزان سعته 1000 لتر؟</div><div class="faq-a">بمعدل 15 لترًا في الدقيقة يحتاج خزان ممتلئ بالربع، أي فيه 250 لترًا، إلى 750 لترًا أخرى تستغرق 50 دقيقة. وتنفد الـ250 لترًا في نحو 17 دقيقة بالمعدل نفسه. ومن الفراغ التام يستغرق الملء ساعة و7 دقائق.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -194,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة سعة خزان المياه","item":"https://calcrely.com/ar/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة سعة خزان المياه","url":"https://calcrely.com/ar/water-tank-calculator.html","description":"حاسبة سعة خزان المياه مجانًا: سعة الخزان المستطيل والأسطواني الرأسي والأفقي باللتر والمتر المكعب والجالون الأمريكي والبريطاني.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم لترًا في المتر المكعب؟", "acceptedAnswer": {"@type": "Answer", "text": "1000 لتر بالضبط؛ فاللتر يساوي ديسيمترًا مكعبًا واحدًا."}}, {"@type": "Question", "name": "كيف أقيس منسوب الماء في خزان أفقي؟", "acceptedAnswer": {"@type": "Answer", "text": "أنزل عصا عموديًا حتى القاع وقِس الجزء المبلل. تستخدم الحاسبة معادلة القطعة الدائرية لهذا الارتفاع."}}, {"@type": "Question", "name": "جالون أمريكي أم بريطاني؟", "acceptedAnswer": {"@type": "Answer", "text": "الجالون الأمريكي 3.785 لتر والبريطاني (الإمبراطوري) 4.546 لتر، والحاسبة تعرض الاثنين."}}, {"@type": "Question", "name": "لماذا يسع خزاني أقل من المكتوب عليه؟", "acceptedAnswer": {"@type": "Answer", "text": "السعة المكتوبة غالبًا مقرّبة وتعبّر عن الحجم الإجمالي، وسُمك الجدار والفراغ تحت الغطاء يقللان الماء المفيد."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم لترًا في المتر المكعب؟", "acceptedAnswer": {"@type": "Answer", "text": "1000 لتر بالضبط؛ فاللتر يساوي ديسيمترًا مكعبًا واحدًا."}}, {"@type": "Question", "name": "كيف أقيس منسوب الماء في خزان أفقي؟", "acceptedAnswer": {"@type": "Answer", "text": "أنزل عصا عموديًا حتى القاع وقِس الجزء المبلل. تستخدم الحاسبة معادلة القطعة الدائرية لهذا الارتفاع."}}, {"@type": "Question", "name": "جالون أمريكي أم بريطاني؟", "acceptedAnswer": {"@type": "Answer", "text": "الجالون الأمريكي 3.785 لتر والبريطاني (الإمبراطوري) 4.546 لتر، والحاسبة تعرض الاثنين."}}, {"@type": "Question", "name": "لماذا يسع خزاني أقل من المكتوب عليه؟", "acceptedAnswer": {"@type": "Answer", "text": "السعة المكتوبة غالبًا مقرّبة وتعبّر عن الحجم الإجمالي، وسُمك الجدار والفراغ تحت الغطاء يقللان الماء المفيد."}}, {"@type": "Question", "name": "كم يستغرق ملء خزان سعته 1000 لتر؟", "acceptedAnswer": {"@type": "Answer", "text": "بمعدل 15 لترًا في الدقيقة يحتاج خزان ممتلئ بالربع، أي فيه 250 لترًا، إلى 750 لترًا أخرى تستغرق 50 دقيقة. وتنفد الـ250 لترًا في نحو 17 دقيقة بالمعدل نفسه. ومن الفراغ التام يستغرق الملء ساعة و7 دقائق."}}]}</script>
 </body>
 </html>

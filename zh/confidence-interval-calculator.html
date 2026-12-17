@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>标准误 SE = s ÷ √n。误差界 EBM = 临界值 × SE。区间为 x̄ − EBM 至 x̄ + EBM。临界值使每一侧尾部面积为 (1 − CL) ÷ 2：90%、95%、99% 时 z* = 1.645、1.960、2.576；或取自由度 n − 1 的 t 分布临界值 t*。</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>问卷调查所需样本量</h2></div>
+  <p class="desc">规划问卷或民意调查：选择置信水平和期望的误差范围，即可得到所需的回答数。若总体规模较小，请输入总体人数。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">置信水平</label><select id="cixC"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+    <div class="field"><label for="cixE">误差范围（± %）</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cixP">预期比例（%），未知时填 50</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="cixN">总体规模（0 = 非常大）</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">所需回答数</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>总体非常大时所需</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>临界值 z</span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>n₀ = z² × p × (1 − p) ÷ E²，其中 p 为预期比例，E 为误差范围，均用小数表示。总体为 N 人时，n = n₀ ÷ (1 + (n₀ − 1) ÷ N)。结果向上取整。p = 50% 时样本量最大、最稳妥。本计算假定简单随机抽样，无法纠正自愿作答带来的偏差。</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>95% 置信水平的临界值</h2>
   <p>样本较小时 t* 明显大于 z*，区间更宽。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t*（95%，df = n − 1）</th><th>z*（95%）</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2.7764</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2.2622</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2.0639</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2.0452</td><td dir="ltr">1.9600</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">什么时候用 t 而不是 z？</div><div class="faq-a">总体标准差未知、用样本标准差 s 估计时用 t，这是最常见的情况。只有已知 σ 时才用 z。</div></div>
   <div class="faq-item"><div class="faq-q">什么是误差界？</div><div class="faq-a">区间宽度的一半：临界值 × 标准误，也称均值误差界（EBM）或边际误差。</div></div>
   <div class="faq-item"><div class="faq-q">怎样让区间更窄？</div><div class="faq-a">增大样本量（误差界随 √n 减小），或接受较低的置信水平。</div></div>
+  <div class="faq-item"><div class="faq-q">误差范围 5% 需要调查多少人？</div><div class="faq-a">在 95% 置信水平、按最稳妥的 p = 50% 计算时，大总体需要 385 份回答；若总体只有 1,000 人，278 份回答即可。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"置信区间计算器（均值）","item":"https://calcrely.com/zh/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"置信区间计算器（均值）","url":"https://calcrely.com/zh/confidence-interval-calculator.html","description":"免费均值置信区间计算器：输入样本均值、标准差和样本量，得到置信区间、误差界（边际误差）、标准误以及 90%、95% 或 99% 置信水平下的临界值 t* 或 z*。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算 95% 置信区间？", "acceptedAnswer": {"@type": "Answer", "text": "先算标准误 s ÷ √n，乘以临界值（z 为 1.96，或自由度 n − 1 的 t*），再在样本均值上加减这个结果。"}}, {"@type": "Question", "name": "什么时候用 t 而不是 z？", "acceptedAnswer": {"@type": "Answer", "text": "总体标准差未知、用样本标准差 s 估计时用 t，这是最常见的情况。只有已知 σ 时才用 z。"}}, {"@type": "Question", "name": "什么是误差界？", "acceptedAnswer": {"@type": "Answer", "text": "区间宽度的一半：临界值 × 标准误，也称均值误差界（EBM）或边际误差。"}}, {"@type": "Question", "name": "怎样让区间更窄？", "acceptedAnswer": {"@type": "Answer", "text": "增大样本量（误差界随 √n 减小），或接受较低的置信水平。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算 95% 置信区间？", "acceptedAnswer": {"@type": "Answer", "text": "先算标准误 s ÷ √n，乘以临界值（z 为 1.96，或自由度 n − 1 的 t*），再在样本均值上加减这个结果。"}}, {"@type": "Question", "name": "什么时候用 t 而不是 z？", "acceptedAnswer": {"@type": "Answer", "text": "总体标准差未知、用样本标准差 s 估计时用 t，这是最常见的情况。只有已知 σ 时才用 z。"}}, {"@type": "Question", "name": "什么是误差界？", "acceptedAnswer": {"@type": "Answer", "text": "区间宽度的一半：临界值 × 标准误，也称均值误差界（EBM）或边际误差。"}}, {"@type": "Question", "name": "怎样让区间更窄？", "acceptedAnswer": {"@type": "Answer", "text": "增大样本量（误差界随 √n 减小），或接受较低的置信水平。"}}, {"@type": "Question", "name": "误差范围 5% 需要调查多少人？", "acceptedAnswer": {"@type": "Answer", "text": "在 95% 置信水平、按最稳妥的 p = 50% 计算时，大总体需要 385 份回答；若总体只有 1,000 人，278 份回答即可。"}}]}</script>
 </body>
 </html>

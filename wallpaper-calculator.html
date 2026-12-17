@@ -129,6 +129,30 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Perimeter = 2 × (length + width). Openings are converted to wall width (area ÷ height) and subtracted. Strips = covered width ÷ roll width, rounded up. Drop length = wall height + pattern repeat; strips per roll = roll length ÷ drop length, rounded down. Rolls = strips ÷ strips per roll, rounded up. The area-only figure (net area ÷ roll area) is shown as a lower bound.</span></p>
 </div>
 
+<!--wlx-->
+<div class="calc" id="wlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wallpaper for a Ceiling</h2></div>
+  <p class="desc">Ceiling strips run across the room, so the count depends on the room length and each strip is as long as the room is wide. Enter the ceiling and roll sizes to get the strips and rolls.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wlxU">Units</label><select id="wlxU"><option value="m" selected>Metric (m, cm)</option><option value="ft">Imperial (ft, in)</option></select></div>
+    <div class="field"><label for="wlxL">Ceiling length (m or ft)</label><input id="wlxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="wlxW">Ceiling width, the strip direction (m or ft)</label><input id="wlxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRw">Roll width (cm or in)</label><input id="wlxRw" type="number" step="any" min="0" value="53" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRl">Roll length (m or ft)</label><input id="wlxRl" type="number" step="any" min="0" value="10.05" inputmode="decimal"></div>
+    <div class="field"><label for="wlxP">Pattern repeat (cm or in, 0 if none)</label><input id="wlxP" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Strips needed</span><b id="wlxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Length of each strip (m or ft)</span><b id="wlxSl" dir="ltr">—</b></div>
+    <div class="rrow"><span>Strips per roll</span><b id="wlxPr" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rolls to buy</span><span class="big" id="wlxR" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Strips = ceiling length ÷ roll width, rounded up. Each strip = ceiling width + 10 cm (4 in) for trimming, rounded up to a whole number of pattern repeats. Strips per roll = roll length ÷ strip length, rounded down; rolls = strips ÷ strips per roll, rounded up. Hang ceiling strips parallel to the main window so the seams do not cast shadows.</span></p>
+</div>
+<!--/wlx-->
+
 <article class="article"><div class="article-body">
   <h2>Example: a 12 × 10 ft room</h2>
   <p>A 12 × 10 ft room with 8 ft walls has a 44 ft perimeter and 352 ft² of wall; removing 36 ft² of doors and windows leaves 316 ft². With 20.5 in × 33 ft rolls you need 24 strips, each roll gives 4 full 8 ft strips, so you buy 6 rolls. The table uses metric 53 cm × 10.05 m rolls.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Room (2.5 m walls unless noted)</th><th>Rolls, no repeat</th><th>Rolls, 64 cm repeat</th><th>Rolls, 2.7 m walls</th></tr></thead><tbody><tr><td>3 × 3.0 m</td><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">8</td></tr><tr><td>4 × 3.5 m</td><td dir="ltr">8</td><td dir="ltr">10</td><td dir="ltr">10</td></tr><tr><td>5 × 4.0 m</td><td dir="ltr">9</td><td dir="ltr">12</td><td dir="ltr">12</td></tr><tr><td>6 × 5.0 m</td><td dir="ltr">11</td><td dir="ltr">14</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -151,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Why not just divide the wall area by the roll area?</div><div class="faq-a">Strips must be full height, so offcuts are wasted; the strip method counts real drops.</div></div>
   <div class="faq-item"><div class="faq-q">What is a pattern repeat?</div><div class="faq-a">The vertical distance before the pattern starts again; add it to each drop length.</div></div>
   <div class="faq-item"><div class="faq-q">Should I buy a spare roll?</div><div class="faq-a">It is common to keep one from the same batch for repairs.</div></div>
+  <div class="faq-item"><div class="faq-q">How many rolls of wallpaper do I need for a 4 × 3 m ceiling?</div><div class="faq-a">With standard 53 cm × 10.05 m rolls and strips running across the 3 m width, you need 8 strips of 3.10 m. Each roll gives 3 strips, so you need 3 rolls (more if the paper has a large pattern repeat).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,6 +218,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Wallpaper Calculator","item":"https://calcrely.com/wallpaper-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Wallpaper Calculator","url":"https://calcrely.com/wallpaper-calculator.html","description":"Free wallpaper calculator: work out how many rolls you need from room size, wall height, doors and windows, roll width and length and pattern repeat.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many rolls of wallpaper for a 12 × 10 room?", "acceptedAnswer": {"@type": "Answer", "text": "About 6 rolls of 20.5 in × 33 ft for 8 ft walls after subtracting 36 ft² of openings."}}, {"@type": "Question", "name": "Why not just divide the wall area by the roll area?", "acceptedAnswer": {"@type": "Answer", "text": "Strips must be full height, so offcuts are wasted; the strip method counts real drops."}}, {"@type": "Question", "name": "What is a pattern repeat?", "acceptedAnswer": {"@type": "Answer", "text": "The vertical distance before the pattern starts again; add it to each drop length."}}, {"@type": "Question", "name": "Should I buy a spare roll?", "acceptedAnswer": {"@type": "Answer", "text": "It is common to keep one from the same batch for repairs."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many rolls of wallpaper for a 12 × 10 room?", "acceptedAnswer": {"@type": "Answer", "text": "About 6 rolls of 20.5 in × 33 ft for 8 ft walls after subtracting 36 ft² of openings."}}, {"@type": "Question", "name": "Why not just divide the wall area by the roll area?", "acceptedAnswer": {"@type": "Answer", "text": "Strips must be full height, so offcuts are wasted; the strip method counts real drops."}}, {"@type": "Question", "name": "What is a pattern repeat?", "acceptedAnswer": {"@type": "Answer", "text": "The vertical distance before the pattern starts again; add it to each drop length."}}, {"@type": "Question", "name": "Should I buy a spare roll?", "acceptedAnswer": {"@type": "Answer", "text": "It is common to keep one from the same batch for repairs."}}, {"@type": "Question", "name": "How many rolls of wallpaper do I need for a 4 × 3 m ceiling?", "acceptedAnswer": {"@type": "Answer", "text": "With standard 53 cm × 10.05 m rolls and strips running across the 3 m width, you need 8 strips of 3.10 m. Each roll gives 3 strips, so you need 3 rolls (more if the paper has a large pattern repeat)."}}]}</script>
 </body>
 </html>

@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Em cada passo baixa-se o próximo dígito do dividendo, divide-se o número atual pelo divisor, multiplica-se e subtrai-se. A parte decimal continua baixando zeros; quando um resto se repete, os dígitos se repetem a partir dali e aparecem entre parênteses. O arredondamento é para o mais próximo (metade para cima).</span></p>
 </div>
 
+<!--ldx-->
+<div class="calc" id="ldx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quociente, resto, número misto e dízima periódica</h2></div>
+  <p class="desc">A mesma divisão de inteiros de quatro formas: quociente e resto, número misto simplificado e decimal exato com o período entre parênteses.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ldxA">Dividendo (inteiro)</label><input id="ldxA" type="number" step="1" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="ldxB">Divisor (inteiro)</label><input id="ldxB" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Quociente</span><b id="ldxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>Resto</span><b id="ldxR" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Número misto</span><span class="big" id="ldxMx" dir="ltr">—</span></div>
+    <div class="rrow"><span>Decimal exato (período entre parênteses)</span><b id="ldxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ldxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Dividendo = divisor × quociente + resto, com 0 ≤ resto < divisor. Número misto = quociente e resto ÷ divisor, simplificado pelo MDC. As casas decimais vêm de continuar a divisão; assim que um resto se repete, os algarismos entre eles se repetem para sempre: 22 ÷ 7 = 3,(142857) significa 3,142857142857… São mostradas até 60 casas decimais.</span></p>
+</div>
+<!--/ldx-->
+
 <article class="article"><div class="article-body">
   <h2>Como funciona a divisão longa</h2>
   <p>A divisão longa transforma uma divisão grande em várias pequenas. Pegue do início do dividendo os dígitos necessários para chegar pelo menos ao divisor e veja quantas vezes ele cabe. Escreva esse dígito no quociente, multiplique pelo divisor, subtraia e baixe o próximo dígito. Repita até usar todos os dígitos: o que sobra é o resto. Para 1234 ÷ 7: 12 ÷ 7 = 1 resto 5, 53 ÷ 7 = 7 resto 4, 44 ÷ 7 = 6 resto 2, então o resultado é 176 resto 2.</p><p>Mais exemplos, com as dízimas entre parênteses:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>#</th><th>Divisão</th><th>Quociente</th><th>Resto</th><th>Decimal exato (período entre parênteses)</th></tr></thead><tbody><tr><td>Exemplo 1</td><td dir="ltr">100 ÷ 8</td><td dir="ltr">12</td><td dir="ltr">4</td><td dir="ltr">12,5</td></tr><tr><td>Exemplo 2</td><td dir="ltr">22 ÷ 7</td><td dir="ltr">3</td><td dir="ltr">1</td><td dir="ltr">3,(142857)</td></tr><tr><td>Exemplo 3</td><td dir="ltr">1 ÷ 6</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0,1(6)</td></tr><tr><td>Exemplo 4</td><td dir="ltr">1000 ÷ 37</td><td dir="ltr">27</td><td dir="ltr">1</td><td dir="ltr">27,(027)</td></tr><tr><td>Exemplo 5</td><td dir="ltr">7 ÷ 12</td><td dir="ltr">0</td><td dir="ltr">7</td><td dir="ltr">0,58(3)</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Como transformo o resto em decimal?</div><div class="faq-a">Divida o resto pelo divisor: 2 ÷ 7 = 0,285714…, então 1234 ÷ 7 = 176,285714… Ou continue a divisão longa com zeros depois da vírgula.</div></div>
   <div class="faq-item"><div class="faq-q">O que significam os parênteses no decimal?</div><div class="faq-a">Os dígitos entre parênteses se repetem infinitamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…</div></div>
   <div class="faq-item"><div class="faq-q">Posso dividir números decimais?</div><div class="faq-a">Multiplique os dois números pela mesma potência de 10 até ficarem inteiros: 12,5 ÷ 0,25 é o mesmo que 1250 ÷ 25 = 50.</div></div>
+  <div class="faq-item"><div class="faq-q">Como escrever 22 ÷ 7 com resto e em decimal?</div><div class="faq-a">22 ÷ 7 = 3 e resto 1, ou seja, o número misto 3 1/7. Em decimal é 3,(142857): os seis algarismos 142857 se repetem para sempre. É próximo de π, mas não é π.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de divisão longa","item":"https://calcrely.com/pt/long-division-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de divisão longa","url":"https://calcrely.com/pt/long-division-calculator.html","description":"Calculadora grátis de divisão longa (divisão com chave): divida números inteiros passo a passo e veja o quociente, o resto.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é o resto de uma divisão?", "acceptedAnswer": {"@type": "Answer", "text": "É o que sobra quando o divisor não cabe mais no que restou. É sempre 0 ou mais e menor que o divisor. Em 1234 ÷ 7 o resto é 2."}}, {"@type": "Question", "name": "Como transformo o resto em decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o resto pelo divisor: 2 ÷ 7 = 0,285714…, então 1234 ÷ 7 = 176,285714… Ou continue a divisão longa com zeros depois da vírgula."}}, {"@type": "Question", "name": "O que significam os parênteses no decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Os dígitos entre parênteses se repetem infinitamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…"}}, {"@type": "Question", "name": "Posso dividir números decimais?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique os dois números pela mesma potência de 10 até ficarem inteiros: 12,5 ÷ 0,25 é o mesmo que 1250 ÷ 25 = 50."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que é o resto de uma divisão?", "acceptedAnswer": {"@type": "Answer", "text": "É o que sobra quando o divisor não cabe mais no que restou. É sempre 0 ou mais e menor que o divisor. Em 1234 ÷ 7 o resto é 2."}}, {"@type": "Question", "name": "Como transformo o resto em decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o resto pelo divisor: 2 ÷ 7 = 0,285714…, então 1234 ÷ 7 = 176,285714… Ou continue a divisão longa com zeros depois da vírgula."}}, {"@type": "Question", "name": "O que significam os parênteses no decimal?", "acceptedAnswer": {"@type": "Answer", "text": "Os dígitos entre parênteses se repetem infinitamente: 22 ÷ 7 = 3,(142857) significa 3,142857142857…"}}, {"@type": "Question", "name": "Posso dividir números decimais?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique os dois números pela mesma potência de 10 até ficarem inteiros: 12,5 ÷ 0,25 é o mesmo que 1250 ÷ 25 = 50."}}, {"@type": "Question", "name": "Como escrever 22 ÷ 7 com resto e em decimal?", "acceptedAnswer": {"@type": "Answer", "text": "22 ÷ 7 = 3 e resto 1, ou seja, o número misto 3 1/7. Em decimal é 3,(142857): os seis algarismos 142857 se repetem para sempre. É próximo de π, mas não é π."}}]}</script>
 </body>
 </html>

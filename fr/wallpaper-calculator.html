@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Périmètre = 2 × (longueur + largeur). Les ouvertures sont converties en largeur de mur (surface ÷ hauteur) et déduites. Lés = largeur à couvrir ÷ largeur du rouleau, arrondi au-dessus. Longueur d’un lé = hauteur + raccord ; lés par rouleau = longueur du rouleau ÷ longueur d’un lé, arrondi en dessous. Rouleaux = lés ÷ lés par rouleau, arrondi au-dessus. Le calcul par surface seule est une borne basse.</span></p>
 </div>
 
+<!--wlx-->
+<div class="calc" id="wlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Papier peint pour un plafond</h2></div>
+  <p class="desc">Au plafond, les lés traversent la pièce : leur nombre dépend de la longueur et chaque lé est aussi long que la pièce est large. Saisissez les dimensions du plafond et du rouleau pour obtenir lés et rouleaux.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wlxU">Unités</label><select id="wlxU"><option value="m" selected>Métrique (m, cm)</option><option value="ft">Impérial (ft, in)</option></select></div>
+    <div class="field"><label for="wlxL">Longueur du plafond (m ou ft)</label><input id="wlxL" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="wlxW">Largeur du plafond, sens des lés (m ou ft)</label><input id="wlxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRw">Largeur du rouleau (cm ou in)</label><input id="wlxRw" type="number" step="any" min="0" value="53" inputmode="decimal"></div>
+    <div class="field"><label for="wlxRl">Longueur du rouleau (m ou ft)</label><input id="wlxRl" type="number" step="any" min="0" value="10.05" inputmode="decimal"></div>
+    <div class="field"><label for="wlxP">Raccord du motif (cm ou in, 0 si aucun)</label><input id="wlxP" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Lés nécessaires</span><b id="wlxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Longueur de chaque lé (m ou ft)</span><b id="wlxSl" dir="ltr">—</b></div>
+    <div class="rrow"><span>Lés par rouleau</span><b id="wlxPr" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Rouleaux à acheter</span><span class="big" id="wlxR" dir="ltr">—</span></div>
+    <p class="b3-msg" id="wlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Lés = longueur du plafond ÷ largeur du rouleau, arrondi au-dessus. Chaque lé = largeur du plafond + 10 cm (4 in) de coupe, arrondi à un nombre entier de raccords. Lés par rouleau = longueur du rouleau ÷ longueur du lé, arrondi au-dessous ; rouleaux = lés ÷ lés par rouleau, arrondi au-dessus. Posez les lés parallèlement à la fenêtre principale pour que les joints ne fassent pas d’ombre.</span></p>
+</div>
+<!--/wlx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple : pièce de 4 × 3,5 m</h2>
   <p>Une pièce de 4 × 3,5 m avec des murs de 2,5 m a 15 m de périmètre et 37,5 m² de murs ; moins 3,5 m² d’ouvertures, il reste 34 m². Avec des rouleaux de 53 cm × 10,05 m, il faut 26 lés et chaque rouleau en donne 4 : 7 rouleaux ; avec un raccord de 64 cm, 3 lés par rouleau et 9 rouleaux.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pièce (murs de 2,5 m sauf indication)</th><th>Rouleaux sans raccord</th><th>Rouleaux, raccord 64 cm</th><th>Rouleaux, murs de 2,7 m</th></tr></thead><tbody><tr><td>3 × 3,0 m</td><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">8</td></tr><tr><td>4 × 3,5 m</td><td dir="ltr">8</td><td dir="ltr">10</td><td dir="ltr">10</td></tr><tr><td>5 × 4,0 m</td><td dir="ltr">9</td><td dir="ltr">12</td><td dir="ltr">12</td></tr><tr><td>6 × 5,0 m</td><td dir="ltr">11</td><td dir="ltr">14</td><td dir="ltr">14</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Pourquoi ne pas diviser la surface par celle du rouleau ?</div><div class="faq-a">Les lés doivent faire toute la hauteur et les chutes sont perdues ; la méthode des lés compte les coupes réelles.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le raccord ?</div><div class="faq-a">La distance verticale avant que le motif se répète ; on l’ajoute à chaque lé.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il un rouleau de réserve ?</div><div class="faq-a">Il est courant d’en garder un du même bain pour les réparations.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de rouleaux de papier peint pour un plafond de 4 × 3 m ?</div><div class="faq-a">Avec des rouleaux standard de 53 cm × 10,05 m et des lés dans le sens des 3 m, il faut 8 lés de 3,10 m. Chaque rouleau donne 3 lés : il faut donc 3 rouleaux (davantage avec un grand raccord).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de papier peint","item":"https://calcrely.com/fr/wallpaper-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de papier peint","url":"https://calcrely.com/fr/wallpaper-calculator.html","description":"Calculateur de papier peint gratuit : nombre de rouleaux selon les dimensions de la pièce, la hauteur, les portes et fenêtres.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de rouleaux pour une pièce de 4 × 3,5 m ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 7 rouleaux de 53 cm × 10,05 m pour des murs de 2,5 m après 3,5 m² d’ouvertures, 9 avec un raccord de 64 cm."}}, {"@type": "Question", "name": "Pourquoi ne pas diviser la surface par celle du rouleau ?", "acceptedAnswer": {"@type": "Answer", "text": "Les lés doivent faire toute la hauteur et les chutes sont perdues ; la méthode des lés compte les coupes réelles."}}, {"@type": "Question", "name": "Qu’est-ce que le raccord ?", "acceptedAnswer": {"@type": "Answer", "text": "La distance verticale avant que le motif se répète ; on l’ajoute à chaque lé."}}, {"@type": "Question", "name": "Faut-il un rouleau de réserve ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est courant d’en garder un du même bain pour les réparations."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de rouleaux pour une pièce de 4 × 3,5 m ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 7 rouleaux de 53 cm × 10,05 m pour des murs de 2,5 m après 3,5 m² d’ouvertures, 9 avec un raccord de 64 cm."}}, {"@type": "Question", "name": "Pourquoi ne pas diviser la surface par celle du rouleau ?", "acceptedAnswer": {"@type": "Answer", "text": "Les lés doivent faire toute la hauteur et les chutes sont perdues ; la méthode des lés compte les coupes réelles."}}, {"@type": "Question", "name": "Qu’est-ce que le raccord ?", "acceptedAnswer": {"@type": "Answer", "text": "La distance verticale avant que le motif se répète ; on l’ajoute à chaque lé."}}, {"@type": "Question", "name": "Faut-il un rouleau de réserve ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est courant d’en garder un du même bain pour les réparations."}}, {"@type": "Question", "name": "Combien de rouleaux de papier peint pour un plafond de 4 × 3 m ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec des rouleaux standard de 53 cm × 10,05 m et des lés dans le sens des 3 m, il faut 8 lés de 3,10 m. Chaque rouleau donne 3 lés : il faut donc 3 rouleaux (davantage avec un grand raccord)."}}]}</script>
 </body>
 </html>

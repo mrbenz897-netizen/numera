@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الخطأ المعياري <span dir="ltr" style="white-space:nowrap">SE = s ÷ √n</span>. هامش الخطأ <span dir="ltr" style="white-space:nowrap">EBM</span> = القيمة الحرجة × <span dir="ltr" style="white-space:nowrap">SE</span>. الفترة من <span dir="ltr" style="white-space:nowrap">x̄ − EBM</span> إلى <span dir="ltr" style="white-space:nowrap">x̄ + EBM</span>. وتترك القيمة الحرجة <span dir="ltr" style="white-space:nowrap">(1 − CL) ÷ 2</span> في كل طرف: <span dir="ltr" style="white-space:nowrap">z*</span> = 1.645 أو 1.960 أو 2.576 لمستوى 90% أو 95% أو 99%، أو <span dir="ltr" style="white-space:nowrap">t*</span> من توزيع t بدرجات حرية <span dir="ltr" style="white-space:nowrap">n − 1</span>.</span></p>
 </div>
 
+<!--cix-->
+<div class="calc" id="cix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حجم العينة اللازم لاستبيان</h2></div>
+  <p class="desc">خطط لاستبيان أو استطلاع رأي: اختر مستوى الثقة وهامش الخطأ المطلوب واعرف عدد الردود اللازمة. أدخل حجم المجتمع إذا كان صغيرًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cixC">مستوى الثقة</label><select id="cixC"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+    <div class="field"><label for="cixE">هامش الخطأ بالنسبة المئوية</label><input id="cixE" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cixP">النسبة المتوقعة بالنسبة المئوية، و50 إن لم تُعرف</label><input id="cixP" type="number" step="any" min="0" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cixN">حجم المجتمع، وصفر إذا كان كبيرًا جدًا</label><input id="cixN" type="number" step="1" min="0" value="0" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">عدد الردود اللازم</span><span class="big" id="cixS" dir="ltr">—</span></div>
+    <div class="rrow"><span>اللازم لمجتمع كبير جدًا</span><b id="cixI" dir="ltr">—</b></div>
+    <div class="rrow"><span>القيمة الحرجة <span dir="ltr">z</span></span><b id="cixZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>حجم العينة لمجتمع كبير = مربع القيمة الحرجة × النسبة المتوقعة × مكملها ÷ مربع هامش الخطأ، والنسب كلها كسور عشرية. ولمجتمع حجمه معروف يُقسم الناتج على واحد زائد الناتج ناقص واحد مقسومًا على حجم المجتمع. وتُقرب النتائج لأعلى. والنسبة <span dir="ltr">50%</span> تعطي أكبر عينة وأكثرها أمانًا. ويفترض الحساب عينة عشوائية بسيطة ولا يعالج التحيز الناتج عمن يختار الرد.</span></p>
+</div>
+<!--/cix-->
+
 <article class="article"><div class="article-body">
   <h2>القيم الحرجة عند مستوى ثقة 95%</h2>
   <p>في العينات الصغيرة تكون t* أكبر بوضوح من z*، فتتسع الفترة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>n</th><th>t* (95%، درجات الحرية n − 1)</th><th>z* (95%)</th></tr></thead><tbody><tr><td dir="ltr">5</td><td dir="ltr">2.7764</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">10</td><td dir="ltr">2.2622</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">25</td><td dir="ltr">2.0639</td><td dir="ltr">1.9600</td></tr><tr><td dir="ltr">30</td><td dir="ltr">2.0452</td><td dir="ltr">1.9600</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">متى أستخدم t بدلًا من z؟</div><div class="faq-a">استخدم t عندما يكون الانحراف المعياري للمجتمع مجهولًا وتقدّره بانحراف العينة s، وهي الحالة المعتادة. ولا تستخدم z إلا إذا كان σ معلومًا.</div></div>
   <div class="faq-item"><div class="faq-q">ما هامش الخطأ؟</div><div class="faq-a">نصف عرض الفترة: القيمة الحرجة × الخطأ المعياري، ويسمى أيضًا حد الخطأ للمتوسط (EBM).</div></div>
   <div class="faq-item"><div class="faq-q">كيف أجعل الفترة أضيق؟</div><div class="faq-a">اجمع عينة أكبر (يصغر الهامش بنسبة √n) أو اقبل مستوى ثقة أقل.</div></div>
+  <div class="faq-item"><div class="faq-q">كم شخصًا أحتاج في الاستبيان لهامش خطأ <span dir="ltr">5%</span>؟</div><div class="faq-a">عند مستوى ثقة <span dir="ltr">95%</span> وبافتراض النسبة الأكثر أمانًا <span dir="ltr">50%</span> تحتاج إلى 385 ردًا لمجتمع كبير. أما لمجتمع من 1,000 شخص فقط فيكفي 278 ردًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة فترة الثقة (للمتوسط)","item":"https://calcrely.com/ar/confidence-interval-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة فترة الثقة (للمتوسط)","url":"https://calcrely.com/ar/confidence-interval-calculator.html","description":"حاسبة فترة الثقة للمتوسط مجانًا: أدخل متوسط العينة وانحرافها المعياري وحجمها لتحصل على الفترة وهامش الخطأ والخطأ المعياري.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب فترة ثقة 95%؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب الخطأ المعياري ⁦s ÷ √n⁩، واضربه في القيمة الحرجة (1.96 لـ z، أو t* بدرجات حرية ⁦n − 1⁩)، ثم أضف الناتج إلى متوسط العينة واطرحه منه."}}, {"@type": "Question", "name": "متى أستخدم t بدلًا من z؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم t عندما يكون الانحراف المعياري للمجتمع مجهولًا وتقدّره بانحراف العينة s، وهي الحالة المعتادة. ولا تستخدم z إلا إذا كان σ معلومًا."}}, {"@type": "Question", "name": "ما هامش الخطأ؟", "acceptedAnswer": {"@type": "Answer", "text": "نصف عرض الفترة: القيمة الحرجة × الخطأ المعياري، ويسمى أيضًا حد الخطأ للمتوسط (EBM)."}}, {"@type": "Question", "name": "كيف أجعل الفترة أضيق؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع عينة أكبر (يصغر الهامش بنسبة √n) أو اقبل مستوى ثقة أقل."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب فترة ثقة 95%؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب الخطأ المعياري ⁦s ÷ √n⁩، واضربه في القيمة الحرجة (1.96 لـ z، أو t* بدرجات حرية ⁦n − 1⁩)، ثم أضف الناتج إلى متوسط العينة واطرحه منه."}}, {"@type": "Question", "name": "متى أستخدم t بدلًا من z؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم t عندما يكون الانحراف المعياري للمجتمع مجهولًا وتقدّره بانحراف العينة s، وهي الحالة المعتادة. ولا تستخدم z إلا إذا كان σ معلومًا."}}, {"@type": "Question", "name": "ما هامش الخطأ؟", "acceptedAnswer": {"@type": "Answer", "text": "نصف عرض الفترة: القيمة الحرجة × الخطأ المعياري، ويسمى أيضًا حد الخطأ للمتوسط (EBM)."}}, {"@type": "Question", "name": "كيف أجعل الفترة أضيق؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع عينة أكبر (يصغر الهامش بنسبة √n) أو اقبل مستوى ثقة أقل."}}, {"@type": "Question", "name": "كم شخصًا أحتاج في الاستبيان لهامش خطأ 5%؟", "acceptedAnswer": {"@type": "Answer", "text": "عند مستوى ثقة 95% وبافتراض النسبة الأكثر أمانًا 50% تحتاج إلى 385 ردًا لمجتمع كبير. أما لمجتمع من 1,000 شخص فقط فيكفي 278 ردًا."}}]}</script>
 </body>
 </html>

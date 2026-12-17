@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>所有尺寸先换算为分米，因为 1 dm³ = 1 升。长方体：长 × 宽 × 高。立式圆柱：π × r² × 高。卧式圆柱：π × r² × 长；部分水位 h 时，湿截面为弓形面积 r²·acos((r − h)/r) − (r − h)·√(2rh − h²)。1 美制加仑 = 3.785412 升，1 英制加仑 = 4.54609 升。天数 = 水量 ÷ 每日用水量。</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>水箱注满与放空时间</h2></div>
+  <p class="desc">水箱多久能注满，以及在给定流量下箱内的水能用多久。输入容量、每分钟流量和当前水位。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">体积单位</label><select id="wtxU"><option value="l" selected>升</option><option value="gal">美制加仑</option></select></div>
+    <div class="field"><label for="wtxV">水箱容量</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">每分钟流量（相同单位）</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">当前水位（%）</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>当前箱内水量</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>还需注入</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">注满时间（时:分）</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>按此流量放空时间（时:分）</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>当前水量 = 容量 × 水位 ÷ 100；还需注入 = 容量 − 当前水量。注满时间 = 还需注入 ÷ 流量，放空时间 = 当前水量 ÷ 流量，以小时和分钟显示。测流量可用水桶计时：40 秒装满 10 升的桶，即每分钟 15 升。</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>常见水箱尺寸</h2>
   <p>水箱按标称容量出售，但实际可用容积取决于内部尺寸。以下为用上述公式计算的典型尺寸：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>水箱</th><th>总容量</th><th>容量（立方米）</th><th>美制加仑</th></tr></thead><tbody><tr><td>长方体 · 200 × 100 × 150 cm</td><td dir="ltr">3,000 L</td><td dir="ltr">3.00 m³</td><td dir="ltr">793</td></tr><tr><td>长方体 · 150 × 100 × 100 cm</td><td dir="ltr">1,500 L</td><td dir="ltr">1.50 m³</td><td dir="ltr">396</td></tr><tr><td>立式 · Ø 120 × 150 cm</td><td dir="ltr">1,696 L</td><td dir="ltr">1.70 m³</td><td dir="ltr">448</td></tr><tr><td>立式 · Ø 155 × 200 cm</td><td dir="ltr">3,774 L</td><td dir="ltr">3.77 m³</td><td dir="ltr">997</td></tr><tr><td>卧式 · Ø 100 × 200 cm</td><td dir="ltr">1,571 L</td><td dir="ltr">1.57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">卧式水箱的水位怎么量？</div><div class="faq-a">把量尺垂直插到底，测量被水浸湿的部分。计算器用弓形公式计算该高度的水量。</div></div>
   <div class="faq-item"><div class="faq-q">美制加仑还是英制加仑？</div><div class="faq-a">1 美制加仑为 3.785 升，1 英制加仑为 4.546 升，两者都会显示。</div></div>
   <div class="faq-item"><div class="faq-q">为什么水箱实际装得比标称少？</div><div class="faq-a">标称容量通常经过取整且指毛容积；壁厚和盖下空气层会减少可用水量。</div></div>
+  <div class="faq-item"><div class="faq-q">1000 升的水箱要多久才能注满？</div><div class="faq-a">按每分钟 15 升计算，四分之一满（250 升）的水箱还需 750 升，用时 50 分钟。按同样流量，箱内 250 升约 17 分钟用完。从空箱开始注满需要 1 小时 7 分钟。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"水箱容量计算器","item":"https://calcrely.com/zh/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"水箱容量计算器","url":"https://calcrely.com/zh/water-tank-calculator.html","description":"免费水箱容量计算器：计算矩形、立式圆柱和卧式圆柱水箱的容量（升、立方米、美制/英制加仑），当前水位的水量、充满百分比以及可用天数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 立方米是多少升？", "acceptedAnswer": {"@type": "Answer", "text": "正好 1000 升；1 升等于 1 立方分米。"}}, {"@type": "Question", "name": "卧式水箱的水位怎么量？", "acceptedAnswer": {"@type": "Answer", "text": "把量尺垂直插到底，测量被水浸湿的部分。计算器用弓形公式计算该高度的水量。"}}, {"@type": "Question", "name": "美制加仑还是英制加仑？", "acceptedAnswer": {"@type": "Answer", "text": "1 美制加仑为 3.785 升，1 英制加仑为 4.546 升，两者都会显示。"}}, {"@type": "Question", "name": "为什么水箱实际装得比标称少？", "acceptedAnswer": {"@type": "Answer", "text": "标称容量通常经过取整且指毛容积；壁厚和盖下空气层会减少可用水量。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 立方米是多少升？", "acceptedAnswer": {"@type": "Answer", "text": "正好 1000 升；1 升等于 1 立方分米。"}}, {"@type": "Question", "name": "卧式水箱的水位怎么量？", "acceptedAnswer": {"@type": "Answer", "text": "把量尺垂直插到底，测量被水浸湿的部分。计算器用弓形公式计算该高度的水量。"}}, {"@type": "Question", "name": "美制加仑还是英制加仑？", "acceptedAnswer": {"@type": "Answer", "text": "1 美制加仑为 3.785 升，1 英制加仑为 4.546 升，两者都会显示。"}}, {"@type": "Question", "name": "为什么水箱实际装得比标称少？", "acceptedAnswer": {"@type": "Answer", "text": "标称容量通常经过取整且指毛容积；壁厚和盖下空气层会减少可用水量。"}}, {"@type": "Question", "name": "1000 升的水箱要多久才能注满？", "acceptedAnswer": {"@type": "Answer", "text": "按每分钟 15 升计算，四分之一满（250 升）的水箱还需 750 升，用时 50 分钟。按同样流量，箱内 250 升约 17 分钟用完。从空箱开始注满需要 1 小时 7 分钟。"}}]}</script>
 </body>
 </html>

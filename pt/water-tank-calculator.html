@@ -128,6 +128,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Todas as medidas são convertidas em decímetros, pois 1 dm³ = 1 litro. Caixa: C × L × A. Cilindro vertical: π × r² × A. Cilindro horizontal: π × r² × C; com nível parcial h, a seção molhada é o segmento circular r²·acos((r − h)/r) − (r − h)·√(2rh − h²). 1 galão americano = 3,785412 L, 1 galão imperial = 4,54609 L. Dias = água ÷ consumo diário.</span></p>
 </div>
 
+<!--wtx-->
+<div class="calc" id="wtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tempo para encher e esvaziar a caixa-d’água</h2></div>
+  <p class="desc">Quanto tempo até a caixa encher e quanto dura a água que ela tem a uma vazão dada. Informe a capacidade, a vazão por minuto e o nível atual.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wtxU">Unidade de volume</label><select id="wtxU"><option value="l" selected>Litros</option><option value="gal">Galões americanos</option></select></div>
+    <div class="field"><label for="wtxV">Capacidade da caixa</label><input id="wtxV" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="wtxF">Vazão por minuto (mesma unidade)</label><input id="wtxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="wtxP">Nível atual (%)</label><input id="wtxP" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Água na caixa agora</span><b id="wtxNow" dir="ltr">—</b></div>
+    <div class="rrow"><span>Falta para encher</span><b id="wtxNeed" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tempo para encher (h:mm)</span><span class="big" id="wtxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Tempo para esvaziar a esta vazão (h:mm)</span><b id="wtxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Água agora = capacidade × nível ÷ 100; falta = capacidade − água agora. Encher = falta ÷ vazão; esvaziar = água agora ÷ vazão, em horas e minutos. Para medir a vazão, cronometre um balde: 10 litros em 40 segundos são 15 litros por minuto.</span></p>
+</div>
+<!--/wtx-->
+
 <article class="article"><div class="article-body">
   <h2>Tamanhos comuns de caixa d’água</h2>
   <p>Caixas d’água são vendidas pela capacidade nominal, mas o volume útil depende das medidas internas. Tamanhos típicos calculados com as fórmulas acima:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Reservatório</th><th>Capacidade total</th><th>Capacidade em metros cúbicos</th><th>Galões americanos</th></tr></thead><tbody><tr><td>Caixa · 200 × 100 × 150 cm</td><td dir="ltr">3.000 L</td><td dir="ltr">3,00 m³</td><td dir="ltr">793</td></tr><tr><td>Caixa · 150 × 100 × 100 cm</td><td dir="ltr">1.500 L</td><td dir="ltr">1,50 m³</td><td dir="ltr">396</td></tr><tr><td>Vertical · Ø 120 × 150 cm</td><td dir="ltr">1.696 L</td><td dir="ltr">1,70 m³</td><td dir="ltr">448</td></tr><tr><td>Vertical · Ø 155 × 200 cm</td><td dir="ltr">3.774 L</td><td dir="ltr">3,77 m³</td><td dir="ltr">997</td></tr><tr><td>Horizontal · Ø 100 × 200 cm</td><td dir="ltr">1.571 L</td><td dir="ltr">1,57 m³</td><td dir="ltr">415</td></tr></tbody></table></div>
@@ -150,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Como medir o nível de um tanque horizontal?</div><div class="faq-a">Desça uma régua na vertical até o fundo e meça a parte molhada. A calculadora usa a fórmula do segmento circular.</div></div>
   <div class="faq-item"><div class="faq-q">Galões americanos ou imperiais?</div><div class="faq-a">Um galão americano tem 3,785 L e um imperial 4,546 L. Os dois são exibidos.</div></div>
   <div class="faq-item"><div class="faq-q">Por que minha caixa cabe menos que o rótulo?</div><div class="faq-a">O rótulo costuma ser arredondado e indica o volume bruto; paredes e o ar sob a tampa reduzem a água útil.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto tempo leva para encher uma caixa-d’água de 1.000 litros?</div><div class="faq-a">A 15 litros por minuto, uma caixa com um quarto (250 litros) precisa de mais 750 litros, o que leva 50 minutos. Os 250 litros acabariam em cerca de 17 minutos na mesma vazão. Vazia, levaria 1 hora e 7 minutos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -192,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de capacidade de caixa d’água","item":"https://calcrely.com/pt/water-tank-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de capacidade de caixa d’água","url":"https://calcrely.com/pt/water-tank-calculator.html","description":"Calculadora de caixa d’água grátis: capacidade de reservatórios retangulares, cilíndricos verticais e horizontais em litros, m³ e galões EUA/UK.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos litros tem um metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Exatamente 1.000 litros; 1 litro é um decímetro cúbico."}}, {"@type": "Question", "name": "Como medir o nível de um tanque horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "Desça uma régua na vertical até o fundo e meça a parte molhada. A calculadora usa a fórmula do segmento circular."}}, {"@type": "Question", "name": "Galões americanos ou imperiais?", "acceptedAnswer": {"@type": "Answer", "text": "Um galão americano tem 3,785 L e um imperial 4,546 L. Os dois são exibidos."}}, {"@type": "Question", "name": "Por que minha caixa cabe menos que o rótulo?", "acceptedAnswer": {"@type": "Answer", "text": "O rótulo costuma ser arredondado e indica o volume bruto; paredes e o ar sob a tampa reduzem a água útil."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos litros tem um metro cúbico?", "acceptedAnswer": {"@type": "Answer", "text": "Exatamente 1.000 litros; 1 litro é um decímetro cúbico."}}, {"@type": "Question", "name": "Como medir o nível de um tanque horizontal?", "acceptedAnswer": {"@type": "Answer", "text": "Desça uma régua na vertical até o fundo e meça a parte molhada. A calculadora usa a fórmula do segmento circular."}}, {"@type": "Question", "name": "Galões americanos ou imperiais?", "acceptedAnswer": {"@type": "Answer", "text": "Um galão americano tem 3,785 L e um imperial 4,546 L. Os dois são exibidos."}}, {"@type": "Question", "name": "Por que minha caixa cabe menos que o rótulo?", "acceptedAnswer": {"@type": "Answer", "text": "O rótulo costuma ser arredondado e indica o volume bruto; paredes e o ar sob a tampa reduzem a água útil."}}, {"@type": "Question", "name": "Quanto tempo leva para encher uma caixa-d’água de 1.000 litros?", "acceptedAnswer": {"@type": "Answer", "text": "A 15 litros por minuto, uma caixa com um quarto (250 litros) precisa de mais 750 litros, o que leva 50 minutos. Os 250 litros acabariam em cerca de 17 minutos na mesma vazão. Vazia, levaria 1 hora e 7 minutos."}}]}</script>
 </body>
 </html>
