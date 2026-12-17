@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 14 (#bex..#dhx)
+ ('bmi-calculator.html', {'bexU': 'i', 'bexH': 69, 'bexW': 200, 'bexT2': 25}, {'bexT': A(169.3, 0.05), 'bexB': A(29.5, 0.05), 'bexD': A(-30.7, 0.05)}),
+ ('waist-to-height-ratio-calculator.html', {'whxHt': 69}, {'whxM': A(34.5, 0.05), 'whxL': A(27.6, 0.05), 'whxH': A(41.4, 0.05)}),
+ ('overtime-calculator.html', {'otxR': 20, 'otxM': '2', 'otxH': 40, 'otxG': 1000}, {'otxN': A(5, 0.05), 'otxP': A(200, 0.005), 'otxE': A(22.22, 0.005)}),
+ ('rental-yield-calculator.html', {'rtmR': 1500, 'rtmE': 3000, 'rtmY': 5}, {'rtmP': A(300000, 0), 'rtmG': A(6, 0.005), 'rtmN': A(15000, 0.005)}),
+ ('p-value-calculator.html', {'czxC': 99}, {'czxT': A(2.5758, 0.00005), 'czxO': A(2.3263, 0.00005), 'czxA': A(0.01, 0.0000005)}),
+ ('debt-consolidation-calculator.html', {'fexB': 6000, 'fexR': 22, 'fexP': 5, 'fexM': 12, 'fexPay': 300}, {'fexS': A(775.45, 0.01), 'fexI': A(1075.45, 0.01), 'fexF': A(300, 0.005), 'fexL': A(2700, 0.005)}),
+ ('bond-yield-calculator.html', {'teyY': 3.5, 'teyT': '35', 'teyS': 0}, {'teyF': A(5.38, 0.005), 'teyC': A(5.38, 0.005)}),
+ ('url-encoder-decoder.html', {'upxU': 'example.org/a?x=1&y=2'}, {'upxH': T('example.org'), 'upxQ': A(2, 0)}),
+ ('linear-equation-solver.html', {'lixM1': 0.5, 'lixB1': 0, 'lixM2': -2, 'lixB2': 5}, {'lixA': A(90, 0)}),
+ ('down-payment-calculator.html', {'dhxS': 60000, 'dhxDp': 10, 'dhxCp': 3}, {'dhxP': A(461538, 0), 'dhxD': A(46153.85, 0.005), 'dhxC': A(13846.15, 0.005)}),
     # 17 Dec 2026 upgrades batch 13 (#mcx..#fcx)
  ('macro-calculator.html', {'mcxP': 150, 'mcxC': 200, 'mcxF': 70, 'mcxA': 14}, {'mcxK': A(2128, 0), 'mcxPP': A(28.2, 0.005), 'mcxCP': A(37.6, 0.005), 'mcxFP': A(29.6, 0.005)}),
  ('debt-snowball-calculator.html', {'mnxB': 5000, 'mnxR': 20, 'mnxP': 3, 'mnxF': 25}, {'mnxM': A(183, 0), 'mnxI': A(5601.5, 0.01), 'mnxT': A(10601.5, 0.01)}),

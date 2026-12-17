@@ -134,6 +134,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый текущий долг моделируется помесячно: проценты = остаток × ставка ÷ 12, затем платёж уменьшает остаток до нуля. Новый кредит = сумма остатков × (1 + комиссия); платёж M = P·r / (1 − (1 + r)^−n). Новая стоимость = M × n − сумма остатков (проценты и комиссия). Экономия = текущие проценты − новая стоимость. Ставки и платежи фиксированные.</span></p>
 </div>
 
+<!--fex-->
+<div class="calc" id="fex">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Выгоден ли перевод долга на карту с 0 %?</h2></div>
+  <p class="desc">Сравните комиссию за перевод с процентами, которые вы заплатили бы по текущей карте за льготный период.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fexB">Долг по карте</label><input id="fexB" type="number" step="any" min="0" value="6000" inputmode="decimal"></div>
+    <div class="field"><label for="fexR">Текущая ставка (% годовых)</label><input id="fexR" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="fexP">Комиссия за перевод (%)</label><input id="fexP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="fexM">Льготный период (месяцев)</label><input id="fexM" type="number" step="1" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="fexPay">Платёж в месяц</label><input id="fexPay" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Чистая экономия за льготный период</span><span class="big" id="fexS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Проценты по текущей карте</span><b id="fexI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Комиссия за перевод</span><b id="fexF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Остаток после льготного периода</span><b id="fexL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fexMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Проценты по текущей карте считаются помесячно с учётом платежа; на новой карте комиссия прибавляется к долгу, а проценты в льготный период не начисляются. В России похожие предложения — рефинансирование кредитных карт и карты с длинным беспроцентным периодом на погашение долга. После окончания периода действует обычная ставка.</span></p>
+</div>
+<!--/fex-->
+
 <article class="article"><div class="article-body">
   <h2>Когда консолидация помогает</h2>
   <p>Консолидационный кредит гасит несколько долгов — часто кредитные карты и небольшие займы — и оставляет один платёж. Он выгоден, если его ставка с учётом комиссий заметно ниже средней ставки заменяемых долгов, а срок ненамного длиннее. Пример: 15 000 в трёх долгах под 22 %, 18 % и 12 %, сейчас 570 в месяц. Разные предложения:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ставка · лет · комиссия</th><th>Новый ежемесячный платёж</th><th>Проценты и комиссия — новый кредит</th><th>Общая экономия</th></tr></thead><tbody><tr><td>10 % · 3 · 2 %</td><td dir="ltr">493,69</td><td dir="ltr">2 773</td><td dir="ltr">671</td></tr><tr><td>10 % · 5 · 2 %</td><td dir="ltr">325,08</td><td dir="ltr">4 505</td><td dir="ltr">−1 061</td></tr><tr><td>14 % · 3 · 2 %</td><td dir="ltr">522,92</td><td dir="ltr">3 825</td><td dir="ltr">−381</td></tr><tr><td>8 % · 4 · 0 %</td><td dir="ltr">366,19</td><td dir="ltr">2 577</td><td dir="ltr">866</td></tr></tbody></table></div>
@@ -156,6 +179,7 @@
   <div class="faq-item"><div class="faq-q">Почему меньший платёж может стоить дороже?</div><div class="faq-a">Более длинный срок растягивает долг на большее число месяцев — проценты платятся дольше, даже при меньшей ставке.</div></div>
   <div class="faq-item"><div class="faq-q">Что если один из моих платежей слишком мал?</div><div class="faq-a">Если платёж не покрывает месячные проценты, долг не уменьшается; калькулятор попросит его увеличить.</div></div>
   <div class="faq-item"><div class="faq-q">Учитываются ли штрафы за досрочное закрытие старых долгов?</div><div class="faq-a">Нет. При необходимости добавьте их к проценту комиссии.</div></div>
+  <div class="faq-item"><div class="faq-q">Выгоден ли перевод 100 000 ₽ под 30 % на 12 месяцев без процентов с комиссией 3 %?</div><div class="faq-a">При платеже 10 000 ₽ в месяц текущая карта начислит около 16 533 ₽ процентов за 12 месяцев против 3 000 ₽ комиссии — экономия около 13 533 ₽.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -198,6 +222,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор консолидации долгов","item":"https://calcrely.com/ru/debt-consolidation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор консолидации долгов","url":"https://calcrely.com/ru/debt-consolidation-calculator.html","description":"Бесплатный калькулятор консолидации и рефинансирования долгов: введите до трёх долгов (остаток, ставка, платёж) и предложение кредита с комиссией.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Выгодна ли консолидация долгов?", "acceptedAnswer": {"@type": "Answer", "text": "Только если проценты и комиссии нового кредита в сумме меньше процентов по текущим долгам. В примере кредит под 10 % на 3 года с комиссией 2 % экономит около 671."}}, {"@type": "Question", "name": "Почему меньший платёж может стоить дороже?", "acceptedAnswer": {"@type": "Answer", "text": "Более длинный срок растягивает долг на большее число месяцев — проценты платятся дольше, даже при меньшей ставке."}}, {"@type": "Question", "name": "Что если один из моих платежей слишком мал?", "acceptedAnswer": {"@type": "Answer", "text": "Если платёж не покрывает месячные проценты, долг не уменьшается; калькулятор попросит его увеличить."}}, {"@type": "Question", "name": "Учитываются ли штрафы за досрочное закрытие старых долгов?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. При необходимости добавьте их к проценту комиссии."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Выгодна ли консолидация долгов?", "acceptedAnswer": {"@type": "Answer", "text": "Только если проценты и комиссии нового кредита в сумме меньше процентов по текущим долгам. В примере кредит под 10 % на 3 года с комиссией 2 % экономит около 671."}}, {"@type": "Question", "name": "Почему меньший платёж может стоить дороже?", "acceptedAnswer": {"@type": "Answer", "text": "Более длинный срок растягивает долг на большее число месяцев — проценты платятся дольше, даже при меньшей ставке."}}, {"@type": "Question", "name": "Что если один из моих платежей слишком мал?", "acceptedAnswer": {"@type": "Answer", "text": "Если платёж не покрывает месячные проценты, долг не уменьшается; калькулятор попросит его увеличить."}}, {"@type": "Question", "name": "Учитываются ли штрафы за досрочное закрытие старых долгов?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. При необходимости добавьте их к проценту комиссии."}}, {"@type": "Question", "name": "Выгоден ли перевод 100 000 ₽ под 30 % на 12 месяцев без процентов с комиссией 3 %?", "acceptedAnswer": {"@type": "Answer", "text": "При платеже 10 000 ₽ в месяц текущая карта начислит около 16 533 ₽ процентов за 12 месяцев против 3 000 ₽ комиссии — экономия около 13 533 ₽."}}]}</script>
 </body>
 </html>

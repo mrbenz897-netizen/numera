@@ -124,6 +124,24 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القيمة الاحتمالية هي احتمال الحصول على إحصاءة متطرفة بقدر إحصاءتك أو أكثر بافتراض صحة فرضية العدم. الطرف الأيسر: P(X ≤ x)، والأيمن: P(X ≥ x)، والثنائي: ضعف الطرف الأصغر. يُحسب التوزيع الطبيعي ومربع كاي بدالة غاما الناقصة المنتظمة، وتوزيع t بدالة بيتا الناقصة المنتظمة، بدقة نحو 10 أرقام معنوية، وتُوجد القيم الحرجة بطريقة التنصيف.</span></p>
 </div>
 
+<!--czx-->
+<div class="calc" id="czx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>القيمة الحرجة z لمستوى ثقة معيّن</h2></div>
+  <p class="desc">اعرف حد z لأي مستوى ثقة، لفترات الثقة واختبارات z ذات الطرفين أو الطرف الواحد.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="czxC">مستوى الثقة بالنسبة المئوية</label><input id="czxC" type="number" step="any" min="0" value="95" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">القيمة الحرجة لطرفين</span><span class="big" id="czxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>القيمة الحرجة لطرف واحد</span><b id="czxO" dir="ltr">—</b></div>
+    <div class="rrow"><span>مستوى الدلالة α</span><b id="czxA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="czxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>α = 1 ناقص مستوى الثقة. القيمة لطرفين هي z التي تترك α ÷ 2 في كل طرف، والقيمة لطرف واحد تترك α كلها في طرف واحد. وتُرفض الفرضية الصفرية عندما تتجاوز القيمة المطلقة لـ z القيمة الحرجة. وللعينات الصغيرة مع انحراف معياري مجهول استخدم توزيع t.</span></p>
+</div>
+<!--/czx-->
+
 <article class="article"><div class="article-body">
   <h2>ماذا تعني القيمة الاحتمالية</h2>
   <p>اختبار الفرضيات يلخص بياناتك في إحصاءة واحدة، والقيمة الاحتمالية تجيب عن السؤال: لو كانت فرضية العدم H₀ صحيحة، فما احتمال الحصول على إحصاءة متطرفة بهذا القدر على الأقل؟ القيمة الصغيرة تعني أن البيانات غير معتادة في ظل H₀، فنرفضها عندما p ≤ α (غالبًا 0.05). ومع القيم الافتراضية t = 2.1 و10 درجات حرية تكون القيمة الثنائية نحو 0.0621، فالنتيجة غير دالة عند 5 % — مع أنها تكون دالة في اختبار أحادي الطرف (p ≈ 0.031). نقاط مرجعية مطابقة لجداول NIST/SEMATECH:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>التوزيع</th><th>إحصاءة الاختبار</th><th>درجات الحرية</th><th>p أحادي الطرف</th><th>p ثنائي الطرف</th></tr></thead><tbody><tr><td>z</td><td dir="ltr">1.645</td><td dir="ltr">—</td><td dir="ltr">0.05</td><td dir="ltr">0.10</td></tr><tr><td>z</td><td dir="ltr">1.960</td><td dir="ltr">—</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>z</td><td dir="ltr">2.576</td><td dir="ltr">—</td><td dir="ltr">0.005</td><td dir="ltr">0.01</td></tr><tr><td>t</td><td dir="ltr">12.706</td><td dir="ltr">1</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.228</td><td dir="ltr">10</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.042</td><td dir="ltr">30</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>χ²</td><td dir="ltr">3.841</td><td dir="ltr">1</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr><tr><td>χ²</td><td dir="ltr">18.307</td><td dir="ltr">10</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr></tbody></table></div>
@@ -146,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحسب القيمة الاحتمالية من إحصاءة t؟</div><div class="faq-a">استخدم توزيع t بدرجات الحرية الصحيحة (n − 1 لاختبار عينة واحدة). عند t = 2.228 و10 درجات حرية تكون p الثنائية 0.05.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا يعني p &lt; 0.05؟</div><div class="faq-a">لو كانت H₀ صحيحة لظهرت نتائج متطرفة بقدر نتيجتك أو أكثر في أقل من 5 % من المرات، لذلك تُسمى النتيجة دالة إحصائيًا عند مستوى 5 %.</div></div>
   <div class="faq-item"><div class="faq-q">ما درجات الحرية في مربع كاي؟</div><div class="faq-a">لجودة المطابقة: عدد الفئات − 1 (مطروحًا منه عدد المعالم المقدَّرة)، وللاستقلال: (عدد الصفوف − 1)·(عدد الأعمدة − 1).</div></div>
+  <div class="faq-item"><div class="faq-q">ما القيمة الحرجة z لمستوى ثقة 95 بالمئة؟</div><div class="faq-a">1.9600 لاختبار أو فترة بطرفين، و1.6449 لطرف واحد، ومستوى الدلالة 0.05. وعند 99 بالمئة تكون 2.5758 و2.3263.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -188,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة القيمة الاحتمالية (p-value)","item":"https://calcrely.com/ar/p-value-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة القيمة الاحتمالية (p-value)","url":"https://calcrely.com/ar/p-value-calculator.html","description":"حاسبة قيمة احتمالية مجانية: حوّل الدرجة المعيارية z أو إحصاءة t (مع درجات الحرية) أو إحصاءة مربع كاي إلى قيمة p أحادية أو ثنائية الطرف.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب القيمة الاحتمالية من الدرجة المعيارية z؟", "acceptedAnswer": {"@type": "Answer", "text": "للاختبار الثنائي: p = 2·(1 − Φ(|z|)) حيث Φ دالة التوزيع التراكمي الطبيعي المعياري. عند z = 1.96 تكون p ≈ 0.05."}}, {"@type": "Question", "name": "كيف أحسب القيمة الاحتمالية من إحصاءة t؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم توزيع t بدرجات الحرية الصحيحة (n − 1 لاختبار عينة واحدة). عند t = 2.228 و10 درجات حرية تكون p الثنائية 0.05."}}, {"@type": "Question", "name": "ماذا يعني p < 0.05؟", "acceptedAnswer": {"@type": "Answer", "text": "لو كانت H₀ صحيحة لظهرت نتائج متطرفة بقدر نتيجتك أو أكثر في أقل من 5 % من المرات، لذلك تُسمى النتيجة دالة إحصائيًا عند مستوى 5 %."}}, {"@type": "Question", "name": "ما درجات الحرية في مربع كاي؟", "acceptedAnswer": {"@type": "Answer", "text": "لجودة المطابقة: عدد الفئات − 1 (مطروحًا منه عدد المعالم المقدَّرة)، وللاستقلال: (عدد الصفوف − 1)·(عدد الأعمدة − 1)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب القيمة الاحتمالية من الدرجة المعيارية z؟", "acceptedAnswer": {"@type": "Answer", "text": "للاختبار الثنائي: p = 2·(1 − Φ(|z|)) حيث Φ دالة التوزيع التراكمي الطبيعي المعياري. عند z = 1.96 تكون p ≈ 0.05."}}, {"@type": "Question", "name": "كيف أحسب القيمة الاحتمالية من إحصاءة t؟", "acceptedAnswer": {"@type": "Answer", "text": "استخدم توزيع t بدرجات الحرية الصحيحة (n − 1 لاختبار عينة واحدة). عند t = 2.228 و10 درجات حرية تكون p الثنائية 0.05."}}, {"@type": "Question", "name": "ماذا يعني p < 0.05؟", "acceptedAnswer": {"@type": "Answer", "text": "لو كانت H₀ صحيحة لظهرت نتائج متطرفة بقدر نتيجتك أو أكثر في أقل من 5 % من المرات، لذلك تُسمى النتيجة دالة إحصائيًا عند مستوى 5 %."}}, {"@type": "Question", "name": "ما درجات الحرية في مربع كاي؟", "acceptedAnswer": {"@type": "Answer", "text": "لجودة المطابقة: عدد الفئات − 1 (مطروحًا منه عدد المعالم المقدَّرة)، وللاستقلال: (عدد الصفوف − 1)·(عدد الأعمدة − 1)."}}, {"@type": "Question", "name": "ما القيمة الحرجة z لمستوى ثقة 95 بالمئة؟", "acceptedAnswer": {"@type": "Answer", "text": "1.9600 لاختبار أو فترة بطرفين، و1.6449 لطرف واحد، ومستوى الدلالة 0.05. وعند 99 بالمئة تكون 2.5758 و2.3263."}}]}</script>
 </body>
 </html>

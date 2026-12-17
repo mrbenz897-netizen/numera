@@ -135,6 +135,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each current debt is run month by month: interest = balance × rate ÷ 12, then the payment reduces the balance until it is zero. The consolidation loan = sum of balances × (1 + fee); its payment M = P·r / (1 − (1 + r)^−n). New cost = M × n − sum of balances (interest plus fee). Saving = current total interest − new cost. Fixed rates and constant payments assumed.</span></p>
 </div>
 
+<!--fex-->
+<div class="calc" id="fex">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Is a 0 % Balance Transfer Worth the Fee?</h2></div>
+  <p class="desc">Compare the transfer fee with the interest you would pay on your current card during the promotional period.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fexB">Card balance</label><input id="fexB" type="number" step="any" min="0" value="6000" inputmode="decimal"></div>
+    <div class="field"><label for="fexR">Current APR (%)</label><input id="fexR" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="fexP">Transfer fee (%)</label><input id="fexP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="fexM">0 % period (months)</label><input id="fexM" type="number" step="1" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="fexPay">Monthly payment</label><input id="fexPay" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Net saving during the promo</span><span class="big" id="fexS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Interest you would pay on the current card</span><b id="fexI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Transfer fee</span><b id="fexF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Left to pay when the 0 % ends</span><b id="fexL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fexMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Interest on the current card is worked out month by month with your payment. On the new card the fee is added to the balance, and nothing is charged during the 0 % period. Fees are usually 3–5 %. New purchases on the new card may not get 0 %, and whatever is left afterwards is charged the card’s standard APR, so aim to clear it in time.</span></p>
+</div>
+<!--/fex-->
+
 <article class="article"><div class="article-body">
   <h2>When consolidation helps</h2>
   <p>A consolidation loan pays off several debts — often credit cards and small loans — and leaves you with one payment. It saves money when its rate, including fees, is clearly lower than the average rate of the debts it replaces, and when the term is not much longer. Example: 15,000 spread over three debts at 22 %, 18 % and 12 %, currently paid at 570 a month. Different loan offers:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Rate · years · fee</th><th>New monthly payment</th><th>Total interest and fees — new loan</th><th>Total saving</th></tr></thead><tbody><tr><td>10 % · 3 · 2 %</td><td dir="ltr">493.69</td><td dir="ltr">2,773</td><td dir="ltr">671</td></tr><tr><td>10 % · 5 · 2 %</td><td dir="ltr">325.08</td><td dir="ltr">4,505</td><td dir="ltr">−1,061</td></tr><tr><td>14 % · 3 · 2 %</td><td dir="ltr">522.92</td><td dir="ltr">3,825</td><td dir="ltr">−381</td></tr><tr><td>8 % · 4 · 0 %</td><td dir="ltr">366.19</td><td dir="ltr">2,577</td><td dir="ltr">866</td></tr></tbody></table></div>
@@ -157,6 +180,7 @@
   <div class="faq-item"><div class="faq-q">Why can a lower payment cost more?</div><div class="faq-a">A longer term spreads the debt over more months, so you pay interest for longer even at a lower rate.</div></div>
   <div class="faq-item"><div class="faq-q">What if one of my payments is too low?</div><div class="faq-a">If a payment does not cover the monthly interest, that debt never shrinks; the calculator asks you to raise it.</div></div>
   <div class="faq-item"><div class="faq-q">Does this include penalties for closing old debts?</div><div class="faq-a">No. Add any early repayment charges to the fee percentage if they apply.</div></div>
+  <div class="faq-item"><div class="faq-q">Is a 15-month 0 % transfer worth a 3 % fee on $6,000 at 22 %?</div><div class="faq-a">Paying $300 a month, the current card would charge about $1,253.53 in interest over 15 months, against a $180 fee — a saving of about $1,073.53. $1,680 would still be owed when the offer ends.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -199,6 +223,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Debt Consolidation Calculator","item":"https://calcrely.com/debt-consolidation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Debt Consolidation Calculator","url":"https://calcrely.com/debt-consolidation-calculator.html","description":"Free debt consolidation calculator: enter up to three debts (balance, rate, payment) and a consolidation loan offer with fees to compare monthly payments.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does debt consolidation save money?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the total of interest and fees on the new loan is lower than the interest you would pay on your current debts. For the example debts, a 10 % loan over 3 years with a 2 % fee saves about 671."}}, {"@type": "Question", "name": "Why can a lower payment cost more?", "acceptedAnswer": {"@type": "Answer", "text": "A longer term spreads the debt over more months, so you pay interest for longer even at a lower rate."}}, {"@type": "Question", "name": "What if one of my payments is too low?", "acceptedAnswer": {"@type": "Answer", "text": "If a payment does not cover the monthly interest, that debt never shrinks; the calculator asks you to raise it."}}, {"@type": "Question", "name": "Does this include penalties for closing old debts?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add any early repayment charges to the fee percentage if they apply."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does debt consolidation save money?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the total of interest and fees on the new loan is lower than the interest you would pay on your current debts. For the example debts, a 10 % loan over 3 years with a 2 % fee saves about 671."}}, {"@type": "Question", "name": "Why can a lower payment cost more?", "acceptedAnswer": {"@type": "Answer", "text": "A longer term spreads the debt over more months, so you pay interest for longer even at a lower rate."}}, {"@type": "Question", "name": "What if one of my payments is too low?", "acceptedAnswer": {"@type": "Answer", "text": "If a payment does not cover the monthly interest, that debt never shrinks; the calculator asks you to raise it."}}, {"@type": "Question", "name": "Does this include penalties for closing old debts?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add any early repayment charges to the fee percentage if they apply."}}, {"@type": "Question", "name": "Is a 15-month 0 % transfer worth a 3 % fee on $6,000 at 22 %?", "acceptedAnswer": {"@type": "Answer", "text": "Paying $300 a month, the current card would charge about $1,253.53 in interest over 15 months, against a $180 fee — a saving of about $1,073.53. $1,680 would still be owed when the offer ends."}}]}</script>
 </body>
 </html>

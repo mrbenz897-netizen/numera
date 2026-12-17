@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>El sistema se resuelve de forma exacta con aritmética racional: eliminación de Gauss-Jordan sobre la matriz ampliada [A | b]. Si aparece una fila 0 = no nulo, no hay solución; si quedan menos pivotes que incógnitas, hay infinitas. Si no, x = Dx ÷ D, y = Dy ÷ D (y z = Dz ÷ D), donde Dx es el determinante con la columna de x sustituida por los términos independientes (regla de Cramer).</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Intersección de dos rectas (y = mx + b)</h2></div>
+  <p class="desc">Introduce dos rectas en forma explícita para obtener su punto de corte y el ángulo entre ellas.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">Pendiente m₁</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">Ordenada en el origen b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">Pendiente m₂</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">Ordenada en el origen b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Punto de corte (x; y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ángulo entre las rectas</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Igualando m₁x + b₁ = m₂x + b₂ se obtiene x = (b₂ − b₁) ÷ (m₁ − m₂) e y = m₁x + b₁. El ángulo agudo es arctan |(m₁ − m₂) ÷ (1 + m₁m₂)|; si m₁m₂ = −1, las rectas son perpendiculares (90°). Pendientes iguales indican rectas paralelas (∥). Para una recta vertical (x = c), usa el sistema de arriba.</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplos resueltos</h2>
   <p>El primer ejemplo es el sistema 2×2 de OpenStax College Algebra (sección 7.8); los demás muestran un sistema 3×3, una solución fraccionaria y los dos casos especiales:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Sistema</th><th>Solución</th><th>Determinante D</th><th>Tipo de solución</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>Una única solución (compatible determinado)</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>Una única solución (compatible determinado)</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>Una única solución (compatible determinado)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Sin solución (incompatible)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Infinitas soluciones (compatible indeterminado)</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué significa «sin solución»?</div><div class="faq-a">Las ecuaciones se contradicen, por ejemplo x + 2y = 3 y 2x + 4y = 7: rectas paralelas que no se cortan.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué significa «infinitas soluciones»?</div><div class="faq-a">Al menos una ecuación es múltiplo o combinación de las otras y describe la misma recta o plano.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es la regla de Cramer?</div><div class="faq-a">Si D ≠ 0, cada incógnita es el determinante con su columna sustituida por las constantes, dividido entre D.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Dónde se cortan y = 2x + 1 e y = −x + 4?</div><div class="faq-a">2x + 1 = −x + 4 da x = 1 e y = 3: el punto (1; 3), con un ángulo de 71,57°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Resolver sistemas de ecuaciones lineales","item":"https://calcrely.com/es/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Resolver sistemas de ecuaciones lineales","url":"https://calcrely.com/es/linear-equation-solver.html","description":"Calculadora gratis de sistemas de ecuaciones lineales: resuelve sistemas 2×2 y 3×3 de forma exacta con fracciones, con el determinante y la regla de Cramer.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo introducir fracciones y decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Valores como 3/4, −2,5 o 1/3 se convierten en fracciones exactas, sin error de redondeo."}}, {"@type": "Question", "name": "¿Qué significa «sin solución»?", "acceptedAnswer": {"@type": "Answer", "text": "Las ecuaciones se contradicen, por ejemplo x + 2y = 3 y 2x + 4y = 7: rectas paralelas que no se cortan."}}, {"@type": "Question", "name": "¿Qué significa «infinitas soluciones»?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos una ecuación es múltiplo o combinación de las otras y describe la misma recta o plano."}}, {"@type": "Question", "name": "¿Qué es la regla de Cramer?", "acceptedAnswer": {"@type": "Answer", "text": "Si D ≠ 0, cada incógnita es el determinante con su columna sustituida por las constantes, dividido entre D."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo introducir fracciones y decimales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Valores como 3/4, −2,5 o 1/3 se convierten en fracciones exactas, sin error de redondeo."}}, {"@type": "Question", "name": "¿Qué significa «sin solución»?", "acceptedAnswer": {"@type": "Answer", "text": "Las ecuaciones se contradicen, por ejemplo x + 2y = 3 y 2x + 4y = 7: rectas paralelas que no se cortan."}}, {"@type": "Question", "name": "¿Qué significa «infinitas soluciones»?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos una ecuación es múltiplo o combinación de las otras y describe la misma recta o plano."}}, {"@type": "Question", "name": "¿Qué es la regla de Cramer?", "acceptedAnswer": {"@type": "Answer", "text": "Si D ≠ 0, cada incógnita es el determinante con su columna sustituida por las constantes, dividido entre D."}}, {"@type": "Question", "name": "¿Dónde se cortan y = 2x + 1 e y = −x + 4?", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4 da x = 1 e y = 3: el punto (1; 3), con un ángulo de 71,57°."}}]}</script>
 </body>
 </html>

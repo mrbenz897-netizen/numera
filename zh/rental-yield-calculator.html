@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>毛回报率 = 年租金及其他收入 ÷ 房价。净营业收入 = 扣除空置后的实收租金 − 年运营费用 − 管理费。净回报率 = 净营业收入 ÷（房价 + 购房成本）；资本化率 = 净营业收入 ÷ 房价。现金流 = 净营业收入 − 全年月供（贷款额 = 房价 ×（1 − 首付比例），等额本息）。自有资金回报率 = 年现金流 ÷（首付 + 购房成本）。DSCR = 净营业收入 ÷ 全年月供。</span></p>
 </div>
 
+<!--rtm-->
+<div class="calc" id="rtm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>达到目标租金回报率的最高买价</h2></div>
+  <p class="desc">从租金倒推：要达到期望的净回报率，房子最多能出多少钱？</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtmR">月租金</label><input id="rtmR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rtmE">每年运营费用（物业费、维修、空置）</label><input id="rtmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="rtmY">目标净回报率（%）</label><input id="rtmY" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">最高总价（含税费）</span><span class="big" id="rtmP" dir="ltr">—</span></div>
+    <div class="rrow"><span>该价格下的毛回报率</span><b id="rtmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>年净收入</span><b id="rtmN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>最高价 = （月租金 × 12 − 年费用）÷ 目标净回报率。该价格包含购房税费，减去契税、中介费等即可得到最高出价。房屋租赁相关税费未计入。</span></p>
+</div>
+<!--/rtm-->
+
 <article class="article"><div class="article-body">
   <h2>毛租金回报率速查表</h2>
   <p>常见房价与租金组合下的毛回报率（年租金 ÷ 房价）。扣除空置、维修、税费后，净回报率通常要低 1.5 到 4 个百分点。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>月租金 ↓ / 房价 →</th><th dir="ltr">150,000</th><th dir="ltr">250,000</th><th dir="ltr">400,000</th></tr></thead><tbody><tr><td dir="ltr">800</td><td dir="ltr">6.40 %</td><td dir="ltr">3.84 %</td><td dir="ltr">2.40 %</td></tr><tr><td dir="ltr">1,200</td><td dir="ltr">9.60 %</td><td dir="ltr">5.76 %</td><td dir="ltr">3.60 %</td></tr><tr><td dir="ltr">1,600</td><td dir="ltr">12.80 %</td><td dir="ltr">7.68 %</td><td dir="ltr">4.80 %</td></tr><tr><td dir="ltr">2,000</td><td dir="ltr">16.00 %</td><td dir="ltr">9.60 %</td><td dir="ltr">6.00 %</td></tr><tr><td dir="ltr">2,500</td><td dir="ltr">20.00 %</td><td dir="ltr">12.00 %</td><td dir="ltr">7.50 %</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">毛回报率和净回报率有什么区别？</div><div class="faq-a">毛回报率只看租金；净回报率扣除空置、费用和管理费，并除以含购房成本的总投入——示例中为 5.59%。</div></div>
   <div class="faq-item"><div class="faq-q">多少租金回报率算好？</div><div class="faq-a">取决于城市和风险，但很多投资者希望净回报率高于房贷利率。若资本化率低于贷款利率，贷款会让现金流变差。</div></div>
   <div class="faq-item"><div class="faq-q">什么是资本化率？</div><div class="faq-a">净营业收入 ÷ 购买价格：11,732 ÷ 200,000 = 5.87%。它不受贷款影响，适合比较不同房产。</div></div>
+  <div class="faq-item"><div class="faq-q">月租 5000 元，想要 2% 净回报，房子最多值多少？</div><div class="faq-a">年净收入 5000 × 12 − 6000 = 54000 元，最高价为 270 万元，毛回报率 2.22%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"租金回报率计算器","item":"https://calcrely.com/zh/rental-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"租金回报率计算器","url":"https://calcrely.com/zh/rental-yield-calculator.html","description":"免费租金回报率计算器：计算出租房产的毛租金回报率和净回报率、资本化率、净营业收入、扣除房贷后的每月现金流、自有资金回报率、偿债覆盖率（DSCR）和总租金乘数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租金回报率怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "年租金 ÷ 房价 × 100。20 万的房子月租 1,500：18,000 ÷ 200,000 = 9% 毛回报率。"}}, {"@type": "Question", "name": "毛回报率和净回报率有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "毛回报率只看租金；净回报率扣除空置、费用和管理费，并除以含购房成本的总投入——示例中为 5.59%。"}}, {"@type": "Question", "name": "多少租金回报率算好？", "acceptedAnswer": {"@type": "Answer", "text": "取决于城市和风险，但很多投资者希望净回报率高于房贷利率。若资本化率低于贷款利率，贷款会让现金流变差。"}}, {"@type": "Question", "name": "什么是资本化率？", "acceptedAnswer": {"@type": "Answer", "text": "净营业收入 ÷ 购买价格：11,732 ÷ 200,000 = 5.87%。它不受贷款影响，适合比较不同房产。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租金回报率怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "年租金 ÷ 房价 × 100。20 万的房子月租 1,500：18,000 ÷ 200,000 = 9% 毛回报率。"}}, {"@type": "Question", "name": "毛回报率和净回报率有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "毛回报率只看租金；净回报率扣除空置、费用和管理费，并除以含购房成本的总投入——示例中为 5.59%。"}}, {"@type": "Question", "name": "多少租金回报率算好？", "acceptedAnswer": {"@type": "Answer", "text": "取决于城市和风险，但很多投资者希望净回报率高于房贷利率。若资本化率低于贷款利率，贷款会让现金流变差。"}}, {"@type": "Question", "name": "什么是资本化率？", "acceptedAnswer": {"@type": "Answer", "text": "净营业收入 ÷ 购买价格：11,732 ÷ 200,000 = 5.87%。它不受贷款影响，适合比较不同房产。"}}, {"@type": "Question", "name": "月租 5000 元，想要 2% 净回报，房子最多值多少？", "acceptedAnswer": {"@type": "Answer", "text": "年净收入 5000 × 12 − 6000 = 54000 元，最高价为 270 万元，毛回报率 2.22%。"}}]}</script>
 </body>
 </html>

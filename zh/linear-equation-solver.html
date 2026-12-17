@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>用有理数精确运算求解：对增广矩阵 [A | b] 做高斯-约当消元。若出现 0 = 非零 的行则无解；若主元个数少于未知数个数则有无穷多解。否则 x = Dx ÷ D，y = Dy ÷ D（以及 z = Dz ÷ D），其中 Dx 是把 x 列换成常数列后的行列式（克莱姆法则）。</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>两条直线的交点（y = kx + b）</h2></div>
+  <p class="desc">输入两条斜截式直线，求交点和夹角。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">直线 1 斜率 k₁</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">直线 1 截距 b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">直线 2 斜率 k₂</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">直线 2 截距 b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">交点 (x, y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>两直线夹角</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>令 k₁x + b₁ = k₂x + b₂，得 x = (b₂ − b₁) ÷ (k₁ − k₂)，y = k₁x + b₁。夹角 = arctan |(k₁ − k₂) ÷ (1 + k₁k₂)|；k₁k₂ = −1 时两直线垂直（90°）。斜率相等则平行（∥），没有唯一交点。竖直直线（x = c）请用上方的方程组求解。</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>例题</h2>
   <p>第一个例子是 OpenStax《College Algebra》7.8 节中的 2×2 方程组；其余为 3×3 方程组、分数解以及两种特殊情况：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>方程组</th><th>解</th><th>行列式 D</th><th>解的情况</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>唯一解</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>唯一解</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>唯一解</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>无解（方程互相矛盾）</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>无穷多解（方程线性相关）</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">“无解”是什么意思？</div><div class="faq-a">方程互相矛盾，例如 x + 2y = 3 与 2x + 4y = 7：两条平行线永不相交。</div></div>
   <div class="faq-item"><div class="faq-q">“无穷多解”是什么意思？</div><div class="faq-a">至少有一个方程是其他方程的倍数或组合，描述的是同一条直线或平面。</div></div>
   <div class="faq-item"><div class="faq-q">什么是克莱姆法则？</div><div class="faq-a">当 D ≠ 0 时，每个未知数等于把其所在列换成常数列后的行列式除以 D。</div></div>
+  <div class="faq-item"><div class="faq-q">y = 2x + 1 与 y = −x + 4 交于哪一点？</div><div class="faq-a">2x + 1 = −x + 4，得 x = 1，y = 3，交点为 (1, 3)，夹角 71.57°。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"线性方程组求解器","item":"https://calcrely.com/zh/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"线性方程组求解器","url":"https://calcrely.com/zh/linear-equation-solver.html","description":"免费线性方程组求解器：用分数精确求解 2×2 和 3×3 方程组，显示行列式和克莱姆法则行列式，并判断方程组有唯一解、无解还是无穷多解。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可以输入分数和小数吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。3/4、−2.5、1/3 等会转换为精确分数，结果没有舍入误差。"}}, {"@type": "Question", "name": "“无解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "方程互相矛盾，例如 x + 2y = 3 与 2x + 4y = 7：两条平行线永不相交。"}}, {"@type": "Question", "name": "“无穷多解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "至少有一个方程是其他方程的倍数或组合，描述的是同一条直线或平面。"}}, {"@type": "Question", "name": "什么是克莱姆法则？", "acceptedAnswer": {"@type": "Answer", "text": "当 D ≠ 0 时，每个未知数等于把其所在列换成常数列后的行列式除以 D。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "可以输入分数和小数吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。3/4、−2.5、1/3 等会转换为精确分数，结果没有舍入误差。"}}, {"@type": "Question", "name": "“无解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "方程互相矛盾，例如 x + 2y = 3 与 2x + 4y = 7：两条平行线永不相交。"}}, {"@type": "Question", "name": "“无穷多解”是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "至少有一个方程是其他方程的倍数或组合，描述的是同一条直线或平面。"}}, {"@type": "Question", "name": "什么是克莱姆法则？", "acceptedAnswer": {"@type": "Answer", "text": "当 D ≠ 0 时，每个未知数等于把其所在列换成常数列后的行列式除以 D。"}}, {"@type": "Question", "name": "y = 2x + 1 与 y = −x + 4 交于哪一点？", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4，得 x = 1，y = 3，交点为 (1, 3)，夹角 71.57°。"}}]}</script>
 </body>
 </html>

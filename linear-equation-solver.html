@@ -134,6 +134,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The system is solved exactly with rational arithmetic: Gauss–Jordan elimination on the augmented matrix [A | b]. If a row becomes 0 = nonzero, there is no solution; if fewer pivots than unknowns remain, there are infinitely many. Otherwise x = Dx ÷ D, y = Dy ÷ D (and z = Dz ÷ D), where Dx is the determinant with the x column replaced by the constants (Cramer’s rule).</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Where Two Lines Meet (y = mx + b)</h2></div>
+  <p class="desc">Enter two lines in slope-intercept form to get their intersection point and the angle between them.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">Line 1 slope m₁</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">Line 1 intercept b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">Line 2 slope m₂</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">Line 2 intercept b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Intersection (x, y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Angle between the lines</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Setting m₁x + b₁ = m₂x + b₂ gives x = (b₂ − b₁) ÷ (m₁ − m₂), and y = m₁x + b₁. The acute angle is arctan |(m₁ − m₂) ÷ (1 + m₁m₂)|; when m₁m₂ = −1 the lines are perpendicular (90°). Equal slopes mean parallel lines (∥) with no single intersection. Vertical lines (x = c) cannot be written this way, so use the system solver above.</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>Worked examples</h2>
   <p>The first example is the 2×2 system from OpenStax College Algebra (section 7.8); the others show a 3×3 system, a fractional answer and the two special cases:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>System</th><th>Solution</th><th>Determinant D</th><th>Type of solution</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>One unique solution</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>One unique solution</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>One unique solution</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>No solution (the equations contradict each other)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Infinitely many solutions (the equations are dependent)</td></tr></tbody></table></div>
@@ -156,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">What does “no solution” mean?</div><div class="faq-a">The equations contradict each other, for example x + 2y = 3 and 2x + 4y = 7: the lines are parallel and never meet.</div></div>
   <div class="faq-item"><div class="faq-q">What does “infinitely many solutions” mean?</div><div class="faq-a">At least one equation is a multiple or combination of the others, so they describe the same line or plane.</div></div>
   <div class="faq-item"><div class="faq-q">What is Cramer’s rule?</div><div class="faq-a">For D ≠ 0, each unknown equals a determinant with its column replaced by the constants, divided by D.</div></div>
+  <div class="faq-item"><div class="faq-q">Where do y = 2x + 1 and y = −x + 4 meet?</div><div class="faq-a">2x + 1 = −x + 4 gives x = 1 and y = 3, so the point is (1, 3), and the lines cross at 71.57°. y = 0.5x and y = −2x + 5 meet at (2, 1) at a right angle.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -198,6 +219,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"System of Linear Equations Solver","item":"https://calcrely.com/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"System of Linear Equations Solver","url":"https://calcrely.com/linear-equation-solver.html","description":"Free system of linear equations solver: solve 2×2 and 3×3 systems exactly with fractions, see the determinant and Cramer’s rule determinants.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I enter fractions and decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coefficients like 3/4, −2.5 or 1/3 are converted to exact fractions, so the answer has no rounding error."}}, {"@type": "Question", "name": "What does “no solution” mean?", "acceptedAnswer": {"@type": "Answer", "text": "The equations contradict each other, for example x + 2y = 3 and 2x + 4y = 7: the lines are parallel and never meet."}}, {"@type": "Question", "name": "What does “infinitely many solutions” mean?", "acceptedAnswer": {"@type": "Answer", "text": "At least one equation is a multiple or combination of the others, so they describe the same line or plane."}}, {"@type": "Question", "name": "What is Cramer’s rule?", "acceptedAnswer": {"@type": "Answer", "text": "For D ≠ 0, each unknown equals a determinant with its column replaced by the constants, divided by D."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I enter fractions and decimals?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Coefficients like 3/4, −2.5 or 1/3 are converted to exact fractions, so the answer has no rounding error."}}, {"@type": "Question", "name": "What does “no solution” mean?", "acceptedAnswer": {"@type": "Answer", "text": "The equations contradict each other, for example x + 2y = 3 and 2x + 4y = 7: the lines are parallel and never meet."}}, {"@type": "Question", "name": "What does “infinitely many solutions” mean?", "acceptedAnswer": {"@type": "Answer", "text": "At least one equation is a multiple or combination of the others, so they describe the same line or plane."}}, {"@type": "Question", "name": "What is Cramer’s rule?", "acceptedAnswer": {"@type": "Answer", "text": "For D ≠ 0, each unknown equals a determinant with its column replaced by the constants, divided by D."}}, {"@type": "Question", "name": "Where do y = 2x + 1 and y = −x + 4 meet?", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4 gives x = 1 and y = 3, so the point is (1, 3), and the lines cross at 71.57°. y = 0.5x and y = −2x + 5 meet at (2, 1) at a right angle."}}]}</script>
 </body>
 </html>

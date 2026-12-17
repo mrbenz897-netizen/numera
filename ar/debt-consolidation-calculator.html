@@ -136,6 +136,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُحاكى كل دين حالي شهرًا بشهر: الفائدة = الرصيد × السعر ÷ 12، ثم يخفض القسط الرصيد حتى يصل إلى صفر. قرض الدمج = مجموع الأرصدة × (1 + الرسوم)، وقسطه M = P·r / (1 − (1 + r)^−n). التكلفة الجديدة = M × n − مجموع الأرصدة (فائدة ورسوم). التوفير = إجمالي الفائدة الحالية − التكلفة الجديدة. يُفترض ثبات الأسعار والأقساط.</span></p>
 </div>
 
+<!--fex-->
+<div class="calc" id="fex">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>هل يستحق تحويل الرصيد بفائدة صفر الرسوم؟</h2></div>
+  <p class="desc">قارن رسوم التحويل بالفوائد التي ستدفعها على بطاقتك الحالية خلال فترة العرض.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fexB">رصيد البطاقة</label><input id="fexB" type="number" step="any" min="0" value="6000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fexR">معدل الفائدة الحالي السنوي</label><input id="fexR" type="number" step="any" min="0" value="22" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fexP">رسوم التحويل بالنسبة المئوية</label><input id="fexP" type="number" step="any" min="0" value="3" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fexM">مدة العرض بالأشهر</label><input id="fexM" type="number" step="1" min="0" value="15" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fexPay">القسط الشهري</label><input id="fexPay" type="number" step="any" min="0" value="300" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">صافي التوفير خلال العرض</span><span class="big" id="fexS" dir="ltr">—</span></div>
+    <div class="rrow"><span>الفوائد على البطاقة الحالية</span><b id="fexI" dir="ltr">—</b></div>
+    <div class="rrow"><span>رسوم التحويل</span><b id="fexF" dir="ltr">—</b></div>
+    <div class="rrow"><span>المتبقي عند انتهاء العرض</span><b id="fexL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fexMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحسب فوائد البطاقة الحالية شهرًا بشهر مع قسطك. وفي البطاقة الجديدة تُضاف الرسوم إلى الرصيد ولا تُحتسب فائدة خلال فترة العرض. وبعد انتهاء العرض يُطبّق المعدل العادي على المتبقي، لذلك حاول السداد قبل نهايته. وفي البطاقات المتوافقة مع الشريعة أدخل الرسوم الشهرية كمعدل سنوي مكافئ.</span></p>
+</div>
+<!--/fex-->
+
 <article class="article"><div class="article-body">
   <h2>متى يفيد دمج الديون</h2>
   <p>قرض الدمج يسدد عدة ديون — غالبًا بطاقات ائتمان وقروضًا صغيرة — ويترك لك قسطًا واحدًا. ويوفر مالًا عندما يكون سعره شاملًا الرسوم أقل بوضوح من متوسط سعر الديون التي يحل محلها، ولا تكون مدته أطول بكثير. مثال: 15,000 موزعة على ثلاثة ديون بفوائد 22 % و18 % و12 %، تُسدَّد حاليًا بـ 570 شهريًا. عروض قروض مختلفة:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الفائدة · السنوات · الرسوم</th><th>القسط الشهري الجديد</th><th>إجمالي الفائدة والرسوم — القرض الجديد</th><th>إجمالي التوفير</th></tr></thead><tbody><tr><td>10 % · 3 · 2 %</td><td dir="ltr">493.69</td><td dir="ltr">2,773</td><td dir="ltr">671</td></tr><tr><td>10 % · 5 · 2 %</td><td dir="ltr">325.08</td><td dir="ltr">4,505</td><td dir="ltr">−1,061</td></tr><tr><td>14 % · 3 · 2 %</td><td dir="ltr">522.92</td><td dir="ltr">3,825</td><td dir="ltr">−381</td></tr><tr><td>8 % · 4 · 0 %</td><td dir="ltr">366.19</td><td dir="ltr">2,577</td><td dir="ltr">866</td></tr></tbody></table></div>
@@ -158,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">لماذا قد يكلف القسط الأقل أكثر؟</div><div class="faq-a">المدة الأطول توزع الدين على أشهر أكثر، فتدفع فائدة لمدة أطول حتى بسعر أقل.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا لو كان أحد أقساطي منخفضًا جدًا؟</div><div class="faq-a">إذا لم يغطِّ القسط الفائدة الشهرية فلن يتناقص الدين أبدًا، وستطلب منك الحاسبة رفعه.</div></div>
   <div class="faq-item"><div class="faq-q">هل تشمل غرامات إغلاق الديون القديمة؟</div><div class="faq-a">لا. أضف أي رسوم سداد مبكر إلى نسبة الرسوم إن وُجدت.</div></div>
+  <div class="faq-item"><div class="faq-q">هل يستحق التحويل لمدة 15 شهرًا برسوم 3 بالمئة لرصيد 6000 بفائدة 22 بالمئة؟</div><div class="faq-a">بقسط 300 شهريًا تكلّف البطاقة الحالية نحو 1253.53 فوائد خلال 15 شهرًا، مقابل رسوم 180، أي توفير نحو 1073.53. ويبقى 1680 عند انتهاء العرض.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -200,6 +224,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة دمج الديون","item":"https://calcrely.com/ar/debt-consolidation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة دمج الديون","url":"https://calcrely.com/ar/debt-consolidation-calculator.html","description":"حاسبة دمج ديون مجانية: أدخل حتى ثلاثة ديون (الرصيد والفائدة والقسط) وعرض قرض دمج مع رسومه لتقارن الأقساط الشهرية ومدة السداد وإجمالي الفائدة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يوفر دمج الديون مالًا؟", "acceptedAnswer": {"@type": "Answer", "text": "فقط إذا كان مجموع الفائدة والرسوم على القرض الجديد أقل من الفائدة التي ستدفعها على ديونك الحالية. في المثال، قرض بفائدة 10 % على 3 سنوات ورسوم 2 % يوفر نحو 671."}}, {"@type": "Question", "name": "لماذا قد يكلف القسط الأقل أكثر؟", "acceptedAnswer": {"@type": "Answer", "text": "المدة الأطول توزع الدين على أشهر أكثر، فتدفع فائدة لمدة أطول حتى بسعر أقل."}}, {"@type": "Question", "name": "ماذا لو كان أحد أقساطي منخفضًا جدًا؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا لم يغطِّ القسط الفائدة الشهرية فلن يتناقص الدين أبدًا، وستطلب منك الحاسبة رفعه."}}, {"@type": "Question", "name": "هل تشمل غرامات إغلاق الديون القديمة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أضف أي رسوم سداد مبكر إلى نسبة الرسوم إن وُجدت."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يوفر دمج الديون مالًا؟", "acceptedAnswer": {"@type": "Answer", "text": "فقط إذا كان مجموع الفائدة والرسوم على القرض الجديد أقل من الفائدة التي ستدفعها على ديونك الحالية. في المثال، قرض بفائدة 10 % على 3 سنوات ورسوم 2 % يوفر نحو 671."}}, {"@type": "Question", "name": "لماذا قد يكلف القسط الأقل أكثر؟", "acceptedAnswer": {"@type": "Answer", "text": "المدة الأطول توزع الدين على أشهر أكثر، فتدفع فائدة لمدة أطول حتى بسعر أقل."}}, {"@type": "Question", "name": "ماذا لو كان أحد أقساطي منخفضًا جدًا؟", "acceptedAnswer": {"@type": "Answer", "text": "إذا لم يغطِّ القسط الفائدة الشهرية فلن يتناقص الدين أبدًا، وستطلب منك الحاسبة رفعه."}}, {"@type": "Question", "name": "هل تشمل غرامات إغلاق الديون القديمة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أضف أي رسوم سداد مبكر إلى نسبة الرسوم إن وُجدت."}}, {"@type": "Question", "name": "هل يستحق التحويل لمدة 15 شهرًا برسوم 3 بالمئة لرصيد 6000 بفائدة 22 بالمئة؟", "acceptedAnswer": {"@type": "Answer", "text": "بقسط 300 شهريًا تكلّف البطاقة الحالية نحو 1253.53 فوائد خلال 15 شهرًا، مقابل رسوم 180، أي توفير نحو 1073.53. ويبقى 1680 عند انتهاء العرض."}}]}</script>
 </body>
 </html>

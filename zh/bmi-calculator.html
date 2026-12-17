@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>BMI = 体重（kg）÷ 身高（m）²。例如：75 kg、1.75 m → 75 ÷ 3.0625 = 24.5，按 WHO 标准属于正常体重。</span></p>
 </div>
 
+<!--bex-->
+<div class="calc" id="bex">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>达到目标 BMI 的体重</h2></div>
+  <p class="desc">在某个 BMI 下你应该多重？输入身高、当前体重和目标 BMI。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bexU">单位</label><select id="bexU"><option value="m" selected>公制（厘米、公斤）</option><option value="i">美制（英寸、磅）</option></select></div>
+    <div class="field"><label for="bexH">身高（厘米或英寸）</label><input id="bexH" type="number" step="any" min="0" value="175" inputmode="decimal"></div>
+    <div class="field"><label for="bexW">当前体重（公斤或磅）</label><input id="bexW" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+    <div class="field"><label for="bexT2">目标 BMI</label><input id="bexT2" type="number" step="any" min="0" value="24.9" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">目标 BMI 对应体重</span><span class="big" id="bexT" dir="ltr">—</span></div>
+    <div class="rrow"><span>当前 BMI</span><b id="bexB" dir="ltr">—</b></div>
+    <div class="rrow"><span>需要变化</span><b id="bexD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bexMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>目标体重 = 目标 BMI × 身高²（米），美制为 BMI × 英寸² ÷ 703。按中国成人标准，BMI 18.5–23.9 为正常，24–27.9 为超重，28 及以上为肥胖。BMI 不区分肌肉和脂肪，结果仅供参考。</span></p>
+</div>
+<!--/bex-->
+
 <article class="article"><div class="article-body">
   <h2>什么是 BMI？</h2>
   <p>身体质量指数（BMI）是把体重与身高进行比较的一个简单数字。医生和卫生机构把它作为快速初筛，判断一个人的体重是否大致健康、偏低还是偏高。只需要一台体重秤和一把卷尺即可计算。</p>
@@ -181,6 +202,7 @@
   <div class="faq-item"><div class="faq-q">BMI 对运动员准确吗？</div><div class="faq-a">不一定。BMI 不区分肌肉和脂肪，肌肉多的人即使体脂很低也可能被判为超重。</div></div>
   <div class="faq-item"><div class="faq-q">儿童可以用这个 BMI 计算器吗？</div><div class="faq-a">不可以。儿童和青少年需要使用按年龄的 BMI 百分位标准，因为健康体脂会随生长而变化。</div></div>
   <div class="faq-item"><div class="faq-q">什么是 BMI Prime？</div><div class="faq-a">即 BMI 除以 25（健康范围的上限）。1.00 表示正好在上限，健康范围为 0.74–1.00。</div></div>
+  <div class="faq-item"><div class="faq-q">身高 175 厘米，BMI 23.9 对应多少体重？</div><div class="faq-a">23.9 × 1.75² ≈ 73.2 公斤。若现在 85 公斤（BMI 27.8），约需减重 11.8 公斤。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -223,6 +245,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"BMI 计算器 — 成人身体质量指数","item":"https://calcrely.com/zh/bmi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"BMI 计算器 — 成人身体质量指数","url":"https://calcrely.com/zh/bmi-calculator.html","description":"免费 BMI 计算器：输入身高和体重，立即算出身体质量指数、WHO 及中国标准分类，以及适合您身高的健康体重范围。","inLanguage":"zh","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "正常的 BMI 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 WHO 标准，成人 BMI 18.5–24.9 为正常；按中国标准为 18.5–23.9。低于 18.5 为体重过轻。"}}, {"@type": "Question", "name": "如何手动计算 BMI？", "acceptedAnswer": {"@type": "Answer", "text": "用体重（千克）除以身高（米）的平方。例如 70 ÷（1.70 × 1.70）= 24.2。"}}, {"@type": "Question", "name": "BMI 对运动员准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。BMI 不区分肌肉和脂肪，肌肉多的人即使体脂很低也可能被判为超重。"}}, {"@type": "Question", "name": "儿童可以用这个 BMI 计算器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。儿童和青少年需要使用按年龄的 BMI 百分位标准，因为健康体脂会随生长而变化。"}}, {"@type": "Question", "name": "什么是 BMI Prime？", "acceptedAnswer": {"@type": "Answer", "text": "即 BMI 除以 25（健康范围的上限）。1.00 表示正好在上限，健康范围为 0.74–1.00。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "正常的 BMI 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 WHO 标准，成人 BMI 18.5–24.9 为正常；按中国标准为 18.5–23.9。低于 18.5 为体重过轻。"}}, {"@type": "Question", "name": "如何手动计算 BMI？", "acceptedAnswer": {"@type": "Answer", "text": "用体重（千克）除以身高（米）的平方。例如 70 ÷（1.70 × 1.70）= 24.2。"}}, {"@type": "Question", "name": "BMI 对运动员准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。BMI 不区分肌肉和脂肪，肌肉多的人即使体脂很低也可能被判为超重。"}}, {"@type": "Question", "name": "儿童可以用这个 BMI 计算器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。儿童和青少年需要使用按年龄的 BMI 百分位标准，因为健康体脂会随生长而变化。"}}, {"@type": "Question", "name": "什么是 BMI Prime？", "acceptedAnswer": {"@type": "Answer", "text": "即 BMI 除以 25（健康范围的上限）。1.00 表示正好在上限，健康范围为 0.74–1.00。"}}, {"@type": "Question", "name": "身高 175 厘米，BMI 23.9 对应多少体重？", "acceptedAnswer": {"@type": "Answer", "text": "23.9 × 1.75² ≈ 73.2 公斤。若现在 85 公斤（BMI 27.8），约需减重 11.8 公斤。"}}]}</script>
 </body>
 </html>

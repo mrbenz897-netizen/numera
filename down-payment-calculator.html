@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Down payment = price × %. Loan = price − down payment; LTV = loan ÷ price. Cash needed = down payment + price × closing cost %. Monthly P&I = L × r ÷ (1 − (1 + r)^−n) with r = rate ÷ 12 and n = years × 12. PMI = loan × PMI % ÷ 12 when LTV is above 80 %. Months to save = (cash needed − savings) ÷ monthly savings, rounded up.</span></p>
 </div>
 
+<!--dhx-->
+<div class="calc" id="dhx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>How Much Home Can My Savings Cover?</h2></div>
+  <p class="desc">Turn your savings into a price ceiling: the highest home price where your cash pays both the down payment and the closing costs.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dhxS">Cash available</label><input id="dhxS" type="number" step="any" min="0" value="60000" inputmode="decimal"></div>
+    <div class="field"><label for="dhxDp">Down payment (%)</label><input id="dhxDp" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dhxCp">Closing costs (% of price)</label><input id="dhxCp" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Highest home price</span><span class="big" id="dhxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Down payment</span><b id="dhxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Closing costs</span><b id="dhxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dhxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Price = savings ÷ (down payment % + closing cost %). Closing costs are often 2–5 % of the price. A down payment under 20 % on a conventional loan usually means paying mortgage insurance (PMI); FHA loans allow 3.5 %. Keep an emergency fund aside — it should not be counted as cash available. Your income still has to qualify for the loan.</span></p>
+</div>
+<!--/dhx-->
+
 <article class="article"><div class="article-body">
   <h2>Down payment comparison for a 300,000 home</h2>
   <p>At 6.5 % for 30 years, with PMI of 0.5 % a year below 20 % down. Property tax, insurance and HOA fees are extra.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Down</th><th>Amount</th><th>Loan</th><th>P&I</th><th>PMI</th><th>Monthly</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">9,000</td><td dir="ltr">291,000</td><td dir="ltr">1,839.32</td><td dir="ltr">121.25</td><td dir="ltr">1,960.57</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">15,000</td><td dir="ltr">285,000</td><td dir="ltr">1,801.39</td><td dir="ltr">118.75</td><td dir="ltr">1,920.14</td></tr><tr><td dir="ltr">10 %</td><td dir="ltr">30,000</td><td dir="ltr">270,000</td><td dir="ltr">1,706.58</td><td dir="ltr">112.50</td><td dir="ltr">1,819.08</td></tr><tr><td dir="ltr">15 %</td><td dir="ltr">45,000</td><td dir="ltr">255,000</td><td dir="ltr">1,611.77</td><td dir="ltr">106.25</td><td dir="ltr">1,718.02</td></tr><tr><td dir="ltr">20 %</td><td dir="ltr">60,000</td><td dir="ltr">240,000</td><td dir="ltr">1,516.96</td><td dir="ltr">0.00</td><td dir="ltr">1,516.96</td></tr><tr><td dir="ltr">25 %</td><td dir="ltr">75,000</td><td dir="ltr">225,000</td><td dir="ltr">1,422.15</td><td dir="ltr">0.00</td><td dir="ltr">1,422.15</td></tr></tbody></table></div>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Do I need 20 % down?</div><div class="faq-a">No, many loans allow less. But below 20 % lenders usually require mortgage insurance or a government-backed loan, which raises the monthly cost.</div></div>
   <div class="faq-item"><div class="faq-q">How much cash do I need in total?</div><div class="faq-a">The down payment plus closing costs: 30,000 + 9,000 (3 %) = 39,000 in the example, plus moving and repair money.</div></div>
   <div class="faq-item"><div class="faq-q">How long will it take to save?</div><div class="faq-a">Divide the cash still missing by your monthly saving: (39,000 − 20,000) ÷ 1,000 = 19 months.</div></div>
+  <div class="faq-item"><div class="faq-q">What price can $60,000 cover with 20 % down?</div><div class="faq-a">With 3 % closing costs, $60,000 ÷ 0.23 ≈ $260,870: $52,174 down and $7,826 of closing costs. At 10 % down the ceiling rises to about $461,538.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -196,6 +217,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Down Payment Calculator","item":"https://calcrely.com/down-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Down Payment Calculator","url":"https://calcrely.com/down-payment-calculator.html","description":"Free down payment calculator: see the down payment amount, loan size, loan-to-value ratio, closing costs, total cash needed.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is a 10 % down payment on a 300,000 house?", "acceptedAnswer": {"@type": "Answer", "text": "30,000, leaving a 270,000 loan (90 % LTV). At 6.5 % for 30 years the principal and interest is 1,706.58 a month, plus about 112.50 PMI."}}, {"@type": "Question", "name": "Do I need 20 % down?", "acceptedAnswer": {"@type": "Answer", "text": "No, many loans allow less. But below 20 % lenders usually require mortgage insurance or a government-backed loan, which raises the monthly cost."}}, {"@type": "Question", "name": "How much cash do I need in total?", "acceptedAnswer": {"@type": "Answer", "text": "The down payment plus closing costs: 30,000 + 9,000 (3 %) = 39,000 in the example, plus moving and repair money."}}, {"@type": "Question", "name": "How long will it take to save?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the cash still missing by your monthly saving: (39,000 − 20,000) ÷ 1,000 = 19 months."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is a 10 % down payment on a 300,000 house?", "acceptedAnswer": {"@type": "Answer", "text": "30,000, leaving a 270,000 loan (90 % LTV). At 6.5 % for 30 years the principal and interest is 1,706.58 a month, plus about 112.50 PMI."}}, {"@type": "Question", "name": "Do I need 20 % down?", "acceptedAnswer": {"@type": "Answer", "text": "No, many loans allow less. But below 20 % lenders usually require mortgage insurance or a government-backed loan, which raises the monthly cost."}}, {"@type": "Question", "name": "How much cash do I need in total?", "acceptedAnswer": {"@type": "Answer", "text": "The down payment plus closing costs: 30,000 + 9,000 (3 %) = 39,000 in the example, plus moving and repair money."}}, {"@type": "Question", "name": "How long will it take to save?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the cash still missing by your monthly saving: (39,000 − 20,000) ÷ 1,000 = 19 months."}}, {"@type": "Question", "name": "What price can $60,000 cover with 20 % down?", "acceptedAnswer": {"@type": "Answer", "text": "With 3 % closing costs, $60,000 ÷ 0.23 ≈ $260,870: $52,174 down and $7,826 of closing costs. At 10 % down the ceiling rises to about $461,538."}}]}</script>
 </body>
 </html>

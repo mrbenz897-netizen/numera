@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le système est résolu exactement en arithmétique rationnelle : élimination de Gauss-Jordan sur la matrice augmentée [A | b]. Une ligne 0 = non nul signifie aucune solution ; moins de pivots que d’inconnues, une infinité. Sinon x = Dx ÷ D, y = Dy ÷ D (et z = Dz ÷ D), où Dx est le déterminant avec la colonne de x remplacée par les seconds membres (règle de Cramer).</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Intersection de deux droites (y = mx + b)</h2></div>
+  <p class="desc">Saisissez deux droites sous forme réduite pour obtenir leur point d’intersection et l’angle entre elles.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">Coefficient directeur m₁</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">Ordonnée à l’origine b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">Coefficient directeur m₂</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">Ordonnée à l’origine b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Intersection (x ; y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Angle entre les droites</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>En posant m₁x + b₁ = m₂x + b₂, on obtient x = (b₂ − b₁) ÷ (m₁ − m₂) et y = m₁x + b₁. L’angle aigu vaut arctan |(m₁ − m₂) ÷ (1 + m₁m₂)| ; si m₁m₂ = −1, les droites sont perpendiculaires (90°). Des coefficients égaux signifient des droites parallèles (∥). Pour une droite verticale (x = c), utilisez le solveur de systèmes ci-dessus.</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>Exemples résolus</h2>
   <p>Le premier exemple est le système 2×2 d’OpenStax College Algebra (section 7.8) ; les autres montrent un système 3×3, une solution fractionnaire et les deux cas particuliers :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Système</th><th>Solution</th><th>Déterminant D</th><th>Nature des solutions</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>Une solution unique</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>Une solution unique</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>Une solution unique</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Aucune solution (équations contradictoires)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Une infinité de solutions (équations dépendantes)</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Que signifie « aucune solution » ?</div><div class="faq-a">Les équations se contredisent, par exemple x + 2y = 3 et 2x + 4y = 7 : droites parallèles sans intersection.</div></div>
   <div class="faq-item"><div class="faq-q">Que signifie « une infinité de solutions » ?</div><div class="faq-a">Au moins une équation est multiple ou combinaison des autres et décrit la même droite ou le même plan.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que la règle de Cramer ?</div><div class="faq-a">Si D ≠ 0, chaque inconnue vaut le déterminant où sa colonne est remplacée par les constantes, divisé par D.</div></div>
+  <div class="faq-item"><div class="faq-q">Où se coupent y = 2x + 1 et y = −x + 4 ?</div><div class="faq-a">2x + 1 = −x + 4 donne x = 1 et y = 3 : le point (1 ; 3), avec un angle de 71,57°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Résoudre un système d’équations linéaires","item":"https://calcrely.com/fr/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Résoudre un système d’équations linéaires","url":"https://calcrely.com/fr/linear-equation-solver.html","description":"Solveur gratuit de systèmes d’équations linéaires : résolvez des systèmes 2×2 et 3×3 exactement avec des fractions.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Puis-je saisir des fractions et des décimaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. 3/4, −2,5 ou 1/3 sont convertis en fractions exactes, sans erreur d’arrondi."}}, {"@type": "Question", "name": "Que signifie « aucune solution » ?", "acceptedAnswer": {"@type": "Answer", "text": "Les équations se contredisent, par exemple x + 2y = 3 et 2x + 4y = 7 : droites parallèles sans intersection."}}, {"@type": "Question", "name": "Que signifie « une infinité de solutions » ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins une équation est multiple ou combinaison des autres et décrit la même droite ou le même plan."}}, {"@type": "Question", "name": "Qu’est-ce que la règle de Cramer ?", "acceptedAnswer": {"@type": "Answer", "text": "Si D ≠ 0, chaque inconnue vaut le déterminant où sa colonne est remplacée par les constantes, divisé par D."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Puis-je saisir des fractions et des décimaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. 3/4, −2,5 ou 1/3 sont convertis en fractions exactes, sans erreur d’arrondi."}}, {"@type": "Question", "name": "Que signifie « aucune solution » ?", "acceptedAnswer": {"@type": "Answer", "text": "Les équations se contredisent, par exemple x + 2y = 3 et 2x + 4y = 7 : droites parallèles sans intersection."}}, {"@type": "Question", "name": "Que signifie « une infinité de solutions » ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins une équation est multiple ou combinaison des autres et décrit la même droite ou le même plan."}}, {"@type": "Question", "name": "Qu’est-ce que la règle de Cramer ?", "acceptedAnswer": {"@type": "Answer", "text": "Si D ≠ 0, chaque inconnue vaut le déterminant où sa colonne est remplacée par les constantes, divisé par D."}}, {"@type": "Question", "name": "Où se coupent y = 2x + 1 et y = −x + 4 ?", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4 donne x = 1 et y = 3 : le point (1 ; 3), avec un angle de 71,57°."}}]}</script>
 </body>
 </html>

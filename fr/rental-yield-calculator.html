@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Rendement brut = loyers et autres revenus annuels ÷ prix. RNE = loyers encaissés après vacance − charges annuelles − frais de gestion. Rendement net = RNE ÷ (prix + frais d’acquisition) ; taux de capitalisation = RNE ÷ prix. Cash-flow = RNE − mensualités annuelles (prêt amortissable sur prix × (1 − apport)). Cash-on-cash = cash-flow annuel ÷ (apport + frais). DSCR = RNE ÷ mensualités annuelles.</span></p>
 </div>
 
+<!--rtm-->
+<div class="calc" id="rtm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Prix maximal pour une rentabilité visée</h2></div>
+  <p class="desc">Raisonnez à partir du loyer : combien pouvez-vous payer au plus pour obtenir la rentabilité nette souhaitée ?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtmR">Loyer mensuel hors charges</label><input id="rtmR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rtmE">Charges annuelles (taxe foncière, copro, assurance…)</label><input id="rtmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="rtmY">Rentabilité nette visée (%)</label><input id="rtmY" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Prix maximal frais inclus</span><span class="big" id="rtmP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Rentabilité brute à ce prix</span><b id="rtmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Revenu net annuel</span><b id="rtmN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Prix maximal = (loyer × 12 − charges) ÷ rentabilité nette visée. Ce prix inclut les frais : retirez les frais de notaire (environ 7–8 % dans l’ancien) et d’agence pour obtenir votre offre maximale. L’impôt sur les loyers n’est pas pris en compte.</span></p>
+</div>
+<!--/rtm-->
+
 <article class="article"><div class="article-body">
   <h2>Tableau du rendement locatif brut</h2>
   <p>Rendement brut pour des combinaisons courantes de prix et de loyer (loyer annuel ÷ prix). Le rendement net est généralement inférieur de 1,5 à 4 points après vacance, entretien, impôts et frais.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Loyer mensuel ↓ / prix →</th><th dir="ltr">150 000</th><th dir="ltr">250 000</th><th dir="ltr">400 000</th></tr></thead><tbody><tr><td dir="ltr">800</td><td dir="ltr">6,40 %</td><td dir="ltr">3,84 %</td><td dir="ltr">2,40 %</td></tr><tr><td dir="ltr">1 200</td><td dir="ltr">9,60 %</td><td dir="ltr">5,76 %</td><td dir="ltr">3,60 %</td></tr><tr><td dir="ltr">1 600</td><td dir="ltr">12,80 %</td><td dir="ltr">7,68 %</td><td dir="ltr">4,80 %</td></tr><tr><td dir="ltr">2 000</td><td dir="ltr">16,00 %</td><td dir="ltr">9,60 %</td><td dir="ltr">6,00 %</td></tr><tr><td dir="ltr">2 500</td><td dir="ltr">20,00 %</td><td dir="ltr">12,00 %</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Quelle différence entre rendement brut et net ?</div><div class="faq-a">Le brut n’utilise que le loyer. Le net retire vacance, charges et gestion et divise par le coût total frais compris — 5,59 % dans l’exemple.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce qu’un bon rendement locatif ?</div><div class="faq-a">Cela dépend de la ville et du risque, mais beaucoup d’investisseurs visent un rendement net supérieur au taux du crédit. Si le taux de capitalisation est plus bas que le taux d’emprunt, le crédit dégrade le cash-flow.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le taux de capitalisation ?</div><div class="faq-a">Revenu net d’exploitation ÷ prix d’achat : 11 732 ÷ 200 000 = 5,87 %. Il ignore le financement et permet de comparer les biens.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel prix pour un logement loué 1 500 € par mois et 6 % net ?</div><div class="faq-a">Revenu net : 1 500 × 12 − 3 000 = 15 000 €, soit 250 000 € maximum frais inclus, une rentabilité brute de 7,20 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de rendement locatif","item":"https://calcrely.com/fr/rental-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de rendement locatif","url":"https://calcrely.com/fr/rental-yield-calculator.html","description":"Calculateur de rendement locatif gratuit : rendement brut et net, taux de capitalisation, revenu net d’exploitation, cash-flow mensuel après le crédit.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le rendement locatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Loyer annuel ÷ prix × 100. 1 500 par mois pour un bien à 200 000 : 18 000 ÷ 200 000 = 9 % de rendement brut."}}, {"@type": "Question", "name": "Quelle différence entre rendement brut et net ?", "acceptedAnswer": {"@type": "Answer", "text": "Le brut n’utilise que le loyer. Le net retire vacance, charges et gestion et divise par le coût total frais compris — 5,59 % dans l’exemple."}}, {"@type": "Question", "name": "Qu’est-ce qu’un bon rendement locatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de la ville et du risque, mais beaucoup d’investisseurs visent un rendement net supérieur au taux du crédit. Si le taux de capitalisation est plus bas que le taux d’emprunt, le crédit dégrade le cash-flow."}}, {"@type": "Question", "name": "Qu’est-ce que le taux de capitalisation ?", "acceptedAnswer": {"@type": "Answer", "text": "Revenu net d’exploitation ÷ prix d’achat : 11 732 ÷ 200 000 = 5,87 %. Il ignore le financement et permet de comparer les biens."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le rendement locatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Loyer annuel ÷ prix × 100. 1 500 par mois pour un bien à 200 000 : 18 000 ÷ 200 000 = 9 % de rendement brut."}}, {"@type": "Question", "name": "Quelle différence entre rendement brut et net ?", "acceptedAnswer": {"@type": "Answer", "text": "Le brut n’utilise que le loyer. Le net retire vacance, charges et gestion et divise par le coût total frais compris — 5,59 % dans l’exemple."}}, {"@type": "Question", "name": "Qu’est-ce qu’un bon rendement locatif ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de la ville et du risque, mais beaucoup d’investisseurs visent un rendement net supérieur au taux du crédit. Si le taux de capitalisation est plus bas que le taux d’emprunt, le crédit dégrade le cash-flow."}}, {"@type": "Question", "name": "Qu’est-ce que le taux de capitalisation ?", "acceptedAnswer": {"@type": "Answer", "text": "Revenu net d’exploitation ÷ prix d’achat : 11 732 ÷ 200 000 = 5,87 %. Il ignore le financement et permet de comparer les biens."}}, {"@type": "Question", "name": "Quel prix pour un logement loué 1 500 € par mois et 6 % net ?", "acceptedAnswer": {"@type": "Answer", "text": "Revenu net : 1 500 × 12 − 3 000 = 15 000 €, soit 250 000 € maximum frais inclus, une rentabilité brute de 7,20 %."}}]}</script>
 </body>
 </html>

@@ -131,6 +131,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Взнос = цена × %. Кредит = цена − взнос; LTV = кредит ÷ цена. Нужно денег = взнос + цена × % расходов. Платёж = L × r ÷ (1 − (1 + r)^−n), где r = ставка ÷ 12, n = годы × 12 (аннуитет). PMI = кредит × % PMI ÷ 12 при LTV выше 80 %. Месяцев накопления = (нужная сумма − накопления) ÷ ежемесячные накопления с округлением вверх.</span></p>
 </div>
 
+<!--dhx-->
+<div class="calc" id="dhx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Квартиру за какую цену покроют мои накопления?</h2></div>
+  <p class="desc">Переведите накопления в потолок цены: максимальная стоимость жилья, при которой денег хватит на первоначальный взнос и расходы на сделку.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dhxS">Доступные деньги</label><input id="dhxS" type="number" step="any" min="0" value="60000" inputmode="decimal"></div>
+    <div class="field"><label for="dhxDp">Первоначальный взнос (%)</label><input id="dhxDp" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dhxCp">Расходы на сделку (% цены)</label><input id="dhxCp" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Максимальная цена жилья</span><span class="big" id="dhxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Первоначальный взнос</span><b id="dhxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Расходы на сделку</span><b id="dhxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dhxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Цена = накопления ÷ (взнос + расходы). Для рыночной ипотеки минимальный взнос обычно 20–30 %, для семейной ипотеки — от 20 %. Расходы на сделку (оценка, страхование, госпошлина, услуги риелтора) обычно 1–4 % цены.</span></p>
+</div>
+<!--/dhx-->
+
 <article class="article"><div class="article-body">
   <h2>Сравнение взносов для жилья за 300 000</h2>
   <p>При 6,5 % на 30 лет и PMI 0,5 % в год при взносе менее 20 %. Налоги, страховка жилья и коммунальные платежи — отдельно.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Взнос</th><th>Сумма</th><th>Кредит</th><th>Платёж</th><th>PMI</th><th>В месяц</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">9 000</td><td dir="ltr">291 000</td><td dir="ltr">1 839,32</td><td dir="ltr">121,25</td><td dir="ltr">1 960,57</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">15 000</td><td dir="ltr">285 000</td><td dir="ltr">1 801,39</td><td dir="ltr">118,75</td><td dir="ltr">1 920,14</td></tr><tr><td dir="ltr">10 %</td><td dir="ltr">30 000</td><td dir="ltr">270 000</td><td dir="ltr">1 706,58</td><td dir="ltr">112,50</td><td dir="ltr">1 819,08</td></tr><tr><td dir="ltr">15 %</td><td dir="ltr">45 000</td><td dir="ltr">255 000</td><td dir="ltr">1 611,77</td><td dir="ltr">106,25</td><td dir="ltr">1 718,02</td></tr><tr><td dir="ltr">20 %</td><td dir="ltr">60 000</td><td dir="ltr">240 000</td><td dir="ltr">1 516,96</td><td dir="ltr">0,00</td><td dir="ltr">1 516,96</td></tr><tr><td dir="ltr">25 %</td><td dir="ltr">75 000</td><td dir="ltr">225 000</td><td dir="ltr">1 422,15</td><td dir="ltr">0,00</td><td dir="ltr">1 422,15</td></tr></tbody></table></div>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Нужен ли взнос 20 %?</div><div class="faq-a">Не обязательно, многие кредиты допускают меньше. Но при взносе менее 20 % американские кредиторы обычно требуют страховку ипотеки или госпрограмму, и платёж растёт.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько всего нужно денег?</div><div class="faq-a">Взнос плюс расходы на сделку: 30 000 + 9 000 (3 %) = 39 000 в примере, плюс переезд и ремонт.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько ещё копить?</div><div class="faq-a">Разделите недостающую сумму на ежемесячные накопления: (39 000 − 20 000) ÷ 1 000 = 19 месяцев.</div></div>
+  <div class="faq-item"><div class="faq-q">На квартиру какой стоимости хватит 2 млн ₽ при взносе 20 %?</div><div class="faq-a">При расходах 2 %: 2 000 000 ÷ 0,22 ≈ 9,09 млн ₽ — взнос около 1,82 млн ₽ и расходы около 0,18 млн ₽.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор первоначального взноса","item":"https://calcrely.com/ru/down-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор первоначального взноса","url":"https://calcrely.com/ru/down-payment-calculator.html","description":"Бесплатный калькулятор первоначального взноса: сумма взноса, размер кредита, отношение кредита к стоимости, расходы на сделку, всего нужных денег.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько составит взнос 10 % за жильё за 300 000?", "acceptedAnswer": {"@type": "Answer", "text": "30 000, кредит — 270 000 (LTV 90 %). При 6,5 % на 30 лет платёж 1 706,58 в месяц плюс около 112,50 PMI."}}, {"@type": "Question", "name": "Нужен ли взнос 20 %?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно, многие кредиты допускают меньше. Но при взносе менее 20 % американские кредиторы обычно требуют страховку ипотеки или госпрограмму, и платёж растёт."}}, {"@type": "Question", "name": "Сколько всего нужно денег?", "acceptedAnswer": {"@type": "Answer", "text": "Взнос плюс расходы на сделку: 30 000 + 9 000 (3 %) = 39 000 в примере, плюс переезд и ремонт."}}, {"@type": "Question", "name": "Сколько ещё копить?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите недостающую сумму на ежемесячные накопления: (39 000 − 20 000) ÷ 1 000 = 19 месяцев."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько составит взнос 10 % за жильё за 300 000?", "acceptedAnswer": {"@type": "Answer", "text": "30 000, кредит — 270 000 (LTV 90 %). При 6,5 % на 30 лет платёж 1 706,58 в месяц плюс около 112,50 PMI."}}, {"@type": "Question", "name": "Нужен ли взнос 20 %?", "acceptedAnswer": {"@type": "Answer", "text": "Не обязательно, многие кредиты допускают меньше. Но при взносе менее 20 % американские кредиторы обычно требуют страховку ипотеки или госпрограмму, и платёж растёт."}}, {"@type": "Question", "name": "Сколько всего нужно денег?", "acceptedAnswer": {"@type": "Answer", "text": "Взнос плюс расходы на сделку: 30 000 + 9 000 (3 %) = 39 000 в примере, плюс переезд и ремонт."}}, {"@type": "Question", "name": "Сколько ещё копить?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите недостающую сумму на ежемесячные накопления: (39 000 − 20 000) ÷ 1 000 = 19 месяцев."}}, {"@type": "Question", "name": "На квартиру какой стоимости хватит 2 млн ₽ при взносе 20 %?", "acceptedAnswer": {"@type": "Answer", "text": "При расходах 2 %: 2 000 000 ÷ 0,22 ≈ 9,09 млн ₽ — взнос около 1,82 млн ₽ и расходы около 0,18 млн ₽."}}]}</script>
 </body>
 </html>

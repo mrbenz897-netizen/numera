@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Rentabilidad bruta = alquiler y otros ingresos anuales ÷ precio. ION = alquiler cobrado tras la vacancia − gastos anuales − gestión. Rentabilidad neta = ION ÷ (precio + gastos de compra); tasa de capitalización = ION ÷ precio. Flujo de caja = ION − cuotas anuales (préstamo francés sobre precio × (1 − entrada)). Cash-on-cash = flujo anual ÷ (entrada + gastos de compra). DSCR = ION ÷ cuotas anuales.</span></p>
 </div>
 
+<!--rtm-->
+<div class="calc" id="rtm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Precio máximo para una rentabilidad objetivo</h2></div>
+  <p class="desc">Calcula hacia atrás desde el alquiler: ¿cuánto puedes pagar como máximo y seguir logrando la rentabilidad neta que buscas?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtmR">Alquiler mensual</label><input id="rtmR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rtmE">Gastos anuales (IBI, comunidad, seguro…)</label><input id="rtmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="rtmY">Rentabilidad neta objetivo (%)</label><input id="rtmY" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Precio máximo con gastos</span><span class="big" id="rtmP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Rentabilidad bruta a ese precio</span><b id="rtmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ingreso neto anual</span><b id="rtmN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Precio máximo = (alquiler × 12 − gastos) ÷ rentabilidad neta objetivo. El precio incluye los gastos de compra: resta el ITP o IVA, notaría y registro (en total un 10–12 % aprox.) para obtener tu oferta máxima. No incluye el IRPF sobre las rentas.</span></p>
+</div>
+<!--/rtm-->
+
 <article class="article"><div class="article-body">
   <h2>Tabla de rentabilidad bruta</h2>
   <p>Rentabilidad bruta para combinaciones habituales de precio y alquiler (alquiler anual ÷ precio). La neta suele ser de 1,5 a 4 puntos menor tras vacancia, mantenimiento, impuestos y comisiones.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Alquiler mensual ↓ / precio →</th><th dir="ltr">150.000</th><th dir="ltr">250.000</th><th dir="ltr">400.000</th></tr></thead><tbody><tr><td dir="ltr">800</td><td dir="ltr">6,40 %</td><td dir="ltr">3,84 %</td><td dir="ltr">2,40 %</td></tr><tr><td dir="ltr">1.200</td><td dir="ltr">9,60 %</td><td dir="ltr">5,76 %</td><td dir="ltr">3,60 %</td></tr><tr><td dir="ltr">1.600</td><td dir="ltr">12,80 %</td><td dir="ltr">7,68 %</td><td dir="ltr">4,80 %</td></tr><tr><td dir="ltr">2.000</td><td dir="ltr">16,00 %</td><td dir="ltr">9,60 %</td><td dir="ltr">6,00 %</td></tr><tr><td dir="ltr">2.500</td><td dir="ltr">20,00 %</td><td dir="ltr">12,00 %</td><td dir="ltr">7,50 %</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué diferencia hay entre rentabilidad bruta y neta?</div><div class="faq-a">La bruta usa solo el alquiler. La neta descuenta vacancia, gastos y gestión y divide entre el coste total con gastos de compra: 5,59 % en el ejemplo.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es una buena rentabilidad?</div><div class="faq-a">Depende de la ciudad y del riesgo, pero muchos inversores buscan una rentabilidad neta superior al interés de la hipoteca. Si la tasa de capitalización es menor, la hipoteca empeora el flujo de caja.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es la tasa de capitalización?</div><div class="faq-a">Ingreso operativo neto ÷ precio de compra: 11.732 ÷ 200.000 = 5,87 %. No depende de la financiación y sirve para comparar inmuebles.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto pagar por un piso alquilado a 1.500 € al mes para un 6 % neto?</div><div class="faq-a">Ingreso neto: 1.500 × 12 − 3.000 = 15.000 €, así que el máximo es 250.000 € con gastos, una rentabilidad bruta del 7,20 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de rentabilidad de alquiler","item":"https://calcrely.com/es/rental-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de rentabilidad de alquiler","url":"https://calcrely.com/es/rental-yield-calculator.html","description":"Calculadora gratuita de rentabilidad de alquiler: rentabilidad bruta y neta, tasa de capitalización, ingreso operativo neto.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la rentabilidad de un alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Alquiler anual ÷ precio × 100. 1.500 al mes por una vivienda de 200.000: 18.000 ÷ 200.000 = 9 % de rentabilidad bruta."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre rentabilidad bruta y neta?", "acceptedAnswer": {"@type": "Answer", "text": "La bruta usa solo el alquiler. La neta descuenta vacancia, gastos y gestión y divide entre el coste total con gastos de compra: 5,59 % en el ejemplo."}}, {"@type": "Question", "name": "¿Qué es una buena rentabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de la ciudad y del riesgo, pero muchos inversores buscan una rentabilidad neta superior al interés de la hipoteca. Si la tasa de capitalización es menor, la hipoteca empeora el flujo de caja."}}, {"@type": "Question", "name": "¿Qué es la tasa de capitalización?", "acceptedAnswer": {"@type": "Answer", "text": "Ingreso operativo neto ÷ precio de compra: 11.732 ÷ 200.000 = 5,87 %. No depende de la financiación y sirve para comparar inmuebles."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la rentabilidad de un alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Alquiler anual ÷ precio × 100. 1.500 al mes por una vivienda de 200.000: 18.000 ÷ 200.000 = 9 % de rentabilidad bruta."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre rentabilidad bruta y neta?", "acceptedAnswer": {"@type": "Answer", "text": "La bruta usa solo el alquiler. La neta descuenta vacancia, gastos y gestión y divide entre el coste total con gastos de compra: 5,59 % en el ejemplo."}}, {"@type": "Question", "name": "¿Qué es una buena rentabilidad?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de la ciudad y del riesgo, pero muchos inversores buscan una rentabilidad neta superior al interés de la hipoteca. Si la tasa de capitalización es menor, la hipoteca empeora el flujo de caja."}}, {"@type": "Question", "name": "¿Qué es la tasa de capitalización?", "acceptedAnswer": {"@type": "Answer", "text": "Ingreso operativo neto ÷ precio de compra: 11.732 ÷ 200.000 = 5,87 %. No depende de la financiación y sirve para comparar inmuebles."}}, {"@type": "Question", "name": "¿Cuánto pagar por un piso alquilado a 1.500 € al mes para un 6 % neto?", "acceptedAnswer": {"@type": "Answer", "text": "Ingreso neto: 1.500 × 12 − 3.000 = 15.000 €, así que el máximo es 250.000 € con gastos, una rentabilidad bruta del 7,20 %."}}]}</script>
 </body>
 </html>

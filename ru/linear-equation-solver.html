@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Система решается точно в рациональных числах: метод Гаусса–Жордана для расширенной матрицы [A | b]. Если появляется строка 0 = ненулевое число, решений нет; если ведущих элементов меньше, чем неизвестных, решений бесконечно много. Иначе x = Dx ÷ D, y = Dy ÷ D (и z = Dz ÷ D), где в Dx столбец x заменён столбцом свободных членов (метод Крамера).</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Точка пересечения двух прямых (y = kx + b)</h2></div>
+  <p class="desc">Введите две прямые в виде y = kx + b — получите точку пересечения и угол между ними.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">Угловой коэффициент k₁</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">Свободный член b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">Угловой коэффициент k₂</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">Свободный член b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Точка пересечения (x; y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Угол между прямыми</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Приравнивая k₁x + b₁ = k₂x + b₂, получаем x = (b₂ − b₁) ÷ (k₁ − k₂) и y = k₁x + b₁. Острый угол равен arctg |(k₁ − k₂) ÷ (1 + k₁k₂)|; при k₁k₂ = −1 прямые перпендикулярны (90°). Равные коэффициенты означают параллельные прямые (∥). Вертикальные прямые (x = c) решайте системой выше.</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>Разобранные примеры</h2>
   <p>Первый пример — система 2×2 из учебника OpenStax College Algebra (раздел 7.8); остальные показывают систему 3×3, дробный ответ и два особых случая:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Система</th><th>Решение</th><th>Определитель D</th><th>Тип решения</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>Единственное решение</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>Единственное решение</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>Единственное решение</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Нет решений (система несовместна)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Бесконечно много решений (уравнения зависимы)</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Что значит «нет решений»?</div><div class="faq-a">Уравнения противоречат друг другу, например x + 2y = 3 и 2x + 4y = 7: параллельные прямые не пересекаются.</div></div>
   <div class="faq-item"><div class="faq-q">Что значит «бесконечно много решений»?</div><div class="faq-a">Хотя бы одно уравнение кратно другим или является их комбинацией и задаёт ту же прямую или плоскость.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое метод Крамера?</div><div class="faq-a">При D ≠ 0 каждое неизвестное равно определителю с заменённым столбцом, делённому на D.</div></div>
+  <div class="faq-item"><div class="faq-q">Где пересекаются y = 2x + 1 и y = −x + 4?</div><div class="faq-a">2x + 1 = −x + 4, откуда x = 1, y = 3: точка (1; 3), угол 71,57°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Решение систем линейных уравнений","item":"https://calcrely.com/ru/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Решение систем линейных уравнений","url":"https://calcrely.com/ru/linear-equation-solver.html","description":"Бесплатный калькулятор систем линейных уравнений: точное решение систем 2×2 и 3×3 в дробях, определитель и метод Крамера, а также проверка.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно вводить дроби и десятичные числа?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Значения вроде 3/4, −2,5 или 1/3 переводятся в точные дроби, ошибок округления нет."}}, {"@type": "Question", "name": "Что значит «нет решений»?", "acceptedAnswer": {"@type": "Answer", "text": "Уравнения противоречат друг другу, например x + 2y = 3 и 2x + 4y = 7: параллельные прямые не пересекаются."}}, {"@type": "Question", "name": "Что значит «бесконечно много решений»?", "acceptedAnswer": {"@type": "Answer", "text": "Хотя бы одно уравнение кратно другим или является их комбинацией и задаёт ту же прямую или плоскость."}}, {"@type": "Question", "name": "Что такое метод Крамера?", "acceptedAnswer": {"@type": "Answer", "text": "При D ≠ 0 каждое неизвестное равно определителю с заменённым столбцом, делённому на D."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно вводить дроби и десятичные числа?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Значения вроде 3/4, −2,5 или 1/3 переводятся в точные дроби, ошибок округления нет."}}, {"@type": "Question", "name": "Что значит «нет решений»?", "acceptedAnswer": {"@type": "Answer", "text": "Уравнения противоречат друг другу, например x + 2y = 3 и 2x + 4y = 7: параллельные прямые не пересекаются."}}, {"@type": "Question", "name": "Что значит «бесконечно много решений»?", "acceptedAnswer": {"@type": "Answer", "text": "Хотя бы одно уравнение кратно другим или является их комбинацией и задаёт ту же прямую или плоскость."}}, {"@type": "Question", "name": "Что такое метод Крамера?", "acceptedAnswer": {"@type": "Answer", "text": "При D ≠ 0 каждое неизвестное равно определителю с заменённым столбцом, делённому на D."}}, {"@type": "Question", "name": "Где пересекаются y = 2x + 1 и y = −x + 4?", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4, откуда x = 1, y = 3: точка (1; 3), угол 71,57°."}}]}</script>
 </body>
 </html>

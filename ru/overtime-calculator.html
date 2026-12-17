@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span data-i18n="how_lab_overtime">Обычная оплата = ставка × обычные часы; сверхурочные = ставка × коэффициент × сверхурочные часы; итог — их сумма. Пример: 22 × 40 = 880 плюс 22 × 1,5 × 10 = 330, всего 1 210. Правила и коэффициенты зависят от страны и договора.</span></p>
 </div>
 
+<!--otx-->
+<div class="calc" id="otx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько сверхурочных часов нужно для целевой зарплаты</h2></div>
+  <p class="desc">Хотите получить определённую сумму? Узнайте, сколько сверхурочных часов нужно сверх обычных.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="otxR">Часовая ставка</label><input id="otxR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="otxM">Коэффициент сверхурочных</label><select id="otxM"><option value="1.25">×1,25</option><option value="1.5" selected>×1,5</option><option value="2">×2</option></select></div>
+    <div class="field"><label for="otxH">Обычные часы</label><input id="otxH" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="otxG">Целевая сумма до налогов</label><input id="otxG" type="number" step="any" min="0" value="1100" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужно сверхурочных часов</span><span class="big" id="otxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Оплата сверхурочных</span><b id="otxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Средняя оплата за час</span><b id="otxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="otxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Сверхурочные часы = (цель − ставка × обычные часы) ÷ (ставка × коэффициент). По статье 152 ТК РФ первые два часа оплачиваются не менее чем в полуторном размере, последующие — не менее чем в двойном; сверхурочные ограничены 4 часами за два дня и 120 часами в год. Суммы до НДФЛ.</span></p>
+</div>
+<!--/otx-->
+
 <article class="article"><div class="article-body">
   <h2>Как рассчитать оплату сверхурочных</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">Сверхурочные = ставка × коэффициент × сверхурочные часы<br>Итого = обычная оплата + сверхурочные</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Сверхурочные всегда оплачиваются в 1,5 раза?</div><div class="faq-a">Нет. 1,5× встречается часто (федеральный минимум США), некоторые договоры платят 2× за ночь или праздники, а в Великобритании законной доплаты нет.</div></div>
   <div class="faq-item"><div class="faq-q">Результат до или после налогов?</div><div class="faq-a">До налогов. Налоги, страховые взносы и другие вычеты не учитываются.</div></div>
   <div class="faq-item"><div class="faq-q">Сохраняются ли мои данные?</div><div class="faq-a">Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько сверхурочных часов для 1100 при ставке 20 в час?</div><div class="faq-a">40 обычных часов дают 800. Оставшиеся 300 при ×1,5 (30 в час) — это 10,0 сверхурочных часа, в среднем 22,00 за час.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сверхурочных","item":"https://calcrely.com/ru/overtime-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор сверхурочных","url":"https://calcrely.com/ru/overtime-calculator.html","description":"Бесплатный калькулятор сверхурочных: обычная оплата, сверхурочные и итог до вычетов по ставке, часам и коэффициенту (1,5×, 2×). Примеры, таблица и правила в Саудовской Аравии, США и Великобритании.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит оплата в полуторном размере?", "acceptedAnswer": {"@type": "Answer", "text": "Каждый сверхурочный час оплачивается в 1,5 раза выше обычной ставки. При 22 в час — 33 за сверхурочный час."}}, {"@type": "Question", "name": "Как посчитать 10 сверхурочных часов?", "acceptedAnswer": {"@type": "Answer", "text": "Ставка × коэффициент × 10. При 22 и 1,5×: 22 × 1,5 × 10 = 330."}}, {"@type": "Question", "name": "Как считаются сверхурочные в Саудовской Аравии?", "acceptedAnswer": {"@type": "Answer", "text": "Часовая ставка + 50 % базовой часовой ставки за каждый час (статья 107). При 40 полной и 30 базовой ставке: 55 в час."}}, {"@type": "Question", "name": "Сверхурочные всегда оплачиваются в 1,5 раза?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. 1,5× встречается часто (федеральный минимум США), некоторые договоры платят 2× за ночь или праздники, а в Великобритании законной доплаты нет."}}, {"@type": "Question", "name": "Результат до или после налогов?", "acceptedAnswer": {"@type": "Answer", "text": "До налогов. Налоги, страховые взносы и другие вычеты не учитываются."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что значит оплата в полуторном размере?", "acceptedAnswer": {"@type": "Answer", "text": "Каждый сверхурочный час оплачивается в 1,5 раза выше обычной ставки. При 22 в час — 33 за сверхурочный час."}}, {"@type": "Question", "name": "Как посчитать 10 сверхурочных часов?", "acceptedAnswer": {"@type": "Answer", "text": "Ставка × коэффициент × 10. При 22 и 1,5×: 22 × 1,5 × 10 = 330."}}, {"@type": "Question", "name": "Как считаются сверхурочные в Саудовской Аравии?", "acceptedAnswer": {"@type": "Answer", "text": "Часовая ставка + 50 % базовой часовой ставки за каждый час (статья 107). При 40 полной и 30 базовой ставке: 55 в час."}}, {"@type": "Question", "name": "Сверхурочные всегда оплачиваются в 1,5 раза?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. 1,5× встречается часто (федеральный минимум США), некоторые договоры платят 2× за ночь или праздники, а в Великобритании законной доплаты нет."}}, {"@type": "Question", "name": "Результат до или после налогов?", "acceptedAnswer": {"@type": "Answer", "text": "До налогов. Налоги, страховые взносы и другие вычеты не учитываются."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}, {"@type": "Question", "name": "Сколько сверхурочных часов для 1100 при ставке 20 в час?", "acceptedAnswer": {"@type": "Answer", "text": "40 обычных часов дают 800. Оставшиеся 300 при ×1,5 (30 в час) — это 10,0 сверхурочных часа, в среднем 22,00 за час."}}]}</script>
 </body>
 </html>

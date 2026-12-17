@@ -121,6 +121,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>编码时先把文本转换为 UTF-8，再把非保留字符集（A–Z、a–z、0–9、- . _ ~）以外的每个字节替换为“%”加两个大写十六进制数字。“完整网址”会保留构成地址结构的字符（: / ? # @ ! $ & ' ( ) * + , ; =）。表单数据用 + 表示空格。解码则反向处理。</span></p>
 </div>
 
+<!--upx-->
+<div class="calc" id="upx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>拆解 URL 的各个部分</h2></div>
+  <p class="desc">粘贴链接，查看主机、路径、查询参数个数和片段，便于检查跟踪链接和跳转。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="upxU">URL</label><input id="upxU" type="text" value="https://calcrely.com/ar/bmi-calculator.html?unit=cm&amp;w=70#bmi" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">主机</span><span class="big" id="upxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>路径（已解码）</span><b id="upxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>查询参数个数</span><b id="upxQ" dir="ltr">—</b></div>
+    <div class="rrow"><span>片段（#）</span><b id="upxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="upxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>链接使用浏览器标准 URL 解析器（WHATWG URL 标准）解析，与浏览器打开链接时相同。未写协议时默认 https://。路径以解码形式显示，例如 %E4%B8%AD 显示为“中”。不会发送任何数据，全部在本机运行。</span></p>
+</div>
+<!--/upx-->
+
 <article class="article"><div class="article-body">
   <h2>什么是 URL 编码（百分号编码）</h2>
   <p>网址只能包含有限的字符，其中 / ? # &amp; 和 = 等用作分隔符。RFC 3986 为其他字符定义了百分号编码：每个字节写成“%”加两个十六进制数字，因此空格变成 %20。中文、阿拉伯文等非 ASCII 字符先转换成 UTF-8 字节，所以一个汉字会变成三组。下表显示本工具如何把单个字符作为一个值进行编码：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>字符</th><th>编码后（单个值）</th><th>UTF-8 字节</th></tr></thead><tbody><tr><td dir="ltr"><code>空格</code></td><td dir="ltr"><code>%20</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>&amp;</code></td><td dir="ltr"><code>%26</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>=</code></td><td dir="ltr"><code>%3D</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>?</code></td><td dir="ltr"><code>%3F</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>/</code></td><td dir="ltr"><code>%2F</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>#</code></td><td dir="ltr"><code>%23</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>+</code></td><td dir="ltr"><code>%2B</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>%</code></td><td dir="ltr"><code>%25</code></td><td dir="ltr">1</td></tr><tr><td dir="ltr"><code>é</code></td><td dir="ltr"><code>%C3%A9</code></td><td dir="ltr">2</td></tr><tr><td dir="ltr"><code>ع</code></td><td dir="ltr"><code>%D8%B9</code></td><td dir="ltr">2</td></tr><tr><td dir="ltr"><code>中</code></td><td dir="ltr"><code>%E4%B8%AD</code></td><td dir="ltr">3</td></tr></tbody></table></div>
@@ -143,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">编码单个值和完整网址有什么区别？</div><div class="faq-a">编码单个值时还会转义 / ? & = 和 #，使其不会改变地址结构；编码完整网址则保留这些字符。</div></div>
   <div class="faq-item"><div class="faq-q">为什么一个汉字会变成三组 %XX？</div><div class="faq-a">汉字在 UTF-8 中占 3 个字节，每个字节写成 % 加两个十六进制数字，例如“中”是 %E4%B8%AD。</div></div>
   <div class="faq-item"><div class="faq-q">%25 是什么意思？</div><div class="faq-a">%25 是编码后的 % 号。出现 %2520 通常表示文本被编码了两次。</div></div>
+  <div class="faq-item"><div class="faq-q">带 ?unit=cm&amp;w=70 的链接有几个参数？</div><div class="faq-a">两个：unit=cm 和 w=70。参数位于 ? 之后，用 &amp; 分隔；# 之后是片段，浏览器不会把它发送到服务器。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -185,6 +205,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"URL 编码与解码","item":"https://calcrely.com/zh/url-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"URL 编码与解码","url":"https://calcrely.com/zh/url-encoder-decoder.html","description":"免费 URL 编码解码工具：按 RFC 3986 对查询参数或路径进行百分号编码，编码完整网址，使用以 + 表示空格的表单编码，或把 %XX 序列解码回文本，支持中文等 UTF-8 字符。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "网址中的 %20 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "%20 是空格（字节 0x20）的百分号编码。在表单数据中，空格也可能显示为 +。"}}, {"@type": "Question", "name": "编码单个值和完整网址有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "编码单个值时还会转义 / ? & = 和 #，使其不会改变地址结构；编码完整网址则保留这些字符。"}}, {"@type": "Question", "name": "为什么一个汉字会变成三组 %XX？", "acceptedAnswer": {"@type": "Answer", "text": "汉字在 UTF-8 中占 3 个字节，每个字节写成 % 加两个十六进制数字，例如“中”是 %E4%B8%AD。"}}, {"@type": "Question", "name": "%25 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "%25 是编码后的 % 号。出现 %2520 通常表示文本被编码了两次。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "网址中的 %20 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "%20 是空格（字节 0x20）的百分号编码。在表单数据中，空格也可能显示为 +。"}}, {"@type": "Question", "name": "编码单个值和完整网址有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "编码单个值时还会转义 / ? & = 和 #，使其不会改变地址结构；编码完整网址则保留这些字符。"}}, {"@type": "Question", "name": "为什么一个汉字会变成三组 %XX？", "acceptedAnswer": {"@type": "Answer", "text": "汉字在 UTF-8 中占 3 个字节，每个字节写成 % 加两个十六进制数字，例如“中”是 %E4%B8%AD。"}}, {"@type": "Question", "name": "%25 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "%25 是编码后的 % 号。出现 %2520 通常表示文本被编码了两次。"}}, {"@type": "Question", "name": "带 ?unit=cm&w=70 的链接有几个参数？", "acceptedAnswer": {"@type": "Answer", "text": "两个：unit=cm 和 w=70。参数位于 ? 之后，用 & 分隔；# 之后是片段，浏览器不会把它发送到服务器。"}}]}</script>
 </body>
 </html>

@@ -122,6 +122,24 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>P 值是在原假设成立时，得到与你的统计量同样极端或更极端结果的概率。左尾：P(X ≤ x)；右尾：P(X ≥ x)；双尾：较小一侧尾部概率的两倍。正态分布和卡方分布使用正则化不完全伽马函数，t 分布使用正则化不完全贝塔函数，精度约 10 位有效数字；临界值用二分法求得。</span></p>
 </div>
 
+<!--czx-->
+<div class="calc" id="czx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>置信水平对应的临界 z 值</h2></div>
+  <p class="desc">查找任意置信水平的 z 临界值，用于置信区间及双侧或单侧 z 检验。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="czxC">置信水平（%）</label><input id="czxC" type="number" step="any" min="0" value="95" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">双侧临界 z</span><span class="big" id="czxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>单侧临界 z</span><b id="czxO" dir="ltr">—</b></div>
+    <div class="rrow"><span>显著性水平 α</span><b id="czxA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="czxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>α = 1 − 置信水平。双侧时每侧尾部各 α ÷ 2，即 Φ⁻¹(1 − α/2)；单侧时 α 全在一侧，即 Φ⁻¹(1 − α)。当 |z| 超过临界值时拒绝原假设。小样本且总体标准差未知时应使用 t 分布。</span></p>
+</div>
+<!--/czx-->
+
 <article class="article"><div class="article-body">
   <h2>P 值的含义</h2>
   <p>假设检验把数据归结为一个检验统计量。P 值回答的是：如果原假设 H₀ 成立，出现至少如此极端的统计量的概率有多大？P 值小说明在 H₀ 下数据不寻常，因此当 p ≤ α（常用 0.05）时拒绝 H₀。以默认值 t = 2.1、自由度 10 为例，双尾 P 值约为 0.0621，在 5 % 水平下不显著，而单尾检验（p ≈ 0.031）则显著。以下参考值与 NIST/SEMATECH 表格一致：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>分布</th><th>检验统计量</th><th>自由度</th><th>单尾 p</th><th>双尾 p</th></tr></thead><tbody><tr><td>z</td><td dir="ltr">1.645</td><td dir="ltr">—</td><td dir="ltr">0.05</td><td dir="ltr">0.10</td></tr><tr><td>z</td><td dir="ltr">1.960</td><td dir="ltr">—</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>z</td><td dir="ltr">2.576</td><td dir="ltr">—</td><td dir="ltr">0.005</td><td dir="ltr">0.01</td></tr><tr><td>t</td><td dir="ltr">12.706</td><td dir="ltr">1</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.228</td><td dir="ltr">10</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>t</td><td dir="ltr">2.042</td><td dir="ltr">30</td><td dir="ltr">0.025</td><td dir="ltr">0.05</td></tr><tr><td>χ²</td><td dir="ltr">3.841</td><td dir="ltr">1</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr><tr><td>χ²</td><td dir="ltr">18.307</td><td dir="ltr">10</td><td dir="ltr">0.05</td><td dir="ltr">—</td></tr></tbody></table></div>
@@ -144,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">如何由 t 统计量求 P 值？</div><div class="faq-a">使用相应自由度的 t 分布（单样本检验为 n − 1）。t = 2.228、自由度 10 时，双尾 p = 0.05。</div></div>
   <div class="faq-item"><div class="faq-q">p &lt; 0.05 是什么意思？</div><div class="faq-a">如果 H₀ 成立，同样或更极端的结果出现的概率不到 5 %，因此称结果在 5 % 水平下统计显著。</div></div>
   <div class="faq-item"><div class="faq-q">卡方检验的自由度怎么取？</div><div class="faq-a">拟合优度检验：类别数 − 1（再减去估计的参数个数）。独立性检验：(行数 − 1)·(列数 − 1)。</div></div>
+  <div class="faq-item"><div class="faq-q">95% 置信水平的临界 z 值是多少？</div><div class="faq-a">双侧为 1.9600，单侧为 1.6449（α = 0.05）。99% 时分别为 2.5758 和 2.3263。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -186,6 +205,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"P 值计算器","item":"https://calcrely.com/zh/p-value-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"P 值计算器","url":"https://calcrely.com/zh/p-value-calculator.html","description":"免费 P 值计算器：把 z 分数、t 统计量（含自由度）或卡方统计量换算为单尾或双尾 P 值，与显著性水平比较，并给出临界值。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由 z 分数求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "双尾：p = 2·(1 − Φ(|z|))，其中 Φ 为标准正态分布函数。z = 1.96 时 p ≈ 0.05。"}}, {"@type": "Question", "name": "如何由 t 统计量求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "使用相应自由度的 t 分布（单样本检验为 n − 1）。t = 2.228、自由度 10 时，双尾 p = 0.05。"}}, {"@type": "Question", "name": "p < 0.05 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "如果 H₀ 成立，同样或更极端的结果出现的概率不到 5 %，因此称结果在 5 % 水平下统计显著。"}}, {"@type": "Question", "name": "卡方检验的自由度怎么取？", "acceptedAnswer": {"@type": "Answer", "text": "拟合优度检验：类别数 − 1（再减去估计的参数个数）。独立性检验：(行数 − 1)·(列数 − 1)。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何由 z 分数求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "双尾：p = 2·(1 − Φ(|z|))，其中 Φ 为标准正态分布函数。z = 1.96 时 p ≈ 0.05。"}}, {"@type": "Question", "name": "如何由 t 统计量求 P 值？", "acceptedAnswer": {"@type": "Answer", "text": "使用相应自由度的 t 分布（单样本检验为 n − 1）。t = 2.228、自由度 10 时，双尾 p = 0.05。"}}, {"@type": "Question", "name": "p < 0.05 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "如果 H₀ 成立，同样或更极端的结果出现的概率不到 5 %，因此称结果在 5 % 水平下统计显著。"}}, {"@type": "Question", "name": "卡方检验的自由度怎么取？", "acceptedAnswer": {"@type": "Answer", "text": "拟合优度检验：类别数 − 1（再减去估计的参数个数）。独立性检验：(行数 − 1)·(列数 − 1)。"}}, {"@type": "Question", "name": "95% 置信水平的临界 z 值是多少？", "acceptedAnswer": {"@type": "Answer", "text": "双侧为 1.9600，单侧为 1.6449（α = 0.05）。99% 时分别为 2.5758 和 2.3263。"}}]}</script>
 </body>
 </html>

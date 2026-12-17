@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span data-i18n="how_lab_overtime">Pago normal = tarifa × horas normales; horas extra = tarifa × multiplicador × horas extra; bruto = la suma. Ejemplo: 22 × 40 = 880 más 22 × 1,5 × 10 = 330, en total 1.210. Las reglas y recargos dependen del país y del contrato.</span></p>
 </div>
 
+<!--otx-->
+<div class="calc" id="otx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Horas extra para un sueldo objetivo</h2></div>
+  <p class="desc">¿Quieres ganar una cantidad concreta? Mira cuántas horas extra necesitas además de tus horas normales.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="otxR">Precio de la hora normal</label><input id="otxR" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="otxM">Recargo de la hora extra</label><select id="otxM"><option value="1.25">×1,25</option><option value="1.5" selected>×1,5</option><option value="2">×2</option></select></div>
+    <div class="field"><label for="otxH">Horas normales</label><input id="otxH" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="otxG">Sueldo bruto objetivo</label><input id="otxG" type="number" step="any" min="0" value="1100" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Horas extra necesarias</span><span class="big" id="otxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pago de horas extra</span><b id="otxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Precio medio por hora</span><b id="otxE" dir="ltr">—</b></div>
+    <p class="b3-msg" id="otxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Horas extra = (objetivo − precio × horas normales) ÷ (precio × recargo). En España el Estatuto de los Trabajadores fija que la hora extra no puede pagarse por debajo de la hora ordinaria y limita a 80 horas extra al año; el recargo lo fija el convenio. Importes brutos.</span></p>
+</div>
+<!--/otx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo se calculan las horas extra</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">Horas extra = tarifa por hora × multiplicador × horas extra<br>Bruto = pago normal + horas extra</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">¿Las horas extra son siempre a 1,5×?</div><div class="faq-a">No. 1,5× es habitual (mínimo federal de EE. UU.), algunos contratos pagan 2× de noche o en festivos y en Reino Unido no hay recargo legal.</div></div>
   <div class="faq-item"><div class="faq-q">¿El resultado es bruto o neto?</div><div class="faq-a">Bruto. No incluye seguridad social, impuestos ni otras retenciones.</div></div>
   <div class="faq-item"><div class="faq-q">¿Se guardan mis datos?</div><div class="faq-a">No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántas horas extra para ganar 1.100 € a 20 € la hora?</div><div class="faq-a">40 horas normales dan 800 €. Los 300 € restantes a ×1,5 (30 € la hora) requieren 10,0 horas extra, una media de 22,00 € por hora.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de horas extra","item":"https://calcrely.com/es/overtime-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de horas extra","url":"https://calcrely.com/es/overtime-calculator.html","description":"Calculadora gratis de horas extra: pago normal, pago de horas extra y bruto según tarifa por hora, horas y multiplicador (1,5×, 2×). Ejemplos, tabla y reglas en Arabia Saudí, EE. UU. y Reino Unido.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa pagar a 1,5×?", "acceptedAnswer": {"@type": "Answer", "text": "Cada hora extra se paga a 1,5 veces la tarifa normal. A 22 por hora son 33 por hora extra."}}, {"@type": "Question", "name": "¿Cómo calculo 10 horas extra?", "acceptedAnswer": {"@type": "Answer", "text": "Tarifa por hora × multiplicador × 10. A 22 y 1,5×: 22 × 1,5 × 10 = 330."}}, {"@type": "Question", "name": "¿Cómo se calculan las horas extra en Arabia Saudí?", "acceptedAnswer": {"@type": "Answer", "text": "Salario por hora + 50 % del salario base por hora por cada hora extra (artículo 107). Con 40 total y 30 base: 55 por hora."}}, {"@type": "Question", "name": "¿Las horas extra son siempre a 1,5×?", "acceptedAnswer": {"@type": "Answer", "text": "No. 1,5× es habitual (mínimo federal de EE. UU.), algunos contratos pagan 2× de noche o en festivos y en Reino Unido no hay recargo legal."}}, {"@type": "Question", "name": "¿El resultado es bruto o neto?", "acceptedAnswer": {"@type": "Answer", "text": "Bruto. No incluye seguridad social, impuestos ni otras retenciones."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué significa pagar a 1,5×?", "acceptedAnswer": {"@type": "Answer", "text": "Cada hora extra se paga a 1,5 veces la tarifa normal. A 22 por hora son 33 por hora extra."}}, {"@type": "Question", "name": "¿Cómo calculo 10 horas extra?", "acceptedAnswer": {"@type": "Answer", "text": "Tarifa por hora × multiplicador × 10. A 22 y 1,5×: 22 × 1,5 × 10 = 330."}}, {"@type": "Question", "name": "¿Cómo se calculan las horas extra en Arabia Saudí?", "acceptedAnswer": {"@type": "Answer", "text": "Salario por hora + 50 % del salario base por hora por cada hora extra (artículo 107). Con 40 total y 30 base: 55 por hora."}}, {"@type": "Question", "name": "¿Las horas extra son siempre a 1,5×?", "acceptedAnswer": {"@type": "Answer", "text": "No. 1,5× es habitual (mínimo federal de EE. UU.), algunos contratos pagan 2× de noche o en festivos y en Reino Unido no hay recargo legal."}}, {"@type": "Question", "name": "¿El resultado es bruto o neto?", "acceptedAnswer": {"@type": "Answer", "text": "Bruto. No incluye seguridad social, impuestos ni otras retenciones."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}, {"@type": "Question", "name": "¿Cuántas horas extra para ganar 1.100 € a 20 € la hora?", "acceptedAnswer": {"@type": "Answer", "text": "40 horas normales dan 800 €. Los 300 € restantes a ×1,5 (30 € la hora) requieren 10,0 horas extra, una media de 22,00 € por hora."}}]}</script>
 </body>
 </html>

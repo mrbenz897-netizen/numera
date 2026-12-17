@@ -134,6 +134,29 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jede aktuelle Schuld wird Monat für Monat simuliert: Zinsen = Restbetrag × Zins ÷ 12, dann senkt die Rate den Restbetrag bis auf null. Neuer Kredit = Summe der Restbeträge × (1 + Gebühr); Rate M = P·r / (1 − (1 + r)^−n). Neue Kosten = M × n − Summe der Restbeträge (Zinsen plus Gebühr). Ersparnis = aktuelle Gesamtzinsen − neue Kosten. Feste Zinsen und Raten angenommen.</span></p>
 </div>
 
+<!--fex-->
+<div class="calc" id="fex">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Lohnt sich ein Kreditkarten-Umzug mit 0 %?</h2></div>
+  <p class="desc">Vergleichen Sie die Umzugsgebühr mit den Zinsen, die Sie auf der bisherigen Karte in der Aktionszeit zahlen würden.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fexB">Kartensaldo</label><input id="fexB" type="number" step="any" min="0" value="6000" inputmode="decimal"></div>
+    <div class="field"><label for="fexR">Aktueller Sollzins (%)</label><input id="fexR" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="fexP">Gebühr für den Übertrag (%)</label><input id="fexP" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="fexM">0-%-Zeitraum (Monate)</label><input id="fexM" type="number" step="1" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="fexPay">Monatliche Rate</label><input id="fexPay" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ersparnis in der Aktionszeit</span><span class="big" id="fexS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Zinsen auf der bisherigen Karte</span><b id="fexI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Übertragsgebühr</span><b id="fexF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rest bei Ende der 0-%-Phase</span><b id="fexL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fexMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Zinsen der bisherigen Karte werden Monat für Monat mit Ihrer Rate gerechnet; bei der neuen Karte kommt die Gebühr auf den Saldo, Zinsen fallen in der Aktionszeit nicht an. In Deutschland sind solche Saldoübertragungen selten; oft ist ein günstiger Ratenkredit zur Ablösung die Alternative. Nach der Aktion gilt der reguläre Zins.</span></p>
+</div>
+<!--/fex-->
+
 <article class="article"><div class="article-body">
   <h2>Wann sich Bündeln lohnt</h2>
   <p>Ein Bündelungskredit löst mehrere Schulden ab – oft Kreditkarten, Dispo und Ratenkredite – und hinterlässt eine einzige Rate. Er spart Geld, wenn sein Zins inklusive Gebühren deutlich unter dem Durchschnittszins der abgelösten Schulden liegt und die Laufzeit nicht viel länger ist. Beispiel: 15.000 verteilt auf drei Schulden zu 22 %, 18 % und 12 %, derzeit 570 pro Monat. Verschiedene Angebote:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Zins · Jahre · Gebühr</th><th>Neue Monatsrate</th><th>Zinsen und Gebühren — neuer Kredit</th><th>Gesamtersparnis</th></tr></thead><tbody><tr><td>10 % · 3 · 2 %</td><td dir="ltr">493,69</td><td dir="ltr">2.773</td><td dir="ltr">671</td></tr><tr><td>10 % · 5 · 2 %</td><td dir="ltr">325,08</td><td dir="ltr">4.505</td><td dir="ltr">−1.061</td></tr><tr><td>14 % · 3 · 2 %</td><td dir="ltr">522,92</td><td dir="ltr">3.825</td><td dir="ltr">−381</td></tr><tr><td>8 % · 4 · 0 %</td><td dir="ltr">366,19</td><td dir="ltr">2.577</td><td dir="ltr">866</td></tr></tbody></table></div>
@@ -156,6 +179,7 @@
   <div class="faq-item"><div class="faq-q">Warum kann eine niedrigere Rate mehr kosten?</div><div class="faq-a">Eine längere Laufzeit verteilt die Schuld auf mehr Monate – Sie zahlen länger Zinsen, auch bei niedrigerem Zinssatz.</div></div>
   <div class="faq-item"><div class="faq-q">Was, wenn eine meiner Raten zu niedrig ist?</div><div class="faq-a">Deckt eine Rate die Monatszinsen nicht, sinkt die Schuld nie; der Rechner fordert Sie auf, sie zu erhöhen.</div></div>
   <div class="faq-item"><div class="faq-q">Sind Vorfälligkeitsentschädigungen enthalten?</div><div class="faq-a">Nein. Rechnen Sie solche Kosten gegebenenfalls in den Gebührenprozentsatz ein.</div></div>
+  <div class="faq-item"><div class="faq-q">Lohnt sich ein 15-monatiger 0-%-Übertrag mit 3 % Gebühr bei 6.000 € zu 22 %?</div><div class="faq-a">Bei 300 € Rate kostet die bisherige Karte in 15 Monaten rund 1.253,53 € Zinsen, die Gebühr 180 € – Ersparnis rund 1.073,53 €. Am Ende bleiben 1.680 € offen.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -198,6 +222,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Rechner für Kreditbündelung","item":"https://calcrely.com/de/debt-consolidation-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Rechner für Kreditbündelung","url":"https://calcrely.com/de/debt-consolidation-calculator.html","description":"Kostenloser Rechner zur Kreditbündelung: bis zu drei Schulden (Restbetrag, Zins, Rate) und ein Umschuldungsangebot mit Gebühr eingeben und Monatsrate.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Spart eine Kreditbündelung Geld?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenn Zinsen und Gebühren des neuen Kredits zusammen niedriger sind als die Zinsen der aktuellen Schulden. Im Beispiel spart ein Kredit zu 10 % über 3 Jahre mit 2 % Gebühr rund 671."}}, {"@type": "Question", "name": "Warum kann eine niedrigere Rate mehr kosten?", "acceptedAnswer": {"@type": "Answer", "text": "Eine längere Laufzeit verteilt die Schuld auf mehr Monate – Sie zahlen länger Zinsen, auch bei niedrigerem Zinssatz."}}, {"@type": "Question", "name": "Was, wenn eine meiner Raten zu niedrig ist?", "acceptedAnswer": {"@type": "Answer", "text": "Deckt eine Rate die Monatszinsen nicht, sinkt die Schuld nie; der Rechner fordert Sie auf, sie zu erhöhen."}}, {"@type": "Question", "name": "Sind Vorfälligkeitsentschädigungen enthalten?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Rechnen Sie solche Kosten gegebenenfalls in den Gebührenprozentsatz ein."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Spart eine Kreditbündelung Geld?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenn Zinsen und Gebühren des neuen Kredits zusammen niedriger sind als die Zinsen der aktuellen Schulden. Im Beispiel spart ein Kredit zu 10 % über 3 Jahre mit 2 % Gebühr rund 671."}}, {"@type": "Question", "name": "Warum kann eine niedrigere Rate mehr kosten?", "acceptedAnswer": {"@type": "Answer", "text": "Eine längere Laufzeit verteilt die Schuld auf mehr Monate – Sie zahlen länger Zinsen, auch bei niedrigerem Zinssatz."}}, {"@type": "Question", "name": "Was, wenn eine meiner Raten zu niedrig ist?", "acceptedAnswer": {"@type": "Answer", "text": "Deckt eine Rate die Monatszinsen nicht, sinkt die Schuld nie; der Rechner fordert Sie auf, sie zu erhöhen."}}, {"@type": "Question", "name": "Sind Vorfälligkeitsentschädigungen enthalten?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Rechnen Sie solche Kosten gegebenenfalls in den Gebührenprozentsatz ein."}}, {"@type": "Question", "name": "Lohnt sich ein 15-monatiger 0-%-Übertrag mit 3 % Gebühr bei 6.000 € zu 22 %?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 300 € Rate kostet die bisherige Karte in 15 Monaten rund 1.253,53 € Zinsen, die Gebühr 180 € – Ersparnis rund 1.073,53 €. Am Ende bleiben 1.680 € offen."}}]}</script>
 </body>
 </html>

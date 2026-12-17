@@ -134,6 +134,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Gross yield = yearly rent and other income ÷ price. NOI = rent collected after vacancy − yearly expenses − management fee. Net yield = NOI ÷ (price + buying costs); cap rate = NOI ÷ price. Cash flow = NOI − yearly mortgage payments (standard amortizing loan on price × (1 − down payment)). Cash-on-cash = yearly cash flow ÷ (down payment + buying costs). DSCR = NOI ÷ yearly mortgage payments.</span></p>
 </div>
 
+<!--rtm-->
+<div class="calc" id="rtm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Maximum Price for a Target Yield</h2></div>
+  <p class="desc">Work backwards from the rent: what is the most you can pay for a property and still earn the net yield you want?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtmR">Monthly rent</label><input id="rtmR" type="number" step="any" min="0" value="1500" inputmode="decimal"></div>
+    <div class="field"><label for="rtmE">Yearly operating expenses</label><input id="rtmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="rtmY">Target net yield (%)</label><input id="rtmY" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Maximum all-in price</span><span class="big" id="rtmP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gross yield at that price</span><b id="rtmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Net yearly income</span><b id="rtmN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Maximum price = (rent × 12 − yearly expenses) ÷ target net yield. The price is all-in, so subtract purchase costs (taxes, fees, repairs) to get your highest offer. Include insurance, maintenance, property tax, management and an allowance for empty months in the expenses.</span></p>
+</div>
+<!--/rtm-->
+
 <article class="article"><div class="article-body">
   <h2>Gross rental yield table</h2>
   <p>Gross yield for common price and rent combinations (yearly rent ÷ price). Net yield is usually 1.5–4 points lower once vacancy, repairs, tax and fees are paid.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Monthly rent ↓ / price →</th><th dir="ltr">150,000</th><th dir="ltr">250,000</th><th dir="ltr">400,000</th></tr></thead><tbody><tr><td dir="ltr">800</td><td dir="ltr">6.40 %</td><td dir="ltr">3.84 %</td><td dir="ltr">2.40 %</td></tr><tr><td dir="ltr">1,200</td><td dir="ltr">9.60 %</td><td dir="ltr">5.76 %</td><td dir="ltr">3.60 %</td></tr><tr><td dir="ltr">1,600</td><td dir="ltr">12.80 %</td><td dir="ltr">7.68 %</td><td dir="ltr">4.80 %</td></tr><tr><td dir="ltr">2,000</td><td dir="ltr">16.00 %</td><td dir="ltr">9.60 %</td><td dir="ltr">6.00 %</td></tr><tr><td dir="ltr">2,500</td><td dir="ltr">20.00 %</td><td dir="ltr">12.00 %</td><td dir="ltr">7.50 %</td></tr></tbody></table></div>
@@ -156,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">What is the difference between gross and net rental yield?</div><div class="faq-a">Gross yield uses rent only. Net yield subtracts vacancy, operating expenses and management fees and divides by the total cost including buying costs — 5.59 % in the default example.</div></div>
   <div class="faq-item"><div class="faq-q">What is a good rental yield?</div><div class="faq-a">It depends on the city and risk, but many investors look for a net yield above their mortgage rate. If the cap rate is lower than the loan rate, the mortgage makes cash flow worse.</div></div>
   <div class="faq-item"><div class="faq-q">What is the cap rate?</div><div class="faq-a">Net operating income ÷ purchase price. 11,732 ÷ 200,000 = 5.87 %. It ignores financing, so you can compare properties bought with or without a loan.</div></div>
+  <div class="faq-item"><div class="faq-q">What can I pay for a flat renting at 1,500 a month for a 6 % net yield?</div><div class="faq-a">Net income is 1,500 × 12 − 3,000 = 15,000, so the maximum is 15,000 ÷ 0.06 = 250,000, which is a 7.20 % gross yield. For 5 % net, the limit rises to 300,000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -198,6 +219,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Rental Yield Calculator","item":"https://calcrely.com/rental-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Rental Yield Calculator","url":"https://calcrely.com/rental-yield-calculator.html","description":"Free rental yield calculator: gross and net rental yield, cap rate, net operating income, monthly cash flow after the mortgage, cash-on-cash return.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the yearly rent by the property price and multiply by 100. 1,500 a month on a 200,000 home: 18,000 ÷ 200,000 = 9 % gross yield."}}, {"@type": "Question", "name": "What is the difference between gross and net rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "Gross yield uses rent only. Net yield subtracts vacancy, operating expenses and management fees and divides by the total cost including buying costs — 5.59 % in the default example."}}, {"@type": "Question", "name": "What is a good rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the city and risk, but many investors look for a net yield above their mortgage rate. If the cap rate is lower than the loan rate, the mortgage makes cash flow worse."}}, {"@type": "Question", "name": "What is the cap rate?", "acceptedAnswer": {"@type": "Answer", "text": "Net operating income ÷ purchase price. 11,732 ÷ 200,000 = 5.87 %. It ignores financing, so you can compare properties bought with or without a loan."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the yearly rent by the property price and multiply by 100. 1,500 a month on a 200,000 home: 18,000 ÷ 200,000 = 9 % gross yield."}}, {"@type": "Question", "name": "What is the difference between gross and net rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "Gross yield uses rent only. Net yield subtracts vacancy, operating expenses and management fees and divides by the total cost including buying costs — 5.59 % in the default example."}}, {"@type": "Question", "name": "What is a good rental yield?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the city and risk, but many investors look for a net yield above their mortgage rate. If the cap rate is lower than the loan rate, the mortgage makes cash flow worse."}}, {"@type": "Question", "name": "What is the cap rate?", "acceptedAnswer": {"@type": "Answer", "text": "Net operating income ÷ purchase price. 11,732 ÷ 200,000 = 5.87 %. It ignores financing, so you can compare properties bought with or without a loan."}}, {"@type": "Question", "name": "What can I pay for a flat renting at 1,500 a month for a 6 % net yield?", "acceptedAnswer": {"@type": "Answer", "text": "Net income is 1,500 × 12 − 3,000 = 15,000, so the maximum is 15,000 ÷ 0.06 = 250,000, which is a 7.20 % gross yield. For 5 % net, the limit rises to 300,000."}}]}</script>
 </body>
 </html>

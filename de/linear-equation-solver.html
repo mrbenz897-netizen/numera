@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Das System wird exakt mit Bruchrechnung gelöst: Gauß-Jordan-Verfahren auf der erweiterten Matrix [A | b]. Entsteht eine Zeile 0 = ungleich null, gibt es keine Lösung; bleiben weniger Pivots als Unbekannte, gibt es unendlich viele. Sonst gilt x = Dx ÷ D, y = Dy ÷ D (und z = Dz ÷ D), wobei in Dx die x-Spalte durch die rechte Seite ersetzt ist (Cramersche Regel).</span></p>
 </div>
 
+<!--lix-->
+<div class="calc" id="lix">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Schnittpunkt zweier Geraden (y = mx + b)</h2></div>
+  <p class="desc">Zwei Geraden in Normalform eingeben und Schnittpunkt sowie Schnittwinkel erhalten.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lixM1">Steigung m₁ (Gerade 1)</label><input id="lixM1" type="number" step="any" value="2"></div>
+    <div class="field"><label for="lixB1">y-Achsenabschnitt b₁</label><input id="lixB1" type="number" step="any" value="1"></div>
+    <div class="field"><label for="lixM2">Steigung m₂ (Gerade 2)</label><input id="lixM2" type="number" step="any" value="-1"></div>
+    <div class="field"><label for="lixB2">y-Achsenabschnitt b₂</label><input id="lixB2" type="number" step="any" value="4"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Schnittpunkt (x; y)</span><span class="big" id="lixP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Schnittwinkel</span><b id="lixA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lixMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Gleichsetzen m₁x + b₁ = m₂x + b₂ ergibt x = (b₂ − b₁) ÷ (m₁ − m₂) und y = m₁x + b₁. Der spitze Winkel ist arctan |(m₁ − m₂) ÷ (1 + m₁m₂)|; bei m₁m₂ = −1 stehen die Geraden senkrecht (90°). Gleiche Steigungen bedeuten parallele Geraden (∥). Senkrechte Geraden (x = c) bitte mit dem Gleichungssystem oben lösen.</span></p>
+</div>
+<!--/lix-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiele</h2>
   <p>Das erste Beispiel ist das 2×2-System aus OpenStax College Algebra (Abschnitt 7.8); die übrigen zeigen ein 3×3-System, eine Bruchlösung und die beiden Sonderfälle:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>System</th><th>Lösung</th><th>Determinante D</th><th>Art der Lösung</th></tr></thead><tbody><tr><td dir="ltr">12x + 3y = 15 · 2x − 3y = 13</td><td dir="ltr">(2, −3)</td><td dir="ltr">D = −42</td><td>Genau eine Lösung</td></tr><tr><td dir="ltr">x + y + z = 6 · 2y + 5z = −4 · 2x + 5y − z = 27</td><td dir="ltr">(5, 3, −2)</td><td dir="ltr">D = −21</td><td>Genau eine Lösung</td></tr><tr><td dir="ltr">2x + y = 1 · x + 3y = 1</td><td dir="ltr">(2/5, 1/5)</td><td dir="ltr">D = 5</td><td>Genau eine Lösung</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 7</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Keine Lösung (die Gleichungen widersprechen sich)</td></tr><tr><td dir="ltr">x + 2y = 3 · 2x + 4y = 6</td><td dir="ltr">—</td><td dir="ltr">D = 0</td><td>Unendlich viele Lösungen (die Gleichungen sind abhängig)</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet „keine Lösung“?</div><div class="faq-a">Die Gleichungen widersprechen sich, z. B. x + 2y = 3 und 2x + 4y = 7: parallele Geraden ohne Schnittpunkt.</div></div>
   <div class="faq-item"><div class="faq-q">Was bedeutet „unendlich viele Lösungen“?</div><div class="faq-a">Mindestens eine Gleichung ist ein Vielfaches oder eine Kombination der anderen und beschreibt dieselbe Gerade oder Ebene.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist die Cramersche Regel?</div><div class="faq-a">Für D ≠ 0 ist jede Unbekannte gleich der Determinante mit ersetzter Spalte, geteilt durch D.</div></div>
+  <div class="faq-item"><div class="faq-q">Wo schneiden sich y = 2x + 1 und y = −x + 4?</div><div class="faq-a">2x + 1 = −x + 4 ergibt x = 1 und y = 3, also (1; 3), Schnittwinkel 71,57°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Lineare Gleichungssysteme lösen","item":"https://calcrely.com/de/linear-equation-solver.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Lineare Gleichungssysteme lösen","url":"https://calcrely.com/de/linear-equation-solver.html","description":"Kostenloser Rechner für lineare Gleichungssysteme: 2×2- und 3×3-Systeme exakt mit Brüchen lösen, Determinante und Cramersche Regel anzeigen und erkennen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann ich Brüche und Dezimalzahlen eingeben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Werte wie 3/4, −2,5 oder 1/3 werden in exakte Brüche umgewandelt – ohne Rundungsfehler."}}, {"@type": "Question", "name": "Was bedeutet „keine Lösung“?", "acceptedAnswer": {"@type": "Answer", "text": "Die Gleichungen widersprechen sich, z. B. x + 2y = 3 und 2x + 4y = 7: parallele Geraden ohne Schnittpunkt."}}, {"@type": "Question", "name": "Was bedeutet „unendlich viele Lösungen“?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens eine Gleichung ist ein Vielfaches oder eine Kombination der anderen und beschreibt dieselbe Gerade oder Ebene."}}, {"@type": "Question", "name": "Was ist die Cramersche Regel?", "acceptedAnswer": {"@type": "Answer", "text": "Für D ≠ 0 ist jede Unbekannte gleich der Determinante mit ersetzter Spalte, geteilt durch D."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann ich Brüche und Dezimalzahlen eingeben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Werte wie 3/4, −2,5 oder 1/3 werden in exakte Brüche umgewandelt – ohne Rundungsfehler."}}, {"@type": "Question", "name": "Was bedeutet „keine Lösung“?", "acceptedAnswer": {"@type": "Answer", "text": "Die Gleichungen widersprechen sich, z. B. x + 2y = 3 und 2x + 4y = 7: parallele Geraden ohne Schnittpunkt."}}, {"@type": "Question", "name": "Was bedeutet „unendlich viele Lösungen“?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens eine Gleichung ist ein Vielfaches oder eine Kombination der anderen und beschreibt dieselbe Gerade oder Ebene."}}, {"@type": "Question", "name": "Was ist die Cramersche Regel?", "acceptedAnswer": {"@type": "Answer", "text": "Für D ≠ 0 ist jede Unbekannte gleich der Determinante mit ersetzter Spalte, geteilt durch D."}}, {"@type": "Question", "name": "Wo schneiden sich y = 2x + 1 und y = −x + 4?", "acceptedAnswer": {"@type": "Answer", "text": "2x + 1 = −x + 4 ergibt x = 1 und y = 3, also (1; 3), Schnittwinkel 71,57°."}}]}</script>
 </body>
 </html>
