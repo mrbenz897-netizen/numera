@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 5"/><path d="M6 12l3-3 4 1 3 3 3 1"/><path d="M10 15l1-5"/></svg></div>
   <h1>Калькулятор темпа бега</h1>
   <p>Темп — это время на один километр или милю, число, за которым бегуны следят по часам. Введите любую пробежку или забег, и калькулятор переведёт их в темп, скорость и эквивалентное время на классических дистанциях.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="pac">
@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Темп = время ÷ дистанция. Перевод по 1 миля = 1,609344 км (точно, NIST). Скорость = дистанция ÷ время. Время забегов предполагает одинаковый темп на всей дистанции: 5 км, 10 км, 21,0975 км и 42,195 км.</span></p>
 </div>
 
+<!--pcx-->
+<div class="calc" id="pcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+  <h2>Время финиша по вашему темпу</h2></div>
+  <p class="desc">Знаете свой темп? Узнайте время финиша на любой дистанции и таблицу отрезков при ровном темпе.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcxM">Темп — минуты</label><input id="pcxM" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pcxS">Темп — секунды</label><input id="pcxS" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="pcxU">На</label><select id="pcxU"><option value="km" selected>километр</option><option value="mi">милю</option></select></div>
+    <div class="field"><label for="pcxRace">Дистанция</label><select id="pcxRace"><option value="5">5 км</option><option value="10">10 км</option><option value="21.0975" selected>Полумарафон</option><option value="42.195">Марафон</option><option value="c">Другая дистанция</option></select></div>
+    <div class="field"><label for="pcxDist">Другая дистанция (в единицах темпа)</label><input id="pcxDist" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Время финиша</span><span class="big" id="pcxTime" dir="ltr">—</span></div>
+    <div class="rrow"><span>Скорость</span><b id="pcxSpeed" dir="ltr">—</b></div>
+    <div class="rrow"><span>Тот же темп в другой единице</span><b id="pcxOther" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcxMsg" aria-live="polite"></p>
+  </div>
+  <div id="pcxSplitBox" style="margin-top:14px"><h3 style="font-size:1rem;margin:0 0 8px">Отрезки при ровном темпе</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)">Дистанция</th><th style="text-align:end;padding:6px 4px;border-bottom:1px solid var(--line)">Время</th></tr></thead><tbody id="pcxSplits"></tbody></table></div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Время финиша = темп × дистанция; 1 миля = 1,609344 км. Отрезки рассчитаны при одинаковом темпе на всей дистанции.</span></p>
+</div>
+<!--/pcx-->
+
 <article class="article"><div class="article-body">
   <h2>Темп и скорость</h2>
   <p>Скорость показывает, сколько вы пробегаете за час, темп — сколько длится километр. 10 км за 50 минут — это темп 5:00 на километр (8:03 на милю) и 12 км/ч. Бегуны предпочитают темп, так как он прямо связан с отрезками.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Темп /км</th><th>Темп /миля</th><th>Время на 5 км</th><th>Время на 10 км</th><th>Полумарафон (21,0975 км)</th><th>Марафон (42,195 км)</th></tr></thead><tbody><tr><td>4:00 /km</td><td dir="ltr">6:26 /mi</td><td dir="ltr">20:00</td><td dir="ltr">40:00</td><td dir="ltr">1:24:23</td><td dir="ltr">2:48:47</td></tr><tr><td>4:30 /km</td><td dir="ltr">7:15 /mi</td><td dir="ltr">22:30</td><td dir="ltr">45:00</td><td dir="ltr">1:34:56</td><td dir="ltr">3:09:53</td></tr><tr><td>5:00 /km</td><td dir="ltr">8:03 /mi</td><td dir="ltr">25:00</td><td dir="ltr">50:00</td><td dir="ltr">1:45:29</td><td dir="ltr">3:30:59</td></tr><tr><td>5:30 /km</td><td dir="ltr">8:51 /mi</td><td dir="ltr">27:30</td><td dir="ltr">55:00</td><td dir="ltr">1:56:02</td><td dir="ltr">3:52:04</td></tr><tr><td>6:00 /km</td><td dir="ltr">9:39 /mi</td><td dir="ltr">30:00</td><td dir="ltr">1:00:00</td><td dir="ltr">2:06:35</td><td dir="ltr">4:13:10</td></tr><tr><td>7:00 /km</td><td dir="ltr">11:16 /mi</td><td dir="ltr">35:00</td><td dir="ltr">1:10:00</td><td dir="ltr">2:27:41</td><td dir="ltr">4:55:22</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Сколько 5:00 /км в минутах на милю?</div><div class="faq-a">Около 8:03 на милю, так как миля — 1,609344 км.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько длится марафон в темпе 5:00 /км?</div><div class="faq-a">42,195 км × 5:00 ≈ 3:30:59.</div></div>
   <div class="faq-item"><div class="faq-q">Какова длина полумарафона?</div><div class="faq-a">21,0975 км — ровно половина 42,195 км марафона.</div></div>
+  <div class="faq-item"><div class="faq-q">За сколько пробежать полумарафон в темпе 5:30 на км?</div><div class="faq-a">Умножьте темп на дистанцию: 21,0975 км × 5 мин 30 с = 6962 секунды, то есть время финиша 1:56:02. Тот же темп — 8:51 на милю. Инструмент «Время финиша по вашему темпу» считает это для 5 км, 10 км, полумарафона, марафона или любой дистанции и показывает отрезки при ровном темпе.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор темпа бега","item":"https://calcrely.com/ru/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор темпа бега","url":"https://calcrely.com/ru/pace-calculator.html","description":"Бесплатный калькулятор темпа: введите дистанцию и время и узнайте темп на километр и милю, скорость в км/ч и милях/ч и время на 5 км, 10 км.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать темп бега?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите время на дистанцию. 50 минут на 10 км — это 5 минут на километр."}}, {"@type": "Question", "name": "Сколько 5:00 /км в минутах на милю?", "acceptedAnswer": {"@type": "Answer", "text": "Около 8:03 на милю, так как миля — 1,609344 км."}}, {"@type": "Question", "name": "Сколько длится марафон в темпе 5:00 /км?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 км × 5:00 ≈ 3:30:59."}}, {"@type": "Question", "name": "Какова длина полумарафона?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 км — ровно половина 42,195 км марафона."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор темпа бега","item":"https://calcrely.com/ru/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор темпа бега","url":"https://calcrely.com/ru/pace-calculator.html","description":"Бесплатный калькулятор темпа: введите дистанцию и время и узнайте темп на километр и милю, скорость в км/ч и милях/ч и время на 5 км, 10 км.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать темп бега?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите время на дистанцию. 50 минут на 10 км — это 5 минут на километр."}}, {"@type": "Question", "name": "Сколько 5:00 /км в минутах на милю?", "acceptedAnswer": {"@type": "Answer", "text": "Около 8:03 на милю, так как миля — 1,609344 км."}}, {"@type": "Question", "name": "Сколько длится марафон в темпе 5:00 /км?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 км × 5:00 ≈ 3:30:59."}}, {"@type": "Question", "name": "Какова длина полумарафона?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 км — ровно половина 42,195 км марафона."}}, {"@type": "Question", "name": "За сколько пробежать полумарафон в темпе 5:30 на км?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте темп на дистанцию: 21,0975 км × 5 мин 30 с = 6962 секунды, то есть время финиша 1:56:02. Тот же темп — 8:51 на милю. Инструмент «Время финиша по вашему темпу» считает это для 5 км, 10 км, полумарафона, марафона или любой дистанции и показывает отрезки при ровном темпе."}}]}</script>
 </body>
 </html>

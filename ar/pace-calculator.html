@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 5"/><path d="M6 12l3-3 4 1 3 3 3 1"/><path d="M10 15l1-5"/></svg></div>
   <h1>حاسبة وتيرة الجري</h1>
   <p>الوتيرة هي الزمن اللازم لقطع كيلومتر أو ميل — الرقم الذي يراقبه العدّاؤون على ساعاتهم. أدخل أي جري أو سباق وستحوّله الحاسبة إلى وتيرة وسرعة وأزمنة مكافئة لمسافات السباقات الكلاسيكية.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="pac">
@@ -128,6 +128,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الوتيرة = الزمن ÷ المسافة. يُحوَّل بين الكيلومتر والميل بأن 1 ميل = 1.609344 كم (قيمة دقيقة، NIST). السرعة = المسافة ÷ الزمن. تفترض أزمنة السباقات ثبات الوتيرة على المسافة كلها: 5 و10 و21.0975 و42.195 كم.</span></p>
 </div>
 
+<!--pcx-->
+<div class="calc" id="pcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+  <h2>زمن الوصول من وتيرتك</h2></div>
+  <p class="desc">تعرف وتيرتك؟ احصل على زمن إنهاء أي مسافة سباق وجدول أزمنة الأجزاء بوتيرة ثابتة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcxM">الوتيرة — دقائق</label><input id="pcxM" dir="ltr" style="text-align:right" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pcxS">الوتيرة — ثوانٍ</label><input id="pcxS" dir="ltr" style="text-align:right" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="pcxU">لكل</label><select id="pcxU"><option value="km" selected>كيلومتر</option><option value="mi">ميل</option></select></div>
+    <div class="field"><label for="pcxRace">السباق</label><select id="pcxRace"><option value="5">5 كم</option><option value="10">10 كم</option><option value="21.0975" selected>نصف ماراثون</option><option value="42.195">ماراثون</option><option value="c">مسافة أخرى</option></select></div>
+    <div class="field"><label for="pcxDist">مسافة أخرى (بوحدة الوتيرة)</label><input id="pcxDist" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">زمن الإنهاء</span><span class="big" id="pcxTime" dir="ltr">—</span></div>
+    <div class="rrow"><span>السرعة</span><b id="pcxSpeed" dir="ltr">—</b></div>
+    <div class="rrow"><span>الوتيرة نفسها بالوحدة الأخرى</span><b id="pcxOther" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcxMsg" aria-live="polite"></p>
+  </div>
+  <div id="pcxSplitBox" style="margin-top:14px"><h3 style="font-size:1rem;margin:0 0 8px">أزمنة الأجزاء بوتيرة ثابتة</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)">المسافة</th><th style="text-align:end;padding:6px 4px;border-bottom:1px solid var(--line)">الزمن</th></tr></thead><tbody id="pcxSplits"></tbody></table></div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>زمن الإنهاء = الوتيرة × المسافة، والميل = 1.609344 كم. أزمنة الأجزاء تفترض الوتيرة نفسها طوال السباق.</span></p>
+</div>
+<!--/pcx-->
+
 <article class="article"><div class="article-body">
   <h2>الوتيرة مقابل السرعة</h2>
   <p>السرعة تخبرك بالمسافة في الساعة، والوتيرة بزمن الكيلومتر أو الميل. جري 10 كم في 50 دقيقة يعني وتيرة 5:00 لكل كيلومتر (8:03 لكل ميل) وسرعة 12 كم/س. ويفضّل العدّاؤون الوتيرة لأنها ترتبط مباشرةً بأزمنة المقاطع.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الوتيرة /كم</th><th>الوتيرة /ميل</th><th>زمن إنهاء 5 كم</th><th>زمن إنهاء 10 كم</th><th>نصف ماراثون (21.0975 كم)</th><th>ماراثون (42.195 كم)</th></tr></thead><tbody><tr><td>4:00 /km</td><td dir="ltr">6:26 /mi</td><td dir="ltr">20:00</td><td dir="ltr">40:00</td><td dir="ltr">1:24:23</td><td dir="ltr">2:48:47</td></tr><tr><td>4:30 /km</td><td dir="ltr">7:15 /mi</td><td dir="ltr">22:30</td><td dir="ltr">45:00</td><td dir="ltr">1:34:56</td><td dir="ltr">3:09:53</td></tr><tr><td>5:00 /km</td><td dir="ltr">8:03 /mi</td><td dir="ltr">25:00</td><td dir="ltr">50:00</td><td dir="ltr">1:45:29</td><td dir="ltr">3:30:59</td></tr><tr><td>5:30 /km</td><td dir="ltr">8:51 /mi</td><td dir="ltr">27:30</td><td dir="ltr">55:00</td><td dir="ltr">1:56:02</td><td dir="ltr">3:52:04</td></tr><tr><td>6:00 /km</td><td dir="ltr">9:39 /mi</td><td dir="ltr">30:00</td><td dir="ltr">1:00:00</td><td dir="ltr">2:06:35</td><td dir="ltr">4:13:10</td></tr><tr><td>7:00 /km</td><td dir="ltr">11:16 /mi</td><td dir="ltr">35:00</td><td dir="ltr">1:10:00</td><td dir="ltr">2:27:41</td><td dir="ltr">4:55:22</td></tr></tbody></table></div>
@@ -150,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">كم تساوي 5:00 لكل كم بالدقائق لكل ميل؟</div><div class="faq-a">نحو 8:03 لكل ميل، لأن الميل 1.609344 كم.</div></div>
   <div class="faq-item"><div class="faq-q">كم يستغرق الماراثون بوتيرة 5:00 لكل كم؟</div><div class="faq-a">42.195 كم × 5:00 = نحو 3:30:59.</div></div>
   <div class="faq-item"><div class="faq-q">كم مسافة نصف الماراثون؟</div><div class="faq-a">21.0975 كم، أي نصف الماراثون البالغ 42.195 كم بالضبط.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يستغرق نصف الماراثون بوتيرة 5:30 لكل كيلومتر؟</div><div class="faq-a">اضرب الوتيرة في المسافة: 21.0975 كم × 5 دقائق و30 ثانية = 6962 ثانية، أي زمن إنهاء 1:56:02. والوتيرة نفسها تساوي 8:51 لكل ميل. أداة «زمن الوصول من وتيرتك» تحسب ذلك لـ5 كم و10 كم ونصف الماراثون والماراثون وأي مسافة، وتعرض أزمنة الأجزاء بوتيرة ثابتة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -191,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة وتيرة الجري","item":"https://calcrely.com/ar/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة وتيرة الجري","url":"https://calcrely.com/ar/pace-calculator.html","description":"حاسبة وتيرة الجري مجانًا: أدخل المسافة والزمن لتعرف وتيرتك لكل كيلومتر وميل، والسرعة بالكم/س والميل/س، وأزمنة 5 كم و10 كم ونصف الماراثون.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب وتيرة الجري؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الزمن على المسافة. 50 دقيقة لـ 10 كم تعني 5 دقائق لكل كيلومتر."}}, {"@type": "Question", "name": "كم تساوي 5:00 لكل كم بالدقائق لكل ميل؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 8:03 لكل ميل، لأن الميل 1.609344 كم."}}, {"@type": "Question", "name": "كم يستغرق الماراثون بوتيرة 5:00 لكل كم؟", "acceptedAnswer": {"@type": "Answer", "text": "42.195 كم × 5:00 = نحو 3:30:59."}}, {"@type": "Question", "name": "كم مسافة نصف الماراثون؟", "acceptedAnswer": {"@type": "Answer", "text": "21.0975 كم، أي نصف الماراثون البالغ 42.195 كم بالضبط."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة وتيرة الجري","item":"https://calcrely.com/ar/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة وتيرة الجري","url":"https://calcrely.com/ar/pace-calculator.html","description":"حاسبة وتيرة الجري مجانًا: أدخل المسافة والزمن لتعرف وتيرتك لكل كيلومتر وميل، والسرعة بالكم/س والميل/س، وأزمنة 5 كم و10 كم ونصف الماراثون.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب وتيرة الجري؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الزمن على المسافة. 50 دقيقة لـ 10 كم تعني 5 دقائق لكل كيلومتر."}}, {"@type": "Question", "name": "كم تساوي 5:00 لكل كم بالدقائق لكل ميل؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 8:03 لكل ميل، لأن الميل 1.609344 كم."}}, {"@type": "Question", "name": "كم يستغرق الماراثون بوتيرة 5:00 لكل كم؟", "acceptedAnswer": {"@type": "Answer", "text": "42.195 كم × 5:00 = نحو 3:30:59."}}, {"@type": "Question", "name": "كم مسافة نصف الماراثون؟", "acceptedAnswer": {"@type": "Answer", "text": "21.0975 كم، أي نصف الماراثون البالغ 42.195 كم بالضبط."}}, {"@type": "Question", "name": "كم يستغرق نصف الماراثون بوتيرة 5:30 لكل كيلومتر؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب الوتيرة في المسافة: 21.0975 كم × 5 دقائق و30 ثانية = 6962 ثانية، أي زمن إنهاء 1:56:02. والوتيرة نفسها تساوي 8:51 لكل ميل. أداة «زمن الوصول من وتيرتك» تحسب ذلك لـ5 كم و10 كم ونصف الماراثون والماراثون وأي مسافة، وتعرض أزمنة الأجزاء بوتيرة ثابتة."}}]}</script>
 </body>
 </html>

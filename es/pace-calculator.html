@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 5"/><path d="M6 12l3-3 4 1 3 3 3 1"/><path d="M10 15l1-5"/></svg></div>
   <h1>Calculadora de ritmo de carrera</h1>
   <p>El ritmo es el tiempo que se tarda en recorrer un kilómetro o una milla, la cifra que los corredores miran en el reloj. Introduzca cualquier entrenamiento o carrera y la calculadora lo convierte en ritmo, velocidad y tiempos equivalentes para las distancias clásicas.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="pac">
@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Ritmo = tiempo ÷ distancia. Conversión con 1 milla = 1,609344 km (exacto, NIST). Velocidad = distancia ÷ tiempo. Los tiempos de carrera suponen mantener el mismo ritmo toda la distancia: 5 km, 10 km, 21,0975 km y 42,195 km.</span></p>
 </div>
 
+<!--pcx-->
+<div class="calc" id="pcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+  <h2>Tiempo final según tu ritmo</h2></div>
+  <p class="desc">¿Conoces tu ritmo? Obtén tu tiempo final en cualquier distancia y una tabla de parciales a ritmo constante.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcxM">Ritmo – minutos</label><input id="pcxM" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pcxS">Ritmo – segundos</label><input id="pcxS" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="pcxU">Por</label><select id="pcxU"><option value="km" selected>kilómetro</option><option value="mi">milla</option></select></div>
+    <div class="field"><label for="pcxRace">Carrera</label><select id="pcxRace"><option value="5">5K</option><option value="10">10K</option><option value="21.0975" selected>Media maratón</option><option value="42.195">Maratón</option><option value="c">Otra distancia</option></select></div>
+    <div class="field"><label for="pcxDist">Otra distancia (en la unidad del ritmo)</label><input id="pcxDist" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tiempo final</span><span class="big" id="pcxTime" dir="ltr">—</span></div>
+    <div class="rrow"><span>Velocidad</span><b id="pcxSpeed" dir="ltr">—</b></div>
+    <div class="rrow"><span>El mismo ritmo en la otra unidad</span><b id="pcxOther" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcxMsg" aria-live="polite"></p>
+  </div>
+  <div id="pcxSplitBox" style="margin-top:14px"><h3 style="font-size:1rem;margin:0 0 8px">Parciales a ritmo constante</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)">Distancia</th><th style="text-align:end;padding:6px 4px;border-bottom:1px solid var(--line)">Tiempo</th></tr></thead><tbody id="pcxSplits"></tbody></table></div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Tiempo final = ritmo × distancia; 1 milla = 1,609344 km. Los parciales suponen el mismo ritmo todo el recorrido.</span></p>
+</div>
+<!--/pcx-->
+
 <article class="article"><div class="article-body">
   <h2>Ritmo frente a velocidad</h2>
   <p>La velocidad dice cuánto avanza en una hora; el ritmo, cuánto tarda en un kilómetro. Un 10K en 50 minutos es un ritmo de 5:00 por kilómetro (8:03 por milla) y 12 km/h. Los corredores prefieren el ritmo porque se corresponde con los parciales.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ritmo /km</th><th>Ritmo /mi</th><th>Tiempo en 5 km</th><th>Tiempo en 10 km</th><th>Media maratón (21,0975 km)</th><th>Maratón (42,195 km)</th></tr></thead><tbody><tr><td>4:00 /km</td><td dir="ltr">6:26 /mi</td><td dir="ltr">20:00</td><td dir="ltr">40:00</td><td dir="ltr">1:24:23</td><td dir="ltr">2:48:47</td></tr><tr><td>4:30 /km</td><td dir="ltr">7:15 /mi</td><td dir="ltr">22:30</td><td dir="ltr">45:00</td><td dir="ltr">1:34:56</td><td dir="ltr">3:09:53</td></tr><tr><td>5:00 /km</td><td dir="ltr">8:03 /mi</td><td dir="ltr">25:00</td><td dir="ltr">50:00</td><td dir="ltr">1:45:29</td><td dir="ltr">3:30:59</td></tr><tr><td>5:30 /km</td><td dir="ltr">8:51 /mi</td><td dir="ltr">27:30</td><td dir="ltr">55:00</td><td dir="ltr">1:56:02</td><td dir="ltr">3:52:04</td></tr><tr><td>6:00 /km</td><td dir="ltr">9:39 /mi</td><td dir="ltr">30:00</td><td dir="ltr">1:00:00</td><td dir="ltr">2:06:35</td><td dir="ltr">4:13:10</td></tr><tr><td>7:00 /km</td><td dir="ltr">11:16 /mi</td><td dir="ltr">35:00</td><td dir="ltr">1:10:00</td><td dir="ltr">2:27:41</td><td dir="ltr">4:55:22</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto es 5:00 /km en minutos por milla?</div><div class="faq-a">Unos 8:03 por milla, porque una milla mide 1,609344 km.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto dura un maratón a 5:00 /km?</div><div class="faq-a">42,195 km × 5:00 = unos 3:30:59.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto mide una media maratón?</div><div class="faq-a">21,0975 km, justo la mitad de los 42,195 km del maratón.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto se tarda en una media maratón a 5:30 el km?</div><div class="faq-a">Multiplica el ritmo por la distancia: 21,0975 km × 5 min 30 s = 6.962 segundos, es decir, un tiempo final de 1:56:02. El mismo ritmo equivale a 8:51 por milla. La herramienta «Tiempo final según tu ritmo» lo calcula para 5K, 10K, media maratón, maratón o cualquier distancia y muestra los parciales a ritmo constante.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de ritmo de carrera","item":"https://calcrely.com/es/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de ritmo de carrera","url":"https://calcrely.com/es/pace-calculator.html","description":"Calculadora de ritmo gratis: introduzca distancia y tiempo para obtener su ritmo por kilómetro y por milla, la velocidad en km/h y mph y los tiempos de 5K.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el ritmo de carrera?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el tiempo entre la distancia. 50 minutos en 10 km son 5 minutos por kilómetro."}}, {"@type": "Question", "name": "¿Cuánto es 5:00 /km en minutos por milla?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 8:03 por milla, porque una milla mide 1,609344 km."}}, {"@type": "Question", "name": "¿Cuánto dura un maratón a 5:00 /km?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 km × 5:00 = unos 3:30:59."}}, {"@type": "Question", "name": "¿Cuánto mide una media maratón?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 km, justo la mitad de los 42,195 km del maratón."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de ritmo de carrera","item":"https://calcrely.com/es/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de ritmo de carrera","url":"https://calcrely.com/es/pace-calculator.html","description":"Calculadora de ritmo gratis: introduzca distancia y tiempo para obtener su ritmo por kilómetro y por milla, la velocidad en km/h y mph y los tiempos de 5K.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el ritmo de carrera?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el tiempo entre la distancia. 50 minutos en 10 km son 5 minutos por kilómetro."}}, {"@type": "Question", "name": "¿Cuánto es 5:00 /km en minutos por milla?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 8:03 por milla, porque una milla mide 1,609344 km."}}, {"@type": "Question", "name": "¿Cuánto dura un maratón a 5:00 /km?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 km × 5:00 = unos 3:30:59."}}, {"@type": "Question", "name": "¿Cuánto mide una media maratón?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 km, justo la mitad de los 42,195 km del maratón."}}, {"@type": "Question", "name": "¿Cuánto se tarda en una media maratón a 5:30 el km?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica el ritmo por la distancia: 21,0975 km × 5 min 30 s = 6.962 segundos, es decir, un tiempo final de 1:56:02. El mismo ritmo equivale a 8:51 por milla. La herramienta «Tiempo final según tu ritmo» lo calcula para 5K, 10K, media maratón, maratón o cualquier distancia y muestra los parciales a ritmo constante."}}]}</script>
 </body>
 </html>

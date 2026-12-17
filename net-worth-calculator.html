@@ -15,12 +15,12 @@
 <meta name="color-scheme" content="light">
 
 <title>Net Worth Calculator — Assets Minus Liabilities, Home Equity</title>
-<meta name="description" content="Free net worth calculator: add up your cash, investments, retirement accounts, home, car and other assets, subtract mortgage, loans and credit cards.">
+<meta name="description" content="Free net worth calculator: assets minus mortgage, loans and credit cards, plus home equity, net worth by age vs. U.S. families (Fed data) and progress tracking.">
 <link rel="canonical" href="https://calcrely.com/net-worth-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Calcrely">
 <meta property="og:title" content="Net Worth Calculator — Assets Minus Liabilities, Home Equity &amp; Debt Ratio">
-<meta property="og:description" content="Free net worth calculator: add up your cash, investments, retirement accounts, home, car and other assets, subtract mortgage, loans and credit cards.">
+<meta property="og:description" content="Free net worth calculator: assets minus mortgage, loans and credit cards, plus home equity, net worth by age vs. U.S. families (Fed data) and progress tracking.">
 <meta property="og:url" content="https://calcrely.com/net-worth-calculator.html">
 <meta property="og:image" content="https://calcrely.com/og/en/net-worth-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Net Worth Calculator</h1>
   <p>What are you really worth on paper? List what you own and what you owe to get your net worth — the single number that shows your overall financial position. Update it once a year to track your progress.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -132,6 +132,38 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Net worth = total assets − total liabilities. Home equity = home value − mortgage balance. Liquid net worth = cash + brokerage investments − credit cards − other debts. Debt-to-asset ratio = liabilities ÷ assets × 100.</span></p>
 </div>
 
+<!--nwx-->
+<div class="calc nwx-track" id="nwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+  <h2>Track Your Net Worth Over Time</h2></div>
+  <p class="desc">Save today’s net worth on this device and see how much it has changed the next time you come back. Nothing is sent anywhere.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px"><button type="button" id="nwxSave" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff">Save today’s figure</button><button type="button" id="nwxClear" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)">Delete saved figure</button></div>
+  <div class="result">
+    <div class="rrow"><span>Last saved figure</span><b id="nwxLast" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Change since then</span><span class="big" id="nwxChg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Change in percent</span><b id="nwxPct" dir="ltr">—</b></div>
+    <p id="nwxMsg" aria-live="polite" data-ok="Saved on this device." style="margin:8px 0 0;font-size:.88rem;font-weight:700;color:var(--ok)"></p>
+  </div>
+</div>
+<div class="calc" id="nwa">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 11h6M19 8v6"/></svg></div>
+  <h2>Compare With U.S. Families Your Age</h2></div>
+  <p class="desc">Median and average net worth of U.S. families by age of the family head, from the Federal Reserve’s 2022 Survey of Consumer Finances (2022 dollars, whole household).</p>
+  <div class="calc-grid">
+    <div class="field"><label for="nwaAge">Your age</label><input id="nwaAge" type="number" step="1" min="18" max="120" value="40" inputmode="numeric"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Age group</span><b id="nwaGrp">—</b></div>
+    <div class="rrow"><span>Median net worth (middle family)</span><b id="nwaMed" dir="ltr">—</b></div>
+    <div class="rrow"><span>Average (mean) net worth</span><b id="nwaMean" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">You vs. the median</span><span class="big" id="nwaDiff">—</span></div>
+    <div class="rrow"><span>Your net worth ÷ median</span><b id="nwaX" dir="ltr">—</b></div>
+  </div>
+  <div hidden><span data-tr="nwaAbove">{v} above the median</span><span data-tr="nwaBelow">{v} below the median</span></div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Source: Federal Reserve, Changes in U.S. Family Finances from 2019 to 2022, Table 2. The median is the middle family; the average is pulled up by very wealthy families.</span></p>
+</div>
+<!--/nwx-->
+
 <article class="article"><div class="article-body">
   <h2>How net worth works</h2>
   <p>A net worth statement lists what you own (assets) on one side and what you owe (liabilities) on the other; subtract the second from the first. If assets are larger, your net worth is positive; if debts are larger, it is negative — a starting point, not a verdict. In the default example, 473,000 of assets minus 275,500 of debts gives a net worth of 197,500.</p>
@@ -143,8 +175,8 @@
 
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Sources and review</h2>
-  <p class="trust-date"><b>Last reviewed:</b> <time datetime="2026-12-13">13 December 2026</time> · by the Calcrely team · <a href="about.html#editorial">How we review</a></p>
-  <ol class="trust-src"><li><a href="https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/figure-out-your-finances" target="_blank" rel="noopener">Investor.gov (U.S. SEC) — Figure Out Your Finances: net worth = assets minus liabilities, recalculate it once a year, checked 13 December 2026</a></li></ol>
+  <p class="trust-date"><b>Last reviewed:</b> <time datetime="2026-12-17">17 December 2026</time> · by the Calcrely team · <a href="about.html#editorial">How we review</a></p>
+  <ol class="trust-src"><li><a href="https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/figure-out-your-finances" target="_blank" rel="noopener">Investor.gov (U.S. SEC) — Figure Out Your Finances: net worth = assets minus liabilities, recalculate it once a year, checked 13 December 2026</a></li><li><a href="https://www.federalreserve.gov/publications/files/scf23.pdf" target="_blank" rel="noopener">Federal Reserve — Changes in U.S. Family Finances from 2019 to 2022 (Survey of Consumer Finances), Table 2: median and mean net worth by age of reference person, 2022 dollars, checked 17 December 2026</a></li></ol>
   <p class="trust-note">Rules and official amounts can change. If you notice an outdated value, please tell us through the <a href="contact.html">contact page</a> and we will correct it.</p>
 </section>
 
@@ -154,6 +186,8 @@
   <div class="faq-item"><div class="faq-q">Should I include my home in net worth?</div><div class="faq-a">Yes, at its realistic market value, with the mortgage as a liability. Looking at net worth with and without home equity also helps.</div></div>
   <div class="faq-item"><div class="faq-q">Is a negative net worth bad?</div><div class="faq-a">It is common early in life, for example with student loans. What matters is the direction: paying down debt and saving raise it each year.</div></div>
   <div class="faq-item"><div class="faq-q">Do retirement accounts count?</div><div class="faq-a">Yes. They are assets, although traditional accounts will be taxed when withdrawn.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I track my net worth over time?</div><div class="faq-a">Calculate it with the same method each time — current market values for what you own, unpaid balances for what you owe — and compare the results. Press “Save today’s figure” in the “Track Your Net Worth Over Time” box: the figure and date stay only in this browser, and next time the calculator shows the change in amount and percent. Investor.gov (U.S. SEC) suggests recalculating your net worth once a year.</div></div>
+  <div class="faq-item"><div class="faq-q">What is the median net worth by age in the U.S.?</div><div class="faq-a">According to the Federal Reserve’s 2022 Survey of Consumer Finances (Table 2, 2022 dollars, per family), the median net worth is $39,000 under 35, $135,600 at 35–44, $247,200 at 45–54, $364,500 at 55–64, $409,900 at 65–74 and $335,600 at 75 or older; for all families it is $192,900. Averages are much higher ($1,063,700 for all families) because a few very wealthy families pull them up. Enter your age in “Compare With U.S. Families Your Age” to see where you stand.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -195,7 +229,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Net Worth Calculator","item":"https://calcrely.com/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Net Worth Calculator","url":"https://calcrely.com/net-worth-calculator.html","description":"Free net worth calculator: add up your cash, investments, retirement accounts, home, car and other assets, subtract mortgage, loans and credit cards.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Add up everything you own at current value and subtract everything you owe at its unpaid balance: net worth = assets − liabilities."}}, {"@type": "Question", "name": "Should I include my home in net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at its realistic market value, with the mortgage as a liability. Looking at net worth with and without home equity also helps."}}, {"@type": "Question", "name": "Is a negative net worth bad?", "acceptedAnswer": {"@type": "Answer", "text": "It is common early in life, for example with student loans. What matters is the direction: paying down debt and saving raise it each year."}}, {"@type": "Question", "name": "Do retirement accounts count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are assets, although traditional accounts will be taxed when withdrawn."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Net Worth Calculator","item":"https://calcrely.com/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Net Worth Calculator","url":"https://calcrely.com/net-worth-calculator.html","description":"Free net worth calculator: assets minus mortgage, loans and credit cards, plus home equity, net worth by age vs. U.S. families (Fed data) and progress tracking.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Add up everything you own at current value and subtract everything you owe at its unpaid balance: net worth = assets − liabilities."}}, {"@type": "Question", "name": "Should I include my home in net worth?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, at its realistic market value, with the mortgage as a liability. Looking at net worth with and without home equity also helps."}}, {"@type": "Question", "name": "Is a negative net worth bad?", "acceptedAnswer": {"@type": "Answer", "text": "It is common early in life, for example with student loans. What matters is the direction: paying down debt and saving raise it each year."}}, {"@type": "Question", "name": "Do retirement accounts count?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are assets, although traditional accounts will be taxed when withdrawn."}}, {"@type": "Question", "name": "How do I track my net worth over time?", "acceptedAnswer": {"@type": "Answer", "text": "Calculate it with the same method each time — current market values for what you own, unpaid balances for what you owe — and compare the results. Press “Save today’s figure” in the “Track Your Net Worth Over Time” box: the figure and date stay only in this browser, and next time the calculator shows the change in amount and percent. Investor.gov (U.S. SEC) suggests recalculating your net worth once a year."}}, {"@type": "Question", "name": "What is the median net worth by age in the U.S.?", "acceptedAnswer": {"@type": "Answer", "text": "According to the Federal Reserve’s 2022 Survey of Consumer Finances (Table 2, 2022 dollars, per family), the median net worth is $39,000 under 35, $135,600 at 35–44, $247,200 at 45–54, $364,500 at 55–64, $409,900 at 65–74 and $335,600 at 75 or older; for all families it is $192,900. Averages are much higher ($1,063,700 for all families) because a few very wealthy families pull them up. Enter your age in “Compare With U.S. Families Your Age” to see where you stand."}}]}</script>
 </body>
 </html>

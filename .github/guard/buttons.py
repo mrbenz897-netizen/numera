@@ -68,6 +68,8 @@ async def main():
                 await pg.wait_for_timeout(300)
                 for cid in ids:
                     tag = f'{lang or "en/"}{page}#{cid}'
+                    if not await pg.evaluate('id => !!document.getElementById(id)', cid):
+                        continue                  # block exists only in some languages (e.g. en-only #nwa on net worth)
                     def rec(ok, detail=''):
                         results.append({'calc': tag, 'status': 'ok' if ok else 'FAIL', 'detail': detail})
                     s0 = await pg.evaluate(STATE, cid)

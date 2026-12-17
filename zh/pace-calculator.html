@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 5"/><path d="M6 12l3-3 4 1 3 3 3 1"/><path d="M10 15l1-5"/></svg></div>
   <h1>跑步配速计算器</h1>
   <p>配速是跑完一公里或一英里所需的时间，也是跑者在手表上最关注的数字。输入任意一次训练或比赛，本计算器即可换算为配速、速度以及经典比赛距离的等效完赛时间。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="pac">
@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>配速 = 时间 ÷ 距离。公里与英里按 1 英里 = 1.609344 公里（精确值，NIST）换算。速度 = 距离 ÷ 时间。比赛时间假设全程保持同一配速：5、10、21.0975 和 42.195 公里。</span></p>
 </div>
 
+<!--pcx-->
+<div class="calc" id="pcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+  <h2>按配速算完赛时间</h2></div>
+  <p class="desc">知道自己的配速？算出任意比赛距离的完赛时间，以及匀速跑的分段时间表。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcxM">配速——分</label><input id="pcxM" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pcxS">配速——秒</label><input id="pcxS" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="pcxU">每</label><select id="pcxU"><option value="km" selected>公里</option><option value="mi">英里</option></select></div>
+    <div class="field"><label for="pcxRace">比赛</label><select id="pcxRace"><option value="5">5 公里</option><option value="10">10 公里</option><option value="21.0975" selected>半程马拉松</option><option value="42.195">全程马拉松</option><option value="c">其他距离</option></select></div>
+    <div class="field"><label for="pcxDist">其他距离（按配速单位）</label><input id="pcxDist" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">完赛时间</span><span class="big" id="pcxTime" dir="ltr">—</span></div>
+    <div class="rrow"><span>速度</span><b id="pcxSpeed" dir="ltr">—</b></div>
+    <div class="rrow"><span>换算成另一单位的配速</span><b id="pcxOther" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcxMsg" aria-live="polite"></p>
+  </div>
+  <div id="pcxSplitBox" style="margin-top:14px"><h3 style="font-size:1rem;margin:0 0 8px">匀速分段时间</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)">距离</th><th style="text-align:end;padding:6px 4px;border-bottom:1px solid var(--line)">时间</th></tr></thead><tbody id="pcxSplits"></tbody></table></div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>完赛时间 = 配速 × 距离；1 英里 = 1.609344 公里。分段时间按全程同一配速计算。</span></p>
+</div>
+<!--/pcx-->
+
 <article class="article"><div class="article-body">
   <h2>配速与速度</h2>
   <p>速度表示一小时跑多远，配速表示一公里要多久。50 分钟跑完 10 公里即配速 5:00/公里（8:03/英里）、速度 12 km/h。跑者更常用配速，因为它直接对应分段用时。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>配速 /km</th><th>配速 /mi</th><th>5 公里完赛时间</th><th>10 公里完赛时间</th><th>半程马拉松（21.0975 公里）</th><th>全程马拉松（42.195 公里）</th></tr></thead><tbody><tr><td>4:00 /km</td><td dir="ltr">6:26 /mi</td><td dir="ltr">20:00</td><td dir="ltr">40:00</td><td dir="ltr">1:24:23</td><td dir="ltr">2:48:47</td></tr><tr><td>4:30 /km</td><td dir="ltr">7:15 /mi</td><td dir="ltr">22:30</td><td dir="ltr">45:00</td><td dir="ltr">1:34:56</td><td dir="ltr">3:09:53</td></tr><tr><td>5:00 /km</td><td dir="ltr">8:03 /mi</td><td dir="ltr">25:00</td><td dir="ltr">50:00</td><td dir="ltr">1:45:29</td><td dir="ltr">3:30:59</td></tr><tr><td>5:30 /km</td><td dir="ltr">8:51 /mi</td><td dir="ltr">27:30</td><td dir="ltr">55:00</td><td dir="ltr">1:56:02</td><td dir="ltr">3:52:04</td></tr><tr><td>6:00 /km</td><td dir="ltr">9:39 /mi</td><td dir="ltr">30:00</td><td dir="ltr">1:00:00</td><td dir="ltr">2:06:35</td><td dir="ltr">4:13:10</td></tr><tr><td>7:00 /km</td><td dir="ltr">11:16 /mi</td><td dir="ltr">35:00</td><td dir="ltr">1:10:00</td><td dir="ltr">2:27:41</td><td dir="ltr">4:55:22</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">5:00/公里 等于每英里多少？</div><div class="faq-a">约 8:03/英里，因为 1 英里 = 1.609344 公里。</div></div>
   <div class="faq-item"><div class="faq-q">5:00/公里 跑全马要多久？</div><div class="faq-a">42.195 公里 × 5:00 ≈ 3:30:59。</div></div>
   <div class="faq-item"><div class="faq-q">半程马拉松有多长？</div><div class="faq-a">21.0975 公里，正好是 42.195 公里全马的一半。</div></div>
+  <div class="faq-item"><div class="faq-q">配速 5:30 跑半马要多长时间？</div><div class="faq-a">配速乘以距离：21.0975 公里 × 5 分 30 秒 = 6962 秒，即完赛时间 1:56:02，相当于每英里 8:51。“按配速算完赛时间”工具可计算 5 公里、10 公里、半马、全马或任意距离，并列出匀速分段时间。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"跑步配速计算器","item":"https://calcrely.com/zh/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"跑步配速计算器","url":"https://calcrely.com/zh/pace-calculator.html","description":"免费跑步配速计算器：输入距离和时间，得到每公里和每英里配速、km/h 与 mph 速度，以及同配速下 5 公里、10 公里、半马和全马的完赛时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算跑步配速？", "acceptedAnswer": {"@type": "Answer", "text": "用时间除以距离。10 公里 50 分钟即每公里 5 分钟。"}}, {"@type": "Question", "name": "5:00/公里 等于每英里多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 8:03/英里，因为 1 英里 = 1.609344 公里。"}}, {"@type": "Question", "name": "5:00/公里 跑全马要多久？", "acceptedAnswer": {"@type": "Answer", "text": "42.195 公里 × 5:00 ≈ 3:30:59。"}}, {"@type": "Question", "name": "半程马拉松有多长？", "acceptedAnswer": {"@type": "Answer", "text": "21.0975 公里，正好是 42.195 公里全马的一半。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"跑步配速计算器","item":"https://calcrely.com/zh/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"跑步配速计算器","url":"https://calcrely.com/zh/pace-calculator.html","description":"免费跑步配速计算器：输入距离和时间，得到每公里和每英里配速、km/h 与 mph 速度，以及同配速下 5 公里、10 公里、半马和全马的完赛时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算跑步配速？", "acceptedAnswer": {"@type": "Answer", "text": "用时间除以距离。10 公里 50 分钟即每公里 5 分钟。"}}, {"@type": "Question", "name": "5:00/公里 等于每英里多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 8:03/英里，因为 1 英里 = 1.609344 公里。"}}, {"@type": "Question", "name": "5:00/公里 跑全马要多久？", "acceptedAnswer": {"@type": "Answer", "text": "42.195 公里 × 5:00 ≈ 3:30:59。"}}, {"@type": "Question", "name": "半程马拉松有多长？", "acceptedAnswer": {"@type": "Answer", "text": "21.0975 公里，正好是 42.195 公里全马的一半。"}}, {"@type": "Question", "name": "配速 5:30 跑半马要多长时间？", "acceptedAnswer": {"@type": "Answer", "text": "配速乘以距离：21.0975 公里 × 5 分 30 秒 = 6962 秒，即完赛时间 1:56:02，相当于每英里 8:51。“按配速算完赛时间”工具可计算 5 公里、10 公里、半马、全马或任意距离，并列出匀速分段时间。"}}]}</script>
 </body>
 </html>

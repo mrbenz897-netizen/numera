@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>Калькулятор чистого капитала (net worth)</h1>
   <p>Сколько вы стоите на бумаге? Перечислите, чем владеете и сколько должны, — и получите чистый капитал, число, которое отражает ваше финансовое положение в целом. Обновляйте его раз в год, чтобы видеть прогресс.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -131,6 +131,21 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Чистый капитал = активы − обязательства. Доля в жилье = стоимость жилья − остаток ипотеки. Ликвидный капитал = деньги + инвестиции − кредитные карты − прочие долги. Отношение долга к активам = обязательства ÷ активы × 100.</span></p>
 </div>
 
+<!--nwx-->
+<div class="calc nwx-track" id="nwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+  <h2>Следите за изменением чистого капитала</h2></div>
+  <p class="desc">Сохраните сегодняшний чистый капитал на этом устройстве и в следующий раз увидите, насколько он изменился. Данные никуда не отправляются.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px"><button type="button" id="nwxSave" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff">Сохранить сегодняшнее значение</button><button type="button" id="nwxClear" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)">Удалить сохранённое значение</button></div>
+  <div class="result">
+    <div class="rrow"><span>Последнее сохранённое значение</span><b id="nwxLast" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Изменение с тех пор</span><span class="big" id="nwxChg" dir="ltr">—</span></div>
+    <div class="rrow"><span>Изменение в процентах</span><b id="nwxPct" dir="ltr">—</b></div>
+    <p id="nwxMsg" aria-live="polite" data-ok="Сохранено на этом устройстве." style="margin:8px 0 0;font-size:.88rem;font-weight:700;color:var(--ok)"></p>
+  </div>
+</div>
+<!--/nwx-->
+
 <article class="article"><div class="article-body">
   <h2>Как устроен чистый капитал</h2>
   <p>Баланс личных финансов — это то, чем вы владеете (активы), и то, что вы должны (обязательства); разница и есть чистый капитал. Если активов больше — он положительный, если долгов — отрицательный; это отправная точка, а не приговор. В примере по умолчанию 473 000 активов минус 275 500 долгов дают 197 500.</p>
@@ -153,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Учитывать ли своё жильё?</div><div class="faq-a">Да, по реалистичной рыночной стоимости, а ипотеку — как долг. Полезно смотреть и на капитал без жилья.</div></div>
   <div class="faq-item"><div class="faq-q">Плохо ли, если капитал отрицательный?</div><div class="faq-a">В начале карьеры это нередко, например из-за образовательного кредита. Главное — динамика: погашение долгов и сбережения повышают его.</div></div>
   <div class="faq-item"><div class="faq-q">Считаются ли пенсионные счета?</div><div class="faq-a">Да, это активы, хотя выплаты могут облагаться налогом.</div></div>
+  <div class="faq-item"><div class="faq-q">Как отслеживать чистый капитал во времени?</div><div class="faq-a">Считайте каждый раз одинаково – текущая рыночная стоимость того, чем вы владеете, и остаток долга по обязательствам – и сравнивайте результаты. Кнопка «Сохранить сегодняшнее значение» в блоке «Следите за изменением чистого капитала» оставляет сумму и дату только в этом браузере; в следующий раз калькулятор покажет изменение в деньгах и в процентах.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -194,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор чистого капитала (net worth)","item":"https://calcrely.com/ru/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор чистого капитала (net worth)","url":"https://calcrely.com/ru/net-worth-calculator.html","description":"Бесплатный калькулятор чистого капитала: сложите деньги на счетах, инвестиции, пенсионные накопления, жильё, автомобиль и прочие активы, вычтите ипотеку.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать чистый капитал?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите всё, чем владеете, по текущей стоимости и вычтите все долги по остатку: чистый капитал = активы − обязательства."}}, {"@type": "Question", "name": "Учитывать ли своё жильё?", "acceptedAnswer": {"@type": "Answer", "text": "Да, по реалистичной рыночной стоимости, а ипотеку — как долг. Полезно смотреть и на капитал без жилья."}}, {"@type": "Question", "name": "Плохо ли, если капитал отрицательный?", "acceptedAnswer": {"@type": "Answer", "text": "В начале карьеры это нередко, например из-за образовательного кредита. Главное — динамика: погашение долгов и сбережения повышают его."}}, {"@type": "Question", "name": "Считаются ли пенсионные счета?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это активы, хотя выплаты могут облагаться налогом."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор чистого капитала (net worth)","item":"https://calcrely.com/ru/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор чистого капитала (net worth)","url":"https://calcrely.com/ru/net-worth-calculator.html","description":"Бесплатный калькулятор чистого капитала: сложите деньги на счетах, инвестиции, пенсионные накопления, жильё, автомобиль и прочие активы, вычтите ипотеку.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать чистый капитал?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите всё, чем владеете, по текущей стоимости и вычтите все долги по остатку: чистый капитал = активы − обязательства."}}, {"@type": "Question", "name": "Учитывать ли своё жильё?", "acceptedAnswer": {"@type": "Answer", "text": "Да, по реалистичной рыночной стоимости, а ипотеку — как долг. Полезно смотреть и на капитал без жилья."}}, {"@type": "Question", "name": "Плохо ли, если капитал отрицательный?", "acceptedAnswer": {"@type": "Answer", "text": "В начале карьеры это нередко, например из-за образовательного кредита. Главное — динамика: погашение долгов и сбережения повышают его."}}, {"@type": "Question", "name": "Считаются ли пенсионные счета?", "acceptedAnswer": {"@type": "Answer", "text": "Да, это активы, хотя выплаты могут облагаться налогом."}}, {"@type": "Question", "name": "Как отслеживать чистый капитал во времени?", "acceptedAnswer": {"@type": "Answer", "text": "Считайте каждый раз одинаково – текущая рыночная стоимость того, чем вы владеете, и остаток долга по обязательствам – и сравнивайте результаты. Кнопка «Сохранить сегодняшнее значение» в блоке «Следите за изменением чистого капитала» оставляет сумму и дату только в этом браузере; в следующий раз калькулятор покажет изменение в деньгах и в процентах."}}]}</script>
 </body>
 </html>

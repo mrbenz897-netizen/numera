@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-6 3 2 2 5"/><path d="M6 12l3-3 4 1 3 3 3 1"/><path d="M10 15l1-5"/></svg></div>
   <h1>Calculadora de pace (ritmo de corrida)</h1>
   <p>Pace é o tempo para percorrer um quilômetro ou uma milha — o número que corredores acompanham no relógio. Informe qualquer treino ou prova e a calculadora converte em pace, velocidade e tempos equivalentes para as distâncias clássicas.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="pac">
@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Pace = tempo ÷ distância. Conversão com 1 milha = 1,609344 km (exato, NIST). Velocidade = distância ÷ tempo. Os tempos de prova supõem o mesmo ritmo na distância toda: 5 km, 10 km, 21,0975 km e 42,195 km.</span></p>
 </div>
 
+<!--pcx-->
+<div class="calc" id="pcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+  <h2>Tempo final a partir do seu pace</h2></div>
+  <p class="desc">Sabe o seu pace? Veja o tempo final em qualquer distância e uma tabela de parciais com ritmo constante.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pcxM">Pace – minutos</label><input id="pcxM" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pcxS">Pace – segundos</label><input id="pcxS" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="pcxU">Por</label><select id="pcxU"><option value="km" selected>quilômetro</option><option value="mi">milha</option></select></div>
+    <div class="field"><label for="pcxRace">Prova</label><select id="pcxRace"><option value="5">5 km</option><option value="10">10 km</option><option value="21.0975" selected>Meia maratona</option><option value="42.195">Maratona</option><option value="c">Outra distância</option></select></div>
+    <div class="field"><label for="pcxDist">Outra distância (na unidade do pace)</label><input id="pcxDist" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tempo final</span><span class="big" id="pcxTime" dir="ltr">—</span></div>
+    <div class="rrow"><span>Velocidade</span><b id="pcxSpeed" dir="ltr">—</b></div>
+    <div class="rrow"><span>O mesmo pace na outra unidade</span><b id="pcxOther" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pcxMsg" aria-live="polite"></p>
+  </div>
+  <div id="pcxSplitBox" style="margin-top:14px"><h3 style="font-size:1rem;margin:0 0 8px">Parciais com ritmo constante</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)">Distância</th><th style="text-align:end;padding:6px 4px;border-bottom:1px solid var(--line)">Tempo</th></tr></thead><tbody id="pcxSplits"></tbody></table></div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Tempo final = pace × distância; 1 milha = 1,609344 km. As parciais supõem o mesmo pace do início ao fim.</span></p>
+</div>
+<!--/pcx-->
+
 <article class="article"><div class="article-body">
   <h2>Pace ou velocidade</h2>
   <p>A velocidade diz quanto você avança em uma hora; o pace, quanto leva um quilômetro. Um 10 km em 50 minutos é pace de 5:00 por quilômetro (8:03 por milha) e 12 km/h. Corredores preferem o pace porque ele corresponde às parciais.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pace /km</th><th>Pace /mi</th><th>Tempo nos 5 km</th><th>Tempo nos 10 km</th><th>Meia maratona (21,0975 km)</th><th>Maratona (42,195 km)</th></tr></thead><tbody><tr><td>4:00 /km</td><td dir="ltr">6:26 /mi</td><td dir="ltr">20:00</td><td dir="ltr">40:00</td><td dir="ltr">1:24:23</td><td dir="ltr">2:48:47</td></tr><tr><td>4:30 /km</td><td dir="ltr">7:15 /mi</td><td dir="ltr">22:30</td><td dir="ltr">45:00</td><td dir="ltr">1:34:56</td><td dir="ltr">3:09:53</td></tr><tr><td>5:00 /km</td><td dir="ltr">8:03 /mi</td><td dir="ltr">25:00</td><td dir="ltr">50:00</td><td dir="ltr">1:45:29</td><td dir="ltr">3:30:59</td></tr><tr><td>5:30 /km</td><td dir="ltr">8:51 /mi</td><td dir="ltr">27:30</td><td dir="ltr">55:00</td><td dir="ltr">1:56:02</td><td dir="ltr">3:52:04</td></tr><tr><td>6:00 /km</td><td dir="ltr">9:39 /mi</td><td dir="ltr">30:00</td><td dir="ltr">1:00:00</td><td dir="ltr">2:06:35</td><td dir="ltr">4:13:10</td></tr><tr><td>7:00 /km</td><td dir="ltr">11:16 /mi</td><td dir="ltr">35:00</td><td dir="ltr">1:10:00</td><td dir="ltr">2:27:41</td><td dir="ltr">4:55:22</td></tr></tbody></table></div>
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Quanto é 5:00 /km em minutos por milha?</div><div class="faq-a">Cerca de 8:03 por milha, pois uma milha tem 1,609344 km.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto dura uma maratona a 5:00 /km?</div><div class="faq-a">42,195 km × 5:00 = cerca de 3:30:59.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a distância da meia maratona?</div><div class="faq-a">21,0975 km, exatamente metade dos 42,195 km da maratona.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto tempo leva uma meia maratona com pace de 5:30 por km?</div><div class="faq-a">Multiplique o pace pela distância: 21,0975 km × 5 min 30 s = 6.962 segundos, ou seja, tempo final de 1:56:02. O mesmo pace equivale a 8:51 por milha. A ferramenta “Tempo final a partir do seu pace” faz a conta para 5 km, 10 km, meia maratona, maratona ou qualquer distância e mostra as parciais com ritmo constante.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -189,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de pace (ritmo de corrida)","item":"https://calcrely.com/pt/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de pace (ritmo de corrida)","url":"https://calcrely.com/pt/pace-calculator.html","description":"Calculadora de pace grátis: informe distância e tempo para ver seu ritmo por quilômetro e por milha, a velocidade em km/h e mph e os tempos de 5 km, 10 km.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o pace?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o tempo pela distância. 50 minutos em 10 km são 5 minutos por quilômetro."}}, {"@type": "Question", "name": "Quanto é 5:00 /km em minutos por milha?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 8:03 por milha, pois uma milha tem 1,609344 km."}}, {"@type": "Question", "name": "Quanto dura uma maratona a 5:00 /km?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 km × 5:00 = cerca de 3:30:59."}}, {"@type": "Question", "name": "Qual a distância da meia maratona?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 km, exatamente metade dos 42,195 km da maratona."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de pace (ritmo de corrida)","item":"https://calcrely.com/pt/pace-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de pace (ritmo de corrida)","url":"https://calcrely.com/pt/pace-calculator.html","description":"Calculadora de pace grátis: informe distância e tempo para ver seu ritmo por quilômetro e por milha, a velocidade em km/h e mph e os tempos de 5 km, 10 km.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o pace?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o tempo pela distância. 50 minutos em 10 km são 5 minutos por quilômetro."}}, {"@type": "Question", "name": "Quanto é 5:00 /km em minutos por milha?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 8:03 por milha, pois uma milha tem 1,609344 km."}}, {"@type": "Question", "name": "Quanto dura uma maratona a 5:00 /km?", "acceptedAnswer": {"@type": "Answer", "text": "42,195 km × 5:00 = cerca de 3:30:59."}}, {"@type": "Question", "name": "Qual a distância da meia maratona?", "acceptedAnswer": {"@type": "Answer", "text": "21,0975 km, exatamente metade dos 42,195 km da maratona."}}, {"@type": "Question", "name": "Quanto tempo leva uma meia maratona com pace de 5:30 por km?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique o pace pela distância: 21,0975 km × 5 min 30 s = 6.962 segundos, ou seja, tempo final de 1:56:02. O mesmo pace equivale a 8:51 por milha. A ferramenta “Tempo final a partir do seu pace” faz a conta para 5 km, 10 km, meia maratona, maratona ou qualquer distância e mostra as parciais com ritmo constante."}}]}</script>
 </body>
 </html>

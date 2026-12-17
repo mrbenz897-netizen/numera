@@ -6164,6 +6164,53 @@ function nwtCalc(){
   setT('nwtAssets', fnM(ta)); setT('nwtLiab', fnM(tl)); setT('nwtNet', fnM(ta - tl)); setT('nwtEquity', fnM(A[3] - Lb[0]));
   setT('nwtLiquid', fnM(A[0] + A[1] - Lb[3] - Lb[4])); setT('nwtRatio', ta > 0 ? fnP(tl / ta * 100, 1) : '—');
 }
+/* Net worth upgrade (17 Dec 2026): saved figure + change (all langs); en: compare with US families by age (Fed SCF 2022, Table 2). */
+const NWX_KEY = 'calcrely-networth-snapshot';
+function nwNetNow(){
+  const v = ['nwtCash', 'nwtInv', 'nwtRet', 'nwtHome', 'nwtCar', 'nwtOther', 'nwtMort', 'nwtCarLoan', 'nwtStud', 'nwtCc', 'nwtDebt'].map(i => b16z(fnV(i)));
+  if(v.some(x => !fnOk(x, 0, 1e13))) return NaN;
+  return v.slice(0, 6).reduce((a, x) => a + x, 0) - v.slice(6).reduce((a, x) => a + x, 0);
+}
+function nwxGet(){ try { const o = JSON.parse(localStorage.getItem(NWX_KEY) || 'null'); return o && isFinite(o.v) && o.d ? o : null; } catch(e){ return null; } }
+function nwxDate(iso){ try { return new Date(iso + 'T12:00:00').toLocaleDateString(pageLangCode() === 'zh' ? 'zh-CN' : pageLangCode(), Object.assign({month: 'short', day: 'numeric'}, iso.slice(0, 4) !== String(new Date().getFullYear()) ? {year: 'numeric'} : {})); } catch(e){ return iso; } }
+function nwxCalc(){
+  if(!$('nwt')) return;
+  const net = nwNetNow();
+  if($('nwx')){
+    const snap = nwxGet();
+    if(!snap){ setT('nwxLast', '—'); setT('nwxChg', '—'); setT('nwxPct', '—'); }
+    else {
+      if($('nwxLast')) $('nwxLast').dir = pageLangCode() === 'ar' ? 'rtl' : 'ltr';
+      setT('nwxLast', '\u2066' + fnM(snap.v) + '\u2069 · ' + nwxDate(snap.d));
+      if(!isFinite(net)){ setT('nwxChg', '—'); setT('nwxPct', '—'); }
+      else {
+        const d = net - snap.v, sg = d > 0 ? '+' : d < 0 ? '−' : '';
+        setT('nwxChg', '\u2066' + sg + fnM(Math.abs(d)) + '\u2069'); setT('nwxPct', snap.v !== 0 ? '\u2066' + sg + fnP(Math.abs(d / snap.v * 100), 1) + '\u2069' : '—');
+      }
+    }
+  }
+  if($('nwaAge')){
+    const a = fnV('nwaAge'), out = ['nwaGrp', 'nwaMed', 'nwaMean', 'nwaDiff', 'nwaX'];
+    if(!(a >= 18 && a <= 120) || !isFinite(net)){ out.forEach(i => setT(i, '—')); return; }
+    /* [upper age bound (exclusive), median, mean, label] — Federal Reserve SCF 2022, Table 2, 2022 dollars */
+    const G = [[35, 39000, 183500, 'Under 35'], [45, 135600, 549600, '35–44'], [55, 247200, 975800, '45–54'], [65, 364500, 1566900, '55–64'], [75, 409900, 1794600, '65–74'], [Infinity, 335600, 1624100, '75 or older']];
+    const g = G.find(x => a < x[0]), d = net - g[1];
+    setT('nwaGrp', g[3]); setT('nwaMed', fnM(g[1])); setT('nwaMean', fnM(g[2]));
+    setT('nwaDiff', tr(d >= 0 ? 'nwaAbove' : 'nwaBelow').replace('{v}', fnM(Math.abs(d))));
+    setT('nwaX', (Math.round(net / g[1] * 100) / 100).toFixed(2) + '×');
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('#nwxSave, #nwxClear'); if(!b) return;
+  const msg = $('nwxMsg');
+  if(b.id === 'nwxSave'){
+    const net = nwNetNow(); if(!isFinite(net)) return;
+    try { localStorage.setItem(NWX_KEY, JSON.stringify({d: new Date().toISOString().slice(0, 10), v: net})); if(msg) msg.textContent = msg.dataset.ok || ''; } catch(err){}
+  } else { try { localStorage.removeItem(NWX_KEY); } catch(err){} if(msg) msg.textContent = ''; }
+  nwxCalc();
+});
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^nw[ta][A-Z]/.test(e.target.id || '')) nwxCalc(); }));
+document.addEventListener('numera:languagechange', nwxCalc); document.addEventListener('DOMContentLoaded', nwxCalc);
 function efcCalc(){
   if(!$('efc')) return;
   const ids = ['efcMonthly', 'efcTarget', 'efcRange', 'efcGap', 'efcCover', 'efcTime'], msg = $('efcMsg');
@@ -6525,6 +6572,26 @@ function pacCalc(){
   setT('pacKmh', fnM(km / (T / 3600), 2) + ' km/h'); setT('pacMph', fnM(km / 1.609344 / (T / 3600), 2) + ' mph');
   [['pac5k', 5], ['pac10k', 10], ['pacHalf', 21.0975], ['pacFull', 42.195]].forEach(([i, k]) => setT(i, b18Hms(spk * k)));
 }
+/* Pace upgrade (17 Dec 2026): finish time from a pace + even-pace splits. */
+function pcxCalc(){
+  if(!$('pcx')) return;
+  const ids = ['pcxTime', 'pcxSpeed', 'pcxOther'], mi = $('pcxU').value === 'mi', rv = $('pcxRace').value, tb = $('pcxSplits');
+  const fld = $('pcxDist') && $('pcxDist').closest('.field'); if(fld) fld.hidden = rv !== 'c';
+  const m = b16z(fnV('pcxM')), s = b16z(fnV('pcxS')), p = m * 60 + s;
+  const dist = rv === 'c' ? fnV('pcxDist') : Number(rv) / (mi ? 1.609344 : 1);
+  if(!fnOk(m, 0, 999) || !fnOk(s, 0, 59.999) || !(p > 0) || !fnOk(dist, 0.01, 10000)){ ids.forEach(i => setT(i, '—')); if(tb) tb.textContent = ''; return; }
+  const U = mi ? 'mi' : 'km';
+  setT('pcxTime', b18Hms(p * dist)); setT('pcxSpeed', fnM(3600 / p, 2) + (mi ? ' mph' : ' km/h'));
+  setT('pcxOther', b18Hms(mi ? p / 1.609344 : p * 1.609344) + (mi ? ' /km' : ' /mi'));
+  if(!tb) return;
+  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(x => dist / x <= 26) || 1000, rows = [];
+  for(let k = step; k < dist - 1e-9; k += step) rows.push(k);
+  rows.push(dist);
+  const td = 'padding:5px 4px;border-bottom:1px dashed var(--line)';
+  tb.innerHTML = rows.map(k => '<tr><td style="' + td + '"><span dir="ltr">' + fnM(k, 4) + ' ' + U + '</span></td><td style="' + td + ';text-align:end"><span dir="ltr">' + b18Hms(p * k) + '</span></td></tr>').join('');
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^pcx[A-Z]/.test(e.target.id || '')) pcxCalc(); }));
+document.addEventListener('numera:languagechange', pcxCalc); document.addEventListener('DOMContentLoaded', pcxCalc);
 const b18Fmt = (d, tz) => { try { return new Intl.DateTimeFormat(curLocale(), Object.assign({dateStyle: 'full', timeStyle: 'long'}, tz ? {timeZone: tz} : {})).format(d); } catch(e){ return tz ? d.toUTCString() : d.toString(); } };
 function unxCalc(){
   if(!$('unx')) return;

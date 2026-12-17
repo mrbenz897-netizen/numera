@@ -635,6 +635,8 @@ V += [
  ('net-worth-calculator.html', {'nwtCash': 15000, 'nwtInv': 25000, 'nwtRet': 60000, 'nwtHome': 350000, 'nwtCar': 18000, 'nwtOther': 5000,
    'nwtMort': 240000, 'nwtCarLoan': 12000, 'nwtStud': 20000, 'nwtCc': 3500, 'nwtDebt': 0},
   {'nwtAssets': 473000, 'nwtLiab': 275500, 'nwtNet': 197500, 'nwtEquity': 110000, 'nwtLiquid': 36500, 'nwtRatio': 275500 / 473000 * 100}),
+ # net worth vs US families by age (17 Dec): default net worth 197,500, age 40 -> Fed SCF 2022 median 135,600 (Table 2)
+ ('net-worth-calculator.html', {'nwaAge': 40}, {'nwaMed': 135600, 'nwaMean': 549600}),
  ('emergency-fund-calculator.html', {'efcHousing': 1500, 'efcUtil': 250, 'efcFood': 500, 'efcTrans': 350, 'efcIns': 300, 'efcDebt': 200, 'efcOther': 150,
    'efcMonths': 6, 'efcHave': 3000, 'efcSave': 400},
   {'efcMonthly': 3250, 'efcTarget': 19500, 'efcGap': 16500, 'efcCover': 3000 / 3250, 'efcTime': T(str(math.ceil(16500 / 400)))}),
@@ -695,6 +697,8 @@ V += [
   {'whtRatio': 0.57, 'whtHalf': 85, 'whtDiff': 11.5}),
  ('pace-calculator.html', {'pacDist': 10, 'pacU': 'km', 'pacH': 0, 'pacM': 50, 'pacS': 0},
   {'pacKm': T('5:00'), 'pacKmh': 12, 'pacMph': A(7.46, 0.01), 'pacHalf': T('1:45:29'), 'pacFull': T('3:30:59')}),
+ # pace upgrade (17 Dec): 5:30 /km over a half marathon 21.0975 km = 6962 s = 1:56:02; 3600/330 = 10.91 km/h
+ ('pace-calculator.html', {'pcxM': 5, 'pcxS': 30, 'pcxU': 'km', 'pcxRace': '21.0975'}, {'pcxTime': T('1:56:02'), 'pcxSpeed': 3600 / 330}),
  ('unix-timestamp-converter.html', {'unxTs': '1798761600', 'unxUnit': 'auto', 'unxD': '2027-01-01', 'unxTime': '00:00:00'},
   {'unxIso': T('2027-01-01T00:00:00.000Z'), 'unxBack': 1798761600}),
  ('color-contrast-checker.html', {'ccrFg': '#767676', 'ccrBg': '#FFFFFF'}, {'ccrRatio': T('4.54')}),

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>حاسبة صافي الثروة</h1>
   <p>كم تساوي فعليًا على الورق؟ اكتب ما تملكه وما عليك لتحصل على صافي ثروتك — الرقم الذي يلخص وضعك المالي. حدّثه مرة كل سنة لتتابع تقدمك.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -133,6 +133,21 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>صافي الثروة = إجمالي الأصول − إجمالي الالتزامات. حقوق ملكية المنزل = قيمة المنزل − رصيد التمويل. صافي الثروة السائلة = النقد + الاستثمارات − البطاقات − الديون الأخرى. نسبة الدين إلى الأصول = الالتزامات ÷ الأصول × 100.</span></p>
 </div>
 
+<!--nwx-->
+<div class="calc nwx-track" id="nwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+  <h2>تابع صافي ثروتك بمرور الوقت</h2></div>
+  <p class="desc">احفظ صافي ثروتك اليوم على هذا الجهاز، وفي زيارتك القادمة ترى مقدار التغيّر. لا يُرسل أي رقم إلى أي مكان.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px"><button type="button" id="nwxSave" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff">احفظ رقم اليوم</button><button type="button" id="nwxClear" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)">احذف الرقم المحفوظ</button></div>
+  <div class="result">
+    <div class="rrow"><span>آخر رقم محفوظ</span><b id="nwxLast" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">التغيّر منذ ذلك الحين</span><span class="big" id="nwxChg" dir="ltr">—</span></div>
+    <div class="rrow"><span>نسبة التغيّر</span><b id="nwxPct" dir="ltr">—</b></div>
+    <p id="nwxMsg" aria-live="polite" data-ok="تم الحفظ على هذا الجهاز." style="margin:8px 0 0;font-size:.88rem;font-weight:700;color:var(--ok)"></p>
+  </div>
+</div>
+<!--/nwx-->
+
 <article class="article"><div class="article-body">
   <h2>كيف يُحسب صافي الثروة</h2>
   <p>بيان صافي الثروة يضع ما تملكه (الأصول) في جانب وما عليك (الالتزامات) في الجانب الآخر، ثم تطرح الثاني من الأول. إذا كانت الأصول أكبر فصافي ثروتك موجب، وإذا كانت الديون أكبر فهو سالب — وهي نقطة بداية لا حكم نهائي. في المثال الافتراضي: أصول 473,000 ناقص ديون 275,500 = صافي ثروة 197,500.</p>
@@ -155,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">هل أُدخل منزلي في صافي الثروة؟</div><div class="faq-a">نعم، بقيمته السوقية الواقعية مع التمويل العقاري كالتزام. ومن المفيد أيضًا النظر إلى صافي الثروة مع حقوق ملكية المنزل وبدونها.</div></div>
   <div class="faq-item"><div class="faq-q">هل صافي الثروة السالب أمر سيئ؟</div><div class="faq-a">إنه شائع في بداية الحياة العملية، مثلًا مع قروض الدراسة. المهم هو الاتجاه: سداد الديون والادخار يرفعانه كل سنة.</div></div>
   <div class="faq-item"><div class="faq-q">هل تُحتسب حسابات التقاعد؟</div><div class="faq-a">نعم، فهي أصول، وإن كانت بعض الحسابات تخضع للضريبة عند السحب.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أتابع صافي ثروتي بمرور الوقت؟</div><div class="faq-a">احسبه بالطريقة نفسها في كل مرة: القيمة السوقية الحالية لما تملكه، والرصيد المتبقي لما عليك، ثم قارن النتائج. اضغط «احفظ رقم اليوم» في مربع «تابع صافي ثروتك بمرور الوقت»: يبقى الرقم والتاريخ في متصفحك فقط، وفي المرة القادمة تعرض الحاسبة التغيّر بالمبلغ وبالنسبة المئوية.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -196,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة صافي الثروة","item":"https://calcrely.com/ar/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة صافي الثروة","url":"https://calcrely.com/ar/net-worth-calculator.html","description":"حاسبة صافي الثروة مجانًا: اجمع النقد والاستثمارات وحسابات التقاعد والمنزل والسيارة والأصول الأخرى، واطرح التمويل العقاري والقروض وبطاقات الائتمان.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب صافي الثروة؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع كل ما تملكه بقيمته الحالية واطرح كل ما عليك برصيده المتبقي: صافي الثروة = الأصول − الالتزامات."}}, {"@type": "Question", "name": "هل أُدخل منزلي في صافي الثروة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، بقيمته السوقية الواقعية مع التمويل العقاري كالتزام. ومن المفيد أيضًا النظر إلى صافي الثروة مع حقوق ملكية المنزل وبدونها."}}, {"@type": "Question", "name": "هل صافي الثروة السالب أمر سيئ؟", "acceptedAnswer": {"@type": "Answer", "text": "إنه شائع في بداية الحياة العملية، مثلًا مع قروض الدراسة. المهم هو الاتجاه: سداد الديون والادخار يرفعانه كل سنة."}}, {"@type": "Question", "name": "هل تُحتسب حسابات التقاعد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فهي أصول، وإن كانت بعض الحسابات تخضع للضريبة عند السحب."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة صافي الثروة","item":"https://calcrely.com/ar/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة صافي الثروة","url":"https://calcrely.com/ar/net-worth-calculator.html","description":"حاسبة صافي الثروة مجانًا: اجمع النقد والاستثمارات وحسابات التقاعد والمنزل والسيارة والأصول الأخرى، واطرح التمويل العقاري والقروض وبطاقات الائتمان.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب صافي الثروة؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع كل ما تملكه بقيمته الحالية واطرح كل ما عليك برصيده المتبقي: صافي الثروة = الأصول − الالتزامات."}}, {"@type": "Question", "name": "هل أُدخل منزلي في صافي الثروة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، بقيمته السوقية الواقعية مع التمويل العقاري كالتزام. ومن المفيد أيضًا النظر إلى صافي الثروة مع حقوق ملكية المنزل وبدونها."}}, {"@type": "Question", "name": "هل صافي الثروة السالب أمر سيئ؟", "acceptedAnswer": {"@type": "Answer", "text": "إنه شائع في بداية الحياة العملية، مثلًا مع قروض الدراسة. المهم هو الاتجاه: سداد الديون والادخار يرفعانه كل سنة."}}, {"@type": "Question", "name": "هل تُحتسب حسابات التقاعد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، فهي أصول، وإن كانت بعض الحسابات تخضع للضريبة عند السحب."}}, {"@type": "Question", "name": "كيف أتابع صافي ثروتي بمرور الوقت؟", "acceptedAnswer": {"@type": "Answer", "text": "احسبه بالطريقة نفسها في كل مرة: القيمة السوقية الحالية لما تملكه، والرصيد المتبقي لما عليك، ثم قارن النتائج. اضغط «احفظ رقم اليوم» في مربع «تابع صافي ثروتك بمرور الوقت»: يبقى الرقم والتاريخ في متصفحك فقط، وفي المرة القادمة تعرض الحاسبة التغيّر بالمبلغ وبالنسبة المئوية."}}]}</script>
 </body>
 </html>

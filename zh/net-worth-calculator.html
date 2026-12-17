@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a4 4 0 0 0 6 0z"/><path d="M19 7l-3 7a4 4 0 0 0 6 0z"/><path d="M8 21h8"/></svg></div>
   <h1>净资产计算器</h1>
   <p>您在账面上到底值多少？列出您拥有的和欠下的，即可得到净资产 —— 反映整体财务状况的关键数字。每年更新一次，跟踪进展。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -131,6 +131,21 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>净资产 = 资产合计 − 负债合计。房屋净值 = 房产价值 − 房贷余额。流动净资产 = 现金 + 投资 − 信用卡 − 其他债务。负债资产比 = 负债 ÷ 资产 × 100。</span></p>
 </div>
 
+<!--nwx-->
+<div class="calc nwx-track" id="nwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+  <h2>跟踪净资产变化</h2></div>
+  <p class="desc">把今天的净资产保存在本设备上，下次回来即可看到变化多少。数据不会发送到任何地方。</p>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px"><button type="button" id="nwxSave" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff">保存今天的数值</button><button type="button" id="nwxClear" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)">删除已保存的数值</button></div>
+  <div class="result">
+    <div class="rrow"><span>上次保存的数值</span><b id="nwxLast" dir="ltr">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">此后的变化</span><span class="big" id="nwxChg" dir="ltr">—</span></div>
+    <div class="rrow"><span>变化百分比</span><b id="nwxPct" dir="ltr">—</b></div>
+    <p id="nwxMsg" aria-live="polite" data-ok="已保存在本设备上。" style="margin:8px 0 0;font-size:.88rem;font-weight:700;color:var(--ok)"></p>
+  </div>
+</div>
+<!--/nwx-->
+
 <article class="article"><div class="article-body">
   <h2>净资产如何计算</h2>
   <p>净资产表一边列出您拥有的（资产），另一边列出您欠下的（负债），两者相减即为净资产。资产更多则为正，债务更多则为负 —— 这只是起点，不是定论。默认示例中，资产 473,000 减去债务 275,500，净资产为 197,500。</p>
@@ -153,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">自住房要计入吗？</div><div class="faq-a">要，按合理市场价值计入，房贷作为负债。同时看看不含房产的净资产也很有帮助。</div></div>
   <div class="faq-item"><div class="faq-q">净资产为负很糟吗？</div><div class="faq-a">职业初期很常见，例如有学生贷款时。关键在于趋势：还债和储蓄会让它逐年提高。</div></div>
   <div class="faq-item"><div class="faq-q">退休账户算吗？</div><div class="faq-a">算，它们是资产，尽管部分取款需要纳税。</div></div>
+  <div class="faq-item"><div class="faq-q">如何跟踪净资产的变化？</div><div class="faq-a">每次用同样的方法计算——资产按当前市场价值、负债按未偿余额——然后比较结果。在“跟踪净资产变化”框中点击“保存今天的数值”，数值和日期只保存在本浏览器中；下次计算器会显示金额和百分比的变化。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -194,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"净资产计算器","item":"https://calcrely.com/zh/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"净资产计算器","url":"https://calcrely.com/zh/net-worth-calculator.html","description":"免费净资产计算器：汇总现金、投资、退休账户、房产、汽车和其他资产，减去房贷、贷款和信用卡欠款，得出净资产、房屋净值、流动净资产和负债资产比。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "净资产怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把拥有的一切按当前价值加总，再减去所有债务的未偿余额：净资产 = 资产 − 负债。"}}, {"@type": "Question", "name": "自住房要计入吗？", "acceptedAnswer": {"@type": "Answer", "text": "要，按合理市场价值计入，房贷作为负债。同时看看不含房产的净资产也很有帮助。"}}, {"@type": "Question", "name": "净资产为负很糟吗？", "acceptedAnswer": {"@type": "Answer", "text": "职业初期很常见，例如有学生贷款时。关键在于趋势：还债和储蓄会让它逐年提高。"}}, {"@type": "Question", "name": "退休账户算吗？", "acceptedAnswer": {"@type": "Answer", "text": "算，它们是资产，尽管部分取款需要纳税。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"净资产计算器","item":"https://calcrely.com/zh/net-worth-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"净资产计算器","url":"https://calcrely.com/zh/net-worth-calculator.html","description":"免费净资产计算器：汇总现金、投资、退休账户、房产、汽车和其他资产，减去房贷、贷款和信用卡欠款，得出净资产、房屋净值、流动净资产和负债资产比。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "净资产怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把拥有的一切按当前价值加总，再减去所有债务的未偿余额：净资产 = 资产 − 负债。"}}, {"@type": "Question", "name": "自住房要计入吗？", "acceptedAnswer": {"@type": "Answer", "text": "要，按合理市场价值计入，房贷作为负债。同时看看不含房产的净资产也很有帮助。"}}, {"@type": "Question", "name": "净资产为负很糟吗？", "acceptedAnswer": {"@type": "Answer", "text": "职业初期很常见，例如有学生贷款时。关键在于趋势：还债和储蓄会让它逐年提高。"}}, {"@type": "Question", "name": "退休账户算吗？", "acceptedAnswer": {"@type": "Answer", "text": "算，它们是资产，尽管部分取款需要纳税。"}}, {"@type": "Question", "name": "如何跟踪净资产的变化？", "acceptedAnswer": {"@type": "Answer", "text": "每次用同样的方法计算——资产按当前市场价值、负债按未偿余额——然后比较结果。在“跟踪净资产变化”框中点击“保存今天的数值”，数值和日期只保存在本浏览器中；下次计算器会显示金额和百分比的变化。"}}]}</script>
 </body>
 </html>
