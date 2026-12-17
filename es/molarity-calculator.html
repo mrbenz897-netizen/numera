@@ -139,6 +139,25 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La cantidad de soluto no cambia al añadir disolvente, así que C1·V1 = C2·V2 y V2 = C1·V1 / C2. Disolvente = V2 − V1 (suponiendo volúmenes aditivos, buena aproximación en disoluciones acuosas diluidas).</span></p>
 </div>
 
+<!--ppx-->
+<div class="calc" id="ppx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Convertir ppm (mg/L) a molaridad</h2></div>
+  <p class="desc">Convierte una concentración en ppm o miligramos por litro a milimoles y moles por litro, para análisis de agua, soluciones nutritivas y laboratorio.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppxC">Concentración (ppm = mg/L)</label><input id="ppxC" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="ppxM">Masa molar (g/mol)</label><input id="ppxM" type="number" step="any" min="0" value="58.44" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Milimoles por litro (mmol/L)</span><span class="big" id="ppxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Molaridad (mol/L)</span><b id="ppxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Porcentaje masa/volumen</span><b id="ppxW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ppxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>mmol/L = mg/L ÷ masa molar y mol/L = mmol/L ÷ 1.000; 1 % p/v = 10.000 mg/L. Tomar ppm como mg/L supone una disolución acuosa diluida con densidad cercana a 1 kg/L. Usa la masa molar de la especie medida: nitrato como NO₃ son 62,0 g/mol y nitrógeno nítrico como N, 14,0 g/mol.</span></p>
+</div>
+<!--/ppx-->
+
 <article class="article"><div class="article-body">
   <h2>Qué es la molaridad</h2>
   <p>La molaridad —«concentración de cantidad de sustancia» según la IUPAC— es la cantidad de sustancia en moles dividida entre el volumen de disolución, en mol/L (a menudo M). Es el volumen de la disolución final, no del disolvente inicial: disuelve el sólido y enrasa en un matraz aforado. Masas para disoluciones habituales (masas molares a partir de los pesos atómicos estándar CIAAW 2024):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Fórmula</th><th>Masa molar</th><th>Masa para 1 L a 0,1 mol/L</th><th>Masa para 250 mL a 1 mol/L</th></tr></thead><tbody><tr><td>NaCl</td><td dir="ltr">58,440 g/mol</td><td dir="ltr">5,844 g</td><td dir="ltr">14,61 g</td></tr><tr><td>KCl</td><td dir="ltr">74,548 g/mol</td><td dir="ltr">7,455 g</td><td dir="ltr">18,64 g</td></tr><tr><td>NaOH</td><td dir="ltr">39,997 g/mol</td><td dir="ltr">4,000 g</td><td dir="ltr">10,00 g</td></tr><tr><td>CaCl<sub>2</sub></td><td dir="ltr">110,978 g/mol</td><td dir="ltr">11,098 g</td><td dir="ltr">27,74 g</td></tr><tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td dir="ltr">180,156 g/mol</td><td dir="ltr">18,016 g</td><td dir="ltr">45,04 g</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td dir="ltr">249,677 g/mol</td><td dir="ltr">24,968 g</td><td dir="ltr">62,42 g</td></tr></tbody></table></div>
@@ -161,6 +180,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos gramos necesito para una disolución?</div><div class="faq-a">Gramos = molaridad × litros × masa molar. Para 1 L de glucosa 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g.</div></div>
   <div class="faq-item"><div class="faq-q">¿En qué se diferencian molaridad y molalidad?</div><div class="faq-a">La molaridad son moles por litro de disolución; la molalidad, moles por kilogramo de disolvente. La molalidad no cambia con la temperatura; la molaridad, ligeramente.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo uso C1V1 = C2V2?</div><div class="faq-a">Multiplica la concentración madre por su volumen y divide entre la concentración objetivo para obtener el volumen final; la diferencia con V1 es el disolvente a añadir.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué molaridad tienen 1.000 ppm de cloruro de sodio?</div><div class="faq-a">Con NaCl a 58,44 g/mol, 1.000 mg/L son 17,11 mmol/L, es decir 0,01711 mol/L o 0,1 % p/v.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -203,6 +223,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de molaridad","item":"https://calcrely.com/es/molarity-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de molaridad","url":"https://calcrely.com/es/molarity-calculator.html","description":"Calculadora de molaridad gratuita: halla la concentración en mol/L a partir de la masa y el volumen, la masa de soluto para una disolución.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la molaridad?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los moles de soluto entre los litros de disolución: M = (gramos ÷ masa molar) ÷ litros. 5,844 g de NaCl en 500 mL dan 0,1 mol ÷ 0,5 L = 0,2 mol/L."}}, {"@type": "Question", "name": "¿Cuántos gramos necesito para una disolución?", "acceptedAnswer": {"@type": "Answer", "text": "Gramos = molaridad × litros × masa molar. Para 1 L de glucosa 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g."}}, {"@type": "Question", "name": "¿En qué se diferencian molaridad y molalidad?", "acceptedAnswer": {"@type": "Answer", "text": "La molaridad son moles por litro de disolución; la molalidad, moles por kilogramo de disolvente. La molalidad no cambia con la temperatura; la molaridad, ligeramente."}}, {"@type": "Question", "name": "¿Cómo uso C1V1 = C2V2?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la concentración madre por su volumen y divide entre la concentración objetivo para obtener el volumen final; la diferencia con V1 es el disolvente a añadir."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la molaridad?", "acceptedAnswer": {"@type": "Answer", "text": "Divide los moles de soluto entre los litros de disolución: M = (gramos ÷ masa molar) ÷ litros. 5,844 g de NaCl en 500 mL dan 0,1 mol ÷ 0,5 L = 0,2 mol/L."}}, {"@type": "Question", "name": "¿Cuántos gramos necesito para una disolución?", "acceptedAnswer": {"@type": "Answer", "text": "Gramos = molaridad × litros × masa molar. Para 1 L de glucosa 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g."}}, {"@type": "Question", "name": "¿En qué se diferencian molaridad y molalidad?", "acceptedAnswer": {"@type": "Answer", "text": "La molaridad son moles por litro de disolución; la molalidad, moles por kilogramo de disolvente. La molalidad no cambia con la temperatura; la molaridad, ligeramente."}}, {"@type": "Question", "name": "¿Cómo uso C1V1 = C2V2?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la concentración madre por su volumen y divide entre la concentración objetivo para obtener el volumen final; la diferencia con V1 es el disolvente a añadir."}}, {"@type": "Question", "name": "¿Qué molaridad tienen 1.000 ppm de cloruro de sodio?", "acceptedAnswer": {"@type": "Answer", "text": "Con NaCl a 58,44 g/mol, 1.000 mg/L son 17,11 mmol/L, es decir 0,01711 mol/L o 0,1 % p/v."}}]}</script>
 </body>
 </html>

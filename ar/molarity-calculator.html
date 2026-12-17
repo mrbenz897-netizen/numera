@@ -141,6 +141,25 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>لا تتغير كمية المذاب عند إضافة المذيب، لذلك C1·V1 = C2·V2 و V2 = C1·V1 / C2. المذيب المضاف = V2 − V1 (بافتراض أن الحجوم تُجمع، وهو تقريب جيد للمحاليل المائية المخففة).</span></p>
 </div>
 
+<!--ppx-->
+<div class="calc" id="ppx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تحويل جزء في المليون إلى مولارية</h2></div>
+  <p class="desc">حوّل التركيز بالجزء في المليون أو الملليغرام لكل لتر إلى ملي مول ومول لكل لتر، لتحاليل المياه والمحاليل المغذية والمختبر.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppxC">التركيز بالجزء في المليون أي ملغ لكل لتر</label><input id="ppxC" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ppxM">الكتلة المولية غرام لكل مول</label><input id="ppxM" type="number" step="any" min="0" value="58.44" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">ملي مول لكل لتر</span><span class="big" id="ppxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>المولارية مول لكل لتر</span><b id="ppxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>النسبة وزن إلى حجم</span><b id="ppxW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ppxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>ملي مول لكل لتر = ملغ لكل لتر ÷ الكتلة المولية، والمول لكل لتر = الملي مول ÷ 1000، و1 بالمئة وزن إلى حجم = 10000 ملغ لكل لتر. واعتبار الجزء في المليون مساويًا لملغ لكل لتر يفترض محلولًا مائيًا مخففًا كثافته نحو 1 كغ لكل لتر. واستخدم كتلة الصورة التي قستها: النترات NO₃ كتلتها 62.0، أما نيتروجين النترات N فكتلته 14.0.</span></p>
+</div>
+<!--/ppx-->
+
 <article class="article"><div class="article-body">
   <h2>ما معنى المولارية</h2>
   <p>المولارية — ويسميها الاتحاد الدولي للكيمياء البحتة والتطبيقية (IUPAC) «تركيز كمية المادة» — هي عدد مولات المادة مقسومًا على حجم المحلول باللتر، ووحدتها مول/لتر (وتُكتب غالبًا M). والحجم المقصود هو حجم المحلول النهائي لا حجم المذيب الأولي: أذب المادة الصلبة ثم أكمل إلى العلامة في دورق حجمي. الكتل اللازمة لمحاليل شائعة (الكتل المولية من الأوزان الذرية القياسية CIAAW 2024):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الصيغة</th><th>الكتلة المولية</th><th>الكتلة للتر واحد بتركيز 0.1 مول/لتر</th><th>الكتلة لـ 250 مل بتركيز 1 مول/لتر</th></tr></thead><tbody><tr><td>NaCl</td><td dir="ltr">58.440 g/mol</td><td dir="ltr">5.844 g</td><td dir="ltr">14.61 g</td></tr><tr><td>KCl</td><td dir="ltr">74.548 g/mol</td><td dir="ltr">7.455 g</td><td dir="ltr">18.64 g</td></tr><tr><td>NaOH</td><td dir="ltr">39.997 g/mol</td><td dir="ltr">4.000 g</td><td dir="ltr">10.00 g</td></tr><tr><td>CaCl<sub>2</sub></td><td dir="ltr">110.978 g/mol</td><td dir="ltr">11.098 g</td><td dir="ltr">27.74 g</td></tr><tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td dir="ltr">180.156 g/mol</td><td dir="ltr">18.016 g</td><td dir="ltr">45.04 g</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td dir="ltr">249.677 g/mol</td><td dir="ltr">24.968 g</td><td dir="ltr">62.42 g</td></tr></tbody></table></div>
@@ -163,6 +182,7 @@
   <div class="faq-item"><div class="faq-q">كم جرامًا أحتاج لتحضير محلول؟</div><div class="faq-a">الجرامات = المولارية × اللترات × الكتلة المولية. للتر من الجلوكوز بتركيز 0.1 مول/لتر: ‏0.1 × 1 × 180.156 ≈ 18.02 جم.</div></div>
   <div class="faq-item"><div class="faq-q">ما الفرق بين المولارية والمولالية؟</div><div class="faq-a">المولارية مولات لكل لتر من المحلول، والمولالية مولات لكل كيلوجرام من المذيب. المولالية لا تتغير مع الحرارة، أما المولارية فتتغير قليلًا.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أستخدم C1V1 = C2V2؟</div><div class="faq-a">اضرب تركيز المحلول الأصلي في حجمه واقسم على التركيز المستهدف لتحصل على الحجم النهائي، والفرق عن الحجم الأصلي هو المذيب الذي تضيفه.</div></div>
+  <div class="faq-item"><div class="faq-q">كم مولارية 1000 جزء في المليون من كلوريد الصوديوم؟</div><div class="faq-a">كتلة كلوريد الصوديوم المولية 58.44، فيكون 1000 ملغ لكل لتر = 17.11 ملي مول لكل لتر، أي 0.01711 مول لكل لتر، وهو 0.1 بالمئة وزن إلى حجم.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -205,6 +225,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة المولارية","item":"https://calcrely.com/ar/molarity-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة المولارية","url":"https://calcrely.com/ar/molarity-calculator.html","description":"حاسبة مولارية مجانية: احسب التركيز بالمول/لتر من الكتلة بالجرام والحجم، أو كتلة المذاب اللازمة لتحضير محلول، أو الحجم لتركيز معين — مع حاسبة تخفيف C1V1 = C2V2.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب المولارية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم مولات المذاب على لترات المحلول: M = (الجرامات ÷ الكتلة المولية) ÷ اللترات. ‏5.844 جم NaCl في 500 مل تعطي 0.1 مول ÷ 0.5 لتر = 0.2 مول/لتر."}}, {"@type": "Question", "name": "كم جرامًا أحتاج لتحضير محلول؟", "acceptedAnswer": {"@type": "Answer", "text": "الجرامات = المولارية × اللترات × الكتلة المولية. للتر من الجلوكوز بتركيز 0.1 مول/لتر: ‏0.1 × 1 × 180.156 ≈ 18.02 جم."}}, {"@type": "Question", "name": "ما الفرق بين المولارية والمولالية؟", "acceptedAnswer": {"@type": "Answer", "text": "المولارية مولات لكل لتر من المحلول، والمولالية مولات لكل كيلوجرام من المذيب. المولالية لا تتغير مع الحرارة، أما المولارية فتتغير قليلًا."}}, {"@type": "Question", "name": "كيف أستخدم C1V1 = C2V2؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب تركيز المحلول الأصلي في حجمه واقسم على التركيز المستهدف لتحصل على الحجم النهائي، والفرق عن الحجم الأصلي هو المذيب الذي تضيفه."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب المولارية؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم مولات المذاب على لترات المحلول: M = (الجرامات ÷ الكتلة المولية) ÷ اللترات. ‏5.844 جم NaCl في 500 مل تعطي 0.1 مول ÷ 0.5 لتر = 0.2 مول/لتر."}}, {"@type": "Question", "name": "كم جرامًا أحتاج لتحضير محلول؟", "acceptedAnswer": {"@type": "Answer", "text": "الجرامات = المولارية × اللترات × الكتلة المولية. للتر من الجلوكوز بتركيز 0.1 مول/لتر: ‏0.1 × 1 × 180.156 ≈ 18.02 جم."}}, {"@type": "Question", "name": "ما الفرق بين المولارية والمولالية؟", "acceptedAnswer": {"@type": "Answer", "text": "المولارية مولات لكل لتر من المحلول، والمولالية مولات لكل كيلوجرام من المذيب. المولالية لا تتغير مع الحرارة، أما المولارية فتتغير قليلًا."}}, {"@type": "Question", "name": "كيف أستخدم C1V1 = C2V2؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب تركيز المحلول الأصلي في حجمه واقسم على التركيز المستهدف لتحصل على الحجم النهائي، والفرق عن الحجم الأصلي هو المذيب الذي تضيفه."}}, {"@type": "Question", "name": "كم مولارية 1000 جزء في المليون من كلوريد الصوديوم؟", "acceptedAnswer": {"@type": "Answer", "text": "كتلة كلوريد الصوديوم المولية 58.44، فيكون 1000 ملغ لكل لتر = 17.11 ملي مول لكل لتر، أي 0.01711 مول لكل لتر، وهو 0.1 بالمئة وزن إلى حجم."}}]}</script>
 </body>
 </html>

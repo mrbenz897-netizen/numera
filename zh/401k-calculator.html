@@ -131,6 +131,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每年：工资 = 初始工资 × (1 + 加薪)^k；缴款 = min(工资 × 比例, 当年年龄的 IRS 上限)；匹配 = 工资 × min(缴款比例, 匹配上限) × 匹配率；余额 = 余额 × (1 + 回报率) + 缴款 + 匹配。增长 = 期末余额 − 期初余额 − 全部缴款。</span></p>
 </div>
 
+<!--wrx-->
+<div class="calc" id="wrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>401(k) 提前取款的成本</h2></div>
+  <p class="desc">59 岁半之前取款？看看扣除 10% 提前取款罚金和美国所得税后还剩多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wrxA">取款金额</label><input id="wrxA" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="wrxF">联邦税率档</label><select id="wrxF"><option value="10">10%</option><option value="12">12%</option><option value="22" selected>22%</option><option value="24">24%</option><option value="32">32%</option><option value="35">35%</option><option value="37">37%</option></select></div>
+    <div class="field"><label for="wrxS">州所得税（%）</label><input id="wrxS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">实际到手</span><span class="big" id="wrxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>10% 罚金</span><b id="wrxX" dir="ltr">—</b></div>
+    <div class="rrow"><span>税款和罚金合计</span><b id="wrxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>传统 401(k) 取款按普通收入纳税，59 岁半之前 IRS 另加 10% 附加税。例外包括在年满 55 岁当年或之后离职、残疾、部分医疗费用，以及自 2024 年起每年一次最多 1000 美元的紧急取款。计划在支付时预扣 20% 联邦税，可能与最终税款不同。</span></p>
+</div>
+<!--/wrx-->
+
 <article class="article"><div class="article-body">
   <h2>401(k) 与 IRA 缴款上限</h2>
   <p>依据 IRS 新闻稿 IR-2025-111（2026）和 IR-2026-136（2027）。上限同样涵盖 Roth 401(k) 缴款；雇主匹配不计入该上限。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>上限（美元）</th><th>2026</th><th>2027</th></tr></thead><tbody><tr><td>员工缴款（50 岁以下）</td><td dir="ltr">24,500</td><td dir="ltr">25,500</td></tr><tr><td>50 岁起追加</td><td dir="ltr">8,000</td><td dir="ltr">8,500</td></tr><tr><td>50 岁起合计</td><td dir="ltr">32,500</td><td dir="ltr">34,000</td></tr><tr><td>60–63 岁追加</td><td dir="ltr">11,250</td><td dir="ltr">11,750</td></tr><tr><td>60–63 岁合计</td><td dir="ltr">35,750</td><td dir="ltr">37,250</td></tr><tr><td>IRA 上限（单独计算，50 岁起 +1,100）</td><td dir="ltr">7,500</td><td dir="ltr">7,500</td></tr></tbody></table></div>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">我应该缴多少？</div><div class="faq-a">至少缴到能拿满雇主匹配的比例，否则等于放弃部分薪酬。</div></div>
   <div class="faq-item"><div class="faq-q">到 67 岁我的 401(k) 有多少？</div><div class="faq-a">默认示例（年薪 60,000、缴 10%、匹配 50% 至 6%、加薪 2%、回报 7%、30 岁时已有 20,000）约为 183 万未来美元。</div></div>
   <div class="faq-item"><div class="faq-q">雇主匹配计入上限吗？</div><div class="faq-a">不计入。25,500 是您本人税前和 Roth 缴款的上限；雇主缴款适用另一个更高的总上限。</div></div>
+  <div class="faq-item"><div class="faq-q">提前从 401(k) 取 2 万美元能到手多少？</div><div class="faq-a">在 22% 税率档、州税 5% 时：罚金 2000 美元，所得税 5400 美元，到手约 12600 美元，即 63%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"401(k) 计算器","item":"https://calcrely.com/zh/401k-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"401(k) 计算器","url":"https://calcrely.com/zh/401k-calculator.html","description":"免费 401(k) 计算器：根据工资、缴款比例、雇主匹配、加薪和回报率预测退休时余额，采用 IRS 2027 年上限 25,500 美元、50 岁起追加 8,500、60–63 岁追加 11,750，并显示您错过了多少匹配金。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027 年 401(k) 上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "员工缴款 25,500 美元，50 岁起可追加 8,500（合计 34,000），60–63 岁可追加 11,750（IRS IR-2026-136）。2026 年为 24,500、8,000 和 11,250。"}}, {"@type": "Question", "name": "我应该缴多少？", "acceptedAnswer": {"@type": "Answer", "text": "至少缴到能拿满雇主匹配的比例，否则等于放弃部分薪酬。"}}, {"@type": "Question", "name": "到 67 岁我的 401(k) 有多少？", "acceptedAnswer": {"@type": "Answer", "text": "默认示例（年薪 60,000、缴 10%、匹配 50% 至 6%、加薪 2%、回报 7%、30 岁时已有 20,000）约为 183 万未来美元。"}}, {"@type": "Question", "name": "雇主匹配计入上限吗？", "acceptedAnswer": {"@type": "Answer", "text": "不计入。25,500 是您本人税前和 Roth 缴款的上限；雇主缴款适用另一个更高的总上限。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027 年 401(k) 上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "员工缴款 25,500 美元，50 岁起可追加 8,500（合计 34,000），60–63 岁可追加 11,750（IRS IR-2026-136）。2026 年为 24,500、8,000 和 11,250。"}}, {"@type": "Question", "name": "我应该缴多少？", "acceptedAnswer": {"@type": "Answer", "text": "至少缴到能拿满雇主匹配的比例，否则等于放弃部分薪酬。"}}, {"@type": "Question", "name": "到 67 岁我的 401(k) 有多少？", "acceptedAnswer": {"@type": "Answer", "text": "默认示例（年薪 60,000、缴 10%、匹配 50% 至 6%、加薪 2%、回报 7%、30 岁时已有 20,000）约为 183 万未来美元。"}}, {"@type": "Question", "name": "雇主匹配计入上限吗？", "acceptedAnswer": {"@type": "Answer", "text": "不计入。25,500 是您本人税前和 Roth 缴款的上限；雇主缴款适用另一个更高的总上限。"}}, {"@type": "Question", "name": "提前从 401(k) 取 2 万美元能到手多少？", "acceptedAnswer": {"@type": "Answer", "text": "在 22% 税率档、州税 5% 时：罚金 2000 美元，所得税 5400 美元，到手约 12600 美元，即 63%。"}}]}</script>
 </body>
 </html>

@@ -147,6 +147,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_mor_mtLtv">贷款价值比（LTV）= 贷款金额 ÷ 房产价值 × 100。比值越低，自有资金越多，利率通常越优惠；许多贷款机构在超过 80% 时要求购买房贷保险。示例：价值 400,000 的房屋贷款 320,000，LTV 为 80%。</span></p>
 </div>
 
+<!--bwx-->
+<div class="calc" id="bwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>房贷改为每两周还款</h2></div>
+  <p class="desc">每两周还半个月供，而不是每月还一次：一年 26 次半额还款，相当于 13 个月供，贷款可提前数年还清。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bwxL">贷款金额</label><input id="bwxL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="bwxR">年利率（%）</label><input id="bwxR" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="bwxY">期限（年）</label><input id="bwxY" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">节省利息</span><span class="big" id="bwxI" dir="ltr">—</span></div>
+    <div class="rrow"><span>每两周还款额</span><b id="bwxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>还清年数</span><b id="bwxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bwxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月供按等额本息公式计算后减半，每次还款按年利率 ÷ 26 计息，每次还款立即减少本金。国内银行通常按月扣款，可通过提前部分还款并选择缩短期限达到类似效果，部分银行对提前还款有次数或违约金规定。</span></p>
+</div>
+<!--/bwx-->
+
 <article class="article"><div class="article-body">
   <h2>月供如何计算</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">月供 = L·r / [1 − (1+r)<sup>−n</sup>] + 房产税 + 保险 + 按揭保险 + 物业费<br>L = 房价 − 首付 · r = 年利率 ÷ 12 · n = 年数 × 12</p>
@@ -177,6 +197,7 @@
   <div class="faq-item"><div class="faq-q">15 年还是 30 年？</div><div class="faq-a">15 年月供更高但总利息少得多：6.5% 时 320,000 贷款每月 2,787.54 对比 2,022.62，约节省 226,385。</div></div>
   <div class="faq-item"><div class="faq-q">适用于伊斯兰融资吗？</div><div class="faq-a">固定利润率下月供计算方法相同，可用于估算。请始终以银行正式报价、费用和合同为准。</div></div>
   <div class="faq-item"><div class="faq-q">我的数据会被保存吗？</div><div class="faq-a">不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。</div></div>
+  <div class="faq-item"><div class="faq-q">贷款 100 万元、年利率 3.5%、30 年，改为每两周还款能省多少？</div><div class="faq-a">月供约 4490.45 元，每两周还 2245.23 元，约 26.2 年还清，节省利息约 8.9 万元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -219,6 +240,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"房贷计算器","item":"https://calcrely.com/zh/mortgage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"房贷计算器","url":"https://calcrely.com/zh/mortgage-calculator.html","description":"免费房贷计算器：输入房价、首付、利率和期限，得到完整月供——本金和利息加上房产税、保险、按揭保险和物业费——并附按年摊还表。","inLanguage":"zh","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "房贷月供怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "贷款 = 房价 − 首付；本息 = L·r / [1 − (1+r)^−n]，r = 年利率 ÷ 12，n = 月数；再加上税费、保险和物业费。400,000、首付 20%、利率 6.5%、30 年 → 2,022.62 + 其他 = 2,572.62。"}}, {"@type": "Question", "name": "月供包括哪些？", "acceptedAnswer": {"@type": "Answer", "text": "本金、利息、房产税和房屋保险；首付低于 20% 时还有按揭保险，以及可能的物业费。"}}, {"@type": "Question", "name": "首付需要多少？", "acceptedAnswer": {"@type": "Answer", "text": "在美国大多数常规贷款中，20% 首付可免 PMI。在沙特，SAMA 允许公民首套住房融资最高 90%，即首付至少 10%。"}}, {"@type": "Question", "name": "15 年还是 30 年？", "acceptedAnswer": {"@type": "Answer", "text": "15 年月供更高但总利息少得多：6.5% 时 320,000 贷款每月 2,787.54 对比 2,022.62，约节省 226,385。"}}, {"@type": "Question", "name": "适用于伊斯兰融资吗？", "acceptedAnswer": {"@type": "Answer", "text": "固定利润率下月供计算方法相同，可用于估算。请始终以银行正式报价、费用和合同为准。"}}, {"@type": "Question", "name": "我的数据会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "房贷月供怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "贷款 = 房价 − 首付；本息 = L·r / [1 − (1+r)^−n]，r = 年利率 ÷ 12，n = 月数；再加上税费、保险和物业费。400,000、首付 20%、利率 6.5%、30 年 → 2,022.62 + 其他 = 2,572.62。"}}, {"@type": "Question", "name": "月供包括哪些？", "acceptedAnswer": {"@type": "Answer", "text": "本金、利息、房产税和房屋保险；首付低于 20% 时还有按揭保险，以及可能的物业费。"}}, {"@type": "Question", "name": "首付需要多少？", "acceptedAnswer": {"@type": "Answer", "text": "在美国大多数常规贷款中，20% 首付可免 PMI。在沙特，SAMA 允许公民首套住房融资最高 90%，即首付至少 10%。"}}, {"@type": "Question", "name": "15 年还是 30 年？", "acceptedAnswer": {"@type": "Answer", "text": "15 年月供更高但总利息少得多：6.5% 时 320,000 贷款每月 2,787.54 对比 2,022.62，约节省 226,385。"}}, {"@type": "Question", "name": "适用于伊斯兰融资吗？", "acceptedAnswer": {"@type": "Answer", "text": "固定利润率下月供计算方法相同，可用于估算。请始终以银行正式报价、费用和合同为准。"}}, {"@type": "Question", "name": "我的数据会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。"}}, {"@type": "Question", "name": "贷款 100 万元、年利率 3.5%、30 年，改为每两周还款能省多少？", "acceptedAnswer": {"@type": "Answer", "text": "月供约 4490.45 元，每两周还 2245.23 元，约 26.2 年还清，节省利息约 8.9 万元。"}}]}</script>
 </body>
 </html>

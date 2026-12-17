@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Кредит = цена − взнос. Сборы банка = кредит × (комиссия % + пункты %). Сборы третьих лиц = оценка + титул + налоги и регистрация + прочее. Итого = сборы банка + третьих лиц + предоплаты и эскроу. После кредитов = итог − кредиты (не ниже 0). Деньги к закрытию = взнос + расходы после кредитов; уже внесённый задаток не вычитается.</span></p>
 </div>
 
+<!--spx-->
+<div class="calc" id="spx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько получит продавец</h2></div>
+  <p class="desc">Продаёте? Оцените, что останется после погашения ипотеки, комиссии агентства и прочих расходов на продажу.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="spxP">Цена продажи</label><input id="spxP" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="spxM">Остаток ипотеки</label><input id="spxM" type="number" step="any" min="0" value="250000" inputmode="decimal"></div>
+    <div class="field"><label for="spxC">Комиссия агентства (%)</label><input id="spxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="spxO">Прочие расходы (справки, снятие обременения)</label><input id="spxO" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="spxT">Прочие сборы (% от цены)</label><input id="spxT" type="number" step="any" min="0" value="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Чистая выручка</span><span class="big" id="spxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Комиссия</span><b id="spxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Все расходы на продажу</span><b id="spxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="spxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Чистая выручка = цена − остаток ипотеки − комиссия − сборы − прочие расходы. Госпошлину за регистрацию перехода права обычно платит покупатель. НДФЛ 13 % при продаже раньше минимального срока владения (3 или 5 лет) не учтён; можно уменьшить доход на расходы на покупку или на вычет 1 млн ₽.</span></p>
+</div>
+<!--/spx-->
+
 <article class="article"><div class="article-body">
   <h2>Что входит в расходы на закрытие</h2>
   <p>Бюро финансовой защиты потребителей США (CFPB) описывает closing costs как разовые расходы на получение кредита и переход права собственности. В Loan Estimate они делятся на сборы за выдачу, услуги без выбора поставщика, услуги с выбором, налоги и госсборы, предоплаты и первый взнос на эскроу. В таблице — значения страницы по умолчанию для жилья за 400 000.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Первоначальный взнос</th><th>Сумма кредита</th><th>Итого расходы на закрытие</th><th>Оценка денег к закрытию (взнос + расходы)</th></tr></thead><tbody><tr><td>3,5 %</td><td dir="ltr">386 000</td><td dir="ltr">11 960</td><td dir="ltr">25 960</td></tr><tr><td>5,0 %</td><td dir="ltr">380 000</td><td dir="ltr">11 900</td><td dir="ltr">31 900</td></tr><tr><td>10,0 %</td><td dir="ltr">360 000</td><td dir="ltr">11 700</td><td dir="ltr">51 700</td></tr><tr><td>20,0 %</td><td dir="ltr">320 000</td><td dir="ltr">11 300</td><td dir="ltr">91 300</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Входят ли предоплаты?</div><div class="faq-a">В Loan Estimate да: предоплаченные страховка, налог на имущество и проценты и первый взнос на эскроу входят в итог, хотя это не сборы банка.</div></div>
   <div class="faq-item"><div class="faq-q">Первоначальный взнос — это расход на закрытие?</div><div class="faq-a">Нет, он отдельный, но оба платятся при закрытии, поэтому «деньги к закрытию» их складывают.</div></div>
   <div class="faq-item"><div class="faq-q">Кто платит расходы на закрытие?</div><div class="faq-a">Обычно покупатель; по договору или закону штата часть может оплатить продавец, а кредиты могут компенсировать часть суммы.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько останется от продажи квартиры за 10 млн ₽ с ипотекой 6 млн ₽?</div><div class="faq-a">При комиссии 3 % (300 000 ₽) и прочих расходах 50 000 ₽ — около 3,65 млн ₽ до налогов.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -195,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор расходов на закрытие сделки","item":"https://calcrely.com/ru/closing-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор расходов на закрытие сделки","url":"https://calcrely.com/ru/closing-cost-calculator.html","description":"Бесплатный калькулятор closing costs: комиссия за выдачу, пункты, оценка, титул, регистрационные налоги, предоплаты и эскроу.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое closing costs?", "acceptedAnswer": {"@type": "Answer", "text": "Разовые расходы на получение ипотеки и переход права собственности: сборы банка, услуги третьих лиц, налоги и госсборы, предоплаты и эскроу."}}, {"@type": "Question", "name": "Входят ли предоплаты?", "acceptedAnswer": {"@type": "Answer", "text": "В Loan Estimate да: предоплаченные страховка, налог на имущество и проценты и первый взнос на эскроу входят в итог, хотя это не сборы банка."}}, {"@type": "Question", "name": "Первоначальный взнос — это расход на закрытие?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, он отдельный, но оба платятся при закрытии, поэтому «деньги к закрытию» их складывают."}}, {"@type": "Question", "name": "Кто платит расходы на закрытие?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно покупатель; по договору или закону штата часть может оплатить продавец, а кредиты могут компенсировать часть суммы."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое closing costs?", "acceptedAnswer": {"@type": "Answer", "text": "Разовые расходы на получение ипотеки и переход права собственности: сборы банка, услуги третьих лиц, налоги и госсборы, предоплаты и эскроу."}}, {"@type": "Question", "name": "Входят ли предоплаты?", "acceptedAnswer": {"@type": "Answer", "text": "В Loan Estimate да: предоплаченные страховка, налог на имущество и проценты и первый взнос на эскроу входят в итог, хотя это не сборы банка."}}, {"@type": "Question", "name": "Первоначальный взнос — это расход на закрытие?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, он отдельный, но оба платятся при закрытии, поэтому «деньги к закрытию» их складывают."}}, {"@type": "Question", "name": "Кто платит расходы на закрытие?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно покупатель; по договору или закону штата часть может оплатить продавец, а кредиты могут компенсировать часть суммы."}}, {"@type": "Question", "name": "Сколько останется от продажи квартиры за 10 млн ₽ с ипотекой 6 млн ₽?", "acceptedAnswer": {"@type": "Answer", "text": "При комиссии 3 % (300 000 ₽) и прочих расходах 50 000 ₽ — около 3,65 млн ₽ до налогов."}}]}</script>
 </body>
 </html>

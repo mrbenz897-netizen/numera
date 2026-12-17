@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Préstamo = precio − pago inicial. Cargos del prestamista = préstamo × (originación % + puntos %). Cargos de terceros = tasación + título + impuestos y registro + otros. Total = cargos del prestamista + terceros + prepagos y plica. Tras créditos = total − créditos (no menos de 0). Efectivo para el cierre = pago inicial + costos tras créditos; no se restan depósitos ya pagados.</span></p>
 </div>
 
+<!--spx-->
+<div class="calc" id="spx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Lo que recibe el vendedor</h2></div>
+  <p class="desc">¿Vendes? Calcula lo que te queda tras cancelar la hipoteca, pagar la inmobiliaria y el resto de gastos de venta.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="spxP">Precio de venta</label><input id="spxP" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="spxM">Hipoteca pendiente</label><input id="spxM" type="number" step="any" min="0" value="250000" inputmode="decimal"></div>
+    <div class="field"><label for="spxC">Comisión de la inmobiliaria (%)</label><input id="spxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="spxO">Otros gastos (cancelación registral, certificado energético…)</label><input id="spxO" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="spxT">Plusvalía municipal u otros (% del precio)</label><input id="spxT" type="number" step="any" min="0" value="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Neto para el vendedor</span><span class="big" id="spxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Comisión</span><b id="spxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gastos de venta totales</span><b id="spxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="spxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Neto = precio − hipoteca pendiente − comisión − impuestos − otros gastos. En España el vendedor paga normalmente la plusvalía municipal (IIVTNU) y la comisión de la agencia (a menudo un 3–5 % más IVA); el ITP lo paga el comprador. La ganancia patrimonial en el IRPF no está incluida.</span></p>
+</div>
+<!--/spx-->
+
 <article class="article"><div class="article-body">
   <h2>Qué incluyen los costos de cierre</h2>
   <p>La Oficina para la Protección Financiera del Consumidor (CFPB) de EE. UU. describe los costos de cierre como los costos iniciales que se cobran para obtener el préstamo y transferir la propiedad. En el Loan Estimate se agrupan en cargos de originación, servicios que no puede elegir, servicios que sí puede elegir, impuestos y tasas, prepagos y depósito inicial en plica. La tabla usa los valores por defecto de esta página para una vivienda de 400.000.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pago inicial</th><th>Importe del préstamo</th><th>Costos de cierre totales</th><th>Efectivo estimado para el cierre (pago inicial + costos)</th></tr></thead><tbody><tr><td>3,5 %</td><td dir="ltr">386.000</td><td dir="ltr">11.960</td><td dir="ltr">25.960</td></tr><tr><td>5,0 %</td><td dir="ltr">380.000</td><td dir="ltr">11.900</td><td dir="ltr">31.900</td></tr><tr><td>10,0 %</td><td dir="ltr">360.000</td><td dir="ltr">11.700</td><td dir="ltr">51.700</td></tr><tr><td>20,0 %</td><td dir="ltr">320.000</td><td dir="ltr">11.300</td><td dir="ltr">91.300</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Los prepagos forman parte?</div><div class="faq-a">En el Loan Estimate, sí: seguro, impuesto predial e intereses prepagados y el depósito inicial en plica entran en el total, aunque no son cargos del prestamista.</div></div>
   <div class="faq-item"><div class="faq-q">¿El pago inicial es un costo de cierre?</div><div class="faq-a">No, es aparte, pero ambos se pagan al cerrar; por eso el efectivo para el cierre los suma.</div></div>
   <div class="faq-item"><div class="faq-q">¿Quién paga los costos de cierre?</div><div class="faq-a">Normalmente el comprador; según el contrato o la ley estatal, el vendedor puede pagar parte, y los créditos pueden compensar parte del total.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto me queda al vender por 400.000 € con 250.000 € de hipoteca?</div><div class="faq-a">Con un 5 % de comisión (20.000 €), un 0,5 % de plusvalía municipal (2.000 €) y 3.000 € de otros gastos, unos 125.000 € antes del IRPF.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -195,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de costos de cierre","item":"https://calcrely.com/es/closing-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de costos de cierre","url":"https://calcrely.com/es/closing-cost-calculator.html","description":"Calculadora gratuita de costos de cierre: suma originación y puntos, tasación, título, impuestos de registro, prepagos y plica.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué son los costos de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "Costos iniciales para obtener la hipoteca y transferir la propiedad: cargos del prestamista, servicios de terceros, impuestos y tasas, prepagos y plica."}}, {"@type": "Question", "name": "¿Los prepagos forman parte?", "acceptedAnswer": {"@type": "Answer", "text": "En el Loan Estimate, sí: seguro, impuesto predial e intereses prepagados y el depósito inicial en plica entran en el total, aunque no son cargos del prestamista."}}, {"@type": "Question", "name": "¿El pago inicial es un costo de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "No, es aparte, pero ambos se pagan al cerrar; por eso el efectivo para el cierre los suma."}}, {"@type": "Question", "name": "¿Quién paga los costos de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente el comprador; según el contrato o la ley estatal, el vendedor puede pagar parte, y los créditos pueden compensar parte del total."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué son los costos de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "Costos iniciales para obtener la hipoteca y transferir la propiedad: cargos del prestamista, servicios de terceros, impuestos y tasas, prepagos y plica."}}, {"@type": "Question", "name": "¿Los prepagos forman parte?", "acceptedAnswer": {"@type": "Answer", "text": "En el Loan Estimate, sí: seguro, impuesto predial e intereses prepagados y el depósito inicial en plica entran en el total, aunque no son cargos del prestamista."}}, {"@type": "Question", "name": "¿El pago inicial es un costo de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "No, es aparte, pero ambos se pagan al cerrar; por eso el efectivo para el cierre los suma."}}, {"@type": "Question", "name": "¿Quién paga los costos de cierre?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente el comprador; según el contrato o la ley estatal, el vendedor puede pagar parte, y los créditos pueden compensar parte del total."}}, {"@type": "Question", "name": "¿Cuánto me queda al vender por 400.000 € con 250.000 € de hipoteca?", "acceptedAnswer": {"@type": "Answer", "text": "Con un 5 % de comisión (20.000 €), un 0,5 % de plusvalía municipal (2.000 €) y 3.000 € de otros gastos, unos 125.000 € antes del IRPF."}}]}</script>
 </body>
 </html>

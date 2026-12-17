@@ -201,6 +201,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Área = (lado 1 + lado 2) ÷ 2 × distância perpendicular. Exemplo: (25 + 35) ÷ 2 × 20 = 600 m².</span></p>
 </div>
 
+<!--lux-->
+<div class="calc" id="lux">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Conversor de unidades de área de terrenos</h2></div>
+  <p class="desc">Converta a área de um terreno entre metros quadrados, hectares, acres, feddans, dunams e pés quadrados.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="luxV">Área</label><input id="luxV" type="number" step="any" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="luxU">Unidade</label><select id="luxU"><option value="m2">metros quadrados (m²)</option><option value="ha">hectares</option><option value="acre">acres</option><option value="feddan" selected>feddans (Egito)</option><option value="dunam">dunams (métrico, 1.000 m²)</option><option value="sqft">pés quadrados</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Metros quadrados</span><span class="big" id="luxM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Hectares</span><b id="luxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Acres</span><b id="luxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Feddans</span><b id="luxF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dunams</span><b id="luxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pés quadrados</span><b id="luxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="luxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>1 hectare = 10.000 m²; 1 acre = 4.046,856 m²; 1 feddan egípcio = 4.200,83 m²; 1 dunam métrico = 1.000 m²; 1 pé quadrado = 0,0929 m². O alqueire brasileiro varia por estado (paulista 24.200 m², mineiro 48.400 m²) e por isso não está incluído.</span></p>
+</div>
+<!--/lux-->
+
 <div hidden><span data-tr="lnFed">feddan</span><span data-tr="lnQir">qirat</span><span data-tr="lnSahm">sahm</span><span data-tr="lnAr">ares</span><span data-tr="lnDun">dunam</span><span data-tr="lnMu">mu</span></div>
 <article class="article"><div class="article-body">
   <h2>Qual método usar?</h2>
@@ -242,6 +264,7 @@
   <div class="faq-item"><div class="faq-q">Quantos m² tem um hectare?</div><div class="faq-a">Um hectare tem 10.000 m², ou 100 ares; um are tem 100 m².</div></div>
   <div class="faq-item"><div class="faq-q">Quantos m² tem um acre?</div><div class="faq-a">Um acre tem 4.046,86 m²; um hectare equivale a cerca de 2,47 acres.</div></div>
   <div class="faq-item"><div class="faq-q">Posso digitar as medidas em pés?</div><div class="faq-a">Sim. Escolha pés como unidade de comprimento em cada calculadora; a área continua aparecendo em todas as unidades.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos metros quadrados tem um acre?</div><div class="faq-a">Um acre tem 4.046,86 m², cerca de 0,4047 hectare ou 43.560 pés quadrados. Um alqueire paulista equivale a 2,42 hectares.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -284,6 +307,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calcular a área de um terreno — para engenheiros e topógrafos","item":"https://calcrely.com/pt/land-area-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calcular a área de um terreno — para engenheiros e topógrafos","url":"https://calcrely.com/pt/land-area-calculator.html","description":"Calculadora grátis de área de terreno para engenheiros e topógrafos: terreno irregular por coordenadas, 4 lados + diagonal, triângulo e trapézio. Resultado em m², ares, hectares, acres e ft².","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a área de um terreno irregular?", "acceptedAnswer": {"@type": "Answer", "text": "Digite as coordenadas dos vértices em ordem (fórmula de Gauss), ou divida o terreno em triângulos com diagonais, meça todos os lados e some. Esta página faz as duas coisas."}}, {"@type": "Question", "name": "Por que preciso de uma diagonal num terreno de quatro lados?", "acceptedAnswer": {"@type": "Answer", "text": "Quatro lados não definem a forma: os ângulos podem mudar e a área também. Uma diagonal divide o terreno em dois triângulos totalmente definidos."}}, {"@type": "Question", "name": "Quantos m² tem um hectare?", "acceptedAnswer": {"@type": "Answer", "text": "Um hectare tem 10.000 m², ou 100 ares; um are tem 100 m²."}}, {"@type": "Question", "name": "Quantos m² tem um acre?", "acceptedAnswer": {"@type": "Answer", "text": "Um acre tem 4.046,86 m²; um hectare equivale a cerca de 2,47 acres."}}, {"@type": "Question", "name": "Posso digitar as medidas em pés?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha pés como unidade de comprimento em cada calculadora; a área continua aparecendo em todas as unidades."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a área de um terreno irregular?", "acceptedAnswer": {"@type": "Answer", "text": "Digite as coordenadas dos vértices em ordem (fórmula de Gauss), ou divida o terreno em triângulos com diagonais, meça todos os lados e some. Esta página faz as duas coisas."}}, {"@type": "Question", "name": "Por que preciso de uma diagonal num terreno de quatro lados?", "acceptedAnswer": {"@type": "Answer", "text": "Quatro lados não definem a forma: os ângulos podem mudar e a área também. Uma diagonal divide o terreno em dois triângulos totalmente definidos."}}, {"@type": "Question", "name": "Quantos m² tem um hectare?", "acceptedAnswer": {"@type": "Answer", "text": "Um hectare tem 10.000 m², ou 100 ares; um are tem 100 m²."}}, {"@type": "Question", "name": "Quantos m² tem um acre?", "acceptedAnswer": {"@type": "Answer", "text": "Um acre tem 4.046,86 m²; um hectare equivale a cerca de 2,47 acres."}}, {"@type": "Question", "name": "Posso digitar as medidas em pés?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha pés como unidade de comprimento em cada calculadora; a área continua aparecendo em todas as unidades."}}, {"@type": "Question", "name": "Quantos metros quadrados tem um acre?", "acceptedAnswer": {"@type": "Answer", "text": "Um acre tem 4.046,86 m², cerca de 0,4047 hectare ou 43.560 pés quadrados. Um alqueire paulista equivale a 2,42 hectares."}}]}</script>
 </body>
 </html>

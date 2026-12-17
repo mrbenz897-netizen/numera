@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>贷款 = 房价 − 首付。贷方费用 = 贷款 ×（发放费 % + 点数 %）。第三方费用 = 评估 + 产权 + 税费与登记 + 其他。成交费用合计 = 贷方费用 + 第三方费用 + 预付款与托管。抵免后 = 合计 − 抵免（不低于 0）。成交所需现金 = 首付 + 抵免后费用；已付定金未扣除。</span></p>
 </div>
 
+<!--spx-->
+<div class="calc" id="spx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>卖房到手多少钱</h2></div>
+  <p class="desc">准备卖房？估算还清房贷、支付中介费和其他卖房费用后到手的金额。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="spxP">成交价</label><input id="spxP" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="spxM">剩余房贷</label><input id="spxM" type="number" step="any" min="0" value="250000" inputmode="decimal"></div>
+    <div class="field"><label for="spxC">中介费（%）</label><input id="spxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="spxO">其他费用（提前还款违约金等）</label><input id="spxO" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="spxT">卖方税费（% 成交价）</label><input id="spxT" type="number" step="any" min="0" value="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">到手金额</span><span class="big" id="spxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>中介费</span><b id="spxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>卖房费用合计</span><b id="spxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="spxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>到手 = 成交价 − 剩余房贷 − 中介费 − 税费 − 其他费用。国内二手房的增值税、个人所得税按“满二”“满五唯一”等条件减免，契税通常由买方缴纳，实际承担方以合同约定为准。中介费常见为 1%–3%。</span></p>
+</div>
+<!--/spx-->
+
 <article class="article"><div class="article-body">
   <h2>成交费用包括什么</h2>
   <p>美国消费者金融保护局（CFPB）将成交费用（结算费用）描述为获得贷款并转移房产所有权而收取的前期费用。贷款估算表将其分为：贷款发放费、不可自选的服务、可自选的服务、税费与政府费用、预付款以及初始托管存款。下表使用本页默认费用，计算 400,000 房屋在不同首付下的结果。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>首付</th><th>贷款金额</th><th>成交费用合计</th><th>预计成交时所需现金（首付 + 费用）</th></tr></thead><tbody><tr><td>3.5 %</td><td dir="ltr">386,000</td><td dir="ltr">11,960</td><td dir="ltr">25,960</td></tr><tr><td>5.0 %</td><td dir="ltr">380,000</td><td dir="ltr">11,900</td><td dir="ltr">31,900</td></tr><tr><td>10.0 %</td><td dir="ltr">360,000</td><td dir="ltr">11,700</td><td dir="ltr">51,700</td></tr><tr><td>20.0 %</td><td dir="ltr">320,000</td><td dir="ltr">11,300</td><td dir="ltr">91,300</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">预付款算成交费用吗？</div><div class="faq-a">在贷款估算表中算：预付保险、房产税、利息及初始托管存款都计入成交费用合计，尽管它们不是贷方费用。</div></div>
   <div class="faq-item"><div class="faq-q">首付是成交费用吗？</div><div class="faq-a">不是。首付单独计算，但两者都在成交时支付，因此“成交所需现金”将其相加。</div></div>
   <div class="faq-item"><div class="faq-q">谁支付成交费用？</div><div class="faq-a">通常是买方；根据合同或州法律，卖方可能承担一部分，贷方或卖方抵免也可抵消部分费用。</div></div>
+  <div class="faq-item"><div class="faq-q">300 万卖房、剩余房贷 100 万，到手多少？</div><div class="faq-a">中介费 1%（3 万元）、其他费用 1 万元且免征个税和增值税时，约到手 196 万元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -195,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"成交费用计算器","item":"https://calcrely.com/zh/closing-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"成交费用计算器","url":"https://calcrely.com/zh/closing-cost-calculator.html","description":"免费成交费用（closing costs）计算器：汇总贷款发放费与点数、评估、产权、登记税、预付款与托管，扣除卖方或贷方抵免，得出成交费用合计与所需现金。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是成交费用？", "acceptedAnswer": {"@type": "Answer", "text": "为获得房贷并完成过户而支付的前期费用：贷方费用、第三方服务、税费与政府费用、预付款与托管。"}}, {"@type": "Question", "name": "预付款算成交费用吗？", "acceptedAnswer": {"@type": "Answer", "text": "在贷款估算表中算：预付保险、房产税、利息及初始托管存款都计入成交费用合计，尽管它们不是贷方费用。"}}, {"@type": "Question", "name": "首付是成交费用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。首付单独计算，但两者都在成交时支付，因此“成交所需现金”将其相加。"}}, {"@type": "Question", "name": "谁支付成交费用？", "acceptedAnswer": {"@type": "Answer", "text": "通常是买方；根据合同或州法律，卖方可能承担一部分，贷方或卖方抵免也可抵消部分费用。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是成交费用？", "acceptedAnswer": {"@type": "Answer", "text": "为获得房贷并完成过户而支付的前期费用：贷方费用、第三方服务、税费与政府费用、预付款与托管。"}}, {"@type": "Question", "name": "预付款算成交费用吗？", "acceptedAnswer": {"@type": "Answer", "text": "在贷款估算表中算：预付保险、房产税、利息及初始托管存款都计入成交费用合计，尽管它们不是贷方费用。"}}, {"@type": "Question", "name": "首付是成交费用吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。首付单独计算，但两者都在成交时支付，因此“成交所需现金”将其相加。"}}, {"@type": "Question", "name": "谁支付成交费用？", "acceptedAnswer": {"@type": "Answer", "text": "通常是买方；根据合同或州法律，卖方可能承担一部分，贷方或卖方抵免也可抵消部分费用。"}}, {"@type": "Question", "name": "300 万卖房、剩余房贷 100 万，到手多少？", "acceptedAnswer": {"@type": "Answer", "text": "中介费 1%（3 万元）、其他费用 1 万元且免征个税和增值税时，约到手 196 万元。"}}]}</script>
 </body>
 </html>

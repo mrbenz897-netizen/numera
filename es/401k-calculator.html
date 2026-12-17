@@ -131,6 +131,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada año: salario = salario₀ × (1 + aumento)^k; aporte = mín(salario × %, límite IRS de tu edad); match = salario × mín(% de aporte, tope del match) × tasa de match; saldo = saldo × (1 + rendimiento) + aporte + match.</span></p>
 </div>
 
+<!--wrx-->
+<div class="calc" id="wrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Costo de retirar antes del 401(k)</h2></div>
+  <p class="desc">¿Retiras antes de los 59 años y medio? Mira cuánto te queda tras la penalización del 10 % y el impuesto sobre la renta.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wrxA">Monto del retiro</label><input id="wrxA" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="wrxF">Tramo del impuesto federal</label><select id="wrxF"><option value="10">10 %</option><option value="12">12 %</option><option value="22" selected>22 %</option><option value="24">24 %</option><option value="32">32 %</option><option value="35">35 %</option><option value="37">37 %</option></select></div>
+    <div class="field"><label for="wrxS">Impuesto estatal (%)</label><input id="wrxS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Te queda</span><span class="big" id="wrxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Penalización del 10 %</span><b id="wrxX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Impuestos y penalización</span><b id="wrxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Un retiro de un 401(k) tradicional tributa como ingreso ordinario y, antes de los 59 años y medio, el IRS añade un 10 %. Hay excepciones: dejar el empleo en el año en que cumples 55 o después, discapacidad, ciertos gastos médicos y, desde 2024, un retiro de emergencia de hasta 1.000 $ al año. El plan retiene un 20 % de impuesto federal al pagar, que puede no coincidir con el impuesto final.</span></p>
+</div>
+<!--/wrx-->
+
 <article class="article"><div class="article-body">
   <h2>Límites de aporte 401(k) e IRA</h2>
   <p>Según los comunicados del IRS IR-2025-111 (2026) e IR-2026-136 (2027). El límite incluye los aportes Roth 401(k); el match del empleador no cuenta.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Límite (USD)</th><th>2026</th><th>2027</th></tr></thead><tbody><tr><td>Aporte del empleado (menos de 50)</td><td dir="ltr">24.500</td><td dir="ltr">25.500</td></tr><tr><td>Adicional desde los 50</td><td dir="ltr">8.000</td><td dir="ltr">8.500</td></tr><tr><td>Total desde los 50</td><td dir="ltr">32.500</td><td dir="ltr">34.000</td></tr><tr><td>Adicional 60–63</td><td dir="ltr">11.250</td><td dir="ltr">11.750</td></tr><tr><td>Total 60–63</td><td dir="ltr">35.750</td><td dir="ltr">37.250</td></tr><tr><td>Límite IRA (aparte, +1.100 desde los 50)</td><td dir="ltr">7.500</td><td dir="ltr">7.500</td></tr></tbody></table></div>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto debo aportar?</div><div class="faq-a">Al menos lo suficiente para recibir todo el match del empleador; si no, renuncias a parte de tu sueldo.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto valdrá mi 401(k) a los 67?</div><div class="faq-a">En el ejemplo por defecto (60.000, 10 %, match del 50 % hasta 6 %, 2 % de aumento, 7 % de rendimiento, 20.000 a los 30) unos 1,83 millones en dólares futuros.</div></div>
   <div class="faq-item"><div class="faq-q">¿El match cuenta para el límite?</div><div class="faq-a">No. Los 25.500 son para tus propios aportes; los del empleador tienen un límite global aparte y mayor.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto me queda de un retiro anticipado de 20.000 $?</div><div class="faq-a">En el tramo del 22 % con un 5 % estatal: penalización de 2.000 $, impuesto de 5.400 $, te quedan unos 12.600 $, el 63 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora 401(k)","item":"https://calcrely.com/es/401k-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora 401(k)","url":"https://calcrely.com/es/401k-calculator.html","description":"Calculadora 401(k) gratis: proyecta tu saldo al jubilarte según salario, porcentaje de aporte, match del empleador, aumentos y rendimiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el límite del 401(k) en 2027?", "acceptedAnswer": {"@type": "Answer", "text": "25.500 USD de aporte del empleado, más 8.500 adicionales desde los 50 (34.000 en total) o 11.750 entre 60 y 63 (IRS IR-2026-136). En 2026: 24.500, 8.000 y 11.250."}}, {"@type": "Question", "name": "¿Cuánto debo aportar?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos lo suficiente para recibir todo el match del empleador; si no, renuncias a parte de tu sueldo."}}, {"@type": "Question", "name": "¿Cuánto valdrá mi 401(k) a los 67?", "acceptedAnswer": {"@type": "Answer", "text": "En el ejemplo por defecto (60.000, 10 %, match del 50 % hasta 6 %, 2 % de aumento, 7 % de rendimiento, 20.000 a los 30) unos 1,83 millones en dólares futuros."}}, {"@type": "Question", "name": "¿El match cuenta para el límite?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los 25.500 son para tus propios aportes; los del empleador tienen un límite global aparte y mayor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el límite del 401(k) en 2027?", "acceptedAnswer": {"@type": "Answer", "text": "25.500 USD de aporte del empleado, más 8.500 adicionales desde los 50 (34.000 en total) o 11.750 entre 60 y 63 (IRS IR-2026-136). En 2026: 24.500, 8.000 y 11.250."}}, {"@type": "Question", "name": "¿Cuánto debo aportar?", "acceptedAnswer": {"@type": "Answer", "text": "Al menos lo suficiente para recibir todo el match del empleador; si no, renuncias a parte de tu sueldo."}}, {"@type": "Question", "name": "¿Cuánto valdrá mi 401(k) a los 67?", "acceptedAnswer": {"@type": "Answer", "text": "En el ejemplo por defecto (60.000, 10 %, match del 50 % hasta 6 %, 2 % de aumento, 7 % de rendimiento, 20.000 a los 30) unos 1,83 millones en dólares futuros."}}, {"@type": "Question", "name": "¿El match cuenta para el límite?", "acceptedAnswer": {"@type": "Answer", "text": "No. Los 25.500 son para tus propios aportes; los del empleador tienen un límite global aparte y mayor."}}, {"@type": "Question", "name": "¿Cuánto me queda de un retiro anticipado de 20.000 $?", "acceptedAnswer": {"@type": "Answer", "text": "En el tramo del 22 % con un 5 % estatal: penalización de 2.000 $, impuesto de 5.400 $, te quedan unos 12.600 $, el 63 %."}}]}</script>
 </body>
 </html>

@@ -201,6 +201,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>S = (сторона 1 + сторона 2) ÷ 2 × расстояние по перпендикуляру. Пример: (25 + 35) ÷ 2 × 20 = 600 м².</span></p>
 </div>
 
+<!--lux-->
+<div class="calc" id="lux">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Перевод единиц площади участка</h2></div>
+  <p class="desc">Переведите площадь участка между квадратными метрами, гектарами, акрами, федданами, дунамами и квадратными футами.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="luxV">Площадь</label><input id="luxV" type="number" step="any" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="luxU">Единица</label><select id="luxU"><option value="m2">квадратные метры (м²)</option><option value="ha">гектары</option><option value="acre">акры</option><option value="feddan" selected>федданы (Египет)</option><option value="dunam">дунамы (метрические, 1000 м²)</option><option value="sqft">квадратные футы</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Квадратные метры</span><span class="big" id="luxM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Гектары</span><b id="luxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Акры</span><b id="luxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Федданы</span><b id="luxF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Дунамы</span><b id="luxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Квадратные футы</span><b id="luxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="luxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>1 гектар = 10 000 м² = 100 соток; 1 акр = 4046,856 м²; 1 египетский феддан = 4200,83 м²; 1 метрический дунам = 1000 м²; 1 квадратный фут = 0,0929 м². Сотка (ар) = 100 м²: чтобы получить сотки, умножьте гектары на 100.</span></p>
+</div>
+<!--/lux-->
+
 <div hidden><span data-tr="lnFed">феддан</span><span data-tr="lnQir">кират</span><span data-tr="lnSahm">сахм</span><span data-tr="lnAr">сот.</span><span data-tr="lnDun">дунам</span><span data-tr="lnMu">му</span></div>
 <article class="article"><div class="article-body">
   <h2>Какой способ выбрать?</h2>
@@ -242,6 +264,7 @@
   <div class="faq-item"><div class="faq-q">Сколько квадратных метров в сотке?</div><div class="faq-a">В одной сотке 100 м² (участок 10 × 10 м), в гектаре — 100 соток.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько квадратных метров в акре?</div><div class="faq-a">Акр — это 4 046,86 м², или около 40,47 сотки.</div></div>
   <div class="faq-item"><div class="faq-q">Можно вводить размеры в футах?</div><div class="faq-a">Да. Выберите футы как единицу длины в каждом калькуляторе — площадь всё равно показывается во всех единицах.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько соток в одном акре?</div><div class="faq-a">Акр — это 4046,86 м², то есть примерно 40,5 сотки или 0,4047 гектара.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -284,6 +307,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор площади земельного участка для инженеров и геодезистов","item":"https://calcrely.com/ru/land-area-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор площади земельного участка для инженеров и геодезистов","url":"https://calcrely.com/ru/land-area-calculator.html","description":"Бесплатный калькулятор площади земельного участка для инженеров и геодезистов: участок неправильной формы по координатам, 4 стороны + диагональ.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать площадь участка неправильной формы?", "acceptedAnswer": {"@type": "Answer", "text": "Введите координаты углов по порядку (формула Гаусса) или разбейте участок диагоналями на треугольники, измерьте все стороны и сложите площади. На этой странице доступны оба способа."}}, {"@type": "Question", "name": "Зачем нужна диагональ для четырёхугольного участка?", "acceptedAnswer": {"@type": "Answer", "text": "Четыре стороны не задают форму: углы могут меняться, а с ними и площадь. Одна диагональ делит участок на два однозначно определённых треугольника."}}, {"@type": "Question", "name": "Сколько квадратных метров в сотке?", "acceptedAnswer": {"@type": "Answer", "text": "В одной сотке 100 м² (участок 10 × 10 м), в гектаре — 100 соток."}}, {"@type": "Question", "name": "Сколько квадратных метров в акре?", "acceptedAnswer": {"@type": "Answer", "text": "Акр — это 4 046,86 м², или около 40,47 сотки."}}, {"@type": "Question", "name": "Можно вводить размеры в футах?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Выберите футы как единицу длины в каждом калькуляторе — площадь всё равно показывается во всех единицах."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать площадь участка неправильной формы?", "acceptedAnswer": {"@type": "Answer", "text": "Введите координаты углов по порядку (формула Гаусса) или разбейте участок диагоналями на треугольники, измерьте все стороны и сложите площади. На этой странице доступны оба способа."}}, {"@type": "Question", "name": "Зачем нужна диагональ для четырёхугольного участка?", "acceptedAnswer": {"@type": "Answer", "text": "Четыре стороны не задают форму: углы могут меняться, а с ними и площадь. Одна диагональ делит участок на два однозначно определённых треугольника."}}, {"@type": "Question", "name": "Сколько квадратных метров в сотке?", "acceptedAnswer": {"@type": "Answer", "text": "В одной сотке 100 м² (участок 10 × 10 м), в гектаре — 100 соток."}}, {"@type": "Question", "name": "Сколько квадратных метров в акре?", "acceptedAnswer": {"@type": "Answer", "text": "Акр — это 4 046,86 м², или около 40,47 сотки."}}, {"@type": "Question", "name": "Можно вводить размеры в футах?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Выберите футы как единицу длины в каждом калькуляторе — площадь всё равно показывается во всех единицах."}}, {"@type": "Question", "name": "Сколько соток в одном акре?", "acceptedAnswer": {"@type": "Answer", "text": "Акр — это 4046,86 м², то есть примерно 40,5 сотки или 0,4047 гектара."}}]}</script>
 </body>
 </html>

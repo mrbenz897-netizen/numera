@@ -131,6 +131,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque année : salaire = salaire₀ × (1 + augmentation)^k ; cotisation = min(salaire × %, plafond IRS de l’âge) ; abondement = salaire × min(taux de cotisation, plafond d’abondement) × taux d’abondement ; solde = solde × (1 + rendement) + cotisation + abondement.</span></p>
 </div>
 
+<!--wrx-->
+<div class="calc" id="wrx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Coût d’un retrait anticipé du 401(k)</h2></div>
+  <p class="desc">Retrait avant 59 ans et demi ? Voyez ce qui reste après la pénalité américaine de 10 % et l’impôt sur le revenu.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wrxA">Montant retiré</label><input id="wrxA" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="wrxF">Tranche d’impôt fédéral</label><select id="wrxF"><option value="10">10 %</option><option value="12">12 %</option><option value="22" selected>22 %</option><option value="24">24 %</option><option value="32">32 %</option><option value="35">35 %</option><option value="37">37 %</option></select></div>
+    <div class="field"><label for="wrxS">Impôt de l’État (%)</label><input id="wrxS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Il vous reste</span><span class="big" id="wrxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pénalité de 10 %</span><b id="wrxX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Impôt et pénalité au total</span><b id="wrxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wrxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Un retrait d’un 401(k) traditionnel est imposé comme un revenu ordinaire et, avant 59 ans et demi, l’IRS ajoute 10 %. Exceptions : départ de l’employeur l’année de vos 55 ans ou après, invalidité, certains frais médicaux et, depuis 2024, un retrait d’urgence jusqu’à 1 000 $ par an. Le plan retient 20 % d’impôt fédéral au versement, ce qui peut différer de l’impôt final.</span></p>
+</div>
+<!--/wrx-->
+
 <article class="article"><div class="article-body">
   <h2>Plafonds de cotisation 401(k) et IRA</h2>
   <p>D’après les communiqués IRS IR-2025-111 (2026) et IR-2026-136 (2027). Le plafond couvre aussi le Roth 401(k) ; l’abondement de l’employeur n’en fait pas partie.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Plafond (USD)</th><th>2026</th><th>2027</th></tr></thead><tbody><tr><td>Cotisation salarié (moins de 50 ans)</td><td dir="ltr">24 500</td><td dir="ltr">25 500</td></tr><tr><td>Rattrapage dès 50 ans</td><td dir="ltr">8 000</td><td dir="ltr">8 500</td></tr><tr><td>Total dès 50 ans</td><td dir="ltr">32 500</td><td dir="ltr">34 000</td></tr><tr><td>Rattrapage 60–63 ans</td><td dir="ltr">11 250</td><td dir="ltr">11 750</td></tr><tr><td>Total 60–63 ans</td><td dir="ltr">35 750</td><td dir="ltr">37 250</td></tr><tr><td>Plafond IRA (séparé, +1 100 dès 50 ans)</td><td dir="ltr">7 500</td><td dir="ltr">7 500</td></tr></tbody></table></div>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Combien cotiser ?</div><div class="faq-a">Au moins assez pour obtenir tout l’abondement de l’employeur — sinon vous renoncez à une partie de votre rémunération.</div></div>
   <div class="faq-item"><div class="faq-q">Combien vaudra mon 401(k) à 67 ans ?</div><div class="faq-a">Dans l’exemple par défaut (60 000, 10 %, abondement 50 % jusqu’à 6 %, 2 % d’augmentation, 7 % de rendement, 20 000 à 30 ans) environ 1,83 million en dollars futurs.</div></div>
   <div class="faq-item"><div class="faq-q">L’abondement compte-t-il dans le plafond ?</div><div class="faq-a">Non. Les 25 500 concernent vos propres cotisations ; l’employeur relève d’une limite globale distincte et plus élevée.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien reste-t-il d’un retrait anticipé de 20 000 $ ?</div><div class="faq-a">Dans la tranche de 22 % avec 5 % d’impôt d’État : pénalité 2 000 $, impôt 5 400 $, il reste environ 12 600 $, soit 63 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur 401(k)","item":"https://calcrely.com/fr/401k-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur 401(k)","url":"https://calcrely.com/fr/401k-calculator.html","description":"Calculateur 401(k) gratuit : projetez votre capital à la retraite selon le salaire, le taux de cotisation, l’abondement de l’employeur.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond 401(k) en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "25 500 USD de cotisation salariale, plus 8 500 de rattrapage dès 50 ans (34 000 au total) ou 11 750 entre 60 et 63 ans (IRS IR-2026-136). En 2026 : 24 500, 8 000 et 11 250."}}, {"@type": "Question", "name": "Combien cotiser ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins assez pour obtenir tout l’abondement de l’employeur — sinon vous renoncez à une partie de votre rémunération."}}, {"@type": "Question", "name": "Combien vaudra mon 401(k) à 67 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l’exemple par défaut (60 000, 10 %, abondement 50 % jusqu’à 6 %, 2 % d’augmentation, 7 % de rendement, 20 000 à 30 ans) environ 1,83 million en dollars futurs."}}, {"@type": "Question", "name": "L’abondement compte-t-il dans le plafond ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les 25 500 concernent vos propres cotisations ; l’employeur relève d’une limite globale distincte et plus élevée."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond 401(k) en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "25 500 USD de cotisation salariale, plus 8 500 de rattrapage dès 50 ans (34 000 au total) ou 11 750 entre 60 et 63 ans (IRS IR-2026-136). En 2026 : 24 500, 8 000 et 11 250."}}, {"@type": "Question", "name": "Combien cotiser ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins assez pour obtenir tout l’abondement de l’employeur — sinon vous renoncez à une partie de votre rémunération."}}, {"@type": "Question", "name": "Combien vaudra mon 401(k) à 67 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l’exemple par défaut (60 000, 10 %, abondement 50 % jusqu’à 6 %, 2 % d’augmentation, 7 % de rendement, 20 000 à 30 ans) environ 1,83 million en dollars futurs."}}, {"@type": "Question", "name": "L’abondement compte-t-il dans le plafond ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les 25 500 concernent vos propres cotisations ; l’employeur relève d’une limite globale distincte et plus élevée."}}, {"@type": "Question", "name": "Combien reste-t-il d’un retrait anticipé de 20 000 $ ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans la tranche de 22 % avec 5 % d’impôt d’État : pénalité 2 000 $, impôt 5 400 $, il reste environ 12 600 $, soit 63 %."}}]}</script>
 </body>
 </html>

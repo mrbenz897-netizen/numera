@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Prêt = prix − apport. Frais du prêteur = prêt × (frais de dossier % + points %). Frais de tiers = évaluation + titre + taxes et enregistrement + autres. Total = frais du prêteur + frais de tiers + paiements anticipés et séquestre. Après crédits = total − crédits (pas en dessous de 0). Somme à apporter = apport + frais après crédits ; les acomptes déjà versés ne sont pas déduits.</span></p>
 </div>
 
+<!--spx-->
+<div class="calc" id="spx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Net vendeur après la vente</h2></div>
+  <p class="desc">Vous vendez ? Estimez ce qu’il vous reste après remboursement du prêt, frais d’agence et autres frais de vente.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="spxP">Prix de vente</label><input id="spxP" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="spxM">Capital restant dû</label><input id="spxM" type="number" step="any" min="0" value="250000" inputmode="decimal"></div>
+    <div class="field"><label for="spxC">Honoraires d’agence à votre charge (%)</label><input id="spxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="spxO">Autres frais (diagnostics, IRA, mainlevée…)</label><input id="spxO" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="spxT">Autres taxes (% du prix)</label><input id="spxT" type="number" step="any" min="0" value="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Net vendeur</span><span class="big" id="spxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Honoraires</span><b id="spxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total des frais de vente</span><b id="spxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="spxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Net = prix − capital restant dû − honoraires − taxes − autres frais. En France, les droits de mutation (« frais de notaire ») sont payés par l’acheteur ; le vendeur paie les diagnostics, éventuellement la mainlevée d’hypothèque et les indemnités de remboursement anticipé. La plus-value est exonérée pour la résidence principale.</span></p>
+</div>
+<!--/spx-->
+
 <article class="article"><div class="article-body">
   <h2>Ce que comprennent les frais de clôture</h2>
   <p>Le Consumer Financial Protection Bureau (CFPB) américain décrit les frais de clôture comme les coûts initiaux facturés pour obtenir le prêt et transférer la propriété. Le Loan Estimate les classe en frais de dossier, services non négociables, services au choix, taxes et frais publics, paiements anticipés et dépôt initial en séquestre. Le tableau reprend les valeurs par défaut de la page pour un bien à 400 000.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Apport</th><th>Montant du prêt</th><th>Total des frais de clôture</th><th>Somme estimée à apporter (apport + frais)</th></tr></thead><tbody><tr><td>3,5 %</td><td dir="ltr">386 000</td><td dir="ltr">11 960</td><td dir="ltr">25 960</td></tr><tr><td>5,0 %</td><td dir="ltr">380 000</td><td dir="ltr">11 900</td><td dir="ltr">31 900</td></tr><tr><td>10,0 %</td><td dir="ltr">360 000</td><td dir="ltr">11 700</td><td dir="ltr">51 700</td></tr><tr><td>20,0 %</td><td dir="ltr">320 000</td><td dir="ltr">11 300</td><td dir="ltr">91 300</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Les paiements anticipés en font-ils partie ?</div><div class="faq-a">Dans le Loan Estimate, oui : assurance, taxe foncière et intérêts payés d’avance et dépôt initial en séquestre entrent dans le total, même s’il ne s’agit pas de frais du prêteur.</div></div>
   <div class="faq-item"><div class="faq-q">L’apport est-il un frais de clôture ?</div><div class="faq-a">Non, il est distinct, mais les deux se paient à la clôture ; la somme à apporter les additionne.</div></div>
   <div class="faq-item"><div class="faq-q">Qui paie les frais de clôture ?</div><div class="faq-a">En général l’acheteur ; selon le contrat ou la loi de l’État, le vendeur peut en payer une partie, et des crédits peuvent compenser une partie du total.</div></div>
+  <div class="faq-item"><div class="faq-q">Que me reste-t-il en vendant 400 000 € avec 250 000 € restant dû ?</div><div class="faq-a">Avec 5 % d’honoraires (20 000 €) et 3 000 € d’autres frais, environ 127 000 €.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -195,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de frais de clôture","item":"https://calcrely.com/fr/closing-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de frais de clôture","url":"https://calcrely.com/fr/closing-cost-calculator.html","description":"Calculateur gratuit des frais de clôture (closing costs) : frais de dossier, points, évaluation, assurance titre, taxes d’enregistrement.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que sont les frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "Les coûts initiaux pour obtenir le prêt et transférer la propriété : frais du prêteur, services de tiers, taxes et frais publics, paiements anticipés et séquestre."}}, {"@type": "Question", "name": "Les paiements anticipés en font-ils partie ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans le Loan Estimate, oui : assurance, taxe foncière et intérêts payés d’avance et dépôt initial en séquestre entrent dans le total, même s’il ne s’agit pas de frais du prêteur."}}, {"@type": "Question", "name": "L’apport est-il un frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il est distinct, mais les deux se paient à la clôture ; la somme à apporter les additionne."}}, {"@type": "Question", "name": "Qui paie les frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "En général l’acheteur ; selon le contrat ou la loi de l’État, le vendeur peut en payer une partie, et des crédits peuvent compenser une partie du total."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que sont les frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "Les coûts initiaux pour obtenir le prêt et transférer la propriété : frais du prêteur, services de tiers, taxes et frais publics, paiements anticipés et séquestre."}}, {"@type": "Question", "name": "Les paiements anticipés en font-ils partie ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans le Loan Estimate, oui : assurance, taxe foncière et intérêts payés d’avance et dépôt initial en séquestre entrent dans le total, même s’il ne s’agit pas de frais du prêteur."}}, {"@type": "Question", "name": "L’apport est-il un frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, il est distinct, mais les deux se paient à la clôture ; la somme à apporter les additionne."}}, {"@type": "Question", "name": "Qui paie les frais de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "En général l’acheteur ; selon le contrat ou la loi de l’État, le vendeur peut en payer une partie, et des crédits peuvent compenser une partie du total."}}, {"@type": "Question", "name": "Que me reste-t-il en vendant 400 000 € avec 250 000 € restant dû ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec 5 % d’honoraires (20 000 €) et 3 000 € d’autres frais, environ 127 000 €."}}]}</script>
 </body>
 </html>

@@ -138,6 +138,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_hea_macro">按每公斤体重固定数量计算：蛋白质 1.6 克、脂肪 0.8 克、碳水化合物 3 克。示例：70 公斤 → 蛋白质 112 克、脂肪 56 克、碳水 210 克，约 1,790 千卡（蛋白质和碳水每克 4 千卡，脂肪每克 9 千卡）。请根据热量目标调整碳水摄入。</span></p>
 </div>
 
+<!--mcx-->
+<div class="calc" id="mcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>根据蛋白质、碳水和脂肪克数计算热量</h2></div>
+  <p class="desc">反向核对：输入食品标签、一餐或记录 App 中的克数，查看总热量和三大营养素占比。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mcxP">蛋白质（克）</label><input id="mcxP" type="number" step="any" min="0" value="150" inputmode="decimal"></div>
+    <div class="field"><label for="mcxC">碳水化合物（克）</label><input id="mcxC" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="mcxF">脂肪（克）</label><input id="mcxF" type="number" step="any" min="0" value="70" inputmode="decimal"></div>
+    <div class="field"><label for="mcxA">酒精（克，可选）</label><input id="mcxA" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">总热量（千卡）</span><span class="big" id="mcxK" dir="ltr">—</span></div>
+    <div class="rrow"><span>蛋白质占比</span><b id="mcxPP" dir="ltr">—</b></div>
+    <div class="rrow"><span>碳水占比</span><b id="mcxCP" dir="ltr">—</b></div>
+    <div class="rrow"><span>脂肪占比</span><b id="mcxFP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mcxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>按阿特沃特系数计算：每克蛋白质和碳水化合物 4 千卡，脂肪 9 千卡，酒精 7 千卡。中国食品营养标签以千焦标示，1 千卡 = 4.184 千焦；标签数值经过修约，结果可能略有差异。</span></p>
+</div>
+<!--/mcx-->
+
 <article class="article"><div class="article-body">
   <h2>宏量营养素如何计算</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">蛋白质（克）= 热量 × 蛋白质% ÷ 4 · 脂肪（克）= 热量 × 脂肪% ÷ 9<br>碳水化合物（克）= 热量 × (100 − 蛋白质 − 脂肪)% ÷ 4</p>
@@ -168,6 +190,7 @@
   <div class="faq-item"><div class="faq-q">为什么每克脂肪有 9 千卡？</div><div class="faq-a">脂肪每克储存的能量比蛋白质或碳水化合物多（约 9 对 4 千卡），所以相同热量比例对应的脂肪克数更少。</div></div>
   <div class="faq-item"><div class="faq-q">热量目标从哪里来？</div><div class="faq-a">使用热量计算器：根据年龄、身高、体重和活动量估算每日需求，然后把数字填到这里。</div></div>
   <div class="faq-item"><div class="faq-q">我的数据会被保存吗？</div><div class="faq-a">不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。</div></div>
+  <div class="faq-item"><div class="faq-q">150 克蛋白质、200 克碳水和 70 克脂肪是多少热量？</div><div class="faq-a">150 × 4 + 200 × 4 + 70 × 9 = 2030 千卡：蛋白质占 29.6%，碳水占 39.4%，脂肪占 31.0%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -210,6 +233,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"宏量营养素计算器","item":"https://calcrely.com/zh/macro-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"宏量营养素计算器","url":"https://calcrely.com/zh/macro-calculator.html","description":"免费宏量营养素计算器：把每日热量换算成蛋白质、脂肪和碳水化合物的克数，或按体重快速分配，并与美国国家科学院成人推荐范围（AMDR）对比。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算我的宏量营养素？", "acceptedAnswer": {"@type": "Answer", "text": "用每日热量乘以各营养素比例，蛋白质和碳水化合物除以 4，脂肪除以 9。2,000 千卡按 25/30/45% 分配得到 125 克、67 克和 225 克。"}}, {"@type": "Question", "name": "怎样的分配比较合适？", "acceptedAnswer": {"@type": "Answer", "text": "对成人来说，AMDR 范围内的任何分配都可以：碳水 45–65%、脂肪 20–35%、蛋白质 10–35%。常见的均衡选择约为蛋白质 25%、脂肪 30%、碳水 45%。"}}, {"@type": "Question", "name": "我需要多少蛋白质？", "acceptedAnswer": {"@type": "Answer", "text": "成人 RDA 为 0.8 克/公斤（70 公斤为 56 克）。ISSN 认为 1.4–2.0 克/公斤足以满足大多数运动人群。"}}, {"@type": "Question", "name": "为什么每克脂肪有 9 千卡？", "acceptedAnswer": {"@type": "Answer", "text": "脂肪每克储存的能量比蛋白质或碳水化合物多（约 9 对 4 千卡），所以相同热量比例对应的脂肪克数更少。"}}, {"@type": "Question", "name": "热量目标从哪里来？", "acceptedAnswer": {"@type": "Answer", "text": "使用热量计算器：根据年龄、身高、体重和活动量估算每日需求，然后把数字填到这里。"}}, {"@type": "Question", "name": "我的数据会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算我的宏量营养素？", "acceptedAnswer": {"@type": "Answer", "text": "用每日热量乘以各营养素比例，蛋白质和碳水化合物除以 4，脂肪除以 9。2,000 千卡按 25/30/45% 分配得到 125 克、67 克和 225 克。"}}, {"@type": "Question", "name": "怎样的分配比较合适？", "acceptedAnswer": {"@type": "Answer", "text": "对成人来说，AMDR 范围内的任何分配都可以：碳水 45–65%、脂肪 20–35%、蛋白质 10–35%。常见的均衡选择约为蛋白质 25%、脂肪 30%、碳水 45%。"}}, {"@type": "Question", "name": "我需要多少蛋白质？", "acceptedAnswer": {"@type": "Answer", "text": "成人 RDA 为 0.8 克/公斤（70 公斤为 56 克）。ISSN 认为 1.4–2.0 克/公斤足以满足大多数运动人群。"}}, {"@type": "Question", "name": "为什么每克脂肪有 9 千卡？", "acceptedAnswer": {"@type": "Answer", "text": "脂肪每克储存的能量比蛋白质或碳水化合物多（约 9 对 4 千卡），所以相同热量比例对应的脂肪克数更少。"}}, {"@type": "Question", "name": "热量目标从哪里来？", "acceptedAnswer": {"@type": "Answer", "text": "使用热量计算器：根据年龄、身高、体重和活动量估算每日需求，然后把数字填到这里。"}}, {"@type": "Question", "name": "我的数据会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。计算完全在你的浏览器中进行，不会向服务器发送任何内容。"}}, {"@type": "Question", "name": "150 克蛋白质、200 克碳水和 70 克脂肪是多少热量？", "acceptedAnswer": {"@type": "Answer", "text": "150 × 4 + 200 × 4 + 70 × 9 = 2030 千卡：蛋白质占 29.6%，碳水占 39.4%，脂肪占 31.0%。"}}]}</script>
 </body>
 </html>

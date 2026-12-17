@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 13 (#mcx..#fcx)
+ ('macro-calculator.html', {'mcxP': 150, 'mcxC': 200, 'mcxF': 70, 'mcxA': 14}, {'mcxK': A(2128, 0), 'mcxPP': A(28.2, 0.005), 'mcxCP': A(37.6, 0.005), 'mcxFP': A(29.6, 0.005)}),
+ ('debt-snowball-calculator.html', {'mnxB': 5000, 'mnxR': 20, 'mnxP': 3, 'mnxF': 25}, {'mnxM': A(183, 0), 'mnxI': A(5601.5, 0.01), 'mnxT': A(10601.5, 0.01)}),
+ ('401k-calculator.html', {'wrxA': 20000, 'wrxF': '12', 'wrxS': 0}, {'wrxN': A(15600, 0.005), 'wrxX': A(2000, 0.005), 'wrxT': A(4400, 0.005)}),
+ ('closing-cost-calculator.html', {'spxP': 400000, 'spxM': 250000, 'spxC': 6, 'spxO': 3000, 'spxT': 0}, {'spxN': A(123000, 0.005), 'spxK': A(24000, 0.005), 'spxS': A(27000, 0.005)}),
+ ('land-area-calculator.html', {'luxV': 1, 'luxU': 'acre'}, {'luxM': A(4046.86, 0.005), 'luxH': A(0.4047, 0.00005), 'luxF': A(0.9633, 0.00005), 'luxS': A(43560, 0.005)}),
+ ('protein-calculator.html', {'pgxG': 30, 'pgxF': '12.6'}, {'pgxW': A(238, 0), 'pgxO': A(8.4, 0.05)}),
+ ('mortgage-calculator.html', {'bwxL': 200000, 'bwxR': 5, 'bwxY': 15}, {'bwxI': A(10453.85, 0.01), 'bwxP': A(790.79, 0.005), 'bwxT': A(13.3, 0.05)}),
+ ('molarity-calculator.html', {'ppxC': 250, 'ppxM': 100.09}, {'ppxN': A(2.498, 0.0005), 'ppxL': A(0.002498, 0.0000005), 'ppxW': A(0.025, 0.00005)}),
+ ('accounting-calculator.html', {'mmxC': 60, 'mmxP': 80}, {'mmxM': A(25, 0.005), 'mmxG': A(20, 0.005), 'mmxK': A(33.33, 0.005)}),
+ ('big-number-calculator.html', {'fcxN': 100}, {'fcxS': T('10¹⁵⁷'), 'fcxD': A(158, 0), 'fcxZ': A(24, 0)}),
     # 17 Dec 2026 upgrades batch 12 (#dsx..#zsx)
  ('discount-calculator.html', {'dsxP': 200, 'dsxA': 30, 'dsxB': 15, 'dsxC': 0}, {'dsxF': A(119, 0.005), 'dsxE': A(40.5, 0.005), 'dsxS': A(81, 0.005)}),
  ('compound-interest-calculator.html', {'gsxG': 1000000, 'gsxS': 0, 'gsxR': 8, 'gsxY': 30}, {'gsxM': A(670.98, 0.005), 'gsxC': A(241552.47, 0.01), 'gsxI': A(758447.53, 0.01)}),

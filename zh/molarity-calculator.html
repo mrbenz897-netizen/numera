@@ -139,6 +139,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>加入溶剂时溶质的物质的量不变，所以 C1·V1 = C2·V2，V2 = C1·V1 / C2。需加溶剂 = V2 − V1（假设体积可加和，对稀水溶液是很好的近似）。</span></p>
 </div>
 
+<!--ppx-->
+<div class="calc" id="ppx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>ppm（mg/L）换算摩尔浓度</h2></div>
+  <p class="desc">把 ppm 或毫克每升浓度换算为毫摩尔每升和摩尔每升，适用于水质检测、营养液和实验室。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppxC">浓度（ppm = mg/L）</label><input id="ppxC" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="ppxM">摩尔质量（g/mol）</label><input id="ppxM" type="number" step="any" min="0" value="58.44" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">毫摩尔每升（mmol/L）</span><span class="big" id="ppxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>摩尔浓度（mol/L）</span><b id="ppxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>质量体积百分比</span><b id="ppxW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ppxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>mmol/L = mg/L ÷ 摩尔质量，mol/L = mmol/L ÷ 1000；1%（w/v）= 10000 mg/L。把 ppm 当作 mg/L 适用于密度约 1 kg/L 的稀水溶液。请使用所测物质的摩尔质量：以 NO₃ 计的硝酸盐为 62.0 g/mol，以 N 计的硝酸盐氮为 14.0 g/mol。</span></p>
+</div>
+<!--/ppx-->
+
 <article class="article"><div class="article-body">
   <h2>摩尔浓度是什么</h2>
   <p>摩尔浓度——IUPAC 称为“物质的量浓度”——等于溶质的物质的量（摩尔）除以溶液体积，单位 mol/L（常写作 M）。这里的体积是配好后溶液的体积，而不是起始溶剂的体积：先溶解固体，再在容量瓶中定容到刻度线。常见溶液所需质量（摩尔质量依据 CIAAW 2024 标准原子量）：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>化学式</th><th>摩尔质量</th><th>配 1 L 0.1 mol/L 所需质量</th><th>配 250 mL 1 mol/L 所需质量</th></tr></thead><tbody><tr><td>NaCl</td><td dir="ltr">58.440 g/mol</td><td dir="ltr">5.844 g</td><td dir="ltr">14.61 g</td></tr><tr><td>KCl</td><td dir="ltr">74.548 g/mol</td><td dir="ltr">7.455 g</td><td dir="ltr">18.64 g</td></tr><tr><td>NaOH</td><td dir="ltr">39.997 g/mol</td><td dir="ltr">4.000 g</td><td dir="ltr">10.00 g</td></tr><tr><td>CaCl<sub>2</sub></td><td dir="ltr">110.978 g/mol</td><td dir="ltr">11.098 g</td><td dir="ltr">27.74 g</td></tr><tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td dir="ltr">180.156 g/mol</td><td dir="ltr">18.016 g</td><td dir="ltr">45.04 g</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td dir="ltr">249.677 g/mol</td><td dir="ltr">24.968 g</td><td dir="ltr">62.42 g</td></tr></tbody></table></div>
@@ -161,6 +180,7 @@
   <div class="faq-item"><div class="faq-q">配溶液需要多少克？</div><div class="faq-a">克 = 浓度 × 升 × 摩尔质量。配 1 L 0.1 mol/L 葡萄糖：0.1 × 1 × 180.156 ≈ 18.02 g。</div></div>
   <div class="faq-item"><div class="faq-q">摩尔浓度和质量摩尔浓度有什么区别？</div><div class="faq-a">摩尔浓度是每升溶液中的摩尔数；质量摩尔浓度是每千克溶剂中的摩尔数。后者不随温度变化，前者会略有变化。</div></div>
   <div class="faq-item"><div class="faq-q">C1V1 = C2V2 怎么用？</div><div class="faq-a">储备液浓度乘以储备液体积，再除以目标浓度，得到最终体积；与 V1 之差即需加入的溶剂量。</div></div>
+  <div class="faq-item"><div class="faq-q">1000 ppm 氯化钠的摩尔浓度是多少？</div><div class="faq-a">NaCl 摩尔质量 58.44 g/mol，1000 mg/L = 17.11 mmol/L，即 0.01711 mol/L，相当于 0.1%（w/v）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -203,6 +223,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"摩尔浓度计算器","item":"https://calcrely.com/zh/molarity-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"摩尔浓度计算器","url":"https://calcrely.com/zh/molarity-calculator.html","description":"免费摩尔浓度计算器：根据质量和体积计算物质的量浓度（mol/L），计算配制溶液所需溶质质量或给定浓度对应的体积，并附 C1V1 = C2V2 稀释计算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "摩尔浓度怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用溶质的物质的量除以溶液升数：c =（克 ÷ 摩尔质量）÷ 升。5.844 g NaCl 溶于 500 mL：0.1 mol ÷ 0.5 L = 0.2 mol/L。"}}, {"@type": "Question", "name": "配溶液需要多少克？", "acceptedAnswer": {"@type": "Answer", "text": "克 = 浓度 × 升 × 摩尔质量。配 1 L 0.1 mol/L 葡萄糖：0.1 × 1 × 180.156 ≈ 18.02 g。"}}, {"@type": "Question", "name": "摩尔浓度和质量摩尔浓度有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "摩尔浓度是每升溶液中的摩尔数；质量摩尔浓度是每千克溶剂中的摩尔数。后者不随温度变化，前者会略有变化。"}}, {"@type": "Question", "name": "C1V1 = C2V2 怎么用？", "acceptedAnswer": {"@type": "Answer", "text": "储备液浓度乘以储备液体积，再除以目标浓度，得到最终体积；与 V1 之差即需加入的溶剂量。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "摩尔浓度怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用溶质的物质的量除以溶液升数：c =（克 ÷ 摩尔质量）÷ 升。5.844 g NaCl 溶于 500 mL：0.1 mol ÷ 0.5 L = 0.2 mol/L。"}}, {"@type": "Question", "name": "配溶液需要多少克？", "acceptedAnswer": {"@type": "Answer", "text": "克 = 浓度 × 升 × 摩尔质量。配 1 L 0.1 mol/L 葡萄糖：0.1 × 1 × 180.156 ≈ 18.02 g。"}}, {"@type": "Question", "name": "摩尔浓度和质量摩尔浓度有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "摩尔浓度是每升溶液中的摩尔数；质量摩尔浓度是每千克溶剂中的摩尔数。后者不随温度变化，前者会略有变化。"}}, {"@type": "Question", "name": "C1V1 = C2V2 怎么用？", "acceptedAnswer": {"@type": "Answer", "text": "储备液浓度乘以储备液体积，再除以目标浓度，得到最终体积；与 V1 之差即需加入的溶剂量。"}}, {"@type": "Question", "name": "1000 ppm 氯化钠的摩尔浓度是多少？", "acceptedAnswer": {"@type": "Answer", "text": "NaCl 摩尔质量 58.44 g/mol，1000 mg/L = 17.11 mmol/L，即 0.01711 mol/L，相当于 0.1%（w/v）。"}}]}</script>
 </body>
 </html>

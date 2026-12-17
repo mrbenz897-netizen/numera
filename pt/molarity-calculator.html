@@ -139,6 +139,25 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A quantidade de soluto não muda ao adicionar solvente, então C1·V1 = C2·V2 e V2 = C1·V1 / C2. Solvente = V2 − V1 (supondo volumes aditivos, boa aproximação para soluções aquosas diluídas).</span></p>
 </div>
 
+<!--ppx-->
+<div class="calc" id="ppx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Converter ppm (mg/L) em molaridade</h2></div>
+  <p class="desc">Converta uma concentração em ppm ou miligramas por litro em milimols e mols por litro, para análise de água, soluções nutritivas e laboratório.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppxC">Concentração (ppm = mg/L)</label><input id="ppxC" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="ppxM">Massa molar (g/mol)</label><input id="ppxM" type="number" step="any" min="0" value="58.44" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Milimols por litro (mmol/L)</span><span class="big" id="ppxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Molaridade (mol/L)</span><b id="ppxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Porcentagem massa/volume</span><b id="ppxW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ppxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>mmol/L = mg/L ÷ massa molar e mol/L = mmol/L ÷ 1.000; 1 % m/v = 10.000 mg/L. Tratar ppm como mg/L pressupõe solução aquosa diluída com densidade perto de 1 kg/L. Use a massa molar da espécie medida: nitrato como NO₃ tem 62,0 g/mol; nitrogênio de nitrato como N, 14,0 g/mol.</span></p>
+</div>
+<!--/ppx-->
+
 <article class="article"><div class="article-body">
   <h2>O que é molaridade</h2>
   <p>A molaridade — “concentração em quantidade de matéria” segundo a IUPAC — é a quantidade de matéria em mols dividida pelo volume da solução, em mol/L (muitas vezes M). É o volume da solução pronta, não do solvente inicial: dissolva o sólido e complete até a marca num balão volumétrico. Massas para soluções comuns (massas molares a partir dos pesos atômicos padrão CIAAW 2024):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Fórmula</th><th>Massa molar</th><th>Massa para 1 L a 0,1 mol/L</th><th>Massa para 250 mL a 1 mol/L</th></tr></thead><tbody><tr><td>NaCl</td><td dir="ltr">58,440 g/mol</td><td dir="ltr">5,844 g</td><td dir="ltr">14,61 g</td></tr><tr><td>KCl</td><td dir="ltr">74,548 g/mol</td><td dir="ltr">7,455 g</td><td dir="ltr">18,64 g</td></tr><tr><td>NaOH</td><td dir="ltr">39,997 g/mol</td><td dir="ltr">4,000 g</td><td dir="ltr">10,00 g</td></tr><tr><td>CaCl<sub>2</sub></td><td dir="ltr">110,978 g/mol</td><td dir="ltr">11,098 g</td><td dir="ltr">27,74 g</td></tr><tr><td>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td><td dir="ltr">180,156 g/mol</td><td dir="ltr">18,016 g</td><td dir="ltr">45,04 g</td></tr><tr><td>CuSO<sub>4</sub>·5H<sub>2</sub>O</td><td dir="ltr">249,677 g/mol</td><td dir="ltr">24,968 g</td><td dir="ltr">62,42 g</td></tr></tbody></table></div>
@@ -161,6 +180,7 @@
   <div class="faq-item"><div class="faq-q">Quantos gramas preciso para uma solução?</div><div class="faq-a">Gramas = molaridade × litros × massa molar. Para 1 L de glicose 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença entre molaridade e molalidade?</div><div class="faq-a">Molaridade é mol por litro de solução; molalidade é mol por quilograma de solvente. A molalidade não varia com a temperatura; a molaridade varia um pouco.</div></div>
   <div class="faq-item"><div class="faq-q">Como usar C1V1 = C2V2?</div><div class="faq-a">Multiplique a concentração do estoque pelo volume do estoque e divida pela concentração-alvo para obter o volume final; a diferença para V1 é o solvente a adicionar.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual a molaridade de 1.000 ppm de cloreto de sódio?</div><div class="faq-a">Com NaCl a 58,44 g/mol, 1.000 mg/L são 17,11 mmol/L, ou 0,01711 mol/L, que é 0,1 % m/v.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -203,6 +223,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de molaridade","item":"https://calcrely.com/pt/molarity-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de molaridade","url":"https://calcrely.com/pt/molarity-calculator.html","description":"Calculadora de molaridade grátis: encontre a concentração em mol/L a partir da massa e do volume, a massa de soluto para uma solução.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a molaridade?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os mols de soluto pelos litros de solução: M = (gramas ÷ massa molar) ÷ litros. 5,844 g de NaCl em 500 mL dão 0,1 mol ÷ 0,5 L = 0,2 mol/L."}}, {"@type": "Question", "name": "Quantos gramas preciso para uma solução?", "acceptedAnswer": {"@type": "Answer", "text": "Gramas = molaridade × litros × massa molar. Para 1 L de glicose 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g."}}, {"@type": "Question", "name": "Qual a diferença entre molaridade e molalidade?", "acceptedAnswer": {"@type": "Answer", "text": "Molaridade é mol por litro de solução; molalidade é mol por quilograma de solvente. A molalidade não varia com a temperatura; a molaridade varia um pouco."}}, {"@type": "Question", "name": "Como usar C1V1 = C2V2?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique a concentração do estoque pelo volume do estoque e divida pela concentração-alvo para obter o volume final; a diferença para V1 é o solvente a adicionar."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a molaridade?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os mols de soluto pelos litros de solução: M = (gramas ÷ massa molar) ÷ litros. 5,844 g de NaCl em 500 mL dão 0,1 mol ÷ 0,5 L = 0,2 mol/L."}}, {"@type": "Question", "name": "Quantos gramas preciso para uma solução?", "acceptedAnswer": {"@type": "Answer", "text": "Gramas = molaridade × litros × massa molar. Para 1 L de glicose 0,1 mol/L: 0,1 × 1 × 180,156 ≈ 18,02 g."}}, {"@type": "Question", "name": "Qual a diferença entre molaridade e molalidade?", "acceptedAnswer": {"@type": "Answer", "text": "Molaridade é mol por litro de solução; molalidade é mol por quilograma de solvente. A molalidade não varia com a temperatura; a molaridade varia um pouco."}}, {"@type": "Question", "name": "Como usar C1V1 = C2V2?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique a concentração do estoque pelo volume do estoque e divida pela concentração-alvo para obter o volume final; a diferença para V1 é o solvente a adicionar."}}, {"@type": "Question", "name": "Qual a molaridade de 1.000 ppm de cloreto de sódio?", "acceptedAnswer": {"@type": "Answer", "text": "Com NaCl a 58,44 g/mol, 1.000 mg/L são 17,11 mmol/L, ou 0,01711 mol/L, que é 0,1 % m/v."}}]}</script>
 </body>
 </html>

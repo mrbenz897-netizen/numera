@@ -201,6 +201,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Surface = (côté 1 + côté 2) ÷ 2 × distance perpendiculaire. Exemple : (25 + 35) ÷ 2 × 20 = 600 m².</span></p>
 </div>
 
+<!--lux-->
+<div class="calc" id="lux">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Convertisseur d’unités de surface agraire</h2></div>
+  <p class="desc">Convertissez une surface de terrain entre mètres carrés, hectares, acres, feddans, dounams et pieds carrés.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="luxV">Surface</label><input id="luxV" type="number" step="any" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="luxU">Unité</label><select id="luxU"><option value="m2">mètres carrés (m²)</option><option value="ha">hectares</option><option value="acre">acres</option><option value="feddan" selected>feddans (Égypte)</option><option value="dunam">dounams (métrique, 1 000 m²)</option><option value="sqft">pieds carrés</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mètres carrés</span><span class="big" id="luxM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Hectares</span><b id="luxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Acres</span><b id="luxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Feddans</span><b id="luxF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dounams</span><b id="luxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pieds carrés</span><b id="luxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="luxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>1 hectare = 10 000 m² = 100 ares ; 1 acre = 4 046,856 m² ; 1 feddan égyptien = 4 200,83 m² ; 1 dounam métrique = 1 000 m² ; 1 pied carré = 0,0929 m². Au Maroc et au Québec, d’anciennes unités locales (arpent, etc.) peuvent encore figurer sur des actes.</span></p>
+</div>
+<!--/lux-->
+
 <div hidden><span data-tr="lnFed">feddan</span><span data-tr="lnQir">qirat</span><span data-tr="lnSahm">sahm</span><span data-tr="lnAr">ares</span><span data-tr="lnDun">dounam</span><span data-tr="lnMu">mu</span></div>
 <article class="article"><div class="article-body">
   <h2>Quelle méthode choisir ?</h2>
@@ -242,6 +264,7 @@
   <div class="faq-item"><div class="faq-q">Combien de m² dans un hectare ?</div><div class="faq-a">Un hectare vaut 10 000 m², soit 100 ares ; un are vaut 100 m².</div></div>
   <div class="faq-item"><div class="faq-q">Combien de m² dans une acre ?</div><div class="faq-a">Une acre vaut 4 046,86 m² ; un hectare correspond à environ 2,47 acres.</div></div>
   <div class="faq-item"><div class="faq-q">Puis-je saisir les mesures en pieds ?</div><div class="faq-a">Oui. Choisissez les pieds comme unité de longueur dans chaque calculateur ; la surface reste affichée dans toutes les unités.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de mètres carrés dans une acre ?</div><div class="faq-a">Une acre fait 4 046,86 m², soit environ 0,4047 hectare ou 43 560 pieds carrés.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -284,6 +307,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul de la surface d’un terrain — pour ingénieurs et géomètres","item":"https://calcrely.com/fr/land-area-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calcul de la surface d’un terrain — pour ingénieurs et géomètres","url":"https://calcrely.com/fr/land-area-calculator.html","description":"Calculateur gratuit de surface de terrain pour ingénieurs et géomètres : terrain irrégulier par coordonnées, 4 côtés + diagonale, triangle et trapèze. Résultat en m², ares, hectares, acres et ft².","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la surface d’un terrain irrégulier ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez les coordonnées des sommets dans l’ordre (formule du géomètre), ou découpez le terrain en triangles avec des diagonales, mesurez tous les côtés et additionnez. Cette page fait les deux."}}, {"@type": "Question", "name": "Pourquoi faut-il une diagonale pour un quadrilatère ?", "acceptedAnswer": {"@type": "Answer", "text": "Quatre côtés ne fixent pas la forme : les angles peuvent varier et la surface change. Une diagonale partage le terrain en deux triangles parfaitement définis."}}, {"@type": "Question", "name": "Combien de m² dans un hectare ?", "acceptedAnswer": {"@type": "Answer", "text": "Un hectare vaut 10 000 m², soit 100 ares ; un are vaut 100 m²."}}, {"@type": "Question", "name": "Combien de m² dans une acre ?", "acceptedAnswer": {"@type": "Answer", "text": "Une acre vaut 4 046,86 m² ; un hectare correspond à environ 2,47 acres."}}, {"@type": "Question", "name": "Puis-je saisir les mesures en pieds ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez les pieds comme unité de longueur dans chaque calculateur ; la surface reste affichée dans toutes les unités."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la surface d’un terrain irrégulier ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez les coordonnées des sommets dans l’ordre (formule du géomètre), ou découpez le terrain en triangles avec des diagonales, mesurez tous les côtés et additionnez. Cette page fait les deux."}}, {"@type": "Question", "name": "Pourquoi faut-il une diagonale pour un quadrilatère ?", "acceptedAnswer": {"@type": "Answer", "text": "Quatre côtés ne fixent pas la forme : les angles peuvent varier et la surface change. Une diagonale partage le terrain en deux triangles parfaitement définis."}}, {"@type": "Question", "name": "Combien de m² dans un hectare ?", "acceptedAnswer": {"@type": "Answer", "text": "Un hectare vaut 10 000 m², soit 100 ares ; un are vaut 100 m²."}}, {"@type": "Question", "name": "Combien de m² dans une acre ?", "acceptedAnswer": {"@type": "Answer", "text": "Une acre vaut 4 046,86 m² ; un hectare correspond à environ 2,47 acres."}}, {"@type": "Question", "name": "Puis-je saisir les mesures en pieds ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez les pieds comme unité de longueur dans chaque calculateur ; la surface reste affichée dans toutes les unités."}}, {"@type": "Question", "name": "Combien de mètres carrés dans une acre ?", "acceptedAnswer": {"@type": "Answer", "text": "Une acre fait 4 046,86 m², soit environ 0,4047 hectare ou 43 560 pieds carrés."}}]}</script>
 </body>
 </html>

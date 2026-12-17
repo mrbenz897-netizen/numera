@@ -131,6 +131,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Empréstimo = preço − entrada. Encargos do credor = empréstimo × (originação % + pontos %). Taxas de terceiros = avaliação + título + impostos e registro + outras. Total = encargos do credor + terceiros + pré-pagos e escrow. Após créditos = total − créditos (não abaixo de 0). Dinheiro no fechamento = entrada + custos após créditos; sinais já pagos não são descontados.</span></p>
 </div>
 
+<!--spx-->
+<div class="calc" id="spx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quanto sobra para quem vende</h2></div>
+  <p class="desc">Vai vender? Estime o que sobra depois de quitar o financiamento, pagar a corretagem e os demais custos da venda.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="spxP">Preço de venda</label><input id="spxP" type="number" step="any" min="0" value="400000" inputmode="decimal"></div>
+    <div class="field"><label for="spxM">Saldo do financiamento</label><input id="spxM" type="number" step="any" min="0" value="250000" inputmode="decimal"></div>
+    <div class="field"><label for="spxC">Comissão de corretagem (%)</label><input id="spxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="spxO">Outros custos (certidões, reparos)</label><input id="spxO" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="spxT">Outros tributos (% do preço)</label><input id="spxT" type="number" step="any" min="0" value="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valor líquido</span><span class="big" id="spxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Comissão</span><b id="spxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Custos de venda totais</span><b id="spxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="spxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Líquido = preço − saldo devedor − comissão − tributos − outros custos. No Brasil o ITBI costuma ser pago pelo comprador; a corretagem, em geral de 5 % a 6 %, costuma ficar com o vendedor. O imposto sobre ganho de capital (15 % a 22,5 %) não está incluído e há isenções, como a venda do único imóvel até R$ 440 mil.</span></p>
+</div>
+<!--/spx-->
+
 <article class="article"><div class="article-body">
   <h2>O que entra nos custos de fechamento</h2>
   <p>O Consumer Financial Protection Bureau (CFPB) dos EUA descreve os custos de fechamento como os custos iniciais cobrados para obter o empréstimo e transferir a propriedade. No Loan Estimate eles se dividem em encargos de originação, serviços que você não pode escolher, serviços que pode escolher, impostos e taxas públicas, pré-pagos e depósito inicial em escrow. A tabela usa os valores padrão desta página para um imóvel de 400.000.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Entrada</th><th>Valor do empréstimo</th><th>Custos de fechamento totais</th><th>Dinheiro estimado no fechamento (entrada + custos)</th></tr></thead><tbody><tr><td>3,5 %</td><td dir="ltr">386.000</td><td dir="ltr">11.960</td><td dir="ltr">25.960</td></tr><tr><td>5,0 %</td><td dir="ltr">380.000</td><td dir="ltr">11.900</td><td dir="ltr">31.900</td></tr><tr><td>10,0 %</td><td dir="ltr">360.000</td><td dir="ltr">11.700</td><td dir="ltr">51.700</td></tr><tr><td>20,0 %</td><td dir="ltr">320.000</td><td dir="ltr">11.300</td><td dir="ltr">91.300</td></tr></tbody></table></div>
@@ -153,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Os pré-pagos fazem parte?</div><div class="faq-a">No Loan Estimate, sim: seguro, imposto predial e juros pré-pagos e o depósito inicial em escrow entram no total, embora não sejam encargos do credor.</div></div>
   <div class="faq-item"><div class="faq-q">A entrada é um custo de fechamento?</div><div class="faq-a">Não, é separada, mas ambas são pagas no fechamento; por isso o dinheiro no fechamento soma as duas.</div></div>
   <div class="faq-item"><div class="faq-q">Quem paga os custos de fechamento?</div><div class="faq-a">Geralmente o comprador; conforme o contrato ou a lei estadual, o vendedor pode pagar parte, e créditos podem compensar parte do total.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto sobra vendendo por R$ 400.000 com R$ 250.000 de saldo?</div><div class="faq-a">Com 6 % de corretagem (R$ 24.000) e R$ 3.000 de outros custos, cerca de R$ 123.000 antes do imposto sobre ganho de capital.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -195,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de custos de fechamento","item":"https://calcrely.com/pt/closing-cost-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de custos de fechamento","url":"https://calcrely.com/pt/closing-cost-calculator.html","description":"Calculadora gratuita de custos de fechamento: some originação, pontos, avaliação, título, impostos de registro, pré-pagos e escrow.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que são custos de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Custos iniciais para obter a hipoteca e transferir a propriedade: encargos do credor, serviços de terceiros, impostos e taxas, pré-pagos e escrow."}}, {"@type": "Question", "name": "Os pré-pagos fazem parte?", "acceptedAnswer": {"@type": "Answer", "text": "No Loan Estimate, sim: seguro, imposto predial e juros pré-pagos e o depósito inicial em escrow entram no total, embora não sejam encargos do credor."}}, {"@type": "Question", "name": "A entrada é um custo de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Não, é separada, mas ambas são pagas no fechamento; por isso o dinheiro no fechamento soma as duas."}}, {"@type": "Question", "name": "Quem paga os custos de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Geralmente o comprador; conforme o contrato ou a lei estadual, o vendedor pode pagar parte, e créditos podem compensar parte do total."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O que são custos de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Custos iniciais para obter a hipoteca e transferir a propriedade: encargos do credor, serviços de terceiros, impostos e taxas, pré-pagos e escrow."}}, {"@type": "Question", "name": "Os pré-pagos fazem parte?", "acceptedAnswer": {"@type": "Answer", "text": "No Loan Estimate, sim: seguro, imposto predial e juros pré-pagos e o depósito inicial em escrow entram no total, embora não sejam encargos do credor."}}, {"@type": "Question", "name": "A entrada é um custo de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Não, é separada, mas ambas são pagas no fechamento; por isso o dinheiro no fechamento soma as duas."}}, {"@type": "Question", "name": "Quem paga os custos de fechamento?", "acceptedAnswer": {"@type": "Answer", "text": "Geralmente o comprador; conforme o contrato ou a lei estadual, o vendedor pode pagar parte, e créditos podem compensar parte do total."}}, {"@type": "Question", "name": "Quanto sobra vendendo por R$ 400.000 com R$ 250.000 de saldo?", "acceptedAnswer": {"@type": "Answer", "text": "Com 6 % de corretagem (R$ 24.000) e R$ 3.000 de outros custos, cerca de R$ 123.000 antes do imposto sobre ganho de capital."}}]}</script>
 </body>
 </html>

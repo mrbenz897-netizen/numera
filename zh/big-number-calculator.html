@@ -125,11 +125,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个数字都精确地存储为整数 m 乘以 10 的幂（m × 10ᵉ），m 是任意长度的整数。加法先对齐 10 的幂，乘法把整数相乘、指数相加，乘方就是重复的精确乘法。除法和平方根多算两位后再按四舍五入（一半远离零）处理；如果没有余数，结果标记为精确。</span></p>
 </div>
 
+<!--fcx-->
+<div class="calc" id="fcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>n! 有多大：位数与末尾零</h2></div>
+  <p class="desc">对于大到无法写出的阶乘，查看其科学计数法近似值、位数和末尾零的个数，n 最大可到 1,000,000。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fcxN">n（整数）</label><input id="fcxN" type="number" step="1" min="0" value="100" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">n!（近似值）</span><span class="big" id="fcxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>位数</span><b id="fcxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>末尾零个数</span><b id="fcxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fcxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>大小由 k 从 2 到 n 的 log₁₀ k 之和得到，位数为整数部分加一。末尾零个数等于因数 5 的个数：n ÷ 5 + n ÷ 25 + n ÷ 125 + …，每项向下取整。20! 以内显示精确值；更大阶乘的全部数字可用上方的阶乘运算。</span></p>
+</div>
+<!--/fcx-->
+
 <article class="article"><div class="article-body">
   <h2>计算器能做什么</h2>
   <p>全部十一种运算都接受上千位的数字。结果总是有限小数的运算是精确的；其余运算按所选的有效数字位数舍入。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>运算</th><th>记法</th><th>结果</th></tr></thead><tbody><tr><td>加法</td><td dir="ltr">X + Y</td><td>精确</td></tr><tr><td>减法</td><td dir="ltr">X − Y</td><td>精确</td></tr><tr><td>乘法</td><td dir="ltr">X × Y</td><td>精确</td></tr><tr><td>除法</td><td dir="ltr">X ÷ Y</td><td>能除尽时精确，否则按所选精度舍入</td></tr><tr><td>乘方</td><td dir="ltr">Xʸ</td><td>Y 为 ≥ 0 的整数时精确；Y < 0 时为 1 ÷ X^|Y|</td></tr><tr><td>平方根</td><td dir="ltr">√X</td><td>X ≥ 0；完全平方数精确，否则舍入</td></tr><tr><td>平方</td><td dir="ltr">X²</td><td>精确</td></tr><tr><td>阶乘</td><td dir="ltr">X!</td><td>X 为 0 到 20,000 的整数</td></tr><tr><td>余数</td><td dir="ltr">X mod Y</td><td>整数；余数与 Y 同号</td></tr><tr><td>最大公约数</td><td dir="ltr">gcd(X, Y)</td><td>整数</td></tr><tr><td>最小公倍数</td><td dir="ltr">lcm(X, Y)</td><td>整数</td></tr></tbody></table></div>
   <h2>计算示例</h2>
-  <p>2¹⁰⁰ = 1267650600228229401496703205376——31 位，精确。普通计算器只显示 1.2676506 × 10³⁰，其余位都丢掉了。50! = 30414093201713378043612608166064768844377641568960512000000000000（65 位，末尾有 12 个零）。取 30 位有效数字时，1 ÷ 7 = 0.142857142857142857142857142857，√2 = 1.41421356237309504880168872421。默认示例把两个 20 位数相乘：12345678901234567890 × 98765432109876543210 = 1219326311370217952237463801111263526900。</p>
+  <p style="overflow-wrap:anywhere">2¹⁰⁰ = 1267650600228229401496703205376——31 位，精确。普通计算器只显示 1.2676506 × 10³⁰，其余位都丢掉了。50! = 30414093201713378043612608166064768844377641568960512000000000000（65 位，末尾有 12 个零）。取 30 位有效数字时，1 ÷ 7 = 0.142857142857142857142857142857，√2 = 1.41421356237309504880168872421。默认示例把两个 20 位数相乘：12345678901234567890 × 98765432109876543210 = 1219326311370217952237463801111263526900。</p>
   <h2>为什么普通计算器算不准大数</h2>
   <p>大多数软件用 64 位浮点数存储数字，它只能精确表示不超过 2⁵³ = 9,007,199,254,740,992 的整数，一般约有 15–17 位有效数字。超过后，末尾数字会被悄悄舍入——甚至 0.1 + 0.2 会得到 0.30000000000000004。本计算器把每一位都作为精确整数保存，因此 0.1 + 0.2 正好等于 0.3，2⁶⁴ + 1 = 18446744073709551617 的最后一位 7 也不会丢失。</p><p>相关工具：<a href="scientific-notation-calculator.html">科学记数法计算器</a>、<a href="prime-factorization-calculator.html">因数计算器</a>、<a href="scientific-calculator.html">科学计算器</a>、<a href="math-calculators.html">数学计算器</a>。</p>
 </div></article>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">如何输入科学记数法？</div><div class="faq-a">用 e 或 E 写指数，例如 6.022e23 或 1.6E-19，也可以写 2×10^40。空格、撇号和千位分隔符会被忽略，所以 1,000,000 也可以。</div></div>
   <div class="faq-item"><div class="faq-q">为什么手机计算器给出的结果不同？</div><div class="faq-a">手机计算器和电子表格使用约 15–17 位有效数字的浮点数，大的乘积或乘方的末几位会被舍入。本计算器保留每一位数字，所以它的结果是精确值。</div></div>
   <div class="faq-item"><div class="faq-q">负数的余数（mod）怎么计算？</div><div class="faq-a">计算器使用向下取整除法：余数总是与 Y 同号。因此 −7 mod 3 = 2，7 mod −3 = −2，符合定义 X − Y·⌊X ÷ Y⌋。</div></div>
+  <div class="faq-item"><div class="faq-q">100! 有多少位、末尾几个零？</div><div class="faq-a">100! ≈ 9.33262 × 10¹⁵⁷，共 158 位，末尾有 24 个零。52!（一副扑克牌的洗牌方式数）有 68 位。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"大数计算器","item":"https://calcrely.com/zh/big-number-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"大数计算器","url":"https://calcrely.com/zh/big-number-calculator.html","description":"免费大数计算器：对上千位的数字进行加、减、乘、除、乘方、平方根、阶乘、取模、最大公约数和最小公倍数运算，结果精确，没有舍入误差。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "大数计算器能处理多少位数字？", "acceptedAnswer": {"@type": "Answer", "text": "每个输入最多 50,000 位，结果最多 100,000 位，例如 2^100000（30,103 位）或 20,000!（77,338 位）。更大的结果会被拒绝，而不会显示错误的数字。"}}, {"@type": "Question", "name": "结果是精确的吗？", "acceptedAnswer": {"@type": "Answer", "text": "加、减、乘、平方、整数次幂、阶乘、余数、最大公约数和最小公倍数始终精确。除法、平方根和负指数幂在结果能除尽时精确，否则按设定的精度（1–1000 位有效数字）舍入，“准确度”一行会注明。"}}, {"@type": "Question", "name": "如何输入科学记数法？", "acceptedAnswer": {"@type": "Answer", "text": "用 e 或 E 写指数，例如 6.022e23 或 1.6E-19，也可以写 2×10^40。空格、撇号和千位分隔符会被忽略，所以 1,000,000 也可以。"}}, {"@type": "Question", "name": "为什么手机计算器给出的结果不同？", "acceptedAnswer": {"@type": "Answer", "text": "手机计算器和电子表格使用约 15–17 位有效数字的浮点数，大的乘积或乘方的末几位会被舍入。本计算器保留每一位数字，所以它的结果是精确值。"}}, {"@type": "Question", "name": "负数的余数（mod）怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "计算器使用向下取整除法：余数总是与 Y 同号。因此 −7 mod 3 = 2，7 mod −3 = −2，符合定义 X − Y·⌊X ÷ Y⌋。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "大数计算器能处理多少位数字？", "acceptedAnswer": {"@type": "Answer", "text": "每个输入最多 50,000 位，结果最多 100,000 位，例如 2^100000（30,103 位）或 20,000!（77,338 位）。更大的结果会被拒绝，而不会显示错误的数字。"}}, {"@type": "Question", "name": "结果是精确的吗？", "acceptedAnswer": {"@type": "Answer", "text": "加、减、乘、平方、整数次幂、阶乘、余数、最大公约数和最小公倍数始终精确。除法、平方根和负指数幂在结果能除尽时精确，否则按设定的精度（1–1000 位有效数字）舍入，“准确度”一行会注明。"}}, {"@type": "Question", "name": "如何输入科学记数法？", "acceptedAnswer": {"@type": "Answer", "text": "用 e 或 E 写指数，例如 6.022e23 或 1.6E-19，也可以写 2×10^40。空格、撇号和千位分隔符会被忽略，所以 1,000,000 也可以。"}}, {"@type": "Question", "name": "为什么手机计算器给出的结果不同？", "acceptedAnswer": {"@type": "Answer", "text": "手机计算器和电子表格使用约 15–17 位有效数字的浮点数，大的乘积或乘方的末几位会被舍入。本计算器保留每一位数字，所以它的结果是精确值。"}}, {"@type": "Question", "name": "负数的余数（mod）怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "计算器使用向下取整除法：余数总是与 Y 同号。因此 −7 mod 3 = 2，7 mod −3 = −2，符合定义 X − Y·⌊X ÷ Y⌋。"}}, {"@type": "Question", "name": "100! 有多少位、末尾几个零？", "acceptedAnswer": {"@type": "Answer", "text": "100! ≈ 9.33262 × 10¹⁵⁷，共 158 位，末尾有 24 个零。52!（一副扑克牌的洗牌方式数）有 68 位。"}}]}</script>
 </body>
 </html>
