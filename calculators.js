@@ -2273,13 +2273,39 @@ function pctPageCalc(){
   const a5 = get('pq5a'), b5 = get('pq5b'); setT('pq5r', b5 ? n(a5 / b5 * 100, 4) : '—');
 }
 /* Age calculator */
+/* Age page (upgraded 17 Dec 2026): Gregorian or Hijri (Umm al-Qura) birth date, Hijri age, nominal age (zh),
+   second person's age difference and quick "age on" dates. Every extra element is optional: the page works without it. */
+const CN_YEAR = (function(){ try { const f = new Intl.DateTimeFormat('en-u-ca-chinese', {timeZone:'UTC', year:'numeric'}); return f.resolvedOptions().calendar === 'chinese' ? f : null; } catch(_) { return null; } })();
+function cnYear(date){
+  if(!CN_YEAR) return null;
+  const p = CN_YEAR.formatToParts(date).find(x => x.type === 'relatedYear');
+  return p ? parseInt(p.value, 10) : null;
+}
+function agHijriDiff(a, b){
+  const ah = toHijri(a), bh = toHijri(b); if(!ah || !bh) return null;
+  let y = bh.y - ah.y, m = bh.m - ah.m, d = bh.d - ah.d;
+  if(d < 0){ m -= 1; const pm = bh.m === 1 ? 12 : bh.m - 1, py = bh.m === 1 ? bh.y - 1 : bh.y; d += hijriMonthLength(py, pm); }
+  if(m < 0){ y -= 1; m += 12; }
+  return {y, m, d};
+}
+function agIso(dt){ return dt.toISOString().slice(0, 10); }
 function agePageCalc(){
   if(!$('agBirth')) return;
   const to = $('agTo');
-  if(to && !to.value){ const t = new Date(); to.value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+  if(to && !to.value) to.value = agIso(todayUTC());
+  const ids = ['agYmd','agMonths','agWeeks','agDays','agHours','agNext','agWeekday','agHijri','agHAge','agXu'];
+  const cal = $('agCal') ? spUnitFields('agCal') : 'g';
+  if(cal === 'h' && $('agHy')){
+    const hd = fromHijri(Math.round(get('agHy')), parseInt($('agHm').value, 10), Math.round(get('agHd')));
+    if(!hd){ ids.forEach(id => setT(id, '—')); setT('agYmd', tr('agHBad')); return; }
+    $('agBirth').value = agIso(hd);
+  } else if($('agHy') && HJ_PARTS){
+    /* keep the Hijri fields on the same date, so switching calendars never loses the entry */
+    const a0 = parseDateInput('agBirth'), h = a0 && toHijri(a0);
+    if(h && h.y >= 1343 && h.y <= 1500){ $('agHy').value = h.y; $('agHm').value = h.m; $('agHd').value = h.d; }
+  }
   const a = parseDateInput('agBirth'), b = parseDateInput('agTo');
-  const ids = ['agYmd','agMonths','agWeeks','agDays','agHours','agNext','agWeekday'];
-  if(!a || !b || b < a){ ids.forEach(id => setT(id, '—')); return; }
+  if(!a || !b || b < a){ ids.forEach(id => setT(id, '—')); agSecond(a); return; }
   const r = ymdDiff(a, b), days = Math.round((b - a) / 864e5);
   const loc = pageLangCode() === 'ar' ? 'ar-u-nu-latn' : curLocale();
   setT('agYmd', fmtYMD(r));
@@ -2293,7 +2319,34 @@ function agePageCalc(){
   const left = Math.round((nx - b) / 864e5);
   setT('agNext', left === 0 ? tr('agToday') : fmtUnit(left, 'eosD') + ' · ' + nx.toLocaleDateString(loc, {timeZone:'UTC', day:'numeric', month:'long', year:'numeric'}));
   setT('agWeekday', a.toLocaleDateString(loc, {timeZone:'UTC', weekday:'long'}));
+  if($('agHijri')){
+    const hr = HJ_PARTS ? agHijriDiff(a, b) : null;
+    setT('agHijri', HJ_PARTS && toHijri(a) ? fmtHijri(a) : '—');
+    setT('agHAge', hr ? fmtYMD(hr) : '—');
+  }
+  if($('agXu')){ const ca = cnYear(a), cb = cnYear(b); setT('agXu', ca && cb ? tr('agXuN').replace('{n}', cb - ca + 1) : '—'); }
+  agSecond(a);
 }
+function agSecond(a){
+  if(!$('agBirth2') || !$('agDiff')) return;
+  const c = parseDateInput('agBirth2'), row = $('agDiff').closest('.rrow');
+  if(row) row.hidden = !c;
+  if(!c || !a){ setT('agDiff', '—'); return; }
+  const x = a <= c ? a : c, y = a <= c ? c : a, dd = Math.round((y - x) / 864e5);
+  setT('agDiff', dd === 0 ? tr('agSame') : fmtYMD(ymdDiff(x, y)) + ' (' + fmtUnit(dd, 'eosD') + ') — ' + tr(a < c ? 'agOlder1' : 'agOlder2'));
+}
+/* quick "age on" buttons: today, 1 October (next), 31 December, 1 January next year */
+document.addEventListener('click', e => {
+  const bt = e.target && e.target.closest ? e.target.closest('[data-agto]') : null;
+  if(!bt || !$('agTo')) return;
+  const t = todayUTC(), y = t.getUTCFullYear(), k = bt.getAttribute('data-agto');
+  let d = t;
+  if(k === 'oct1'){ d = new Date(Date.UTC(y, 9, 1, 12)); if(d < t) d = new Date(Date.UTC(y + 1, 9, 1, 12)); }
+  else if(k === 'dec31') d = new Date(Date.UTC(y, 11, 31, 12));
+  else if(k === 'jan1') d = new Date(Date.UTC(y + 1, 0, 1, 12));
+  $('agTo').value = agIso(d);
+  agePageCalc();
+});
 /* Scientific calculator: safe recursive-descent parser (no eval) */
 const SC = { ans: 0, deg: true, hist: [] };
 function scEval(src){
