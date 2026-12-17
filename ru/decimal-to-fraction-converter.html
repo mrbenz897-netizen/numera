@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></div>
   <h1>Перевод десятичной дроби в обыкновенную</h1>
   <p>Переведите десятичную дробь в несократимую обыкновенную, смешанное число и проценты. Периодические дроби тоже переводятся точно: запишите период в скобках. Можно также найти ближайшую дробь с ограниченным знаменателем.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="dtf">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Конечная десятичная дробь с k знаками после запятой равна числу из её цифр, делённому на 10^k, с сокращением на НОД. Для периодической дроби из цифр до конца первого периода вычитают цифры до периода и делят на столько девяток, сколько цифр в периоде, и столько нулей, сколько цифр между запятой и периодом. Приближение — наилучшее рациональное (цепные дроби) со знаменателем не больше предела.</span></p>
 </div>
+
+<!--dtr-->
+<div class="calc" id="dtr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Дробь в десятичную (с периодом)</h2></div>
+  <p class="desc">Нужно наоборот? Введите числитель и знаменатель — получите точную десятичную дробь с периодом в скобках, проценты и смешанное число.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtrN">Числитель</label><input id="dtrN" type="number" step="1" value="17" inputmode="decimal"></div>
+    <div class="field"><label for="dtrD">Знаменатель</label><input id="dtrD" type="number" step="1" value="12" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Точная десятичная</span><span class="big" id="dtrX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Округлённо (6 знаков)</span><b id="dtrR" dir="ltr">—</b></div>
+    <div class="rrow"><span>В процентах</span><b id="dtrP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Несократимая / смешанное число</span><b id="dtrM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Деление столбиком: когда остаток повторяется, цифры между его появлениями повторяются бесконечно — здесь они в скобках, 0,41(6) значит 0,41666… Несократимая дробь даёт конечную десятичную, только если у знаменателя нет простых множителей, кроме 2 и 5.</span></p>
+</div>
+<!--/dtr-->
 
 <article class="article"><div class="article-body">
   <h2>Частые десятичные дроби</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Как ввести периодическую дробь?</div><div class="faq-a">Период в скобках: 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110.</div></div>
   <div class="faq-item"><div class="faq-q">Правда ли, что 0,999… = 1?</div><div class="faq-a">Да: 0,(9) = 9/9 = 1, калькулятор это тоже показывает.</div></div>
   <div class="faq-item"><div class="faq-q">Как найти ближайшую дробь в шестнадцатых?</div><div class="faq-a">Укажите наибольший знаменатель 16 — появятся лучшая дробь и погрешность.</div></div>
+  <div class="faq-item"><div class="faq-q">Как перевести обыкновенную дробь в периодическую десятичную?</div><div class="faq-a">Делите числитель на знаменатель, следя за остатками. 17 ÷ 12 = 1,41666…, записывается 1,41(6), так как повторяется 6; это 141,67 % и 1 5/12. У 1/7 = 0,(142857) период из шести цифр.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -184,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Перевод десятичной дроби в обыкновенную","item":"https://calcrely.com/ru/decimal-to-fraction-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Перевод десятичной дроби в обыкновенную","url":"https://calcrely.com/ru/decimal-to-fraction-converter.html","description":"Бесплатный калькулятор: перевод десятичной дроби в обыкновенную, включая периодические вида 0,(3) или 1,2(45).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько будет 0,375 в виде дроби?", "acceptedAnswer": {"@type": "Answer", "text": "375/1000, после сокращения 3/8."}}, {"@type": "Question", "name": "Как ввести периодическую дробь?", "acceptedAnswer": {"@type": "Answer", "text": "Период в скобках: 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110."}}, {"@type": "Question", "name": "Правда ли, что 0,999… = 1?", "acceptedAnswer": {"@type": "Answer", "text": "Да: 0,(9) = 9/9 = 1, калькулятор это тоже показывает."}}, {"@type": "Question", "name": "Как найти ближайшую дробь в шестнадцатых?", "acceptedAnswer": {"@type": "Answer", "text": "Укажите наибольший знаменатель 16 — появятся лучшая дробь и погрешность."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Перевод десятичной дроби в обыкновенную","item":"https://calcrely.com/ru/decimal-to-fraction-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Перевод десятичной дроби в обыкновенную","url":"https://calcrely.com/ru/decimal-to-fraction-converter.html","description":"Бесплатный калькулятор: перевод десятичной дроби в обыкновенную, включая периодические вида 0,(3) или 1,2(45).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько будет 0,375 в виде дроби?", "acceptedAnswer": {"@type": "Answer", "text": "375/1000, после сокращения 3/8."}}, {"@type": "Question", "name": "Как ввести периодическую дробь?", "acceptedAnswer": {"@type": "Answer", "text": "Период в скобках: 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110."}}, {"@type": "Question", "name": "Правда ли, что 0,999… = 1?", "acceptedAnswer": {"@type": "Answer", "text": "Да: 0,(9) = 9/9 = 1, калькулятор это тоже показывает."}}, {"@type": "Question", "name": "Как найти ближайшую дробь в шестнадцатых?", "acceptedAnswer": {"@type": "Answer", "text": "Укажите наибольший знаменатель 16 — появятся лучшая дробь и погрешность."}}, {"@type": "Question", "name": "Как перевести обыкновенную дробь в периодическую десятичную?", "acceptedAnswer": {"@type": "Answer", "text": "Делите числитель на знаменатель, следя за остатками. 17 ÷ 12 = 1,41666…, записывается 1,41(6), так как повторяется 6; это 141,67 % и 1 5/12. У 1/7 = 0,(142857) период из шести цифр."}}]}</script>
 </body>
 </html>

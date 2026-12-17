@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>حاسبة عمر النصف</h1>
   <p>أدخل الكمية الابتدائية وعمر النصف والزمن المنقضي (بوحدة الزمن نفسها للاثنين: ثوانٍ أو ساعات أو أيام أو سنوات)، وستعرف أيضًا الزمن اللازم للوصول إلى نسبة متبقية تحددها.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>N = N₀ × 0.5^(t ÷ T½). وثابت التحلل λ = ln 2 ÷ T½ ومتوسط العمر τ = 1 ÷ λ. والزمن للوصول إلى p % = T½ × log₂(100 ÷ p). ونتائج الزمن بالوحدة التي أدخلتها.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>إيجاد عمر النصف من قياسين</h2></div>
+  <p class="desc">قست كمية أو نشاطًا أو تركيزًا مرتين؟ أدخل القراءة الأولى والثانية والزمن بينهما لتحسب عمر النصف.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">القياس الأول</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hlxB">القياس الثاني الأقل</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="hlxT">الزمن بين القياسين</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">عمر النصف <span dir="ltr">T½</span></span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>عدد أعمار النصف المنقضية</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>ثابت الاضمحلال λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>الزمن من القياس الأول حتى <span dir="ltr">1%</span></span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المعادلة: <span dir="ltr" style="white-space:nowrap">T½ = t × ln 2 ÷ ln(N₁ ÷ N₂)</span>، فالرمز <span dir="ltr">t</span> هو الزمن بين القياسين، والرمز <span dir="ltr">N₁</span> هو القياس الأول، والرمز <span dir="ltr">N₂</span> هو القياس الثاني. ويمكن استخدام أي وحدة للقراءات مثل الجرام أو البيكريل أو المليجرام لكل لتر بشرط أن تكون واحدة في القياسين، ويظهر عمر النصف بوحدة الزمن التي أدخلتها. والحساب يفترض اضمحلالًا أسيًا بسيطًا، فقراءتان متقاربتان فيهما تذبذب تعطيان نتيجة تقريبية.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>ما معنى عمر النصف؟</h2>
   <p>تعرّف هيئة التنظيم النووي الأمريكية (NRC) عمر النصف الإشعاعي بأنه الزمن اللازم لتحلل نصف ذرات نظير مشع معيّن إلى نظير آخر، ولكل نظير عمر نصف خاص به يتراوح بين أجزاء من مليون من الثانية ومليارات السنين. والقاعدة الأسية نفسها تصف أي كمية تتناقص بنسبة ثابتة في وحدة الزمن، مثل تركيز دواء في الدم (عمر النصف الحيوي).</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">بعد كم عمر نصف تختفي المادة؟</div><div class="faq-a">رياضيًا لا تصل إلى الصفر تمامًا؛ بعد 7 أعمار نصف يتبقى أقل من 1 % وبعد 10 أقل من 0.1 %.</div></div>
   <div class="faq-item"><div class="faq-q">ما العلاقة بين عمر النصف وثابت التحلل؟</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½، وT½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">ما وحدة الزمن التي أستخدمها؟</div><div class="faq-a">أي وحدة، بشرط أن يكون عمر النصف والزمن المنقضي بالوحدة نفسها، وتظهر النتائج بها.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب عمر النصف من قياسين؟</div><div class="faq-a">اقسم الزمن المنقضي على عدد مرات التنصيف. فالانخفاض من 100 إلى 30 خلال 10 ساعات يساوي <span dir="ltr">1.737</span> عمر نصف، فيكون عمر النصف <span dir="ltr">10 ÷ 1.737</span> أي نحو <span dir="ltr">5.757</span> ساعة، ويلزم نحو <span dir="ltr">38.25</span> ساعة للوصول إلى <span dir="ltr">1%</span> من البداية.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة عمر النصف","item":"https://calcrely.com/ar/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة عمر النصف","url":"https://calcrely.com/ar/half-life-calculator.html","description":"حاسبة عمر النصف مجانًا: احسب الكمية المتبقية بعد أي زمن ونسبة المتبقي وعدد أعمار النصف وثابت التحلل ومتوسط العمر، والزمن اللازم للوصول إلى نسبة تختارها.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب الكمية المتبقية بعد زمن معيّن؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب الكمية الابتدائية في 0.5 مرفوعة إلى (الزمن المنقضي ÷ عمر النصف). مثال: 100 × 0.5^(11,460 ÷ 5,730) = 25."}}, {"@type": "Question", "name": "بعد كم عمر نصف تختفي المادة؟", "acceptedAnswer": {"@type": "Answer", "text": "رياضيًا لا تصل إلى الصفر تمامًا؛ بعد 7 أعمار نصف يتبقى أقل من 1 % وبعد 10 أقل من 0.1 %."}}, {"@type": "Question", "name": "ما العلاقة بين عمر النصف وثابت التحلل؟", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½، وT½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "ما وحدة الزمن التي أستخدمها؟", "acceptedAnswer": {"@type": "Answer", "text": "أي وحدة، بشرط أن يكون عمر النصف والزمن المنقضي بالوحدة نفسها، وتظهر النتائج بها."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة عمر النصف","item":"https://calcrely.com/ar/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة عمر النصف","url":"https://calcrely.com/ar/half-life-calculator.html","description":"حاسبة عمر النصف مجانًا: احسب الكمية المتبقية بعد أي زمن ونسبة المتبقي وعدد أعمار النصف وثابت التحلل ومتوسط العمر، والزمن اللازم للوصول إلى نسبة تختارها.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب الكمية المتبقية بعد زمن معيّن؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب الكمية الابتدائية في 0.5 مرفوعة إلى (الزمن المنقضي ÷ عمر النصف). مثال: 100 × 0.5^(11,460 ÷ 5,730) = 25."}}, {"@type": "Question", "name": "بعد كم عمر نصف تختفي المادة؟", "acceptedAnswer": {"@type": "Answer", "text": "رياضيًا لا تصل إلى الصفر تمامًا؛ بعد 7 أعمار نصف يتبقى أقل من 1 % وبعد 10 أقل من 0.1 %."}}, {"@type": "Question", "name": "ما العلاقة بين عمر النصف وثابت التحلل؟", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½، وT½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "ما وحدة الزمن التي أستخدمها؟", "acceptedAnswer": {"@type": "Answer", "text": "أي وحدة، بشرط أن يكون عمر النصف والزمن المنقضي بالوحدة نفسها، وتظهر النتائج بها."}}, {"@type": "Question", "name": "كيف أحسب عمر النصف من قياسين؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الزمن المنقضي على عدد مرات التنصيف. فالانخفاض من 100 إلى 30 خلال 10 ساعات يساوي 1.737 عمر نصف، فيكون عمر النصف 10 ÷ 1.737 أي نحو 5.757 ساعة، ويلزم نحو 38.25 ساعة للوصول إلى 1% من البداية."}}]}</script>
 </body>
 </html>

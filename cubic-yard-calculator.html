@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
   <h1>Cubic Yard Calculator</h1>
   <p>Bulk materials such as concrete, topsoil, gravel and mulch are sold by the cubic yard in the U.S. Enter the size and depth of your area — rectangular or round — and get the volume in cubic yards, cubic feet and cubic meters, plus how much to order.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="cyd">
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Volume = length × width × depth (or π × (diameter ÷ 2)² × depth for a circle) × quantity, with every dimension converted to meters using exact factors (1 ft = 0.3048 m, 1 in = 0.0254 m). 1 yd³ = 27 ft³ = 0.764554857984 m³. Order quantity = volume × (1 + extra ÷ 100). Cost = order quantity × price per yd³ or m³.</span></p>
 </div>
 
+<!--cyb-->
+<div class="calc" id="cyb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Weight, Bags and Truckloads</h2></div>
+  <p class="desc">Know the cubic yards? See roughly what the material weighs, how many bags it would take and how many truckloads to order.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cybV">Volume (cubic yards)</label><input id="cybV" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cybM">Material</label><select id="cybM"><option value="2000">Topsoil</option><option value="600">Mulch</option><option value="2800" selected>Gravel</option><option value="2700">Sand</option><option value="4000">Concrete</option></select></div>
+    <div class="field"><label for="cybBs">Bag size (cubic feet)</label><input id="cybBs" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="cybT">Truck capacity (cubic yards)</label><input id="cybT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Approximate weight (US tons)</span><span class="big" id="cybW" dir="ltr">—</span></div>
+    <div class="rrow"><span>Approximate weight (metric tonnes)</span><b id="cybMt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Bags needed</span><b id="cybB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Truckloads</span><b id="cybTr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cybMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Typical dry weights per cubic yard: topsoil about 2,000 lb, mulch about 600 lb, gravel about 2,800 lb, sand about 2,700 lb and concrete about 4,000 lb. Moisture and grading change this a lot, so use the supplier’s figure when you have it, and check the truck’s weight limit as well as its volume. One cubic yard is 27 cubic feet.</span></p>
+</div>
+<!--/cyb-->
+
 <article class="article"><div class="article-body">
   <h2>Cubic yards from feet and inches</h2>
   <p>A 10 × 10 ft area 4 in deep holds 10 × 10 × (4 ÷ 12) = 33.33 ft³. Dividing by 27 gives 1.23 cubic yards (0.94 m³). With 10 % extra you would order about 1.36 yd³, and at 150 per yard that is roughly 203.70. Two round pads 10 ft across and 6 in deep need about 2.91 yd³.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Depth over 100 ft²</th><th>yd³</th><th>ft³</th><th>m³</th></tr></thead><tbody><tr><td>2 in</td><td dir="ltr">0.62</td><td dir="ltr">16.67</td><td dir="ltr">0.47</td></tr><tr><td>3 in</td><td dir="ltr">0.93</td><td dir="ltr">25.00</td><td dir="ltr">0.71</td></tr><tr><td>4 in</td><td dir="ltr">1.23</td><td dir="ltr">33.33</td><td dir="ltr">0.94</td></tr><tr><td>6 in</td><td dir="ltr">1.85</td><td dir="ltr">50.00</td><td dir="ltr">1.42</td></tr><tr><td>12 in</td><td dir="ltr">3.70</td><td dir="ltr">100.00</td><td dir="ltr">2.83</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">How many cubic feet are in a cubic yard?</div><div class="faq-a">Exactly 27, because a yard is 3 feet and 3 × 3 × 3 = 27.</div></div>
   <div class="faq-item"><div class="faq-q">How many square feet does a cubic yard cover?</div><div class="faq-a">About 324 ft² at 1 in deep, 108 ft² at 3 in and 81 ft² at 4 in.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert cubic yards to cubic meters?</div><div class="faq-a">Multiply by 0.764554857984; 1 m³ is about 1.308 yd³.</div></div>
+  <div class="faq-item"><div class="faq-q">How much does 5 cubic yards of gravel weigh?</div><div class="faq-a">About 7 US tons (6.35 metric tonnes) at roughly 2,800 lb per cubic yard. In 2 cubic foot bags it would be 68 bags, so for that much it is usually cheaper to order one truckload.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,7 +216,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Cubic Yard Calculator","item":"https://calcrely.com/cubic-yard-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Cubic Yard Calculator","url":"https://calcrely.com/cubic-yard-calculator.html","description":"Free cubic yard calculator: enter length, width (or diameter) and depth in feet, inches, yards or meters to get cubic yards, cubic feet and cubic meters.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate cubic yards?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply length × width × depth in feet to get cubic feet, then divide by 27. A 10 × 10 ft area 4 in deep is 33.33 ft³ ÷ 27 = 1.23 yd³."}}, {"@type": "Question", "name": "How many cubic feet are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 27, because a yard is 3 feet and 3 × 3 × 3 = 27."}}, {"@type": "Question", "name": "How many square feet does a cubic yard cover?", "acceptedAnswer": {"@type": "Answer", "text": "About 324 ft² at 1 in deep, 108 ft² at 3 in and 81 ft² at 4 in."}}, {"@type": "Question", "name": "How do I convert cubic yards to cubic meters?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 0.764554857984; 1 m³ is about 1.308 yd³."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Cubic Yard Calculator","item":"https://calcrely.com/cubic-yard-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Cubic Yard Calculator","url":"https://calcrely.com/cubic-yard-calculator.html","description":"Free cubic yard calculator: enter length, width (or diameter) and depth in feet, inches, yards or meters to get cubic yards, cubic feet and cubic meters.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate cubic yards?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply length × width × depth in feet to get cubic feet, then divide by 27. A 10 × 10 ft area 4 in deep is 33.33 ft³ ÷ 27 = 1.23 yd³."}}, {"@type": "Question", "name": "How many cubic feet are in a cubic yard?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 27, because a yard is 3 feet and 3 × 3 × 3 = 27."}}, {"@type": "Question", "name": "How many square feet does a cubic yard cover?", "acceptedAnswer": {"@type": "Answer", "text": "About 324 ft² at 1 in deep, 108 ft² at 3 in and 81 ft² at 4 in."}}, {"@type": "Question", "name": "How do I convert cubic yards to cubic meters?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 0.764554857984; 1 m³ is about 1.308 yd³."}}, {"@type": "Question", "name": "How much does 5 cubic yards of gravel weigh?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 US tons (6.35 metric tonnes) at roughly 2,800 lb per cubic yard. In 2 cubic foot bags it would be 68 bags, so for that much it is usually cheaper to order one truckload."}}]}</script>
 </body>
 </html>

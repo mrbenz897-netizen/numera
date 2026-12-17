@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>Calculateur de demi-vie</h1>
   <p>Saisissez la quantité initiale, la demi-vie et le temps écoulé (dans la même unité : secondes, heures, jours ou années). Vous obtenez aussi le temps nécessaire pour atteindre un pourcentage cible.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>N = N₀ × 0,5^(t ÷ T½). Constante de désintégration λ = ln 2 ÷ T½, vie moyenne τ = 1 ÷ λ. Temps pour atteindre p % = T½ × log₂(100 ÷ p). Les durées sont dans l’unité saisie.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Trouver la demi-vie à partir de deux mesures</h2></div>
+  <p class="desc">Vous avez mesuré deux fois une quantité, une activité ou une concentration ? Saisissez les deux valeurs et le temps écoulé pour obtenir la demi-vie.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">Première mesure</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="hlxB">Deuxième mesure (plus faible)</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hlxT">Temps entre les deux</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Demi-vie T½</span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Demi-vies écoulées</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Constante de désintégration λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Temps depuis la 1re mesure jusqu’à 1 %</span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>T½ = t × ln 2 ÷ ln(première ÷ deuxième). Toute unité convient pour les mesures (grammes, becquerels, mg/L) si elle est la même pour les deux ; la demi-vie s’affiche dans l’unité de temps saisie. Le calcul suppose une décroissance exponentielle simple : deux mesures bruitées et rapprochées donnent un résultat approximatif.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>Ce que signifie la demi-vie</h2>
   <p>La Commission de réglementation nucléaire des États-Unis (NRC) définit la demi-vie radiologique comme le temps nécessaire pour que la moitié des atomes d’un radio-isotope donné se désintègre en un autre isotope ; chaque radio-isotope a sa propre demi-vie, de quelques millionièmes de seconde à des milliards d’années. La même loi exponentielle décrit toute grandeur qui diminue d’une fraction fixe par unité de temps, comme la concentration d’un médicament dans le sang.</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Au bout de combien de demi-vies une substance a-t-elle disparu ?</div><div class="faq-a">Mathématiquement jamais totalement. Après 7 demi-vies il reste moins de 1 %, après 10 moins de 0,1 %.</div></div>
   <div class="faq-item"><div class="faq-q">Quel lien entre demi-vie et constante de désintégration ?</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ et T½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle unité de temps utiliser ?</div><div class="faq-a">N’importe laquelle, à condition que la demi-vie et le temps écoulé soient dans la même unité. Les résultats sont exprimés dans cette unité.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer une demi-vie à partir de deux mesures ?</div><div class="faq-a">Divisez le temps écoulé par le nombre de divisions par deux. Passer de 100 à 30 en 10 heures représente ln(100 ÷ 30) ÷ ln 2 = 1,737 demi-vie, donc T½ = 10 ÷ 1,737 ≈ 5,757 heures ; il faut environ 38,25 heures pour atteindre 1 % du départ.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -186,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de demi-vie","item":"https://calcrely.com/fr/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculateur de demi-vie","url":"https://calcrely.com/fr/half-life-calculator.html","description":"Calculateur de demi-vie gratuit : quantité restante après un temps donné, fraction restante, nombre de demi-vies, constante de désintégration.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la quantité restante ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez la quantité initiale par 0,5 puissance (temps écoulé ÷ demi-vie). Exemple : 100 × 0,5^(11 460 ÷ 5 730) = 25."}}, {"@type": "Question", "name": "Au bout de combien de demi-vies une substance a-t-elle disparu ?", "acceptedAnswer": {"@type": "Answer", "text": "Mathématiquement jamais totalement. Après 7 demi-vies il reste moins de 1 %, après 10 moins de 0,1 %."}}, {"@type": "Question", "name": "Quel lien entre demi-vie et constante de désintégration ?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ et T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Quelle unité de temps utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "N’importe laquelle, à condition que la demi-vie et le temps écoulé soient dans la même unité. Les résultats sont exprimés dans cette unité."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de demi-vie","item":"https://calcrely.com/fr/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de demi-vie","url":"https://calcrely.com/fr/half-life-calculator.html","description":"Calculateur de demi-vie gratuit : quantité restante après un temps donné, fraction restante, nombre de demi-vies, constante de désintégration.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la quantité restante ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez la quantité initiale par 0,5 puissance (temps écoulé ÷ demi-vie). Exemple : 100 × 0,5^(11 460 ÷ 5 730) = 25."}}, {"@type": "Question", "name": "Au bout de combien de demi-vies une substance a-t-elle disparu ?", "acceptedAnswer": {"@type": "Answer", "text": "Mathématiquement jamais totalement. Après 7 demi-vies il reste moins de 1 %, après 10 moins de 0,1 %."}}, {"@type": "Question", "name": "Quel lien entre demi-vie et constante de désintégration ?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ et T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Quelle unité de temps utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "N’importe laquelle, à condition que la demi-vie et le temps écoulé soient dans la même unité. Les résultats sont exprimés dans cette unité."}}, {"@type": "Question", "name": "Comment calculer une demi-vie à partir de deux mesures ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le temps écoulé par le nombre de divisions par deux. Passer de 100 à 30 en 10 heures représente ln(100 ÷ 30) ÷ ln 2 = 1,737 demi-vie, donc T½ = 10 ÷ 1,737 ≈ 5,757 heures ; il faut environ 38,25 heures pour atteindre 1 % du départ."}}]}</script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>Time Zone Converter</h1>
   <p>Choose a date and time and the city it refers to, then the city you want to convert to. Daylight saving time is applied automatically for the date you choose.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -121,6 +121,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The local time is turned into UTC using the offset of the first zone on that date, then shown in the second zone with its own offset on that date. Offsets come from the IANA time zone database, so daylight-saving changes are included.</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Flight Arrival Time Across Time Zones</h2></div>
+  <p class="desc">What local time will you land? Enter the departure time, the UTC offset at departure (for example 3 for Riyadh, 5.5 for India), the flight time and the UTC offset at arrival.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">Departure time (local)</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">Departure UTC offset (hours)</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">Flight time: hours</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">Flight time: minutes</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">Arrival UTC offset (hours)</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Local arrival time</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Arrival day</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>Arrival in UTC</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Clock change</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Arrival = departure − departure offset + flight time + arrival offset. Use the offsets that apply on the travel date (check the table above for summer time). Offsets like 5.5 or 5.75 are fine. Airline timetables already show local times, so this is for checking or planning connections.</span></p>
+  <div hidden><span data-tr="tzmS">same day</span><span data-tr="tzmN">next day</span><span data-tr="tzmP">previous day</span><span data-tr="tzmX">{n} days later</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>UTC offsets in winter and summer</h2>
@@ -144,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Does the converter handle daylight saving time?</div><div class="faq-a">Yes. It uses the offset that applies on the exact date you choose.</div></div>
   <div class="faq-item"><div class="faq-q">What does UTC mean?</div><div class="faq-a">Coordinated Universal Time, the world’s reference time. Time zones are written as UTC plus or minus hours, for example UTC+3.</div></div>
   <div class="faq-item"><div class="faq-q">Why do some zones have half hours?</div><div class="faq-a">Some countries chose offsets of 30 minutes, for example India at UTC+5:30.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I work out the local arrival time of a flight?</div><div class="faq-a">Convert the departure to UTC, add the flight time, then apply the arrival offset. Leaving at 23:30 at UTC+3 is 20:30 UTC; after 6 h 45 min it is 03:15 UTC, which is 04:15 the next day at UTC+1. Your watch moves back 2 hours.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -185,7 +210,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Time Zone Converter","item":"https://calcrely.com/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Time Zone Converter","url":"https://calcrely.com/time-zone-converter.html","description":"Free time zone converter: pick a date and time in one city and see the exact time in another, the hour difference and UTC offsets.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the time difference between Riyadh and London?", "acceptedAnswer": {"@type": "Answer", "text": "Riyadh is UTC+3 all year. London is UTC+0 in winter and UTC+1 in summer, so Riyadh is 3 hours ahead in winter and 2 hours ahead in summer."}}, {"@type": "Question", "name": "Does the converter handle daylight saving time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the offset that applies on the exact date you choose."}}, {"@type": "Question", "name": "What does UTC mean?", "acceptedAnswer": {"@type": "Answer", "text": "Coordinated Universal Time, the world’s reference time. Time zones are written as UTC plus or minus hours, for example UTC+3."}}, {"@type": "Question", "name": "Why do some zones have half hours?", "acceptedAnswer": {"@type": "Answer", "text": "Some countries chose offsets of 30 minutes, for example India at UTC+5:30."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Time Zone Converter","item":"https://calcrely.com/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Time Zone Converter","url":"https://calcrely.com/time-zone-converter.html","description":"Free time zone converter: pick a date and time in one city and see the exact time in another, the hour difference and UTC offsets.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the time difference between Riyadh and London?", "acceptedAnswer": {"@type": "Answer", "text": "Riyadh is UTC+3 all year. London is UTC+0 in winter and UTC+1 in summer, so Riyadh is 3 hours ahead in winter and 2 hours ahead in summer."}}, {"@type": "Question", "name": "Does the converter handle daylight saving time?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the offset that applies on the exact date you choose."}}, {"@type": "Question", "name": "What does UTC mean?", "acceptedAnswer": {"@type": "Answer", "text": "Coordinated Universal Time, the world’s reference time. Time zones are written as UTC plus or minus hours, for example UTC+3."}}, {"@type": "Question", "name": "Why do some zones have half hours?", "acceptedAnswer": {"@type": "Answer", "text": "Some countries chose offsets of 30 minutes, for example India at UTC+5:30."}}, {"@type": "Question", "name": "How do I work out the local arrival time of a flight?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the departure to UTC, add the flight time, then apply the arrival offset. Leaving at 23:30 at UTC+3 is 20:30 UTC; after 6 h 45 min it is 03:15 UTC, which is 04:15 the next day at UTC+1. Your watch moves back 2 hours."}}]}</script>
 </body>
 </html>

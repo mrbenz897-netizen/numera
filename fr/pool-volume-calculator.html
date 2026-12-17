@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v11M16 4v11M8 8h8M8 12h8"/><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg></div>
   <h1>Calculateur de volume de piscine</h1>
   <p>Le volume de la piscine sert à doser le chlore et les produits, à choisir la pompe ou le chauffage et à estimer la facture d’eau. Saisissez la forme, les dimensions et les profondeurs pour obtenir le volume en litres, m³ et gallons.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="plv">
@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Profondeur moyenne = (petit bain + grand bain) ÷ 2. Surface : rectangle = L × l ; ronde = π × (diamètre ÷ 2)² ; ovale = π × L × l ÷ 4. Volume = surface × profondeur moyenne. 1 m³ = 1 000 L ; 1 ft³ = 7,4805 gallons US (28,316847 L ÷ 3,785412 L). Remplissage = volume ÷ débit.</span></p>
 </div>
 
+<!--phx-->
+<div class="calc" id="phx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Énergie et coût pour chauffer la piscine</h2></div>
+  <p class="desc">Combien coûte le fait de réchauffer l’eau de quelques degrés ? Saisissez le volume, la hausse de température, le rendement et la puissance du chauffage et le prix de l’énergie. Changer d’unités convertit les valeurs saisies.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="phxU">Unités</label><select id="phxU"><option value="m" selected>Litres et °C</option><option value="us">Gallons US et °F</option></select></div>
+    <div class="field"><label for="phxV">Volume de la piscine</label><input id="phxV" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="phxT">Hausse de température</label><input id="phxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxC">COP ou rendement du chauffage</label><input id="phxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxK">Puissance de chauffe (kW)</label><input id="phxK" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="phxP">Prix de l’énergie par kWh</label><input id="phxP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Coût de l’énergie</span><span class="big" id="phxCst" dir="ltr">—</span></div>
+    <div class="rrow"><span>Chaleur nécessaire</span><b id="phxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Énergie consommée</span><b id="phxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Durée de fonctionnement</span><b id="phxHr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="phxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaleur = masse d’eau × 4,186 kJ par kg et par °C × hausse de température ; 1 kWh vaut 3 600 kJ. Une pompe à chaleur a un COP d’environ 4 à 6 par temps doux, un réchauffeur électrique 1 et un chauffage au gaz environ 0,8 à 0,95 (saisissez alors le prix du gaz au kWh). Les pertes pendant la chauffe ne sont pas comptées ; sans bâche, par nuit fraîche et ventée, elles peuvent être importantes.</span></p>
+</div>
+<!--/phx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple : piscine de 8 × 4 m</h2>
   <p>Une piscine rectangulaire de 8 × 4 m avec 1,5 m de profondeur moyenne contient 8 × 4 × 1,5 = 48 m³, soit 48 000 litres. Un tuyau débitant 40 litres par minute met environ 20 heures à la remplir. Le tableau donne des tailles américaines courantes en gallons.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Piscine</th><th>Gallons à 4 ft de profondeur moyenne</th><th>Gallons à 5,5 ft de profondeur moyenne</th></tr></thead><tbody><tr><td>24 × 12 ft</td><td dir="ltr">8 618</td><td dir="ltr">11 849</td></tr><tr><td>32 × 16 ft</td><td dir="ltr">15 320</td><td dir="ltr">21 065</td></tr><tr><td>40 × 20 ft</td><td dir="ltr">23 938</td><td dir="ltr">32 914</td></tr><tr><td>Ø 18 ft</td><td dir="ltr">7 614</td><td dir="ltr">10 470</td></tr><tr><td>Ø 24 ft</td><td dir="ltr">13 536</td><td dir="ltr">18 613</td></tr><tr><td>30 × 15 ft (ovale)</td><td dir="ltr">10 575</td><td dir="ltr">14 541</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Comment calculer le volume ?</div><div class="faq-a">Surface × profondeur moyenne ; 1 m³ = 1 000 litres.</div></div>
   <div class="faq-item"><div class="faq-q">Et pour un fond en pente ?</div><div class="faq-a">Utilisez la moyenne des deux profondeurs.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de temps pour remplir ?</div><div class="faq-a">Volume ÷ débit : 48 000 L à 40 L/min ≈ 20 heures.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien coûte le chauffage d’une piscine de 5 degrés ?</div><div class="faq-a">Une piscine de 50 000 litres demande environ 290,7 kWh de chaleur pour 5 °C. Avec une pompe à chaleur de COP 5, cela fait environ 58,1 kWh d’électricité, soit 17,44 à 0,30 le kWh, et environ 24,2 heures pour un appareil de 12 kW, hors pertes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -189,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de volume de piscine","item":"https://calcrely.com/fr/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de volume de piscine","url":"https://calcrely.com/fr/pool-volume-calculator.html","description":"Calculateur de volume de piscine gratuit : litres, m³ ou gallons d’une piscine rectangulaire, ronde ou ovale à partir des dimensions et des profondeurs.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de litres dans une piscine de 8 × 4 m et 1,5 m de profondeur ?", "acceptedAnswer": {"@type": "Answer", "text": "48 000 litres (48 m³)."}}, {"@type": "Question", "name": "Comment calculer le volume ?", "acceptedAnswer": {"@type": "Answer", "text": "Surface × profondeur moyenne ; 1 m³ = 1 000 litres."}}, {"@type": "Question", "name": "Et pour un fond en pente ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez la moyenne des deux profondeurs."}}, {"@type": "Question", "name": "Combien de temps pour remplir ?", "acceptedAnswer": {"@type": "Answer", "text": "Volume ÷ débit : 48 000 L à 40 L/min ≈ 20 heures."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de volume de piscine","item":"https://calcrely.com/fr/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de volume de piscine","url":"https://calcrely.com/fr/pool-volume-calculator.html","description":"Calculateur de volume de piscine gratuit : litres, m³ ou gallons d’une piscine rectangulaire, ronde ou ovale à partir des dimensions et des profondeurs.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de litres dans une piscine de 8 × 4 m et 1,5 m de profondeur ?", "acceptedAnswer": {"@type": "Answer", "text": "48 000 litres (48 m³)."}}, {"@type": "Question", "name": "Comment calculer le volume ?", "acceptedAnswer": {"@type": "Answer", "text": "Surface × profondeur moyenne ; 1 m³ = 1 000 litres."}}, {"@type": "Question", "name": "Et pour un fond en pente ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez la moyenne des deux profondeurs."}}, {"@type": "Question", "name": "Combien de temps pour remplir ?", "acceptedAnswer": {"@type": "Answer", "text": "Volume ÷ débit : 48 000 L à 40 L/min ≈ 20 heures."}}, {"@type": "Question", "name": "Combien coûte le chauffage d’une piscine de 5 degrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Une piscine de 50 000 litres demande environ 290,7 kWh de chaleur pour 5 °C. Avec une pompe à chaleur de COP 5, cela fait environ 58,1 kWh d’électricité, soit 17,44 à 0,30 le kWh, et environ 24,2 heures pour un appareil de 12 kW, hors pertes."}}]}</script>
 </body>
 </html>

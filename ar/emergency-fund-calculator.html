@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>حاسبة صندوق الطوارئ</h1>
   <p>ما الحجم المناسب لصندوق الطوارئ؟ أدخل مصاريفك الشهرية الأساسية — السكن والفواتير والطعام والمواصلات والتأمين والحد الأدنى لأقساط الديون — وعدد الأشهر التي تريد تغطيتها، لتحصل على مبلغ مستهدف وجدول زمني للوصول إليه.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -132,6 +132,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المصاريف الأساسية الشهرية = مجموع الحقول. الهدف = المصاريف الشهرية × عدد الأشهر. المتبقي = الهدف − المدخرات الحالية (لا يقل عن صفر). التغطية = المدخرات ÷ المصاريف الشهرية. الأشهر حتى الهدف = المتبقي ÷ الادخار الشهري مقرّبة لأعلى.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>كم شهرًا يكفيك صندوق الطوارئ؟</h2></div>
+  <p class="desc">لو فقدت عملك غدًا فغالبًا سيبقى لك دخل ما، مثل تعويض البطالة أو راتب شريك الحياة، ويمكنك تقليل بعض المصروفات. اعرف كم شهرًا تكفيك مدخراتك فعلًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">مدخرات الطوارئ</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="efmE">المصروفات الأساسية شهريًا</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="efmI">الدخل الذي سيستمر شهريًا</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="efmC">نسبة ما يمكنك تقليله من المصروفات ٪</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">تكفيك مدخراتك</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>العجز الشهري</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>ما توفره شهريًا بالتقليل</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>مع هذا التقليل</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>عدد الشهور = المدخرات ÷ الفرق بين المصروفات والدخل. ويُطبَّق التقليل على المصروفات الأساسية فقط. والحساب لا يشمل أرباح المدخرات ويفترض ثبات المصروفات والدخل، فاعتبر النتيجة تقديرًا واترك هامش أمان.</span></p>
+  <div hidden><span data-tr="efmMo">{n} شهر</span><span data-tr="efmInf">إلى أجل غير محدد، فالدخل يغطي المصروفات</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>كم تحتاج؟</h2>
   <p>لا يوجد رقم واحد صحيح للجميع: يقترح مكتب حماية المستهلك المالي الأمريكي (CFPB) أن تبني هدفك على المصاريف المفاجئة التي واجهتها فعلًا — إصلاح السيارة أو فاتورة طبية أو جهاز معطل أو انقطاع الدخل. ويستخدم كثيرون 3 إلى 6 أشهر من المصاريف الأساسية هدفًا. في المثال الافتراضي المصاريف الأساسية 3,250 شهريًا، فهدف 3 أشهر 9,750 وهدف 6 أشهر 19,500.</p>
@@ -154,6 +177,7 @@
   <div class="faq-item"><div class="faq-q">ما المصاريف الأساسية؟</div><div class="faq-a">السكن والفواتير والبقالة والمواصلات والتأمين والحد الأدنى لأقساط الديون وأي فاتورة لا يمكن إيقافها.</div></div>
   <div class="faq-item"><div class="faq-q">كم من الوقت أحتاج لبنائه؟</div><div class="faq-a">اقسم المتبقي على ما تدخره شهريًا: ‏16,500 ÷ 400 ≈ 42 شهرًا في المثال.</div></div>
   <div class="faq-item"><div class="faq-q">هل أسدد الديون أولًا أم أدخر؟</div><div class="faq-a">كثيرون يبنون أولًا صندوقًا صغيرًا حتى لا تذهب الفاتورة المفاجئة إلى بطاقة الائتمان، ثم يقسمون المال الإضافي بين الديون والادخار.</div></div>
+  <div class="faq-item"><div class="faq-q">كم شهرًا تكفي مدخرات 15000 إذا فقدت عملي؟</div><div class="faq-a">العبرة بالعجز الشهري لا بكل المصروفات. فمع مصروفات أساسية 3000 ودخل مستمر 1000 يكون العجز 2000 شهريًا، فتكفي الـ15000 مدة <span dir="ltr">7.5</span> شهر، وتقليل المصروفات <span dir="ltr">10%</span> يمدها إلى نحو <span dir="ltr">8.8</span> شهر.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -195,7 +219,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة صندوق الطوارئ","item":"https://calcrely.com/ar/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة صندوق الطوارئ","url":"https://calcrely.com/ar/emergency-fund-calculator.html","description":"حاسبة صندوق الطوارئ مجانًا: اجمع مصاريفك الشهرية الأساسية واختر عدد الأشهر التي تريد تغطيتها، لتعرف المبلغ المستهدف وكم يتبقى وكم شهرًا تغطيه مدخراتك الآن.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يجب أن يكون في صندوق الطوارئ؟", "acceptedAnswer": {"@type": "Answer", "text": "ابنِه على مصاريفك المفاجئة الفعلية، والهدف الشائع 3 إلى 6 أشهر من المصاريف الأساسية. مع مصاريف 3,250 شهريًا يكون بين 9,750 و19,500."}}, {"@type": "Question", "name": "ما المصاريف الأساسية؟", "acceptedAnswer": {"@type": "Answer", "text": "السكن والفواتير والبقالة والمواصلات والتأمين والحد الأدنى لأقساط الديون وأي فاتورة لا يمكن إيقافها."}}, {"@type": "Question", "name": "كم من الوقت أحتاج لبنائه؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم المتبقي على ما تدخره شهريًا: ‏16,500 ÷ 400 ≈ 42 شهرًا في المثال."}}, {"@type": "Question", "name": "هل أسدد الديون أولًا أم أدخر؟", "acceptedAnswer": {"@type": "Answer", "text": "كثيرون يبنون أولًا صندوقًا صغيرًا حتى لا تذهب الفاتورة المفاجئة إلى بطاقة الائتمان، ثم يقسمون المال الإضافي بين الديون والادخار."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة صندوق الطوارئ","item":"https://calcrely.com/ar/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة صندوق الطوارئ","url":"https://calcrely.com/ar/emergency-fund-calculator.html","description":"حاسبة صندوق الطوارئ مجانًا: اجمع مصاريفك الشهرية الأساسية واختر عدد الأشهر التي تريد تغطيتها، لتعرف المبلغ المستهدف وكم يتبقى وكم شهرًا تغطيه مدخراتك الآن.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يجب أن يكون في صندوق الطوارئ؟", "acceptedAnswer": {"@type": "Answer", "text": "ابنِه على مصاريفك المفاجئة الفعلية، والهدف الشائع 3 إلى 6 أشهر من المصاريف الأساسية. مع مصاريف 3,250 شهريًا يكون بين 9,750 و19,500."}}, {"@type": "Question", "name": "ما المصاريف الأساسية؟", "acceptedAnswer": {"@type": "Answer", "text": "السكن والفواتير والبقالة والمواصلات والتأمين والحد الأدنى لأقساط الديون وأي فاتورة لا يمكن إيقافها."}}, {"@type": "Question", "name": "كم من الوقت أحتاج لبنائه؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم المتبقي على ما تدخره شهريًا: ‏16,500 ÷ 400 ≈ 42 شهرًا في المثال."}}, {"@type": "Question", "name": "هل أسدد الديون أولًا أم أدخر؟", "acceptedAnswer": {"@type": "Answer", "text": "كثيرون يبنون أولًا صندوقًا صغيرًا حتى لا تذهب الفاتورة المفاجئة إلى بطاقة الائتمان، ثم يقسمون المال الإضافي بين الديون والادخار."}}, {"@type": "Question", "name": "كم شهرًا تكفي مدخرات 15000 إذا فقدت عملي؟", "acceptedAnswer": {"@type": "Answer", "text": "العبرة بالعجز الشهري لا بكل المصروفات. فمع مصروفات أساسية 3000 ودخل مستمر 1000 يكون العجز 2000 شهريًا، فتكفي الـ15000 مدة 7.5 شهر، وتقليل المصروفات 10% يمدها إلى نحو 8.8 شهر."}}]}</script>
 </body>
 </html>

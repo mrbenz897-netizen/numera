@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>Конвертер часовых поясов</h1>
   <p>Выберите дату, время и город, к которому они относятся, затем город для пересчёта. Летнее время применяется автоматически для выбранной даты.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -120,6 +120,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Местное время переводится в UTC по смещению первого пояса на эту дату, затем показывается во втором поясе с его смещением на ту же дату. Смещения берутся из базы IANA, переходы на летнее время учтены.</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Время прилёта с учётом часовых поясов</h2></div>
+  <p class="desc">Во сколько по местному времени вы прилетите? Введите время вылета, смещение от UTC в пункте вылета (например, 3 для Москвы), время в пути и смещение от UTC в пункте прилёта.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">Время вылета (местное)</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">Смещение UTC при вылете (ч)</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">В пути: часы</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">В пути: минуты</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">Смещение UTC при прилёте (ч)</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Местное время прилёта</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>День прилёта</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>Прилёт по UTC</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Перевод часов</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Прилёт = вылет − смещение пункта вылета + время в пути + смещение пункта прилёта. Берите смещения, действующие в день поездки (летнее время — в таблице выше); можно вводить 5,5 или 5,75. В расписаниях авиакомпаний уже указано местное время — инструмент нужен для проверки и планирования стыковок.</span></p>
+  <div hidden><span data-tr="tzmS">в тот же день</span><span data-tr="tzmN">на следующий день</span><span data-tr="tzmP">накануне</span><span data-tr="tzmX">через {n} дн.</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>Смещения UTC зимой и летом</h2>
@@ -143,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Учитывается ли летнее время?</div><div class="faq-a">Да, используется смещение, действующее на выбранную дату.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое UTC?</div><div class="faq-a">Всемирное координированное время, мировой эталон. Пояса записываются как UTC плюс или минус часы, например UTC+3.</div></div>
   <div class="faq-item"><div class="faq-q">Почему бывают пояса с половиной часа?</div><div class="faq-a">Некоторые страны выбрали смещение с 30 минутами, например Индия — UTC+5:30.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать местное время прилёта?</div><div class="faq-a">Переведите вылет в UTC, прибавьте время в пути и примените смещение пункта прилёта. Вылет в 23:30 при UTC+3 — это 20:30 UTC; через 6 ч 45 мин будет 03:15 UTC, то есть 04:15 следующего дня при UTC+1. Часы переводятся на 2 часа назад.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -184,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер часовых поясов","item":"https://calcrely.com/ru/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Конвертер часовых поясов","url":"https://calcrely.com/ru/time-zone-converter.html","description":"Бесплатный конвертер часовых поясов: выберите дату и время в одном городе и узнайте точное время в другом, разницу в часах и смещения UTC.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая разница во времени между Москвой и Берлином?", "acceptedAnswer": {"@type": "Answer", "text": "Москва на UTC+3 весь год, Берлин — UTC+1 зимой и UTC+2 летом, поэтому разница 2 часа зимой и 1 час летом."}}, {"@type": "Question", "name": "Учитывается ли летнее время?", "acceptedAnswer": {"@type": "Answer", "text": "Да, используется смещение, действующее на выбранную дату."}}, {"@type": "Question", "name": "Что такое UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Всемирное координированное время, мировой эталон. Пояса записываются как UTC плюс или минус часы, например UTC+3."}}, {"@type": "Question", "name": "Почему бывают пояса с половиной часа?", "acceptedAnswer": {"@type": "Answer", "text": "Некоторые страны выбрали смещение с 30 минутами, например Индия — UTC+5:30."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер часовых поясов","item":"https://calcrely.com/ru/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер часовых поясов","url":"https://calcrely.com/ru/time-zone-converter.html","description":"Бесплатный конвертер часовых поясов: выберите дату и время в одном городе и узнайте точное время в другом, разницу в часах и смещения UTC.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая разница во времени между Москвой и Берлином?", "acceptedAnswer": {"@type": "Answer", "text": "Москва на UTC+3 весь год, Берлин — UTC+1 зимой и UTC+2 летом, поэтому разница 2 часа зимой и 1 час летом."}}, {"@type": "Question", "name": "Учитывается ли летнее время?", "acceptedAnswer": {"@type": "Answer", "text": "Да, используется смещение, действующее на выбранную дату."}}, {"@type": "Question", "name": "Что такое UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Всемирное координированное время, мировой эталон. Пояса записываются как UTC плюс или минус часы, например UTC+3."}}, {"@type": "Question", "name": "Почему бывают пояса с половиной часа?", "acceptedAnswer": {"@type": "Answer", "text": "Некоторые страны выбрали смещение с 30 минутами, например Индия — UTC+5:30."}}, {"@type": "Question", "name": "Как рассчитать местное время прилёта?", "acceptedAnswer": {"@type": "Answer", "text": "Переведите вылет в UTC, прибавьте время в пути и примените смещение пункта прилёта. Вылет в 23:30 при UTC+3 — это 20:30 UTC; через 6 ч 45 мин будет 03:15 UTC, то есть 04:15 следующего дня при UTC+1. Часы переводятся на 2 часа назад."}}]}</script>
 </body>
 </html>

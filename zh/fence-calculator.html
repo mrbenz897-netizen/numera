@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>围栏计算器</h1>
   <p>计划安装木质或 PVC 尖桩围栏？输入总长度、立柱间距和门，即可得到材料清单 —— 段数、立柱、横杆和围板 —— 以及费用估算，一次订对数量。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -128,6 +128,31 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>扣除门后的长度 = 总长度 − 门数 × 门宽。段数 = 向上取整（长度 ÷ 立柱间距）。立柱 = 段数 + 1 + 每扇门额外 1 根。横杆 = 段数 × 每段横杆数。围板 = 向上取整（长度 ÷ (板宽 + 间隙)），英尺换算为英寸（× 12）或米换算为厘米（× 100）。费用 = 总长度 × 单位长度价格。</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>围栏立柱坑所需混凝土</h2></div>
+  <p class="desc">要用混凝土固定立柱？输入立柱数量和坑的尺寸，算出需要买多少混凝土。切换单位时，已输入的数值会自动换算。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">单位</label><select id="fnpU"><option value="in" selected>英寸，产量按立方英尺</option><option value="cm">厘米，产量按升</option></select></div>
+    <div class="field"><label for="fnpN">立柱数量</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="fnpD">坑的直径</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="fnpH">坑内混凝土深度</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fnpP">立柱宽度（方柱）</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="fnpY">每袋产量（见包装）</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal"></div>
+    <div class="field"><label for="fnpW">损耗余量（%）</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">需购买袋数</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>每个坑的混凝土</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>含损耗总量</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>总量（立方米）</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个坑 = 圆柱体积（π × 直径² ÷ 4 × 深度）减去坑内立柱所占体积（宽度² × 深度）。经验做法是坑径约为立柱宽度的三倍，坑深为立柱地上高度的三分之一到二分之一。一袋 25 公斤的干混混凝土通常可出 11–13 升，请以包装为准。坑底若铺碎石，只输入混凝土的深度。</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>需要多少立柱和围板</h2>
   <p>150 英尺的围栏带一扇 4 英尺的门，剩下 146 英尺围栏。立柱间距 8 英尺时为 19 段、21 根立柱（含门的额外立柱），每段两根横杆共 38 根，5.5 英寸宽、间隙 0.5 英寸的围板 292 块。按每英尺安装价 25 计，约 3,750。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>围栏总长度</th><th>段数（面板）</th><th>立柱数（含门柱）</th><th>横杆</th><th>围板</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -150,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">立柱间距多少合适？</div><div class="faq-a">木围栏通常 6–8 英尺（约 1.8–2.4 米）；成品面板按面板宽度。</div></div>
   <div class="faq-item"><div class="faq-q">每英尺需要多少块围板？</div><div class="faq-a">5.5 英寸围板加 0.5 英寸间隙：12 ÷ 6 = 每英尺 2 块。</div></div>
   <div class="faq-item"><div class="faq-q">长度要包括门吗？</div><div class="faq-a">输入含门洞的总长度，计算器会在计算围板和段数时扣除门宽。</div></div>
+  <div class="faq-item"><div class="faq-q">固定 20 根围栏立柱需要几袋混凝土？</div><div class="faq-a">立柱宽 8.9 厘米、坑径 25.4 厘米、混凝土深 76.2 厘米时，每个坑约需 32.6 升。20 个坑加 10% 损耗约 717 升，按每袋 17 升计需 43 袋。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -191,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"围栏计算器","item":"https://calcrely.com/zh/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"围栏计算器","url":"https://calcrely.com/zh/fence-calculator.html","description":"免费围栏计算器：输入围栏长度、立柱间距、门、横杆和围板尺寸，得到段数、立柱、横杆、围板数量及估算安装费用，支持英尺或米。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "需要多少根立柱？", "acceptedAnswer": {"@type": "Answer", "text": "长度除以间距向上取整再加 1，每扇门再加 1 根。146 英尺、间距 8 英尺 = 19 段、20 根立柱，带一扇门为 21 根。"}}, {"@type": "Question", "name": "立柱间距多少合适？", "acceptedAnswer": {"@type": "Answer", "text": "木围栏通常 6–8 英尺（约 1.8–2.4 米）；成品面板按面板宽度。"}}, {"@type": "Question", "name": "每英尺需要多少块围板？", "acceptedAnswer": {"@type": "Answer", "text": "5.5 英寸围板加 0.5 英寸间隙：12 ÷ 6 = 每英尺 2 块。"}}, {"@type": "Question", "name": "长度要包括门吗？", "acceptedAnswer": {"@type": "Answer", "text": "输入含门洞的总长度，计算器会在计算围板和段数时扣除门宽。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"围栏计算器","item":"https://calcrely.com/zh/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"围栏计算器","url":"https://calcrely.com/zh/fence-calculator.html","description":"免费围栏计算器：输入围栏长度、立柱间距、门、横杆和围板尺寸，得到段数、立柱、横杆、围板数量及估算安装费用，支持英尺或米。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "需要多少根立柱？", "acceptedAnswer": {"@type": "Answer", "text": "长度除以间距向上取整再加 1，每扇门再加 1 根。146 英尺、间距 8 英尺 = 19 段、20 根立柱，带一扇门为 21 根。"}}, {"@type": "Question", "name": "立柱间距多少合适？", "acceptedAnswer": {"@type": "Answer", "text": "木围栏通常 6–8 英尺（约 1.8–2.4 米）；成品面板按面板宽度。"}}, {"@type": "Question", "name": "每英尺需要多少块围板？", "acceptedAnswer": {"@type": "Answer", "text": "5.5 英寸围板加 0.5 英寸间隙：12 ÷ 6 = 每英尺 2 块。"}}, {"@type": "Question", "name": "长度要包括门吗？", "acceptedAnswer": {"@type": "Answer", "text": "输入含门洞的总长度，计算器会在计算围板和段数时扣除门宽。"}}, {"@type": "Question", "name": "固定 20 根围栏立柱需要几袋混凝土？", "acceptedAnswer": {"@type": "Answer", "text": "立柱宽 8.9 厘米、坑径 25.4 厘米、混凝土深 76.2 厘米时，每个坑约需 32.6 升。20 个坑加 10% 损耗约 717 升，按每袋 17 升计需 43 袋。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>Schuldendienstquote berechnen</h1>
   <p>Gib Haushaltseinkommen, laufende Kreditraten sowie die neue Rate mit Versicherung ein. Der Rechner zeigt die Quote, die maximale Rate an der gewählten Grenze, den damit finanzierbaren Kreditbetrag und was monatlich übrig bleibt.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Zuletzt aktualisiert: 14. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -126,6 +126,31 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Quote = (laufende Raten + neue Rate + Versicherung) ÷ Einkommen × 100. Mögliche Rate = Einkommen × Grenze − laufende Raten − Versicherung. Kreditbetrag = mögliche Rate × (1 − (1 + r)^−n) ÷ r mit r = Jahreszins ÷ 12 und n = Jahre × 12. Rest = Einkommen − alle Raten.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Benötigtes Einkommen für Ihren Wunschkredit</h2></div>
+  <p class="desc">Umgekehrt gefragt: Geben Sie den gewünschten Kredit ein und sehen Sie, welches monatliche Nettoeinkommen Sie für die 35-%-Grenze brauchen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">Kreditbetrag</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">Zinssatz (% pro Jahr)</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">Laufzeit (Jahre)</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">Kreditversicherung pro Monat</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">Andere Kreditraten pro Monat</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">Grenze (%)</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Benötigtes Nettoeinkommen pro Monat</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pro Jahr</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monatsrate (ohne Versicherung)</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Alle Raten mit Versicherung</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Benötigtes Einkommen = (neue Rate + Versicherung + andere Raten) ÷ Grenze. Die Rate ist eine übliche Annuität mit festem Zins. Wie oben gilt das Haushaltsnettoeinkommen vor Einkommensteuer, und die Laufzeit darf nach der Regel 25 Jahre nicht überschreiten.</span></p>
+  <div hidden><span data-tr="tdpMax">Die Regel begrenzt die Laufzeit auf 25 Jahre.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiel</h2>
   <p>Einkommen 3.800 pro Monat, Autokredit 150, neue Rate 1.150 und Versicherung 55: (150 + 1.150 + 55) ÷ 3.800 = 35,66 %, knapp über 35 %. Die Grenze erlaubt 1.330 an Raten; für den neuen Kredit bleiben 1.125 ohne Versicherung – etwa 229.600 über 25 Jahre bei 3,3 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nettoeinkommen / Monat</th><th>Max. Raten bei 35 %</th><th>Mögliche Rate (150 Kredit + 55 Versicherung)</th></tr></thead><tbody><tr><td>2.000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3.000</td><td dir="ltr">1.050</td><td dir="ltr">845</td></tr><tr><td>3.800</td><td dir="ltr">1.330</td><td dir="ltr">1.125</td></tr><tr><td>5.000</td><td dir="ltr">1.750</td><td dir="ltr">1.545</td></tr><tr><td>7.000</td><td dir="ltr">2.450</td><td dir="ltr">2.245</td></tr></tbody></table></div>
@@ -148,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Was ist die 35-%-Regel?</div><div class="faq-a">Die HCSF-Entscheidung vom 29. September 2021 begrenzt in Frankreich die Quote bei Immobilienkrediten auf 35 % und die Laufzeit auf 25 Jahre.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel kann ich leihen?</div><div class="faq-a">Der Rechner wandelt die unter der Grenze verbleibende Rate mit Zins und Laufzeit in einen Kreditbetrag um.</div></div>
   <div class="faq-item"><div class="faq-q">Gilt die Grenze überall?</div><div class="faq-a">Nein, trage die Grenze deiner Bank ein.</div></div>
+  <div class="faq-item"><div class="faq-q">Welches Einkommen brauche ich für 200.000 über 25 Jahre?</div><div class="faq-a">Bei 3,5 % beträgt die Rate etwa 1.001,25 pro Monat. Mit 40 Versicherung und 300 anderen Raten sind es 1.341,25 – bei 35 % brauchen Sie also etwa 3.832,13 netto im Monat bzw. 45.985,62 im Jahr.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Schuldendienstquote berechnen","item":"https://calcrely.com/de/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Schuldendienstquote berechnen","url":"https://calcrely.com/de/debt-to-income-ratio-calculator.html","description":"Schuldendienstquote (Verhältnis Kreditraten zu Einkommen) berechnen, mit einer Grenze wie der französischen 35-%-Regel vergleichen und maximale Rate sowie möglichen Kreditbetrag sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Schuldendienstquote?", "acceptedAnswer": {"@type": "Answer", "text": "Alle monatlichen Kreditraten (inkl. verlangter Versicherung) durch das Monatseinkommen teilen und mal 100 nehmen: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "Was ist die 35-%-Regel?", "acceptedAnswer": {"@type": "Answer", "text": "Die HCSF-Entscheidung vom 29. September 2021 begrenzt in Frankreich die Quote bei Immobilienkrediten auf 35 % und die Laufzeit auf 25 Jahre."}}, {"@type": "Question", "name": "Wie viel kann ich leihen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner wandelt die unter der Grenze verbleibende Rate mit Zins und Laufzeit in einen Kreditbetrag um."}}, {"@type": "Question", "name": "Gilt die Grenze überall?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, trage die Grenze deiner Bank ein."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Schuldendienstquote berechnen","item":"https://calcrely.com/de/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Schuldendienstquote berechnen","url":"https://calcrely.com/de/debt-to-income-ratio-calculator.html","description":"Schuldendienstquote (Verhältnis Kreditraten zu Einkommen) berechnen, mit einer Grenze wie der französischen 35-%-Regel vergleichen und maximale Rate sowie möglichen Kreditbetrag sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Schuldendienstquote?", "acceptedAnswer": {"@type": "Answer", "text": "Alle monatlichen Kreditraten (inkl. verlangter Versicherung) durch das Monatseinkommen teilen und mal 100 nehmen: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "Was ist die 35-%-Regel?", "acceptedAnswer": {"@type": "Answer", "text": "Die HCSF-Entscheidung vom 29. September 2021 begrenzt in Frankreich die Quote bei Immobilienkrediten auf 35 % und die Laufzeit auf 25 Jahre."}}, {"@type": "Question", "name": "Wie viel kann ich leihen?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner wandelt die unter der Grenze verbleibende Rate mit Zins und Laufzeit in einen Kreditbetrag um."}}, {"@type": "Question", "name": "Gilt die Grenze überall?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, trage die Grenze deiner Bank ein."}}, {"@type": "Question", "name": "Welches Einkommen brauche ich für 200.000 über 25 Jahre?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 3,5 % beträgt die Rate etwa 1.001,25 pro Monat. Mit 40 Versicherung und 300 anderen Raten sind es 1.341,25 – bei 35 % brauchen Sie also etwa 3.832,13 netto im Monat bzw. 45.985,62 im Jahr."}}]}</script>
 </body>
 </html>

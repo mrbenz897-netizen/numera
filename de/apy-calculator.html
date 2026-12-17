@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/><path d="M15 3l2 3"/></svg></div>
   <h1>APY-Rechner</h1>
   <p>US-Banken geben Spar- und Festgeldkonten mit der Annual Percentage Yield (APY) an, die den Zinseszinseffekt enthält. Der Rechner wandelt einen Nominalzins in die APY um und zeigt den Ertrag einer Einlage.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Die Ergebnisse sind Schätzungen zur allgemeinen Information und keine Finanz-, Steuer- oder Anlageberatung. Zinsen, Preise und Gebühren variieren – prüfen Sie wichtige Zahlen vor einer Entscheidung mit Ihrer Bank oder einer qualifizierten Beratung.</span> <a href="disclaimer.html" data-i18n="ymylMore">Vollständigen Haftungsausschluss lesen</a></p>
 
@@ -122,6 +122,32 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Zinsen = Einlage × ((1 + Zins ÷ n)^(n × Tage ÷ 365) − 1), auf Cent gerundet; stetig: Einlage × (e^(Zins × Tage ÷ 365) − 1). APY = 100 × ((1 + Zinsen ÷ Einlage)^(365 ÷ Tage) − 1), die allgemeine Formel aus Anhang A der Regulation DD (12 CFR 1030), auf zwei Dezimalen.</span></p>
 </div>
 
+<!--apc-->
+<div class="calc" id="apc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Zwei Sparangebote vergleichen</h2></div>
+  <p class="desc">Eine Bank bietet 4,9 % mit täglicher Verzinsung, eine andere 5 % einmal im Jahr. Was bringt wirklich mehr? Geben Sie beide Angebote ein und vergleichen Sie Effektivzins und Zinsertrag.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="apcRa">Zins Angebot A (% p. a.)</label><input id="apcRa" type="number" step="any" min="0" value="4.9" inputmode="decimal"></div>
+    <div class="field"><label for="apcCa">Verzinsung Angebot A</label><select id="apcCa"><option value="365" selected>Täglich</option><option value="12">Monatlich</option><option value="4">Vierteljährlich</option><option value="2">Halbjährlich</option><option value="1">Jährlich</option></select></div>
+    <div class="field"><label for="apcRb">Zins Angebot B (% p. a.)</label><input id="apcRb" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="apcCb">Verzinsung Angebot B</label><select id="apcCb"><option value="365">Täglich</option><option value="12">Monatlich</option><option value="4">Vierteljährlich</option><option value="2">Halbjährlich</option><option value="1" selected>Jährlich</option></select></div>
+    <div class="field"><label for="apcD">Anlagebetrag</label><input id="apcD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="apcY">Jahre</label><input id="apcY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Besseres Angebot</span><span class="big" id="apcW">—</span></div>
+    <div class="rrow"><span>Effektivzins Angebot A</span><b id="apcA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Effektivzins Angebot B</span><b id="apcB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Zinsen mit Angebot A</span><b id="apcIa" dir="ltr">—</b></div>
+    <div class="rrow"><span>Zinsen mit Angebot B</span><b id="apcIb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="apcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jeder Zinssatz wird in den effektiven Jahreszins umgerechnet, (1 + Zins ÷ n)ⁿ − 1, damit Angebote mit unterschiedlicher Verzinsung fair verglichen werden. Die Zinsen setzen einen festen Zinssatz, keine Entnahmen sowie keine Gebühren und Steuern voraus.</span></p>
+  <div hidden><span data-tr="apcWa">Angebot A, {x} mehr</span><span data-tr="apcWb">Angebot B, {x} mehr</span><span data-tr="apcEq">Beide bringen gleich viel</span></div>
+</div>
+<!--/apc-->
+
 <article class="article"><div class="article-body">
   <h2>APY und Nominalzins</h2>
   <p>Der Nominalzins gilt ohne Zinseszins; die APY enthält die Zinsen auf Zinsen: 5 % mit monatlicher Gutschrift ergeben etwa 5,12 % APY. Häufigere Gutschrift erhöht die APY leicht. Die Tabelle vergleicht typische Fälle.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nominalzins</th><th>Jährlich</th><th>Monatlich</th><th>Täglich</th></tr></thead><tbody><tr><td>2,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">2,02 %</td><td dir="ltr">2,02 %</td></tr><tr><td>4,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">4,07 %</td><td dir="ltr">4,08 %</td></tr><tr><td>5,00 %</td><td dir="ltr">5,00 %</td><td dir="ltr">5,12 %</td><td dir="ltr">5,13 %</td></tr></tbody></table></div>
@@ -144,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Welche APY ergeben 5 % monatlich?</div><div class="faq-a">Etwa 5,12 %.</div></div>
   <div class="faq-item"><div class="faq-q">Ist APY dasselbe wie APR?</div><div class="faq-a">Nein. APR ist der Jahreszins ohne Zinseszins (bei Krediten inkl. bestimmter Gebühren); die APY enthält den Zinseszins.</div></div>
   <div class="faq-item"><div class="faq-q">Bringt tägliche Gutschrift viel?</div><div class="faq-a">Nur wenig: bei 5 % etwa 5,13 % statt 5,12 % bei monatlicher Gutschrift.</div></div>
+  <div class="faq-item"><div class="faq-q">Sind 4,9 % mit täglicher Verzinsung besser als 5 % jährlich?</div><div class="faq-a">Ja, knapp. 4,9 % täglich verzinst ergeben effektiv 5,02 % gegenüber 5 % beim jährlichen Angebot. Bei 10.000 über 3 Jahre sind das 1.583,43 Zinsen statt 1.576,25 – ein Unterschied von 7,18.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -185,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"APY-Rechner","item":"https://calcrely.com/de/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"APY-Rechner","url":"https://calcrely.com/de/apy-calculator.html","description":"Kostenloser APY-Rechner: Nominalzins und Häufigkeit der Zinsgutschrift in die effektive Jahresrendite (Annual Percentage Yield) umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lautet die APY-Formel?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + Zinsen ÷ Kapital)^(365 ÷ Tage der Laufzeit) − 1), laut Regulation DD, Anhang A."}}, {"@type": "Question", "name": "Welche APY ergeben 5 % monatlich?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 5,12 %."}}, {"@type": "Question", "name": "Ist APY dasselbe wie APR?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. APR ist der Jahreszins ohne Zinseszins (bei Krediten inkl. bestimmter Gebühren); die APY enthält den Zinseszins."}}, {"@type": "Question", "name": "Bringt tägliche Gutschrift viel?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenig: bei 5 % etwa 5,13 % statt 5,12 % bei monatlicher Gutschrift."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"APY-Rechner","item":"https://calcrely.com/de/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"APY-Rechner","url":"https://calcrely.com/de/apy-calculator.html","description":"Kostenloser APY-Rechner: Nominalzins und Häufigkeit der Zinsgutschrift in die effektive Jahresrendite (Annual Percentage Yield) umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lautet die APY-Formel?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + Zinsen ÷ Kapital)^(365 ÷ Tage der Laufzeit) − 1), laut Regulation DD, Anhang A."}}, {"@type": "Question", "name": "Welche APY ergeben 5 % monatlich?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 5,12 %."}}, {"@type": "Question", "name": "Ist APY dasselbe wie APR?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. APR ist der Jahreszins ohne Zinseszins (bei Krediten inkl. bestimmter Gebühren); die APY enthält den Zinseszins."}}, {"@type": "Question", "name": "Bringt tägliche Gutschrift viel?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenig: bei 5 % etwa 5,13 % statt 5,12 % bei monatlicher Gutschrift."}}, {"@type": "Question", "name": "Sind 4,9 % mit täglicher Verzinsung besser als 5 % jährlich?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, knapp. 4,9 % täglich verzinst ergeben effektiv 5,02 % gegenüber 5 % beim jährlichen Angebot. Bei 10.000 über 3 Jahre sind das 1.583,43 Zinsen statt 1.576,25 – ein Unterschied von 7,18."}}]}</script>
 </body>
 </html>

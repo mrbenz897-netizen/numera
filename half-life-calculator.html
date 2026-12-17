@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>Half-Life Calculator</h1>
   <p>Enter the starting amount, the half-life and the elapsed time (use the same time unit for both: seconds, hours, days or years). You also get the time needed to fall to a target percentage.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>N = N₀ × 0.5^(t ÷ T½). The decay constant is λ = ln 2 ÷ T½ and the mean life is τ = 1 ÷ λ. Time to reach p % = T½ × log₂(100 ÷ p). Time results use the unit you entered.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Find the Half-Life from Two Measurements</h2></div>
+  <p class="desc">Measured an amount, activity or concentration twice? Enter the first and second reading and the time between them to work out the half-life.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">First measurement</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="hlxB">Second measurement (lower)</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hlxT">Time between them</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Half-life T½</span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Half-lives elapsed</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Decay constant λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Time from the first reading to 1%</span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>T½ = t × ln 2 ÷ ln(first ÷ second). Any unit works for the readings (grams, becquerels, mg/L) as long as both use the same one; the half-life comes out in the time unit you entered. It assumes simple exponential decay, so two noisy readings close together give a rough result.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>What half-life means</h2>
   <p>The U.S. Nuclear Regulatory Commission defines radiological half-life as the time required for half the atoms of a particular radioisotope to decay into another isotope; each radioisotope has its own half-life, from millionths of a second to billions of years. The same exponential rule describes any quantity that shrinks by a fixed fraction per unit time, such as a drug level in the blood (biological half-life) or a charging capacitor’s remaining voltage.</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">How many half-lives until a substance is gone?</div><div class="faq-a">Mathematically it never reaches exactly zero. After 7 half-lives under 1 % remains and after 10 under 0.1 %.</div></div>
   <div class="faq-item"><div class="faq-q">What is the relation between half-life and decay constant?</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½, and T½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">Which time unit should I use?</div><div class="faq-a">Any unit, as long as the half-life and the elapsed time use the same one. The results are given in that unit.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I calculate a half-life from two measurements?</div><div class="faq-a">Divide the elapsed time by the number of halvings. Falling from 100 to 30 in 10 hours is ln(100 ÷ 30) ÷ ln 2 = 1.737 half-lives, so T½ = 10 ÷ 1.737 ≈ 5.757 hours, and it takes about 38.25 hours to reach 1% of the start.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -187,7 +209,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Half-Life Calculator","item":"https://calcrely.com/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Half-Life Calculator","url":"https://calcrely.com/half-life-calculator.html","description":"Free half-life calculator: find the amount left after any time, the fraction remaining, the number of half-lives, the decay constant and mean life.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate the amount left after a given time?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the starting amount by 0.5 raised to (elapsed time ÷ half-life). Example: 100 × 0.5^(11,460 ÷ 5,730) = 25."}}, {"@type": "Question", "name": "How many half-lives until a substance is gone?", "acceptedAnswer": {"@type": "Answer", "text": "Mathematically it never reaches exactly zero. After 7 half-lives under 1 % remains and after 10 under 0.1 %."}}, {"@type": "Question", "name": "What is the relation between half-life and decay constant?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½, and T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Which time unit should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Any unit, as long as the half-life and the elapsed time use the same one. The results are given in that unit."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Half-Life Calculator","item":"https://calcrely.com/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Half-Life Calculator","url":"https://calcrely.com/half-life-calculator.html","description":"Free half-life calculator: find the amount left after any time, the fraction remaining, the number of half-lives, the decay constant and mean life.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate the amount left after a given time?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the starting amount by 0.5 raised to (elapsed time ÷ half-life). Example: 100 × 0.5^(11,460 ÷ 5,730) = 25."}}, {"@type": "Question", "name": "How many half-lives until a substance is gone?", "acceptedAnswer": {"@type": "Answer", "text": "Mathematically it never reaches exactly zero. After 7 half-lives under 1 % remains and after 10 under 0.1 %."}}, {"@type": "Question", "name": "What is the relation between half-life and decay constant?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0.693 ÷ T½, and T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Which time unit should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Any unit, as long as the half-life and the elapsed time use the same one. The results are given in that unit."}}, {"@type": "Question", "name": "How do I calculate a half-life from two measurements?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the elapsed time by the number of halvings. Falling from 100 to 30 in 10 hours is ln(100 ÷ 30) ÷ ln 2 = 1.737 half-lives, so T½ = 10 ÷ 1.737 ≈ 5.757 hours, and it takes about 38.25 hours to reach 1% of the start."}}]}</script>
 </body>
 </html>

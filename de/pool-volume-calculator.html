@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v11M16 4v11M8 8h8M8 12h8"/><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg></div>
   <h1>Poolvolumen-Rechner</h1>
   <p>Das Poolvolumen ist die Grundlage für die Dosierung von Chlor und Pflegemitteln, die Wahl von Pumpe und Heizung und die Abschätzung der Wasserkosten. Form, Maße und Tiefen eingeben – Volumen in Litern, Kubikmetern und Gallonen erhalten.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="plv">
@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Mittlere Tiefe = (flach + tief) ÷ 2. Fläche: Rechteck = L × B; rund = π × (Durchmesser ÷ 2)²; oval = π × L × B ÷ 4. Volumen = Fläche × mittlere Tiefe. 1 m³ = 1.000 L; 1 ft³ = 7,4805 US-Gallonen (28,316847 L ÷ 3,785412 L). Füllzeit = Volumen ÷ Durchfluss.</span></p>
 </div>
 
+<!--phx-->
+<div class="calc" id="phx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Energie und Kosten fürs Poolheizen</h2></div>
+  <p class="desc">Was kostet es, das Wasser um ein paar Grad zu erwärmen? Geben Sie Volumen, Temperaturerhöhung, Wirkungsgrad und Leistung der Heizung sowie den Energiepreis ein. Beim Wechsel der Einheiten werden die Werte umgerechnet.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="phxU">Einheiten</label><select id="phxU"><option value="m" selected>Liter und °C</option><option value="us">US-Gallonen und °F</option></select></div>
+    <div class="field"><label for="phxV">Poolvolumen</label><input id="phxV" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="phxT">Temperaturerhöhung</label><input id="phxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxC">COP bzw. Wirkungsgrad der Heizung</label><input id="phxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxK">Heizleistung (kW Wärme)</label><input id="phxK" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="phxP">Energiepreis pro kWh</label><input id="phxP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Energiekosten</span><span class="big" id="phxCst" dir="ltr">—</span></div>
+    <div class="rrow"><span>Benötigte Wärme</span><b id="phxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Verbrauch der Heizung</span><b id="phxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Laufzeit</span><b id="phxHr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="phxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Wärme = Wassermasse × 4,186 kJ pro kg und °C × Temperaturerhöhung; 1 kWh sind 3.600 kJ. Eine Wärmepumpe hat bei mildem Wetter einen COP von etwa 4 bis 6, ein Elektroheizer 1, eine Gasheizung etwa 0,8 bis 0,95 (dann Gaspreis pro kWh eingeben). Wärmeverluste während des Heizens sind nicht enthalten – in kühlen, windigen Nächten ohne Abdeckung können sie groß sein.</span></p>
+</div>
+<!--/phx-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiel: Pool 8 × 4 m</h2>
   <p>Ein rechteckiger Pool von 8 × 4 m mit 1,5 m mittlerer Tiefe fasst 8 × 4 × 1,5 = 48 m³, also 48.000 Liter. Ein Gartenschlauch mit 40 Litern pro Minute braucht dafür etwa 20 Stunden. Die Tabelle zeigt gängige US-Poolgrößen in Gallonen.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pool</th><th>Gallonen bei 4 ft mittlerer Tiefe</th><th>Gallonen bei 5,5 ft mittlerer Tiefe</th></tr></thead><tbody><tr><td>24 × 12 ft</td><td dir="ltr">8.618</td><td dir="ltr">11.849</td></tr><tr><td>32 × 16 ft</td><td dir="ltr">15.320</td><td dir="ltr">21.065</td></tr><tr><td>40 × 20 ft</td><td dir="ltr">23.938</td><td dir="ltr">32.914</td></tr><tr><td>Ø 18 ft</td><td dir="ltr">7.614</td><td dir="ltr">10.470</td></tr><tr><td>Ø 24 ft</td><td dir="ltr">13.536</td><td dir="ltr">18.613</td></tr><tr><td>30 × 15 ft (oval)</td><td dir="ltr">10.575</td><td dir="ltr">14.541</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Wie berechne ich das Poolvolumen?</div><div class="faq-a">Wasserfläche × mittlere Tiefe; 1 m³ = 1.000 Liter.</div></div>
   <div class="faq-item"><div class="faq-q">Was tun bei schrägem Boden?</div><div class="faq-a">Den Mittelwert aus flacher und tiefer Stelle verwenden.</div></div>
   <div class="faq-item"><div class="faq-q">Wie lange dauert das Befüllen?</div><div class="faq-a">Volumen ÷ Durchfluss: 48.000 L bei 40 L/min ≈ 20 Stunden.</div></div>
+  <div class="faq-item"><div class="faq-q">Was kostet es, einen Pool um 5 Grad zu erwärmen?</div><div class="faq-a">Ein Pool mit 50.000 Litern braucht für 5 °C etwa 290,7 kWh Wärme. Mit einer Wärmepumpe mit COP 5 sind das rund 58,1 kWh Strom, also 17,44 bei 0,30 pro kWh, und etwa 24,2 Stunden mit 12 kW Leistung – ohne Wärmeverluste.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Poolvolumen-Rechner","item":"https://calcrely.com/de/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Poolvolumen-Rechner","url":"https://calcrely.com/de/pool-volume-calculator.html","description":"Kostenloser Poolvolumen-Rechner: Liter, Kubikmeter oder Gallonen für rechteckige, runde und ovale Pools aus Länge, Breite und Wassertiefe berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Liter hat ein Pool 8 × 4 m bei 1,5 m Tiefe?", "acceptedAnswer": {"@type": "Answer", "text": "48.000 Liter (48 m³)."}}, {"@type": "Question", "name": "Wie berechne ich das Poolvolumen?", "acceptedAnswer": {"@type": "Answer", "text": "Wasserfläche × mittlere Tiefe; 1 m³ = 1.000 Liter."}}, {"@type": "Question", "name": "Was tun bei schrägem Boden?", "acceptedAnswer": {"@type": "Answer", "text": "Den Mittelwert aus flacher und tiefer Stelle verwenden."}}, {"@type": "Question", "name": "Wie lange dauert das Befüllen?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen ÷ Durchfluss: 48.000 L bei 40 L/min ≈ 20 Stunden."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Poolvolumen-Rechner","item":"https://calcrely.com/de/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Poolvolumen-Rechner","url":"https://calcrely.com/de/pool-volume-calculator.html","description":"Kostenloser Poolvolumen-Rechner: Liter, Kubikmeter oder Gallonen für rechteckige, runde und ovale Pools aus Länge, Breite und Wassertiefe berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Liter hat ein Pool 8 × 4 m bei 1,5 m Tiefe?", "acceptedAnswer": {"@type": "Answer", "text": "48.000 Liter (48 m³)."}}, {"@type": "Question", "name": "Wie berechne ich das Poolvolumen?", "acceptedAnswer": {"@type": "Answer", "text": "Wasserfläche × mittlere Tiefe; 1 m³ = 1.000 Liter."}}, {"@type": "Question", "name": "Was tun bei schrägem Boden?", "acceptedAnswer": {"@type": "Answer", "text": "Den Mittelwert aus flacher und tiefer Stelle verwenden."}}, {"@type": "Question", "name": "Wie lange dauert das Befüllen?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen ÷ Durchfluss: 48.000 L bei 40 L/min ≈ 20 Stunden."}}, {"@type": "Question", "name": "Was kostet es, einen Pool um 5 Grad zu erwärmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Pool mit 50.000 Litern braucht für 5 °C etwa 290,7 kWh Wärme. Mit einer Wärmepumpe mit COP 5 sind das rund 58,1 kWh Strom, also 17,44 bei 0,30 pro kWh, und etwa 24,2 Stunden mit 12 kW Leistung – ohne Wärmeverluste."}}]}</script>
 </body>
 </html>

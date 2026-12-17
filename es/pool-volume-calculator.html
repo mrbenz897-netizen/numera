@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v11M16 4v11M8 8h8M8 12h8"/><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg></div>
   <h1>Calculadora de volumen de piscina</h1>
   <p>El volumen de la piscina es la base para dosificar cloro y productos, elegir bomba o calentador y estimar el gasto de agua. Introduzca forma, medidas y profundidades para obtener el volumen en litros, m³ y galones.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="plv">
@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Profundidad media = (baja + honda) ÷ 2. Superficie: rectángulo = L × A; redonda = π × (diámetro ÷ 2)²; ovalada = π × L × A ÷ 4. Volumen = superficie × profundidad media. 1 m³ = 1.000 L; 1 ft³ = 7,4805 galones EE. UU. (28,316847 L ÷ 3,785412 L). Llenado = volumen ÷ caudal.</span></p>
 </div>
 
+<!--phx-->
+<div class="calc" id="phx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Energía y coste de calentar la piscina</h2></div>
+  <p class="desc">¿Cuánto cuesta subir unos grados el agua? Introduce el volumen, la subida de temperatura, el rendimiento y la potencia del calentador y el precio de la energía. Al cambiar de unidades se convierten los valores.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="phxU">Unidades</label><select id="phxU"><option value="m" selected>Litros y °C</option><option value="us">Galones EE. UU. y °F</option></select></div>
+    <div class="field"><label for="phxV">Volumen de la piscina</label><input id="phxV" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="phxT">Subida de temperatura</label><input id="phxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxC">COP o rendimiento del calentador</label><input id="phxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxK">Potencia térmica (kW)</label><input id="phxK" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="phxP">Precio de la energía por kWh</label><input id="phxP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Coste de la energía</span><span class="big" id="phxCst" dir="ltr">—</span></div>
+    <div class="rrow"><span>Calor que necesita el agua</span><b id="phxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Energía que consume</span><b id="phxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tiempo de funcionamiento</span><b id="phxHr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="phxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Calor = masa de agua × 4,186 kJ por kg y °C × subida de temperatura; 1 kWh son 3.600 kJ. Una bomba de calor tiene un COP de unos 4 a 6 con tiempo templado, un calentador eléctrico 1 y uno de gas unos 0,8 a 0,95 (usa el precio del gas por kWh). No incluye las pérdidas durante el calentamiento, que pueden ser grandes en noches frescas y con viento sin cubierta.</span></p>
+</div>
+<!--/phx-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplo: piscina de 8 × 4 m</h2>
   <p>Una piscina rectangular de 8 × 4 m con 1,5 m de profundidad media contiene 8 × 4 × 1,5 = 48 m³, es decir, 48.000 litros. Una manguera de 40 litros por minuto tardaría unas 20 horas en llenarla. La tabla muestra tamaños estadounidenses habituales en galones.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Piscina</th><th>Galones con 4 ft de profundidad media</th><th>Galones con 5,5 ft de profundidad media</th></tr></thead><tbody><tr><td>24 × 12 ft</td><td dir="ltr">8.618</td><td dir="ltr">11.849</td></tr><tr><td>32 × 16 ft</td><td dir="ltr">15.320</td><td dir="ltr">21.065</td></tr><tr><td>40 × 20 ft</td><td dir="ltr">23.938</td><td dir="ltr">32.914</td></tr><tr><td>Ø 18 ft</td><td dir="ltr">7.614</td><td dir="ltr">10.470</td></tr><tr><td>Ø 24 ft</td><td dir="ltr">13.536</td><td dir="ltr">18.613</td></tr><tr><td>30 × 15 ft (ovalada)</td><td dir="ltr">10.575</td><td dir="ltr">14.541</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula el volumen?</div><div class="faq-a">Superficie × profundidad media; 1 m³ = 1.000 litros.</div></div>
   <div class="faq-item"><div class="faq-q">¿Y si el fondo tiene pendiente?</div><div class="faq-a">Use la media de ambas profundidades.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto tarda en llenarse?</div><div class="faq-a">Volumen ÷ caudal: 48.000 L a 40 L/min ≈ 20 horas.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto cuesta calentar una piscina 5 grados?</div><div class="faq-a">Una piscina de 50.000 litros necesita unos 290,7 kWh de calor para 5 °C. Con una bomba de calor de COP 5 son unos 58,1 kWh de electricidad, 17,44 a 0,30 el kWh, y unas 24,2 horas con un equipo de 12 kW, sin contar pérdidas.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de volumen de piscina","item":"https://calcrely.com/es/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de volumen de piscina","url":"https://calcrely.com/es/pool-volume-calculator.html","description":"Calculadora de volumen de piscina gratuita: litros, m³ o galones de una piscina rectangular, redonda u ovalada según largo, ancho y profundidades.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros tiene una piscina de 8 × 4 m y 1,5 m de profundidad?", "acceptedAnswer": {"@type": "Answer", "text": "48.000 litros (48 m³)."}}, {"@type": "Question", "name": "¿Cómo se calcula el volumen?", "acceptedAnswer": {"@type": "Answer", "text": "Superficie × profundidad media; 1 m³ = 1.000 litros."}}, {"@type": "Question", "name": "¿Y si el fondo tiene pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "Use la media de ambas profundidades."}}, {"@type": "Question", "name": "¿Cuánto tarda en llenarse?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen ÷ caudal: 48.000 L a 40 L/min ≈ 20 horas."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de volumen de piscina","item":"https://calcrely.com/es/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de volumen de piscina","url":"https://calcrely.com/es/pool-volume-calculator.html","description":"Calculadora de volumen de piscina gratuita: litros, m³ o galones de una piscina rectangular, redonda u ovalada según largo, ancho y profundidades.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos litros tiene una piscina de 8 × 4 m y 1,5 m de profundidad?", "acceptedAnswer": {"@type": "Answer", "text": "48.000 litros (48 m³)."}}, {"@type": "Question", "name": "¿Cómo se calcula el volumen?", "acceptedAnswer": {"@type": "Answer", "text": "Superficie × profundidad media; 1 m³ = 1.000 litros."}}, {"@type": "Question", "name": "¿Y si el fondo tiene pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "Use la media de ambas profundidades."}}, {"@type": "Question", "name": "¿Cuánto tarda en llenarse?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen ÷ caudal: 48.000 L a 40 L/min ≈ 20 horas."}}, {"@type": "Question", "name": "¿Cuánto cuesta calentar una piscina 5 grados?", "acceptedAnswer": {"@type": "Answer", "text": "Una piscina de 50.000 litros necesita unos 290,7 kWh de calor para 5 °C. Con una bomba de calor de COP 5 son unos 58,1 kWh de electricidad, 17,44 a 0,30 el kWh, y unas 24,2 horas con un equipo de 12 kW, sin contar pérdidas."}}]}</script>
 </body>
 </html>

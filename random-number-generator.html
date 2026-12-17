@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>Random Number Generator and Name Picker</h1>
   <p>Choose a range and how many numbers you need, then press Generate. Below it, paste a list of names or items to draw winners at random — for raffles, giveaways, teams and turns.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -136,6 +136,27 @@ Yusuf</textarea></div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The list is shuffled with the Fisher–Yates method using the same secure random source, and the first names after shuffling are the winners. A name can win only once per draw.</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Odds of Winning a Draw or Lottery</h2></div>
+  <p class="desc">How likely is a ticket to match? Enter how many numbers are in the pool, how many are drawn (and picked on the ticket) and how many must match.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">Numbers in the pool</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">Numbers drawn and picked</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">Matches needed</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Odds of exactly that many matches</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>As a percent</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Odds of at least that many</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>This is the hypergeometric formula: (ways to pick the matching numbers × ways to pick the rest from the non-drawn numbers) ÷ all possible tickets. Bonus balls and extra number pools are not included. Every combination, including 1 2 3 4 5 6, has exactly the same chance.</span></p>
+  <div hidden><span data-tr="lodIn">1 in {x}</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>Is it really random?</h2>
   <p>Yes. The generator uses <b>crypto.getRandomValues</b>, the random source that browsers provide for security tasks such as creating keys. A common shortcut — taking a random number and using the remainder after division — makes small numbers slightly more likely. This page avoids that: any value that would cause such a bias is discarded and drawn again, so each number in your range has exactly the same chance.</p>
@@ -161,6 +182,7 @@ Yusuf</textarea></div>
   <div class="faq-item"><div class="faq-q">Is this generator fair?</div><div class="faq-a">Yes. It uses the browser’s cryptographic random source and removes the remainder bias, so every number in the range is equally likely.</div></div>
   <div class="faq-item"><div class="faq-q">How do I pick a winner from a list of names?</div><div class="faq-a">Paste the names in the name picker, one per line, choose the number of winners and press Draw.</div></div>
   <div class="faq-item"><div class="faq-q">Is anything I enter saved?</div><div class="faq-a">No. Everything runs in your browser and nothing is sent to a server.</div></div>
+  <div class="faq-item"><div class="faq-q">What are the odds of winning a 6 out of 49 lottery?</div><div class="faq-a">1 in 13,983,816 for all six numbers, because there are that many possible tickets. Matching exactly three of the six is far more likely, about 1 in 56.66, and three or more about 1 in 53.66.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -202,7 +224,7 @@ Yusuf</textarea></div>
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Random Number Generator and Name Picker","item":"https://calcrely.com/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Random Number Generator and Name Picker","url":"https://calcrely.com/random-number-generator.html","description":"Free random number generator: pick one or many random numbers in any range, with or without repeats, or draw random names from a list for raffles and giveaways.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I pick a random number between 1 and 10?", "acceptedAnswer": {"@type": "Answer", "text": "Enter 1 as the lowest and 10 as the highest number, keep “How many numbers” at 1 and press Generate."}}, {"@type": "Question", "name": "Can the same number come up twice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, unless you tick “No repeats”. With that option each number can appear only once."}}, {"@type": "Question", "name": "Is this generator fair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the browser’s cryptographic random source and removes the remainder bias, so every number in the range is equally likely."}}, {"@type": "Question", "name": "How do I pick a winner from a list of names?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the names in the name picker, one per line, choose the number of winners and press Draw."}}, {"@type": "Question", "name": "Is anything I enter saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent to a server."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Random Number Generator and Name Picker","item":"https://calcrely.com/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Random Number Generator and Name Picker","url":"https://calcrely.com/random-number-generator.html","description":"Free random number generator: pick one or many random numbers in any range, with or without repeats, or draw random names from a list for raffles and giveaways.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I pick a random number between 1 and 10?", "acceptedAnswer": {"@type": "Answer", "text": "Enter 1 as the lowest and 10 as the highest number, keep “How many numbers” at 1 and press Generate."}}, {"@type": "Question", "name": "Can the same number come up twice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, unless you tick “No repeats”. With that option each number can appear only once."}}, {"@type": "Question", "name": "Is this generator fair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses the browser’s cryptographic random source and removes the remainder bias, so every number in the range is equally likely."}}, {"@type": "Question", "name": "How do I pick a winner from a list of names?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the names in the name picker, one per line, choose the number of winners and press Draw."}}, {"@type": "Question", "name": "Is anything I enter saved?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is sent to a server."}}, {"@type": "Question", "name": "What are the odds of winning a 6 out of 49 lottery?", "acceptedAnswer": {"@type": "Answer", "text": "1 in 13,983,816 for all six numbers, because there are that many possible tickets. Matching exactly three of the six is far more likely, about 1 in 56.66, and three or more about 1 in 53.66."}}]}</script>
 </body>
 </html>

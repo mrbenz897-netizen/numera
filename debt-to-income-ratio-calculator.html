@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>Debt-to-Income Ratio Calculator</h1>
   <p>Enter your household income, current loan payments and the new loan payment with insurance. The calculator shows your debt-to-income ratio, the maximum payment at the limit you choose, the loan amount that payment supports and what is left each month.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Last updated: December 14, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -127,6 +127,31 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Ratio = (existing payments + new payment + insurance) ÷ income × 100. Possible payment = income × limit − existing payments − insurance. Borrowing capacity = possible payment × (1 − (1 + r)^−n) ÷ r, with r = annual rate ÷ 12 and n = years × 12. Left over = income − all payments.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Income Needed for the Loan You Want</h2></div>
+  <p class="desc">Turn the question around: enter the loan you have in mind and see the net monthly income you need to stay within the 35% limit.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">Loan amount</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">Interest rate (% per year)</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">Term (years)</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">Loan insurance per month</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">Other loan payments per month</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">Limit (%)</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Net monthly income needed</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>Per year</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monthly loan payment (excluding insurance)</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>All loan payments with insurance</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Income needed = (new payment + insurance + other loan payments) ÷ limit. The payment is a standard fixed-rate repayment. As above, income means household net income before income tax, and the term cannot exceed 25 years under the rule.</span></p>
+  <div hidden><span data-tr="tdpMax">The rule limits the term to 25 years.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>Example</h2>
   <p>Income 3,800 a month, a 150 car loan, a 1,150 new mortgage payment and 55 insurance: (150 + 1,150 + 55) ÷ 3,800 = 35.66 %, just above 35 %. The limit allows 1,330 of payments, leaving 1,125 for the new loan excluding insurance — about 229,600 over 25 years at 3.3 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Net income / month</th><th>Max. payments at 35 %</th><th>Possible payment (150 loan + 55 insurance)</th></tr></thead><tbody><tr><td>2,000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3,000</td><td dir="ltr">1,050</td><td dir="ltr">845</td></tr><tr><td>3,800</td><td dir="ltr">1,330</td><td dir="ltr">1,125</td></tr><tr><td>5,000</td><td dir="ltr">1,750</td><td dir="ltr">1,545</td></tr><tr><td>7,000</td><td dir="ltr">2,450</td><td dir="ltr">2,245</td></tr></tbody></table></div>
@@ -149,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">What is the 35 % rule?</div><div class="faq-a">France’s HCSF decision of 29 September 2021 caps mortgage borrowers’ debt-service ratio at 35 % and terms at 25 years.</div></div>
   <div class="faq-item"><div class="faq-q">How much can I borrow?</div><div class="faq-a">The calculator turns the payment left under your limit into a loan amount using the rate and term you enter.</div></div>
   <div class="faq-item"><div class="faq-q">Does the limit apply everywhere?</div><div class="faq-a">No. Change the limit to the one your lender uses.</div></div>
+  <div class="faq-item"><div class="faq-q">What income do I need to borrow 200,000 over 25 years?</div><div class="faq-a">At 3.5% the payment is about 1,001.25 a month. Adding 40 of insurance and 300 of other loans gives 1,341.25, so at 35% you need a net income of about 3,832.13 a month, or 45,985.62 a year.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -190,7 +216,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Debt-to-Income Ratio Calculator","item":"https://calcrely.com/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Debt-to-Income Ratio Calculator","url":"https://calcrely.com/debt-to-income-ratio-calculator.html","description":"Calculate your debt-to-income ratio including loan insurance, test it against a limit such as France’s 35 % rule, and see the maximum payment and how much you could borrow.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my debt-to-income ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Add up all monthly loan payments (including required insurance), divide by monthly income and multiply by 100: 1,355 ÷ 3,800 = 35.66 %."}}, {"@type": "Question", "name": "What is the 35 % rule?", "acceptedAnswer": {"@type": "Answer", "text": "France’s HCSF decision of 29 September 2021 caps mortgage borrowers’ debt-service ratio at 35 % and terms at 25 years."}}, {"@type": "Question", "name": "How much can I borrow?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator turns the payment left under your limit into a loan amount using the rate and term you enter."}}, {"@type": "Question", "name": "Does the limit apply everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Change the limit to the one your lender uses."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Debt-to-Income Ratio Calculator","item":"https://calcrely.com/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Debt-to-Income Ratio Calculator","url":"https://calcrely.com/debt-to-income-ratio-calculator.html","description":"Calculate your debt-to-income ratio including loan insurance, test it against a limit such as France’s 35 % rule, and see the maximum payment and how much you could borrow.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my debt-to-income ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Add up all monthly loan payments (including required insurance), divide by monthly income and multiply by 100: 1,355 ÷ 3,800 = 35.66 %."}}, {"@type": "Question", "name": "What is the 35 % rule?", "acceptedAnswer": {"@type": "Answer", "text": "France’s HCSF decision of 29 September 2021 caps mortgage borrowers’ debt-service ratio at 35 % and terms at 25 years."}}, {"@type": "Question", "name": "How much can I borrow?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator turns the payment left under your limit into a loan amount using the rate and term you enter."}}, {"@type": "Question", "name": "Does the limit apply everywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Change the limit to the one your lender uses."}}, {"@type": "Question", "name": "What income do I need to borrow 200,000 over 25 years?", "acceptedAnswer": {"@type": "Answer", "text": "At 3.5% the payment is about 1,001.25 a month. Adding 40 of insurance and 300 of other loans gives 1,341.25, so at 35% you need a net income of about 3,832.13 a month, or 45,985.62 a year."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 5.3 0 1.4 1.5 3.4 1.5 4.7 0 1.4 1.5 3.4 1.5 6 0"/><path d="M12 13V9M8 13v-3M16 13v-3"/><path d="M12 6.5c.8 0 1.2-.6 1.2-1.3S12 3 12 3s-1.2 1.5-1.2 2.2.4 1.3 1.2 1.3z"/></svg></div>
   <h1>Calculateur d’anniversaire</h1>
   <p>Saisissez votre date de naissance pour voir le jour de la semaine où vous êtes né, un compte à rebours jusqu’à votre prochain anniversaire, l’âge que vous aurez et le nombre de jours vécus. Laissez la seconde date vide pour aujourd’hui.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="bth">
@@ -120,6 +120,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les dates sont traitées comme des jours civils en UTC : les fuseaux horaires ne modifient pas le résultat. L’âge exact compte les années pleines, puis les mois pleins, puis les jours restants (en empruntant la longueur du mois précédent). Le prochain anniversaire est celui de l’année en cours s’il n’est pas passé, sinon celui de l’année suivante. Les personnes nées un 29 février ont le 28 février les années communes. Jours vécus = date de calcul − date de naissance.</span></p>
 </div>
+
+<!--bdw-->
+<div class="calc" id="bdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quand aurai-je un âge donné ?</h2></div>
+  <p class="desc">Vous préparez vos 30, 40 ou 50 ans ? Saisissez votre date de naissance et l’âge pour voir la date exacte, le jour de la semaine et le temps restant.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bdwD">Date de naissance</label><input id="bdwD" type="date" value="1990-06-15"></div>
+    <div class="field"><label for="bdwN">Âge à atteindre</label><input id="bdwN" type="number" step="1" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Vous aurez cet âge le</span><span class="big" id="bdwDate">—</span></div>
+    <div class="rrow"><span>Jour de la semaine</span><b id="bdwW">—</b></div>
+    <div class="rrow"><span>Votre âge ce jour-là en jours</span><b id="bdwDays" dir="ltr">—</b></div>
+    <div class="rrow"><span>À partir d’aujourd’hui</span><b id="bdwLeft">—</b></div>
+    <p class="b3-msg" id="bdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La date est votre date de naissance avec l’année augmentée de l’âge. Comme expliqué plus haut, un anniversaire du 29 février est affiché le 28 février les années non bissextiles. Les jours sont comptés entre dates du calendrier, sans tenir compte de l’heure de naissance.</span></p>
+  <div hidden><span data-tr="bdwIn">dans {n} jours</span><span data-tr="bdwAgo">il y a {n} jours</span><span data-tr="bdwNow">aujourd’hui</span></div>
+</div>
+<!--/bdw-->
 
 <article class="article"><div class="article-body">
   <h2>Anniversaire un 29 février</h2>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Quel jour de la semaine suis-je né ?</div><div class="faq-a">Le calculateur affiche le jour de la semaine de votre date de naissance dans le calendrier grégorien.</div></div>
   <div class="faq-item"><div class="faq-q">Quand fêter un anniversaire du 29 février ?</div><div class="faq-a">Le 29 février les années bissextiles ; sinon ce calculateur utilise le 28 février, certains préfèrent le 1er mars.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de jours ai-je vécu ?</div><div class="faq-a">Le résultat « jours vécus » compte chaque jour civil de la naissance à la date de calcul.</div></div>
+  <div class="faq-item"><div class="faq-q">À quelle date aurai-je 40 ans ?</div><div class="faq-a">Ajoutez 40 à votre année de naissance. Une personne née le 15 juin 1990 aura 40 ans le samedi 15 juin 2030 ; elle aura alors 14 610 jours : 40 × 365 jours plus 10 jours bissextiles.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’anniversaire","item":"https://calcrely.com/fr/birthday-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur d’anniversaire","url":"https://calcrely.com/fr/birthday-calculator.html","description":"Calculateur d’anniversaire gratuit : le jour de la semaine de votre naissance, le nombre de jours avant votre prochain anniversaire, l’âge que vous aurez.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours avant mon anniversaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez votre date de naissance ; le calculateur compte les jours d’aujourd’hui (ou de la date choisie) jusqu’au prochain anniversaire."}}, {"@type": "Question", "name": "Quel jour de la semaine suis-je né ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calculateur affiche le jour de la semaine de votre date de naissance dans le calendrier grégorien."}}, {"@type": "Question", "name": "Quand fêter un anniversaire du 29 février ?", "acceptedAnswer": {"@type": "Answer", "text": "Le 29 février les années bissextiles ; sinon ce calculateur utilise le 28 février, certains préfèrent le 1er mars."}}, {"@type": "Question", "name": "Combien de jours ai-je vécu ?", "acceptedAnswer": {"@type": "Answer", "text": "Le résultat « jours vécus » compte chaque jour civil de la naissance à la date de calcul."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’anniversaire","item":"https://calcrely.com/fr/birthday-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur d’anniversaire","url":"https://calcrely.com/fr/birthday-calculator.html","description":"Calculateur d’anniversaire gratuit : le jour de la semaine de votre naissance, le nombre de jours avant votre prochain anniversaire, l’âge que vous aurez.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours avant mon anniversaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez votre date de naissance ; le calculateur compte les jours d’aujourd’hui (ou de la date choisie) jusqu’au prochain anniversaire."}}, {"@type": "Question", "name": "Quel jour de la semaine suis-je né ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calculateur affiche le jour de la semaine de votre date de naissance dans le calendrier grégorien."}}, {"@type": "Question", "name": "Quand fêter un anniversaire du 29 février ?", "acceptedAnswer": {"@type": "Answer", "text": "Le 29 février les années bissextiles ; sinon ce calculateur utilise le 28 février, certains préfèrent le 1er mars."}}, {"@type": "Question", "name": "Combien de jours ai-je vécu ?", "acceptedAnswer": {"@type": "Answer", "text": "Le résultat « jours vécus » compte chaque jour civil de la naissance à la date de calcul."}}, {"@type": "Question", "name": "À quelle date aurai-je 40 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Ajoutez 40 à votre année de naissance. Une personne née le 15 juin 1990 aura 40 ans le samedi 15 juin 2030 ; elle aura alors 14 610 jours : 40 × 365 jours plus 10 jours bissextiles."}}]}</script>
 </body>
 </html>

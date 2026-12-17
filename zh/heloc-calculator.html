@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>HELOC 计算器（房屋净值信用额度）</h1>
   <p>HELOC 是美国常见的以住房作抵押的循环信用额度：提款期通常只付利息，之后需偿还本金加利息。本计算器估算可用额度，并显示还款期开始时月供会上升多少。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>房屋净值 = 房屋价值 − 房贷。授信额度 = 房屋价值 × CLTV − 房贷。提款期月供 = 余额 × 利率 ÷ 12（只还利息）。还款期月供 = 余额 × r ÷ (1 − (1 + r)^−n)，r = 利率 ÷ 12，n = 还款月数。此处假设利率不变；实际 HELOC 多为浮动利率。</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HELOC 还清计划</h2></div>
+  <p class="desc">想比银行要求的更快还清？输入当前余额、利率和每月打算还的金额，看看需要多久、要付多少利息。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">当前余额</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">年利率（%）</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">计划每月还款</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">还清所需时间</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>还款次数</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>利息合计</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>第一个月利息</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月先加上 余额 × 利率 ÷ 12 的利息，再减去你的还款，最后一期金额较小。每月还款必须高于第一个月的利息，否则余额永远不会减少。这类额度通常是浮动利率，利率变化时请重新计算；不包括新的提款。</span></p>
+  <div hidden><span data-tr="hldNo">每月还款必须高于第一个月的利息。</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>HELOC 如何运作</h2>
   <p>美国消费者金融保护局（CFPB）将 HELOC 描述为以住房担保的循环信用：净值等于房屋价值减去所欠金额，贷款方按其中一部分放款。房屋价值 450,000、欠款 250,000、CLTV 上限 85% 时，额度约为 132,500。许多方案先有提款期（例如 10 年），再有 10 年或 20 年的还款期。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>已提取余额</th><th>只还利息月供（提款期）</th><th>10 年还款</th><th>20 年还款</th></tr></thead><tbody><tr><td>25,000</td><td dir="ltr">177.08</td><td dir="ltr">309.96</td><td dir="ltr">216.96</td></tr><tr><td>50,000</td><td dir="ltr">354.17</td><td dir="ltr">619.93</td><td dir="ltr">433.91</td></tr><tr><td>75,000</td><td dir="ltr">531.25</td><td dir="ltr">929.89</td><td dir="ltr">650.87</td></tr><tr><td>100,000</td><td dir="ltr">708.33</td><td dir="ltr">1,239.86</td><td dir="ltr">867.82</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">什么是提款期？</div><div class="faq-a">可以提取资金且通常只付利息的年份（常为 10 年），之后进入还款期。</div></div>
   <div class="faq-item"><div class="faq-q">月供会涨多少？</div><div class="faq-a">以 8.5% 提取 50,000：从只付利息 354.17 升至 20 年还款 433.91 或 10 年还款 619.93。</div></div>
   <div class="faq-item"><div class="faq-q">HELOC 利率固定吗？</div><div class="faq-a">通常不固定 —— 大多数 HELOC 为浮动利率，月供可能变化。</div></div>
+  <div class="faq-item"><div class="faq-q">余额 50,000、每月还 800，多久能还清？</div><div class="faq-a">按 8.5% 计算，第一个月利息约 354.17，所以起初 800 中约 446 用于减少余额。需要还 83 期，即 6 年 11 个月，利息共约 16,266.91（假设利率不变）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"HELOC 计算器（房屋净值信用额度）","item":"https://calcrely.com/zh/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HELOC 计算器（房屋净值信用额度）","url":"https://calcrely.com/zh/heloc-calculator.html","description":"免费 HELOC 计算器：根据房屋价值、房贷余额和 CLTV 上限估算房屋净值信用额度，并查看提款期只还利息的月供和进入还款期后更高的月供。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HELOC 能借多少？", "acceptedAnswer": {"@type": "Answer", "text": "大约为房屋价值 × 贷款方 CLTV 上限 − 房贷：450,000 × 85% − 250,000 = 132,500。"}}, {"@type": "Question", "name": "什么是提款期？", "acceptedAnswer": {"@type": "Answer", "text": "可以提取资金且通常只付利息的年份（常为 10 年），之后进入还款期。"}}, {"@type": "Question", "name": "月供会涨多少？", "acceptedAnswer": {"@type": "Answer", "text": "以 8.5% 提取 50,000：从只付利息 354.17 升至 20 年还款 433.91 或 10 年还款 619.93。"}}, {"@type": "Question", "name": "HELOC 利率固定吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常不固定 —— 大多数 HELOC 为浮动利率，月供可能变化。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"HELOC 计算器（房屋净值信用额度）","item":"https://calcrely.com/zh/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HELOC 计算器（房屋净值信用额度）","url":"https://calcrely.com/zh/heloc-calculator.html","description":"免费 HELOC 计算器：根据房屋价值、房贷余额和 CLTV 上限估算房屋净值信用额度，并查看提款期只还利息的月供和进入还款期后更高的月供。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HELOC 能借多少？", "acceptedAnswer": {"@type": "Answer", "text": "大约为房屋价值 × 贷款方 CLTV 上限 − 房贷：450,000 × 85% − 250,000 = 132,500。"}}, {"@type": "Question", "name": "什么是提款期？", "acceptedAnswer": {"@type": "Answer", "text": "可以提取资金且通常只付利息的年份（常为 10 年），之后进入还款期。"}}, {"@type": "Question", "name": "月供会涨多少？", "acceptedAnswer": {"@type": "Answer", "text": "以 8.5% 提取 50,000：从只付利息 354.17 升至 20 年还款 433.91 或 10 年还款 619.93。"}}, {"@type": "Question", "name": "HELOC 利率固定吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常不固定 —— 大多数 HELOC 为浮动利率，月供可能变化。"}}, {"@type": "Question", "name": "余额 50,000、每月还 800，多久能还清？", "acceptedAnswer": {"@type": "Answer", "text": "按 8.5% 计算，第一个月利息约 354.17，所以起初 800 中约 446 用于减少余额。需要还 83 期，即 6 年 11 个月，利息共约 16,266.91（假设利率不变）。"}}]}</script>
 </body>
 </html>

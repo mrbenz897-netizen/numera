@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>数列计算器</h1>
   <p>输入首项和公差（等差数列）或公比（等比数列），即可得到第 n 项、前 n 项和以及数列的前几项。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>等差：aₙ = a₁ + (n − 1)·d，Sₙ = n·(a₁ + aₙ)/2。等比：aₙ = a₁·qⁿ⁻¹，Sₙ = a₁·(1 − qⁿ)/(1 − q)，q = 1 时为 n·a₁。最多列出 12 项。</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>找出数列的规律</h2></div>
+  <p class="desc">有一串数字想知道规律？输入至少三个项（用空格分隔），即可得到规律、接下来的项和通项公式。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">各项（用空格分隔）</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">类型</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>接下来三项</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>第 n 项公式</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>第 10 项</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>依次检查是否有固定的差（等差数列）、固定的比（等比数列），以及在有四项或以上时是否有固定的二阶差（二次数列，如平方数）。规律还有很多种，较短的数列可能符合不止一种规律；项越多，结果越可靠。</span></p>
+  <div hidden><span data-tr="sqdA">等差数列，公差 {x}</span><span data-tr="sqdG">等比数列，公比 {x}</span><span data-tr="sqdQ">二次数列，二阶差 {x}</span><span data-tr="sqdNo">未找到简单规律</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>等差数列与等比数列</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">如何求等比数列的第 n 项？</div><div class="faq-a">用 aₙ = a₁·qⁿ⁻¹。对于 3, 6, 12, … 第 8 项是 3·2⁷ = 384。</div></div>
   <div class="faq-item"><div class="faq-q">前 n 项和怎么算？</div><div class="faq-a">等差：Sₙ = n(a₁ + aₙ)/2。等比：q ≠ 1 时 Sₙ = a₁(1 − qⁿ)/(1 − q)。</div></div>
   <div class="faq-item"><div class="faq-q">公比可以是负数或分数吗？</div><div class="faq-a">可以。公比为负时正负号交替（1, −2, 4, −8, …）；公比在 −1 和 1 之间时各项趋近于零。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样找出数列的下一个数？</div><div class="faq-a">先看差，再看比。2、6、18、54 中每一项都是前一项的 3 倍，所以接下来是 162、486、1,458，通项 aₙ = 2 × 3ⁿ⁻¹。1、4、9、16、25 的差每次增加 2，是二次数列：aₙ = n²。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"数列计算器","item":"https://calcrely.com/zh/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"数列计算器","url":"https://calcrely.com/zh/number-sequence-calculator.html","description":"免费数列计算器：根据首项和公差或公比，求等差数列或等比数列的第 n 项与前 n 项和，并列出前几项。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何求等差数列的第 n 项？", "acceptedAnswer": {"@type": "Answer", "text": "用 aₙ = a₁ + (n − 1)·d。对于 2, 5, 8, … 第 10 项是 2 + 9·3 = 29。"}}, {"@type": "Question", "name": "如何求等比数列的第 n 项？", "acceptedAnswer": {"@type": "Answer", "text": "用 aₙ = a₁·qⁿ⁻¹。对于 3, 6, 12, … 第 8 项是 3·2⁷ = 384。"}}, {"@type": "Question", "name": "前 n 项和怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "等差：Sₙ = n(a₁ + aₙ)/2。等比：q ≠ 1 时 Sₙ = a₁(1 − qⁿ)/(1 − q)。"}}, {"@type": "Question", "name": "公比可以是负数或分数吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。公比为负时正负号交替（1, −2, 4, −8, …）；公比在 −1 和 1 之间时各项趋近于零。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"数列计算器","item":"https://calcrely.com/zh/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"数列计算器","url":"https://calcrely.com/zh/number-sequence-calculator.html","description":"免费数列计算器：根据首项和公差或公比，求等差数列或等比数列的第 n 项与前 n 项和，并列出前几项。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何求等差数列的第 n 项？", "acceptedAnswer": {"@type": "Answer", "text": "用 aₙ = a₁ + (n − 1)·d。对于 2, 5, 8, … 第 10 项是 2 + 9·3 = 29。"}}, {"@type": "Question", "name": "如何求等比数列的第 n 项？", "acceptedAnswer": {"@type": "Answer", "text": "用 aₙ = a₁·qⁿ⁻¹。对于 3, 6, 12, … 第 8 项是 3·2⁷ = 384。"}}, {"@type": "Question", "name": "前 n 项和怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "等差：Sₙ = n(a₁ + aₙ)/2。等比：q ≠ 1 时 Sₙ = a₁(1 − qⁿ)/(1 − q)。"}}, {"@type": "Question", "name": "公比可以是负数或分数吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。公比为负时正负号交替（1, −2, 4, −8, …）；公比在 −1 和 1 之间时各项趋近于零。"}}, {"@type": "Question", "name": "怎样找出数列的下一个数？", "acceptedAnswer": {"@type": "Answer", "text": "先看差，再看比。2、6、18、54 中每一项都是前一项的 3 倍，所以接下来是 162、486、1,458，通项 aₙ = 2 × 3ⁿ⁻¹。1、4、9、16、25 的差每次增加 2，是二次数列：aₙ = n²。"}}]}</script>
 </body>
 </html>

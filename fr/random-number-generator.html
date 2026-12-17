@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>Générateur de nombres aléatoires et tirage au sort de noms</h1>
   <p>Choisissez l’intervalle et le nombre de valeurs, puis cliquez sur « Générer ». En dessous, collez une liste de noms pour tirer des gagnants au hasard — tombolas, jeux-concours, équipes et tours de passage.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -135,6 +135,27 @@ Chloé</textarea></div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La liste est mélangée avec la méthode de Fisher-Yates et la même source aléatoire sécurisée ; les premiers noms après le mélange sont les gagnants. Un nom ne peut gagner qu’une fois par tirage.</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Chances de gagner à un tirage ou au loto</h2></div>
+  <p class="desc">Quelle chance qu’une grille corresponde ? Indiquez combien de numéros compte l’urne, combien sont tirés (et cochés) et combien doivent être bons.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">Numéros dans l’urne</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">Numéros tirés et cochés</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">Bons numéros requis</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Chance d’avoir exactement ce nombre</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>En pourcentage</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Chance d’en avoir au moins autant</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>C’est la loi hypergéométrique : (façons de choisir les bons numéros × façons de choisir le reste parmi les numéros non tirés) ÷ toutes les grilles possibles. Les numéros complémentaires ou numéros chance ne sont pas inclus. Chaque combinaison, même 1 2 3 4 5 6, a exactement la même chance.</span></p>
+  <div hidden><span data-tr="lodIn">1 sur {x}</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>Est-ce vraiment aléatoire ?</h2>
   <p>Oui. Le générateur utilise <b>crypto.getRandomValues</b>, la source aléatoire que les navigateurs fournissent pour la sécurité, par exemple pour créer des clés. Un raccourci courant — prendre un nombre aléatoire et garder le reste d’une division — rend les petits nombres un peu plus probables. Cette page l’évite : toute valeur qui créerait ce biais est rejetée puis retirée, donc chaque nombre de votre intervalle a exactement la même chance.</p>
@@ -160,6 +181,7 @@ Chloé</textarea></div>
   <div class="faq-item"><div class="faq-q">Ce générateur est-il équitable ?</div><div class="faq-a">Oui. Il utilise la source aléatoire cryptographique du navigateur et supprime le biais du reste, donc chaque nombre est équiprobable.</div></div>
   <div class="faq-item"><div class="faq-q">Comment tirer un gagnant dans une liste de noms ?</div><div class="faq-a">Collez les noms dans le tirage au sort, un par ligne, choisissez le nombre de gagnants et cliquez sur « Tirer au sort ».</div></div>
   <div class="faq-item"><div class="faq-q">Mes saisies sont-elles enregistrées ?</div><div class="faq-a">Non. Tout fonctionne dans votre navigateur et rien n’est envoyé à un serveur.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle est la probabilité de gagner à un loto 6 sur 49 ?</div><div class="faq-a">1 sur 13 983 816 pour les six numéros, car c’est le nombre de grilles possibles. Avoir exactement trois bons numéros est bien plus probable, environ 1 sur 56,66, et trois ou plus environ 1 sur 53,66.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -201,7 +223,7 @@ Chloé</textarea></div>
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Générateur de nombres aléatoires et tirage au sort de noms","item":"https://calcrely.com/fr/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Générateur de nombres aléatoires et tirage au sort de noms","url":"https://calcrely.com/fr/random-number-generator.html","description":"Générateur de nombres aléatoires gratuit : tirez un ou plusieurs nombres dans n’importe quel intervalle, avec ou sans répétition.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment tirer un nombre au hasard entre 1 et 10 ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez 1 en minimum et 10 en maximum, laissez « Combien de nombres » à 1 et cliquez sur « Générer »."}}, {"@type": "Question", "name": "Le même nombre peut-il sortir deux fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sauf si vous cochez « Sans répétition ». Chaque nombre n’apparaît alors qu’une fois."}}, {"@type": "Question", "name": "Ce générateur est-il équitable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il utilise la source aléatoire cryptographique du navigateur et supprime le biais du reste, donc chaque nombre est équiprobable."}}, {"@type": "Question", "name": "Comment tirer un gagnant dans une liste de noms ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez les noms dans le tirage au sort, un par ligne, choisissez le nombre de gagnants et cliquez sur « Tirer au sort »."}}, {"@type": "Question", "name": "Mes saisies sont-elles enregistrées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tout fonctionne dans votre navigateur et rien n’est envoyé à un serveur."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Générateur de nombres aléatoires et tirage au sort de noms","item":"https://calcrely.com/fr/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Générateur de nombres aléatoires et tirage au sort de noms","url":"https://calcrely.com/fr/random-number-generator.html","description":"Générateur de nombres aléatoires gratuit : tirez un ou plusieurs nombres dans n’importe quel intervalle, avec ou sans répétition.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment tirer un nombre au hasard entre 1 et 10 ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez 1 en minimum et 10 en maximum, laissez « Combien de nombres » à 1 et cliquez sur « Générer »."}}, {"@type": "Question", "name": "Le même nombre peut-il sortir deux fois ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, sauf si vous cochez « Sans répétition ». Chaque nombre n’apparaît alors qu’une fois."}}, {"@type": "Question", "name": "Ce générateur est-il équitable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Il utilise la source aléatoire cryptographique du navigateur et supprime le biais du reste, donc chaque nombre est équiprobable."}}, {"@type": "Question", "name": "Comment tirer un gagnant dans une liste de noms ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez les noms dans le tirage au sort, un par ligne, choisissez le nombre de gagnants et cliquez sur « Tirer au sort »."}}, {"@type": "Question", "name": "Mes saisies sont-elles enregistrées ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tout fonctionne dans votre navigateur et rien n’est envoyé à un serveur."}}, {"@type": "Question", "name": "Quelle est la probabilité de gagner à un loto 6 sur 49 ?", "acceptedAnswer": {"@type": "Answer", "text": "1 sur 13 983 816 pour les six numéros, car c’est le nombre de grilles possibles. Avoir exactement trois bons numéros est bien plus probable, environ 1 sur 56,66, et trois ou plus environ 1 sur 53,66."}}]}</script>
 </body>
 </html>

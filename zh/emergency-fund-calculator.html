@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>应急基金计算器</h1>
   <p>应急基金应该有多大？输入每月必要开支 —— 住房、水电通讯、食品、交通、保险和最低还款额 —— 以及想覆盖的月数，即可得到储蓄目标和达成时间表。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月必要开支 = 各项之和。目标 = 每月开支 × 月数。仍需储蓄 = 目标 − 现有存款（不低于零）。覆盖月数 = 存款 ÷ 每月开支。达成月数 = 仍需储蓄 ÷ 每月储蓄，向上取整。</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>应急基金能撑多久？</h2></div>
+  <p class="desc">如果明天失业，通常还会有一些收入，比如失业金或配偶的工资，也可以削减部分开支。看看你的存款实际能撑几个月。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">应急存款</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">每月必要开支</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">每月仍有的收入</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">可削减的开支（%）</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">存款可支撑</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>每月缺口</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>削减后每月节省</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>削减开支后</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月数 = 存款 ÷（开支 − 收入）。削减比例只作用于必要开支。计算不含存款利息，并假设开支和收入保持不变，结果仅供参考，请留出余量。</span></p>
+  <div hidden><span data-tr="efmMo">{n} 个月</span><span data-tr="efmInf">无限期：收入足以覆盖开支</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>您需要多少？</h2>
   <p>没有统一的正确数字：美国消费者金融保护局（CFPB）建议根据您实际遇到过的意外开支设定目标 —— 修车、医疗账单、家电损坏、收入中断。许多人以 3 到 6 个月的必要开支为目标。默认示例中每月必要开支为 3,250，3 个月为 9,750，6 个月为 19,500。</p>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">哪些属于必要开支？</div><div class="faq-a">住房、水电通讯、日常食品、交通、保险、最低还款额及其他无法暂停的账单。</div></div>
   <div class="faq-item"><div class="faq-q">需要多久才能存够？</div><div class="faq-a">用缺口除以每月储蓄：示例中 16,500 ÷ 400 ≈ 42 个月。</div></div>
   <div class="faq-item"><div class="faq-q">先还债还是先存钱？</div><div class="faq-a">许多人先存一笔小额启动资金，避免意外账单刷信用卡，然后把多余的钱分配到还债和储蓄。</div></div>
+  <div class="faq-item"><div class="faq-q">失业后 15,000 存款能撑多久？</div><div class="faq-a">关键看缺口，而不是全部开支。每月必要开支 3,000、仍有 1,000 失业金时，每月缺口 2,000，15,000 可撑 7.5 个月；把开支削减 10%，可延长到约 8.8 个月。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"应急基金计算器","item":"https://calcrely.com/zh/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"应急基金计算器","url":"https://calcrely.com/zh/emergency-fund-calculator.html","description":"免费应急基金计算器：汇总每月必要开支，选择要覆盖的月数，即可得到目标金额、仍需存多少、现有存款可覆盖几个月以及何时达成目标。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "应急基金应该有多少？", "acceptedAnswer": {"@type": "Answer", "text": "根据自己的意外开支来定；常见目标为 3 到 6 个月必要开支，每月 3,250 时即 9,750 至 19,500。"}}, {"@type": "Question", "name": "哪些属于必要开支？", "acceptedAnswer": {"@type": "Answer", "text": "住房、水电通讯、日常食品、交通、保险、最低还款额及其他无法暂停的账单。"}}, {"@type": "Question", "name": "需要多久才能存够？", "acceptedAnswer": {"@type": "Answer", "text": "用缺口除以每月储蓄：示例中 16,500 ÷ 400 ≈ 42 个月。"}}, {"@type": "Question", "name": "先还债还是先存钱？", "acceptedAnswer": {"@type": "Answer", "text": "许多人先存一笔小额启动资金，避免意外账单刷信用卡，然后把多余的钱分配到还债和储蓄。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"应急基金计算器","item":"https://calcrely.com/zh/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"应急基金计算器","url":"https://calcrely.com/zh/emergency-fund-calculator.html","description":"免费应急基金计算器：汇总每月必要开支，选择要覆盖的月数，即可得到目标金额、仍需存多少、现有存款可覆盖几个月以及何时达成目标。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "应急基金应该有多少？", "acceptedAnswer": {"@type": "Answer", "text": "根据自己的意外开支来定；常见目标为 3 到 6 个月必要开支，每月 3,250 时即 9,750 至 19,500。"}}, {"@type": "Question", "name": "哪些属于必要开支？", "acceptedAnswer": {"@type": "Answer", "text": "住房、水电通讯、日常食品、交通、保险、最低还款额及其他无法暂停的账单。"}}, {"@type": "Question", "name": "需要多久才能存够？", "acceptedAnswer": {"@type": "Answer", "text": "用缺口除以每月储蓄：示例中 16,500 ÷ 400 ≈ 42 个月。"}}, {"@type": "Question", "name": "先还债还是先存钱？", "acceptedAnswer": {"@type": "Answer", "text": "许多人先存一笔小额启动资金，避免意外账单刷信用卡，然后把多余的钱分配到还债和储蓄。"}}, {"@type": "Question", "name": "失业后 15,000 存款能撑多久？", "acceptedAnswer": {"@type": "Answer", "text": "关键看缺口，而不是全部开支。每月必要开支 3,000、仍有 1,000 失业金时，每月缺口 2,000，15,000 可撑 7.5 个月；把开支削减 10%，可延长到约 8.8 个月。"}}]}</script>
 </body>
 </html>

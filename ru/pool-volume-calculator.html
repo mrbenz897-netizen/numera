@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v11M16 4v11M8 8h8M8 12h8"/><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg></div>
   <h1>Калькулятор объёма бассейна</h1>
   <p>Объём бассейна нужен для дозировки хлора и химии, подбора насоса или нагревателя и оценки расходов на воду. Введите форму, размеры и глубины — получите объём в литрах, кубометрах и галлонах.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="plv">
@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Средняя глубина = (мелкая + глубокая) ÷ 2. Площадь: прямоугольник = Д × Ш; круг = π × (диаметр ÷ 2)²; овал = π × Д × Ш ÷ 4. Объём = площадь × средняя глубина. 1 м³ = 1000 л; 1 ft³ = 7,4805 галлона США (28,316847 л ÷ 3,785412 л). Время = объём ÷ расход.</span></p>
 </div>
 
+<!--phx-->
+<div class="calc" id="phx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Энергия и стоимость подогрева бассейна</h2></div>
+  <p class="desc">Сколько стоит нагреть воду на несколько градусов? Введите объём, на сколько поднять температуру, КПД и мощность нагревателя и цену энергии. При смене единиц введённые значения пересчитываются.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="phxU">Единицы</label><select id="phxU"><option value="m" selected>Литры и °C</option><option value="us">Галлоны США и °F</option></select></div>
+    <div class="field"><label for="phxV">Объём бассейна</label><input id="phxV" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="phxT">Повышение температуры</label><input id="phxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxC">COP или КПД нагревателя</label><input id="phxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxK">Тепловая мощность (кВт)</label><input id="phxK" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="phxP">Цена энергии за кВт·ч</label><input id="phxP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Стоимость энергии</span><span class="big" id="phxCst" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужно тепла</span><b id="phxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Потребит нагреватель</span><b id="phxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Время работы</span><b id="phxHr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="phxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Тепло = масса воды × 4,186 кДж на кг и °C × повышение температуры; 1 кВт·ч = 3600 кДж. У теплового насоса в мягкую погоду COP около 4–6, у электронагревателя 1, у газового около 0,8–0,95 (тогда вводите цену газа за кВт·ч). Потери тепла во время нагрева не учитываются, а прохладной ветреной ночью без покрытия они бывают большими.</span></p>
+</div>
+<!--/phx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример: бассейн 8 × 4 м</h2>
   <p>Прямоугольный бассейн 8 × 4 м со средней глубиной 1,5 м вмещает 8 × 4 × 1,5 = 48 м³, то есть 48 000 литров. Шланг на 40 литров в минуту наполнит его примерно за 20 часов. В таблице — типичные американские размеры в галлонах.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Бассейн</th><th>Галлоны при средней глубине 4 ft</th><th>Галлоны при средней глубине 5,5 ft</th></tr></thead><tbody><tr><td>24 × 12 ft</td><td dir="ltr">8 618</td><td dir="ltr">11 849</td></tr><tr><td>32 × 16 ft</td><td dir="ltr">15 320</td><td dir="ltr">21 065</td></tr><tr><td>40 × 20 ft</td><td dir="ltr">23 938</td><td dir="ltr">32 914</td></tr><tr><td>Ø 18 ft</td><td dir="ltr">7 614</td><td dir="ltr">10 470</td></tr><tr><td>Ø 24 ft</td><td dir="ltr">13 536</td><td dir="ltr">18 613</td></tr><tr><td>30 × 15 ft (овал)</td><td dir="ltr">10 575</td><td dir="ltr">14 541</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Как посчитать объём бассейна?</div><div class="faq-a">Площадь × средняя глубина; 1 м³ = 1000 литров.</div></div>
   <div class="faq-item"><div class="faq-q">Как быть с уклоном дна?</div><div class="faq-a">Берите среднее из мелкой и глубокой части.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько наполняется бассейн?</div><div class="faq-a">Объём ÷ расход: 48 000 л при 40 л/мин ≈ 20 часов.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько стоит нагреть бассейн на 5 градусов?</div><div class="faq-a">Бассейну на 50 000 литров для нагрева на 5 °C нужно около 290,7 кВт·ч тепла. С тепловым насосом с COP 5 это около 58,1 кВт·ч электричества, 17,44 при цене 0,30 за кВт·ч, и около 24,2 часа работы при мощности 12 кВт, без учёта потерь.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор объёма бассейна","item":"https://calcrely.com/ru/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор объёма бассейна","url":"https://calcrely.com/ru/pool-volume-calculator.html","description":"Бесплатный калькулятор объёма бассейна: литры, м³ или галлоны для прямоугольного, круглого или овального бассейна по размерам и глубинам.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько литров в бассейне 8 × 4 м глубиной 1,5 м?", "acceptedAnswer": {"@type": "Answer", "text": "48 000 литров (48 м³)."}}, {"@type": "Question", "name": "Как посчитать объём бассейна?", "acceptedAnswer": {"@type": "Answer", "text": "Площадь × средняя глубина; 1 м³ = 1000 литров."}}, {"@type": "Question", "name": "Как быть с уклоном дна?", "acceptedAnswer": {"@type": "Answer", "text": "Берите среднее из мелкой и глубокой части."}}, {"@type": "Question", "name": "Сколько наполняется бассейн?", "acceptedAnswer": {"@type": "Answer", "text": "Объём ÷ расход: 48 000 л при 40 л/мин ≈ 20 часов."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор объёма бассейна","item":"https://calcrely.com/ru/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор объёма бассейна","url":"https://calcrely.com/ru/pool-volume-calculator.html","description":"Бесплатный калькулятор объёма бассейна: литры, м³ или галлоны для прямоугольного, круглого или овального бассейна по размерам и глубинам.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько литров в бассейне 8 × 4 м глубиной 1,5 м?", "acceptedAnswer": {"@type": "Answer", "text": "48 000 литров (48 м³)."}}, {"@type": "Question", "name": "Как посчитать объём бассейна?", "acceptedAnswer": {"@type": "Answer", "text": "Площадь × средняя глубина; 1 м³ = 1000 литров."}}, {"@type": "Question", "name": "Как быть с уклоном дна?", "acceptedAnswer": {"@type": "Answer", "text": "Берите среднее из мелкой и глубокой части."}}, {"@type": "Question", "name": "Сколько наполняется бассейн?", "acceptedAnswer": {"@type": "Answer", "text": "Объём ÷ расход: 48 000 л при 40 л/мин ≈ 20 часов."}}, {"@type": "Question", "name": "Сколько стоит нагреть бассейн на 5 градусов?", "acceptedAnswer": {"@type": "Answer", "text": "Бассейну на 50 000 литров для нагрева на 5 °C нужно около 290,7 кВт·ч тепла. С тепловым насосом с COP 5 это около 58,1 кВт·ч электричества, 17,44 при цене 0,30 за кВт·ч, и около 24,2 часа работы при мощности 12 кВт, без учёта потерь."}}]}</script>
 </body>
 </html>

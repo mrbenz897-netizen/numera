@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><circle cx="18" cy="6" r="2"/></svg></div>
   <h1>Calculadora de rentabilidad por dividendo</h1>
   <p>Un dividendo es una parte del beneficio de una empresa que se paga a los accionistas. La rentabilidad compara los dividendos de un año con el precio de la acción. Introduzca el dividendo por pago y su frecuencia.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Dividendo anual = dividendo por pago × pagos por año. Rentabilidad = dividendo anual ÷ precio × 100. Ingreso anual = dividendo anual × acciones; promedio mensual = ingreso anual ÷ 12. Rentabilidad sobre coste = dividendo anual ÷ precio de compra × 100. No incluye impuestos ni comisiones.</span></p>
 </div>
 
+<!--dvg-->
+<div class="calc" id="dvg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cuánto invertir para vivir de dividendos</h2></div>
+  <p class="desc">¿Quieres una renta fija en dividendos? Introduce el importe mensual que quieres después de impuestos, la rentabilidad por dividendo y el impuesto sobre dividendos para ver el capital necesario.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dvgI">Renta mensual deseada (neta)</label><input id="dvgI" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="dvgY">Rentabilidad por dividendo (%)</label><input id="dvgY" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dvgT">Impuesto sobre dividendos (%)</label><input id="dvgT" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="dvgG">Crecimiento anual del dividendo (%)</label><input id="dvgG" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Capital necesario</span><span class="big" id="dvgC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dividendos brutos necesarios al año</span><b id="dvgA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Renta mensual dentro de 10 años con ese crecimiento</span><b id="dvg10" dir="ltr">—</b></div>
+    <div class="rrow"><span>Años para duplicar la renta</span><b id="dvgD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dvgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Capital = renta mensual × 12 ÷ (1 − tipo del impuesto) ÷ rentabilidad. El crecimiento se aplica al dividendo por acción, sin reinvertir ni aportar más. Los dividendos pueden recortarse, así que diversificar y dejar margen importa más que una rentabilidad alta.</span></p>
+</div>
+<!--/dvg-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplo: 0,50 por trimestre con precio 50</h2>
   <p>Una acción que paga 0,50 por trimestre reparte 2,00 al año. Con un precio de 50, la rentabilidad es 2 ÷ 50 = 4,00 %. Con 100 acciones recibe 200 al año, unos 16,67 al mes; si compró a 40, la rentabilidad sobre coste es del 5,00 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Dividendo anual por acción</th><th>Rentabilidad a precio 25</th><th>Rentabilidad a precio 50</th><th>Rentabilidad a precio 100</th></tr></thead><tbody><tr><td>1,00</td><td dir="ltr">4,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">1,00 %</td></tr><tr><td>2,00</td><td dir="ltr">8,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">2,00 %</td></tr><tr><td>3,00</td><td dir="ltr">12,00 %</td><td dir="ltr">6,00 %</td><td dir="ltr">3,00 %</td></tr><tr><td>4,00</td><td dir="ltr">16,00 %</td><td dir="ltr">8,00 %</td><td dir="ltr">4,00 %</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué es la rentabilidad sobre coste?</div><div class="faq-a">El dividendo anual dividido entre su precio de compra.</div></div>
   <div class="faq-item"><div class="faq-q">¿Más rentabilidad siempre es mejor?</div><div class="faq-a">No, puede deberse a una caída del precio o a un pago insostenible.</div></div>
   <div class="faq-item"><div class="faq-q">¿Se incluyen los dividendos extraordinarios?</div><div class="faq-a">Normalmente no, porque son puntuales.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto tengo que invertir para cobrar 500 al mes en dividendos?</div><div class="faq-a">Con una rentabilidad del 4 % y un 15 % de impuesto sobre dividendos, unos 176.470,59: eso da 7.058,82 brutos al año, 500 netos al mes. Si el dividendo crece un 5 % anual, la renta se duplica en unos 14,2 años.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de rentabilidad por dividendo","item":"https://calcrely.com/es/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de rentabilidad por dividendo","url":"https://calcrely.com/es/dividend-yield-calculator.html","description":"Calculadora de rentabilidad por dividendo gratuita: convierta un dividendo mensual, trimestral o anual en dividendo anual, rentabilidad.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la rentabilidad por dividendo?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el dividendo anual por acción entre el precio y multiplique por 100."}}, {"@type": "Question", "name": "¿Qué es la rentabilidad sobre coste?", "acceptedAnswer": {"@type": "Answer", "text": "El dividendo anual dividido entre su precio de compra."}}, {"@type": "Question", "name": "¿Más rentabilidad siempre es mejor?", "acceptedAnswer": {"@type": "Answer", "text": "No, puede deberse a una caída del precio o a un pago insostenible."}}, {"@type": "Question", "name": "¿Se incluyen los dividendos extraordinarios?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no, porque son puntuales."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de rentabilidad por dividendo","item":"https://calcrely.com/es/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de rentabilidad por dividendo","url":"https://calcrely.com/es/dividend-yield-calculator.html","description":"Calculadora de rentabilidad por dividendo gratuita: convierta un dividendo mensual, trimestral o anual en dividendo anual, rentabilidad.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la rentabilidad por dividendo?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el dividendo anual por acción entre el precio y multiplique por 100."}}, {"@type": "Question", "name": "¿Qué es la rentabilidad sobre coste?", "acceptedAnswer": {"@type": "Answer", "text": "El dividendo anual dividido entre su precio de compra."}}, {"@type": "Question", "name": "¿Más rentabilidad siempre es mejor?", "acceptedAnswer": {"@type": "Answer", "text": "No, puede deberse a una caída del precio o a un pago insostenible."}}, {"@type": "Question", "name": "¿Se incluyen los dividendos extraordinarios?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no, porque son puntuales."}}, {"@type": "Question", "name": "¿Cuánto tengo que invertir para cobrar 500 al mes en dividendos?", "acceptedAnswer": {"@type": "Answer", "text": "Con una rentabilidad del 4 % y un 15 % de impuesto sobre dividendos, unos 176.470,59: eso da 7.058,82 brutos al año, 500 netos al mes. Si el dividendo crece un 5 % anual, la renta se duplica en unos 14,2 años."}}]}</script>
 </body>
 </html>

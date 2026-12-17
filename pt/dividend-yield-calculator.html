@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><circle cx="18" cy="6" r="2"/></svg></div>
   <h1>Calculadora de dividend yield</h1>
   <p>Dividendo é uma parte do lucro da empresa paga aos acionistas. O dividend yield compara os dividendos de um ano com o preço da ação. Informe o dividendo por pagamento e a frequência.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Dividendo anual = dividendo por pagamento × pagamentos por ano. Yield = dividendo anual ÷ preço × 100. Renda anual = dividendo anual × ações; média mensal = renda anual ÷ 12. Yield on cost = dividendo anual ÷ preço de compra × 100. Impostos e taxas não incluídos.</span></p>
 </div>
 
+<!--dvg-->
+<div class="calc" id="dvg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quanto investir para viver de dividendos</h2></div>
+  <p class="desc">Quer uma renda fixa com dividendos? Informe o valor mensal desejado após impostos, o dividend yield da carteira e o imposto sobre dividendos para ver o capital necessário.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dvgI">Renda mensal desejada (líquida)</label><input id="dvgI" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="dvgY">Dividend yield da carteira (%)</label><input id="dvgY" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dvgT">Imposto sobre dividendos (%)</label><input id="dvgT" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="dvgG">Crescimento anual dos dividendos (%)</label><input id="dvgG" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Capital necessário</span><span class="big" id="dvgC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dividendos brutos necessários por ano</span><b id="dvgA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Renda mensal daqui a 10 anos com esse crescimento</span><b id="dvg10" dir="ltr">—</b></div>
+    <div class="rrow"><span>Anos para a renda dobrar</span><b id="dvgD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dvgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Capital = renda mensal × 12 ÷ (1 − alíquota) ÷ yield. O crescimento vale para o dividendo por ação, sem reinvestir nem aportar. Use 0% de imposto se os seus dividendos forem isentos. Dividendos podem ser cortados, então diversificação e margem de segurança importam mais do que um yield alto.</span></p>
+</div>
+<!--/dvg-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo: 0,50 por trimestre com preço 50</h2>
   <p>Uma ação que paga 0,50 por trimestre distribui 2,00 por ano. Com preço de 50, o yield é 2 ÷ 50 = 4,00 %. Com 100 ações você recebe 200 por ano, cerca de 16,67 por mês; se comprou a 40, o yield on cost é 5,00 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Dividendo anual por ação</th><th>Yield ao preço 25</th><th>Yield ao preço 50</th><th>Yield ao preço 100</th></tr></thead><tbody><tr><td>1,00</td><td dir="ltr">4,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">1,00 %</td></tr><tr><td>2,00</td><td dir="ltr">8,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">2,00 %</td></tr><tr><td>3,00</td><td dir="ltr">12,00 %</td><td dir="ltr">6,00 %</td><td dir="ltr">3,00 %</td></tr><tr><td>4,00</td><td dir="ltr">16,00 %</td><td dir="ltr">8,00 %</td><td dir="ltr">4,00 %</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">O que é yield on cost?</div><div class="faq-a">O dividendo anual dividido pelo seu preço de compra.</div></div>
   <div class="faq-item"><div class="faq-q">Yield maior é sempre melhor?</div><div class="faq-a">Não, pode vir de queda do preço ou de pagamento insustentável.</div></div>
   <div class="faq-item"><div class="faq-q">Dividendos extraordinários entram?</div><div class="faq-a">Normalmente não, pois são pontuais.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto preciso investir para receber 500 por mês em dividendos?</div><div class="faq-a">Com yield de 4% e 15% de imposto sobre dividendos, cerca de 176.470,59: isso rende 7.058,82 brutos por ano, ou 500 líquidos por mês. Se os dividendos crescerem 5% ao ano, a renda dobra em cerca de 14,2 anos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de dividend yield","item":"https://calcrely.com/pt/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de dividend yield","url":"https://calcrely.com/pt/dividend-yield-calculator.html","description":"Calculadora de dividend yield gratuita: converta um dividendo mensal, trimestral ou anual em dividendo anual por ação, dividend yield.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o dividend yield?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o dividendo anual por ação pelo preço e multiplique por 100."}}, {"@type": "Question", "name": "O que é yield on cost?", "acceptedAnswer": {"@type": "Answer", "text": "O dividendo anual dividido pelo seu preço de compra."}}, {"@type": "Question", "name": "Yield maior é sempre melhor?", "acceptedAnswer": {"@type": "Answer", "text": "Não, pode vir de queda do preço ou de pagamento insustentável."}}, {"@type": "Question", "name": "Dividendos extraordinários entram?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente não, pois são pontuais."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de dividend yield","item":"https://calcrely.com/pt/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de dividend yield","url":"https://calcrely.com/pt/dividend-yield-calculator.html","description":"Calculadora de dividend yield gratuita: converta um dividendo mensal, trimestral ou anual em dividendo anual por ação, dividend yield.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o dividend yield?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o dividendo anual por ação pelo preço e multiplique por 100."}}, {"@type": "Question", "name": "O que é yield on cost?", "acceptedAnswer": {"@type": "Answer", "text": "O dividendo anual dividido pelo seu preço de compra."}}, {"@type": "Question", "name": "Yield maior é sempre melhor?", "acceptedAnswer": {"@type": "Answer", "text": "Não, pode vir de queda do preço ou de pagamento insustentável."}}, {"@type": "Question", "name": "Dividendos extraordinários entram?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente não, pois são pontuais."}}, {"@type": "Question", "name": "Quanto preciso investir para receber 500 por mês em dividendos?", "acceptedAnswer": {"@type": "Answer", "text": "Com yield de 4% e 15% de imposto sobre dividendos, cerca de 176.470,59: isso rende 7.058,82 brutos por ano, ou 500 líquidos por mês. Se os dividendos crescerem 5% ao ano, a renda dobra em cerca de 14,2 anos."}}]}</script>
 </body>
 </html>

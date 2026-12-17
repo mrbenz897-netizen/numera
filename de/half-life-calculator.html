@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>Halbwertszeit-Rechner</h1>
   <p>Geben Sie Anfangsmenge, Halbwertszeit und vergangene Zeit ein (beide in derselben Zeiteinheit: Sekunden, Stunden, Tage oder Jahre). Zusätzlich sehen Sie, wie lange es bis zu einem Zielanteil dauert.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>N = N₀ × 0,5^(t ÷ T½). Zerfallskonstante λ = ln 2 ÷ T½, mittlere Lebensdauer τ = 1 ÷ λ. Zeit bis p % = T½ × log₂(100 ÷ p). Zeiten in der eingegebenen Einheit.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Halbwertszeit aus zwei Messungen bestimmen</h2></div>
+  <p class="desc">Menge, Aktivität oder Konzentration zweimal gemessen? Geben Sie beide Messwerte und die Zeit dazwischen ein, um die Halbwertszeit zu berechnen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">Erste Messung</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="hlxB">Zweite Messung (kleiner)</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hlxT">Zeit dazwischen</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Halbwertszeit T½</span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Vergangene Halbwertszeiten</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Zerfallskonstante λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Zeit ab erster Messung bis 1 %</span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>T½ = t × ln 2 ÷ ln(erste ÷ zweite). Für die Messwerte passt jede Einheit (Gramm, Becquerel, mg/L), solange beide gleich sind; die Halbwertszeit erscheint in der eingegebenen Zeiteinheit. Vorausgesetzt wird ein einfacher exponentieller Zerfall – zwei verrauschte, zeitlich nahe Messungen liefern nur einen groben Wert.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>Was die Halbwertszeit bedeutet</h2>
   <p>Die US-Atomaufsicht NRC definiert die radiologische Halbwertszeit als die Zeit, in der die Hälfte der Atome eines bestimmten Radioisotops in ein anderes Isotop zerfällt; jedes Radioisotop hat seine eigene Halbwertszeit, von Millionstelsekunden bis zu Milliarden Jahren. Dieselbe Exponentialregel gilt für jede Größe, die pro Zeiteinheit um einen festen Anteil abnimmt, etwa ein Wirkstoffspiegel im Blut (biologische Halbwertszeit).</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Nach wie vielen Halbwertszeiten ist ein Stoff weg?</div><div class="faq-a">Mathematisch nie ganz. Nach 7 Halbwertszeiten bleibt unter 1 %, nach 10 unter 0,1 %.</div></div>
   <div class="faq-item"><div class="faq-q">Wie hängen Halbwertszeit und Zerfallskonstante zusammen?</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ und T½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">Welche Zeiteinheit soll ich nehmen?</div><div class="faq-a">Jede, solange Halbwertszeit und vergangene Zeit dieselbe Einheit haben. Die Ergebnisse erscheinen in dieser Einheit.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Halbwertszeit aus zwei Messungen?</div><div class="faq-a">Teilen Sie die vergangene Zeit durch die Zahl der Halbierungen. Von 100 auf 30 in 10 Stunden sind ln(100 ÷ 30) ÷ ln 2 = 1,737 Halbwertszeiten, also T½ = 10 ÷ 1,737 ≈ 5,757 Stunden; bis 1 % des Anfangswerts dauert es etwa 38,25 Stunden.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Halbwertszeit-Rechner","item":"https://calcrely.com/de/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Halbwertszeit-Rechner","url":"https://calcrely.com/de/half-life-calculator.html","description":"Kostenloser Halbwertszeit-Rechner: Restmenge nach beliebiger Zeit, verbleibender Anteil, Anzahl der Halbwertszeiten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Restmenge nach einer bestimmten Zeit?", "acceptedAnswer": {"@type": "Answer", "text": "Anfangsmenge × 0,5^(Zeit ÷ Halbwertszeit). Beispiel: 100 × 0,5^(11.460 ÷ 5.730) = 25."}}, {"@type": "Question", "name": "Nach wie vielen Halbwertszeiten ist ein Stoff weg?", "acceptedAnswer": {"@type": "Answer", "text": "Mathematisch nie ganz. Nach 7 Halbwertszeiten bleibt unter 1 %, nach 10 unter 0,1 %."}}, {"@type": "Question", "name": "Wie hängen Halbwertszeit und Zerfallskonstante zusammen?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ und T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Welche Zeiteinheit soll ich nehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Jede, solange Halbwertszeit und vergangene Zeit dieselbe Einheit haben. Die Ergebnisse erscheinen in dieser Einheit."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Halbwertszeit-Rechner","item":"https://calcrely.com/de/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Halbwertszeit-Rechner","url":"https://calcrely.com/de/half-life-calculator.html","description":"Kostenloser Halbwertszeit-Rechner: Restmenge nach beliebiger Zeit, verbleibender Anteil, Anzahl der Halbwertszeiten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man die Restmenge nach einer bestimmten Zeit?", "acceptedAnswer": {"@type": "Answer", "text": "Anfangsmenge × 0,5^(Zeit ÷ Halbwertszeit). Beispiel: 100 × 0,5^(11.460 ÷ 5.730) = 25."}}, {"@type": "Question", "name": "Nach wie vielen Halbwertszeiten ist ein Stoff weg?", "acceptedAnswer": {"@type": "Answer", "text": "Mathematisch nie ganz. Nach 7 Halbwertszeiten bleibt unter 1 %, nach 10 unter 0,1 %."}}, {"@type": "Question", "name": "Wie hängen Halbwertszeit und Zerfallskonstante zusammen?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ und T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Welche Zeiteinheit soll ich nehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Jede, solange Halbwertszeit und vergangene Zeit dieselbe Einheit haben. Die Ergebnisse erscheinen in dieser Einheit."}}, {"@type": "Question", "name": "Wie berechne ich die Halbwertszeit aus zwei Messungen?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie die vergangene Zeit durch die Zahl der Halbierungen. Von 100 auf 30 in 10 Stunden sind ln(100 ÷ 30) ÷ ln 2 = 1,737 Halbwertszeiten, also T½ = 10 ÷ 1,737 ≈ 5,757 Stunden; bis 1 % des Anfangswerts dauert es etwa 38,25 Stunden."}}]}</script>
 </body>
 </html>

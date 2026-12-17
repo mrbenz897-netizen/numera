@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>Калькулятор прогрессий</h1>
   <p>Введите первый член и разность (арифметическая прогрессия) или знаменатель (геометрическая прогрессия), чтобы получить n-й член, сумму первых n членов и начало последовательности.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Арифметическая: aₙ = a₁ + (n − 1)·d и Sₙ = n·(a₁ + aₙ)/2. Геометрическая: aₙ = a₁·qⁿ⁻¹ и Sₙ = a₁·(1 − qⁿ)/(1 − q), либо n·a₁ при q = 1. Показывается до 12 членов.</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Найти закономерность в ряду чисел</h2></div>
+  <p class="desc">Есть ряд чисел и нужна закономерность? Введите не меньше трёх членов через пробел — получите правило, следующие члены и формулу.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">Члены (через пробел)</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Тип</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>Следующие три члена</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Формула n-го члена</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>10-й член</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Проверяется постоянная разность (арифметическая прогрессия), постоянное отношение (геометрическая) и, при четырёх и более членах, постоянная вторая разность (квадратичная, как квадраты чисел). Закономерностей много, поэтому короткому ряду может подойти несколько правил; чем больше членов, тем надёжнее ответ.</span></p>
+  <div hidden><span data-tr="sqdA">Арифметическая, разность {x}</span><span data-tr="sqdG">Геометрическая, знаменатель {x}</span><span data-tr="sqdQ">Квадратичная, вторая разность {x}</span><span data-tr="sqdNo">Простое правило не найдено</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>Арифметическая и геометрическая прогрессии</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Как найти n-й член геометрической прогрессии?</div><div class="faq-a">По формуле aₙ = a₁·qⁿ⁻¹. Для 3, 6, 12, … восьмой член равен 3·2⁷ = 384.</div></div>
   <div class="faq-item"><div class="faq-q">Чему равна сумма первых n членов?</div><div class="faq-a">Арифметическая: Sₙ = n(a₁ + aₙ)/2. Геометрическая: Sₙ = a₁(1 − qⁿ)/(1 − q) при q ≠ 1.</div></div>
   <div class="faq-item"><div class="faq-q">Может ли знаменатель быть отрицательным или дробным?</div><div class="faq-a">Да. Отрицательный знаменатель даёт чередование знаков (1, −2, 4, −8, …); знаменатель между −1 и 1 приближает члены к нулю.</div></div>
+  <div class="faq-item"><div class="faq-q">Как найти следующее число в последовательности?</div><div class="faq-a">Посмотрите на разности, затем на отношения. В ряду 2, 6, 18, 54 каждый член втрое больше предыдущего, значит дальше 162, 486 и 1458, а aₙ = 2 × 3ⁿ⁻¹. В ряду 1, 4, 9, 16, 25 разности растут на 2 — ряд квадратичный: aₙ = n².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор прогрессий","item":"https://calcrely.com/ru/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор прогрессий","url":"https://calcrely.com/ru/number-sequence-calculator.html","description":"Бесплатный калькулятор числовых последовательностей: n-й член и сумма первых n членов арифметической или геометрической прогрессии по первому члену.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти n-й член арифметической прогрессии?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле aₙ = a₁ + (n − 1)·d. Для 2, 5, 8, … десятый член равен 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Как найти n-й член геометрической прогрессии?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле aₙ = a₁·qⁿ⁻¹. Для 3, 6, 12, … восьмой член равен 3·2⁷ = 384."}}, {"@type": "Question", "name": "Чему равна сумма первых n членов?", "acceptedAnswer": {"@type": "Answer", "text": "Арифметическая: Sₙ = n(a₁ + aₙ)/2. Геометрическая: Sₙ = a₁(1 − qⁿ)/(1 − q) при q ≠ 1."}}, {"@type": "Question", "name": "Может ли знаменатель быть отрицательным или дробным?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Отрицательный знаменатель даёт чередование знаков (1, −2, 4, −8, …); знаменатель между −1 и 1 приближает члены к нулю."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор прогрессий","item":"https://calcrely.com/ru/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор прогрессий","url":"https://calcrely.com/ru/number-sequence-calculator.html","description":"Бесплатный калькулятор числовых последовательностей: n-й член и сумма первых n членов арифметической или геометрической прогрессии по первому члену.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти n-й член арифметической прогрессии?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле aₙ = a₁ + (n − 1)·d. Для 2, 5, 8, … десятый член равен 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Как найти n-й член геометрической прогрессии?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле aₙ = a₁·qⁿ⁻¹. Для 3, 6, 12, … восьмой член равен 3·2⁷ = 384."}}, {"@type": "Question", "name": "Чему равна сумма первых n членов?", "acceptedAnswer": {"@type": "Answer", "text": "Арифметическая: Sₙ = n(a₁ + aₙ)/2. Геометрическая: Sₙ = a₁(1 − qⁿ)/(1 − q) при q ≠ 1."}}, {"@type": "Question", "name": "Может ли знаменатель быть отрицательным или дробным?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Отрицательный знаменатель даёт чередование знаков (1, −2, 4, −8, …); знаменатель между −1 и 1 приближает члены к нулю."}}, {"@type": "Question", "name": "Как найти следующее число в последовательности?", "acceptedAnswer": {"@type": "Answer", "text": "Посмотрите на разности, затем на отношения. В ряду 2, 6, 18, 54 каждый член втрое больше предыдущего, значит дальше 162, 486 и 1458, а aₙ = 2 × 3ⁿ⁻¹. В ряду 1, 4, 9, 16, 25 разности растут на 2 — ряд квадратичный: aₙ = n²."}}]}</script>
 </body>
 </html>

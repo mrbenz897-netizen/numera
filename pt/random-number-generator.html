@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>Gerador de números aleatórios e sorteio de nomes</h1>
   <p>Escolha o intervalo e quantos números precisa e clique em «Gerar». Abaixo, cole uma lista de nomes para sortear ganhadores — rifas, promoções, times e ordem de vez.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -135,6 +135,27 @@ Beatriz</textarea></div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A lista é embaralhada pelo método de Fisher-Yates com a mesma fonte aleatória segura; os primeiros nomes após embaralhar são os ganhadores. Um nome só pode ganhar uma vez por sorteio.</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Chance de ganhar um sorteio ou loteria</h2></div>
+  <p class="desc">Qual a chance de um bilhete acertar? Informe quantos números há no globo, quantos são sorteados (e marcados) e quantos precisam ser acertados.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">Números no globo</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">Números sorteados e marcados</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">Acertos necessários</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Chance de exatamente esses acertos</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>Em porcentagem</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Chance de pelo menos esses</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>É a distribuição hipergeométrica: (formas de escolher os acertos × formas de escolher o resto entre os números não sorteados) ÷ todos os bilhetes possíveis. Bolas extras e trevos não estão incluídos. Toda combinação, até 1 2 3 4 5 6, tem exatamente a mesma chance.</span></p>
+  <div hidden><span data-tr="lodIn">1 em {x}</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>É realmente aleatório?</h2>
   <p>Sim. O gerador usa <b>crypto.getRandomValues</b>, a fonte aleatória que os navegadores oferecem para tarefas de segurança, como criar chaves. Um atalho comum — pegar um número aleatório e usar o resto de uma divisão — deixa os números pequenos um pouco mais prováveis. Esta página evita isso: qualquer valor que causaria esse viés é descartado e sorteado de novo, então cada número do seu intervalo tem exatamente a mesma chance.</p>
@@ -160,6 +181,7 @@ Beatriz</textarea></div>
   <div class="faq-item"><div class="faq-q">Este gerador é justo?</div><div class="faq-a">Sim. Ele usa a fonte aleatória criptográfica do navegador e elimina o viés do resto, então todo número tem a mesma chance.</div></div>
   <div class="faq-item"><div class="faq-q">Como sorteio um ganhador de uma lista de nomes?</div><div class="faq-a">Cole os nomes no sorteio, um por linha, escolha quantos ganhadores e clique em «Sortear».</div></div>
   <div class="faq-item"><div class="faq-q">O que eu digito é salvo?</div><div class="faq-a">Não. Tudo funciona no seu navegador e nada é enviado a um servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual a chance de ganhar uma loteria de 6 em 49?</div><div class="faq-a">1 em 13.983.816 para os seis números, porque esse é o número de bilhetes possíveis. Acertar exatamente três é bem mais provável, cerca de 1 em 56,66, e três ou mais cerca de 1 em 53,66.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -201,7 +223,7 @@ Beatriz</textarea></div>
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Gerador de números aleatórios e sorteio de nomes","item":"https://calcrely.com/pt/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Gerador de números aleatórios e sorteio de nomes","url":"https://calcrely.com/pt/random-number-generator.html","description":"Gerador de números aleatórios grátis: sorteie um ou vários números em qualquer intervalo, com ou sem repetição.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como sorteio um número entre 1 e 10?", "acceptedAnswer": {"@type": "Answer", "text": "Informe 1 como menor e 10 como maior número, deixe «Quantos números» em 1 e clique em «Gerar»."}}, {"@type": "Question", "name": "O mesmo número pode sair duas vezes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, a menos que você marque «Sem repetição». Com essa opção cada número sai só uma vez."}}, {"@type": "Question", "name": "Este gerador é justo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Ele usa a fonte aleatória criptográfica do navegador e elimina o viés do resto, então todo número tem a mesma chance."}}, {"@type": "Question", "name": "Como sorteio um ganhador de uma lista de nomes?", "acceptedAnswer": {"@type": "Answer", "text": "Cole os nomes no sorteio, um por linha, escolha quantos ganhadores e clique em «Sortear»."}}, {"@type": "Question", "name": "O que eu digito é salvo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Tudo funciona no seu navegador e nada é enviado a um servidor."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Gerador de números aleatórios e sorteio de nomes","item":"https://calcrely.com/pt/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Gerador de números aleatórios e sorteio de nomes","url":"https://calcrely.com/pt/random-number-generator.html","description":"Gerador de números aleatórios grátis: sorteie um ou vários números em qualquer intervalo, com ou sem repetição.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como sorteio um número entre 1 e 10?", "acceptedAnswer": {"@type": "Answer", "text": "Informe 1 como menor e 10 como maior número, deixe «Quantos números» em 1 e clique em «Gerar»."}}, {"@type": "Question", "name": "O mesmo número pode sair duas vezes?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, a menos que você marque «Sem repetição». Com essa opção cada número sai só uma vez."}}, {"@type": "Question", "name": "Este gerador é justo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Ele usa a fonte aleatória criptográfica do navegador e elimina o viés do resto, então todo número tem a mesma chance."}}, {"@type": "Question", "name": "Como sorteio um ganhador de uma lista de nomes?", "acceptedAnswer": {"@type": "Answer", "text": "Cole os nomes no sorteio, um por linha, escolha quantos ganhadores e clique em «Sortear»."}}, {"@type": "Question", "name": "O que eu digito é salvo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Tudo funciona no seu navegador e nada é enviado a um servidor."}}, {"@type": "Question", "name": "Qual a chance de ganhar uma loteria de 6 em 49?", "acceptedAnswer": {"@type": "Answer", "text": "1 em 13.983.816 para os seis números, porque esse é o número de bilhetes possíveis. Acertar exatamente três é bem mais provável, cerca de 1 em 56,66, e três ou mais cerca de 1 em 53,66."}}]}</script>
 </body>
 </html>

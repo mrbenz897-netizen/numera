@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M12 14v3l2 1"/></svg></div>
   <h1>Calculateur du jour de la semaine</h1>
   <p>Découvrez quel jour de la semaine tombe une date — un anniversaire, une date historique ou un futur rendez-vous. Vous obtenez aussi la date de semaine ISO, le numéro du jour dans l’année et le nombre de jours restants.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="dow">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le jour est calculé dans le calendrier grégorien (appliqué rétroactivement avant son introduction en 1582, comme dans l’ISO 8601). Semaine ISO : les semaines commencent le lundi et la semaine 1 contient le premier jeudi de l’année ; les 29–31 décembre peuvent donc appartenir à la semaine 1 de l’année suivante et les 1er–3 janvier à la dernière semaine de l’année précédente. Une année est bissextile si elle est divisible par 4, sauf les années séculaires non divisibles par 400.</span></p>
 </div>
+
+<!--dwy-->
+<div class="calc" id="dwy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quand une date tombe-t-elle un jour donné ?</h2></div>
+  <p class="desc">Vous aimeriez que votre anniversaire tombe un samedi ? Choisissez la date, le jour de la semaine et une année de départ pour voir les prochaines années où c’est le cas.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dwyD">Date (seuls le jour et le mois comptent)</label><input id="dwyD" type="date" value="2026-06-15"></div>
+    <div class="field"><label for="dwyW">Jour de la semaine</label><select id="dwyW"><option value="1">lundi</option><option value="2">mardi</option><option value="3">mercredi</option><option value="4">jeudi</option><option value="5">vendredi</option><option value="6" selected>samedi</option><option value="0">dimanche</option></select></div>
+    <div class="field"><label for="dwyY">À partir de l’année</label><input id="dwyY" type="number" step="1" min="0" value="2026" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Prochaine fois</span><span class="big" id="dwyN">—</span></div>
+    <div class="rrow"><span>Les cinq prochaines années</span><b id="dwyL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nombre de fois sur 100 ans</span><b id="dwyC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dwyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Une date avance d’un jour de la semaine chaque année, et de deux après un 29 février : le même jour revient donc après 5, 6 ou 11 ans. Le 29 février n’est vérifié que les années bissextiles ; il tombe un jour donné environ tous les 28 ans.</span></p>
+</div>
+<!--/dwy-->
 
 <article class="article"><div class="article-body">
   <h2>Comment le jour est déterminé</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Pourquoi le 30 décembre 2024 est-il en semaine 1 de 2025 ?</div><div class="faq-a">La semaine ISO 1 contient le premier jeudi de l’année. Le 2 janvier 2025 était un jeudi, donc la semaine commençant le lundi 30 décembre 2024 est la semaine 1.</div></div>
   <div class="faq-item"><div class="faq-q">Comment savoir si une année est bissextile ?</div><div class="faq-a">Elle est divisible par 4 et, pour les années séculaires, par 400 : 2024 et 2000 sont bissextiles, 1900 et 2100 non.</div></div>
   <div class="faq-item"><div class="faq-q">Le calculateur fonctionne-t-il pour des dates historiques ?</div><div class="faq-a">Oui, pour les années 1 à 9999 dans le calendrier grégorien proleptique. Les documents anciens peuvent utiliser le calendrier julien.</div></div>
+  <div class="faq-item"><div class="faq-q">Quand le 15 juin tombera-t-il de nouveau un samedi ?</div><div class="faq-a">En 2030, puis en 2041, 2047, 2052 et 2058. À partir de 2026, il tombe un samedi 13 fois en 100 ans, soit à peu près une année sur sept.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur du jour de la semaine","item":"https://calcrely.com/fr/day-of-the-week-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur du jour de la semaine","url":"https://calcrely.com/fr/day-of-the-week-calculator.html","description":"Calculateur gratuit du jour de la semaine : choisissez une date pour connaître le jour, la date de semaine ISO 8601, le quantième.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel jour était le 1er janvier 2000 ?", "acceptedAnswer": {"@type": "Answer", "text": "Un samedi. C’était le jour 1 d’une année bissextile, dans la semaine ISO 1999-W52."}}, {"@type": "Question", "name": "Pourquoi le 30 décembre 2024 est-il en semaine 1 de 2025 ?", "acceptedAnswer": {"@type": "Answer", "text": "La semaine ISO 1 contient le premier jeudi de l’année. Le 2 janvier 2025 était un jeudi, donc la semaine commençant le lundi 30 décembre 2024 est la semaine 1."}}, {"@type": "Question", "name": "Comment savoir si une année est bissextile ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle est divisible par 4 et, pour les années séculaires, par 400 : 2024 et 2000 sont bissextiles, 1900 et 2100 non."}}, {"@type": "Question", "name": "Le calculateur fonctionne-t-il pour des dates historiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour les années 1 à 9999 dans le calendrier grégorien proleptique. Les documents anciens peuvent utiliser le calendrier julien."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur du jour de la semaine","item":"https://calcrely.com/fr/day-of-the-week-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur du jour de la semaine","url":"https://calcrely.com/fr/day-of-the-week-calculator.html","description":"Calculateur gratuit du jour de la semaine : choisissez une date pour connaître le jour, la date de semaine ISO 8601, le quantième.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel jour était le 1er janvier 2000 ?", "acceptedAnswer": {"@type": "Answer", "text": "Un samedi. C’était le jour 1 d’une année bissextile, dans la semaine ISO 1999-W52."}}, {"@type": "Question", "name": "Pourquoi le 30 décembre 2024 est-il en semaine 1 de 2025 ?", "acceptedAnswer": {"@type": "Answer", "text": "La semaine ISO 1 contient le premier jeudi de l’année. Le 2 janvier 2025 était un jeudi, donc la semaine commençant le lundi 30 décembre 2024 est la semaine 1."}}, {"@type": "Question", "name": "Comment savoir si une année est bissextile ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle est divisible par 4 et, pour les années séculaires, par 400 : 2024 et 2000 sont bissextiles, 1900 et 2100 non."}}, {"@type": "Question", "name": "Le calculateur fonctionne-t-il pour des dates historiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, pour les années 1 à 9999 dans le calendrier grégorien proleptique. Les documents anciens peuvent utiliser le calendrier julien."}}, {"@type": "Question", "name": "Quand le 15 juin tombera-t-il de nouveau un samedi ?", "acceptedAnswer": {"@type": "Answer", "text": "En 2030, puis en 2041, 2047, 2052 et 2058. À partir de 2026, il tombe un samedi 13 fois en 100 ans, soit à peu près une année sur sept."}}]}</script>
 </body>
 </html>

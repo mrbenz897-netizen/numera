@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>Zeitzonenrechner</h1>
   <p>Wählen Sie Datum, Uhrzeit und die zugehörige Stadt, dann die Zielstadt. Die Sommerzeit wird für das gewählte Datum automatisch angewendet.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -120,6 +120,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Ortszeit wird mit dem Offset der ersten Zone an diesem Datum in UTC umgerechnet und dann in der zweiten Zone mit deren Offset am selben Datum angezeigt. Die Offsets stammen aus der IANA-Datenbank, Sommerzeitwechsel sind enthalten.</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ankunftszeit eines Flugs über Zeitzonen</h2></div>
+  <p class="desc">Um wie viel Uhr Ortszeit landest du? Gib Abflugzeit, UTC-Versatz am Abflugort (z. B. 1 für Berlin im Winter), Flugdauer und UTC-Versatz am Ziel ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">Abflugzeit (Ortszeit)</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">UTC-Versatz Abflug (Stunden)</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">Flugdauer: Stunden</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">Flugdauer: Minuten</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">UTC-Versatz Ankunft (Stunden)</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ankunft (Ortszeit)</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ankunftstag</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>Ankunft in UTC</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Zeitumstellung</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Ankunft = Abflug − Versatz am Abflugort + Flugdauer + Versatz am Ziel. Nimm die Versätze, die am Reisetag gelten (Sommerzeit siehe Tabelle oben); Werte wie 5,5 oder 5,75 sind möglich. Flugpläne zeigen bereits Ortszeiten – das Tool dient zur Kontrolle oder zur Planung von Anschlüssen.</span></p>
+  <div hidden><span data-tr="tzmS">am selben Tag</span><span data-tr="tzmN">am nächsten Tag</span><span data-tr="tzmP">am Vortag</span><span data-tr="tzmX">{n} Tage später</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>UTC-Offsets im Winter und Sommer</h2>
@@ -143,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Berücksichtigt der Rechner die Sommerzeit?</div><div class="faq-a">Ja, er nutzt den Offset, der am gewählten Datum gilt.</div></div>
   <div class="faq-item"><div class="faq-q">Was bedeutet UTC?</div><div class="faq-a">Koordinierte Weltzeit, die Referenzzeit der Welt. Zeitzonen werden als UTC plus/minus Stunden angegeben, z. B. UTC+1.</div></div>
   <div class="faq-item"><div class="faq-q">Warum gibt es halbe Stunden?</div><div class="faq-a">Einige Länder nutzen Offsets mit 30 Minuten, etwa Indien mit UTC+5:30.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Ortszeit der Ankunft eines Flugs?</div><div class="faq-a">Abflug in UTC umrechnen, Flugdauer addieren, dann den Versatz am Ziel anwenden. Abflug 23:30 bei UTC+3 ist 20:30 UTC; nach 6 h 45 min ist es 03:15 UTC, also 04:15 am nächsten Tag bei UTC+1. Die Uhr wird 2 Stunden zurückgestellt.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -184,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zeitzonenrechner","item":"https://calcrely.com/de/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Zeitzonenrechner","url":"https://calcrely.com/de/time-zone-converter.html","description":"Kostenloser Zeitzonenrechner: Datum und Uhrzeit in einer Stadt wählen und die genaue Uhrzeit in einer anderen, die Zeitverschiebung und UTC-Offsets sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie groß ist die Zeitverschiebung zwischen Berlin und New York?", "acceptedAnswer": {"@type": "Answer", "text": "Meist 6 Stunden (New York ist zurück). Weil die USA und Europa die Sommerzeit an unterschiedlichen Tagen umstellen, sind es einige Wochen im Jahr nur 5 Stunden."}}, {"@type": "Question", "name": "Berücksichtigt der Rechner die Sommerzeit?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, er nutzt den Offset, der am gewählten Datum gilt."}}, {"@type": "Question", "name": "Was bedeutet UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Koordinierte Weltzeit, die Referenzzeit der Welt. Zeitzonen werden als UTC plus/minus Stunden angegeben, z. B. UTC+1."}}, {"@type": "Question", "name": "Warum gibt es halbe Stunden?", "acceptedAnswer": {"@type": "Answer", "text": "Einige Länder nutzen Offsets mit 30 Minuten, etwa Indien mit UTC+5:30."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zeitzonenrechner","item":"https://calcrely.com/de/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Zeitzonenrechner","url":"https://calcrely.com/de/time-zone-converter.html","description":"Kostenloser Zeitzonenrechner: Datum und Uhrzeit in einer Stadt wählen und die genaue Uhrzeit in einer anderen, die Zeitverschiebung und UTC-Offsets sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie groß ist die Zeitverschiebung zwischen Berlin und New York?", "acceptedAnswer": {"@type": "Answer", "text": "Meist 6 Stunden (New York ist zurück). Weil die USA und Europa die Sommerzeit an unterschiedlichen Tagen umstellen, sind es einige Wochen im Jahr nur 5 Stunden."}}, {"@type": "Question", "name": "Berücksichtigt der Rechner die Sommerzeit?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, er nutzt den Offset, der am gewählten Datum gilt."}}, {"@type": "Question", "name": "Was bedeutet UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Koordinierte Weltzeit, die Referenzzeit der Welt. Zeitzonen werden als UTC plus/minus Stunden angegeben, z. B. UTC+1."}}, {"@type": "Question", "name": "Warum gibt es halbe Stunden?", "acceptedAnswer": {"@type": "Answer", "text": "Einige Länder nutzen Offsets mit 30 Minuten, etwa Indien mit UTC+5:30."}}, {"@type": "Question", "name": "Wie berechne ich die Ortszeit der Ankunft eines Flugs?", "acceptedAnswer": {"@type": "Answer", "text": "Abflug in UTC umrechnen, Flugdauer addieren, dann den Versatz am Ziel anwenden. Abflug 23:30 bei UTC+3 ist 20:30 UTC; nach 6 h 45 min ist es 03:15 UTC, also 04:15 am nächsten Tag bei UTC+1. Die Uhr wird 2 Stunden zurückgestellt."}}]}</script>
 </body>
 </html>

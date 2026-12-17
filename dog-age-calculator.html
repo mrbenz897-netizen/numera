@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5L6 3 4 9l3 1"/><path d="M14 5l4-2 2 6-3 1"/><path d="M7 10c0 6 2 10 5 10s5-4 5-10c0-3-2-5-5-5s-5 2-5 5z"/><circle cx="10" cy="11" r=".5"/><circle cx="14" cy="11" r=".5"/><path d="M11 15h2l-1 1z"/></svg></div>
   <h1>Dog Age Calculator</h1>
   <p>Is one dog year really seven human years? Not quite. Dogs mature very fast in their first two years and then age more slowly. This calculator compares the DNA-based formula from a 2020 study with the veterinary rule of thumb and shows your dog’s life stage.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dga">
@@ -121,6 +121,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Epigenetic formula (Wang et al., Cell Systems 2020): human age = 16 × ln(dog age) + 31, where ln is the natural logarithm. AVMA/AKC rule: the first year equals 15 human years, the second adds 9 (24 in total) and each later year adds about 5. Old rule: dog age × 7. Senior age: about 7 for small and medium dogs, 6 for large and 5 for giant dogs.</span></p>
 </div>
+
+<!--dgp-->
+<div class="calc" id="dgp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Human Age to Dog Age</h2></div>
+  <p class="desc">Going the other way: enter a human age to see how old a dog would be at the same stage of life, with both methods used above.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dgpH">Human age (years)</label><input id="dgpH" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dog age, epigenetic formula</span><span class="big" id="dgpE">—</span></div>
+    <div class="rrow"><span>Dog age, veterinary rule</span><b id="dgpV">—</b></div>
+    <div class="rrow"><span>Human years per dog year at that age</span><b id="dgpR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dgpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The epigenetic formula above is reversed: dog age = e^((human age − 31) ÷ 16). The veterinary rule is reversed the same way: 15 human years for the first dog year, 9 for the second, then 5 a year. Results beyond about 20 dog years are not shown because few dogs live that long.</span></p>
+  <div hidden><span data-tr="dgpBig">Beyond a typical dog lifespan</span></div>
+</div>
+<!--/dgp-->
 
 <article class="article"><div class="article-body">
   <h2>Why “× 7” is wrong</h2>
@@ -144,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Is one dog year equal to seven human years?</div><div class="faq-a">No. Dogs age fastest in the first two years: a 1-year-old dog is closer to a 15–31-year-old human, depending on the method.</div></div>
   <div class="faq-item"><div class="faq-q">What is the epigenetic dog age formula?</div><div class="faq-a">Human age = 16 × ln(dog age) + 31, from Wang et al. (Cell Systems, 2020), based on Labrador retrievers.</div></div>
   <div class="faq-item"><div class="faq-q">When is a dog considered a senior?</div><div class="faq-a">Roughly at 7 for small dogs and 5–6 for large breeds.</div></div>
+  <div class="faq-item"><div class="faq-q">How old is a dog that is like a 60-year-old person?</div><div class="faq-a">About 6 years 2 months by the epigenetic formula and 9 years 2 months by the veterinary rule. At that point each extra dog year adds about 2.6 human years by the epigenetic formula.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -185,7 +205,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Dog Age Calculator","item":"https://calcrely.com/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Dog Age Calculator","url":"https://calcrely.com/dog-age-calculator.html","description":"Free dog age calculator: convert your dog’s age to human years with the 2020 epigenetic formula (16 ln(age) + 31) and the AVMA/AKC rule.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How old is my dog in human years?", "acceptedAnswer": {"@type": "Answer", "text": "With the DNA formula, a 4-year-old dog is about 53 in human years; the AVMA rule gives about 34."}}, {"@type": "Question", "name": "Is one dog year equal to seven human years?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dogs age fastest in the first two years: a 1-year-old dog is closer to a 15–31-year-old human, depending on the method."}}, {"@type": "Question", "name": "What is the epigenetic dog age formula?", "acceptedAnswer": {"@type": "Answer", "text": "Human age = 16 × ln(dog age) + 31, from Wang et al. (Cell Systems, 2020), based on Labrador retrievers."}}, {"@type": "Question", "name": "When is a dog considered a senior?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly at 7 for small dogs and 5–6 for large breeds."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Dog Age Calculator","item":"https://calcrely.com/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Dog Age Calculator","url":"https://calcrely.com/dog-age-calculator.html","description":"Free dog age calculator: convert your dog’s age to human years with the 2020 epigenetic formula (16 ln(age) + 31) and the AVMA/AKC rule.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How old is my dog in human years?", "acceptedAnswer": {"@type": "Answer", "text": "With the DNA formula, a 4-year-old dog is about 53 in human years; the AVMA rule gives about 34."}}, {"@type": "Question", "name": "Is one dog year equal to seven human years?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dogs age fastest in the first two years: a 1-year-old dog is closer to a 15–31-year-old human, depending on the method."}}, {"@type": "Question", "name": "What is the epigenetic dog age formula?", "acceptedAnswer": {"@type": "Answer", "text": "Human age = 16 × ln(dog age) + 31, from Wang et al. (Cell Systems, 2020), based on Labrador retrievers."}}, {"@type": "Question", "name": "When is a dog considered a senior?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly at 7 for small dogs and 5–6 for large breeds."}}, {"@type": "Question", "name": "How old is a dog that is like a 60-year-old person?", "acceptedAnswer": {"@type": "Answer", "text": "About 6 years 2 months by the epigenetic formula and 9 years 2 months by the veterinary rule. At that point each extra dog year adds about 2.6 human years by the epigenetic formula."}}]}</script>
 </body>
 </html>

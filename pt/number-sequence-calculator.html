@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>Calculadora de sequências numéricas</h1>
   <p>Digite o primeiro termo e a razão (somada na PA, multiplicada na PG) para obter o enésimo termo, a soma dos n primeiros termos e os primeiros termos da sequência.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>PA: aₙ = a₁ + (n − 1)·r e Sₙ = n·(a₁ + aₙ)/2. PG: aₙ = a₁·qⁿ⁻¹ e Sₙ = a₁·(1 − qⁿ)/(1 − q), ou n·a₁ quando q = 1. São listados até 12 termos.</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Encontrar a regra de uma lista de números</h2></div>
+  <p class="desc">Tem uma lista de números e quer o padrão? Informe pelo menos três termos separados por espaços para ver a regra, os próximos termos e a fórmula.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">Termos (separados por espaços)</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tipo</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>Próximos três termos</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Fórmula do termo geral</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>10º termo</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A lista é verificada para diferença constante (PA), razão constante (PG) e, com quatro ou mais termos, segunda diferença constante (quadrática, como os quadrados perfeitos). Existem muitos outros padrões, então uma lista curta pode servir a mais de uma regra; mais termos dão uma resposta mais segura.</span></p>
+  <div hidden><span data-tr="sqdA">Aritmética, razão {x}</span><span data-tr="sqdG">Geométrica, razão {x}</span><span data-tr="sqdQ">Quadrática, segunda diferença {x}</span><span data-tr="sqdNo">Nenhuma regra simples encontrada</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>Progressão aritmética e geométrica</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Como encontrar o termo geral de uma PG?</div><div class="faq-a">Use aₙ = a₁·qⁿ⁻¹. Para 3, 6, 12, … o 8º termo é 3·2⁷ = 384.</div></div>
   <div class="faq-item"><div class="faq-q">Qual é a soma dos n primeiros termos?</div><div class="faq-a">PA: Sₙ = n(a₁ + aₙ)/2. PG: Sₙ = a₁(1 − qⁿ)/(1 − q) para q ≠ 1.</div></div>
   <div class="faq-item"><div class="faq-q">A razão pode ser negativa ou fracionária?</div><div class="faq-a">Sim. Uma razão negativa alterna os sinais (1, −2, 4, −8, …); uma razão entre −1 e 1 faz os termos se aproximarem de zero.</div></div>
+  <div class="faq-item"><div class="faq-q">Como encontrar o próximo número de uma sequência?</div><div class="faq-a">Veja as diferenças e depois as razões. Em 2, 6, 18, 54 cada termo é o triplo do anterior, então os próximos são 162, 486 e 1.458, e aₙ = 2 × 3ⁿ⁻¹. Em 1, 4, 9, 16, 25 as diferenças crescem de 2 em 2: é quadrática, aₙ = n².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de sequências numéricas","item":"https://calcrely.com/pt/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de sequências numéricas","url":"https://calcrely.com/pt/number-sequence-calculator.html","description":"Calculadora grátis de sequências numéricas: encontre o enésimo termo e a soma dos n primeiros termos de uma progressão aritmética (PA).","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como encontrar o termo geral de uma PA?", "acceptedAnswer": {"@type": "Answer", "text": "Use aₙ = a₁ + (n − 1)·r. Para 2, 5, 8, … o 10º termo é 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Como encontrar o termo geral de uma PG?", "acceptedAnswer": {"@type": "Answer", "text": "Use aₙ = a₁·qⁿ⁻¹. Para 3, 6, 12, … o 8º termo é 3·2⁷ = 384."}}, {"@type": "Question", "name": "Qual é a soma dos n primeiros termos?", "acceptedAnswer": {"@type": "Answer", "text": "PA: Sₙ = n(a₁ + aₙ)/2. PG: Sₙ = a₁(1 − qⁿ)/(1 − q) para q ≠ 1."}}, {"@type": "Question", "name": "A razão pode ser negativa ou fracionária?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Uma razão negativa alterna os sinais (1, −2, 4, −8, …); uma razão entre −1 e 1 faz os termos se aproximarem de zero."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de sequências numéricas","item":"https://calcrely.com/pt/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de sequências numéricas","url":"https://calcrely.com/pt/number-sequence-calculator.html","description":"Calculadora grátis de sequências numéricas: encontre o enésimo termo e a soma dos n primeiros termos de uma progressão aritmética (PA).","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como encontrar o termo geral de uma PA?", "acceptedAnswer": {"@type": "Answer", "text": "Use aₙ = a₁ + (n − 1)·r. Para 2, 5, 8, … o 10º termo é 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Como encontrar o termo geral de uma PG?", "acceptedAnswer": {"@type": "Answer", "text": "Use aₙ = a₁·qⁿ⁻¹. Para 3, 6, 12, … o 8º termo é 3·2⁷ = 384."}}, {"@type": "Question", "name": "Qual é a soma dos n primeiros termos?", "acceptedAnswer": {"@type": "Answer", "text": "PA: Sₙ = n(a₁ + aₙ)/2. PG: Sₙ = a₁(1 − qⁿ)/(1 − q) para q ≠ 1."}}, {"@type": "Question", "name": "A razão pode ser negativa ou fracionária?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Uma razão negativa alterna os sinais (1, −2, 4, −8, …); uma razão entre −1 e 1 faz os termos se aproximarem de zero."}}, {"@type": "Question", "name": "Como encontrar o próximo número de uma sequência?", "acceptedAnswer": {"@type": "Answer", "text": "Veja as diferenças e depois as razões. Em 2, 6, 18, 54 cada termo é o triplo do anterior, então os próximos são 162, 486 e 1.458, e aₙ = 2 × 3ⁿ⁻¹. Em 1, 4, 9, 16, 25 as diferenças crescem de 2 em 2: é quadrática, aₙ = n²."}}]}</script>
 </body>
 </html>

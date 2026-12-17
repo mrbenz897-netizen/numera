@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>Калькулятор HELOC (кредитная линия под залог жилья)</h1>
   <p>HELOC — распространённая в США возобновляемая кредитная линия под залог дома: в период выборки обычно платят только проценты, затем — основной долг и проценты. Калькулятор оценивает линию и показывает скачок платежа при начале погашения.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Результаты — это оценки для общего ознакомления, а не финансовая, налоговая или инвестиционная консультация. Ставки, цены и комиссии различаются, поэтому перед решением сверяйте важные цифры с банком или квалифицированным консультантом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Капитал = стоимость − ипотека. Линия = стоимость × CLTV − ипотека. Платёж в выборке = остаток × ставка ÷ 12 (только проценты). Платёж погашения = остаток × r ÷ (1 − (1 + r)^−n), r = ставка ÷ 12, n = месяцы погашения. Ставка считается постоянной; реальные ставки HELOC обычно плавающие.</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>План погашения HELOC</h2></div>
+  <p class="desc">Хотите закрыть линию быстрее, чем требует банк? Введите остаток, ставку и сумму, которую можете платить в месяц, — увидите срок и переплату.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">Текущий остаток</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">Ставка (% годовых)</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">Планируемый платёж в месяц</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Погашено через</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>Число платежей</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего процентов</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Проценты за первый месяц</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый месяц начисляются проценты: остаток × ставка ÷ 12, и вычитается ваш платёж; последний платёж меньше. Платёж должен быть больше процентов за первый месяц, иначе остаток не уменьшится. Ставка обычно плавающая — пересчитайте при её изменении; новые выборки не учитываются.</span></p>
+  <div hidden><span data-tr="hldNo">Платёж должен быть больше процентов за первый месяц.</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>Как работает HELOC</h2>
   <p>Бюро CFPB описывает HELOC как возобновляемую линию под залог дома: капитал — стоимость минус долг, и кредитор выдаёт часть этой суммы. При стоимости 450 000, долге 250 000 и лимите 85 % линия составит около 132 500. Во многих договорах есть период выборки (например, 10 лет), а затем 10 или 20 лет погашения.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Выбранный остаток</th><th>Платёж только процентов (выборка)</th><th>Погашение за 10 лет</th><th>Погашение за 20 лет</th></tr></thead><tbody><tr><td>25 000</td><td dir="ltr">177,08</td><td dir="ltr">309,96</td><td dir="ltr">216,96</td></tr><tr><td>50 000</td><td dir="ltr">354,17</td><td dir="ltr">619,93</td><td dir="ltr">433,91</td></tr><tr><td>75 000</td><td dir="ltr">531,25</td><td dir="ltr">929,89</td><td dir="ltr">650,87</td></tr><tr><td>100 000</td><td dir="ltr">708,33</td><td dir="ltr">1 239,86</td><td dir="ltr">867,82</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Что такое период выборки?</div><div class="faq-a">Годы (часто 10), когда можно брать деньги и обычно платить только проценты. Затем начинается погашение.</div></div>
   <div class="faq-item"><div class="faq-q">Насколько вырастет платёж?</div><div class="faq-a">При 50 000 под 8,5 %: с 354,17 (только проценты) до 433,91 за 20 лет или 619,93 за 10 лет.</div></div>
   <div class="faq-item"><div class="faq-q">Ставка HELOC фиксированная?</div><div class="faq-a">Обычно нет — у большинства HELOC плавающая ставка, платёж может меняться.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько времени уйдёт на погашение 50 000 при платеже 800 в месяц?</div><div class="faq-a">При 8,5 % проценты за первый месяц — около 354,17, поэтому вначале 800 уменьшают остаток примерно на 446. Понадобится 83 платежа, 6 лет 11 месяцев, а процентов набежит около 16 266,91, если ставка не изменится.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HELOC (кредитная линия под залог жилья)","item":"https://calcrely.com/ru/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор HELOC (кредитная линия под залог жилья)","url":"https://calcrely.com/ru/heloc-calculator.html","description":"Бесплатный калькулятор HELOC: оцените кредитную линию по стоимости жилья, остатку ипотеки и лимиту CLTV и узнайте платёж только процентов в период выборки.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько можно занять через HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Примерно стоимость × лимит CLTV минус ипотека: 450 000 × 85 % − 250 000 = 132 500."}}, {"@type": "Question", "name": "Что такое период выборки?", "acceptedAnswer": {"@type": "Answer", "text": "Годы (часто 10), когда можно брать деньги и обычно платить только проценты. Затем начинается погашение."}}, {"@type": "Question", "name": "Насколько вырастет платёж?", "acceptedAnswer": {"@type": "Answer", "text": "При 50 000 под 8,5 %: с 354,17 (только проценты) до 433,91 за 20 лет или 619,93 за 10 лет."}}, {"@type": "Question", "name": "Ставка HELOC фиксированная?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно нет — у большинства HELOC плавающая ставка, платёж может меняться."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HELOC (кредитная линия под залог жилья)","item":"https://calcrely.com/ru/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор HELOC (кредитная линия под залог жилья)","url":"https://calcrely.com/ru/heloc-calculator.html","description":"Бесплатный калькулятор HELOC: оцените кредитную линию по стоимости жилья, остатку ипотеки и лимиту CLTV и узнайте платёж только процентов в период выборки.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько можно занять через HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Примерно стоимость × лимит CLTV минус ипотека: 450 000 × 85 % − 250 000 = 132 500."}}, {"@type": "Question", "name": "Что такое период выборки?", "acceptedAnswer": {"@type": "Answer", "text": "Годы (часто 10), когда можно брать деньги и обычно платить только проценты. Затем начинается погашение."}}, {"@type": "Question", "name": "Насколько вырастет платёж?", "acceptedAnswer": {"@type": "Answer", "text": "При 50 000 под 8,5 %: с 354,17 (только проценты) до 433,91 за 20 лет или 619,93 за 10 лет."}}, {"@type": "Question", "name": "Ставка HELOC фиксированная?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно нет — у большинства HELOC плавающая ставка, платёж может меняться."}}, {"@type": "Question", "name": "Сколько времени уйдёт на погашение 50 000 при платеже 800 в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "При 8,5 % проценты за первый месяц — около 354,17, поэтому вначале 800 уменьшают остаток примерно на 446. Понадобится 83 платежа, 6 лет 11 месяцев, а процентов набежит около 16 266,91, если ставка не изменится."}}]}</script>
 </body>
 </html>

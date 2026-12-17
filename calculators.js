@@ -5746,6 +5746,203 @@ function u5All(){ Object.values(U5_CALCS).forEach(f => f()); }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(dnb|hsg|mlv|pwc|xpa|sqb|mlr|crp|mtd|dnm)[A-Z0-9]/.exec(e.target.id || ''); if(m) U5_CALCS[m[1]](); }));
 document.addEventListener('numera:languagechange', u5All); document.addEventListener('DOMContentLoaded', u5All);
 
+/* ===== 17 Dec 2026 upgrades batch 6 (#ckb #dtr #tzm #bdw #tdp #apc #hlx #hld #efm #fnp). Uses uxN/uxV/uxDash/uxGcd (batch 1), u2F/u2P/u2Msg (batch 2), u5L (batch 5). ===== */
+function u6Sig(x, s){ return uxN(Number(x.toPrecision(s || 4)), 15); }
+function u6HM(min){ const t = ((Math.round(min) % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+function u6Off(h){ const s = h < 0 ? '−' : '+', a = Math.round(Math.abs(h) * 60), m = a % 60; return s + Math.floor(a / 60) + (m ? ':' + String(m).padStart(2, '0') : ''); }
+function u6YM(y, m){
+  const l = pageLangCode();
+  if(l === 'ar'){ const f = (n, w) => n === 1 ? w[0] : n === 2 ? w[1] : n <= 10 ? n + ' ' + w[2] : n + ' ' + w[3];
+    const a = y ? f(y, ['سنة واحدة', 'سنتان', 'سنوات', 'سنة']) : '', b = m ? f(m, ['شهر واحد', 'شهران', 'أشهر', 'شهرًا']) : ''; return a && b ? a + ' و' + b : a || b; }
+  if(l === 'zh') return (y ? y + ' 年' : '') + (y && m ? ' ' : '') + (m ? m + ' 个月' : '');
+  let W;
+  if(l === 'ru'){ const p = new Intl.PluralRules('ru'), g = (n, o, f, mn) => { const c = p.select(n); return c === 'one' ? o : c === 'few' ? f : mn; };
+    W = [g(y, 'год', 'года', 'лет'), g(m, 'месяц', 'месяца', 'месяцев')]; }
+  else { const T = {en: ['year', 'years', 'month', 'months'], de: ['Jahr', 'Jahre', 'Monat', 'Monate'], fr: ['an', 'ans', 'mois', 'mois'], es: ['año', 'años', 'mes', 'meses'], pt: ['ano', 'anos', 'mês', 'meses']}[l] || ['year', 'years', 'month', 'months'];
+    W = [y === 1 ? T[0] : T[1], m === 1 ? T[2] : T[3]]; }
+  return [y ? y + ' ' + W[0] : '', m ? m + ' ' + W[1] : ''].filter(Boolean).join(' ');
+}
+function ckbCalc(){
+  if(!$('ckb')) return; const ids = ['ckbF', 'ckbQ2', 'ckbP', 'ckbEq'], A = uxV('ckbA'), B = uxV('ckbB'), Q = uxV('ckbQ');
+  if(!(A > 0 && B > 0)) return uxDash(ids);
+  const ar = (s, x) => s === 'round' ? Math.PI * x * x / 4 : x * x, a1 = ar($('ckbS1').value, A), F = ar($('ckbS2').value, B) / a1;
+  setT('ckbF', '× ' + uxN(F, 2)); setT('ckbQ2', Q > 0 ? uxN(Q * F, 1) : '—'); setT('ckbP', u2P((F - 1) * 100, 0, true)); setT('ckbEq', uxN(Math.sqrt(a1), 1));
+}
+function dtrCalc(){
+  if(!$('dtr')) return; const ids = ['dtrX', 'dtrR', 'dtrP', 'dtrM'], N = uxV('dtrN'), D = uxV('dtrD');
+  if(!(Number.isInteger(N) && Number.isInteger(D) && N >= 0 && D > 0 && N < 1e15 && D < 1e9)) return uxDash(ids);
+  const ds = uxN(1.5, 1).replace(/[0-9]/g, ''), w = Math.floor(N / D); let r = N % D, dg = ''; const seen = {};
+  while(r && !(r in seen) && dg.length < 60){ seen[r] = dg.length; r *= 10; dg += Math.floor(r / D); r %= D; }
+  let fr = dg; if(r && r in seen) fr = dg.slice(0, seen[r]) + '(' + dg.slice(seen[r]) + ')'; else if(r) fr = dg + '…';
+  setT('dtrX', uxN(w, 0) + (fr ? ds + fr : '')); setT('dtrR', uxN(N / D, 6)); setT('dtrP', u2P(N / D * 100, 2));
+  const g = uxGcd(N, D) || 1, n = N / g, d = D / g;
+  setT('dtrM', d === 1 ? String(n) : n > d ? n + '/' + d + ' = ' + Math.floor(n / d) + ' ' + (n % d) + '/' + d : n + '/' + d);
+}
+function tzmCalc(){
+  if(!$('tzm')) return; const ids = ['tzmR', 'tzmDay', 'tzmU', 'tzmDiff'], t = /^(\d{1,2}):(\d{2})/.exec(($('tzmT').value || '').trim());
+  const A = uxV('tzmA'), B = uxV('tzmB'), Hv = uxV('tzmH'), Mv = uxV('tzmM'), H = isFinite(Hv) ? Hv : 0, M = isFinite(Mv) ? Mv : 0;
+  if(!(t && +t[1] < 24 && +t[2] < 60 && A >= -12 && A <= 14 && B >= -12 && B <= 14 && H >= 0 && M >= 0 && H * 60 + M > 0 && H < 1000)) return uxDash(ids);
+  const dep = +t[1] * 60 + +t[2], utc = dep - A * 60 + H * 60 + M, loc = utc + B * 60, dd = Math.floor(Math.round(loc) / 1440);
+  setT('tzmR', u6HM(loc)); setT('tzmU', u6HM(utc) + ' UTC');
+  setT('tzmDay', dd === 0 ? tr('tzmS') : dd === 1 ? tr('tzmN') : dd === -1 ? tr('tzmP') : dd > 1 ? tr('tzmX').replace('{n}', dd) : uxN(dd, 0));
+  setT('tzmDiff', 'UTC' + u6Off(A) + ' → UTC' + u6Off(B) + ' (' + (B === A ? '0:00' : u6Off(B - A).replace(/^([+−]\d+)$/, '$1:00')) + ')');
+}
+function bdwCalc(){
+  if(!$('bdw')) return; const ids = ['bdwDate', 'bdwW', 'bdwDays', 'bdwLeft'], m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('bdwD').value || ''), N = uxV('bdwN');
+  if(!m || !(Number.isInteger(N) && N >= 1 && N <= 150)) return uxDash(ids);
+  const y = +m[1], mo = +m[2] - 1, d = +m[3], b = Date.UTC(y, mo, d); if(isNaN(b) || new Date(b).getUTCDate() !== d) return uxDash(ids);
+  const Y = y + N, leap = (Y % 4 === 0 && Y % 100 !== 0) || Y % 400 === 0, T = Date.UTC(Y, mo, mo === 1 && d === 29 && !leap ? 28 : d), now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const k = Math.round((T - today) / 864e5), opt = {timeZone: 'UTC', numberingSystem: 'latn'};
+  setT('bdwDate', new Intl.DateTimeFormat(nwLoc(), Object.assign({day: 'numeric', month: 'long', year: 'numeric'}, opt)).format(new Date(T)));
+  setT('bdwW', new Intl.DateTimeFormat(nwLoc(), Object.assign({weekday: 'long'}, opt)).format(new Date(T)));
+  setT('bdwDays', uxN(Math.round((T - b) / 864e5), 0));
+  setT('bdwLeft', k === 0 ? tr('bdwNow') : (k > 0 ? tr('bdwIn') : tr('bdwAgo')).replace('{n}', uxN(Math.abs(k), 0)));
+}
+function tdpCalc(){
+  if(!$('tdp')) return; const ids = ['tdpI', 'tdpA', 'tdpP', 'tdpTot'], L = uxV('tdpL'), R = uxV('tdpR'), Y = uxV('tdpY'), Sv = uxV('tdpS'), Ov = uxV('tdpO'), Lim = uxV('tdpLim'), S = isFinite(Sv) ? Sv : 0, O = isFinite(Ov) ? Ov : 0;
+  u2Msg('tdp'); if(!(L > 0 && R >= 0 && R < 100 && Number.isInteger(Y) && Y >= 1 && Y <= 40 && S >= 0 && O >= 0 && Lim > 0 && Lim <= 100)) return uxDash(ids);
+  const n = Y * 12, r = R / 1200, p = r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n, t = p + S + O, inc = t / (Lim / 100);
+  setT('tdpI', u2F(inc, 2)); setT('tdpA', u2F(inc * 12, 2)); setT('tdpP', u2F(p, 2)); setT('tdpTot', u2F(t, 2));
+  if(Y > 25) u2Msg('tdp', tr('tdpMax'));
+}
+function apcCalc(){
+  if(!$('apc')) return; const ids = ['apcW', 'apcA', 'apcB', 'apcIa', 'apcIb'], Ra = uxV('apcRa'), Rb = uxV('apcRb'), D = uxV('apcD'), Y = uxV('apcY'), na = +$('apcCa').value, nb = +$('apcCb').value;
+  if(!(Ra >= 0 && Rb >= 0 && Ra < 1000 && Rb < 1000 && D > 0 && Y > 0 && Y <= 100 && na > 0 && nb > 0)) return uxDash(ids);
+  const g = (R, n) => Math.pow(1 + R / 100 / n, n), Ia = D * (Math.pow(g(Ra, na), Y) - 1), Ib = D * (Math.pow(g(Rb, nb), Y) - 1), df = Ia - Ib;
+  setT('apcA', u2P((g(Ra, na) - 1) * 100, 2)); setT('apcB', u2P((g(Rb, nb) - 1) * 100, 2)); setT('apcIa', u2F(Ia, 2)); setT('apcIb', u2F(Ib, 2));
+  setT('apcW', Math.abs(df) < 0.005 ? tr('apcEq') : tr(df > 0 ? 'apcWa' : 'apcWb').replace('{x}', u2F(Math.abs(df), 2)));
+}
+function hlxCalc(){
+  if(!$('hlx')) return; const ids = ['hlxH', 'hlxN', 'hlxL', 'hlxOne'], A = uxV('hlxA'), B = uxV('hlxB'), T = uxV('hlxT');
+  if(!(A > 0 && B > 0 && B < A && T > 0 && isFinite(A / B))) return uxDash(ids);
+  const k = Math.log(A / B), H = T * Math.LN2 / k;
+  setT('hlxH', u6Sig(H)); setT('hlxN', u6Sig(k / Math.LN2)); setT('hlxL', u6Sig(k / T)); setT('hlxOne', u6Sig(H * Math.log2(100)));
+}
+function hldCalc(){
+  if(!$('hld')) return; const ids = ['hldT', 'hldM', 'hldI', 'hldF'], B = uxV('hldB'), R = uxV('hldR'), P = uxV('hldP'); u2Msg('hld');
+  if(!(B > 0 && R >= 0 && R < 100 && P > 0)) return uxDash(ids);
+  const r = R / 1200, i1 = B * r; if(P <= i1 + 1e-9){ uxDash(ids); setT('hldF', u2F(i1, 2)); return u2Msg('hld', tr('hldNo')); }
+  let b = B, k = 0, tot = 0; while(b > 1e-9 && k < 1200){ const i = b * r, p = Math.min(P, b + i); tot += p; b = b + i - p; k++; }
+  if(b > 1e-9){ uxDash(ids); return u2Msg('hld', tr('hldNo')); }
+  setT('hldT', u6YM(Math.floor(k / 12), k % 12)); setT('hldM', uxN(k, 0)); setT('hldI', u2F(tot - B, 2)); setT('hldF', u2F(i1, 2));
+}
+function efmCalc(){
+  if(!$('efm')) return; const ids = ['efmM', 'efmG', 'efmS', 'efmMc'], F = uxV('efmF'), E = uxV('efmE'), Iv = uxV('efmI'), Cv = uxV('efmC'), I = isFinite(Iv) ? Iv : 0, C = isFinite(Cv) ? Cv : 0;
+  if(!(F >= 0 && E > 0 && I >= 0 && C >= 0 && C <= 100)) return uxDash(ids);
+  const f = gap => gap <= 1e-9 ? tr('efmInf') : tr('efmMo').replace('{n}', uxN(F / gap, 1)), g = E - I;
+  setT('efmM', f(g)); setT('efmG', u2F(Math.max(g, 0), 2)); setT('efmS', u2F(E * C / 100, 2)); setT('efmMc', f(E * (1 - C / 100) - I));
+}
+function fnpConv(){
+  const s = $('fnpU'), u = s.value, p = s.dataset.u || u; s.dataset.u = u; if(p === u) return;
+  const k = u === 'cm' ? 2.54 : 1 / 2.54, v = (id, x, d) => { const e = $(id), n = uxV(id); if(isFinite(n)) e.value = String(Number((n * x).toFixed(d))); };
+  ['fnpD', 'fnpH', 'fnpP'].forEach(id => v(id, k, u === 'cm' ? 1 : 2)); v('fnpY', u === 'cm' ? 28.316846592 : 1 / 28.316846592, u === 'cm' ? 1 : 3);
+}
+function fnpCalc(){
+  if(!$('fnp')) return; fnpConv(); const ids = ['fnpB', 'fnpV', 'fnpT', 'fnpM'], cm = $('fnpU').value === 'cm', N = uxV('fnpN'), D = uxV('fnpD'), H = uxV('fnpH'), P = uxV('fnpP'), Y = uxV('fnpY'), Wv = uxV('fnpW'), W = isFinite(Wv) ? Wv : 0;
+  if(!(Number.isInteger(N) && N >= 1 && N <= 100000 && D > 0 && H > 0 && P > 0 && Y > 0 && W >= 0 && W <= 100)) return uxDash(ids);
+  const per = (Math.PI * D * D / 4 - P * P) * H; if(!(per > 0)) return uxDash(ids);
+  const ru = pageLangCode() === 'ru', m3u = ru ? ' м³' : ' m³', vol = cm ? per / 1000 : per / 1728, tot = vol * N * (1 + W / 100), m3 = cm ? tot / 1000 : tot * 0.028316846592;
+  const u = cm ? ' ' + u5L() : (ru ? ' фут³' : ' ft³');
+  setT('fnpV', uxN(vol, cm ? 1 : 2) + u); setT('fnpT', uxN(tot, cm ? 1 : 2) + u); setT('fnpM', uxN(m3, 3) + m3u); setT('fnpB', uxN(Math.ceil(tot / Y - 1e-9), 0));
+}
+const U6_CALCS = {ckb: ckbCalc, dtr: dtrCalc, tzm: tzmCalc, bdw: bdwCalc, tdp: tdpCalc, apc: apcCalc, hlx: hlxCalc, hld: hldCalc, efm: efmCalc, fnp: fnpCalc};
+function u6All(){ Object.values(U6_CALCS).forEach(f => f()); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(ckb|dtr|tzm|bdw|tdp|apc|hlx|hld|efm|fnp)[A-Z0-9]/.exec(e.target.id || ''); if(m) U6_CALCS[m[1]](); }));
+document.addEventListener('numera:languagechange', u6All); document.addEventListener('DOMContentLoaded', u6All);
+
+/* ===== 17 Dec 2026 upgrades batch 7 (#dgp #lod #cyb #gdl #dvg #bsk #dwy #phx #bsz #sqd). Uses uxN/uxV/uxDash (batch 1), u2F/u2P/u2Msg (batch 2), u5L/u5Sup (batch 5), u6YM/u6Sig (batch 6), dsParse. ===== */
+function u7Iso(t){ return '\u2066' + t + '\u2069'; }
+function u7Comma(){ return ['de', 'fr', 'es', 'pt', 'ru'].includes(pageLangCode()); }
+function u7AgeYM(a){ const m = Math.round(a * 12); return u6YM(Math.floor(m / 12), m % 12) || u6YM(0, 0) || '0'; }
+function dgpCalc(){
+  if(!$('dgp')) return; const ids = ['dgpE', 'dgpV', 'dgpR'], H = uxV('dgpH'); u2Msg('dgp');
+  if(!(H > 0 && H <= 130)) return uxDash(ids);
+  const e = Math.exp((H - 31) / 16), v = H <= 15 ? H / 15 : H <= 24 ? 1 + (H - 15) / 9 : 2 + (H - 24) / 5;
+  if(v > 20 || e > 20) u2Msg('dgp', tr('dgpBig'));
+  setT('dgpE', e > 20 ? '—' : u7AgeYM(e)); setT('dgpV', v > 20 ? '—' : u7AgeYM(v)); setT('dgpR', e > 20 ? '—' : uxN(16 / e, 1));
+}
+function u7C(n, k){ if(k < 0 || k > n) return 0; k = Math.min(k, n - k); let r = 1; for(let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
+function lodCalc(){
+  if(!$('lod')) return; const ids = ['lodO', 'lodP', 'lodA'], N = uxV('lodN'), K = uxV('lodK'), M = uxV('lodM');
+  if(!([N, K, M].every(Number.isInteger) && N >= 1 && N <= 1000 && K >= 1 && K <= N && M >= 0 && M <= K)) return uxDash(ids);
+  const T = u7C(N, K), p = u7C(K, M) * u7C(N - K, K - M) / T; let a = 0; for(let j = M; j <= K; j++) a += u7C(K, j) * u7C(N - K, K - j) / T;
+  const f = q => q <= 0 ? '—' : tr('lodIn').replace('{x}', u7Iso(uxN(1 / q, 1 / q < 1000 ? 2 : 0)));
+  setT('lodO', f(p)); setT('lodP', p > 0 ? u2P(Number((p * 100).toPrecision(4)), 12) : '—'); setT('lodA', f(a));
+}
+function cybCalc(){
+  if(!$('cyb')) return; const ids = ['cybW', 'cybMt', 'cybB', 'cybTr'], V = uxV('cybV'), D = +$('cybM').value, Bs = uxV('cybBs'), T = uxV('cybT');
+  if(!(V > 0 && D > 0 && Bs > 0 && T > 0)) return uxDash(ids);
+  const lb = V * D; setT('cybW', uxN(lb / 2000, 2)); setT('cybMt', uxN(lb * 0.45359237 / 1000, 2)); setT('cybB', uxN(Math.ceil(V * 27 / Bs - 1e-9), 0)); setT('cybTr', uxN(Math.ceil(V / T - 1e-9), 0));
+}
+function gdlCalc(){
+  if(!$('gdl')) return; const ids = ['gdlA', 'gdlO', 'gdlC', 'gdlR'], g = dsParse($('gdlG').value, u7Comma()), K = uxV('gdlK'), low = $('gdlD').value === 'low';
+  if(!g || !(Number.isInteger(K) && K >= 0 && g.length - K >= 1)) return uxDash(ids);
+  const avg = a => a.reduce((s, x) => s + x, 0) / a.length, s = g.map((x, i) => [x, i]).sort((a, b) => low ? b[0] - a[0] : a[0] - b[0]), drop = s.slice(0, K), keep = s.slice(K).map(x => x[0]);
+  const o = avg(g), n = avg(keep), c = n - o;
+  setT('gdlA', uxN(n, 2)); setT('gdlO', uxN(o, 2)); setT('gdlC', (c > 0.0000001 ? '+' : '') + uxN(c, 2)); setT('gdlR', drop.length ? drop.map(x => uxN(x[0], 2)).join(' · ') : '—');
+}
+function dvgCalc(){
+  if(!$('dvg')) return; const ids = ['dvgC', 'dvgA', 'dvg10', 'dvgD'], I = uxV('dvgI'), Y = uxV('dvgY'), Tv = uxV('dvgT'), Gv = uxV('dvgG'), T = isFinite(Tv) ? Tv : 0, G = isFinite(Gv) ? Gv : 0;
+  if(!(I > 0 && Y > 0 && Y <= 100 && T >= 0 && T < 100 && G > -100 && G <= 100)) return uxDash(ids);
+  const gross = I * 12 / (1 - T / 100);
+  setT('dvgC', u2F(gross / (Y / 100), 2)); setT('dvgA', u2F(gross, 2)); setT('dvg10', u2F(I * Math.pow(1 + G / 100, 10), 2)); setT('dvgD', G > 0 ? uxN(Math.log(2) / Math.log(1 + G / 100), 1) : '—');
+}
+function bskCalc(){
+  if(!$('bsk')) return; const ids = ['bskM', 'bskW', 'bskY', 'bskP'], v = ['bskA', 'bskB', 'bskC', 'bskD', 'bskE'].map(uxV), I = uxV('bskI');
+  if(v.some(x => x < 0) || v.every(x => !isFinite(x))) return uxDash(ids);
+  const t = v.reduce((s, x) => s + (isFinite(x) ? x : 0), 0); if(!(t > 0)) return uxDash(ids);
+  setT('bskM', u2F(t / 12, 2)); setT('bskW', u2F(t / 52, 2)); setT('bskY', u2F(t, 2)); setT('bskP', I > 0 ? u2P(t / 12 / I * 100, 2) : '—');
+}
+function dwyCalc(){
+  if(!$('dwy')) return; const ids = ['dwyN', 'dwyL', 'dwyC'], m = /^\d{4}-(\d{2})-(\d{2})$/.exec($('dwyD').value || ''), W = +$('dwyW').value, Y0 = uxV('dwyY');
+  if(!m || !(Number.isInteger(Y0) && Y0 >= 1 && Y0 <= 9000)) return uxDash(ids);
+  const mo = +m[1] - 1, d = +m[2], hits = [];
+  if(new Date(Date.UTC(2000, mo, d)).getUTCDate() !== d) return uxDash(ids);
+  let c = 0; for(let y = Y0; y < Y0 + 400; y++){ const t = new Date(Date.UTC(2000, mo, d)); t.setUTCFullYear(y); if(t.getUTCDate() !== d || t.getUTCMonth() !== mo) continue; if(t.getUTCDay() === W){ hits.push(t); if(y < Y0 + 100) c++; } }
+  if(!hits.length) return uxDash(ids);
+  setT('dwyN', new Intl.DateTimeFormat(nwLoc(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn'}).format(hits[0]));
+  setT('dwyL', hits.slice(0, 5).map(t => t.getUTCFullYear()).join(' · ')); setT('dwyC', uxN(c, 0));
+}
+function phxConv(){
+  const s = $('phxU'), u = s.value, p = s.dataset.u || u; s.dataset.u = u; if(p === u) return;
+  const us = u === 'us', v = (id, x, d) => { const e = $(id), n = uxV(id); if(isFinite(n)) e.value = String(Number((n * x).toFixed(d))); };
+  v('phxV', us ? 1 / 3.785411784 : 3.785411784, 0); v('phxT', us ? 1.8 : 1 / 1.8, 1);
+}
+function phxCalc(){
+  if(!$('phx')) return; phxConv(); const ids = ['phxCst', 'phxH', 'phxE', 'phxHr'], us = $('phxU').value === 'us', V = uxV('phxV'), T = uxV('phxT'), C = uxV('phxC'), K = uxV('phxK'), P = uxV('phxP');
+  if(!(V > 0 && T > 0 && C > 0 && C <= 10 && P >= 0)) return uxDash(ids);
+  const kg = us ? V * 3.785411784 : V, dT = us ? T / 1.8 : T, q = kg * 4.186 * dT / 3600, e = q / C, ku = pageLangCode() === 'ru' ? ' кВт·ч' : pageLangCode() === 'zh' ? ' 千瓦时' : ' kWh';
+  const hu = {en: ' h', ar: ' ساعة', de: ' h', fr: ' h', es: ' h', pt: ' h', ru: ' ч', zh: ' 小时'}[pageLangCode()] || ' h';
+  setT('phxH', uxN(q, 1) + ku); setT('phxE', uxN(e, 1) + ku); setT('phxCst', isFinite(P) ? u2F(e * P, 2) : '—'); setT('phxHr', K > 0 ? uxN(q / K, 1) + hu : '—');
+}
+function bszCalc(){
+  if(!$('bsz')) return; const ids = ['bszO', 'bszP', 'bszX', 'bszW', 'bszD'], n0 = uxV('bszN'), mul = {B: 1, KiB: 1024, MiB: 1048576}[$('bszU').value] || 1, n = Math.round(n0 * mul);
+  if(!(n0 > 0 && n >= 1 && n <= 1e15)) return uxDash(ids);
+  const o = 4 * Math.ceil(n / 3), pad = [0, 2, 1][n % 3];
+  setT('bszO', uxN(o, 0)); setT('bszP', pad ? u7Iso('='.repeat(pad) + ' (' + pad + ')') : '0'); setT('bszX', u2P((o - n) / n * 100, 2, true));
+  setT('bszW', uxN(o + 2 * (Math.ceil(o / 76) - 1), 0)); setT('bszD', uxN(o + 22, 0));
+}
+function u7Num(x){ return uxN(Number(x.toPrecision(12)), 6); }
+function sqdCalc(){
+  if(!$('sqd')) return; const ids = ['sqdT', 'sqdN', 'sqdF', 'sqd10'], a = dsParse($('sqdL').value, u7Comma());
+  if(!a || a.length < 3 || a.length > 1000) return uxDash(ids);
+  const n = a.length, eq = (x, y) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y)), nx = [], sg = x => x < 0 ? ' − ' : ' + ';
+  const d = a.map((x, i) => i ? x - a[i - 1] : 0).slice(1); let typ = '', f, F = '';
+  if(d.every(x => eq(x, d[0]))){ const D = d[0], c = a[0] - D; typ = tr('sqdA').replace('{x}', u7Iso(u7Num(D))); f = k => a[0] + (k - 1) * D;
+    F = 'aₙ = ' + (eq(D, 0) ? u7Num(a[0]) : (eq(D, 1) ? '' : eq(D, -1) ? '−' : u7Num(D)) + 'n' + (eq(c, 0) ? '' : sg(c) + u7Num(Math.abs(c)))); }
+  else if(a.every(x => x !== 0) && a.slice(1).every((x, i) => eq(x / a[i], a[1] / a[0]))){ const r = a[1] / a[0]; typ = tr('sqdG').replace('{x}', u7Iso(u7Num(r))); f = k => a[0] * Math.pow(r, k - 1);
+    F = 'aₙ = ' + (eq(a[0], 1) ? '' : eq(a[0], -1) ? '−' : u7Num(a[0]) + ' × ') + (r < 0 ? '(' + u7Num(r) + ')' : u7Num(r)) + 'ⁿ⁻¹'; }
+  else if(n >= 4){ const s = d.slice(1).map((x, i) => x - d[i]); if(s.every(x => eq(x, s[0]))){ const A = s[0] / 2, B = d[0] - 3 * A, C = a[0] - A - B; typ = tr('sqdQ').replace('{x}', u7Iso(u7Num(s[0]))); f = k => A * k * k + B * k + C;
+      const t = [[A, 'n²'], [B, 'n'], [C, '']].filter(x => !eq(x[0], 0)); F = 'aₙ = ' + t.map((x, i) => { const v = Math.abs(x[0]), num = (eq(v, 1) && x[1]) ? '' : u7Num(v); return (i ? sg(x[0]) : x[0] < 0 ? '−' : '') + num + x[1]; }).join('') || 'aₙ = 0'; } }
+  if(!f){ setT('sqdT', tr('sqdNo')); setT('sqdN', '—'); setT('sqdF', '—'); setT('sqd10', '—'); return; }
+  for(let k = n + 1; k <= n + 3; k++) nx.push(u7Num(f(k)));
+  setT('sqdT', typ); setT('sqdN', nx.join(' · ')); setT('sqdF', F.replace(/\+ −/g, '− ')); setT('sqd10', u7Num(f(10)));
+}
+const U7_CALCS = {dgp: dgpCalc, lod: lodCalc, cyb: cybCalc, gdl: gdlCalc, dvg: dvgCalc, bsk: bskCalc, dwy: dwyCalc, phx: phxCalc, bsz: bszCalc, sqd: sqdCalc};
+function u7All(){ Object.values(U7_CALCS).forEach(f => f()); }
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(dgp|lod|cyb|gdl|dvg|bsk|dwy|phx|bsz|sqd)[A-Z0-9]/.exec(e.target.id || ''); if(m) U7_CALCS[m[1]](); }));
+document.addEventListener('numera:languagechange', u7All); document.addEventListener('DOMContentLoaded', u7All);
+
 /* ===== Batch 9 (12 Dec 2026): unit conversion pages — one engine (ucv), config in data-* on #ucv ===== */
 function ucvFmt(x){ const a = Math.abs(x); return a !== 0 && (a < 1e-6 || a >= 1e15) ? b4G(x) : nwNum(x, a >= 1000 ? 3 : a >= 1 ? 4 : 6); }
 function ucvCalc(){

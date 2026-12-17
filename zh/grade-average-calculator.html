@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
   <h1>平均分计算器</h1>
   <p>输入目前的成绩，百分制、十分制或其他分制均可。计算器给出平均分、各次考试权重不同时的加权平均分，以及还需要几次某个分数才能达到目标。</p>
-  <p class="t2-upd"><time datetime="2026-12-16">最后更新：2026年12月16日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="gav">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>平均分 = 成绩总和 ÷ 成绩个数。加权：Σ(成绩 × 权重) ÷ Σ权重。所需次数：使（总和 + k × 新成绩）÷（个数 + k）达到目标的最小整数 k，每个新成绩权重为 1。</span></p>
 </div>
 
+<!--gdl-->
+<div class="calc" id="gdl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>去掉最低分后的平均分</h2></div>
+  <p class="desc">有些老师会去掉最差的一两次成绩。输入你的成绩和要去掉的个数，看看新的平均分。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gdlG">你的成绩（用空格分隔）</label><input id="gdlG" type="text" value="12 15 9 14 16 11" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="gdlK">去掉几个</label><input id="gdlK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="gdlD">成绩越好意味着</label><select id="gdlD"><option value="high" selected>越高越好（百分制等）</option><option value="low">越低越好（如德国 1–6 分）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">新平均分</span><span class="big" id="gdlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>全部成绩的平均分</span><b id="gdlO" dir="ltr">—</b></div>
+    <div class="rrow"><span>变化</span><b id="gdlC" dir="ltr">—</b></div>
+    <div class="rrow"><span>去掉的成绩</span><b id="gdlR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gdlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>去掉最差的成绩（通常是最低分；若分数越低越好则去掉最高分），其余成绩按相同权重求平均。若有并列，只去掉你指定的个数。请查看课程规定：有的只对小测验适用，或要求所有作业都已提交。</span></p>
+</div>
+<!--/gdl-->
+
 <article class="article"><div class="article-body">
   <h2>示例：从 87.2 到 90</h2>
   <p>成绩 85、90、78、95、88 总和为 436，平均分 436 ÷ 5 = 87.2。若之后每次考 100 分，需要 k 满足 (436 + 100k) ÷ (5 + k) ≥ 90，即 k ≥ 1.4，因此再考两次满分平均分升至 90.86。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>新增成绩</th><th>成绩总数</th><th>新平均分</th><th>达到目标</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">5</td><td dir="ltr">87.20</td><td dir="ltr">—</td></tr><tr><td>1</td><td dir="ltr">6</td><td dir="ltr">89.33</td><td dir="ltr">—</td></tr><tr><td>2</td><td dir="ltr">7</td><td dir="ltr">90.86</td><td dir="ltr">✓</td></tr><tr><td>3</td><td dir="ltr">8</td><td dir="ltr">92.00</td><td dir="ltr">✓</td></tr><tr><td>4</td><td dir="ltr">9</td><td dir="ltr">92.89</td><td dir="ltr">✓</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">加权平均分怎么算？</div><div class="faq-a">每个成绩乘以权重，求和后除以权重之和。</div></div>
   <div class="faq-item"><div class="faq-q">还要考几次高分才能提高平均分？</div><div class="faq-a">输入目标平均分和预计分数，计算器给出最少次数。</div></div>
   <div class="faq-item"><div class="faq-q">适用于任何分制吗？</div><div class="faq-a">是的，百分制、十分制、五分制都可以。</div></div>
+  <div class="faq-item"><div class="faq-q">去掉最低分后平均分能提高多少？</div><div class="faq-a">取决于最低分比其他成绩低多少。成绩为 82、90、65、88、95、79 时平均分为 83.17；去掉 65 后为 86.8，提高 3.63 分。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"平均分计算器","item":"https://calcrely.com/zh/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"平均分计算器","url":"https://calcrely.com/zh/grade-average-calculator.html","description":"免费平均分计算器：输入任意分制的成绩，计算平均分和加权平均分，并算出还需要几次满分才能达到目标平均分。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么算平均分？", "acceptedAnswer": {"@type": "Answer", "text": "把所有成绩相加再除以个数：85 + 90 + 78 + 95 + 88 = 436，436 ÷ 5 = 87.2。"}}, {"@type": "Question", "name": "加权平均分怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "每个成绩乘以权重，求和后除以权重之和。"}}, {"@type": "Question", "name": "还要考几次高分才能提高平均分？", "acceptedAnswer": {"@type": "Answer", "text": "输入目标平均分和预计分数，计算器给出最少次数。"}}, {"@type": "Question", "name": "适用于任何分制吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，百分制、十分制、五分制都可以。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"平均分计算器","item":"https://calcrely.com/zh/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"平均分计算器","url":"https://calcrely.com/zh/grade-average-calculator.html","description":"免费平均分计算器：输入任意分制的成绩，计算平均分和加权平均分，并算出还需要几次满分才能达到目标平均分。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么算平均分？", "acceptedAnswer": {"@type": "Answer", "text": "把所有成绩相加再除以个数：85 + 90 + 78 + 95 + 88 = 436，436 ÷ 5 = 87.2。"}}, {"@type": "Question", "name": "加权平均分怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "每个成绩乘以权重，求和后除以权重之和。"}}, {"@type": "Question", "name": "还要考几次高分才能提高平均分？", "acceptedAnswer": {"@type": "Answer", "text": "输入目标平均分和预计分数，计算器给出最少次数。"}}, {"@type": "Question", "name": "适用于任何分制吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的，百分制、十分制、五分制都可以。"}}, {"@type": "Question", "name": "去掉最低分后平均分能提高多少？", "acceptedAnswer": {"@type": "Answer", "text": "取决于最低分比其他成绩低多少。成绩为 82、90、65、88、95、79 时平均分为 83.17；去掉 65 后为 86.8，提高 3.63 分。"}}]}</script>
 </body>
 </html>

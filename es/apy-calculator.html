@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/><path d="M15 3l2 3"/></svg></div>
   <h1>Calculadora de APY</h1>
   <p>Los bancos de EE. UU. anuncian cuentas de ahorro y certificados con su APY (Annual Percentage Yield), que incluye la capitalización. Esta calculadora convierte una tasa nominal en APY y muestra lo que gana un depósito.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -122,6 +122,32 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Intereses = depósito × ((1 + tasa ÷ n)^(n × días ÷ 365) − 1), redondeados a centavos; continua: depósito × (e^(tasa × días ÷ 365) − 1). APY = 100 × ((1 + intereses ÷ depósito)^(365 ÷ días) − 1), la fórmula general del apéndice A de la Regulation DD (12 CFR 1030), con dos decimales.</span></p>
 </div>
 
+<!--apc-->
+<div class="calc" id="apc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Comparar dos ofertas de ahorro</h2></div>
+  <p class="desc">Un banco ofrece 4,9 % con capitalización diaria y otro 5 % pagado una vez al año. ¿Cuál rinde más de verdad? Introduce ambas ofertas para comparar su rendimiento anual efectivo y los intereses.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="apcRa">Tipo de la oferta A (% anual)</label><input id="apcRa" type="number" step="any" min="0" value="4.9" inputmode="decimal"></div>
+    <div class="field"><label for="apcCa">Capitalización de la oferta A</label><select id="apcCa"><option value="365" selected>Diaria</option><option value="12">Mensual</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option></select></div>
+    <div class="field"><label for="apcRb">Tipo de la oferta B (% anual)</label><input id="apcRb" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="apcCb">Capitalización de la oferta B</label><select id="apcCb"><option value="365">Diaria</option><option value="12">Mensual</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1" selected>Anual</option></select></div>
+    <div class="field"><label for="apcD">Depósito</label><input id="apcD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="apcY">Años</label><input id="apcY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mejor oferta</span><span class="big" id="apcW">—</span></div>
+    <div class="rrow"><span>Rendimiento efectivo de la oferta A</span><b id="apcA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rendimiento efectivo de la oferta B</span><b id="apcB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intereses con la oferta A</span><b id="apcIa" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intereses con la oferta B</span><b id="apcIb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="apcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada tipo se convierte en rendimiento anual efectivo, (1 + tipo ÷ n)ⁿ − 1, para comparar con justicia ofertas con distinta capitalización. Los intereses suponen un tipo fijo, sin retiradas, comisiones ni impuestos.</span></p>
+  <div hidden><span data-tr="apcWa">Oferta A, {x} más</span><span data-tr="apcWb">Oferta B, {x} más</span><span data-tr="apcEq">Las dos rinden igual</span></div>
+</div>
+<!--/apc-->
+
 <article class="article"><div class="article-body">
   <h2>APY frente a tasa nominal</h2>
   <p>La tasa nominal no incluye la capitalización; el APY suma los intereses sobre intereses: 5 % capitalizado mensualmente da cerca de 5,12 %. Capitalizar más a menudo sube un poco el APY. La tabla compara casos habituales.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Tasa nominal</th><th>Anual</th><th>Mensual</th><th>Diaria</th></tr></thead><tbody><tr><td>2,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">2,02 %</td><td dir="ltr">2,02 %</td></tr><tr><td>4,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">4,07 %</td><td dir="ltr">4,08 %</td></tr><tr><td>5,00 %</td><td dir="ltr">5,00 %</td><td dir="ltr">5,12 %</td><td dir="ltr">5,13 %</td></tr></tbody></table></div>
@@ -144,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué APY da un 5 % mensual?</div><div class="faq-a">Alrededor del 5,12 %.</div></div>
   <div class="faq-item"><div class="faq-q">¿APY y APR son lo mismo?</div><div class="faq-a">No. El APR es la tasa anual sin capitalización (en préstamos incluye ciertas comisiones); el APY incluye la capitalización.</div></div>
   <div class="faq-item"><div class="faq-q">¿La capitalización diaria cambia mucho?</div><div class="faq-a">Poco: al 5 %, cerca de 5,13 % frente a 5,12 % mensual.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Es mejor un 4,9 % con capitalización diaria que un 5 % anual?</div><div class="faq-a">Sí, por poco. El 4,9 % diario equivale a un rendimiento efectivo del 5,02 %, frente al 5 % de la oferta anual. Con 10.000 durante 3 años son 1.583,43 de intereses frente a 1.576,25, una diferencia de 7,18.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -185,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de APY","item":"https://calcrely.com/es/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de APY","url":"https://calcrely.com/es/apy-calculator.html","description":"Calculadora de APY gratis: convierta una tasa nominal y una frecuencia de capitalización en rendimiento porcentual anual.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la fórmula del APY?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + intereses ÷ principal)^(365 ÷ días del plazo) − 1), según el apéndice A de la Regulation DD."}}, {"@type": "Question", "name": "¿Qué APY da un 5 % mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Alrededor del 5,12 %."}}, {"@type": "Question", "name": "¿APY y APR son lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "No. El APR es la tasa anual sin capitalización (en préstamos incluye ciertas comisiones); el APY incluye la capitalización."}}, {"@type": "Question", "name": "¿La capitalización diaria cambia mucho?", "acceptedAnswer": {"@type": "Answer", "text": "Poco: al 5 %, cerca de 5,13 % frente a 5,12 % mensual."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de APY","item":"https://calcrely.com/es/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de APY","url":"https://calcrely.com/es/apy-calculator.html","description":"Calculadora de APY gratis: convierta una tasa nominal y una frecuencia de capitalización en rendimiento porcentual anual.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la fórmula del APY?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + intereses ÷ principal)^(365 ÷ días del plazo) − 1), según el apéndice A de la Regulation DD."}}, {"@type": "Question", "name": "¿Qué APY da un 5 % mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Alrededor del 5,12 %."}}, {"@type": "Question", "name": "¿APY y APR son lo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "No. El APR es la tasa anual sin capitalización (en préstamos incluye ciertas comisiones); el APY incluye la capitalización."}}, {"@type": "Question", "name": "¿La capitalización diaria cambia mucho?", "acceptedAnswer": {"@type": "Answer", "text": "Poco: al 5 %, cerca de 5,13 % frente a 5,12 % mensual."}}, {"@type": "Question", "name": "¿Es mejor un 4,9 % con capitalización diaria que un 5 % anual?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, por poco. El 4,9 % diario equivale a un rendimiento efectivo del 5,02 %, frente al 5 % de la oferta anual. Con 10.000 durante 3 años son 1.583,43 de intereses frente a 1.576,25, una diferencia de 7,18."}}]}</script>
 </body>
 </html>

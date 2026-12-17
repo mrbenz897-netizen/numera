@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 12h3M8 15h5"/></svg></div>
   <h1>Cooking Measurement Converter</h1>
   <p>Following a recipe from another country, or doubling one for guests? Enter an amount in any kitchen unit and get every common equivalent — cups, tablespoons, teaspoons, fluid ounces and milliliters — and scale it to the number of servings you need.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="ckc">
@@ -128,6 +128,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>US customary units are defined from the fluid ounce: 1 fl oz = 29.5735295625 mL, 1 tbsp = ½ fl oz, 1 tsp = ⅓ tbsp, 1 cup = 8 fl oz = 236.5882365 mL, 1 pint = 2 cups, 1 quart = 2 pints, 1 gallon = 4 quarts. Metric mode uses 5 mL teaspoons, 15 mL tablespoons and 250 mL cups. Scaled amount = amount × servings wanted ÷ recipe servings.</span></p>
 </div>
 
+<!--ckb-->
+<div class="calc" id="ckb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Scale a Recipe to a Different Pan Size</h2></div>
+  <p class="desc">Your recipe is for a 20 cm (8 in) round tin but you have a bigger one, or a square one? Enter both pans to get the factor for every ingredient.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ckbS1">Recipe pan shape</label><select id="ckbS1"><option value="round" selected>Round</option><option value="square">Square</option></select></div>
+    <div class="field"><label for="ckbA">Recipe pan size (diameter or side)</label><input id="ckbA" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="ckbS2">Your pan shape</label><select id="ckbS2"><option value="round" selected>Round</option><option value="square">Square</option></select></div>
+    <div class="field"><label for="ckbB">Your pan size (same unit)</label><input id="ckbB" type="number" step="any" min="0" value="26" inputmode="decimal"></div>
+    <div class="field"><label for="ckbQ">An ingredient amount to scale (optional)</label><input id="ckbQ" type="number" step="any" min="0" value="250" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Multiply every ingredient by</span><span class="big" id="ckbF" dir="ltr">—</span></div>
+    <div class="rrow"><span>That ingredient becomes</span><b id="ckbQ2" dir="ltr">—</b></div>
+    <div class="rrow"><span>Change in pan area</span><b id="ckbP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Square pan equal to the recipe pan (side)</span><b id="ckbEq" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ckbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The factor is the ratio of the pan areas at the same depth: a round pan has area π × diameter² ÷ 4 and a square pan side². Pans keep the batter the same depth, so baking time stays similar but check a little early in a wider, thinner pan and later in a deeper one.</span></p>
+</div>
+<!--/ckb-->
+
 <article class="article"><div class="article-body">
   <h2>Cups, spoons and milliliters</h2>
   <p>In US customary measure, 1 cup = 16 tablespoons = 48 teaspoons = 8 fl oz ≈ 236.6 mL. NIST’s metric kitchen guide rounds these to 5 mL per teaspoon, 15 mL per tablespoon and 240 mL per cup for labelling, while a metric cup is 250 mL. The difference is small for a single cup but adds up in baking.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>cups</th><th>tablespoons</th><th>teaspoons</th><th>fluid ounces</th><th>mL</th></tr></thead><tbody><tr><td>¼</td><td dir="ltr">4</td><td dir="ltr">12</td><td dir="ltr">2</td><td dir="ltr">59.1</td></tr><tr><td>⅓</td><td dir="ltr">5.33</td><td dir="ltr">16</td><td dir="ltr">2.67</td><td dir="ltr">78.9</td></tr><tr><td>½</td><td dir="ltr">8</td><td dir="ltr">24</td><td dir="ltr">4</td><td dir="ltr">118.3</td></tr><tr><td>⅔</td><td dir="ltr">10.67</td><td dir="ltr">32</td><td dir="ltr">5.33</td><td dir="ltr">157.7</td></tr><tr><td>¾</td><td dir="ltr">12</td><td dir="ltr">36</td><td dir="ltr">6</td><td dir="ltr">177.4</td></tr><tr><td>1</td><td dir="ltr">16</td><td dir="ltr">48</td><td dir="ltr">8</td><td dir="ltr">236.6</td></tr></tbody></table></div>
@@ -150,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">How many mL is a cup?</div><div class="faq-a">A US customary cup is 236.6 mL (NIST rounds to 240 mL for labels); a metric cup is 250 mL.</div></div>
   <div class="faq-item"><div class="faq-q">How many teaspoons are in a tablespoon?</div><div class="faq-a">Three. In metric measure that is 3 × 5 mL = 15 mL.</div></div>
   <div class="faq-item"><div class="faq-q">How do I halve or double a recipe?</div><div class="faq-a">Set the servings: for half, enter servings wanted as half the recipe servings; for double, twice. Each amount is multiplied by wanted ÷ original.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I adjust a recipe for a bigger cake pan?</div><div class="faq-a">Divide the pan areas. Going from a 20 cm to a 26 cm round tin multiplies the area by (26 ÷ 20)² = 1.69, so 250 g of flour becomes about 422.5 g. A 20 cm round tin holds the same as a square tin of about 17.7 cm.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,7 +215,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Cooking Measurement Converter","item":"https://calcrely.com/cooking-measurement-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Cooking Measurement Converter","url":"https://calcrely.com/cooking-measurement-converter.html","description":"Free cooking measurement converter: convert cups, tablespoons, teaspoons, fluid ounces, pints, quarts, milliliters and liters, with US or metric cups.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tablespoons are in a cup?", "acceptedAnswer": {"@type": "Answer", "text": "16 tablespoons, or 48 teaspoons, in a US cup."}}, {"@type": "Question", "name": "How many mL is a cup?", "acceptedAnswer": {"@type": "Answer", "text": "A US customary cup is 236.6 mL (NIST rounds to 240 mL for labels); a metric cup is 250 mL."}}, {"@type": "Question", "name": "How many teaspoons are in a tablespoon?", "acceptedAnswer": {"@type": "Answer", "text": "Three. In metric measure that is 3 × 5 mL = 15 mL."}}, {"@type": "Question", "name": "How do I halve or double a recipe?", "acceptedAnswer": {"@type": "Answer", "text": "Set the servings: for half, enter servings wanted as half the recipe servings; for double, twice. Each amount is multiplied by wanted ÷ original."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Cooking Measurement Converter","item":"https://calcrely.com/cooking-measurement-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Cooking Measurement Converter","url":"https://calcrely.com/cooking-measurement-converter.html","description":"Free cooking measurement converter: convert cups, tablespoons, teaspoons, fluid ounces, pints, quarts, milliliters and liters, with US or metric cups.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many tablespoons are in a cup?", "acceptedAnswer": {"@type": "Answer", "text": "16 tablespoons, or 48 teaspoons, in a US cup."}}, {"@type": "Question", "name": "How many mL is a cup?", "acceptedAnswer": {"@type": "Answer", "text": "A US customary cup is 236.6 mL (NIST rounds to 240 mL for labels); a metric cup is 250 mL."}}, {"@type": "Question", "name": "How many teaspoons are in a tablespoon?", "acceptedAnswer": {"@type": "Answer", "text": "Three. In metric measure that is 3 × 5 mL = 15 mL."}}, {"@type": "Question", "name": "How do I halve or double a recipe?", "acceptedAnswer": {"@type": "Answer", "text": "Set the servings: for half, enter servings wanted as half the recipe servings; for double, twice. Each amount is multiplied by wanted ÷ original."}}, {"@type": "Question", "name": "How do I adjust a recipe for a bigger cake pan?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the pan areas. Going from a 20 cm to a 26 cm round tin multiplies the area by (26 ÷ 20)² = 1.69, so 250 g of flour becomes about 422.5 g. A 20 cm round tin holds the same as a square tin of about 17.7 cm."}}]}</script>
 </body>
 </html>

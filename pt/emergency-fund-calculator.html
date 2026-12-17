@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>Calculadora de reserva de emergência</h1>
   <p>Qual deve ser o tamanho da sua reserva de emergência? Informe as despesas mensais essenciais — moradia, contas, alimentação, transporte, seguros e parcelas mínimas — e quantos meses quer cobrir para obter uma meta e um prazo.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Despesas essenciais = soma dos campos. Meta = despesas × meses. Falta = meta − reserva atual (nunca negativo). Cobertura = reserva ÷ despesas mensais. Meses até a meta = falta ÷ valor mensal, arredondado para cima.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quanto tempo sua reserva duraria?</h2></div>
+  <p class="desc">Se você perdesse o emprego amanhã, provavelmente ainda teria alguma renda, como seguro-desemprego ou o salário do cônjuge, e poderia cortar gastos. Veja quantos meses a reserva duraria de verdade.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">Reserva de emergência</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">Gastos essenciais por mês</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">Renda que continua entrando por mês</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">Gastos que você poderia cortar (%)</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Sua reserva dura</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>Falta por mês</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Economizado por mês com o corte</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Com esse corte</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Meses = reserva ÷ (gastos − renda). O corte vale só para os gastos essenciais. Não inclui o rendimento da reserva e supõe gastos e renda constantes, então use o resultado como referência e deixe uma folga.</span></p>
+  <div hidden><span data-tr="efmMo">{n} meses</span><span data-tr="efmInf">Indefinidamente: a renda cobre os gastos</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>Quanto você precisa?</h2>
   <p>Não existe um número único: a CFPB dos EUA sugere basear a meta nos imprevistos que você já teve — conserto do carro, contas médicas, eletrodoméstico quebrado, perda de renda. Muita gente usa de 3 a 6 meses de despesas essenciais. No exemplo padrão são 3.250 por mês: 9.750 para 3 meses e 19.500 para 6.</p>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">O que são despesas essenciais?</div><div class="faq-a">Moradia, contas, supermercado, transporte, seguros, parcelas mínimas e outras contas que não dá para pausar.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto tempo leva para montar?</div><div class="faq-a">Divida o que falta pelo valor mensal: 16.500 ÷ 400 ≈ 42 meses no exemplo.</div></div>
   <div class="faq-item"><div class="faq-q">Pago dívidas ou guardo primeiro?</div><div class="faq-a">Muitos montam primeiro uma pequena reserva inicial para que um imprevisto não vá para o cartão e depois dividem o dinheiro extra entre dívidas e poupança.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto tempo duram 15.000 de reserva se eu perder o emprego?</div><div class="faq-a">Depende da falta mensal, não do gasto total. Com 3.000 de gastos essenciais e 1.000 de seguro-desemprego, faltam 2.000 por mês, então 15.000 duram 7,5 meses. Cortar 10% dos gastos estende para cerca de 8,8 meses.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de reserva de emergência","item":"https://calcrely.com/pt/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de reserva de emergência","url":"https://calcrely.com/pt/emergency-fund-calculator.html","description":"Calculadora de reserva de emergência grátis: some suas despesas mensais essenciais, escolha quantos meses cobrir e veja a meta, quanto falta.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto deve ter uma reserva de emergência?", "acceptedAnswer": {"@type": "Answer", "text": "Baseie-se nos seus imprevistos; a meta comum é de 3 a 6 meses de despesas essenciais: de 9.750 a 19.500 com 3.250 por mês."}}, {"@type": "Question", "name": "O que são despesas essenciais?", "acceptedAnswer": {"@type": "Answer", "text": "Moradia, contas, supermercado, transporte, seguros, parcelas mínimas e outras contas que não dá para pausar."}}, {"@type": "Question", "name": "Quanto tempo leva para montar?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o que falta pelo valor mensal: 16.500 ÷ 400 ≈ 42 meses no exemplo."}}, {"@type": "Question", "name": "Pago dívidas ou guardo primeiro?", "acceptedAnswer": {"@type": "Answer", "text": "Muitos montam primeiro uma pequena reserva inicial para que um imprevisto não vá para o cartão e depois dividem o dinheiro extra entre dívidas e poupança."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de reserva de emergência","item":"https://calcrely.com/pt/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de reserva de emergência","url":"https://calcrely.com/pt/emergency-fund-calculator.html","description":"Calculadora de reserva de emergência grátis: some suas despesas mensais essenciais, escolha quantos meses cobrir e veja a meta, quanto falta.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto deve ter uma reserva de emergência?", "acceptedAnswer": {"@type": "Answer", "text": "Baseie-se nos seus imprevistos; a meta comum é de 3 a 6 meses de despesas essenciais: de 9.750 a 19.500 com 3.250 por mês."}}, {"@type": "Question", "name": "O que são despesas essenciais?", "acceptedAnswer": {"@type": "Answer", "text": "Moradia, contas, supermercado, transporte, seguros, parcelas mínimas e outras contas que não dá para pausar."}}, {"@type": "Question", "name": "Quanto tempo leva para montar?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o que falta pelo valor mensal: 16.500 ÷ 400 ≈ 42 meses no exemplo."}}, {"@type": "Question", "name": "Pago dívidas ou guardo primeiro?", "acceptedAnswer": {"@type": "Answer", "text": "Muitos montam primeiro uma pequena reserva inicial para que um imprevisto não vá para o cartão e depois dividem o dinheiro extra entre dívidas e poupança."}}, {"@type": "Question", "name": "Quanto tempo duram 15.000 de reserva se eu perder o emprego?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da falta mensal, não do gasto total. Com 3.000 de gastos essenciais e 1.000 de seguro-desemprego, faltam 2.000 por mês, então 15.000 duram 7,5 meses. Cortar 10% dos gastos estende para cerca de 8,8 meses."}}]}</script>
 </body>
 </html>

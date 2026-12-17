@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>حاسبة السياج</h1>
   <p>تخطط لسياج خشبي أو من الفينيل؟ أدخل الطول الكلي والمسافة بين الأعمدة والبوابات لتحصل على قائمة مواد — الأقسام والأعمدة والعوارض والألواح — مع تقدير للتكلفة، فتطلب الكمية الصحيحة من أول مرة.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -130,6 +130,31 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>طول السياج بدون البوابات = الطول الكلي − عدد البوابات × عرض البوابة. الأقسام = تقريب لأعلى (الطول ÷ المسافة بين الأعمدة). الأعمدة = الأقسام + 1 + عمود إضافي لكل بوابة. العوارض = الأقسام × العوارض لكل قسم. الألواح = تقريب لأعلى (الطول ÷ (عرض اللوح + الفراغ)) بعد تحويل القدم إلى بوصة (× 12) أو المتر إلى سنتيمتر (× 100). التكلفة = الطول الكلي × السعر لكل وحدة طول.</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>الخرسانة اللازمة لحفر أعمدة السياج</h2></div>
+  <p class="desc">ستثبت الأعمدة بالخرسانة؟ أدخل عدد الأعمدة ومقاس الحفرة لتعرف كمية الخرسانة التي تشتريها. وتغيير الوحدة يحوّل القيم المدخلة تلقائيًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">الوحدات</label><select id="fnpU"><option value="in" selected>بالبوصة والعائد بالقدم المكعب</option><option value="cm">بالسنتيمتر والعائد باللتر</option></select></div>
+    <div class="field"><label for="fnpN">عدد الأعمدة</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fnpD">قطر الحفرة</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fnpH">عمق الخرسانة في الحفرة</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fnpP">عرض العمود المربع</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fnpY">عائد الكيس كما هو مكتوب عليه</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fnpW">زيادة للهدر ٪</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">عدد الأكياس</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>الخرسانة لكل حفرة</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>الإجمالي مع الهدر</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>الإجمالي بالمتر المكعب</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الخرسانة لكل حفرة = حجم الأسطوانة، أي ط × مربع القطر ÷ 4 × العمق، مطروحًا منه جزء العمود داخلها، أي مربع العرض × العمق. والقاعدة الشائعة أن يكون قطر الحفرة نحو ثلاثة أضعاف عرض العمود، وعمقها بين ثلث ونصف ارتفاع العمود فوق الأرض. وكيس 25 كجم من الخرسانة الجاهزة يعطي غالبًا 11 إلى 13 لترًا، فراجع المكتوب على الكيس. وإذا وضعت حصى في القاع فأدخل عمق الخرسانة فقط.</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>كم عمودًا ولوحًا تحتاج</h2>
   <p>سياج طوله 150 قدمًا مع بوابة واحدة بعرض 4 أقدام يترك 146 قدمًا من السياج. ومع عمود كل 8 أقدام تحصل على 19 قسمًا و21 عمودًا مع عمود البوابة الإضافي، و38 عارضة لأقسام بعارضتين، و292 لوحًا بعرض 5.5 بوصة وفراغ 0.5 بوصة. وبسعر 25 لكل قدم مركّب تكون التكلفة نحو 3,750.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الطول الكلي للسياج</th><th>عدد الأقسام (الألواح الكبيرة)</th><th>عدد الأعمدة (مع أعمدة البوابات)</th><th>العوارض</th><th>الألواح الرأسية</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -152,6 +177,7 @@
   <div class="faq-item"><div class="faq-q">ما المسافة المناسبة بين الأعمدة؟</div><div class="faq-a">عادةً 6 إلى 8 أقدام (نحو 1.8 إلى 2.4 م) للأسوار الخشبية، أو عرض اللوح الجاهز.</div></div>
   <div class="faq-item"><div class="faq-q">كم لوحًا في كل قدم؟</div><div class="faq-a">بألواح 5.5 بوصة وفراغ 0.5 بوصة: ‏12 ÷ 6 = لوحان لكل قدم.</div></div>
   <div class="faq-item"><div class="faq-q">هل أُدخل البوابات ضمن الطول؟</div><div class="faq-a">أدخل الطول الكلي بما فيه فتحات البوابات، وتطرح الحاسبة البوابات عند حساب الألواح والأقسام.</div></div>
+  <div class="faq-item"><div class="faq-q">كم كيس خرسانة أحتاج لتثبيت 20 عمودًا؟</div><div class="faq-a">لأعمدة عرضها <span dir="ltr">8.9</span> سم في حفر قطرها <span dir="ltr">25.4</span> سم وعمقها <span dir="ltr">76.2</span> سم تحتاج كل حفرة نحو <span dir="ltr">32.6</span> لتر. وتحتاج 20 حفرة مع <span dir="ltr">10%</span> هدرًا نحو 717 لترًا، أي 43 كيسًا إذا كان عائد الكيس 17 لترًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -193,7 +219,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة السياج","item":"https://calcrely.com/ar/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة السياج","url":"https://calcrely.com/ar/fence-calculator.html","description":"حاسبة سياج مجانية: أدخل طول السياج والمسافة بين الأعمدة والبوابات والعوارض ومقاس الألواح لتحصل على عدد الأقسام والأعمدة والعوارض والألواح مع تكلفة تقديرية.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم عمودًا أحتاج للسياج؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الطول على المسافة بين الأعمدة وقرّب لأعلى ثم أضف واحدًا، مع عمود إضافي لكل بوابة. ‏146 قدمًا بمسافة 8 أقدام = 19 قسمًا و20 عمودًا، أو 21 مع بوابة."}}, {"@type": "Question", "name": "ما المسافة المناسبة بين الأعمدة؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً 6 إلى 8 أقدام (نحو 1.8 إلى 2.4 م) للأسوار الخشبية، أو عرض اللوح الجاهز."}}, {"@type": "Question", "name": "كم لوحًا في كل قدم؟", "acceptedAnswer": {"@type": "Answer", "text": "بألواح 5.5 بوصة وفراغ 0.5 بوصة: ‏12 ÷ 6 = لوحان لكل قدم."}}, {"@type": "Question", "name": "هل أُدخل البوابات ضمن الطول؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل الطول الكلي بما فيه فتحات البوابات، وتطرح الحاسبة البوابات عند حساب الألواح والأقسام."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة السياج","item":"https://calcrely.com/ar/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة السياج","url":"https://calcrely.com/ar/fence-calculator.html","description":"حاسبة سياج مجانية: أدخل طول السياج والمسافة بين الأعمدة والبوابات والعوارض ومقاس الألواح لتحصل على عدد الأقسام والأعمدة والعوارض والألواح مع تكلفة تقديرية.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم عمودًا أحتاج للسياج؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الطول على المسافة بين الأعمدة وقرّب لأعلى ثم أضف واحدًا، مع عمود إضافي لكل بوابة. ‏146 قدمًا بمسافة 8 أقدام = 19 قسمًا و20 عمودًا، أو 21 مع بوابة."}}, {"@type": "Question", "name": "ما المسافة المناسبة بين الأعمدة؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً 6 إلى 8 أقدام (نحو 1.8 إلى 2.4 م) للأسوار الخشبية، أو عرض اللوح الجاهز."}}, {"@type": "Question", "name": "كم لوحًا في كل قدم؟", "acceptedAnswer": {"@type": "Answer", "text": "بألواح 5.5 بوصة وفراغ 0.5 بوصة: ‏12 ÷ 6 = لوحان لكل قدم."}}, {"@type": "Question", "name": "هل أُدخل البوابات ضمن الطول؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل الطول الكلي بما فيه فتحات البوابات، وتطرح الحاسبة البوابات عند حساب الألواح والأقسام."}}, {"@type": "Question", "name": "كم كيس خرسانة أحتاج لتثبيت 20 عمودًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأعمدة عرضها 8.9 سم في حفر قطرها 25.4 سم وعمقها 76.2 سم تحتاج كل حفرة نحو 32.6 لتر. وتحتاج 20 حفرة مع 10% هدرًا نحو 717 لترًا، أي 43 كيسًا إذا كان عائد الكيس 17 لترًا."}}]}</script>
 </body>
 </html>

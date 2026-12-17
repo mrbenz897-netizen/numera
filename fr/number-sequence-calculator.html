@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>Calculateur de suites numériques</h1>
   <p>Saisissez le premier terme et la raison (ajoutée pour une suite arithmétique, multipliée pour une suite géométrique) pour obtenir le terme de rang n, la somme des n premiers termes et les premiers termes de la suite.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Arithmétique : uₙ = u₁ + (n − 1)·r et Sₙ = n·(u₁ + uₙ)/2. Géométrique : uₙ = u₁·qⁿ⁻¹ et Sₙ = u₁·(1 − qⁿ)/(1 − q), ou n·u₁ si q = 1. Jusqu’à 12 termes sont affichés.</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Trouver la règle d’une suite de nombres</h2></div>
+  <p class="desc">Vous avez une liste de nombres et cherchez la logique ? Saisissez au moins trois termes séparés par des espaces pour obtenir la règle, les termes suivants et la formule.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">Termes (séparés par des espaces)</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Type</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>Trois termes suivants</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Formule du terme de rang n</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>10e terme</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>On cherche une différence constante (suite arithmétique), un quotient constant (géométrique) et, à partir de quatre termes, une différence seconde constante (quadratique, comme les carrés). Il existe bien d’autres motifs : une liste courte peut correspondre à plusieurs règles, et plus de termes donnent une réponse plus sûre.</span></p>
+  <div hidden><span data-tr="sqdA">Arithmétique, raison {x}</span><span data-tr="sqdG">Géométrique, raison {x}</span><span data-tr="sqdQ">Quadratique, différence seconde {x}</span><span data-tr="sqdNo">Aucune règle simple trouvée</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>Suites arithmétiques et géométriques</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Comment trouver le terme de rang n d’une suite géométrique ?</div><div class="faq-a">Avec uₙ = u₁·qⁿ⁻¹. Pour 3, 6, 12, … le 8e terme vaut 3·2⁷ = 384.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle est la somme des n premiers termes ?</div><div class="faq-a">Arithmétique : Sₙ = n(u₁ + uₙ)/2. Géométrique : Sₙ = u₁(1 − qⁿ)/(1 − q) pour q ≠ 1.</div></div>
   <div class="faq-item"><div class="faq-q">La raison peut-elle être négative ou fractionnaire ?</div><div class="faq-a">Oui. Une raison négative fait alterner les signes (1, −2, 4, −8, …) ; une raison comprise entre −1 et 1 fait tendre les termes vers zéro.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment trouver le nombre suivant d’une suite ?</div><div class="faq-a">Regardez les différences, puis les quotients. Dans 2, 6, 18, 54, chaque terme vaut 3 fois le précédent : les suivants sont 162, 486 et 1 458, et aₙ = 2 × 3ⁿ⁻¹. Dans 1, 4, 9, 16, 25, les différences augmentent de 2 : la suite est quadratique, aₙ = n².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de suites numériques","item":"https://calcrely.com/fr/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de suites numériques","url":"https://calcrely.com/fr/number-sequence-calculator.html","description":"Calculateur gratuit de suites numériques : trouvez le terme de rang n et la somme des n premiers termes d’une suite arithmétique.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment trouver le terme de rang n d’une suite arithmétique ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec uₙ = u₁ + (n − 1)·r. Pour 2, 5, 8, … le 10e terme vaut 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Comment trouver le terme de rang n d’une suite géométrique ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec uₙ = u₁·qⁿ⁻¹. Pour 3, 6, 12, … le 8e terme vaut 3·2⁷ = 384."}}, {"@type": "Question", "name": "Quelle est la somme des n premiers termes ?", "acceptedAnswer": {"@type": "Answer", "text": "Arithmétique : Sₙ = n(u₁ + uₙ)/2. Géométrique : Sₙ = u₁(1 − qⁿ)/(1 − q) pour q ≠ 1."}}, {"@type": "Question", "name": "La raison peut-elle être négative ou fractionnaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Une raison négative fait alterner les signes (1, −2, 4, −8, …) ; une raison comprise entre −1 et 1 fait tendre les termes vers zéro."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de suites numériques","item":"https://calcrely.com/fr/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de suites numériques","url":"https://calcrely.com/fr/number-sequence-calculator.html","description":"Calculateur gratuit de suites numériques : trouvez le terme de rang n et la somme des n premiers termes d’une suite arithmétique.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment trouver le terme de rang n d’une suite arithmétique ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec uₙ = u₁ + (n − 1)·r. Pour 2, 5, 8, … le 10e terme vaut 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Comment trouver le terme de rang n d’une suite géométrique ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec uₙ = u₁·qⁿ⁻¹. Pour 3, 6, 12, … le 8e terme vaut 3·2⁷ = 384."}}, {"@type": "Question", "name": "Quelle est la somme des n premiers termes ?", "acceptedAnswer": {"@type": "Answer", "text": "Arithmétique : Sₙ = n(u₁ + uₙ)/2. Géométrique : Sₙ = u₁(1 − qⁿ)/(1 − q) pour q ≠ 1."}}, {"@type": "Question", "name": "La raison peut-elle être négative ou fractionnaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Une raison négative fait alterner les signes (1, −2, 4, −8, …) ; une raison comprise entre −1 et 1 fait tendre les termes vers zéro."}}, {"@type": "Question", "name": "Comment trouver le nombre suivant d’une suite ?", "acceptedAnswer": {"@type": "Answer", "text": "Regardez les différences, puis les quotients. Dans 2, 6, 18, 54, chaque terme vaut 3 fois le précédent : les suivants sont 162, 486 et 1 458, et aₙ = 2 × 3ⁿ⁻¹. Dans 1, 4, 9, 16, 25, les différences augmentent de 2 : la suite est quadratique, aₙ = n²."}}]}</script>
 </body>
 </html>

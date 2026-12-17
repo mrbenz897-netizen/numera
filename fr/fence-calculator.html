@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>Calculateur de clôture</h1>
   <p>Vous prévoyez une clôture en bois ou en PVC ? Saisissez la longueur, l’espacement des poteaux et les portails pour obtenir la liste de matériaux — travées, poteaux, traverses et lames — avec une estimation du coût.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -128,6 +128,31 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Longueur sans portails = longueur totale − portails × largeur. Travées = arrondi supérieur (longueur ÷ espacement). Poteaux = travées + 1 + un poteau de plus par portail. Traverses = travées × traverses par travée. Lames = arrondi supérieur (longueur ÷ (largeur de lame + espace)), en convertissant pieds → pouces (× 12) ou mètres → cm (× 100). Coût = longueur totale × prix unitaire.</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Béton pour les trous de poteaux de clôture</h2></div>
+  <p class="desc">Vous scellez les poteaux au béton ? Saisissez le nombre de poteaux et la taille des trous pour savoir combien de béton acheter. Changer d’unité convertit les valeurs déjà saisies.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">Unités</label><select id="fnpU"><option value="in" selected>Pouces, rendement en ft³</option><option value="cm">Centimètres, rendement en litres</option></select></div>
+    <div class="field"><label for="fnpN">Nombre de poteaux</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="fnpD">Diamètre du trou</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="fnpH">Hauteur de béton dans le trou</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fnpP">Largeur du poteau (carré)</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="fnpY">Rendement par sac (indiqué)</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal"></div>
+    <div class="field"><label for="fnpW">Marge pour les pertes (%)</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Sacs à acheter</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Béton par trou</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total avec pertes</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total en mètres cubes</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Par trou = cylindre (π × diamètre² ÷ 4 × profondeur) moins la partie du poteau qui s’y trouve (largeur² × profondeur). En règle générale, le trou fait environ trois fois la largeur du poteau et sa profondeur un tiers à la moitié de la hauteur hors sol. Un sac de 25 kg de béton prêt à l’emploi donne en général 11 à 13 litres : vérifiez sur le sac. Avec du gravier au fond, ne comptez que la hauteur de béton.</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>Combien de poteaux et de lames</h2>
   <p>Une clôture de 30 m sans portail avec un poteau tous les 2,5 m donne 12 travées, 13 poteaux, 24 traverses (deux par travée) et 250 lames de 9 cm espacées de 3 cm. En pieds : 150 pi avec un portail de 4 pi donnent 19 travées, 21 poteaux et 292 lames.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Longueur totale de la clôture</th><th>Travées</th><th>Poteaux (dont poteaux de portail)</th><th>Traverses</th><th>Lames</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -150,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Quel espacement entre poteaux ?</div><div class="faq-a">Généralement 1,8 à 2,4 m pour le bois ; la largeur du panneau pour les kits.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de lames par mètre ?</div><div class="faq-a">Avec des lames de 9 cm et 3 cm d’espace : 100 ÷ 12 ≈ 8,3 lames par mètre.</div></div>
   <div class="faq-item"><div class="faq-q">Faut-il inclure les portails dans la longueur ?</div><div class="faq-a">Saisissez la longueur totale avec les ouvertures ; le calculateur retire les portails pour les lames et travées.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de sacs de béton pour 20 poteaux de clôture ?</div><div class="faq-a">Pour des poteaux de 8,9 cm dans des trous de 25,4 cm de diamètre avec 76,2 cm de béton, chaque trou demande environ 32,6 litres. Vingt trous avec 10 % de marge font environ 717 litres, soit 43 sacs de 17 litres de rendement.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -191,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de clôture","item":"https://calcrely.com/fr/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de clôture","url":"https://calcrely.com/fr/fence-calculator.html","description":"Calculateur de clôture gratuit : saisissez la longueur, l’espacement des poteaux, les portails, les traverses et la taille des lames pour obtenir travées.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de poteaux faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la longueur par l’espacement, arrondissez au-dessus, ajoutez un, plus un par portail. 30 m à 2,5 m = 12 travées et 13 poteaux."}}, {"@type": "Question", "name": "Quel espacement entre poteaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Généralement 1,8 à 2,4 m pour le bois ; la largeur du panneau pour les kits."}}, {"@type": "Question", "name": "Combien de lames par mètre ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec des lames de 9 cm et 3 cm d’espace : 100 ÷ 12 ≈ 8,3 lames par mètre."}}, {"@type": "Question", "name": "Faut-il inclure les portails dans la longueur ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez la longueur totale avec les ouvertures ; le calculateur retire les portails pour les lames et travées."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de clôture","item":"https://calcrely.com/fr/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de clôture","url":"https://calcrely.com/fr/fence-calculator.html","description":"Calculateur de clôture gratuit : saisissez la longueur, l’espacement des poteaux, les portails, les traverses et la taille des lames pour obtenir travées.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de poteaux faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la longueur par l’espacement, arrondissez au-dessus, ajoutez un, plus un par portail. 30 m à 2,5 m = 12 travées et 13 poteaux."}}, {"@type": "Question", "name": "Quel espacement entre poteaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Généralement 1,8 à 2,4 m pour le bois ; la largeur du panneau pour les kits."}}, {"@type": "Question", "name": "Combien de lames par mètre ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec des lames de 9 cm et 3 cm d’espace : 100 ÷ 12 ≈ 8,3 lames par mètre."}}, {"@type": "Question", "name": "Faut-il inclure les portails dans la longueur ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez la longueur totale avec les ouvertures ; le calculateur retire les portails pour les lames et travées."}}, {"@type": "Question", "name": "Combien de sacs de béton pour 20 poteaux de clôture ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour des poteaux de 8,9 cm dans des trous de 25,4 cm de diamètre avec 76,2 cm de béton, chaque trou demande environ 32,6 litres. Vingt trous avec 10 % de marge font environ 717 litres, soit 43 sacs de 17 litres de rendement."}}]}</script>
 </body>
 </html>

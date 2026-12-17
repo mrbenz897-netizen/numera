@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>Calculadora de vida media</h1>
   <p>Introduce la cantidad inicial, la vida media (semivida) y el tiempo transcurrido, en la misma unidad (segundos, horas, días o años). También verás cuánto tarda en bajar a un porcentaje objetivo.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>N = N₀ × 0,5^(t ÷ T½). Constante de decaimiento λ = ln 2 ÷ T½ y vida promedio τ = 1 ÷ λ. Tiempo hasta p % = T½ × log₂(100 ÷ p). Los tiempos usan la unidad introducida.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Hallar la vida media a partir de dos mediciones</h2></div>
+  <p class="desc">¿Has medido dos veces una cantidad, actividad o concentración? Introduce las dos lecturas y el tiempo entre ellas para calcular la vida media.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">Primera medición</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="hlxB">Segunda medición (menor)</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hlxT">Tiempo entre ambas</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Vida media T½</span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Vidas medias transcurridas</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Constante de desintegración λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tiempo desde la 1.ª medición hasta el 1 %</span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>T½ = t × ln 2 ÷ ln(primera ÷ segunda). Sirve cualquier unidad para las lecturas (gramos, becquerelios, mg/L) siempre que sea la misma; la vida media sale en la unidad de tiempo introducida. Supone una desintegración exponencial simple, así que dos lecturas con ruido y muy próximas dan un resultado aproximado.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>Qué significa vida media</h2>
   <p>La Comisión Reguladora Nuclear de EE. UU. (NRC) define la vida media radiológica como el tiempo necesario para que la mitad de los átomos de un radioisótopo concreto se desintegre en otro isótopo; cada radioisótopo tiene la suya, desde millonésimas de segundo hasta miles de millones de años. La misma regla exponencial describe cualquier magnitud que disminuye una fracción fija por unidad de tiempo, como el nivel de un fármaco en sangre.</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">¿Tras cuántas vidas medias desaparece una sustancia?</div><div class="faq-a">Matemáticamente nunca llega a cero. Tras 7 vidas medias queda menos del 1 % y tras 10, menos del 0,1 %.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué relación hay entre vida media y constante de decaimiento?</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ y T½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué unidad de tiempo uso?</div><div class="faq-a">Cualquiera, siempre que la vida media y el tiempo transcurrido usen la misma. Los resultados salen en esa unidad.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo calculo la vida media a partir de dos mediciones?</div><div class="faq-a">Divide el tiempo transcurrido entre el número de reducciones a la mitad. Bajar de 100 a 30 en 10 horas son ln(100 ÷ 30) ÷ ln 2 = 1,737 vidas medias, así que T½ = 10 ÷ 1,737 ≈ 5,757 horas, y se tarda unas 38,25 horas en llegar al 1 % del inicio.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -186,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de vida media","item":"https://calcrely.com/es/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de vida media","url":"https://calcrely.com/es/half-life-calculator.html","description":"Calculadora de vida media (semivida) gratis: cantidad restante tras cualquier tiempo, fracción restante, número de vidas medias, constante de decaimiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la cantidad restante tras un tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la cantidad inicial por 0,5 elevado a (tiempo ÷ vida media). Ejemplo: 100 × 0,5^(11 460 ÷ 5730) = 25."}}, {"@type": "Question", "name": "¿Tras cuántas vidas medias desaparece una sustancia?", "acceptedAnswer": {"@type": "Answer", "text": "Matemáticamente nunca llega a cero. Tras 7 vidas medias queda menos del 1 % y tras 10, menos del 0,1 %."}}, {"@type": "Question", "name": "¿Qué relación hay entre vida media y constante de decaimiento?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ y T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "¿Qué unidad de tiempo uso?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquiera, siempre que la vida media y el tiempo transcurrido usen la misma. Los resultados salen en esa unidad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de vida media","item":"https://calcrely.com/es/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de vida media","url":"https://calcrely.com/es/half-life-calculator.html","description":"Calculadora de vida media (semivida) gratis: cantidad restante tras cualquier tiempo, fracción restante, número de vidas medias, constante de decaimiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la cantidad restante tras un tiempo?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la cantidad inicial por 0,5 elevado a (tiempo ÷ vida media). Ejemplo: 100 × 0,5^(11 460 ÷ 5730) = 25."}}, {"@type": "Question", "name": "¿Tras cuántas vidas medias desaparece una sustancia?", "acceptedAnswer": {"@type": "Answer", "text": "Matemáticamente nunca llega a cero. Tras 7 vidas medias queda menos del 1 % y tras 10, menos del 0,1 %."}}, {"@type": "Question", "name": "¿Qué relación hay entre vida media y constante de decaimiento?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½ y T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "¿Qué unidad de tiempo uso?", "acceptedAnswer": {"@type": "Answer", "text": "Cualquiera, siempre que la vida media y el tiempo transcurrido usen la misma. Los resultados salen en esa unidad."}}, {"@type": "Question", "name": "¿Cómo calculo la vida media a partir de dos mediciones?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el tiempo transcurrido entre el número de reducciones a la mitad. Bajar de 100 a 30 en 10 horas son ln(100 ÷ 30) ÷ ln 2 = 1,737 vidas medias, así que T½ = 10 ÷ 1,737 ≈ 5,757 horas, y se tarda unas 38,25 horas en llegar al 1 % del inicio."}}]}</script>
 </body>
 </html>

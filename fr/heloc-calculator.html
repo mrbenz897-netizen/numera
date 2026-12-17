@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>Calculateur HELOC (ligne de crédit sur valeur domiciliaire)</h1>
   <p>La HELOC, très répandue aux États-Unis et au Canada, est une ligne de crédit garantie par votre logement : pendant la période de tirage on paie souvent les seuls intérêts, puis capital et intérêts. Ce calculateur estime la ligne et la hausse de la mensualité au début du remboursement.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Valeur nette = valeur − prêt. Ligne = valeur × CLTV − prêt. Mensualité de tirage = solde × taux ÷ 12 (intérêts seuls). Mensualité de remboursement = solde × r ÷ (1 − (1 + r)^−n), r = taux ÷ 12, n = mois de remboursement. Le taux est supposé constant ; les taux HELOC réels sont généralement variables.</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plan de remboursement d’une HELOC</h2></div>
+  <p class="desc">Vous voulez solder la ligne plus vite que le minimum exigé ? Saisissez le solde, le taux et ce que vous pouvez payer chaque mois pour voir la durée et le coût des intérêts.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">Solde actuel</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">Taux d’intérêt (% par an)</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">Mensualité prévue</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Remboursé en</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>Nombre de mensualités</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total des intérêts</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intérêts du premier mois</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque mois, des intérêts égaux à solde × taux ÷ 12 s’ajoutent et votre paiement est déduit ; la dernière mensualité est plus petite. Le paiement doit dépasser les intérêts du premier mois, sinon le solde ne baisse jamais. Le taux est généralement variable : refaites le calcul s’il change ; les nouveaux tirages ne sont pas inclus.</span></p>
+  <div hidden><span data-tr="hldNo">Le paiement doit dépasser les intérêts du premier mois.</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>Fonctionnement d’une HELOC</h2>
   <p>Le CFPB américain décrit la HELOC comme un crédit renouvelable garanti par le logement : la valeur nette est la valeur moins ce que vous devez, et le prêteur en finance une partie. Avec un logement de 450 000, 250 000 dus et un CLTV de 85 %, la ligne atteint environ 132 500. Beaucoup de contrats prévoient une période de tirage (par ex. 10 ans) puis un remboursement sur 10 ou 20 ans.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Solde tiré</th><th>Mensualité intérêts seuls (tirage)</th><th>Remboursement sur 10 ans</th><th>Remboursement sur 20 ans</th></tr></thead><tbody><tr><td>25 000</td><td dir="ltr">177,08</td><td dir="ltr">309,96</td><td dir="ltr">216,96</td></tr><tr><td>50 000</td><td dir="ltr">354,17</td><td dir="ltr">619,93</td><td dir="ltr">433,91</td></tr><tr><td>75 000</td><td dir="ltr">531,25</td><td dir="ltr">929,89</td><td dir="ltr">650,87</td></tr><tr><td>100 000</td><td dir="ltr">708,33</td><td dir="ltr">1 239,86</td><td dir="ltr">867,82</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Qu’est-ce que la période de tirage ?</div><div class="faq-a">Les années (souvent 10) où vous pouvez emprunter en ne payant souvent que les intérêts. Ensuite commence le remboursement.</div></div>
   <div class="faq-item"><div class="faq-q">De combien ma mensualité augmentera-t-elle ?</div><div class="faq-a">Sur 50 000 à 8,5 % : de 354,17 (intérêts seuls) à 433,91 sur 20 ans ou 619,93 sur 10 ans.</div></div>
   <div class="faq-item"><div class="faq-q">Le taux d’une HELOC est-il fixe ?</div><div class="faq-a">Généralement non : la plupart sont à taux variable, la mensualité peut changer.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps pour rembourser 50 000 à 800 par mois ?</div><div class="faq-a">À 8,5 %, les intérêts du premier mois sont d’environ 354,17 : au début, 800 réduisent donc le solde d’environ 446. Il faut 83 mensualités, soit 6 ans et 11 mois, pour environ 16 266,91 d’intérêts, si le taux reste le même.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur HELOC (ligne de crédit sur valeur domiciliaire)","item":"https://calcrely.com/fr/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur HELOC (ligne de crédit sur valeur domiciliaire)","url":"https://calcrely.com/fr/heloc-calculator.html","description":"Calculateur HELOC gratuit : estimez votre ligne de crédit hypothécaire à partir de la valeur du logement, du solde du prêt et du CLTV.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien puis-je emprunter avec une HELOC ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ valeur × CLTV du prêteur moins le prêt : 450 000 × 85 % − 250 000 = 132 500."}}, {"@type": "Question", "name": "Qu’est-ce que la période de tirage ?", "acceptedAnswer": {"@type": "Answer", "text": "Les années (souvent 10) où vous pouvez emprunter en ne payant souvent que les intérêts. Ensuite commence le remboursement."}}, {"@type": "Question", "name": "De combien ma mensualité augmentera-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur 50 000 à 8,5 % : de 354,17 (intérêts seuls) à 433,91 sur 20 ans ou 619,93 sur 10 ans."}}, {"@type": "Question", "name": "Le taux d’une HELOC est-il fixe ?", "acceptedAnswer": {"@type": "Answer", "text": "Généralement non : la plupart sont à taux variable, la mensualité peut changer."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur HELOC (ligne de crédit sur valeur domiciliaire)","item":"https://calcrely.com/fr/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur HELOC (ligne de crédit sur valeur domiciliaire)","url":"https://calcrely.com/fr/heloc-calculator.html","description":"Calculateur HELOC gratuit : estimez votre ligne de crédit hypothécaire à partir de la valeur du logement, du solde du prêt et du CLTV.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien puis-je emprunter avec une HELOC ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ valeur × CLTV du prêteur moins le prêt : 450 000 × 85 % − 250 000 = 132 500."}}, {"@type": "Question", "name": "Qu’est-ce que la période de tirage ?", "acceptedAnswer": {"@type": "Answer", "text": "Les années (souvent 10) où vous pouvez emprunter en ne payant souvent que les intérêts. Ensuite commence le remboursement."}}, {"@type": "Question", "name": "De combien ma mensualité augmentera-t-elle ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur 50 000 à 8,5 % : de 354,17 (intérêts seuls) à 433,91 sur 20 ans ou 619,93 sur 10 ans."}}, {"@type": "Question", "name": "Le taux d’une HELOC est-il fixe ?", "acceptedAnswer": {"@type": "Answer", "text": "Généralement non : la plupart sont à taux variable, la mensualité peut changer."}}, {"@type": "Question", "name": "Combien de temps pour rembourser 50 000 à 800 par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "À 8,5 %, les intérêts du premier mois sont d’environ 354,17 : au début, 800 réduisent donc le solde d’environ 446. Il faut 83 mensualités, soit 6 ans et 11 mois, pour environ 16 266,91 d’intérêts, si le taux reste le même."}}]}</script>
 </body>
 </html>

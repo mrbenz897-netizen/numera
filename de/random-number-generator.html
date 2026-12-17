@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>Zufallszahlengenerator und Namens-Auslosung</h1>
   <p>Wählen Sie den Bereich und die Anzahl der Zahlen und klicken Sie auf „Erzeugen“. Darunter können Sie eine Liste mit Namen einfügen und Gewinner zufällig auslosen — für Verlosungen, Gewinnspiele, Teams und Reihenfolgen.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -135,6 +135,27 @@ Mia</textarea></div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Liste wird mit dem Fisher-Yates-Verfahren und derselben sicheren Zufallsquelle gemischt; die ersten Namen danach sind die Gewinner. Ein Name kann pro Auslosung nur einmal gewinnen.</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Gewinnchance bei Ziehung oder Lotto</h2></div>
+  <p class="desc">Wie wahrscheinlich ist ein Treffer? Geben Sie an, wie viele Zahlen im Topf sind, wie viele gezogen (und getippt) werden und wie viele richtig sein müssen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">Zahlen im Topf</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">Gezogene und getippte Zahlen</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">Benötigte Richtige</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Chance auf genau so viele Richtige</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>In Prozent</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Chance auf mindestens so viele</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Das ist die hypergeometrische Verteilung: (Möglichkeiten für die Treffer × Möglichkeiten für den Rest aus den nicht gezogenen Zahlen) ÷ alle möglichen Tipps. Zusatz- oder Superzahlen sind nicht berücksichtigt. Jede Kombination, auch 1 2 3 4 5 6, hat genau dieselbe Chance.</span></p>
+  <div hidden><span data-tr="lodIn">1 zu {x}</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>Ist das wirklich zufällig?</h2>
   <p>Ja. Der Generator nutzt <b>crypto.getRandomValues</b>, die Zufallsquelle, die Browser für Sicherheitsaufgaben wie das Erzeugen von Schlüsseln bereitstellen. Eine verbreitete Abkürzung — eine Zufallszahl nehmen und den Divisionsrest verwenden — macht kleine Zahlen etwas wahrscheinlicher. Diese Seite vermeidet das: Werte, die eine solche Verzerrung verursachen würden, werden verworfen und neu gezogen, sodass jede Zahl im Bereich genau dieselbe Chance hat.</p>
@@ -160,6 +181,7 @@ Mia</textarea></div>
   <div class="faq-item"><div class="faq-q">Ist der Generator fair?</div><div class="faq-a">Ja. Er nutzt die kryptografische Zufallsquelle des Browsers und beseitigt die Rest-Verzerrung, daher ist jede Zahl gleich wahrscheinlich.</div></div>
   <div class="faq-item"><div class="faq-q">Wie lose ich einen Gewinner aus einer Namensliste aus?</div><div class="faq-a">Namen in die Auslosung einfügen, einen pro Zeile, Anzahl der Gewinner wählen und „Auslosen“ klicken.</div></div>
   <div class="faq-item"><div class="faq-q">Wird etwas gespeichert?</div><div class="faq-a">Nein. Alles läuft in Ihrem Browser, es wird nichts an einen Server gesendet.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie hoch ist die Chance auf 6 Richtige bei 6 aus 49?</div><div class="faq-a">1 zu 13.983.816, denn so viele mögliche Tipps gibt es (ohne Superzahl). Genau drei Richtige sind viel wahrscheinlicher, etwa 1 zu 56,66, drei oder mehr etwa 1 zu 53,66.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -201,7 +223,7 @@ Mia</textarea></div>
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zufallszahlengenerator und Namens-Auslosung","item":"https://calcrely.com/de/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Zufallszahlengenerator und Namens-Auslosung","url":"https://calcrely.com/de/random-number-generator.html","description":"Kostenloser Zufallszahlengenerator: eine oder mehrere Zufallszahlen in beliebigem Bereich, mit oder ohne Wiederholung, oder Namen aus einer Liste auslosen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie ziehe ich eine Zufallszahl zwischen 1 und 10?", "acceptedAnswer": {"@type": "Answer", "text": "1 als kleinste und 10 als größte Zahl eingeben, „Anzahl der Zahlen“ auf 1 lassen und „Erzeugen“ klicken."}}, {"@type": "Question", "name": "Kann dieselbe Zahl zweimal kommen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, außer Sie haken „Ohne Wiederholung“ an. Dann erscheint jede Zahl nur einmal."}}, {"@type": "Question", "name": "Ist der Generator fair?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Er nutzt die kryptografische Zufallsquelle des Browsers und beseitigt die Rest-Verzerrung, daher ist jede Zahl gleich wahrscheinlich."}}, {"@type": "Question", "name": "Wie lose ich einen Gewinner aus einer Namensliste aus?", "acceptedAnswer": {"@type": "Answer", "text": "Namen in die Auslosung einfügen, einen pro Zeile, Anzahl der Gewinner wählen und „Auslosen“ klicken."}}, {"@type": "Question", "name": "Wird etwas gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Alles läuft in Ihrem Browser, es wird nichts an einen Server gesendet."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zufallszahlengenerator und Namens-Auslosung","item":"https://calcrely.com/de/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Zufallszahlengenerator und Namens-Auslosung","url":"https://calcrely.com/de/random-number-generator.html","description":"Kostenloser Zufallszahlengenerator: eine oder mehrere Zufallszahlen in beliebigem Bereich, mit oder ohne Wiederholung, oder Namen aus einer Liste auslosen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie ziehe ich eine Zufallszahl zwischen 1 und 10?", "acceptedAnswer": {"@type": "Answer", "text": "1 als kleinste und 10 als größte Zahl eingeben, „Anzahl der Zahlen“ auf 1 lassen und „Erzeugen“ klicken."}}, {"@type": "Question", "name": "Kann dieselbe Zahl zweimal kommen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, außer Sie haken „Ohne Wiederholung“ an. Dann erscheint jede Zahl nur einmal."}}, {"@type": "Question", "name": "Ist der Generator fair?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Er nutzt die kryptografische Zufallsquelle des Browsers und beseitigt die Rest-Verzerrung, daher ist jede Zahl gleich wahrscheinlich."}}, {"@type": "Question", "name": "Wie lose ich einen Gewinner aus einer Namensliste aus?", "acceptedAnswer": {"@type": "Answer", "text": "Namen in die Auslosung einfügen, einen pro Zeile, Anzahl der Gewinner wählen und „Auslosen“ klicken."}}, {"@type": "Question", "name": "Wird etwas gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Alles läuft in Ihrem Browser, es wird nichts an einen Server gesendet."}}, {"@type": "Question", "name": "Wie hoch ist die Chance auf 6 Richtige bei 6 aus 49?", "acceptedAnswer": {"@type": "Answer", "text": "1 zu 13.983.816, denn so viele mögliche Tipps gibt es (ohne Superzahl). Genau drei Richtige sind viel wahrscheinlicher, etwa 1 zu 56,66, drei oder mehr etwa 1 zu 53,66."}}]}</script>
 </body>
 </html>

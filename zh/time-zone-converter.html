@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>时区转换器</h1>
   <p>选择日期、时间及其所在城市，再选择要换算到的城市。所选日期的夏令时会自动应用。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -120,6 +120,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先用第一个时区在该日期的偏移把当地时间换算成 UTC，再按第二个时区在同一日期的偏移显示。偏移来自 IANA 时区数据库，已包含夏令时变化。</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>跨时区航班到达时间</h2></div>
+  <p class="desc">当地几点落地？输入起飞时间、出发地与 UTC 的时差（如北京为 8）、飞行时长和目的地与 UTC 的时差。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">起飞时间（当地）</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">出发地 UTC 时差（小时）</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">飞行时长：小时</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">飞行时长：分钟</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">目的地 UTC 时差（小时）</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">当地到达时间</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>到达日期</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>到达时的 UTC 时间</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>时钟调整</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>到达时间 = 起飞时间 − 出发地时差 + 飞行时长 + 目的地时差。请使用出行当天适用的时差（夏令时见上表），也可输入 5.5、5.75 这样的时差。航空公司时刻表本来就是当地时间，本工具用于核对或规划转机。</span></p>
+  <div hidden><span data-tr="tzmS">当天</span><span data-tr="tzmN">次日</span><span data-tr="tzmP">前一天</span><span data-tr="tzmX">{n} 天后</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>冬季和夏季的 UTC 偏移</h2>
@@ -143,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">会自动计算夏令时吗？</div><div class="faq-a">会，使用所选日期当天适用的偏移。</div></div>
   <div class="faq-item"><div class="faq-q">UTC 是什么意思？</div><div class="faq-a">协调世界时，是全球参考时间。时区写作 UTC 加或减若干小时，例如 UTC+8。</div></div>
   <div class="faq-item"><div class="faq-q">为什么有半小时的时区？</div><div class="faq-a">有些国家选择了带 30 分钟的偏移，例如印度为 UTC+5:30。</div></div>
+  <div class="faq-item"><div class="faq-q">航班当地到达时间怎么算？</div><div class="faq-a">先把起飞时间换成 UTC，加上飞行时长，再加上目的地时差。UTC+3 地区 23:30 起飞即 UTC 20:30，飞行 6 小时 45 分后为 UTC 03:15，在 UTC+1 地区就是次日 04:15，手表要往回拨 2 小时。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"时区转换器","item":"https://calcrely.com/zh/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"时区转换器","url":"https://calcrely.com/zh/time-zone-converter.html","description":"免费时区转换器：选择某城市的日期和时间，即可查看另一城市的准确时间、时差和 UTC 偏移，并提供 25 个城市的世界时钟。夏令时自动计算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "北京和纽约相差几小时？", "acceptedAnswer": {"@type": "Answer", "text": "北京全年为 UTC+8；纽约冬季为 UTC−5，夏季为 UTC−4，所以冬季相差 13 小时，夏季相差 12 小时。"}}, {"@type": "Question", "name": "会自动计算夏令时吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，使用所选日期当天适用的偏移。"}}, {"@type": "Question", "name": "UTC 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "协调世界时，是全球参考时间。时区写作 UTC 加或减若干小时，例如 UTC+8。"}}, {"@type": "Question", "name": "为什么有半小时的时区？", "acceptedAnswer": {"@type": "Answer", "text": "有些国家选择了带 30 分钟的偏移，例如印度为 UTC+5:30。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"时区转换器","item":"https://calcrely.com/zh/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"时区转换器","url":"https://calcrely.com/zh/time-zone-converter.html","description":"免费时区转换器：选择某城市的日期和时间，即可查看另一城市的准确时间、时差和 UTC 偏移，并提供 25 个城市的世界时钟。夏令时自动计算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "北京和纽约相差几小时？", "acceptedAnswer": {"@type": "Answer", "text": "北京全年为 UTC+8；纽约冬季为 UTC−5，夏季为 UTC−4，所以冬季相差 13 小时，夏季相差 12 小时。"}}, {"@type": "Question", "name": "会自动计算夏令时吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，使用所选日期当天适用的偏移。"}}, {"@type": "Question", "name": "UTC 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "协调世界时，是全球参考时间。时区写作 UTC 加或减若干小时，例如 UTC+8。"}}, {"@type": "Question", "name": "为什么有半小时的时区？", "acceptedAnswer": {"@type": "Answer", "text": "有些国家选择了带 30 分钟的偏移，例如印度为 UTC+5:30。"}}, {"@type": "Question", "name": "航班当地到达时间怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "先把起飞时间换成 UTC，加上飞行时长，再加上目的地时差。UTC+3 地区 23:30 起飞即 UTC 20:30，飞行 6 小时 45 分后为 UTC 03:15，在 UTC+1 地区就是次日 04:15，手表要往回拨 2 小时。"}}]}</script>
 </body>
 </html>

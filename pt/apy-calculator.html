@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/><path d="M15 3l2 3"/></svg></div>
   <h1>Calculadora de APY</h1>
   <p>Bancos dos EUA divulgam poupanças e CDs pelo APY (Annual Percentage Yield), que inclui a capitalização. Esta calculadora converte a taxa nominal em APY e mostra quanto um depósito rende.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -122,6 +122,32 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Juros = depósito × ((1 + taxa ÷ n)^(n × dias ÷ 365) − 1), arredondados aos centavos; contínua: depósito × (e^(taxa × dias ÷ 365) − 1). APY = 100 × ((1 + juros ÷ depósito)^(365 ÷ dias) − 1), fórmula geral do apêndice A da Regulation DD (12 CFR 1030), com duas casas.</span></p>
 </div>
 
+<!--apc-->
+<div class="calc" id="apc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Comparar duas ofertas de poupança</h2></div>
+  <p class="desc">Um banco oferece 4,9% com capitalização diária e outro 5% pagos uma vez por ano. Qual rende mais de verdade? Informe as duas ofertas para comparar o rendimento anual efetivo e os juros.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="apcRa">Taxa da oferta A (% ao ano)</label><input id="apcRa" type="number" step="any" min="0" value="4.9" inputmode="decimal"></div>
+    <div class="field"><label for="apcCa">Capitalização da oferta A</label><select id="apcCa"><option value="365" selected>Diária</option><option value="12">Mensal</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1">Anual</option></select></div>
+    <div class="field"><label for="apcRb">Taxa da oferta B (% ao ano)</label><input id="apcRb" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="apcCb">Capitalização da oferta B</label><select id="apcCb"><option value="365">Diária</option><option value="12">Mensal</option><option value="4">Trimestral</option><option value="2">Semestral</option><option value="1" selected>Anual</option></select></div>
+    <div class="field"><label for="apcD">Depósito</label><input id="apcD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="apcY">Anos</label><input id="apcY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Melhor oferta</span><span class="big" id="apcW">—</span></div>
+    <div class="rrow"><span>Rendimento efetivo da oferta A</span><b id="apcA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rendimento efetivo da oferta B</span><b id="apcB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Juros com a oferta A</span><b id="apcIa" dir="ltr">—</b></div>
+    <div class="rrow"><span>Juros com a oferta B</span><b id="apcIb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="apcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Cada taxa é convertida em rendimento anual efetivo, (1 + taxa ÷ n)ⁿ − 1, para comparar de forma justa ofertas com capitalização diferente. Os juros supõem taxa fixa, sem saques, tarifas ou impostos.</span></p>
+  <div hidden><span data-tr="apcWa">Oferta A, {x} a mais</span><span data-tr="apcWb">Oferta B, {x} a mais</span><span data-tr="apcEq">As duas rendem igual</span></div>
+</div>
+<!--/apc-->
+
 <article class="article"><div class="article-body">
   <h2>APY versus taxa nominal</h2>
   <p>A taxa nominal não inclui capitalização; o APY soma os juros sobre juros: 5 % capitalizados mensalmente dão cerca de 5,12 %. Capitalizar com mais frequência eleva um pouco o APY. A tabela compara casos comuns.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taxa nominal</th><th>Anual</th><th>Mensal</th><th>Diária</th></tr></thead><tbody><tr><td>2,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">2,02 %</td><td dir="ltr">2,02 %</td></tr><tr><td>4,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">4,07 %</td><td dir="ltr">4,08 %</td></tr><tr><td>5,00 %</td><td dir="ltr">5,00 %</td><td dir="ltr">5,12 %</td><td dir="ltr">5,13 %</td></tr></tbody></table></div>
@@ -144,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Que APY dá 5 % ao mês capitalizado?</div><div class="faq-a">Cerca de 5,12 %.</div></div>
   <div class="faq-item"><div class="faq-q">APY é o mesmo que APR?</div><div class="faq-a">Não. APR é a taxa anual sem capitalização (em empréstimos inclui certas tarifas); APY inclui a capitalização.</div></div>
   <div class="faq-item"><div class="faq-q">Capitalização diária faz muita diferença?</div><div class="faq-a">Pouca: a 5 %, cerca de 5,13 % contra 5,12 % mensal.</div></div>
+  <div class="faq-item"><div class="faq-q">4,9% com capitalização diária é melhor que 5% ao ano?</div><div class="faq-a">Sim, por pouco. 4,9% capitalizados diariamente dão um rendimento efetivo de 5,02%, contra 5% da oferta anual. Com 10.000 por 3 anos são 1.583,43 de juros contra 1.576,25, uma diferença de 7,18.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -185,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de APY","item":"https://calcrely.com/pt/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de APY","url":"https://calcrely.com/pt/apy-calculator.html","description":"Calculadora de APY grátis: converta uma taxa nominal e a frequência de capitalização em rendimento percentual anual, com juros e saldo final do depósito.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fórmula do APY?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + juros ÷ principal)^(365 ÷ dias do prazo) − 1), do apêndice A da Regulation DD."}}, {"@type": "Question", "name": "Que APY dá 5 % ao mês capitalizado?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 5,12 %."}}, {"@type": "Question", "name": "APY é o mesmo que APR?", "acceptedAnswer": {"@type": "Answer", "text": "Não. APR é a taxa anual sem capitalização (em empréstimos inclui certas tarifas); APY inclui a capitalização."}}, {"@type": "Question", "name": "Capitalização diária faz muita diferença?", "acceptedAnswer": {"@type": "Answer", "text": "Pouca: a 5 %, cerca de 5,13 % contra 5,12 % mensal."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de APY","item":"https://calcrely.com/pt/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de APY","url":"https://calcrely.com/pt/apy-calculator.html","description":"Calculadora de APY grátis: converta uma taxa nominal e a frequência de capitalização em rendimento percentual anual, com juros e saldo final do depósito.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é a fórmula do APY?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + juros ÷ principal)^(365 ÷ dias do prazo) − 1), do apêndice A da Regulation DD."}}, {"@type": "Question", "name": "Que APY dá 5 % ao mês capitalizado?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 5,12 %."}}, {"@type": "Question", "name": "APY é o mesmo que APR?", "acceptedAnswer": {"@type": "Answer", "text": "Não. APR é a taxa anual sem capitalização (em empréstimos inclui certas tarifas); APY inclui a capitalização."}}, {"@type": "Question", "name": "Capitalização diária faz muita diferença?", "acceptedAnswer": {"@type": "Answer", "text": "Pouca: a 5 %, cerca de 5,13 % contra 5,12 % mensal."}}, {"@type": "Question", "name": "4,9% com capitalização diária é melhor que 5% ao ano?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, por pouco. 4,9% capitalizados diariamente dão um rendimento efetivo de 5,02%, contra 5% da oferta anual. Com 10.000 por 3 anos são 1.583,43 de juros contra 1.576,25, uma diferença de 7,18."}}]}</script>
 </body>
 </html>

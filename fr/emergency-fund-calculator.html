@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>Calculateur d’épargne de précaution</h1>
   <p>Quel montant pour votre fonds d’urgence ? Saisissez vos dépenses mensuelles essentielles — logement, énergie, alimentation, transport, assurances et remboursements minimaux — et le nombre de mois à couvrir pour obtenir un objectif et un calendrier.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Dépenses essentielles = somme des champs. Objectif = dépenses × mois. Reste à épargner = objectif − épargne actuelle (jamais négatif). Couverture = épargne ÷ dépenses mensuelles. Mois restants = reste ÷ épargne mensuelle, arrondi au supérieur.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Combien de temps durerait votre épargne ?</h2></div>
+  <p class="desc">Si vous perdiez votre emploi demain, il vous resterait sans doute un revenu, allocations chômage ou salaire du conjoint, et vous pourriez réduire vos dépenses. Voyez combien de mois votre épargne tiendrait vraiment.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">Épargne de précaution</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">Dépenses essentielles par mois</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">Revenu qui continue par mois</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">Dépenses que vous pourriez réduire (%)</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Votre épargne tient</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>Manque mensuel</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Économisé chaque mois</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Avec ces réductions</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Mois = épargne ÷ (dépenses − revenu). La réduction ne porte que sur les dépenses essentielles. Le calcul ignore les intérêts de l’épargne et suppose des dépenses et un revenu stables : prenez le résultat comme un repère et gardez une marge.</span></p>
+  <div hidden><span data-tr="efmMo">{n} mois</span><span data-tr="efmInf">Indéfiniment : le revenu couvre les dépenses</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>De combien avez-vous besoin ?</h2>
   <p>Il n’existe pas de chiffre unique : le CFPB américain conseille de fixer l’objectif d’après les dépenses imprévues déjà vécues — réparation de voiture, frais médicaux, appareil en panne, perte de revenu. Beaucoup visent 3 à 6 mois de dépenses essentielles. Dans l’exemple par défaut, elles s’élèvent à 3 250 par mois : 9 750 pour 3 mois et 19 500 pour 6 mois.</p>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Qu’est-ce qu’une dépense essentielle ?</div><div class="faq-a">Logement, énergie, courses, transport, assurances, remboursements minimaux et autres factures impossibles à suspendre.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de temps pour la constituer ?</div><div class="faq-a">Divisez le manque par l’épargne mensuelle : 16 500 ÷ 400 ≈ 42 mois dans l’exemple.</div></div>
   <div class="faq-item"><div class="faq-q">Rembourser ses dettes ou épargner d’abord ?</div><div class="faq-a">Beaucoup constituent d’abord une petite réserve pour qu’un imprévu ne finisse pas sur une carte de crédit, puis partagent l’excédent entre dettes et épargne.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps durent 15 000 € d’épargne en cas de perte d’emploi ?</div><div class="faq-a">Tout dépend du manque mensuel, pas de vos dépenses totales. Avec 3 000 € de dépenses essentielles et 1 000 € d’allocations, il manque 2 000 € par mois : 15 000 € tiennent 7,5 mois. Réduire les dépenses de 10 % porte la durée à environ 8,8 mois.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’épargne de précaution","item":"https://calcrely.com/fr/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur d’épargne de précaution","url":"https://calcrely.com/fr/emergency-fund-calculator.html","description":"Calculateur d’épargne de précaution gratuit : additionnez vos dépenses mensuelles essentielles, choisissez le nombre de mois à couvrir et obtenez l’objectif.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel montant pour une épargne de précaution ?", "acceptedAnswer": {"@type": "Answer", "text": "Basez-vous sur vos propres imprévus ; l’objectif courant est de 3 à 6 mois de dépenses essentielles, soit 9 750 à 19 500 pour 3 250 par mois."}}, {"@type": "Question", "name": "Qu’est-ce qu’une dépense essentielle ?", "acceptedAnswer": {"@type": "Answer", "text": "Logement, énergie, courses, transport, assurances, remboursements minimaux et autres factures impossibles à suspendre."}}, {"@type": "Question", "name": "Combien de temps pour la constituer ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le manque par l’épargne mensuelle : 16 500 ÷ 400 ≈ 42 mois dans l’exemple."}}, {"@type": "Question", "name": "Rembourser ses dettes ou épargner d’abord ?", "acceptedAnswer": {"@type": "Answer", "text": "Beaucoup constituent d’abord une petite réserve pour qu’un imprévu ne finisse pas sur une carte de crédit, puis partagent l’excédent entre dettes et épargne."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’épargne de précaution","item":"https://calcrely.com/fr/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur d’épargne de précaution","url":"https://calcrely.com/fr/emergency-fund-calculator.html","description":"Calculateur d’épargne de précaution gratuit : additionnez vos dépenses mensuelles essentielles, choisissez le nombre de mois à couvrir et obtenez l’objectif.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel montant pour une épargne de précaution ?", "acceptedAnswer": {"@type": "Answer", "text": "Basez-vous sur vos propres imprévus ; l’objectif courant est de 3 à 6 mois de dépenses essentielles, soit 9 750 à 19 500 pour 3 250 par mois."}}, {"@type": "Question", "name": "Qu’est-ce qu’une dépense essentielle ?", "acceptedAnswer": {"@type": "Answer", "text": "Logement, énergie, courses, transport, assurances, remboursements minimaux et autres factures impossibles à suspendre."}}, {"@type": "Question", "name": "Combien de temps pour la constituer ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le manque par l’épargne mensuelle : 16 500 ÷ 400 ≈ 42 mois dans l’exemple."}}, {"@type": "Question", "name": "Rembourser ses dettes ou épargner d’abord ?", "acceptedAnswer": {"@type": "Answer", "text": "Beaucoup constituent d’abord une petite réserve pour qu’un imprévu ne finisse pas sur une carte de crédit, puis partagent l’excédent entre dettes et épargne."}}, {"@type": "Question", "name": "Combien de temps durent 15 000 € d’épargne en cas de perte d’emploi ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend du manque mensuel, pas de vos dépenses totales. Avec 3 000 € de dépenses essentielles et 1 000 € d’allocations, il manque 2 000 € par mois : 15 000 € tiennent 7,5 mois. Réduire les dépenses de 10 % porte la durée à environ 8,8 mois."}}]}</script>
 </body>
 </html>

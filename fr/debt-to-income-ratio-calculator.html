@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>Calcul du taux d’endettement</h1>
   <p>Saisissez les revenus nets du foyer, vos crédits en cours et la mensualité du nouveau prêt avec son assurance. Le calculateur donne le taux d’endettement, la mensualité maximale à 35 %, le montant que vous pourriez emprunter et votre reste à vivre.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Dernière mise à jour : 14 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -126,6 +126,31 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Taux d’endettement = (crédits en cours + nouvelle mensualité + assurance) ÷ revenus nets avant impôt × 100. Mensualité possible = revenus × plafond − crédits en cours − assurance. Montant empruntable = mensualité possible × (1 − (1 + t)^−n) ÷ t, avec t = taux annuel ÷ 12 et n = durée × 12. Reste à vivre = revenus − toutes les mensualités.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Revenu nécessaire pour le prêt souhaité</h2></div>
+  <p class="desc">Prenez la question à l’envers : saisissez le prêt envisagé et voyez le revenu net mensuel nécessaire pour rester sous les 35 %.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">Montant du prêt (€)</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">Taux (% par an)</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">Durée (années)</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">Assurance emprunteur par mois</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">Autres mensualités de crédit</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">Plafond (%)</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Revenu net mensuel nécessaire</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>Par an</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mensualité hors assurance</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Toutes mensualités assurance comprise</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Revenu nécessaire = (nouvelle mensualité + assurance + autres crédits) ÷ plafond. La mensualité est celle d’un prêt amortissable à taux fixe. Comme plus haut, il s’agit des revenus nets avant impôt du foyer, et la règle limite la durée à 25 ans.</span></p>
+  <div hidden><span data-tr="tdpMax">La règle limite la durée à 25 ans.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple</h2>
   <p>Revenus de 3 800 € par mois, crédit auto de 150 €, nouveau prêt de 1 150 € et assurance de 55 € : (150 + 1 150 + 55) ÷ 3 800 = 35,66 %, soit un peu au-dessus de 35 %. Le plafond correspond à 1 330 € de charges ; il resterait 1 125 € de mensualité hors assurance, soit environ 229 600 € sur 25 ans à 3,3 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Revenus nets / mois</th><th>Charges max. à 35 %</th><th>Mensualité possible (150 € de crédit + 55 € d’assurance)</th></tr></thead><tbody><tr><td>2 000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3 000</td><td dir="ltr">1 050</td><td dir="ltr">845</td></tr><tr><td>3 800</td><td dir="ltr">1 330</td><td dir="ltr">1 125</td></tr><tr><td>5 000</td><td dir="ltr">1 750</td><td dir="ltr">1 545</td></tr><tr><td>7 000</td><td dir="ltr">2 450</td><td dir="ltr">2 245</td></tr></tbody></table></div>
@@ -148,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Quel est le taux d’endettement maximum ?</div><div class="faq-a">35 % pour un crédit immobilier selon la décision du HCSF du 29 septembre 2021, avec une durée maximale de 25 ans.</div></div>
   <div class="faq-item"><div class="faq-q">L’assurance emprunteur est-elle comprise ?</div><div class="faq-a">Oui, les charges d’emprunt comprennent l’assurance exigée pour obtenir le crédit.</div></div>
   <div class="faq-item"><div class="faq-q">Peut-on emprunter au-delà de 35 % ?</div><div class="faq-a">Oui dans certains cas : chaque banque dispose d’une marge de flexibilité de 20 % de sa production trimestrielle.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel revenu faut-il pour emprunter 200 000 € sur 25 ans ?</div><div class="faq-a">À 3,5 %, la mensualité est d’environ 1 001,25 €. Avec 40 € d’assurance et 300 € d’autres crédits, on arrive à 1 341,25 € : au plafond de 35 %, il faut donc environ 3 832,13 € nets par mois, soit 45 985,62 € par an.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -189,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul du taux d’endettement","item":"https://calcrely.com/fr/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calcul du taux d’endettement","url":"https://calcrely.com/fr/debt-to-income-ratio-calculator.html","description":"Calculez votre taux d’endettement (taux d’effort) assurance comprise, comparez-le au plafond de 35 % du HCSF, et voyez votre mensualité maximale et votre capacité d’emprunt.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer son taux d’endettement ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la somme de vos mensualités de crédit (assurance comprise) par vos revenus nets mensuels avant impôt et multipliez par 100 : 1 355 € ÷ 3 800 € = 35,66 %."}}, {"@type": "Question", "name": "Quel est le taux d’endettement maximum ?", "acceptedAnswer": {"@type": "Answer", "text": "35 % pour un crédit immobilier selon la décision du HCSF du 29 septembre 2021, avec une durée maximale de 25 ans."}}, {"@type": "Question", "name": "L’assurance emprunteur est-elle comprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, les charges d’emprunt comprennent l’assurance exigée pour obtenir le crédit."}}, {"@type": "Question", "name": "Peut-on emprunter au-delà de 35 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui dans certains cas : chaque banque dispose d’une marge de flexibilité de 20 % de sa production trimestrielle."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul du taux d’endettement","item":"https://calcrely.com/fr/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calcul du taux d’endettement","url":"https://calcrely.com/fr/debt-to-income-ratio-calculator.html","description":"Calculez votre taux d’endettement (taux d’effort) assurance comprise, comparez-le au plafond de 35 % du HCSF, et voyez votre mensualité maximale et votre capacité d’emprunt.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer son taux d’endettement ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la somme de vos mensualités de crédit (assurance comprise) par vos revenus nets mensuels avant impôt et multipliez par 100 : 1 355 € ÷ 3 800 € = 35,66 %."}}, {"@type": "Question", "name": "Quel est le taux d’endettement maximum ?", "acceptedAnswer": {"@type": "Answer", "text": "35 % pour un crédit immobilier selon la décision du HCSF du 29 septembre 2021, avec une durée maximale de 25 ans."}}, {"@type": "Question", "name": "L’assurance emprunteur est-elle comprise ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, les charges d’emprunt comprennent l’assurance exigée pour obtenir le crédit."}}, {"@type": "Question", "name": "Peut-on emprunter au-delà de 35 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui dans certains cas : chaque banque dispose d’une marge de flexibilité de 20 % de sa production trimestrielle."}}, {"@type": "Question", "name": "Quel revenu faut-il pour emprunter 200 000 € sur 25 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "À 3,5 %, la mensualité est d’environ 1 001,25 €. Avec 40 € d’assurance et 300 € d’autres crédits, on arrive à 1 341,25 € : au plafond de 35 %, il faut donc environ 3 832,13 € nets par mois, soit 45 985,62 € par an."}}]}</script>
 </body>
 </html>

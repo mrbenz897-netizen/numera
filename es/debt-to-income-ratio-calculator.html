@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>Calculadora de endeudamiento</h1>
   <p>Introduce los ingresos del hogar, las cuotas de tus préstamos y la cuota del nuevo préstamo con su seguro. La calculadora muestra el ratio de endeudamiento, la cuota máxima en el límite que elijas, cuánto podrías pedir con ella y lo que te queda al mes.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Última actualización: 14 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -126,6 +126,31 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Ratio = (cuotas actuales + nueva cuota + seguro) ÷ ingresos × 100. Cuota posible = ingresos × límite − cuotas actuales − seguro. Importe = cuota posible × (1 − (1 + r)^−n) ÷ r, con r = interés anual ÷ 12 y n = años × 12. Sobrante = ingresos − todas las cuotas.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ingresos necesarios para el préstamo que quieres</h2></div>
+  <p class="desc">Al revés: introduce el préstamo que tienes en mente y verás los ingresos netos mensuales necesarios para no superar el 35 %.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">Importe del préstamo</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">Tipo de interés (% anual)</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">Plazo (años)</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">Seguro del préstamo al mes</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">Otras cuotas de préstamos al mes</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">Límite (%)</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ingresos netos mensuales necesarios</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>Al año</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cuota mensual (sin seguro)</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Todas las cuotas con seguro</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Ingresos necesarios = (nueva cuota + seguro + otras cuotas) ÷ límite. La cuota es la de un préstamo a tipo fijo con cuotas constantes. Como arriba, se trata de ingresos netos del hogar antes del impuesto sobre la renta, y la regla limita el plazo a 25 años.</span></p>
+  <div hidden><span data-tr="tdpMax">La regla limita el plazo a 25 años.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplo</h2>
   <p>Ingresos de 3.800 al mes, préstamo del coche de 150, nueva cuota de 1.150 y seguro de 55: (150 + 1.150 + 55) ÷ 3.800 = 35,66 %, algo por encima del 35 %. El límite permite 1.330 de cuotas; quedan 1.125 para el nuevo préstamo sin seguro, unos 229.600 a 25 años al 3,3 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ingresos netos / mes</th><th>Cuotas máx. al 35 %</th><th>Cuota posible (150 de préstamo + 55 de seguro)</th></tr></thead><tbody><tr><td>2.000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3.000</td><td dir="ltr">1.050</td><td dir="ltr">845</td></tr><tr><td>3.800</td><td dir="ltr">1.330</td><td dir="ltr">1.125</td></tr><tr><td>5.000</td><td dir="ltr">1.750</td><td dir="ltr">1.545</td></tr><tr><td>7.000</td><td dir="ltr">2.450</td><td dir="ltr">2.245</td></tr></tbody></table></div>
@@ -148,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué es la regla del 35 %?</div><div class="faq-a">La decisión del HCSF francés del 29 de septiembre de 2021 limita al 35 % el esfuerzo de los préstamos hipotecarios y a 25 años el plazo.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto puedo pedir?</div><div class="faq-a">La calculadora convierte la cuota que queda bajo el límite en un importe con el interés y el plazo que indiques.</div></div>
   <div class="faq-item"><div class="faq-q">¿El límite es igual en todos los países?</div><div class="faq-a">No; pon el límite que use tu banco.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué ingresos necesito para pedir 200.000 a 25 años?</div><div class="faq-a">Al 3,5 % la cuota es de unos 1.001,25 al mes. Sumando 40 de seguro y 300 de otros préstamos salen 1.341,25, así que con el límite del 35 % necesitas unos 3.832,13 netos al mes, es decir, 45.985,62 al año.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -189,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de endeudamiento","item":"https://calcrely.com/es/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de endeudamiento","url":"https://calcrely.com/es/debt-to-income-ratio-calculator.html","description":"Calcula tu ratio de endeudamiento con el seguro incluido, compáralo con un límite como el 35 % francés y mira la cuota máxima y cuánto dinero podrías pedir prestado.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el ratio de endeudamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Suma todas las cuotas mensuales (seguro exigido incluido), divide entre los ingresos mensuales y multiplica por 100: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "¿Qué es la regla del 35 %?", "acceptedAnswer": {"@type": "Answer", "text": "La decisión del HCSF francés del 29 de septiembre de 2021 limita al 35 % el esfuerzo de los préstamos hipotecarios y a 25 años el plazo."}}, {"@type": "Question", "name": "¿Cuánto puedo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora convierte la cuota que queda bajo el límite en un importe con el interés y el plazo que indiques."}}, {"@type": "Question", "name": "¿El límite es igual en todos los países?", "acceptedAnswer": {"@type": "Answer", "text": "No; pon el límite que use tu banco."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de endeudamiento","item":"https://calcrely.com/es/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de endeudamiento","url":"https://calcrely.com/es/debt-to-income-ratio-calculator.html","description":"Calcula tu ratio de endeudamiento con el seguro incluido, compáralo con un límite como el 35 % francés y mira la cuota máxima y cuánto dinero podrías pedir prestado.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el ratio de endeudamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Suma todas las cuotas mensuales (seguro exigido incluido), divide entre los ingresos mensuales y multiplica por 100: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "¿Qué es la regla del 35 %?", "acceptedAnswer": {"@type": "Answer", "text": "La decisión del HCSF francés del 29 de septiembre de 2021 limita al 35 % el esfuerzo de los préstamos hipotecarios y a 25 años el plazo."}}, {"@type": "Question", "name": "¿Cuánto puedo pedir?", "acceptedAnswer": {"@type": "Answer", "text": "La calculadora convierte la cuota que queda bajo el límite en un importe con el interés y el plazo que indiques."}}, {"@type": "Question", "name": "¿El límite es igual en todos los países?", "acceptedAnswer": {"@type": "Answer", "text": "No; pon el límite que use tu banco."}}, {"@type": "Question", "name": "¿Qué ingresos necesito para pedir 200.000 a 25 años?", "acceptedAnswer": {"@type": "Answer", "text": "Al 3,5 % la cuota es de unos 1.001,25 al mes. Sumando 40 de seguro y 300 de otros préstamos salen 1.341,25, así que con el límite del 35 % necesitas unos 3.832,13 netos al mes, es decir, 45.985,62 al año."}}]}</script>
 </body>
 </html>

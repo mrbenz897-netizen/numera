@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>Notgroschen-Rechner (Notfallfonds)</h1>
   <p>Wie groß sollte Ihr Notgroschen sein? Geben Sie die notwendigen Monatskosten ein — Miete, Nebenkosten, Lebensmittel, Mobilität, Versicherungen und Mindestraten — sowie die Monate, die abgedeckt sein sollen, und erhalten Sie Zielbetrag und Zeitplan.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Die Ergebnisse sind Schätzungen zur allgemeinen Information und keine Finanz-, Steuer- oder Anlageberatung. Zinsen, Preise und Gebühren variieren – prüfen Sie wichtige Zahlen vor einer Entscheidung mit Ihrer Bank oder einer qualifizierten Beratung.</span> <a href="disclaimer.html" data-i18n="ymylMore">Vollständigen Haftungsausschluss lesen</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Monatliche Fixkosten = Summe der Felder. Ziel = Fixkosten × Monate. Noch zu sparen = Ziel − vorhandene Reserve (nicht unter null). Reichweite = Reserve ÷ Fixkosten. Monate bis zum Ziel = Fehlbetrag ÷ Sparrate, aufgerundet.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wie lange reicht Ihre Notfallreserve?</h2></div>
+  <p class="desc">Verlieren Sie morgen den Job, bleibt meist etwas Einkommen, etwa Arbeitslosengeld oder das Gehalt des Partners, und Sie können sparen. Sehen Sie, wie viele Monate Ihre Reserve wirklich reicht.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">Notfallreserve</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">Notwendige Ausgaben pro Monat</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">Weiterhin eingehendes Einkommen pro Monat</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">Mögliche Einsparung (%)</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Die Reserve reicht</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>Monatliche Lücke</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monatlich eingespart</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mit Einsparung</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Monate = Reserve ÷ (Ausgaben − Einkommen). Die Einsparung gilt nur für die notwendigen Ausgaben. Zinsen auf die Reserve bleiben außen vor, Ausgaben und Einkommen gelten als konstant – das Ergebnis ist ein Richtwert, planen Sie einen Puffer ein.</span></p>
+  <div hidden><span data-tr="efmMo">{n} Monate</span><span data-tr="efmInf">Unbegrenzt: Das Einkommen deckt die Kosten</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>Wie viel brauchen Sie?</h2>
   <p>Eine einzig richtige Zahl gibt es nicht: Die US-Verbraucherschutzbehörde CFPB empfiehlt, das Ziel an den unerwarteten Ausgaben der Vergangenheit auszurichten — Autoreparatur, Arztrechnung, defektes Gerät, Einkommenslücke. Viele nehmen 3 bis 6 Monatsausgaben als Ziel. Im Standardbeispiel betragen die Fixkosten 3.250 pro Monat: 3 Monate sind 9.750, 6 Monate 19.500.</p>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Was zählt zu den notwendigen Ausgaben?</div><div class="faq-a">Miete, Nebenkosten, Lebensmittel, Mobilität, Versicherungen, Mindestraten und andere Rechnungen, die sich nicht aussetzen lassen.</div></div>
   <div class="faq-item"><div class="faq-q">Wie lange dauert der Aufbau?</div><div class="faq-a">Fehlbetrag geteilt durch die monatliche Sparrate: 16.500 ÷ 400 ≈ 42 Monate im Beispiel.</div></div>
   <div class="faq-item"><div class="faq-q">Erst Schulden tilgen oder sparen?</div><div class="faq-a">Viele bauen zuerst eine kleine Startreserve auf, damit eine Überraschung nicht auf der Kreditkarte landet, und teilen danach zwischen Tilgung und Sparen.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie lange reichen 15.000 Ersparnisse bei Jobverlust?</div><div class="faq-a">Entscheidend ist die Lücke, nicht die gesamten Ausgaben. Bei 3.000 notwendigen Ausgaben und 1.000 Arbeitslosengeld fehlen 2.000 im Monat, 15.000 reichen also 7,5 Monate. Mit 10 % weniger Ausgaben sind es etwa 8,8 Monate.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Notgroschen-Rechner (Notfallfonds)","item":"https://calcrely.com/de/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Notgroschen-Rechner (Notfallfonds)","url":"https://calcrely.com/de/emergency-fund-calculator.html","description":"Kostenloser Notgroschen-Rechner: monatliche Fixkosten addieren, Anzahl Monate wählen und Zielbetrag der Notfallreserve, fehlenden Betrag.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch sollte der Notgroschen sein?", "acceptedAnswer": {"@type": "Answer", "text": "Orientieren Sie sich an Ihren eigenen unerwarteten Kosten; üblich sind 3 bis 6 Monatsausgaben. Bei 3.250 Fixkosten pro Monat also 9.750 bis 19.500."}}, {"@type": "Question", "name": "Was zählt zu den notwendigen Ausgaben?", "acceptedAnswer": {"@type": "Answer", "text": "Miete, Nebenkosten, Lebensmittel, Mobilität, Versicherungen, Mindestraten und andere Rechnungen, die sich nicht aussetzen lassen."}}, {"@type": "Question", "name": "Wie lange dauert der Aufbau?", "acceptedAnswer": {"@type": "Answer", "text": "Fehlbetrag geteilt durch die monatliche Sparrate: 16.500 ÷ 400 ≈ 42 Monate im Beispiel."}}, {"@type": "Question", "name": "Erst Schulden tilgen oder sparen?", "acceptedAnswer": {"@type": "Answer", "text": "Viele bauen zuerst eine kleine Startreserve auf, damit eine Überraschung nicht auf der Kreditkarte landet, und teilen danach zwischen Tilgung und Sparen."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Notgroschen-Rechner (Notfallfonds)","item":"https://calcrely.com/de/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Notgroschen-Rechner (Notfallfonds)","url":"https://calcrely.com/de/emergency-fund-calculator.html","description":"Kostenloser Notgroschen-Rechner: monatliche Fixkosten addieren, Anzahl Monate wählen und Zielbetrag der Notfallreserve, fehlenden Betrag.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie hoch sollte der Notgroschen sein?", "acceptedAnswer": {"@type": "Answer", "text": "Orientieren Sie sich an Ihren eigenen unerwarteten Kosten; üblich sind 3 bis 6 Monatsausgaben. Bei 3.250 Fixkosten pro Monat also 9.750 bis 19.500."}}, {"@type": "Question", "name": "Was zählt zu den notwendigen Ausgaben?", "acceptedAnswer": {"@type": "Answer", "text": "Miete, Nebenkosten, Lebensmittel, Mobilität, Versicherungen, Mindestraten und andere Rechnungen, die sich nicht aussetzen lassen."}}, {"@type": "Question", "name": "Wie lange dauert der Aufbau?", "acceptedAnswer": {"@type": "Answer", "text": "Fehlbetrag geteilt durch die monatliche Sparrate: 16.500 ÷ 400 ≈ 42 Monate im Beispiel."}}, {"@type": "Question", "name": "Erst Schulden tilgen oder sparen?", "acceptedAnswer": {"@type": "Answer", "text": "Viele bauen zuerst eine kleine Startreserve auf, damit eine Überraschung nicht auf der Kreditkarte landet, und teilen danach zwischen Tilgung und Sparen."}}, {"@type": "Question", "name": "Wie lange reichen 15.000 Ersparnisse bei Jobverlust?", "acceptedAnswer": {"@type": "Answer", "text": "Entscheidend ist die Lücke, nicht die gesamten Ausgaben. Bei 3.000 notwendigen Ausgaben und 1.000 Arbeitslosengeld fehlen 2.000 im Monat, 15.000 reichen also 7,5 Monate. Mit 10 % weniger Ausgaben sind es etwa 8,8 Monate."}}]}</script>
 </body>
 </html>

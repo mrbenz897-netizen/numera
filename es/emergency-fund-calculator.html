@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>Calculadora de fondo de emergencia</h1>
   <p>¿De qué tamaño debe ser tu fondo de emergencia? Introduce tus gastos mensuales esenciales — vivienda, servicios, comida, transporte, seguros y pagos mínimos de deudas — y los meses que quieres cubrir para obtener una meta de ahorro y un plazo.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Gastos esenciales = suma de los campos. Meta = gastos × meses. Falta = meta − ahorro actual (no menor que cero). Cobertura = ahorro ÷ gastos mensuales. Meses hasta la meta = falta ÷ ahorro mensual, redondeado hacia arriba.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>¿Cuánto te duraría el fondo?</h2></div>
+  <p class="desc">Si perdieras el empleo mañana, probablemente seguirías teniendo algún ingreso, como la prestación por desempleo o el sueldo de tu pareja, y podrías recortar gastos. Mira cuántos meses te duraría de verdad.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">Ahorro de emergencia</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">Gastos esenciales al mes</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">Ingresos que seguirías recibiendo al mes</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">Gasto que podrías recortar (%)</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tu ahorro dura</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>Déficit mensual</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ahorrado cada mes con el recorte</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Con ese recorte</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Meses = ahorro ÷ (gastos − ingresos). El recorte se aplica solo a los gastos esenciales. No incluye los intereses del ahorro y supone gastos e ingresos constantes, así que tómalo como orientación y deja margen.</span></p>
+  <div hidden><span data-tr="efmMo">{n} meses</span><span data-tr="efmInf">Indefinidamente: los ingresos cubren los gastos</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>¿Cuánto necesitas?</h2>
   <p>No hay una cifra única: la CFPB de EE. UU. sugiere basar la meta en los gastos imprevistos que ya has tenido — reparaciones del coche, facturas médicas, electrodomésticos, pérdida de ingresos. Mucha gente usa de 3 a 6 meses de gastos esenciales. En el ejemplo por defecto son 3.250 al mes: 9.750 para 3 meses y 19.500 para 6.</p>
@@ -152,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué son gastos esenciales?</div><div class="faq-a">Vivienda, servicios, supermercado, transporte, seguros, pagos mínimos de deudas y otras facturas que no puedes pausar.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto tardaré en construirlo?</div><div class="faq-a">Divide lo que falta entre tu ahorro mensual: 16.500 ÷ 400 ≈ 42 meses en el ejemplo.</div></div>
   <div class="faq-item"><div class="faq-q">¿Pago deudas o ahorro primero?</div><div class="faq-a">Muchos crean primero un pequeño fondo inicial para que un imprevisto no acabe en la tarjeta y luego reparten el dinero extra entre deudas y ahorro.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto me duran 15.000 de ahorro si pierdo el trabajo?</div><div class="faq-a">Depende del déficit, no del gasto total. Con 3.000 de gastos esenciales y 1.000 de prestación, faltan 2.000 al mes, así que 15.000 duran 7,5 meses. Recortar un 10 % los gastos lo alarga a unos 8,8 meses.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -193,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de fondo de emergencia","item":"https://calcrely.com/es/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de fondo de emergencia","url":"https://calcrely.com/es/emergency-fund-calculator.html","description":"Calculadora de fondo de emergencia gratis: suma tus gastos mensuales esenciales, elige cuántos meses cubrir y obtén la meta, cuánto te falta.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto debe tener un fondo de emergencia?", "acceptedAnswer": {"@type": "Answer", "text": "Básalo en tus propios imprevistos; una meta común es de 3 a 6 meses de gastos esenciales: de 9.750 a 19.500 con 3.250 al mes."}}, {"@type": "Question", "name": "¿Qué son gastos esenciales?", "acceptedAnswer": {"@type": "Answer", "text": "Vivienda, servicios, supermercado, transporte, seguros, pagos mínimos de deudas y otras facturas que no puedes pausar."}}, {"@type": "Question", "name": "¿Cuánto tardaré en construirlo?", "acceptedAnswer": {"@type": "Answer", "text": "Divide lo que falta entre tu ahorro mensual: 16.500 ÷ 400 ≈ 42 meses en el ejemplo."}}, {"@type": "Question", "name": "¿Pago deudas o ahorro primero?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos crean primero un pequeño fondo inicial para que un imprevisto no acabe en la tarjeta y luego reparten el dinero extra entre deudas y ahorro."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de fondo de emergencia","item":"https://calcrely.com/es/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de fondo de emergencia","url":"https://calcrely.com/es/emergency-fund-calculator.html","description":"Calculadora de fondo de emergencia gratis: suma tus gastos mensuales esenciales, elige cuántos meses cubrir y obtén la meta, cuánto te falta.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto debe tener un fondo de emergencia?", "acceptedAnswer": {"@type": "Answer", "text": "Básalo en tus propios imprevistos; una meta común es de 3 a 6 meses de gastos esenciales: de 9.750 a 19.500 con 3.250 al mes."}}, {"@type": "Question", "name": "¿Qué son gastos esenciales?", "acceptedAnswer": {"@type": "Answer", "text": "Vivienda, servicios, supermercado, transporte, seguros, pagos mínimos de deudas y otras facturas que no puedes pausar."}}, {"@type": "Question", "name": "¿Cuánto tardaré en construirlo?", "acceptedAnswer": {"@type": "Answer", "text": "Divide lo que falta entre tu ahorro mensual: 16.500 ÷ 400 ≈ 42 meses en el ejemplo."}}, {"@type": "Question", "name": "¿Pago deudas o ahorro primero?", "acceptedAnswer": {"@type": "Answer", "text": "Muchos crean primero un pequeño fondo inicial para que un imprevisto no acabe en la tarjeta y luego reparten el dinero extra entre deudas y ahorro."}}, {"@type": "Question", "name": "¿Cuánto me duran 15.000 de ahorro si pierdo el trabajo?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del déficit, no del gasto total. Con 3.000 de gastos esenciales y 1.000 de prestación, faltan 2.000 al mes, así que 15.000 duran 7,5 meses. Recortar un 10 % los gastos lo alarga a unos 8,8 meses."}}]}</script>
 </body>
 </html>

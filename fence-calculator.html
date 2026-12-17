@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>Fence Calculator</h1>
   <p>Planning a wood or vinyl picket fence? Enter the total run, the post spacing and your gates, and get a material list — sections, posts, rails and pickets — with a cost estimate, so you can order the right amount the first time.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -129,6 +129,31 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Fence length without gates = total length − gates × gate width. Sections = round up (length ÷ post spacing). Posts = sections + 1 + one extra post per gate. Rails = sections × rails per section. Pickets = round up (length ÷ (picket width + gap)), converting feet to inches (× 12) or meters to centimeters (× 100). Cost = total length × price per unit length.</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Concrete for Fence Post Holes</h2></div>
+  <p class="desc">Setting posts in concrete? Enter the number of posts and the hole size to see how much concrete to buy. Switching the unit converts the values already entered.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">Units</label><select id="fnpU"><option value="in" selected>Inches, yield in ft³</option><option value="cm">Centimeters, yield in liters</option></select></div>
+    <div class="field"><label for="fnpN">Number of posts</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="fnpD">Hole diameter</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="fnpH">Depth of concrete in the hole</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fnpP">Post width (square post)</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="fnpY">Yield per bag (printed on the bag)</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal"></div>
+    <div class="field"><label for="fnpW">Extra for waste (%)</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Bags to buy</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Concrete per hole</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total with waste</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total in cubic meters</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Per hole = cylinder (π × diameter² ÷ 4 × depth) minus the part of the post inside it (width² × depth). A common rule of thumb is a hole about three times the post width and a third to a half of the post height above ground deep. An 80 lb bag yields about 0.6 ft³ and a 50 lb bag about 0.375 ft³; check your bag. If you put gravel in the bottom, use only the concrete depth.</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>How many posts and pickets</h2>
   <p>A 150 ft fence with one 4 ft gate leaves 146 ft of fencing. With posts every 8 ft that is 19 sections and 21 posts including the extra gate post, 38 rails for two-rail sections, and 292 pickets 5.5 in wide with 0.5 in gaps. At 25 per installed foot the estimate is 3,750.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Total fence length</th><th>Sections (panels)</th><th>Posts (including gate posts)</th><th>Rails</th><th>Pickets</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -151,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">How far apart should fence posts be?</div><div class="faq-a">Usually 6 to 8 ft (about 1.8 to 2.4 m) for wood fences; follow the panel width for prefabricated panels.</div></div>
   <div class="faq-item"><div class="faq-q">How many pickets per foot?</div><div class="faq-a">With 5.5 in pickets and 0.5 in gaps, 12 ÷ 6 = 2 pickets per foot.</div></div>
   <div class="faq-item"><div class="faq-q">Should I include gates in the length?</div><div class="faq-a">Enter the total length including gate openings and the calculator subtracts the gates for pickets and sections.</div></div>
+  <div class="faq-item"><div class="faq-q">How many bags of concrete do I need for 20 fence posts?</div><div class="faq-a">For 4×4 posts, actually 3.5 in wide, set 30 in deep in 10 in holes, each hole takes about 1.15 ft³. Twenty holes plus 10% waste need about 25.32 ft³, which is 43 bags of 80 lb (0.6 ft³ each).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -192,7 +218,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Fence Calculator","item":"https://calcrely.com/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Fence Calculator","url":"https://calcrely.com/fence-calculator.html","description":"Free fence calculator: enter the fence length, post spacing, gates, rails and picket size to get the number of sections, posts.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many fence posts do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the length by the post spacing, round up and add one, plus one extra per gate. 146 ft at 8 ft spacing needs 19 sections and 20 posts, or 21 with one gate."}}, {"@type": "Question", "name": "How far apart should fence posts be?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 6 to 8 ft (about 1.8 to 2.4 m) for wood fences; follow the panel width for prefabricated panels."}}, {"@type": "Question", "name": "How many pickets per foot?", "acceptedAnswer": {"@type": "Answer", "text": "With 5.5 in pickets and 0.5 in gaps, 12 ÷ 6 = 2 pickets per foot."}}, {"@type": "Question", "name": "Should I include gates in the length?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the total length including gate openings and the calculator subtracts the gates for pickets and sections."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Fence Calculator","item":"https://calcrely.com/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Fence Calculator","url":"https://calcrely.com/fence-calculator.html","description":"Free fence calculator: enter the fence length, post spacing, gates, rails and picket size to get the number of sections, posts.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many fence posts do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the length by the post spacing, round up and add one, plus one extra per gate. 146 ft at 8 ft spacing needs 19 sections and 20 posts, or 21 with one gate."}}, {"@type": "Question", "name": "How far apart should fence posts be?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 6 to 8 ft (about 1.8 to 2.4 m) for wood fences; follow the panel width for prefabricated panels."}}, {"@type": "Question", "name": "How many pickets per foot?", "acceptedAnswer": {"@type": "Answer", "text": "With 5.5 in pickets and 0.5 in gaps, 12 ÷ 6 = 2 pickets per foot."}}, {"@type": "Question", "name": "Should I include gates in the length?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the total length including gate openings and the calculator subtracts the gates for pickets and sections."}}, {"@type": "Question", "name": "How many bags of concrete do I need for 20 fence posts?", "acceptedAnswer": {"@type": "Answer", "text": "For 4×4 posts, actually 3.5 in wide, set 30 in deep in 10 in holes, each hole takes about 1.15 ft³. Twenty holes plus 10% waste need about 25.32 ft³, which is 43 bags of 80 lb (0.6 ft³ each)."}}]}</script>
 </body>
 </html>

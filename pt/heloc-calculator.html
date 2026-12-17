@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>Calculadora HELOC (linha de crédito com garantia do imóvel)</h1>
   <p>A HELOC, comum nos EUA, é uma linha de crédito garantida pela sua casa: no período de saque costuma-se pagar só juros e depois principal mais juros. Esta calculadora estima a linha e mostra quanto a parcela sobe quando começa o pagamento.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Os resultados são estimativas apenas para informação geral e não constituem aconselhamento financeiro, fiscal ou de investimento. Taxas, preços e tarifas variam; confirme os números importantes com seu banco ou um consultor qualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leia o aviso legal completo</a></p>
 
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Equity = valor − financiamento. Linha = valor × CLTV − financiamento. Parcela no saque = saldo × juros ÷ 12 (só juros). Parcela de amortização = saldo × r ÷ (1 − (1 + r)^−n), r = juros ÷ 12, n = meses de pagamento. Os juros são supostos constantes; HELOCs reais costumam ter taxa variável.</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plano para quitar uma HELOC</h2></div>
+  <p class="desc">Quer quitar a linha mais rápido do que o banco exige? Informe o saldo, a taxa e quanto pode pagar por mês para ver o prazo e o custo dos juros.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">Saldo atual</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">Taxa de juros (% ao ano)</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">Pagamento mensal planejado</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Quitado em</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>Número de pagamentos</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Juros totais</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Juros do primeiro mês</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Todo mês entram juros de saldo × taxa ÷ 12 e sai o seu pagamento; o último pagamento é menor. O pagamento precisa superar os juros do primeiro mês, senão o saldo nunca cai. A taxa costuma ser variável, então refaça a conta quando mudar; novos saques não estão incluídos.</span></p>
+  <div hidden><span data-tr="hldNo">O pagamento precisa ser maior que os juros do primeiro mês.</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>Como funciona uma HELOC</h2>
   <p>O CFPB americano descreve a HELOC como crédito rotativo garantido pela casa: o equity é o valor menos o que você deve, e o credor empresta parte dele. Com imóvel de 450.000, 250.000 devidos e CLTV de 85 %, a linha fica em cerca de 132.500. Muitos planos têm período de saque (ex.: 10 anos) seguido de 10 ou 20 anos de pagamento.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Saldo sacado</th><th>Parcela só de juros (saque)</th><th>Pagamento em 10 anos</th><th>Pagamento em 20 anos</th></tr></thead><tbody><tr><td>25.000</td><td dir="ltr">177,08</td><td dir="ltr">309,96</td><td dir="ltr">216,96</td></tr><tr><td>50.000</td><td dir="ltr">354,17</td><td dir="ltr">619,93</td><td dir="ltr">433,91</td></tr><tr><td>75.000</td><td dir="ltr">531,25</td><td dir="ltr">929,89</td><td dir="ltr">650,87</td></tr><tr><td>100.000</td><td dir="ltr">708,33</td><td dir="ltr">1.239,86</td><td dir="ltr">867,82</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">O que é o período de saque?</div><div class="faq-a">Os anos (geralmente 10) em que você pode sacar e costuma pagar só juros. Depois começa o pagamento.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto minha parcela vai subir?</div><div class="faq-a">Com 50.000 a 8,5 %: de 354,17 só de juros para 433,91 em 20 anos ou 619,93 em 10 anos.</div></div>
   <div class="faq-item"><div class="faq-q">Os juros da HELOC são fixos?</div><div class="faq-a">Normalmente não — a maioria é variável, então a parcela pode mudar.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto tempo para quitar 50.000 pagando 800 por mês?</div><div class="faq-a">A 8,5% os juros do primeiro mês são cerca de 354,17, então no início os 800 reduzem o saldo em uns 446. São 83 pagamentos, 6 anos e 11 meses, com cerca de 16.266,91 de juros, se a taxa não mudar.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora HELOC (linha de crédito com garantia do imóvel)","item":"https://calcrely.com/pt/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora HELOC (linha de crédito com garantia do imóvel)","url":"https://calcrely.com/pt/heloc-calculator.html","description":"Calculadora HELOC grátis: estime sua linha de crédito com garantia do imóvel a partir do valor, do saldo do financiamento e do CLTV.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto posso pegar com uma HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente valor × CLTV do credor menos o financiamento: 450.000 × 85 % − 250.000 = 132.500."}}, {"@type": "Question", "name": "O que é o período de saque?", "acceptedAnswer": {"@type": "Answer", "text": "Os anos (geralmente 10) em que você pode sacar e costuma pagar só juros. Depois começa o pagamento."}}, {"@type": "Question", "name": "Quanto minha parcela vai subir?", "acceptedAnswer": {"@type": "Answer", "text": "Com 50.000 a 8,5 %: de 354,17 só de juros para 433,91 em 20 anos ou 619,93 em 10 anos."}}, {"@type": "Question", "name": "Os juros da HELOC são fixos?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente não — a maioria é variável, então a parcela pode mudar."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora HELOC (linha de crédito com garantia do imóvel)","item":"https://calcrely.com/pt/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora HELOC (linha de crédito com garantia do imóvel)","url":"https://calcrely.com/pt/heloc-calculator.html","description":"Calculadora HELOC grátis: estime sua linha de crédito com garantia do imóvel a partir do valor, do saldo do financiamento e do CLTV.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto posso pegar com uma HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente valor × CLTV do credor menos o financiamento: 450.000 × 85 % − 250.000 = 132.500."}}, {"@type": "Question", "name": "O que é o período de saque?", "acceptedAnswer": {"@type": "Answer", "text": "Os anos (geralmente 10) em que você pode sacar e costuma pagar só juros. Depois começa o pagamento."}}, {"@type": "Question", "name": "Quanto minha parcela vai subir?", "acceptedAnswer": {"@type": "Answer", "text": "Com 50.000 a 8,5 %: de 354,17 só de juros para 433,91 em 20 anos ou 619,93 em 10 anos."}}, {"@type": "Question", "name": "Os juros da HELOC são fixos?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente não — a maioria é variável, então a parcela pode mudar."}}, {"@type": "Question", "name": "Quanto tempo para quitar 50.000 pagando 800 por mês?", "acceptedAnswer": {"@type": "Answer", "text": "A 8,5% os juros do primeiro mês são cerca de 354,17, então no início os 800 reduzem o saldo em uns 446. São 83 pagamentos, 6 anos e 11 meses, com cerca de 16.266,91 de juros, se a taxa não mudar."}}]}</script>
 </body>
 </html>

@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/><path d="M15 3l2 3"/></svg></div>
   <h1>حاسبة العائد السنوي الفعلي APY</h1>
   <p>تعلن البنوك عن حسابات التوفير والشهادات بالعائد السنوي الفعلي (APY) الذي يشمل أثر التركيب. تحوّل هذه الحاسبة سعر الفائدة الاسمي إلى APY وتبيّن ما يكسبه الإيداع خلال المدة.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -124,6 +124,32 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الفائدة = الإيداع × ((1 + السعر ÷ n)^(n × الأيام ÷ 365) − 1) مقرّبة إلى السنت؛ ومع التركيب المستمر: الإيداع × (e^(السعر × الأيام ÷ 365) − 1). APY = 100 × ((1 + الفائدة ÷ الإيداع)^(365 ÷ الأيام) − 1)، وهي المعادلة العامة في الملحق A من Regulation DD ‏(12 CFR 1030)، وتُعرض بخانتين عشريتين.</span></p>
 </div>
 
+<!--apc-->
+<div class="calc" id="apc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>المقارنة بين عرضين للادخار</h2></div>
+  <p class="desc">بنك يعرض <span dir="ltr">4.9%</span> مركبة يوميًا وآخر <span dir="ltr">5%</span> تُصرف مرة في السنة، فأيهما يربحك أكثر فعلًا؟ أدخل العرضين لتقارن العائد السنوي الفعلي والفائدة على مبلغك.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="apcRa">فائدة العرض الأول ٪ سنويًا</label><input id="apcRa" type="number" step="any" min="0" value="4.9" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="apcCa">تركيب العرض الأول</label><select id="apcCa"><option value="365" selected>يومي</option><option value="12">شهري</option><option value="4">ربع سنوي</option><option value="2">نصف سنوي</option><option value="1">سنوي</option></select></div>
+    <div class="field"><label for="apcRb">فائدة العرض الثاني ٪ سنويًا</label><input id="apcRb" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="apcCb">تركيب العرض الثاني</label><select id="apcCb"><option value="365">يومي</option><option value="12">شهري</option><option value="4">ربع سنوي</option><option value="2">نصف سنوي</option><option value="1" selected>سنوي</option></select></div>
+    <div class="field"><label for="apcD">مبلغ الإيداع</label><input id="apcD" type="number" step="any" min="0" value="10000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="apcY">عدد السنوات</label><input id="apcY" type="number" step="any" min="0" value="3" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">العرض الأفضل</span><span class="big" id="apcW">—</span></div>
+    <div class="rrow"><span>العائد السنوي الفعلي للعرض الأول</span><b id="apcA" dir="ltr">—</b></div>
+    <div class="rrow"><span>العائد السنوي الفعلي للعرض الثاني</span><b id="apcB" dir="ltr">—</b></div>
+    <div class="rrow"><span>الفائدة مع العرض الأول</span><b id="apcIa" dir="ltr">—</b></div>
+    <div class="rrow"><span>الفائدة مع العرض الثاني</span><b id="apcIb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="apcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُحوَّل كل سعر إلى عائد سنوي فعلي بالمعادلة <span dir="ltr">(1 + r ÷ n)ⁿ − 1</span> حتى تصح المقارنة بين عروض مختلفة في عدد مرات التركيب. وتفترض الفائدة ثبات السعر وعدم السحب وعدم وجود رسوم أو ضرائب.</span></p>
+  <div hidden><span data-tr="apcWa">العرض الأول، أكثر بـ{x}</span><span data-tr="apcWb">العرض الثاني، أكثر بـ{x}</span><span data-tr="apcEq">العرضان متساويان</span></div>
+</div>
+<!--/apc-->
+
 <article class="article"><div class="article-body">
   <h2>APY مقابل سعر الفائدة</h2>
   <p>سعر الفائدة هو المعدل السنوي قبل التركيب، أما APY فيضيف الفائدة على الفائدة: 5 % مركبة شهريًا تعطي APY نحو 5.12 %. وعند تساوي السعر يعني التركيب الأكثر تكرارًا APY أعلى قليلًا. يقارن الجدول حالات شائعة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>السعر الاسمي</th><th>سنوي</th><th>شهري</th><th>يومي</th></tr></thead><tbody><tr><td>2.00 %</td><td dir="ltr">2.00 %</td><td dir="ltr">2.02 %</td><td dir="ltr">2.02 %</td></tr><tr><td>4.00 %</td><td dir="ltr">4.00 %</td><td dir="ltr">4.07 %</td><td dir="ltr">4.08 %</td></tr><tr><td>5.00 %</td><td dir="ltr">5.00 %</td><td dir="ltr">5.12 %</td><td dir="ltr">5.13 %</td></tr></tbody></table></div>
@@ -146,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">كم APY لسعر 5 % مركب شهريًا؟</div><div class="faq-a">نحو 5.12 %.</div></div>
   <div class="faq-item"><div class="faq-q">هل APY هو APR؟</div><div class="faq-a">لا. APR هو المعدل السنوي دون تركيب (ويشمل في القروض بعض الرسوم)، أما APY فيشمل التركيب.</div></div>
   <div class="faq-item"><div class="faq-q">هل يُحدث التركيب اليومي فرقًا كبيرًا؟</div><div class="faq-a">فرقًا صغيرًا فقط: عند 5 % يعطي التركيب اليومي نحو 5.13 % مقابل 5.12 % شهريًا.</div></div>
+  <div class="faq-item"><div class="faq-q">هل <span dir="ltr">4.9%</span> مركبة يوميًا أفضل من <span dir="ltr">5%</span> سنويًا؟</div><div class="faq-a">نعم بفارق بسيط، فـ<span dir="ltr">4.9%</span> مركبة يوميًا تعطي عائدًا سنويًا فعليًا <span dir="ltr">5.02%</span> مقابل <span dir="ltr">5%</span> للعرض السنوي. وعلى 10000 لمدة 3 سنوات تكون الفائدة <span dir="ltr">1,583.43</span> مقابل <span dir="ltr">1,576.25</span>، بفارق <span dir="ltr">7.18</span>.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -187,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العائد السنوي الفعلي APY","item":"https://calcrely.com/ar/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة العائد السنوي الفعلي APY","url":"https://calcrely.com/ar/apy-calculator.html","description":"حاسبة APY مجانية: حوّل سعر الفائدة الاسمي وعدد مرات التركيب إلى العائد السنوي الفعلي، مع الفائدة والرصيد النهائي لإيداعك.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما معادلة APY؟", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + الفائدة ÷ الأصل)^(365 ÷ أيام المدة) − 1)، من الملحق A في Regulation DD."}}, {"@type": "Question", "name": "كم APY لسعر 5 % مركب شهريًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 5.12 %."}}, {"@type": "Question", "name": "هل APY هو APR؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. APR هو المعدل السنوي دون تركيب (ويشمل في القروض بعض الرسوم)، أما APY فيشمل التركيب."}}, {"@type": "Question", "name": "هل يُحدث التركيب اليومي فرقًا كبيرًا؟", "acceptedAnswer": {"@type": "Answer", "text": "فرقًا صغيرًا فقط: عند 5 % يعطي التركيب اليومي نحو 5.13 % مقابل 5.12 % شهريًا."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العائد السنوي الفعلي APY","item":"https://calcrely.com/ar/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة العائد السنوي الفعلي APY","url":"https://calcrely.com/ar/apy-calculator.html","description":"حاسبة APY مجانية: حوّل سعر الفائدة الاسمي وعدد مرات التركيب إلى العائد السنوي الفعلي، مع الفائدة والرصيد النهائي لإيداعك.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما معادلة APY؟", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + الفائدة ÷ الأصل)^(365 ÷ أيام المدة) − 1)، من الملحق A في Regulation DD."}}, {"@type": "Question", "name": "كم APY لسعر 5 % مركب شهريًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 5.12 %."}}, {"@type": "Question", "name": "هل APY هو APR؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. APR هو المعدل السنوي دون تركيب (ويشمل في القروض بعض الرسوم)، أما APY فيشمل التركيب."}}, {"@type": "Question", "name": "هل يُحدث التركيب اليومي فرقًا كبيرًا؟", "acceptedAnswer": {"@type": "Answer", "text": "فرقًا صغيرًا فقط: عند 5 % يعطي التركيب اليومي نحو 5.13 % مقابل 5.12 % شهريًا."}}, {"@type": "Question", "name": "هل 4.9% مركبة يوميًا أفضل من 5% سنويًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم بفارق بسيط، فـ4.9% مركبة يوميًا تعطي عائدًا سنويًا فعليًا 5.02% مقابل 5% للعرض السنوي. وعلى 10000 لمدة 3 سنوات تكون الفائدة 1,583.43 مقابل 1,576.25، بفارق 7.18."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>Conversor de fuso horário</h1>
   <p>Escolha a data, a hora e a cidade correspondente, depois a cidade de destino. O horário de verão é aplicado automaticamente conforme a data escolhida.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última atualização: 11 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -120,6 +120,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O horário local é convertido para UTC com o fuso da primeira cidade naquela data e exibido na segunda cidade com o fuso dela na mesma data. Os fusos vêm do banco IANA, incluindo mudanças de horário de verão.</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Horário de chegada de um voo entre fusos</h2></div>
+  <p class="desc">A que horas, no horário local, você vai pousar? Informe o horário de partida, a diferença em relação ao UTC na origem (por exemplo −3 para Brasília), a duração do voo e a diferença no destino.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">Partida (horário local)</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">Diferença UTC na origem (horas)</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">Duração: horas</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">Duração: minutos</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">Diferença UTC no destino (horas)</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Horário local de chegada</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dia da chegada</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>Chegada em UTC</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mudança no relógio</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Chegada = partida − diferença da origem + duração + diferença do destino. Use as diferenças válidas na data da viagem (horário de verão: veja a tabela acima); valores como 5,5 ou 5,75 funcionam. Os horários das companhias já vêm em hora local: a ferramenta serve para conferir ou planejar conexões.</span></p>
+  <div hidden><span data-tr="tzmS">no mesmo dia</span><span data-tr="tzmN">no dia seguinte</span><span data-tr="tzmP">no dia anterior</span><span data-tr="tzmX">{n} dias depois</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>Fusos UTC no inverno e no verão</h2>
@@ -143,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">O conversor considera o horário de verão?</div><div class="faq-a">Sim, usa o fuso válido na data exata escolhida.</div></div>
   <div class="faq-item"><div class="faq-q">O que significa UTC?</div><div class="faq-a">Tempo universal coordenado, o horário de referência mundial. Os fusos são escritos como UTC mais ou menos horas, por exemplo UTC−3.</div></div>
   <div class="faq-item"><div class="faq-q">Por que existem fusos de meia hora?</div><div class="faq-a">Alguns países escolheram diferenças de 30 minutos, como a Índia com UTC+5:30.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular o horário local de chegada de um voo?</div><div class="faq-a">Converta a partida para UTC, some a duração e aplique a diferença do destino. Partir às 23:30 em UTC+3 é 20:30 UTC; após 6 h 45 min são 03:15 UTC, ou seja, 04:15 do dia seguinte em UTC+1. O relógio atrasa 2 horas.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -184,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Conversor de fuso horário","item":"https://calcrely.com/pt/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Conversor de fuso horário","url":"https://calcrely.com/pt/time-zone-converter.html","description":"Conversor de fuso horário grátis: escolha data e hora numa cidade e veja o horário exato em outra, a diferença de horas e os fusos UTC.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual a diferença entre São Paulo e Londres?", "acceptedAnswer": {"@type": "Answer", "text": "São Paulo está em UTC−3 o ano todo. Londres está em UTC+0 no inverno europeu e UTC+1 no verão europeu, então a diferença é de 3 ou 4 horas."}}, {"@type": "Question", "name": "O conversor considera o horário de verão?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, usa o fuso válido na data exata escolhida."}}, {"@type": "Question", "name": "O que significa UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Tempo universal coordenado, o horário de referência mundial. Os fusos são escritos como UTC mais ou menos horas, por exemplo UTC−3."}}, {"@type": "Question", "name": "Por que existem fusos de meia hora?", "acceptedAnswer": {"@type": "Answer", "text": "Alguns países escolheram diferenças de 30 minutos, como a Índia com UTC+5:30."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Conversor de fuso horário","item":"https://calcrely.com/pt/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Conversor de fuso horário","url":"https://calcrely.com/pt/time-zone-converter.html","description":"Conversor de fuso horário grátis: escolha data e hora numa cidade e veja o horário exato em outra, a diferença de horas e os fusos UTC.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual a diferença entre São Paulo e Londres?", "acceptedAnswer": {"@type": "Answer", "text": "São Paulo está em UTC−3 o ano todo. Londres está em UTC+0 no inverno europeu e UTC+1 no verão europeu, então a diferença é de 3 ou 4 horas."}}, {"@type": "Question", "name": "O conversor considera o horário de verão?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, usa o fuso válido na data exata escolhida."}}, {"@type": "Question", "name": "O que significa UTC?", "acceptedAnswer": {"@type": "Answer", "text": "Tempo universal coordenado, o horário de referência mundial. Os fusos são escritos como UTC mais ou menos horas, por exemplo UTC−3."}}, {"@type": "Question", "name": "Por que existem fusos de meia hora?", "acceptedAnswer": {"@type": "Answer", "text": "Alguns países escolheram diferenças de 30 minutos, como a Índia com UTC+5:30."}}, {"@type": "Question", "name": "Como calcular o horário local de chegada de um voo?", "acceptedAnswer": {"@type": "Answer", "text": "Converta a partida para UTC, some a duração e aplique a diferença do destino. Partir às 23:30 em UTC+3 é 20:30 UTC; após 6 h 45 min são 03:15 UTC, ou seja, 04:15 do dia seguinte em UTC+1. O relógio atrasa 2 horas."}}]}</script>
 </body>
 </html>

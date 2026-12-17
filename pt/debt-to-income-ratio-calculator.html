@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>Calculadora de endividamento</h1>
   <p>Informe a renda da família, as parcelas atuais e a parcela do novo empréstimo com seguro. A calculadora mostra a taxa de endividamento, a parcela máxima no limite escolhido, quanto você poderia pegar emprestado e quanto sobra por mês.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Última atualização: 14 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -126,6 +126,31 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Taxa = (parcelas atuais + nova parcela + seguro) ÷ renda × 100. Parcela possível = renda × limite − parcelas atuais − seguro. Valor = parcela possível × (1 − (1 + r)^−n) ÷ r, com r = juros anuais ÷ 12 e n = anos × 12. Sobra = renda − todas as parcelas.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Renda necessária para o empréstimo desejado</h2></div>
+  <p class="desc">Inverta a pergunta: informe o empréstimo que você pretende e veja a renda líquida mensal necessária para ficar dentro do limite de 35%.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">Valor do empréstimo</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">Taxa de juros (% ao ano)</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">Prazo (anos)</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">Seguro do empréstimo por mês</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">Outras parcelas de empréstimos por mês</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">Limite (%)</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Renda líquida mensal necessária</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>Por ano</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Parcela mensal (sem seguro)</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Todas as parcelas com seguro</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Renda necessária = (nova parcela + seguro + outras parcelas) ÷ limite. A parcela é a de um empréstimo com juros fixos e parcelas iguais (Price). Como acima, conta a renda líquida da família antes do imposto de renda, e a regra limita o prazo a 25 anos.</span></p>
+  <div hidden><span data-tr="tdpMax">A regra limita o prazo a 25 anos.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo</h2>
   <p>Renda de 3.800 por mês, financiamento do carro de 150, nova parcela de 1.150 e seguro de 55: (150 + 1.150 + 55) ÷ 3.800 = 35,66 %, um pouco acima de 35 %. O limite permite 1.330 de parcelas; sobram 1.125 para o novo empréstimo sem seguro — cerca de 229.600 em 25 anos a 3,3 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Renda líquida / mês</th><th>Parcelas máx. a 35 %</th><th>Parcela possível (150 de empréstimo + 55 de seguro)</th></tr></thead><tbody><tr><td>2.000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3.000</td><td dir="ltr">1.050</td><td dir="ltr">845</td></tr><tr><td>3.800</td><td dir="ltr">1.330</td><td dir="ltr">1.125</td></tr><tr><td>5.000</td><td dir="ltr">1.750</td><td dir="ltr">1.545</td></tr><tr><td>7.000</td><td dir="ltr">2.450</td><td dir="ltr">2.245</td></tr></tbody></table></div>
@@ -148,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">O que é a regra dos 35 %?</div><div class="faq-a">A decisão do HCSF francês de 29 de setembro de 2021 limita a 35 % o esforço do crédito imobiliário e a 25 anos o prazo.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto posso pegar emprestado?</div><div class="faq-a">A calculadora converte a parcela que cabe no limite em valor de empréstimo com os juros e o prazo informados.</div></div>
   <div class="faq-item"><div class="faq-q">O limite vale para todos os países?</div><div class="faq-a">Não; use o limite do seu banco.</div></div>
+  <div class="faq-item"><div class="faq-q">Que renda preciso para pegar 200.000 em 25 anos?</div><div class="faq-a">A 3,5% a parcela fica em cerca de 1.001,25 por mês. Somando 40 de seguro e 300 de outros empréstimos, dá 1.341,25; com o limite de 35% você precisa de cerca de 3.832,13 líquidos por mês, ou 45.985,62 por ano.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -189,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de endividamento","item":"https://calcrely.com/pt/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de endividamento","url":"https://calcrely.com/pt/debt-to-income-ratio-calculator.html","description":"Calcule a taxa de endividamento (comprometimento da renda) com o seguro incluído, compare com um limite como os 35 % franceses e veja a parcela máxima e quanto pode pegar emprestado.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a taxa de endividamento?", "acceptedAnswer": {"@type": "Answer", "text": "Some todas as parcelas mensais (com o seguro exigido), divida pela renda mensal e multiplique por 100: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "O que é a regra dos 35 %?", "acceptedAnswer": {"@type": "Answer", "text": "A decisão do HCSF francês de 29 de setembro de 2021 limita a 35 % o esforço do crédito imobiliário e a 25 anos o prazo."}}, {"@type": "Question", "name": "Quanto posso pegar emprestado?", "acceptedAnswer": {"@type": "Answer", "text": "A calculadora converte a parcela que cabe no limite em valor de empréstimo com os juros e o prazo informados."}}, {"@type": "Question", "name": "O limite vale para todos os países?", "acceptedAnswer": {"@type": "Answer", "text": "Não; use o limite do seu banco."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de endividamento","item":"https://calcrely.com/pt/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de endividamento","url":"https://calcrely.com/pt/debt-to-income-ratio-calculator.html","description":"Calcule a taxa de endividamento (comprometimento da renda) com o seguro incluído, compare com um limite como os 35 % franceses e veja a parcela máxima e quanto pode pegar emprestado.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a taxa de endividamento?", "acceptedAnswer": {"@type": "Answer", "text": "Some todas as parcelas mensais (com o seguro exigido), divida pela renda mensal e multiplique por 100: 1.355 ÷ 3.800 = 35,66 %."}}, {"@type": "Question", "name": "O que é a regra dos 35 %?", "acceptedAnswer": {"@type": "Answer", "text": "A decisão do HCSF francês de 29 de setembro de 2021 limita a 35 % o esforço do crédito imobiliário e a 25 anos o prazo."}}, {"@type": "Question", "name": "Quanto posso pegar emprestado?", "acceptedAnswer": {"@type": "Answer", "text": "A calculadora converte a parcela que cabe no limite em valor de empréstimo com os juros e o prazo informados."}}, {"@type": "Question", "name": "O limite vale para todos os países?", "acceptedAnswer": {"@type": "Answer", "text": "Não; use o limite do seu banco."}}, {"@type": "Question", "name": "Que renda preciso para pegar 200.000 em 25 anos?", "acceptedAnswer": {"@type": "Answer", "text": "A 3,5% a parcela fica em cerca de 1.001,25 por mês. Somando 40 de seguro e 300 de outros empréstimos, dá 1.341,25; com o limite de 35% você precisa de cerca de 3.832,13 líquidos por mês, ou 45.985,62 por ano."}}]}</script>
 </body>
 </html>

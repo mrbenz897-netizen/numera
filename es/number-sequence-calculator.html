@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>Calculadora de sucesiones numéricas</h1>
   <p>Introduce el primer término y la diferencia común (progresión aritmética) o la razón común (progresión geométrica) para obtener el término n-ésimo, la suma de los n primeros términos y los primeros términos de la sucesión.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Aritmética: aₙ = a₁ + (n − 1)·d y Sₙ = n·(a₁ + aₙ)/2. Geométrica: aₙ = a₁·rⁿ⁻¹ y Sₙ = a₁·(1 − rⁿ)/(1 − r), o n·a₁ si r = 1. Se muestran hasta 12 términos.</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Encontrar la regla de una lista de números</h2></div>
+  <p class="desc">¿Tienes una lista de números y buscas el patrón? Introduce al menos tres términos separados por espacios para ver la regla, los siguientes términos y la fórmula.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">Términos (separados por espacios)</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tipo</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>Tres términos siguientes</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Fórmula del término n</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Término 10</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Se busca una diferencia constante (aritmética), una razón constante (geométrica) y, con cuatro o más términos, una segunda diferencia constante (cuadrática, como los cuadrados). Hay muchos otros patrones, así que una lista corta puede encajar en varias reglas; más términos dan una respuesta más segura.</span></p>
+  <div hidden><span data-tr="sqdA">Aritmética, diferencia {x}</span><span data-tr="sqdG">Geométrica, razón {x}</span><span data-tr="sqdQ">Cuadrática, segunda diferencia {x}</span><span data-tr="sqdNo">No hay una regla sencilla</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>Progresiones aritméticas y geométricas</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo hallo el término n-ésimo de una progresión geométrica?</div><div class="faq-a">Con aₙ = a₁·rⁿ⁻¹. Para 3, 6, 12, … el octavo término es 3·2⁷ = 384.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuál es la suma de los n primeros términos?</div><div class="faq-a">Aritmética: Sₙ = n(a₁ + aₙ)/2. Geométrica: Sₙ = a₁(1 − rⁿ)/(1 − r) si r ≠ 1.</div></div>
   <div class="faq-item"><div class="faq-q">¿La razón puede ser negativa o fraccionaria?</div><div class="faq-a">Sí. Una razón negativa alterna los signos (1, −2, 4, −8, …); una razón entre −1 y 1 hace que los términos se acerquen a cero.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo encuentro el siguiente número de una sucesión?</div><div class="faq-a">Mira las diferencias y luego las razones. En 2, 6, 18, 54 cada término es el triple del anterior, así que siguen 162, 486 y 1.458, y aₙ = 2 × 3ⁿ⁻¹. En 1, 4, 9, 16, 25 las diferencias crecen de 2 en 2: es cuadrática, aₙ = n².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sucesiones numéricas","item":"https://calcrely.com/es/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de sucesiones numéricas","url":"https://calcrely.com/es/number-sequence-calculator.html","description":"Calculadora gratuita de sucesiones numéricas: halla el término n-ésimo y la suma de los n primeros términos de una progresión aritmética.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo hallo el término n-ésimo de una progresión aritmética?", "acceptedAnswer": {"@type": "Answer", "text": "Con aₙ = a₁ + (n − 1)·d. Para 2, 5, 8, … el décimo término es 2 + 9·3 = 29."}}, {"@type": "Question", "name": "¿Cómo hallo el término n-ésimo de una progresión geométrica?", "acceptedAnswer": {"@type": "Answer", "text": "Con aₙ = a₁·rⁿ⁻¹. Para 3, 6, 12, … el octavo término es 3·2⁷ = 384."}}, {"@type": "Question", "name": "¿Cuál es la suma de los n primeros términos?", "acceptedAnswer": {"@type": "Answer", "text": "Aritmética: Sₙ = n(a₁ + aₙ)/2. Geométrica: Sₙ = a₁(1 − rⁿ)/(1 − r) si r ≠ 1."}}, {"@type": "Question", "name": "¿La razón puede ser negativa o fraccionaria?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Una razón negativa alterna los signos (1, −2, 4, −8, …); una razón entre −1 y 1 hace que los términos se acerquen a cero."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de sucesiones numéricas","item":"https://calcrely.com/es/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de sucesiones numéricas","url":"https://calcrely.com/es/number-sequence-calculator.html","description":"Calculadora gratuita de sucesiones numéricas: halla el término n-ésimo y la suma de los n primeros términos de una progresión aritmética.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo hallo el término n-ésimo de una progresión aritmética?", "acceptedAnswer": {"@type": "Answer", "text": "Con aₙ = a₁ + (n − 1)·d. Para 2, 5, 8, … el décimo término es 2 + 9·3 = 29."}}, {"@type": "Question", "name": "¿Cómo hallo el término n-ésimo de una progresión geométrica?", "acceptedAnswer": {"@type": "Answer", "text": "Con aₙ = a₁·rⁿ⁻¹. Para 3, 6, 12, … el octavo término es 3·2⁷ = 384."}}, {"@type": "Question", "name": "¿Cuál es la suma de los n primeros términos?", "acceptedAnswer": {"@type": "Answer", "text": "Aritmética: Sₙ = n(a₁ + aₙ)/2. Geométrica: Sₙ = a₁(1 − rⁿ)/(1 − r) si r ≠ 1."}}, {"@type": "Question", "name": "¿La razón puede ser negativa o fraccionaria?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Una razón negativa alterna los signos (1, −2, 4, −8, …); una razón entre −1 y 1 hace que los términos se acerquen a cero."}}, {"@type": "Question", "name": "¿Cómo encuentro el siguiente número de una sucesión?", "acceptedAnswer": {"@type": "Answer", "text": "Mira las diferencias y luego las razones. En 2, 6, 18, 54 cada término es el triple del anterior, así que siguen 162, 486 y 1.458, y aₙ = 2 × 3ⁿ⁻¹. En 1, 4, 9, 16, 25 las diferencias crecen de 2 en 2: es cuadrática, aₙ = n²."}}]}</script>
 </body>
 </html>

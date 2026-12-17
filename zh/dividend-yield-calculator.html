@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><circle cx="18" cy="6" r="2"/></svg></div>
   <h1>股息率计算器</h1>
   <p>股息是公司把部分利润支付给股东。股息率把一年内的派息与股价相比较，方便比较不同股票和基金的收益。输入每次派息金额和派息频率即可。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每股年度股息 = 每次派息 × 每年派息次数。股息率 = 年度股息 ÷ 股价 × 100。年度收入 = 年度股息 × 持股数；每月平均 = 年度收入 ÷ 12。成本股息率 = 年度股息 ÷ 买入价 × 100。未计税费。</span></p>
 </div>
 
+<!--dvg-->
+<div class="calc" id="dvg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>想靠股息获得收入需要投资多少</h2></div>
+  <p class="desc">想从股息中获得固定收入？输入每月税后想拿到的金额、组合股息率和股息税率，即可算出所需本金。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dvgI">每月目标收入（税后）</label><input id="dvgI" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="dvgY">组合股息率（%）</label><input id="dvgY" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dvgT">股息税率（%）</label><input id="dvgT" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="dvgG">股息年增长率（%）</label><input id="dvgG" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">所需本金</span><span class="big" id="dvgC" dir="ltr">—</span></div>
+    <div class="rrow"><span>每年所需税前股息</span><b id="dvgA" dir="ltr">—</b></div>
+    <div class="rrow"><span>按此增长 10 年后的月收入</span><b id="dvg10" dir="ltr">—</b></div>
+    <div class="rrow"><span>收入翻倍所需年数</span><b id="dvgD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dvgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>本金 = 月收入 × 12 ÷（1 − 税率）÷ 股息率。增长率作用于每股股息，不考虑再投资或追加资金。股息可能被削减，因此分散投资和留出安全边际比追求高股息率更重要。</span></p>
+</div>
+<!--/dvg-->
+
 <article class="article"><div class="article-body">
   <h2>示例：股价 50、每季派息 0.50</h2>
   <p>每季派息 0.50 的股票每年派 2.00。股价 50 时股息率为 2 ÷ 50 = 4.00 %。持有 100 股每年收到 200，约每月 16.67；若买入价为 40，成本股息率为 5.00 %。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每股年度股息</th><th>股息率，股价 25</th><th>股息率，股价 50</th><th>股息率，股价 100</th></tr></thead><tbody><tr><td>1.00</td><td dir="ltr">4.00 %</td><td dir="ltr">2.00 %</td><td dir="ltr">1.00 %</td></tr><tr><td>2.00</td><td dir="ltr">8.00 %</td><td dir="ltr">4.00 %</td><td dir="ltr">2.00 %</td></tr><tr><td>3.00</td><td dir="ltr">12.00 %</td><td dir="ltr">6.00 %</td><td dir="ltr">3.00 %</td></tr><tr><td>4.00</td><td dir="ltr">16.00 %</td><td dir="ltr">8.00 %</td><td dir="ltr">4.00 %</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">什么是成本股息率？</div><div class="faq-a">年度股息除以您的买入价。</div></div>
   <div class="faq-item"><div class="faq-q">股息率越高越好吗？</div><div class="faq-a">不一定，可能来自股价下跌或不可持续的派息。</div></div>
   <div class="faq-item"><div class="faq-q">特别股息计入吗？</div><div class="faq-a">通常不计入，因为是一次性派发。</div></div>
+  <div class="faq-item"><div class="faq-q">每月想拿 500 股息需要投资多少？</div><div class="faq-a">按 4% 股息率、15% 股息税计算，约需 176,470.59：每年税前股息 7,058.82，税后每月 500。若股息每年增长 5%，约 14.2 年后收入翻倍。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"股息率计算器","item":"https://calcrely.com/zh/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"股息率计算器","url":"https://calcrely.com/zh/dividend-yield-calculator.html","description":"免费股息率计算器：把每月、每季或每年的派息换算为每股年度股息、股息率、年度和每月股息收入以及成本股息率。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算股息率？", "acceptedAnswer": {"@type": "Answer", "text": "用每股年度股息除以股价再乘以 100。"}}, {"@type": "Question", "name": "什么是成本股息率？", "acceptedAnswer": {"@type": "Answer", "text": "年度股息除以您的买入价。"}}, {"@type": "Question", "name": "股息率越高越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定，可能来自股价下跌或不可持续的派息。"}}, {"@type": "Question", "name": "特别股息计入吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常不计入，因为是一次性派发。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"股息率计算器","item":"https://calcrely.com/zh/dividend-yield-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"股息率计算器","url":"https://calcrely.com/zh/dividend-yield-calculator.html","description":"免费股息率计算器：把每月、每季或每年的派息换算为每股年度股息、股息率、年度和每月股息收入以及成本股息率。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算股息率？", "acceptedAnswer": {"@type": "Answer", "text": "用每股年度股息除以股价再乘以 100。"}}, {"@type": "Question", "name": "什么是成本股息率？", "acceptedAnswer": {"@type": "Answer", "text": "年度股息除以您的买入价。"}}, {"@type": "Question", "name": "股息率越高越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定，可能来自股价下跌或不可持续的派息。"}}, {"@type": "Question", "name": "特别股息计入吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常不计入，因为是一次性派发。"}}, {"@type": "Question", "name": "每月想拿 500 股息需要投资多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 4% 股息率、15% 股息税计算，约需 176,470.59：每年税前股息 7,058.82，税后每月 500。若股息每年增长 5%，约 14.2 年后收入翻倍。"}}]}</script>
 </body>
 </html>

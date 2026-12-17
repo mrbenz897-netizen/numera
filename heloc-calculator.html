@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>HELOC Calculator</h1>
   <p>A home equity line of credit lets you borrow against your home, usually paying only interest during the draw period and then principal plus interest. This calculator estimates the credit line and shows how much the payment can jump when repayment begins.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Equity = home value − mortgage. Credit line = home value × CLTV − mortgage. Draw-period payment = balance × rate ÷ 12 (interest only). Repayment payment = balance × r ÷ (1 − (1 + r)^−n) with r = rate ÷ 12 and n = repayment months. The rate is held constant; real HELOC rates are usually variable.</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HELOC Payoff Planner</h2></div>
+  <p class="desc">Want to clear the line faster than the bank requires? Enter the balance, the rate and what you can pay each month to see how long it takes and the interest it costs.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">Current HELOC balance</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">Interest rate (% per year)</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">Monthly payment you plan</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Paid off in</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>Number of payments</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total interest</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Interest in the first month</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each month interest of balance × rate ÷ 12 is added and your payment is subtracted; the last payment is smaller. The payment must be above the first month’s interest or the balance never falls. HELOC rates are usually variable, so rerun it when the rate changes; new draws are not included.</span></p>
+  <div hidden><span data-tr="hldNo">The payment must be more than the first month’s interest.</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>How a HELOC works</h2>
   <p>The CFPB describes a HELOC as a revolving line secured by your home: equity is the home value minus what you owe, and lenders lend against part of it. With a 450,000 home, 250,000 owed and an 85 % CLTV limit, the line is about 132,500. Many plans have a draw period (for example 10 years) followed by a repayment period of 10 or 20 years.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Balance drawn</th><th>Interest-only payment (draw period)</th><th>10-year repayment</th><th>20-year repayment</th></tr></thead><tbody><tr><td>25,000</td><td dir="ltr">177.08</td><td dir="ltr">309.96</td><td dir="ltr">216.96</td></tr><tr><td>50,000</td><td dir="ltr">354.17</td><td dir="ltr">619.93</td><td dir="ltr">433.91</td></tr><tr><td>75,000</td><td dir="ltr">531.25</td><td dir="ltr">929.89</td><td dir="ltr">650.87</td></tr><tr><td>100,000</td><td dir="ltr">708.33</td><td dir="ltr">1,239.86</td><td dir="ltr">867.82</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">What is the draw period?</div><div class="faq-a">The years (often 10) when you can borrow and usually pay interest only. After it, the repayment period begins.</div></div>
   <div class="faq-item"><div class="faq-q">How much will my payment rise?</div><div class="faq-a">On 50,000 at 8.5 %, from 354.17 interest-only to 433.91 over 20 years or 619.93 over 10 years.</div></div>
   <div class="faq-item"><div class="faq-q">Is a HELOC rate fixed?</div><div class="faq-a">Usually not — most HELOCs have variable rates, so your payment can change.</div></div>
+  <div class="faq-item"><div class="faq-q">How long will it take to pay off a 50,000 HELOC at 800 a month?</div><div class="faq-a">At 8.5% the first month’s interest is about 354.17, so 800 reduces the balance by roughly 446 at the start. It takes 83 payments, 6 years 11 months, with about 16,266.91 of interest, as long as the rate stays the same.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,7 +216,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HELOC Calculator","item":"https://calcrely.com/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HELOC Calculator","url":"https://calcrely.com/heloc-calculator.html","description":"Free HELOC calculator: estimate your home equity line of credit from home value, mortgage balance and CLTV limit.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can I borrow with a HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly home value × the lender’s CLTV limit minus your mortgage. 450,000 × 85 % − 250,000 = 132,500."}}, {"@type": "Question", "name": "What is the draw period?", "acceptedAnswer": {"@type": "Answer", "text": "The years (often 10) when you can borrow and usually pay interest only. After it, the repayment period begins."}}, {"@type": "Question", "name": "How much will my payment rise?", "acceptedAnswer": {"@type": "Answer", "text": "On 50,000 at 8.5 %, from 354.17 interest-only to 433.91 over 20 years or 619.93 over 10 years."}}, {"@type": "Question", "name": "Is a HELOC rate fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not — most HELOCs have variable rates, so your payment can change."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HELOC Calculator","item":"https://calcrely.com/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HELOC Calculator","url":"https://calcrely.com/heloc-calculator.html","description":"Free HELOC calculator: estimate your home equity line of credit from home value, mortgage balance and CLTV limit.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can I borrow with a HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly home value × the lender’s CLTV limit minus your mortgage. 450,000 × 85 % − 250,000 = 132,500."}}, {"@type": "Question", "name": "What is the draw period?", "acceptedAnswer": {"@type": "Answer", "text": "The years (often 10) when you can borrow and usually pay interest only. After it, the repayment period begins."}}, {"@type": "Question", "name": "How much will my payment rise?", "acceptedAnswer": {"@type": "Answer", "text": "On 50,000 at 8.5 %, from 354.17 interest-only to 433.91 over 20 years or 619.93 over 10 years."}}, {"@type": "Question", "name": "Is a HELOC rate fixed?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not — most HELOCs have variable rates, so your payment can change."}}, {"@type": "Question", "name": "How long will it take to pay off a 50,000 HELOC at 800 a month?", "acceptedAnswer": {"@type": "Answer", "text": "At 8.5% the first month’s interest is about 354.17, so 800 reduces the balance by roughly 446 at the start. It takes 83 payments, 6 years 11 months, with about 16,266.91 of interest, as long as the rate stays the same."}}]}</script>
 </body>
 </html>

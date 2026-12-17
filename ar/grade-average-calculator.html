@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
   <h1>حاسبة معدل الدرجات</h1>
   <p>اكتب درجاتك حتى الآن: بالنسبة المئوية أو من 10 أو من 20 أو أي نظام آخر. تعطيك الحاسبة متوسط درجاتك، والمتوسط الموزون إذا كانت لبعض الاختبارات أوزان أكبر، وكم درجة بقيمة معينة تحتاج لتصل إلى معدلك المستهدف.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">آخر تحديث: 16 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="gav">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المعدل = مجموع الدرجات ÷ عددها. ومع الأوزان: مجموع (الدرجة × الوزن) ÷ مجموع الأوزان. الدرجات المطلوبة: أصغر عدد صحيح k يجعل (المجموع + k × الدرجة القادمة) ÷ (العدد + k) يبلغ الهدف، ووزن كل درجة جديدة 1.</span></p>
 </div>
 
+<!--gdl-->
+<div class="calc" id="gdl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>المعدل بعد حذف أقل الدرجات</h2></div>
+  <p class="desc">بعض المعلمين يحذفون أسوأ اختبار أو اثنين. أدخل درجاتك وعدد ما يُحذف لترى معدلك الجديد.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gdlG">درجاتك مفصولة بمسافات</label><input id="gdlG" type="text" value="12 15 9 14 16 11" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gdlK">عدد الدرجات المحذوفة</label><input id="gdlK" type="number" step="1" min="0" value="1" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gdlD">الدرجة الأفضل هي</label><select id="gdlD"><option value="high" selected>الأعلى أفضل</option><option value="low">الأقل أفضل مثل 1 إلى 6</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المعدل الجديد</span><span class="big" id="gdlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>المعدل بكل الدرجات</span><b id="gdlO" dir="ltr">—</b></div>
+    <div class="rrow"><span>التغير</span><b id="gdlC" dir="ltr">—</b></div>
+    <div class="rrow"><span>الدرجات المحذوفة</span><b id="gdlR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gdlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحذف أسوأ الدرجات، أي الأقل، أو الأعلى إذا كانت الدرجة الأقل هي الأفضل، ثم يُحسب متوسط الباقي بأوزان متساوية. وإذا تساوت عدة درجات فلا يُحذف إلا العدد الذي طلبته. وراجع نظام المادة، فبعضها يحذف الاختبارات القصيرة فقط، أو يشترط تسليم كل الواجبات.</span></p>
+</div>
+<!--/gdl-->
+
 <article class="article"><div class="article-body">
   <h2>مثال: من 87.2 إلى 90</h2>
   <p>مجموع الدرجات 85 و90 و78 و95 و88 هو 436، فالمعدل 436 ÷ 5 = 87.2. وللوصول إلى 90 بدرجات كاملة (100) تحتاج k بحيث (436 + 100k) ÷ (5 + k) ≥ 90، أي k ≥ 1.4، فدرجتان كاملتان ترفعان المعدل إلى 90.86.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>درجات إضافية</th><th>إجمالي الدرجات</th><th>المعدل الجديد</th><th>تحقق الهدف</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">5</td><td dir="ltr">87.20</td><td dir="ltr">—</td></tr><tr><td>1</td><td dir="ltr">6</td><td dir="ltr">89.33</td><td dir="ltr">—</td></tr><tr><td>2</td><td dir="ltr">7</td><td dir="ltr">90.86</td><td dir="ltr">✓</td></tr><tr><td>3</td><td dir="ltr">8</td><td dir="ltr">92.00</td><td dir="ltr">✓</td></tr><tr><td>4</td><td dir="ltr">9</td><td dir="ltr">92.89</td><td dir="ltr">✓</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحسب المتوسط الموزون؟</div><div class="faq-a">اضرب كل درجة في وزنها، واجمع النواتج، ثم اقسم على مجموع الأوزان.</div></div>
   <div class="faq-item"><div class="faq-q">كم درجة أحتاج لرفع معدلي؟</div><div class="faq-a">أدخل المعدل المستهدف والدرجة المتوقعة، وتحسب الحاسبة أقل عدد من الدرجات يوصلك إليه.</div></div>
   <div class="faq-item"><div class="faq-q">هل تصلح لأي نظام درجات؟</div><div class="faq-a">نعم: النسبة المئوية أو من 10 أو من 20 أو من 5.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يرتفع معدلي إذا حُذفت أقل درجة؟</div><div class="faq-a">يتوقف ذلك على بُعد أقل درجة عن باقي الدرجات. فمع الدرجات 12 و15 و9 و14 و16 و11 يكون المعدل <span dir="ltr">12.83</span>، وبحذف الـ9 يصبح <span dir="ltr">13.6</span>، أي بزيادة <span dir="ltr">0.77</span> درجة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -189,7 +211,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة معدل الدرجات","item":"https://calcrely.com/ar/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة معدل الدرجات","url":"https://calcrely.com/ar/grade-average-calculator.html","description":"حاسبة معدل الدرجات مجانًا: احسب متوسط درجاتك والمتوسط الموزون بأي نظام درجات، وكم درجة كاملة تحتاج للوصول إلى المعدل الذي تريده.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب معدل درجاتي؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع الدرجات واقسم على عددها: 85 + 90 + 78 + 95 + 88 = 436، و436 ÷ 5 = 87.2."}}, {"@type": "Question", "name": "كيف أحسب المتوسط الموزون؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب كل درجة في وزنها، واجمع النواتج، ثم اقسم على مجموع الأوزان."}}, {"@type": "Question", "name": "كم درجة أحتاج لرفع معدلي؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل المعدل المستهدف والدرجة المتوقعة، وتحسب الحاسبة أقل عدد من الدرجات يوصلك إليه."}}, {"@type": "Question", "name": "هل تصلح لأي نظام درجات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم: النسبة المئوية أو من 10 أو من 20 أو من 5."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة معدل الدرجات","item":"https://calcrely.com/ar/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة معدل الدرجات","url":"https://calcrely.com/ar/grade-average-calculator.html","description":"حاسبة معدل الدرجات مجانًا: احسب متوسط درجاتك والمتوسط الموزون بأي نظام درجات، وكم درجة كاملة تحتاج للوصول إلى المعدل الذي تريده.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب معدل درجاتي؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع الدرجات واقسم على عددها: 85 + 90 + 78 + 95 + 88 = 436، و436 ÷ 5 = 87.2."}}, {"@type": "Question", "name": "كيف أحسب المتوسط الموزون؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب كل درجة في وزنها، واجمع النواتج، ثم اقسم على مجموع الأوزان."}}, {"@type": "Question", "name": "كم درجة أحتاج لرفع معدلي؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل المعدل المستهدف والدرجة المتوقعة، وتحسب الحاسبة أقل عدد من الدرجات يوصلك إليه."}}, {"@type": "Question", "name": "هل تصلح لأي نظام درجات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم: النسبة المئوية أو من 10 أو من 20 أو من 5."}}, {"@type": "Question", "name": "كم يرتفع معدلي إذا حُذفت أقل درجة؟", "acceptedAnswer": {"@type": "Answer", "text": "يتوقف ذلك على بُعد أقل درجة عن باقي الدرجات. فمع الدرجات 12 و15 و9 و14 و16 و11 يكون المعدل 12.83، وبحذف الـ9 يصبح 13.6، أي بزيادة 0.77 درجة."}}]}</script>
 </body>
 </html>

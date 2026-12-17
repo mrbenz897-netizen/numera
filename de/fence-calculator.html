@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>Zaunrechner</h1>
   <p>Einen Holz- oder Lattenzaun planen? Gesamtlänge, Pfostenabstand und Tore eingeben und eine Materialliste – Felder, Pfosten, Riegel und Latten – mit Kostenschätzung erhalten, damit die Bestellung auf Anhieb passt.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -128,6 +128,31 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Zaunlänge ohne Tore = Gesamtlänge − Tore × Torbreite. Felder = aufrunden (Länge ÷ Pfostenabstand). Pfosten = Felder + 1 + ein zusätzlicher Pfosten je Tor. Riegel = Felder × Riegel pro Feld. Latten = aufrunden (Länge ÷ (Lattenbreite + Abstand)), mit Umrechnung Fuß → Zoll (× 12) bzw. Meter → cm (× 100). Kosten = Gesamtlänge × Preis pro Längeneinheit.</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Beton für Zaunpfosten-Löcher</h2></div>
+  <p class="desc">Pfosten einbetonieren? Geben Sie Anzahl der Pfosten und Lochgröße ein und sehen Sie, wie viel Beton Sie brauchen. Beim Wechsel der Einheit werden die Werte umgerechnet.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">Einheiten</label><select id="fnpU"><option value="in" selected>Zoll, Ergiebigkeit in ft³</option><option value="cm">Zentimeter, Ergiebigkeit in Liter</option></select></div>
+    <div class="field"><label for="fnpN">Anzahl der Pfosten</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="fnpD">Lochdurchmesser</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="fnpH">Betontiefe im Loch</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fnpP">Pfostenbreite (Vierkant)</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="fnpY">Ergiebigkeit pro Sack (laut Sack)</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal"></div>
+    <div class="field"><label for="fnpW">Zuschlag für Verschnitt (%)</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Benötigte Säcke</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Beton pro Loch</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gesamt mit Zuschlag</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Gesamt in Kubikmetern</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Pro Loch = Zylinder (π × Durchmesser² ÷ 4 × Tiefe) minus der Pfostenanteil darin (Breite² × Tiefe). Als Faustregel gilt ein Loch von etwa dreifacher Pfostenbreite und einer Tiefe von einem Drittel bis zur Hälfte der Pfostenhöhe über dem Boden. Ein 25-kg-Sack Fertigbeton ergibt meist 11 bis 13 Liter – siehe Angabe auf dem Sack. Bei Kies im Lochboden nur die Betontiefe eingeben.</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>Wie viele Pfosten und Latten</h2>
   <p>Ein 30-m-Zaun ohne Tor mit Pfosten alle 2,5 m ergibt 12 Felder, 13 Pfosten, 24 Riegel bei zwei Riegeln pro Feld und 250 Latten von 9 cm Breite mit 3 cm Abstand. In Fuß: 150 ft mit einem 4-ft-Tor ergeben 19 Felder, 21 Pfosten und 292 Latten.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Gesamtlänge des Zauns</th><th>Felder</th><th>Pfosten (inkl. Torpfosten)</th><th>Riegel</th><th>Latten</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -150,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Welcher Pfostenabstand ist üblich?</div><div class="faq-a">Bei Holzzäunen meist 1,8 bis 2,4 m; bei Fertigelementen die Elementbreite.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viele Latten pro Meter?</div><div class="faq-a">Bei 9 cm Latte und 3 cm Abstand: 100 ÷ 12 ≈ 8,3 Latten pro Meter.</div></div>
   <div class="faq-item"><div class="faq-q">Gehören Tore zur Länge?</div><div class="faq-a">Die Gesamtlänge inklusive Toröffnungen eingeben; der Rechner zieht die Tore für Latten und Felder ab.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Säcke Beton brauche ich für 20 Zaunpfosten?</div><div class="faq-a">Für 8,9 cm breite Pfosten in Löchern mit 25,4 cm Durchmesser und 76,2 cm Betontiefe braucht jedes Loch etwa 32,6 Liter. 20 Löcher plus 10 % Zuschlag ergeben rund 717 Liter, also 43 Säcke bei 17 Litern Ergiebigkeit.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -191,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zaunrechner","item":"https://calcrely.com/de/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Zaunrechner","url":"https://calcrely.com/de/fence-calculator.html","description":"Kostenloser Zaunrechner: Zaunlänge, Pfostenabstand, Tore, Riegel und Lattenmaß eingeben – Anzahl Felder, Pfosten, Riegel und Latten plus geschätzte Kosten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Zaunpfosten brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Länge durch Pfostenabstand teilen, aufrunden, eins addieren und je Tor einen Pfosten dazu. 30 m bei 2,5 m Abstand = 12 Felder und 13 Pfosten."}}, {"@type": "Question", "name": "Welcher Pfostenabstand ist üblich?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Holzzäunen meist 1,8 bis 2,4 m; bei Fertigelementen die Elementbreite."}}, {"@type": "Question", "name": "Wie viele Latten pro Meter?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 9 cm Latte und 3 cm Abstand: 100 ÷ 12 ≈ 8,3 Latten pro Meter."}}, {"@type": "Question", "name": "Gehören Tore zur Länge?", "acceptedAnswer": {"@type": "Answer", "text": "Die Gesamtlänge inklusive Toröffnungen eingeben; der Rechner zieht die Tore für Latten und Felder ab."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zaunrechner","item":"https://calcrely.com/de/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Zaunrechner","url":"https://calcrely.com/de/fence-calculator.html","description":"Kostenloser Zaunrechner: Zaunlänge, Pfostenabstand, Tore, Riegel und Lattenmaß eingeben – Anzahl Felder, Pfosten, Riegel und Latten plus geschätzte Kosten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Zaunpfosten brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Länge durch Pfostenabstand teilen, aufrunden, eins addieren und je Tor einen Pfosten dazu. 30 m bei 2,5 m Abstand = 12 Felder und 13 Pfosten."}}, {"@type": "Question", "name": "Welcher Pfostenabstand ist üblich?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Holzzäunen meist 1,8 bis 2,4 m; bei Fertigelementen die Elementbreite."}}, {"@type": "Question", "name": "Wie viele Latten pro Meter?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 9 cm Latte und 3 cm Abstand: 100 ÷ 12 ≈ 8,3 Latten pro Meter."}}, {"@type": "Question", "name": "Gehören Tore zur Länge?", "acceptedAnswer": {"@type": "Answer", "text": "Die Gesamtlänge inklusive Toröffnungen eingeben; der Rechner zieht die Tore für Latten und Felder ab."}}, {"@type": "Question", "name": "Wie viele Säcke Beton brauche ich für 20 Zaunpfosten?", "acceptedAnswer": {"@type": "Answer", "text": "Für 8,9 cm breite Pfosten in Löchern mit 25,4 cm Durchmesser und 76,2 cm Betontiefe braucht jedes Loch etwa 32,6 Liter. 20 Löcher plus 10 % Zuschlag ergeben rund 717 Liter, also 43 Säcke bei 17 Litern Ergiebigkeit."}}]}</script>
 </body>
 </html>

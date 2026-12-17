@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>Генератор случайных чисел и жеребьёвка имён</h1>
   <p>Выберите диапазон и количество чисел и нажмите «Сгенерировать». Ниже вставьте список имён, чтобы случайно выбрать победителей — для розыгрышей, конкурсов, команд и очерёдности.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -135,6 +135,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Список перемешивается методом Фишера — Йетса с тем же надёжным источником случайности; первые имена после перемешивания — победители. Одно имя может выиграть только один раз за розыгрыш.</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Шансы выиграть в розыгрыше или лотерее</h2></div>
+  <p class="desc">Насколько вероятно совпадение? Укажите, сколько чисел в барабане, сколько выпадает (и отмечается в билете) и сколько должно совпасть.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">Чисел в барабане</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">Выпадает и отмечается</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">Нужно совпадений</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Шанс ровно на столько совпадений</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>В процентах</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Шанс на столько или больше</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Это гипергеометрическое распределение: (способы выбрать совпавшие числа × способы выбрать остальные из невыпавших) ÷ все возможные билеты. Бонусные шары и дополнительные поля не учитываются. Любая комбинация, даже 1 2 3 4 5 6, имеет ровно такой же шанс.</span></p>
+  <div hidden><span data-tr="lodIn">1 к {x}</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>Это действительно случайно?</h2>
   <p>Да. Генератор использует <b>crypto.getRandomValues</b> — источник случайности, который браузеры предоставляют для задач безопасности, например для создания ключей. Распространённый упрощённый способ — взять случайное число и остаток от деления — делает маленькие числа чуть вероятнее. Здесь этого нет: любое значение, которое дало бы такой перекос, отбрасывается и вытягивается заново, поэтому каждое число диапазона имеет одинаковый шанс.</p>
@@ -160,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">Честный ли это генератор?</div><div class="faq-a">Да. Он использует криптографический источник случайности браузера и убирает перекос остатка, поэтому все числа равновероятны.</div></div>
   <div class="faq-item"><div class="faq-q">Как выбрать победителя из списка имён?</div><div class="faq-a">Вставьте имена в жеребьёвку, по одному в строке, выберите число победителей и нажмите «Разыграть».</div></div>
   <div class="faq-item"><div class="faq-q">Сохраняется ли то, что я ввожу?</div><div class="faq-a">Нет. Всё работает в вашем браузере, на сервер ничего не отправляется.</div></div>
+  <div class="faq-item"><div class="faq-q">Каковы шансы выиграть в лотерее 6 из 49?</div><div class="faq-a">1 к 13 983 816 для всех шести чисел — столько существует возможных билетов. Угадать ровно три числа гораздо вероятнее — примерно 1 к 56,66, а три и больше — примерно 1 к 53,66.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -201,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Генератор случайных чисел и жеребьёвка имён","item":"https://calcrely.com/ru/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Генератор случайных чисел и жеребьёвка имён","url":"https://calcrely.com/ru/random-number-generator.html","description":"Бесплатный генератор случайных чисел: одно или несколько чисел в любом диапазоне, с повторами или без, а также жеребьёвка имён из списка для розыгрышей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как выбрать случайное число от 1 до 10?", "acceptedAnswer": {"@type": "Answer", "text": "Введите 1 как наименьшее и 10 как наибольшее число, оставьте «Сколько чисел» равным 1 и нажмите «Сгенерировать»."}}, {"@type": "Question", "name": "Может ли одно число выпасть дважды?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если не отмечено «Без повторов». С этой опцией каждое число выпадает только один раз."}}, {"@type": "Question", "name": "Честный ли это генератор?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Он использует криптографический источник случайности браузера и убирает перекос остатка, поэтому все числа равновероятны."}}, {"@type": "Question", "name": "Как выбрать победителя из списка имён?", "acceptedAnswer": {"@type": "Answer", "text": "Вставьте имена в жеребьёвку, по одному в строке, выберите число победителей и нажмите «Разыграть»."}}, {"@type": "Question", "name": "Сохраняется ли то, что я ввожу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Всё работает в вашем браузере, на сервер ничего не отправляется."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Генератор случайных чисел и жеребьёвка имён","item":"https://calcrely.com/ru/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Генератор случайных чисел и жеребьёвка имён","url":"https://calcrely.com/ru/random-number-generator.html","description":"Бесплатный генератор случайных чисел: одно или несколько чисел в любом диапазоне, с повторами или без, а также жеребьёвка имён из списка для розыгрышей.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как выбрать случайное число от 1 до 10?", "acceptedAnswer": {"@type": "Answer", "text": "Введите 1 как наименьшее и 10 как наибольшее число, оставьте «Сколько чисел» равным 1 и нажмите «Сгенерировать»."}}, {"@type": "Question", "name": "Может ли одно число выпасть дважды?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если не отмечено «Без повторов». С этой опцией каждое число выпадает только один раз."}}, {"@type": "Question", "name": "Честный ли это генератор?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Он использует криптографический источник случайности браузера и убирает перекос остатка, поэтому все числа равновероятны."}}, {"@type": "Question", "name": "Как выбрать победителя из списка имён?", "acceptedAnswer": {"@type": "Answer", "text": "Вставьте имена в жеребьёвку, по одному в строке, выберите число победителей и нажмите «Разыграть»."}}, {"@type": "Question", "name": "Сохраняется ли то, что я ввожу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Всё работает в вашем браузере, на сервер ничего не отправляется."}}, {"@type": "Question", "name": "Каковы шансы выиграть в лотерее 6 из 49?", "acceptedAnswer": {"@type": "Answer", "text": "1 к 13 983 816 для всех шести чисел — столько существует возможных билетов. Угадать ровно три числа гораздо вероятнее — примерно 1 к 56,66, а три и больше — примерно 1 к 53,66."}}]}</script>
 </body>
 </html>

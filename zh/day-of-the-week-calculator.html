@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M12 14v3l2 1"/></svg></div>
   <h1>星期几计算器</h1>
   <p>查询任意日期是星期几——生日、历史日期或未来的约会。还可得到 ISO 周日期、该日在一年中的序号以及当年剩余天数。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="dow">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>按公历（格里高利历）计算星期，并像 ISO 8601 一样对 1582 年启用前的日期向前推算。ISO 周日期：每周从星期一开始，第 1 周是包含当年第一个星期四的那一周，因此 12 月 29–31 日可能属于下一年第 1 周，1 月 1–3 日可能属于上一年最后一周。闰年：能被 4 整除，但整百年须能被 400 整除。</span></p>
 </div>
+
+<!--dwy-->
+<div class="calc" id="dwy">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>某个日期哪一年会落在指定的星期几？</h2></div>
+  <p class="desc">希望生日或纪念日正好是星期六？选择日期、星期几和起始年份，看看接下来哪些年份符合。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dwyD">日期（只看月和日）</label><input id="dwyD" type="date" value="2026-06-15"></div>
+    <div class="field"><label for="dwyW">星期几</label><select id="dwyW"><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6" selected>星期六</option><option value="0">星期日</option></select></div>
+    <div class="field"><label for="dwyY">起始年份</label><input id="dwyY" type="number" step="1" min="0" value="2026" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">下一次</span><span class="big" id="dwyN">—</span></div>
+    <div class="rrow"><span>接下来五个年份</span><b id="dwyL" dir="ltr">—</b></div>
+    <div class="rrow"><span>未来 100 年内的次数</span><b id="dwyC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dwyMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>同一日期每年往后推一个星期几，遇到 2 月 29 日后推两个，所以同一个星期几会在 5、6 或 11 年后再次出现。2 月 29 日只在闰年检查，大约每 28 年才会落在指定的星期几一次。</span></p>
+</div>
+<!--/dwy-->
 
 <article class="article"><div class="article-body">
   <h2>如何确定星期几</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">为什么 2024 年 12 月 30 日属于 2025 年第 1 周？</div><div class="faq-a">ISO 第 1 周是包含当年第一个星期四的那一周。2025 年 1 月 2 日是星期四，所以从 2024 年 12 月 30 日（星期一）开始的那一周是第 1 周。</div></div>
   <div class="faq-item"><div class="faq-q">如何判断闰年？</div><div class="faq-a">能被 4 整除，整百年还须能被 400 整除：2024 年和 2000 年是闰年，1900 年和 2100 年不是。</div></div>
   <div class="faq-item"><div class="faq-q">计算器适用于历史日期吗？</div><div class="faq-a">适用，范围为公元 1–9999 年（前推公历）。古代文献可能使用儒略历。</div></div>
+  <div class="faq-item"><div class="faq-q">6 月 15 日下一次是星期六是哪一年？</div><div class="faq-a">2030 年，之后是 2041、2047、2052 和 2058 年。从 2026 年算起，100 年内共有 13 次是星期六，接近每七年一次。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"星期几计算器","item":"https://calcrely.com/zh/day-of-the-week-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"星期几计算器","url":"https://calcrely.com/zh/day-of-the-week-calculator.html","description":"免费星期几计算器：选择任意日期，即可查看星期几、ISO 8601 周日期、一年中的第几天、当年剩余天数以及是否为闰年。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2000 年 1 月 1 日是星期几？", "acceptedAnswer": {"@type": "Answer", "text": "星期六。它是闰年的第 1 天，属于 ISO 周 1999-W52。"}}, {"@type": "Question", "name": "为什么 2024 年 12 月 30 日属于 2025 年第 1 周？", "acceptedAnswer": {"@type": "Answer", "text": "ISO 第 1 周是包含当年第一个星期四的那一周。2025 年 1 月 2 日是星期四，所以从 2024 年 12 月 30 日（星期一）开始的那一周是第 1 周。"}}, {"@type": "Question", "name": "如何判断闰年？", "acceptedAnswer": {"@type": "Answer", "text": "能被 4 整除，整百年还须能被 400 整除：2024 年和 2000 年是闰年，1900 年和 2100 年不是。"}}, {"@type": "Question", "name": "计算器适用于历史日期吗？", "acceptedAnswer": {"@type": "Answer", "text": "适用，范围为公元 1–9999 年（前推公历）。古代文献可能使用儒略历。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"星期几计算器","item":"https://calcrely.com/zh/day-of-the-week-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"星期几计算器","url":"https://calcrely.com/zh/day-of-the-week-calculator.html","description":"免费星期几计算器：选择任意日期，即可查看星期几、ISO 8601 周日期、一年中的第几天、当年剩余天数以及是否为闰年。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2000 年 1 月 1 日是星期几？", "acceptedAnswer": {"@type": "Answer", "text": "星期六。它是闰年的第 1 天，属于 ISO 周 1999-W52。"}}, {"@type": "Question", "name": "为什么 2024 年 12 月 30 日属于 2025 年第 1 周？", "acceptedAnswer": {"@type": "Answer", "text": "ISO 第 1 周是包含当年第一个星期四的那一周。2025 年 1 月 2 日是星期四，所以从 2024 年 12 月 30 日（星期一）开始的那一周是第 1 周。"}}, {"@type": "Question", "name": "如何判断闰年？", "acceptedAnswer": {"@type": "Answer", "text": "能被 4 整除，整百年还须能被 400 整除：2024 年和 2000 年是闰年，1900 年和 2100 年不是。"}}, {"@type": "Question", "name": "计算器适用于历史日期吗？", "acceptedAnswer": {"@type": "Answer", "text": "适用，范围为公元 1–9999 年（前推公历）。古代文献可能使用儒略历。"}}, {"@type": "Question", "name": "6 月 15 日下一次是星期六是哪一年？", "acceptedAnswer": {"@type": "Answer", "text": "2030 年，之后是 2041、2047、2052 和 2058 年。从 2026 年算起，100 年内共有 13 次是星期六，接近每七年一次。"}}]}</script>
 </body>
 </html>

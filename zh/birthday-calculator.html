@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 5.3 0 1.4 1.5 3.4 1.5 4.7 0 1.4 1.5 3.4 1.5 6 0"/><path d="M12 13V9M8 13v-3M16 13v-3"/><path d="M12 6.5c.8 0 1.2-.6 1.2-1.3S12 3 12 3s-1.2 1.5-1.2 2.2.4 1.3 1.2 1.3z"/></svg></div>
   <h1>生日计算器</h1>
   <p>输入出生日期，即可看到出生那天是星期几、下一个生日的倒计时、届时的年龄以及已经度过的天数。第二个日期留空则使用今天。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="bth">
@@ -120,6 +120,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>日期按 UTC 日历日处理，时区不会影响结果。精确年龄先数整年，再数整月，最后数剩余天数（借用上个月的天数）。若今年生日尚未到来，下一个生日即今年的生日，否则为明年的。2 月 29 日出生者在平年按 2 月 28 日计算。已度过天数 = 计算日期 − 出生日期。</span></p>
 </div>
+
+<!--bdw-->
+<div class="calc" id="bdw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>我哪天满某个年龄？</h2></div>
+  <p class="desc">在筹备 30、40 或 50 岁生日？输入出生日期和年龄，即可看到确切日期、星期几以及还有多久。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bdwD">出生日期</label><input id="bdwD" type="date" value="1990-06-15"></div>
+    <div class="field"><label for="bdwN">要满的年龄</label><input id="bdwN" type="number" step="1" min="0" value="40" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">满该年龄的日期</span><span class="big" id="bdwDate">—</span></div>
+    <div class="rrow"><span>星期</span><b id="bdwW">—</b></div>
+    <div class="rrow"><span>当天已活天数</span><b id="bdwDays" dir="ltr">—</b></div>
+    <div class="rrow"><span>距今天</span><b id="bdwLeft">—</b></div>
+    <p class="b3-msg" id="bdwMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>日期就是把出生日期的年份加上年龄。如上文所述，2 月 29 日出生的人在平年显示为 2 月 28 日。天数按公历日期计算，与出生时刻无关。</span></p>
+  <div hidden><span data-tr="bdwIn">{n} 天后</span><span data-tr="bdwAgo">{n} 天前</span><span data-tr="bdwNow">今天</span></div>
+</div>
+<!--/bdw-->
 
 <article class="article"><div class="article-body">
   <h2>2 月 29 日的生日</h2>
@@ -143,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">我出生那天是星期几？</div><div class="faq-a">计算器按格里高利历显示你出生日期对应的星期。</div></div>
   <div class="faq-item"><div class="faq-q">2 月 29 日出生的人何时过生日？</div><div class="faq-a">闰年在 2 月 29 日；其他年份本计算器使用 2 月 28 日，也有人选 3 月 1 日。</div></div>
   <div class="faq-item"><div class="faq-q">我已经活了多少天？</div><div class="faq-a">“已度过天数”统计从出生日期到计算日期的每一个日历日。</div></div>
+  <div class="faq-item"><div class="faq-q">我哪一天满 40 周岁？</div><div class="faq-a">把出生年份加 40。1990 年 6 月 15 日出生的人在 2030 年 6 月 15 日（星期六）满 40 周岁，当天已活 14,610 天：40 × 365 天再加 10 个闰日。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"生日计算器","item":"https://calcrely.com/zh/birthday-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"生日计算器","url":"https://calcrely.com/zh/birthday-calculator.html","description":"免费生日计算器：查看你出生那天是星期几、距下一个生日还有几天、下次生日满几岁、精确到年月日的年龄，以及已经度过了多少天。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "离我的生日还有几天？", "acceptedAnswer": {"@type": "Answer", "text": "输入出生日期，计算器会统计从今天（或所选日期）到下一个生日的天数。"}}, {"@type": "Question", "name": "我出生那天是星期几？", "acceptedAnswer": {"@type": "Answer", "text": "计算器按格里高利历显示你出生日期对应的星期。"}}, {"@type": "Question", "name": "2 月 29 日出生的人何时过生日？", "acceptedAnswer": {"@type": "Answer", "text": "闰年在 2 月 29 日；其他年份本计算器使用 2 月 28 日，也有人选 3 月 1 日。"}}, {"@type": "Question", "name": "我已经活了多少天？", "acceptedAnswer": {"@type": "Answer", "text": "“已度过天数”统计从出生日期到计算日期的每一个日历日。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"生日计算器","item":"https://calcrely.com/zh/birthday-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"生日计算器","url":"https://calcrely.com/zh/birthday-calculator.html","description":"免费生日计算器：查看你出生那天是星期几、距下一个生日还有几天、下次生日满几岁、精确到年月日的年龄，以及已经度过了多少天。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "离我的生日还有几天？", "acceptedAnswer": {"@type": "Answer", "text": "输入出生日期，计算器会统计从今天（或所选日期）到下一个生日的天数。"}}, {"@type": "Question", "name": "我出生那天是星期几？", "acceptedAnswer": {"@type": "Answer", "text": "计算器按格里高利历显示你出生日期对应的星期。"}}, {"@type": "Question", "name": "2 月 29 日出生的人何时过生日？", "acceptedAnswer": {"@type": "Answer", "text": "闰年在 2 月 29 日；其他年份本计算器使用 2 月 28 日，也有人选 3 月 1 日。"}}, {"@type": "Question", "name": "我已经活了多少天？", "acceptedAnswer": {"@type": "Answer", "text": "“已度过天数”统计从出生日期到计算日期的每一个日历日。"}}, {"@type": "Question", "name": "我哪一天满 40 周岁？", "acceptedAnswer": {"@type": "Answer", "text": "把出生年份加 40。1990 年 6 月 15 日出生的人在 2030 年 6 月 15 日（星期六）满 40 周岁，当天已活 14,610 天：40 × 365 天再加 10 个闰日。"}}]}</script>
 </body>
 </html>

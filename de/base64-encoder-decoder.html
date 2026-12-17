@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></div>
   <h1>Base64 kodieren & dekodieren</h1>
   <p>Fügen Sie Text ein, um ihn als Base64 zu kodieren, oder Base64, um es wieder in Text umzuwandeln. Der Text wird zuerst in UTF-8 umgewandelt, daher funktionieren Umlaute, Arabisch und Emojis. Für Tokens und Webadressen wählen Sie das URL-sichere Alphabet. Es wird nichts an einen Server gesendet.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="b64">
@@ -119,6 +119,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kodieren: Der Text wird in UTF-8-Bytes umgewandelt; je 3 Bytes (24 Bit) werden zu 4 Zeichen à 6 Bit aus dem 64-Zeichen-Alphabet, „=“ füllt die letzte Gruppe auf. Im URL-sicheren Modus wird + durch - und / durch _ ersetzt und die Auffüllung entfällt. Beim Dekodieren werden Zeichen außerhalb des Alphabets abgelehnt, wie RFC 4648 es verlangt.</span></p>
 </div>
+
+<!--bsz-->
+<div class="calc" id="bsz">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Base64-Größenrechner</h2></div>
+  <p class="desc">Wie groß wird eine Datei nach der Base64-Kodierung, etwa als E-Mail-Anhang, in einem JSON-Feld oder als Data-URI? Geben Sie die Originalgröße ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bszN">Originalgröße</label><input id="bszN" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="bszU">Einheit</label><select id="bszU"><option value="B" selected>Byte</option><option value="KiB">KiB (1.024 Byte)</option><option value="MiB">MiB (1.048.576 Byte)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Base64-Länge (Zeichen)</span><span class="big" id="bszO" dir="ltr">—</span></div>
+    <div class="rrow"><span>Füllzeichen „=“ am Ende</span><b id="bszP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Größenzuwachs</span><b id="bszX" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mit MIME-Zeilenumbrüchen (76 + CRLF)</span><b id="bszW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Als data:image/png;base64-URI</span><b id="bszD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bszMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Je 3 Byte werden 4 Zeichen, die Länge ist also 4 × ⌈Byte ÷ 3⌉, der Zuwachs rund 33 %. Ein übriges Byte ergibt „==“, zwei ergeben „=“. E-Mail (MIME) bricht alle 76 Zeichen mit CRLF um; base64url ohne Füllzeichen ist bis zu 2 Zeichen kürzer.</span></p>
+</div>
+<!--/bsz-->
 
 <article class="article"><div class="article-body">
   <h2>Was Base64 ist und wie es funktioniert</h2>
@@ -142,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Warum endet Base64 mit = oder ==?</div><div class="faq-a">Das ist Auffüllung: ein = bei 2 Bytes in der letzten Gruppe, zwei == bei 1 Byte, damit die Länge ein Vielfaches von 4 ist.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist base64url?</div><div class="faq-a">Eine Variante aus RFC 4648 mit - und _ statt + und /, sicher für URLs und Dateinamen; die Auffüllung entfällt meist.</div></div>
   <div class="faq-item"><div class="faq-q">Ist Base64 sicher?</div><div class="faq-a">Nein. Base64 ist eine Kodierung, keine Verschlüsselung – jeder kann sie umkehren.</div></div>
+  <div class="faq-item"><div class="faq-q">Um wie viel wird eine Datei durch Base64 größer?</div><div class="faq-a">Um etwa ein Drittel. Aus 1.000 Byte werden 1.336 Zeichen, 33,6 % mehr, mit „==“ am Ende, weil bei 1.000 ein Byte übrig bleibt. Mit E-Mail-Zeilenumbrüchen sind es 1.370 Zeichen, als PNG-Data-URI 1.358.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -183,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Base64 kodieren & dekodieren","item":"https://calcrely.com/de/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Base64 kodieren & dekodieren","url":"https://calcrely.com/de/base64-encoder-decoder.html","description":"Kostenloser Base64-Encoder und -Decoder: Text in Base64 umwandeln und zurück, mit UTF-8 für Umlaute und andere Sprachen, URL-sicherem base64url-Alphabet.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie dekodiere ich Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Wählen Sie „Base64 dekodieren → Text“ und fügen Sie die Zeichenkette ein; der Text erscheint sofort. Sind die Bytes kein Text, werden sie hexadezimal angezeigt."}}, {"@type": "Question", "name": "Warum endet Base64 mit = oder ==?", "acceptedAnswer": {"@type": "Answer", "text": "Das ist Auffüllung: ein = bei 2 Bytes in der letzten Gruppe, zwei == bei 1 Byte, damit die Länge ein Vielfaches von 4 ist."}}, {"@type": "Question", "name": "Was ist base64url?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Variante aus RFC 4648 mit - und _ statt + und /, sicher für URLs und Dateinamen; die Auffüllung entfällt meist."}}, {"@type": "Question", "name": "Ist Base64 sicher?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Base64 ist eine Kodierung, keine Verschlüsselung – jeder kann sie umkehren."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Base64 kodieren & dekodieren","item":"https://calcrely.com/de/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Base64 kodieren & dekodieren","url":"https://calcrely.com/de/base64-encoder-decoder.html","description":"Kostenloser Base64-Encoder und -Decoder: Text in Base64 umwandeln und zurück, mit UTF-8 für Umlaute und andere Sprachen, URL-sicherem base64url-Alphabet.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie dekodiere ich Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Wählen Sie „Base64 dekodieren → Text“ und fügen Sie die Zeichenkette ein; der Text erscheint sofort. Sind die Bytes kein Text, werden sie hexadezimal angezeigt."}}, {"@type": "Question", "name": "Warum endet Base64 mit = oder ==?", "acceptedAnswer": {"@type": "Answer", "text": "Das ist Auffüllung: ein = bei 2 Bytes in der letzten Gruppe, zwei == bei 1 Byte, damit die Länge ein Vielfaches von 4 ist."}}, {"@type": "Question", "name": "Was ist base64url?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Variante aus RFC 4648 mit - und _ statt + und /, sicher für URLs und Dateinamen; die Auffüllung entfällt meist."}}, {"@type": "Question", "name": "Ist Base64 sicher?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Base64 ist eine Kodierung, keine Verschlüsselung – jeder kann sie umkehren."}}, {"@type": "Question", "name": "Um wie viel wird eine Datei durch Base64 größer?", "acceptedAnswer": {"@type": "Answer", "text": "Um etwa ein Drittel. Aus 1.000 Byte werden 1.336 Zeichen, 33,6 % mehr, mit „==“ am Ende, weil bei 1.000 ein Byte übrig bleibt. Mit E-Mail-Zeilenumbrüchen sind es 1.370 Zeichen, als PNG-Data-URI 1.358."}}]}</script>
 </body>
 </html>

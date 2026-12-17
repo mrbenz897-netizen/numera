@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></div>
   <h1>Кодирование и декодирование Base64</h1>
   <p>Вставьте текст, чтобы закодировать его в Base64, или вставьте Base64, чтобы получить исходный текст. Текст сначала переводится в UTF-8, поэтому кириллица, арабский и эмодзи работают. Для токенов и веб-адресов выберите URL-безопасный алфавит. Ничего не отправляется на сервер.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="b64">
@@ -119,6 +119,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Кодирование: текст переводится в байты UTF-8; каждые 3 байта (24 бита) превращаются в 4 символа по 6 бит из алфавита из 64 символов, «=» дополняет последнюю группу. В URL-безопасном режиме + заменяется на -, / на _, дополнение убирается. При декодировании символы вне алфавита отклоняются, как требует RFC 4648.</span></p>
 </div>
+
+<!--bsz-->
+<div class="calc" id="bsz">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Калькулятор размера Base64</h2></div>
+  <p class="desc">Насколько вырастет файл после кодирования в Base64 — например, во вложении письма, поле JSON или data URI? Введите исходный размер.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bszN">Исходный размер</label><input id="bszN" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="bszU">Единица</label><select id="bszU"><option value="B" selected>байты</option><option value="KiB">КиБ (1024 байта)</option><option value="MiB">МиБ (1 048 576 байт)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Длина Base64 (символов)</span><span class="big" id="bszO" dir="ltr">—</span></div>
+    <div class="rrow"><span>Дополнение «=» в конце</span><b id="bszP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Прирост размера</span><b id="bszX" dir="ltr">—</b></div>
+    <div class="rrow"><span>С переносами строк MIME (76 + CRLF)</span><b id="bszW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Как data:image/png;base64 URI</span><b id="bszD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bszMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждые 3 байта превращаются в 4 символа, поэтому длина равна 4 × ⌈байты ÷ 3⌉, а прирост — около 33 %. Один оставшийся байт даёт «==», два — «=». В почте (MIME) строки переносятся каждые 76 символов с CRLF; base64url без дополнения короче не более чем на 2 символа.</span></p>
+</div>
+<!--/bsz-->
 
 <article class="article"><div class="article-body">
   <h2>Что такое Base64 и как он работает</h2>
@@ -142,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Почему Base64 заканчивается на = или ==?</div><div class="faq-a">Это дополнение: один = при 2 байтах в последней группе и два == при 1 байте, чтобы длина была кратна 4.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое base64url?</div><div class="faq-a">Вариант из RFC 4648 с - и _ вместо + и /, безопасный в URL и именах файлов; дополнение обычно опускается.</div></div>
   <div class="faq-item"><div class="faq-q">Безопасен ли Base64?</div><div class="faq-a">Нет. Это кодирование, а не шифрование: его может обратить кто угодно.</div></div>
+  <div class="faq-item"><div class="faq-q">Насколько увеличивается файл после кодирования Base64?</div><div class="faq-a">Примерно на треть. 1000 байт превращаются в 1336 символов — на 33,6 % больше, с «==» в конце, потому что остаётся один байт. С почтовыми переносами строк это 1370 символов, а как PNG data URI — 1358.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Кодирование и декодирование Base64","item":"https://calcrely.com/ru/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Кодирование и декодирование Base64","url":"https://calcrely.com/ru/base64-encoder-decoder.html","description":"Бесплатный кодировщик и декодер Base64: перевод текста в Base64 и обратно с поддержкой UTF-8 для кириллицы и арабского, URL-безопасный алфавит base64url.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как декодировать Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите «Декодировать Base64 → текст» и вставьте строку — текст появится сразу. Если байты не являются текстом, они показываются в шестнадцатеричном виде."}}, {"@type": "Question", "name": "Почему Base64 заканчивается на = или ==?", "acceptedAnswer": {"@type": "Answer", "text": "Это дополнение: один = при 2 байтах в последней группе и два == при 1 байте, чтобы длина была кратна 4."}}, {"@type": "Question", "name": "Что такое base64url?", "acceptedAnswer": {"@type": "Answer", "text": "Вариант из RFC 4648 с - и _ вместо + и /, безопасный в URL и именах файлов; дополнение обычно опускается."}}, {"@type": "Question", "name": "Безопасен ли Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это кодирование, а не шифрование: его может обратить кто угодно."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Кодирование и декодирование Base64","item":"https://calcrely.com/ru/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Кодирование и декодирование Base64","url":"https://calcrely.com/ru/base64-encoder-decoder.html","description":"Бесплатный кодировщик и декодер Base64: перевод текста в Base64 и обратно с поддержкой UTF-8 для кириллицы и арабского, URL-безопасный алфавит base64url.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как декодировать Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите «Декодировать Base64 → текст» и вставьте строку — текст появится сразу. Если байты не являются текстом, они показываются в шестнадцатеричном виде."}}, {"@type": "Question", "name": "Почему Base64 заканчивается на = или ==?", "acceptedAnswer": {"@type": "Answer", "text": "Это дополнение: один = при 2 байтах в последней группе и два == при 1 байте, чтобы длина была кратна 4."}}, {"@type": "Question", "name": "Что такое base64url?", "acceptedAnswer": {"@type": "Answer", "text": "Вариант из RFC 4648 с - и _ вместо + и /, безопасный в URL и именах файлов; дополнение обычно опускается."}}, {"@type": "Question", "name": "Безопасен ли Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это кодирование, а не шифрование: его может обратить кто угодно."}}, {"@type": "Question", "name": "Насколько увеличивается файл после кодирования Base64?", "acceptedAnswer": {"@type": "Answer", "text": "Примерно на треть. 1000 байт превращаются в 1336 символов — на 33,6 % больше, с «==» в конце, потому что остаётся один байт. С почтовыми переносами строк это 1370 символов, а как PNG data URI — 1358."}}]}</script>
 </body>
 </html>

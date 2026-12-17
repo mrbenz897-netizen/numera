@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h3M10 14h3M16 9h4"/><path d="M5.5 18V16M11.5 14v-2M18 9V6"/></svg></div>
   <h1>Zahlenfolgen-Rechner</h1>
   <p>Geben Sie das Anfangsglied und die konstante Differenz (arithmetisch) oder den konstanten Quotienten (geometrisch) ein und erhalten Sie das n-te Glied, die Summe der ersten n Glieder (Reihe) und die ersten Glieder der Folge.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="seq">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Arithmetisch: aₙ = a₁ + (n − 1)·d und sₙ = n·(a₁ + aₙ)/2. Geometrisch: aₙ = a₁·qⁿ⁻¹ und sₙ = a₁·(1 − qⁿ)/(1 − q), bzw. n·a₁ bei q = 1. Es werden bis zu 12 Glieder aufgelistet.</span></p>
 </div>
+
+<!--sqd-->
+<div class="calc" id="sqd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Regel einer Zahlenfolge finden</h2></div>
+  <p class="desc">Sie haben eine Zahlenreihe und suchen das Muster? Geben Sie mindestens drei Glieder mit Leerzeichen getrennt ein und erhalten Sie Regel, nächste Glieder und Formel.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sqdL">Glieder (mit Leerzeichen getrennt)</label><input id="sqdL" type="text" value="2 6 18 54" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Art</span><span class="big" id="sqdT">—</span></div>
+    <div class="rrow"><span>Nächste drei Glieder</span><b id="sqdN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Formel für das n-te Glied</span><b id="sqdF" dir="ltr">—</b></div>
+    <div class="rrow"><span>10. Glied</span><b id="sqd10" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sqdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Geprüft wird auf konstante Differenz (arithmetisch), konstanten Quotienten (geometrisch) und ab vier Gliedern auf konstante zweite Differenz (quadratisch, wie die Quadratzahlen). Es gibt viele weitere Muster – eine kurze Liste kann zu mehreren Regeln passen; mehr Glieder geben mehr Sicherheit.</span></p>
+  <div hidden><span data-tr="sqdA">Arithmetisch, Differenz {x}</span><span data-tr="sqdG">Geometrisch, Quotient {x}</span><span data-tr="sqdQ">Quadratisch, 2. Differenz {x}</span><span data-tr="sqdNo">Keine einfache Regel gefunden</span></div>
+</div>
+<!--/sqd-->
 
 <article class="article"><div class="article-body">
   <h2>Arithmetische und geometrische Folgen</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Wie berechnet man das n-te Glied einer geometrischen Folge?</div><div class="faq-a">Mit aₙ = a₁·qⁿ⁻¹. Für 3, 6, 12, … ist das 8. Glied 3·2⁷ = 384.</div></div>
   <div class="faq-item"><div class="faq-q">Wie groß ist die Summe der ersten n Glieder?</div><div class="faq-a">Arithmetisch: sₙ = n(a₁ + aₙ)/2. Geometrisch: sₙ = a₁(1 − qⁿ)/(1 − q) für q ≠ 1.</div></div>
   <div class="faq-item"><div class="faq-q">Darf der Quotient negativ oder ein Bruch sein?</div><div class="faq-a">Ja. Ein negativer Quotient lässt die Vorzeichen wechseln (1, −2, 4, −8, …); ein Quotient zwischen −1 und 1 lässt die Glieder gegen null schrumpfen.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie finde ich die nächste Zahl einer Folge?</div><div class="faq-a">Erst die Differenzen, dann die Quotienten ansehen. Bei 2, 6, 18, 54 ist jedes Glied das Dreifache des vorigen, die nächsten sind also 162, 486 und 1.458, und aₙ = 2 × 3ⁿ⁻¹. Bei 1, 4, 9, 16, 25 wachsen die Differenzen um 2 – die Folge ist quadratisch: aₙ = n².</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zahlenfolgen-Rechner","item":"https://calcrely.com/de/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Zahlenfolgen-Rechner","url":"https://calcrely.com/de/number-sequence-calculator.html","description":"Kostenloser Zahlenfolgen-Rechner: n-tes Glied und Summe der ersten n Glieder einer arithmetischen oder geometrischen Folge aus Anfangsglied und Differenz bzw. Quotient berechnen und die ersten Glieder anzeigen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man das n-te Glied einer arithmetischen Folge?", "acceptedAnswer": {"@type": "Answer", "text": "Mit aₙ = a₁ + (n − 1)·d. Für 2, 5, 8, … ist das 10. Glied 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Wie berechnet man das n-te Glied einer geometrischen Folge?", "acceptedAnswer": {"@type": "Answer", "text": "Mit aₙ = a₁·qⁿ⁻¹. Für 3, 6, 12, … ist das 8. Glied 3·2⁷ = 384."}}, {"@type": "Question", "name": "Wie groß ist die Summe der ersten n Glieder?", "acceptedAnswer": {"@type": "Answer", "text": "Arithmetisch: sₙ = n(a₁ + aₙ)/2. Geometrisch: sₙ = a₁(1 − qⁿ)/(1 − q) für q ≠ 1."}}, {"@type": "Question", "name": "Darf der Quotient negativ oder ein Bruch sein?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ein negativer Quotient lässt die Vorzeichen wechseln (1, −2, 4, −8, …); ein Quotient zwischen −1 und 1 lässt die Glieder gegen null schrumpfen."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Zahlenfolgen-Rechner","item":"https://calcrely.com/de/number-sequence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Zahlenfolgen-Rechner","url":"https://calcrely.com/de/number-sequence-calculator.html","description":"Kostenloser Zahlenfolgen-Rechner: n-tes Glied und Summe der ersten n Glieder einer arithmetischen oder geometrischen Folge aus Anfangsglied und Differenz bzw. Quotient berechnen und die ersten Glieder anzeigen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man das n-te Glied einer arithmetischen Folge?", "acceptedAnswer": {"@type": "Answer", "text": "Mit aₙ = a₁ + (n − 1)·d. Für 2, 5, 8, … ist das 10. Glied 2 + 9·3 = 29."}}, {"@type": "Question", "name": "Wie berechnet man das n-te Glied einer geometrischen Folge?", "acceptedAnswer": {"@type": "Answer", "text": "Mit aₙ = a₁·qⁿ⁻¹. Für 3, 6, 12, … ist das 8. Glied 3·2⁷ = 384."}}, {"@type": "Question", "name": "Wie groß ist die Summe der ersten n Glieder?", "acceptedAnswer": {"@type": "Answer", "text": "Arithmetisch: sₙ = n(a₁ + aₙ)/2. Geometrisch: sₙ = a₁(1 − qⁿ)/(1 − q) für q ≠ 1."}}, {"@type": "Question", "name": "Darf der Quotient negativ oder ein Bruch sein?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ein negativer Quotient lässt die Vorzeichen wechseln (1, −2, 4, −8, …); ein Quotient zwischen −1 und 1 lässt die Glieder gegen null schrumpfen."}}, {"@type": "Question", "name": "Wie finde ich die nächste Zahl einer Folge?", "acceptedAnswer": {"@type": "Answer", "text": "Erst die Differenzen, dann die Quotienten ansehen. Bei 2, 6, 18, 54 ist jedes Glied das Dreifache des vorigen, die nächsten sind also 162, 486 und 1.458, und aₙ = 2 × 3ⁿ⁻¹. Bei 1, 4, 9, 16, 25 wachsen die Differenzen um 2 – die Folge ist quadratisch: aₙ = n²."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
   <h1>Калькулятор оценок и среднего балла</h1>
   <p>Введите свои оценки — по пятибалльной, десятибалльной или любой другой шкале. Калькулятор покажет средний балл, средневзвешенный балл (если у оценок разный вес, как в электронном журнале) и сколько ещё пятёрок нужно до желаемой оценки в четверти.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Последнее обновление: 16 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="gav">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Средний балл = сумма оценок ÷ количество оценок. С весами: Σ(оценка × вес) ÷ Σ весов. Сколько оценок нужно: наименьшее целое k, при котором (сумма + k × новая оценка) ÷ (количество + k) не ниже цели; вес каждой новой оценки — 1.</span></p>
 </div>
 
+<!--gdl-->
+<div class="calc" id="gdl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Средний балл без худших оценок</h2></div>
+  <p class="desc">Некоторые преподаватели не учитывают худшую работу. Введите оценки и сколько отбросить — увидите новый средний балл.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gdlG">Ваши оценки (через пробел)</label><input id="gdlG" type="text" value="12 15 9 14 16 11" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="gdlK">Сколько отбросить</label><input id="gdlK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="gdlD">Лучшие оценки —</label><select id="gdlD"><option value="high" selected>Выше (баллы, %)</option><option value="low">Ниже (например, 1–6)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Новый средний балл</span><span class="big" id="gdlA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Средний по всем оценкам</span><b id="gdlO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Изменение</span><b id="gdlC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Отброшены</span><b id="gdlR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gdlMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Убираются худшие оценки (самые низкие, а если лучше низкая — самые высокие), остальные усредняются с равным весом. При одинаковых оценках убирается ровно указанное количество. Уточните правила курса: иногда это касается только контрольных или только при сдаче всех работ.</span></p>
+</div>
+<!--/gdl-->
+
 <article class="article"><div class="article-body">
   <h2>Пример: сколько пятёрок до 4,5</h2>
   <p>Оценки 5, 4, 4, 5, 3, 5 дают сумму 26, средний балл 26 ÷ 6 ≈ 4,33. Чтобы выйти на 4,5 пятёрками, нужно k, при котором (26 + 5k) ÷ (6 + k) ≥ 4,5, то есть k ≥ 2. После двух пятёрок средний балл ровно 4,5.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ещё оценок</th><th>Всего оценок</th><th>Новый средний балл</th><th>Цель достигнута</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">6</td><td dir="ltr">4,33</td><td dir="ltr">—</td></tr><tr><td>1</td><td dir="ltr">7</td><td dir="ltr">4,43</td><td dir="ltr">—</td></tr><tr><td>2</td><td dir="ltr">8</td><td dir="ltr">4,50</td><td dir="ltr">✓</td></tr><tr><td>3</td><td dir="ltr">9</td><td dir="ltr">4,56</td><td dir="ltr">✓</td></tr><tr><td>4</td><td dir="ltr">10</td><td dir="ltr">4,60</td><td dir="ltr">✓</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Как посчитать средневзвешенный балл?</div><div class="faq-a">Умножьте каждую оценку на её вес, сложите и разделите на сумму весов.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько пятёрок нужно, чтобы исправить оценку?</div><div class="faq-a">Укажите желаемый балл и оценку, которую рассчитываете получать, — калькулятор найдёт минимальное число таких оценок.</div></div>
   <div class="faq-item"><div class="faq-q">Подходит ли для десятибалльной шкалы?</div><div class="faq-a">Да, шкала может быть любой: 5, 10, 12 или 100 баллов.</div></div>
+  <div class="faq-item"><div class="faq-q">Насколько вырастет средний балл, если убрать худшую оценку?</div><div class="faq-a">Зависит от того, насколько она ниже остальных. При оценках 4, 5, 3, 4, 5 и 4 средний балл 4,17; без тройки — 4,4, то есть на 0,23 выше.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор оценок и среднего балла","item":"https://calcrely.com/ru/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор оценок и среднего балла","url":"https://calcrely.com/ru/grade-average-calculator.html","description":"Калькулятор оценок онлайн: средний балл и средневзвешенный балл по любой шкале, округление и сколько пятёрок (или четвёрок) нужно, чтобы выйти на 4,5 или другую цель.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать средний балл?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите все оценки и разделите на их количество: 5 + 4 + 4 + 5 + 3 + 5 = 26, 26 ÷ 6 ≈ 4,33."}}, {"@type": "Question", "name": "Как посчитать средневзвешенный балл?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте каждую оценку на её вес, сложите и разделите на сумму весов."}}, {"@type": "Question", "name": "Сколько пятёрок нужно, чтобы исправить оценку?", "acceptedAnswer": {"@type": "Answer", "text": "Укажите желаемый балл и оценку, которую рассчитываете получать, — калькулятор найдёт минимальное число таких оценок."}}, {"@type": "Question", "name": "Подходит ли для десятибалльной шкалы?", "acceptedAnswer": {"@type": "Answer", "text": "Да, шкала может быть любой: 5, 10, 12 или 100 баллов."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор оценок и среднего балла","item":"https://calcrely.com/ru/grade-average-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор оценок и среднего балла","url":"https://calcrely.com/ru/grade-average-calculator.html","description":"Калькулятор оценок онлайн: средний балл и средневзвешенный балл по любой шкале, округление и сколько пятёрок (или четвёрок) нужно, чтобы выйти на 4,5 или другую цель.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать средний балл?", "acceptedAnswer": {"@type": "Answer", "text": "Сложите все оценки и разделите на их количество: 5 + 4 + 4 + 5 + 3 + 5 = 26, 26 ÷ 6 ≈ 4,33."}}, {"@type": "Question", "name": "Как посчитать средневзвешенный балл?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте каждую оценку на её вес, сложите и разделите на сумму весов."}}, {"@type": "Question", "name": "Сколько пятёрок нужно, чтобы исправить оценку?", "acceptedAnswer": {"@type": "Answer", "text": "Укажите желаемый балл и оценку, которую рассчитываете получать, — калькулятор найдёт минимальное число таких оценок."}}, {"@type": "Question", "name": "Подходит ли для десятибалльной шкалы?", "acceptedAnswer": {"@type": "Answer", "text": "Да, шкала может быть любой: 5, 10, 12 или 100 баллов."}}, {"@type": "Question", "name": "Насколько вырастет средний балл, если убрать худшую оценку?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от того, насколько она ниже остальных. При оценках 4, 5, 3, 4, 5 и 4 средний балл 4,17; без тройки — 4,4, то есть на 0,23 выше."}}]}</script>
 </body>
 </html>

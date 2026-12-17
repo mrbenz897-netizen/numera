@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div>
   <h1>Calculateur de yards cubes</h1>
   <p>Aux États-Unis, le béton, la terre végétale, le gravier et le paillis se vendent au yard cube. Saisissez la taille et la profondeur de la zone — rectangulaire ou ronde — pour obtenir le volume en yards cubes, pieds cubes et mètres cubes, et la quantité à commander.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="cyd">
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Volume = longueur × largeur × profondeur (ou π × (diamètre ÷ 2)² × profondeur pour un cercle) × quantité, toutes dimensions converties en mètres par facteurs exacts (1 pi = 0,3048 m, 1 po = 0,0254 m). 1 yd³ = 27 pi³ = 0,764554857984 m³. Quantité à commander = volume × (1 + marge ÷ 100). Coût = quantité × prix par yd³ ou m³.</span></p>
 </div>
 
+<!--cyb-->
+<div class="calc" id="cyb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Poids, sacs et camions</h2></div>
+  <p class="desc">Vous connaissez le volume en yards cubes ? Voyez le poids approximatif du matériau, le nombre de sacs et le nombre de camions à commander.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cybV">Volume (yards cubes)</label><input id="cybV" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="cybM">Matériau</label><select id="cybM"><option value="2000">Terre végétale</option><option value="600">Paillis</option><option value="2800" selected>Gravier</option><option value="2700">Sable</option><option value="4000">Béton</option></select></div>
+    <div class="field"><label for="cybBs">Taille du sac (pieds cubes)</label><input id="cybBs" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="cybT">Capacité du camion (yards cubes)</label><input id="cybT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Poids approximatif (tonnes US)</span><span class="big" id="cybW" dir="ltr">—</span></div>
+    <div class="rrow"><span>Poids approximatif (tonnes)</span><b id="cybMt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Sacs nécessaires</span><b id="cybB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Camions</span><b id="cybTr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cybMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Poids secs courants par yard cube : terre végétale environ 2 000 lb, paillis environ 600 lb, gravier environ 2 800 lb, sable environ 2 700 lb et béton environ 4 000 lb. L’humidité et la granulométrie changent beaucoup ces valeurs : utilisez le chiffre du fournisseur si vous l’avez et vérifiez la charge utile du camion, pas seulement son volume. Un yard cube vaut 27 pieds cubes (0,765 m³).</span></p>
+</div>
+<!--/cyb-->
+
 <article class="article"><div class="article-body">
   <h2>Yards cubes à partir de pieds et pouces</h2>
   <p>Une zone de 10 × 10 pi sur 4 po de profondeur contient 10 × 10 × (4 ÷ 12) = 33,33 pi³, soit 1,23 yard cube (0,94 m³). Avec 10 % de marge, commandez environ 1,36 yd³ ; à 150 le yard, cela fait environ 203,70. En métrique : 3 × 3 m sur 10 cm = 0,9 m³ ou 1,18 yd³.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Profondeur sur 100 pi²</th><th>yd³</th><th>ft³</th><th>m³</th></tr></thead><tbody><tr><td>2 in</td><td dir="ltr">0,62</td><td dir="ltr">16,67</td><td dir="ltr">0,47</td></tr><tr><td>3 in</td><td dir="ltr">0,93</td><td dir="ltr">25,00</td><td dir="ltr">0,71</td></tr><tr><td>4 in</td><td dir="ltr">1,23</td><td dir="ltr">33,33</td><td dir="ltr">0,94</td></tr><tr><td>6 in</td><td dir="ltr">1,85</td><td dir="ltr">50,00</td><td dir="ltr">1,42</td></tr><tr><td>12 in</td><td dir="ltr">3,70</td><td dir="ltr">100,00</td><td dir="ltr">2,83</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Combien de pieds cubes dans un yard cube ?</div><div class="faq-a">Exactement 27, car 1 yard = 3 pieds et 3 × 3 × 3 = 27.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle surface couvre un yard cube ?</div><div class="faq-a">Environ 324 pi² sur 1 po, 108 pi² sur 3 po et 81 pi² sur 4 po.</div></div>
   <div class="faq-item"><div class="faq-q">Comment convertir des yards cubes en mètres cubes ?</div><div class="faq-a">Multipliez par 0,764554857984 ; 1 m³ ≈ 1,308 yd³.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien pèsent 5 yards cubes de gravier ?</div><div class="faq-a">Environ 7 tonnes US (6,35 tonnes) à raison d’environ 2 800 lb par yard cube. En sacs de 2 pieds cubes, il en faudrait 68 : pour une telle quantité, un camion revient généralement moins cher.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de yards cubes","item":"https://calcrely.com/fr/cubic-yard-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de yards cubes","url":"https://calcrely.com/fr/cubic-yard-calculator.html","description":"Calculateur de yards cubes gratuit : longueur, largeur (ou diamètre) et profondeur en pieds, pouces, yards ou mètres pour obtenir yd³, pi³ et m³.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer des yards cubes ?", "acceptedAnswer": {"@type": "Answer", "text": "Longueur × largeur × profondeur en pieds donne des pieds cubes ; divisez par 27. 10 × 10 pi sur 4 po = 33,33 ÷ 27 = 1,23 yd³."}}, {"@type": "Question", "name": "Combien de pieds cubes dans un yard cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 27, car 1 yard = 3 pieds et 3 × 3 × 3 = 27."}}, {"@type": "Question", "name": "Quelle surface couvre un yard cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 324 pi² sur 1 po, 108 pi² sur 3 po et 81 pi² sur 4 po."}}, {"@type": "Question", "name": "Comment convertir des yards cubes en mètres cubes ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez par 0,764554857984 ; 1 m³ ≈ 1,308 yd³."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de yards cubes","item":"https://calcrely.com/fr/cubic-yard-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de yards cubes","url":"https://calcrely.com/fr/cubic-yard-calculator.html","description":"Calculateur de yards cubes gratuit : longueur, largeur (ou diamètre) et profondeur en pieds, pouces, yards ou mètres pour obtenir yd³, pi³ et m³.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer des yards cubes ?", "acceptedAnswer": {"@type": "Answer", "text": "Longueur × largeur × profondeur en pieds donne des pieds cubes ; divisez par 27. 10 × 10 pi sur 4 po = 33,33 ÷ 27 = 1,23 yd³."}}, {"@type": "Question", "name": "Combien de pieds cubes dans un yard cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 27, car 1 yard = 3 pieds et 3 × 3 × 3 = 27."}}, {"@type": "Question", "name": "Quelle surface couvre un yard cube ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 324 pi² sur 1 po, 108 pi² sur 3 po et 81 pi² sur 4 po."}}, {"@type": "Question", "name": "Comment convertir des yards cubes en mètres cubes ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez par 0,764554857984 ; 1 m³ ≈ 1,308 yd³."}}, {"@type": "Question", "name": "Combien pèsent 5 yards cubes de gravier ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 7 tonnes US (6,35 tonnes) à raison d’environ 2 800 lb par yard cube. En sacs de 2 pieds cubes, il en faudrait 68 : pour une telle quantité, un camion revient généralement moins cher."}}]}</script>
 </body>
 </html>

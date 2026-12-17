@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5L6 3 4 9l3 1"/><path d="M14 5l4-2 2 6-3 1"/><path d="M7 10c0 6 2 10 5 10s5-4 5-10c0-3-2-5-5-5s-5 2-5 5z"/><circle cx="10" cy="11" r=".5"/><circle cx="14" cy="11" r=".5"/><path d="M11 15h2l-1 1z"/></svg></div>
   <h1>狗年龄计算器</h1>
   <p>狗的一岁真的等于人的七岁吗？并不完全是。狗在头两年成熟极快，之后衰老变慢。本计算器把 2020 年研究中的 DNA 公式与兽医经验规则进行对比，并显示您爱犬的生命阶段。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="dga">
@@ -120,6 +120,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>表观遗传公式（Wang 等，Cell Systems 2020）：人类年龄 = 16 × ln(狗的年龄) + 31，ln 为自然对数。AVMA/AKC 规则：第一年相当于 15 岁，第二年再加 9（共 24），此后每年约加 5。旧规则：狗龄 × 7。老年起点：小型和中型犬约 7 岁，大型犬 6 岁，巨型犬 5 岁。</span></p>
 </div>
+
+<!--dgp-->
+<div class="calc" id="dgp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>人类年龄换算狗狗年龄</h2></div>
+  <p class="desc">反过来算：输入人类年龄，按上文两种方法看看处于同一人生阶段的狗狗是几岁。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dgpH">人类年龄（岁）</label><input id="dgpH" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">狗狗年龄（表观遗传公式）</span><span class="big" id="dgpE">—</span></div>
+    <div class="rrow"><span>狗狗年龄（兽医经验法则）</span><b id="dgpV">—</b></div>
+    <div class="rrow"><span>此时每 1 狗年相当于的人类年数</span><b id="dgpR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dgpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>把上文的表观遗传公式反过来：狗狗年龄 = e^((人类年龄 − 31) ÷ 16)。兽医经验法则同样反推：狗狗第 1 年相当于 15 个人类年，第 2 年 9 年，之后每年 5 年。超过约 20 狗年的结果不显示，因为很少有狗能活这么久。</span></p>
+  <div hidden><span data-tr="dgpBig">超出狗狗的一般寿命</span></div>
+</div>
+<!--/dgp-->
 
 <article class="article"><div class="article-body">
   <h2>为什么“× 7”不对</h2>
@@ -143,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">狗的一岁等于人的七岁吗？</div><div class="faq-a">不是。狗在头两年衰老最快：1 岁的狗按不同方法约相当于 15–31 岁的人。</div></div>
   <div class="faq-item"><div class="faq-q">表观遗传公式是什么？</div><div class="faq-a">人类年龄 = 16 × ln(狗的年龄) + 31，出自 Wang 等（Cell Systems，2020），基于拉布拉多犬。</div></div>
   <div class="faq-item"><div class="faq-q">狗几岁算老年？</div><div class="faq-a">小型犬约 7 岁，大型犬约 5–6 岁。</div></div>
+  <div class="faq-item"><div class="faq-q">相当于 60 岁老人的狗狗是几岁？</div><div class="faq-a">按表观遗传公式约 6 岁 2 个月，按兽医经验法则约 9 岁 2 个月。在这个年龄，按表观遗传公式狗狗每长 1 岁约相当于人类 2.6 岁。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"狗年龄计算器","item":"https://calcrely.com/zh/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"狗年龄计算器","url":"https://calcrely.com/zh/dog-age-calculator.html","description":"免费狗年龄计算器：用 2020 年表观遗传公式（16 ln(年龄) + 31）和 AVMA/AKC 规则把狗的年龄换算为人类年龄，并给出旧的 ×7 估算、生命阶段以及何时进入老年。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我的狗相当于人类几岁？", "acceptedAnswer": {"@type": "Answer", "text": "按 DNA 公式，4 岁的狗约相当于 53 岁；按 AVMA 规则约为 34 岁。"}}, {"@type": "Question", "name": "狗的一岁等于人的七岁吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。狗在头两年衰老最快：1 岁的狗按不同方法约相当于 15–31 岁的人。"}}, {"@type": "Question", "name": "表观遗传公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "人类年龄 = 16 × ln(狗的年龄) + 31，出自 Wang 等（Cell Systems，2020），基于拉布拉多犬。"}}, {"@type": "Question", "name": "狗几岁算老年？", "acceptedAnswer": {"@type": "Answer", "text": "小型犬约 7 岁，大型犬约 5–6 岁。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"狗年龄计算器","item":"https://calcrely.com/zh/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"狗年龄计算器","url":"https://calcrely.com/zh/dog-age-calculator.html","description":"免费狗年龄计算器：用 2020 年表观遗传公式（16 ln(年龄) + 31）和 AVMA/AKC 规则把狗的年龄换算为人类年龄，并给出旧的 ×7 估算、生命阶段以及何时进入老年。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我的狗相当于人类几岁？", "acceptedAnswer": {"@type": "Answer", "text": "按 DNA 公式，4 岁的狗约相当于 53 岁；按 AVMA 规则约为 34 岁。"}}, {"@type": "Question", "name": "狗的一岁等于人的七岁吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。狗在头两年衰老最快：1 岁的狗按不同方法约相当于 15–31 岁的人。"}}, {"@type": "Question", "name": "表观遗传公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "人类年龄 = 16 × ln(狗的年龄) + 31，出自 Wang 等（Cell Systems，2020），基于拉布拉多犬。"}}, {"@type": "Question", "name": "狗几岁算老年？", "acceptedAnswer": {"@type": "Answer", "text": "小型犬约 7 岁，大型犬约 5–6 岁。"}}, {"@type": "Question", "name": "相当于 60 岁老人的狗狗是几岁？", "acceptedAnswer": {"@type": "Answer", "text": "按表观遗传公式约 6 岁 2 个月，按兽医经验法则约 9 岁 2 个月。在这个年龄，按表观遗传公式狗狗每长 1 岁约相当于人类 2.6 岁。"}}]}</script>
 </body>
 </html>

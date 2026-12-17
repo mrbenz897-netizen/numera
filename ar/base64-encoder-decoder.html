@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></div>
   <h1>ترميز وفك ترميز Base64</h1>
   <p>الصق نصًا لترميزه بصيغة Base64، أو الصق Base64 لفكه وإرجاعه نصًا. يُحوَّل النص أولًا إلى UTF-8، لذلك تعمل العربية والرموز التعبيرية. اختر الأبجدية الآمنة للروابط للرموز (tokens) وعناوين الويب. لا يُرسل أي شيء إلى خادم.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="b64">
@@ -121,6 +121,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الترميز: يُحوَّل النص إلى بايتات UTF-8، وكل 3 بايتات (24 بت) تصبح 4 حروف كل منها 6 بتات من أبجدية من 64 حرفًا، وتُكمَّل المجموعة الأخيرة بعلامة "=". في الوضع الآمن للروابط يُستبدل + بـ - و/ بـ _ ويُحذف الحشو. عند فك الترميز تُرفض الحروف غير الموجودة في الأبجدية كما يشترط RFC 4648.</span></p>
 </div>
+
+<!--bsz-->
+<div class="calc" id="bsz">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حساب حجم <span dir="ltr">Base64</span></h2></div>
+  <p class="desc">كم سيكبر حجم الملف بعد ترميزه بـ<span dir="ltr">Base64</span>، مثلًا في مرفق بريد أو حقل JSON أو رابط بيانات؟ أدخل الحجم الأصلي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bszN">الحجم الأصلي</label><input id="bszN" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="bszU">الوحدة</label><select id="bszU"><option value="B" selected>بايت</option><option value="KiB">كيبي بايت = 1024 بايت</option><option value="MiB">ميبي بايت = 1048576 بايت</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">طول الناتج بالحروف</span><span class="big" id="bszO" dir="ltr">—</span></div>
+    <div class="rrow"><span>علامات الحشو = في النهاية</span><b id="bszP" dir="ltr">—</b></div>
+    <div class="rrow"><span>نسبة الزيادة</span><b id="bszX" dir="ltr">—</b></div>
+    <div class="rrow"><span>مع فواصل أسطر البريد كل 76 حرفًا</span><b id="bszW" dir="ltr">—</b></div>
+    <div class="rrow"><span>كرابط بيانات لصورة <span dir="ltr">PNG</span></span><b id="bszD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bszMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>كل 3 بايتات تصبح 4 حروف، فيكون الطول = 4 × عدد مجموعات البايتات الثلاثية مقربًا لأعلى، والزيادة نحو <span dir="ltr">33%</span>. والبايت الواحد المتبقي يضيف علامتي حشو، والبايتان يضيفان علامة واحدة. والبريد الإلكتروني يقسم الأسطر كل 76 حرفًا مع فاصل سطر من حرفين، أما <span dir="ltr">base64url</span> بدون حشو فأقصر بحرفين على الأكثر.</span></p>
+</div>
+<!--/bsz-->
 
 <article class="article"><div class="article-body">
   <h2>ما هو Base64 وكيف يعمل</h2>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">لماذا ينتهي Base64 بعلامة = أو ==؟</div><div class="faq-a">علامة = هي حشو يضاف عندما تحتوي آخر مجموعة على بايتين (علامة واحدة) أو بايت واحد (علامتان) ليصبح طول الناتج من مضاعفات 4.</div></div>
   <div class="faq-item"><div class="faq-q">ما هو base64url؟</div><div class="faq-a">صيغة من RFC 4648 تستخدم - و_ بدل + و/ لتكون آمنة في الروابط وأسماء الملفات، وغالبًا بدون حشو.</div></div>
   <div class="faq-item"><div class="faq-q">هل Base64 آمن؟</div><div class="faq-a">لا، فهو ترميز وليس تشفيرًا، ويمكن لأي شخص عكسه.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يزيد حجم الملف بعد ترميزه بـ<span dir="ltr">Base64</span>؟</div><div class="faq-a">نحو الثلث، فالـ1000 بايت تصبح 1336 حرفًا، أي بزيادة <span dir="ltr">33.6%</span>، وتنتهي بعلامتي حشو لأن قسمة 1000 على 3 تترك بايتًا واحدًا. ومع فواصل أسطر البريد يصبح الطول 1370 حرفًا، وكرابط بيانات لصورة <span dir="ltr">PNG</span> يصبح 1358 حرفًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"ترميز وفك ترميز Base64","item":"https://calcrely.com/ar/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"ترميز وفك ترميز Base64","url":"https://calcrely.com/ar/base64-encoder-decoder.html","description":"أداة Base64 مجانية: حوّل النص إلى Base64 وبالعكس مع دعم UTF-8 للعربية وغيرها، وأبجدية base64url الآمنة للروابط، وحجم المدخل والناتج، وتحقق صارم من صحة الترميز. تعمل داخل متصفحك.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أفك ترميز Base64؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «فك Base64 ← نص» والصق النص المرمّز فيظهر الناتج فورًا، وإذا لم تكن البايتات نصًا تُعرض بالنظام الست عشري."}}, {"@type": "Question", "name": "لماذا ينتهي Base64 بعلامة = أو ==؟", "acceptedAnswer": {"@type": "Answer", "text": "علامة = هي حشو يضاف عندما تحتوي آخر مجموعة على بايتين (علامة واحدة) أو بايت واحد (علامتان) ليصبح طول الناتج من مضاعفات 4."}}, {"@type": "Question", "name": "ما هو base64url؟", "acceptedAnswer": {"@type": "Answer", "text": "صيغة من RFC 4648 تستخدم - و_ بدل + و/ لتكون آمنة في الروابط وأسماء الملفات، وغالبًا بدون حشو."}}, {"@type": "Question", "name": "هل Base64 آمن؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فهو ترميز وليس تشفيرًا، ويمكن لأي شخص عكسه."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"ترميز وفك ترميز Base64","item":"https://calcrely.com/ar/base64-encoder-decoder.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"ترميز وفك ترميز Base64","url":"https://calcrely.com/ar/base64-encoder-decoder.html","description":"أداة Base64 مجانية: حوّل النص إلى Base64 وبالعكس مع دعم UTF-8 للعربية وغيرها، وأبجدية base64url الآمنة للروابط، وحجم المدخل والناتج، وتحقق صارم من صحة الترميز. تعمل داخل متصفحك.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أفك ترميز Base64؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «فك Base64 ← نص» والصق النص المرمّز فيظهر الناتج فورًا، وإذا لم تكن البايتات نصًا تُعرض بالنظام الست عشري."}}, {"@type": "Question", "name": "لماذا ينتهي Base64 بعلامة = أو ==؟", "acceptedAnswer": {"@type": "Answer", "text": "علامة = هي حشو يضاف عندما تحتوي آخر مجموعة على بايتين (علامة واحدة) أو بايت واحد (علامتان) ليصبح طول الناتج من مضاعفات 4."}}, {"@type": "Question", "name": "ما هو base64url؟", "acceptedAnswer": {"@type": "Answer", "text": "صيغة من RFC 4648 تستخدم - و_ بدل + و/ لتكون آمنة في الروابط وأسماء الملفات، وغالبًا بدون حشو."}}, {"@type": "Question", "name": "هل Base64 آمن؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فهو ترميز وليس تشفيرًا، ويمكن لأي شخص عكسه."}}, {"@type": "Question", "name": "كم يزيد حجم الملف بعد ترميزه بـBase64؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو الثلث، فالـ1000 بايت تصبح 1336 حرفًا، أي بزيادة 33.6%، وتنتهي بعلامتي حشو لأن قسمة 1000 على 3 تترك بايتًا واحدًا. ومع فواصل أسطر البريد يصبح الطول 1370 حرفًا، وكرابط بيانات لصورة PNG يصبح 1358 حرفًا."}}]}</script>
 </body>
 </html>

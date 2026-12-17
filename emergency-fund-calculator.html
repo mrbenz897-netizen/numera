@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
   <h1>Emergency Fund Calculator</h1>
   <p>How big should your emergency fund be? Enter your essential monthly costs — housing, utilities, food, transportation, insurance and minimum debt payments — and the number of months you want to cover to get a savings target and a timeline to reach it.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Results are estimates for general information only and are not financial, tax or investment advice. Rates, prices and fees vary, so confirm important numbers with your bank or a qualified adviser before deciding.</span> <a href="disclaimer.html" data-i18n="ymylMore">Read our full disclaimer</a></p>
 
@@ -131,6 +131,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Monthly essentials = sum of the expense fields. Target = monthly essentials × months. Still to save = target − current savings (not below zero). Coverage = savings ÷ monthly essentials. Months to goal = still to save ÷ monthly saving, rounded up.</span></p>
 </div>
 
+<!--efm-->
+<div class="calc" id="efm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>How Long Would Your Fund Last?</h2></div>
+  <p class="desc">If you lost your job tomorrow, you would probably still have some income, such as unemployment benefit or a partner’s salary, and you could cut back. See how many months your savings would really last.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="efmF">Emergency savings</label><input id="efmF" type="number" step="any" min="0" value="15000" inputmode="decimal"></div>
+    <div class="field"><label for="efmE">Essential spending per month</label><input id="efmE" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="efmI">Income still coming in per month</label><input id="efmI" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="efmC">Spending you could cut (%)</label><input id="efmC" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Your savings last</span><span class="big" id="efmM">—</span></div>
+    <div class="rrow"><span>Monthly shortfall</span><b id="efmG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Saved each month by cutting</span><b id="efmS" dir="ltr">—</b></div>
+    <div class="rrow"><span>With those cuts</span><b id="efmMc">—</b></div>
+    <p class="b3-msg" id="efmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Months = savings ÷ (spending − income). The cut is applied to essential spending only. It ignores interest on the savings and assumes spending and income stay level, so treat the result as a guide and keep a margin.</span></p>
+  <div hidden><span data-tr="efmMo">{n} months</span><span data-tr="efmInf">Indefinitely: income covers the costs</span></div>
+</div>
+<!--/efm-->
+
 <article class="article"><div class="article-body">
   <h2>How much do you need?</h2>
   <p>There is no single right number: the CFPB suggests basing your goal on the unexpected expenses you have actually had — car repairs, medical bills, a broken appliance, a gap in income. Many people use 3 to 6 months of essential expenses as a target. In the default example the essentials are 3,250 a month, so 3 months is 9,750 and 6 months is 19,500.</p>
@@ -153,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">What counts as essential expenses?</div><div class="faq-a">Housing, utilities, groceries, transportation, insurance, minimum debt payments and other bills you cannot pause.</div></div>
   <div class="faq-item"><div class="faq-q">How long will it take to build?</div><div class="faq-a">Divide what is missing by what you can save each month: 16,500 ÷ 400 ≈ 42 months in the example.</div></div>
   <div class="faq-item"><div class="faq-q">Should I pay off debt or save first?</div><div class="faq-a">Many people first build a small starter fund so a surprise bill does not go on a credit card, then split extra money between debt and savings.</div></div>
+  <div class="faq-item"><div class="faq-q">How long would 15,000 of savings last if I lost my job?</div><div class="faq-a">It depends on the gap, not on your full spending. With 3,000 of essentials and 1,000 of benefit still coming in, the gap is 2,000 a month, so 15,000 lasts 7.5 months. Cutting spending by 10% stretches it to about 8.8 months.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,7 +218,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Emergency Fund Calculator","item":"https://calcrely.com/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Emergency Fund Calculator","url":"https://calcrely.com/emergency-fund-calculator.html","description":"Free emergency fund calculator: add up your essential monthly expenses, choose how many months to cover, and see your target emergency fund.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should be in an emergency fund?", "acceptedAnswer": {"@type": "Answer", "text": "Base it on your own unexpected costs; a common target is 3 to 6 months of essential expenses. With essentials of 3,250 a month that is 9,750 to 19,500."}}, {"@type": "Question", "name": "What counts as essential expenses?", "acceptedAnswer": {"@type": "Answer", "text": "Housing, utilities, groceries, transportation, insurance, minimum debt payments and other bills you cannot pause."}}, {"@type": "Question", "name": "How long will it take to build?", "acceptedAnswer": {"@type": "Answer", "text": "Divide what is missing by what you can save each month: 16,500 ÷ 400 ≈ 42 months in the example."}}, {"@type": "Question", "name": "Should I pay off debt or save first?", "acceptedAnswer": {"@type": "Answer", "text": "Many people first build a small starter fund so a surprise bill does not go on a credit card, then split extra money between debt and savings."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Emergency Fund Calculator","item":"https://calcrely.com/emergency-fund-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Emergency Fund Calculator","url":"https://calcrely.com/emergency-fund-calculator.html","description":"Free emergency fund calculator: add up your essential monthly expenses, choose how many months to cover, and see your target emergency fund.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should be in an emergency fund?", "acceptedAnswer": {"@type": "Answer", "text": "Base it on your own unexpected costs; a common target is 3 to 6 months of essential expenses. With essentials of 3,250 a month that is 9,750 to 19,500."}}, {"@type": "Question", "name": "What counts as essential expenses?", "acceptedAnswer": {"@type": "Answer", "text": "Housing, utilities, groceries, transportation, insurance, minimum debt payments and other bills you cannot pause."}}, {"@type": "Question", "name": "How long will it take to build?", "acceptedAnswer": {"@type": "Answer", "text": "Divide what is missing by what you can save each month: 16,500 ÷ 400 ≈ 42 months in the example."}}, {"@type": "Question", "name": "Should I pay off debt or save first?", "acceptedAnswer": {"@type": "Answer", "text": "Many people first build a small starter fund so a surprise bill does not go on a credit card, then split extra money between debt and savings."}}, {"@type": "Question", "name": "How long would 15,000 of savings last if I lost my job?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the gap, not on your full spending. With 3,000 of essentials and 1,000 of benefit still coming in, the gap is 2,000 a month, so 15,000 lasts 7.5 months. Cutting spending by 10% stretches it to about 8.8 months."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="15.5" cy="8.5" r="1.3"/><circle cx="8.5" cy="15.5" r="1.3"/></svg></div>
   <h1>随机数生成器与随机抽签</h1>
   <p>选择范围和需要的数量，然后点击“生成”。下方可粘贴名单，随机抽取获奖者——适用于抽奖、赠品活动、分组和排序。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="rng">
@@ -135,6 +135,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>使用同一安全随机源，以 Fisher–Yates 方法打乱名单，打乱后排在最前面的名字即为获奖者。每次抽取中同一名字只能获奖一次。</span></p>
 </div>
 
+<!--lod-->
+<div class="calc" id="lod">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>抽奖或彩票中奖概率</h2></div>
+  <p class="desc">一张彩票中奖的可能性有多大？输入号码池里的号码数、开出（也就是你选）的号码数，以及需要猜中几个。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lodN">号码池中的号码数</label><input id="lodN" type="number" step="1" min="0" value="49" inputmode="decimal"></div>
+    <div class="field"><label for="lodK">开出并选择的号码数</label><input id="lodK" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="lodM">需要猜中的个数</label><input id="lodM" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">恰好猜中这么多的概率</span><span class="big" id="lodO">—</span></div>
+    <div class="rrow"><span>百分比</span><b id="lodP" dir="ltr">—</b></div>
+    <div class="rrow"><span>至少猜中这么多的概率</span><b id="lodA">—</b></div>
+    <p class="b3-msg" id="lodMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>这是超几何分布：（选出猜中号码的方式数 × 从未开出号码中选出其余号码的方式数）÷ 所有可能的投注数。不含特别号码或额外号码区。任何组合，包括 1 2 3 4 5 6，中奖机会都完全相同。</span></p>
+  <div hidden><span data-tr="lodIn">{x} 分之一</span></div>
+</div>
+<!--/lod-->
+
 <article class="article"><div class="article-body">
   <h2>真的是随机的吗？</h2>
   <p>是的。生成器使用 <b>crypto.getRandomValues</b>，这是浏览器为生成密钥等安全任务提供的随机源。常见的简便做法——取一个随机数再求余数——会让较小的数字稍微更容易出现。本页避免了这一点：任何会造成偏差的值都会被丢弃并重新抽取，因此范围内每个数字的机会完全相同。</p>
@@ -160,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">这个生成器公平吗？</div><div class="faq-a">公平。它使用浏览器的加密随机源并消除了求余偏差，因此每个数字的概率相同。</div></div>
   <div class="faq-item"><div class="faq-q">如何从名单中抽取获奖者？</div><div class="faq-a">把名字粘贴到抽签框中，每行一个，选择获奖人数，然后点击“抽取”。</div></div>
   <div class="faq-item"><div class="faq-q">我输入的内容会被保存吗？</div><div class="faq-a">不会。所有操作都在浏览器中完成，不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">49 选 6 彩票的中奖概率是多少？</div><div class="faq-a">六个号码全中的概率是 13,983,816 分之一，因为可能的投注就有这么多。恰好猜中三个则容易得多，约 56.66 分之一，猜中三个或以上约 53.66 分之一。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -201,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"随机数生成器与随机抽签","item":"https://calcrely.com/zh/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"随机数生成器与随机抽签","url":"https://calcrely.com/zh/random-number-generator.html","description":"免费随机数生成器：在任意范围内生成一个或多个随机数，可选择是否重复，也可从名单中随机抽取名字，用于抽奖和活动。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何在 1 到 10 之间随机选一个数？", "acceptedAnswer": {"@type": "Answer", "text": "最小数填 1，最大数填 10，“生成数量”保持 1，然后点击“生成”。"}}, {"@type": "Question", "name": "同一个数字会出现两次吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，除非勾选“不重复”。勾选后每个数字只出现一次。"}}, {"@type": "Question", "name": "这个生成器公平吗？", "acceptedAnswer": {"@type": "Answer", "text": "公平。它使用浏览器的加密随机源并消除了求余偏差，因此每个数字的概率相同。"}}, {"@type": "Question", "name": "如何从名单中抽取获奖者？", "acceptedAnswer": {"@type": "Answer", "text": "把名字粘贴到抽签框中，每行一个，选择获奖人数，然后点击“抽取”。"}}, {"@type": "Question", "name": "我输入的内容会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有操作都在浏览器中完成，不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"随机数生成器与随机抽签","item":"https://calcrely.com/zh/random-number-generator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"随机数生成器与随机抽签","url":"https://calcrely.com/zh/random-number-generator.html","description":"免费随机数生成器：在任意范围内生成一个或多个随机数，可选择是否重复，也可从名单中随机抽取名字，用于抽奖和活动。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何在 1 到 10 之间随机选一个数？", "acceptedAnswer": {"@type": "Answer", "text": "最小数填 1，最大数填 10，“生成数量”保持 1，然后点击“生成”。"}}, {"@type": "Question", "name": "同一个数字会出现两次吗？", "acceptedAnswer": {"@type": "Answer", "text": "会，除非勾选“不重复”。勾选后每个数字只出现一次。"}}, {"@type": "Question", "name": "这个生成器公平吗？", "acceptedAnswer": {"@type": "Answer", "text": "公平。它使用浏览器的加密随机源并消除了求余偏差，因此每个数字的概率相同。"}}, {"@type": "Question", "name": "如何从名单中抽取获奖者？", "acceptedAnswer": {"@type": "Answer", "text": "把名字粘贴到抽签框中，每行一个，选择获奖人数，然后点击“抽取”。"}}, {"@type": "Question", "name": "我输入的内容会被保存吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有操作都在浏览器中完成，不会发送到服务器。"}}, {"@type": "Question", "name": "49 选 6 彩票的中奖概率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "六个号码全中的概率是 13,983,816 分之一，因为可能的投注就有这么多。恰好猜中三个则容易得多，约 56.66 分之一，猜中三个或以上约 53.66 分之一。"}}]}</script>
 </body>
 </html>

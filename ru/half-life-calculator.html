@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 5c3 9 7 12 15 13"/></svg></div>
   <h1>Калькулятор периода полураспада</h1>
   <p>Введите начальное количество, период полураспада и прошедшее время в одной единице (секунды, часы, дни или годы). Также вы узнаете, через сколько времени останется заданный процент.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="hlf">
@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>N = N₀ × 0,5^(t ÷ T½). Постоянная распада λ = ln 2 ÷ T½, среднее время жизни τ = 1 ÷ λ. Время до p % = T½ × log₂(100 ÷ p). Время — в введённых единицах.</span></p>
 </div>
 
+<!--hlx-->
+<div class="calc" id="hlx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Период полураспада по двум измерениям</h2></div>
+  <p class="desc">Измерили количество, активность или концентрацию дважды? Введите оба значения и время между ними, чтобы найти период полураспада.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hlxA">Первое измерение</label><input id="hlxA" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="hlxB">Второе измерение (меньше)</label><input id="hlxB" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="hlxT">Время между ними</label><input id="hlxT" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Период полураспада T½</span><span class="big" id="hlxH" dir="ltr">—</span></div>
+    <div class="rrow"><span>Прошло периодов полураспада</span><b id="hlxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Постоянная распада λ</span><b id="hlxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Время от первого измерения до 1 %</span><b id="hlxOne" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hlxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>T½ = t × ln 2 ÷ ln(первое ÷ второе). Единицы измерений любые (граммы, беккерели, мг/л), лишь бы одинаковые; период получается в той единице времени, которую вы ввели. Предполагается простой экспоненциальный распад, поэтому два близких по времени зашумлённых измерения дают лишь грубую оценку.</span></p>
+</div>
+<!--/hlx-->
+
 <article class="article"><div class="article-body">
   <h2>Что такое период полураспада</h2>
   <p>Комиссия по ядерному регулированию США (NRC) определяет радиологический период полураспада как время, за которое половина атомов данного радиоизотопа распадается в другой изотоп; у каждого радиоизотопа он свой — от миллионных долей секунды до миллиардов лет. Тот же экспоненциальный закон описывает любую величину, убывающую на постоянную долю в единицу времени, например концентрацию лекарства в крови.</p><div style="overflow-x:auto"><table class="eng-table"><tbody><tr><td dir="ltr">N(t) = N₀ × (1/2)^(t / T½)</td></tr><tr><td dir="ltr">λ = ln 2 ÷ T½ ≈ 0.693147 ÷ T½</td></tr><tr><td dir="ltr">τ = 1 ÷ λ = T½ ÷ ln 2</td></tr><tr><td dir="ltr">t = T½ × log₂(N₀ ÷ N)</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Через сколько периодов вещество исчезнет?</div><div class="faq-a">Математически — никогда полностью. Через 7 периодов остаётся меньше 1 %, через 10 — меньше 0,1 %.</div></div>
   <div class="faq-item"><div class="faq-q">Как связаны период полураспада и постоянная распада?</div><div class="faq-a">λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½, а T½ = ln 2 ÷ λ.</div></div>
   <div class="faq-item"><div class="faq-q">Какую единицу времени использовать?</div><div class="faq-a">Любую, если период и прошедшее время заданы в одной и той же. Результаты выводятся в ней.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать период полураспада по двум измерениям?</div><div class="faq-a">Разделите прошедшее время на число уменьшений вдвое. Снижение со 100 до 30 за 10 часов — это ln(100 ÷ 30) ÷ ln 2 = 1,737 периода, значит T½ = 10 ÷ 1,737 ≈ 5,757 часа, а до 1 % от начального уровня пройдёт около 38,25 часа.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -186,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор периода полураспада","item":"https://calcrely.com/ru/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор периода полураспада","url":"https://calcrely.com/ru/half-life-calculator.html","description":"Бесплатный калькулятор периода полураспада: остаток через любое время, доля остатка, число периодов, постоянная распада.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать остаток через заданное время?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте начальное количество на 0,5 в степени (время ÷ период). Пример: 100 × 0,5^(11 460 ÷ 5730) = 25."}}, {"@type": "Question", "name": "Через сколько периодов вещество исчезнет?", "acceptedAnswer": {"@type": "Answer", "text": "Математически — никогда полностью. Через 7 периодов остаётся меньше 1 %, через 10 — меньше 0,1 %."}}, {"@type": "Question", "name": "Как связаны период полураспада и постоянная распада?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½, а T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Какую единицу времени использовать?", "acceptedAnswer": {"@type": "Answer", "text": "Любую, если период и прошедшее время заданы в одной и той же. Результаты выводятся в ней."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор периода полураспада","item":"https://calcrely.com/ru/half-life-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор периода полураспада","url":"https://calcrely.com/ru/half-life-calculator.html","description":"Бесплатный калькулятор периода полураспада: остаток через любое время, доля остатка, число периодов, постоянная распада.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать остаток через заданное время?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте начальное количество на 0,5 в степени (время ÷ период). Пример: 100 × 0,5^(11 460 ÷ 5730) = 25."}}, {"@type": "Question", "name": "Через сколько периодов вещество исчезнет?", "acceptedAnswer": {"@type": "Answer", "text": "Математически — никогда полностью. Через 7 периодов остаётся меньше 1 %, через 10 — меньше 0,1 %."}}, {"@type": "Question", "name": "Как связаны период полураспада и постоянная распада?", "acceptedAnswer": {"@type": "Answer", "text": "λ = ln 2 ÷ T½ ≈ 0,693 ÷ T½, а T½ = ln 2 ÷ λ."}}, {"@type": "Question", "name": "Какую единицу времени использовать?", "acceptedAnswer": {"@type": "Answer", "text": "Любую, если период и прошедшее время заданы в одной и той же. Результаты выводятся в ней."}}, {"@type": "Question", "name": "Как рассчитать период полураспада по двум измерениям?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите прошедшее время на число уменьшений вдвое. Снижение со 100 до 30 за 10 часов — это ln(100 ÷ 30) ÷ ln 2 = 1,737 периода, значит T½ = 10 ÷ 1,737 ≈ 5,757 часа, а до 1 % от начального уровня пройдёт около 38,25 часа."}}]}</script>
 </body>
 </html>

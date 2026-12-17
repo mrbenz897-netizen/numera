@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>حاسبة نسبة الديون إلى الدخل</h1>
   <p>أدخل دخل الأسرة وأقساط قروضك الحالية وقسط القرض الجديد مع تأمينه، فتعرض الحاسبة نسبة الديون إلى الدخل، وأقصى قسط عند الحد الذي تختاره، ومبلغ القرض الذي يغطيه هذا القسط، وما يتبقى لك شهريًا.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">آخر تحديث: 14 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -128,6 +128,31 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>النسبة = (الأقساط الحالية + القسط الجديد + التأمين) ÷ الدخل × 100. القسط الممكن = الدخل × الحد − الأقساط الحالية − التأمين. مبلغ القرض = القسط الممكن × (1 − (1 + r)^−n) ÷ r، حيث r = الفائدة السنوية ÷ 12 وn = السنوات × 12. المتبقي = الدخل − جميع الأقساط.</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>الدخل المطلوب للقرض الذي تريده</h2></div>
+  <p class="desc">اعكس السؤال: أدخل مبلغ القرض الذي تفكر فيه لتعرف صافي الدخل الشهري اللازم للبقاء ضمن حد <span dir="ltr">35%</span>.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">مبلغ القرض</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tdpR">سعر الفائدة السنوي ٪</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tdpY">المدة بالسنوات</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tdpS">تأمين القرض شهريًا</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tdpO">أقساط قروض أخرى شهريًا</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="tdpLim">الحد ٪</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">صافي الدخل الشهري المطلوب</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>سنويًا</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>القسط الشهري بدون التأمين</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>كل الأقساط مع التأمين</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الدخل المطلوب = القسط الجديد + التأمين + أقساط القروض الأخرى، مقسومًا على الحد. والقسط محسوب كقرض بفائدة ثابتة وأقساط متساوية. وكما سبق، الدخل هنا هو صافي دخل الأسرة قبل ضريبة الدخل، والقاعدة لا تسمح بمدة تزيد على 25 سنة.</span></p>
+  <div hidden><span data-tr="tdpMax">القاعدة تحدد المدة بـ25 سنة كحد أقصى.</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>مثال</h2>
   <p>دخل 3,800 شهريًا، وقسط سيارة 150، وقسط جديد 1,150، وتأمين 55: ‏(150 + 1,150 + 55) ÷ 3,800 = 35.66٪، أي أعلى قليلًا من 35٪. يسمح الحد بأقساط 1,330، فيبقى للقرض الجديد 1,125 دون التأمين، أي نحو 229,600 على 25 سنة بفائدة 3.3٪.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>صافي الدخل شهريًا</th><th>أقصى أقساط عند 35٪</th><th>القسط الممكن (قرض 150 + تأمين 55)</th></tr></thead><tbody><tr><td>2,000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3,000</td><td dir="ltr">1,050</td><td dir="ltr">845</td></tr><tr><td>3,800</td><td dir="ltr">1,330</td><td dir="ltr">1,125</td></tr><tr><td>5,000</td><td dir="ltr">1,750</td><td dir="ltr">1,545</td></tr><tr><td>7,000</td><td dir="ltr">2,450</td><td dir="ltr">2,245</td></tr></tbody></table></div>
@@ -150,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">ما قاعدة 35٪؟</div><div class="faq-a">قرار المجلس الأعلى للاستقرار المالي الفرنسي في 29 سبتمبر 2021 يحد أقساط القرض العقاري بـ35٪ من الدخل ومدته بـ25 سنة.</div></div>
   <div class="faq-item"><div class="faq-q">كم يمكنني أن أقترض؟</div><div class="faq-a">تحوّل الحاسبة القسط المتبقي تحت الحد إلى مبلغ قرض حسب الفائدة والمدة التي تدخلها.</div></div>
   <div class="faq-item"><div class="faq-q">هل الحد واحد في كل الدول؟</div><div class="faq-a">لا، أدخل الحد الذي يعتمده بنكك.</div></div>
+  <div class="faq-item"><div class="faq-q">ما الدخل الذي أحتاجه لاقتراض 200000 على 25 سنة؟</div><div class="faq-a">بفائدة <span dir="ltr">3.5%</span> يكون القسط نحو <span dir="ltr">1,001.25</span> شهريًا. ومع 40 للتأمين و300 أقساطًا أخرى يصبح المجموع <span dir="ltr">1,341.25</span>، فتحتاج عند حد <span dir="ltr">35%</span> إلى صافي دخل نحو <span dir="ltr">3,832.13</span> شهريًا، أي <span dir="ltr">45,985.62</span> سنويًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -191,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة الديون إلى الدخل","item":"https://calcrely.com/ar/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حاسبة نسبة الديون إلى الدخل","url":"https://calcrely.com/ar/debt-to-income-ratio-calculator.html","description":"احسب نسبة أقساطك إلى دخلك مع التأمين، وقارنها بحد مثل قاعدة 35٪ الفرنسية، واعرف أقصى قسط ممكن وكم يمكنك أن تقترض.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نسبة الديون إلى الدخل؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع أقساطك الشهرية (مع التأمين المطلوب) واقسمها على دخلك الشهري ثم اضرب في 100: ‏1,355 ÷ 3,800 = 35.66٪."}}, {"@type": "Question", "name": "ما قاعدة 35٪؟", "acceptedAnswer": {"@type": "Answer", "text": "قرار المجلس الأعلى للاستقرار المالي الفرنسي في 29 سبتمبر 2021 يحد أقساط القرض العقاري بـ35٪ من الدخل ومدته بـ25 سنة."}}, {"@type": "Question", "name": "كم يمكنني أن أقترض؟", "acceptedAnswer": {"@type": "Answer", "text": "تحوّل الحاسبة القسط المتبقي تحت الحد إلى مبلغ قرض حسب الفائدة والمدة التي تدخلها."}}, {"@type": "Question", "name": "هل الحد واحد في كل الدول؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، أدخل الحد الذي يعتمده بنكك."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نسبة الديون إلى الدخل","item":"https://calcrely.com/ar/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة نسبة الديون إلى الدخل","url":"https://calcrely.com/ar/debt-to-income-ratio-calculator.html","description":"احسب نسبة أقساطك إلى دخلك مع التأمين، وقارنها بحد مثل قاعدة 35٪ الفرنسية، واعرف أقصى قسط ممكن وكم يمكنك أن تقترض.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب نسبة الديون إلى الدخل؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع أقساطك الشهرية (مع التأمين المطلوب) واقسمها على دخلك الشهري ثم اضرب في 100: ‏1,355 ÷ 3,800 = 35.66٪."}}, {"@type": "Question", "name": "ما قاعدة 35٪؟", "acceptedAnswer": {"@type": "Answer", "text": "قرار المجلس الأعلى للاستقرار المالي الفرنسي في 29 سبتمبر 2021 يحد أقساط القرض العقاري بـ35٪ من الدخل ومدته بـ25 سنة."}}, {"@type": "Question", "name": "كم يمكنني أن أقترض؟", "acceptedAnswer": {"@type": "Answer", "text": "تحوّل الحاسبة القسط المتبقي تحت الحد إلى مبلغ قرض حسب الفائدة والمدة التي تدخلها."}}, {"@type": "Question", "name": "هل الحد واحد في كل الدول؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، أدخل الحد الذي يعتمده بنكك."}}, {"@type": "Question", "name": "ما الدخل الذي أحتاجه لاقتراض 200000 على 25 سنة؟", "acceptedAnswer": {"@type": "Answer", "text": "بفائدة 3.5% يكون القسط نحو 1,001.25 شهريًا. ومع 40 للتأمين و300 أقساطًا أخرى يصبح المجموع 1,341.25، فتحتاج عند حد 35% إلى صافي دخل نحو 3,832.13 شهريًا، أي 45,985.62 سنويًا."}}]}</script>
 </body>
 </html>

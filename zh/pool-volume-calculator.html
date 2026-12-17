@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v11M16 4v11M8 8h8M8 12h8"/><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/></svg></div>
   <h1>泳池容积计算器</h1>
   <p>泳池容积是计算氯和其他药剂用量、选择水泵或加热器以及估算水费的基础。输入形状、尺寸和深度，即可得到以升、立方米和加仑表示的容积。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="plv">
@@ -126,6 +126,30 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>平均深度 =（浅 + 深）÷ 2。面积：矩形 = 长 × 宽；圆形 = π ×（直径 ÷ 2）²；椭圆 = π × 长 × 宽 ÷ 4。容积 = 面积 × 平均深度。1 m³ = 1,000 升；1 ft³ = 7.4805 美制加仑（28.316847 L ÷ 3.785412 L）。注满时间 = 容积 ÷ 流量。</span></p>
 </div>
 
+<!--phx-->
+<div class="calc" id="phx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>泳池加热所需能量和费用</h2></div>
+  <p class="desc">把池水加热几度要花多少钱？输入容积、升温幅度、加热器效率和功率以及能源价格。切换单位时会自动换算已输入的数值。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="phxU">单位</label><select id="phxU"><option value="m" selected>升和摄氏度</option><option value="us">美制加仑和华氏度</option></select></div>
+    <div class="field"><label for="phxV">泳池容积</label><input id="phxV" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="phxT">升温幅度</label><input id="phxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxC">加热器 COP 或效率</label><input id="phxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="phxK">加热功率（千瓦热量）</label><input id="phxK" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="phxP">每千瓦时能源价格</label><input id="phxP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">能源费用</span><span class="big" id="phxCst" dir="ltr">—</span></div>
+    <div class="rrow"><span>池水所需热量</span><b id="phxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>加热器耗能</span><b id="phxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>运行时间</span><b id="phxHr" dir="ltr">—</b></div>
+    <p class="b3-msg" id="phxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>热量 = 水的质量 × 4.186 千焦/(千克·°C) × 升温幅度；1 千瓦时 = 3,600 千焦。热泵在温和天气下 COP 约 4–6，电加热器为 1，燃气加热器约 0.8–0.95（此时输入每千瓦时燃气价格）。未计入加热过程中的热损失，在凉爽有风且无覆盖的夜晚，损失可能很大。</span></p>
+</div>
+<!--/phx-->
+
 <article class="article"><div class="article-body">
   <h2>示例：8 × 4 米泳池</h2>
   <p>一个 8 × 4 米、平均深度 1.5 米的矩形泳池容积为 8 × 4 × 1.5 = 48 立方米，即 48,000 升。每分钟出水 40 升的水管约需 20 小时注满。下表列出美国常见泳池尺寸的加仑数。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>泳池</th><th>平均深度 4 ft 时的加仑数</th><th>平均深度 5.5 ft 时的加仑数</th></tr></thead><tbody><tr><td>24 × 12 ft</td><td dir="ltr">8,618</td><td dir="ltr">11,849</td></tr><tr><td>32 × 16 ft</td><td dir="ltr">15,320</td><td dir="ltr">21,065</td></tr><tr><td>40 × 20 ft</td><td dir="ltr">23,938</td><td dir="ltr">32,914</td></tr><tr><td>Ø 18 ft</td><td dir="ltr">7,614</td><td dir="ltr">10,470</td></tr><tr><td>Ø 24 ft</td><td dir="ltr">13,536</td><td dir="ltr">18,613</td></tr><tr><td>30 × 15 ft（椭圆）</td><td dir="ltr">10,575</td><td dir="ltr">14,541</td></tr></tbody></table></div>
@@ -148,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">泳池容积怎么算？</div><div class="faq-a">水面面积 × 平均深度；1 立方米 = 1,000 升。</div></div>
   <div class="faq-item"><div class="faq-q">斜底泳池怎么算？</div><div class="faq-a">取浅水区和深水区深度的平均值。</div></div>
   <div class="faq-item"><div class="faq-q">注满泳池要多久？</div><div class="faq-a">容积 ÷ 流量：48,000 升、每分钟 40 升约 20 小时。</div></div>
+  <div class="faq-item"><div class="faq-q">把泳池加热 5 度要花多少钱？</div><div class="faq-a">50,000 升的泳池升温 5 °C 约需 290.7 千瓦时热量。用 COP 为 5 的热泵约耗电 58.1 千瓦时，按每千瓦时 0.30 计约 17.44，12 千瓦的机组约需运行 24.2 小时（未计热损失）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"泳池容积计算器","item":"https://calcrely.com/zh/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"泳池容积计算器","url":"https://calcrely.com/zh/pool-volume-calculator.html","description":"免费泳池容积计算器：根据长宽和浅、深水区深度计算矩形、圆形或椭圆形泳池的升数、立方米或加仑数，并估算用水管注满所需时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "8 × 4 米、深 1.5 米的泳池有多少升？", "acceptedAnswer": {"@type": "Answer", "text": "48,000 升（48 立方米）。"}}, {"@type": "Question", "name": "泳池容积怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "水面面积 × 平均深度；1 立方米 = 1,000 升。"}}, {"@type": "Question", "name": "斜底泳池怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "取浅水区和深水区深度的平均值。"}}, {"@type": "Question", "name": "注满泳池要多久？", "acceptedAnswer": {"@type": "Answer", "text": "容积 ÷ 流量：48,000 升、每分钟 40 升约 20 小时。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"泳池容积计算器","item":"https://calcrely.com/zh/pool-volume-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"泳池容积计算器","url":"https://calcrely.com/zh/pool-volume-calculator.html","description":"免费泳池容积计算器：根据长宽和浅、深水区深度计算矩形、圆形或椭圆形泳池的升数、立方米或加仑数，并估算用水管注满所需时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "8 × 4 米、深 1.5 米的泳池有多少升？", "acceptedAnswer": {"@type": "Answer", "text": "48,000 升（48 立方米）。"}}, {"@type": "Question", "name": "泳池容积怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "水面面积 × 平均深度；1 立方米 = 1,000 升。"}}, {"@type": "Question", "name": "斜底泳池怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "取浅水区和深水区深度的平均值。"}}, {"@type": "Question", "name": "注满泳池要多久？", "acceptedAnswer": {"@type": "Answer", "text": "容积 ÷ 流量：48,000 升、每分钟 40 升约 20 小时。"}}, {"@type": "Question", "name": "把泳池加热 5 度要花多少钱？", "acceptedAnswer": {"@type": "Answer", "text": "50,000 升的泳池升温 5 °C 约需 290.7 千瓦时热量。用 COP 为 5 的热泵约耗电 58.1 千瓦时，按每千瓦时 0.30 计约 17.44，12 千瓦的机组约需运行 24.2 小时（未计热损失）。"}}]}</script>
 </body>
 </html>

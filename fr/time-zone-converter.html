@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
   <h1>Convertisseur de fuseaux horaires</h1>
   <p>Choisissez une date, une heure et la ville concernée, puis la ville de destination. L’heure d’été est appliquée automatiquement pour la date choisie.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="tz">
@@ -120,6 +120,30 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’heure locale est convertie en UTC avec le décalage du premier fuseau à cette date, puis affichée dans le second fuseau avec son propre décalage à la même date. Les décalages viennent de la base IANA, heure d’été comprise.</span></p>
 </div>
+
+<!--tzm-->
+<div class="calc" id="tzm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Heure d’arrivée d’un vol entre fuseaux horaires</h2></div>
+  <p class="desc">À quelle heure locale atterrirez-vous ? Saisissez l’heure de départ, le décalage UTC au départ (par exemple 1 pour Paris en hiver), la durée du vol et le décalage UTC à l’arrivée.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tzmT">Heure de départ (locale)</label><input id="tzmT" type="time" step="60" value="23:30"></div>
+    <div class="field"><label for="tzmA">Décalage UTC au départ (heures)</label><input id="tzmA" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="tzmH">Durée du vol : heures</label><input id="tzmH" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="tzmM">Durée du vol : minutes</label><input id="tzmM" type="number" step="1" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="tzmB">Décalage UTC à l’arrivée (heures)</label><input id="tzmB" type="number" step="any" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Heure locale d’arrivée</span><span class="big" id="tzmR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Jour d’arrivée</span><b id="tzmDay">—</b></div>
+    <div class="rrow"><span>Arrivée en UTC</span><b id="tzmU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Changement d’heure</span><b id="tzmDiff" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tzmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Arrivée = départ − décalage au départ + durée du vol + décalage à l’arrivée. Utilisez les décalages valables le jour du voyage (heure d’été : voir le tableau ci-dessus) ; 5,5 ou 5,75 sont acceptés. Les horaires des compagnies sont déjà en heure locale : l’outil sert à vérifier ou à planifier une correspondance.</span></p>
+  <div hidden><span data-tr="tzmS">le jour même</span><span data-tr="tzmN">le lendemain</span><span data-tr="tzmP">la veille</span><span data-tr="tzmX">{n} jours plus tard</span></div>
+</div>
+<!--/tzm-->
 
 <article class="article"><div class="article-body">
   <h2>Décalages UTC en hiver et en été</h2>
@@ -143,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">L’heure d’été est-elle prise en compte ?</div><div class="faq-a">Oui, le décalage utilisé est celui de la date choisie.</div></div>
   <div class="faq-item"><div class="faq-q">Que signifie UTC ?</div><div class="faq-a">Temps universel coordonné, l’heure de référence mondiale. Les fuseaux s’écrivent UTC plus ou moins des heures, par ex. UTC+1.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi des demi-heures ?</div><div class="faq-a">Certains pays ont choisi un décalage de 30 minutes, comme l’Inde à UTC+5:30.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer l’heure locale d’arrivée d’un vol ?</div><div class="faq-a">Convertissez le départ en UTC, ajoutez la durée du vol puis appliquez le décalage d’arrivée. Un départ à 23:30 à UTC+3 correspond à 20:30 UTC ; 6 h 45 plus tard il est 03:15 UTC, soit 04:15 le lendemain à UTC+1. Votre montre recule de 2 heures.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de fuseaux horaires","item":"https://calcrely.com/fr/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Convertisseur de fuseaux horaires","url":"https://calcrely.com/fr/time-zone-converter.html","description":"Convertisseur de fuseaux horaires gratuit : choisissez une date et une heure dans une ville et voyez l’heure exacte dans une autre.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le décalage entre Paris et New York ?", "acceptedAnswer": {"@type": "Answer", "text": "En général 6 heures (New York est en retard). Comme l’Europe et les États-Unis changent d’heure à des dates différentes, il n’est que de 5 heures quelques semaines par an."}}, {"@type": "Question", "name": "L’heure d’été est-elle prise en compte ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le décalage utilisé est celui de la date choisie."}}, {"@type": "Question", "name": "Que signifie UTC ?", "acceptedAnswer": {"@type": "Answer", "text": "Temps universel coordonné, l’heure de référence mondiale. Les fuseaux s’écrivent UTC plus ou moins des heures, par ex. UTC+1."}}, {"@type": "Question", "name": "Pourquoi des demi-heures ?", "acceptedAnswer": {"@type": "Answer", "text": "Certains pays ont choisi un décalage de 30 minutes, comme l’Inde à UTC+5:30."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de fuseaux horaires","item":"https://calcrely.com/fr/time-zone-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur de fuseaux horaires","url":"https://calcrely.com/fr/time-zone-converter.html","description":"Convertisseur de fuseaux horaires gratuit : choisissez une date et une heure dans une ville et voyez l’heure exacte dans une autre.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le décalage entre Paris et New York ?", "acceptedAnswer": {"@type": "Answer", "text": "En général 6 heures (New York est en retard). Comme l’Europe et les États-Unis changent d’heure à des dates différentes, il n’est que de 5 heures quelques semaines par an."}}, {"@type": "Question", "name": "L’heure d’été est-elle prise en compte ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le décalage utilisé est celui de la date choisie."}}, {"@type": "Question", "name": "Que signifie UTC ?", "acceptedAnswer": {"@type": "Answer", "text": "Temps universel coordonné, l’heure de référence mondiale. Les fuseaux s’écrivent UTC plus ou moins des heures, par ex. UTC+1."}}, {"@type": "Question", "name": "Pourquoi des demi-heures ?", "acceptedAnswer": {"@type": "Answer", "text": "Certains pays ont choisi un décalage de 30 minutes, comme l’Inde à UTC+5:30."}}, {"@type": "Question", "name": "Comment calculer l’heure locale d’arrivée d’un vol ?", "acceptedAnswer": {"@type": "Answer", "text": "Convertissez le départ en UTC, ajoutez la durée du vol puis appliquez le décalage d’arrivée. Un départ à 23:30 à UTC+3 correspond à 20:30 UTC ; 6 h 45 plus tard il est 03:15 UTC, soit 04:15 le lendemain à UTC+1. Votre montre recule de 2 heures."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/><path d="M15 3l2 3"/></svg></div>
   <h1>Calculateur d’APY</h1>
   <p>Les banques américaines affichent l’épargne et les dépôts à terme avec l’APY (Annual Percentage Yield), qui intègre la capitalisation. Ce calculateur convertit un taux nominal en APY et montre ce que rapporte un dépôt.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Les résultats sont des estimations fournies à titre informatif et ne constituent pas un conseil financier, fiscal ou en investissement. Taux, prix et frais varient : vérifiez les chiffres importants auprès de votre banque ou d’un conseiller qualifié avant de décider.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -122,6 +122,32 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Intérêts = dépôt × ((1 + taux ÷ n)^(n × jours ÷ 365) − 1), arrondis au centime ; en continu : dépôt × (e^(taux × jours ÷ 365) − 1). APY = 100 × ((1 + intérêts ÷ dépôt)^(365 ÷ jours) − 1), formule générale de l’annexe A de la Regulation DD (12 CFR 1030), à deux décimales.</span></p>
 </div>
 
+<!--apc-->
+<div class="calc" id="apc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Comparer deux offres d’épargne</h2></div>
+  <p class="desc">Une banque propose 4,9 % capitalisés chaque jour, une autre 5 % versés une fois par an. Laquelle rapporte vraiment plus ? Saisissez les deux offres pour comparer leur rendement annuel effectif et les intérêts.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="apcRa">Taux de l’offre A (% par an)</label><input id="apcRa" type="number" step="any" min="0" value="4.9" inputmode="decimal"></div>
+    <div class="field"><label for="apcCa">Capitalisation de l’offre A</label><select id="apcCa"><option value="365" selected>Quotidienne</option><option value="12">Mensuelle</option><option value="4">Trimestrielle</option><option value="2">Semestrielle</option><option value="1">Annuelle</option></select></div>
+    <div class="field"><label for="apcRb">Taux de l’offre B (% par an)</label><input id="apcRb" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="apcCb">Capitalisation de l’offre B</label><select id="apcCb"><option value="365">Quotidienne</option><option value="12">Mensuelle</option><option value="4">Trimestrielle</option><option value="2">Semestrielle</option><option value="1" selected>Annuelle</option></select></div>
+    <div class="field"><label for="apcD">Dépôt</label><input id="apcD" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="apcY">Années</label><input id="apcY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Meilleure offre</span><span class="big" id="apcW">—</span></div>
+    <div class="rrow"><span>Rendement effectif de l’offre A</span><b id="apcA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rendement effectif de l’offre B</span><b id="apcB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intérêts avec l’offre A</span><b id="apcIa" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intérêts avec l’offre B</span><b id="apcIb" dir="ltr">—</b></div>
+    <p class="b3-msg" id="apcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque taux est converti en rendement annuel effectif, (1 + taux ÷ n)ⁿ − 1, pour comparer équitablement des offres à capitalisation différente. Les intérêts supposent un taux fixe, aucun retrait, ni frais ni impôts.</span></p>
+  <div hidden><span data-tr="apcWa">Offre A, {x} de plus</span><span data-tr="apcWb">Offre B, {x} de plus</span><span data-tr="apcEq">Les deux rapportent autant</span></div>
+</div>
+<!--/apc-->
+
 <article class="article"><div class="article-body">
   <h2>APY et taux nominal</h2>
   <p>Le taux nominal ne tient pas compte de la capitalisation ; l’APY ajoute les intérêts sur les intérêts : 5 % capitalisés mensuellement donnent environ 5,12 %. Une capitalisation plus fréquente augmente légèrement l’APY. Le tableau compare des cas courants.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taux nominal</th><th>Annuelle</th><th>Mensuelle</th><th>Quotidienne</th></tr></thead><tbody><tr><td>2,00 %</td><td dir="ltr">2,00 %</td><td dir="ltr">2,02 %</td><td dir="ltr">2,02 %</td></tr><tr><td>4,00 %</td><td dir="ltr">4,00 %</td><td dir="ltr">4,07 %</td><td dir="ltr">4,08 %</td></tr><tr><td>5,00 %</td><td dir="ltr">5,00 %</td><td dir="ltr">5,12 %</td><td dir="ltr">5,13 %</td></tr></tbody></table></div>
@@ -144,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Quelle APY pour 5 % capitalisés mensuellement ?</div><div class="faq-a">Environ 5,12 %.</div></div>
   <div class="faq-item"><div class="faq-q">APY et APR, c’est pareil ?</div><div class="faq-a">Non. L’APR est le taux annuel sans capitalisation (et inclut certains frais pour un crédit) ; l’APY inclut la capitalisation.</div></div>
   <div class="faq-item"><div class="faq-q">La capitalisation quotidienne change-t-elle beaucoup ?</div><div class="faq-a">Peu : à 5 %, environ 5,13 % contre 5,12 % en mensuel.</div></div>
+  <div class="faq-item"><div class="faq-q">4,9 % capitalisés chaque jour valent-ils mieux que 5 % par an ?</div><div class="faq-a">Oui, de peu. 4,9 % capitalisés chaque jour donnent un rendement effectif de 5,02 %, contre 5 % pour l’offre annuelle. Sur 10 000 pendant 3 ans, cela fait 1 583,43 d’intérêts contre 1 576,25, soit 7,18 d’écart.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -185,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’APY","item":"https://calcrely.com/fr/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur d’APY","url":"https://calcrely.com/fr/apy-calculator.html","description":"Calculateur d’APY gratuit : convertissez un taux nominal et une fréquence de capitalisation en rendement annuel effectif (Annual Percentage Yield).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule de l’APY ?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + intérêts ÷ capital)^(365 ÷ jours) − 1), selon l’annexe A de la Regulation DD."}}, {"@type": "Question", "name": "Quelle APY pour 5 % capitalisés mensuellement ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 5,12 %."}}, {"@type": "Question", "name": "APY et APR, c’est pareil ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’APR est le taux annuel sans capitalisation (et inclut certains frais pour un crédit) ; l’APY inclut la capitalisation."}}, {"@type": "Question", "name": "La capitalisation quotidienne change-t-elle beaucoup ?", "acceptedAnswer": {"@type": "Answer", "text": "Peu : à 5 %, environ 5,13 % contre 5,12 % en mensuel."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’APY","item":"https://calcrely.com/fr/apy-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur d’APY","url":"https://calcrely.com/fr/apy-calculator.html","description":"Calculateur d’APY gratuit : convertissez un taux nominal et une fréquence de capitalisation en rendement annuel effectif (Annual Percentage Yield).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule de l’APY ?", "acceptedAnswer": {"@type": "Answer", "text": "APY = 100 × ((1 + intérêts ÷ capital)^(365 ÷ jours) − 1), selon l’annexe A de la Regulation DD."}}, {"@type": "Question", "name": "Quelle APY pour 5 % capitalisés mensuellement ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 5,12 %."}}, {"@type": "Question", "name": "APY et APR, c’est pareil ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’APR est le taux annuel sans capitalisation (et inclut certains frais pour un crédit) ; l’APY inclut la capitalisation."}}, {"@type": "Question", "name": "La capitalisation quotidienne change-t-elle beaucoup ?", "acceptedAnswer": {"@type": "Answer", "text": "Peu : à 5 %, environ 5,13 % contre 5,12 % en mensuel."}}, {"@type": "Question", "name": "4,9 % capitalisés chaque jour valent-ils mieux que 5 % par an ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, de peu. 4,9 % capitalisés chaque jour donnent un rendement effectif de 5,02 %, contre 5 % pour l’offre annuelle. Sur 10 000 pendant 3 ans, cela fait 1 583,43 d’intérêts contre 1 576,25, soit 7,18 d’écart."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></div>
   <h1>Convertir un nombre décimal en fraction</h1>
   <p>Convertissez un nombre décimal en fraction irréductible, en nombre mixte et en pourcentage. Les développements périodiques sont exacts : écrivez la période entre parenthèses. Vous pouvez aussi trouver la fraction la plus proche avec un dénominateur limité.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="dtf">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Un décimal à k chiffres après la virgule vaut ces chiffres sur 10^k, simplifiés par le PGCD. Pour un nombre périodique, on soustrait la partie non périodique de la suite de chiffres jusqu’à la fin d’une période, puis on divise par autant de 9 que la période a de chiffres, suivis d’autant de 0 que de chiffres non périodiques après la virgule. L’approximation est la meilleure approximation rationnelle (fractions continues) sous la limite.</span></p>
 </div>
+
+<!--dtr-->
+<div class="calc" id="dtr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Fraction en nombre décimal (avec la période)</h2></div>
+  <p class="desc">Dans l’autre sens ? Saisissez numérateur et dénominateur pour obtenir le décimal exact, la période entre parenthèses, le pourcentage et le nombre fractionnaire.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtrN">Numérateur</label><input id="dtrN" type="number" step="1" value="17" inputmode="decimal"></div>
+    <div class="field"><label for="dtrD">Dénominateur</label><input id="dtrD" type="number" step="1" value="12" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Décimal exact</span><span class="big" id="dtrX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Arrondi (6 décimales)</span><b id="dtrR" dir="ltr">—</b></div>
+    <div class="rrow"><span>En pourcentage</span><b id="dtrP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Forme irréductible / fractionnaire</span><b id="dtrM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtrMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Division posée : quand un reste réapparaît, les chiffres entre ses deux apparitions se répètent indéfiniment, notés ici entre parenthèses ; 0,41(6) signifie 0,41666… Une fraction irréductible n’a un développement décimal fini que si son dénominateur n’a pas d’autres facteurs premiers que 2 et 5.</span></p>
+</div>
+<!--/dtr-->
 
 <article class="article"><div class="article-body">
   <h2>Décimaux courants en fractions</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">Comment saisir un nombre périodique ?</div><div class="faq-a">Période entre parenthèses : 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110.</div></div>
   <div class="faq-item"><div class="faq-q">0,999… est-il vraiment égal à 1 ?</div><div class="faq-a">Oui : 0,(9) = 9/9 = 1, ce que montre aussi le calculateur.</div></div>
   <div class="faq-item"><div class="faq-q">Comment obtenir la fraction en seizièmes la plus proche ?</div><div class="faq-a">Fixez le dénominateur maximal à 16 ; la meilleure fraction et son erreur s’affichent.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment transformer une fraction en nombre décimal périodique ?</div><div class="faq-a">Divisez le numérateur par le dénominateur en suivant les restes. 17 ÷ 12 = 1,41666…, noté 1,41(6) car le 6 se répète ; cela fait 141,67 % et 1 5/12. 1/7 = 0,(142857) a une période de six chiffres.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertir un nombre décimal en fraction","item":"https://calcrely.com/fr/decimal-to-fraction-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Convertir un nombre décimal en fraction","url":"https://calcrely.com/fr/decimal-to-fraction-converter.html","description":"Convertisseur gratuit décimal → fraction : transformez tout nombre décimal, y compris périodique comme 0,(3) ou 1,2(45), en fraction irréductible exacte.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien vaut 0,375 en fraction ?", "acceptedAnswer": {"@type": "Answer", "text": "375/1000, soit 3/8 après simplification."}}, {"@type": "Question", "name": "Comment saisir un nombre périodique ?", "acceptedAnswer": {"@type": "Answer", "text": "Période entre parenthèses : 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110."}}, {"@type": "Question", "name": "0,999… est-il vraiment égal à 1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : 0,(9) = 9/9 = 1, ce que montre aussi le calculateur."}}, {"@type": "Question", "name": "Comment obtenir la fraction en seizièmes la plus proche ?", "acceptedAnswer": {"@type": "Answer", "text": "Fixez le dénominateur maximal à 16 ; la meilleure fraction et son erreur s’affichent."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertir un nombre décimal en fraction","item":"https://calcrely.com/fr/decimal-to-fraction-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertir un nombre décimal en fraction","url":"https://calcrely.com/fr/decimal-to-fraction-converter.html","description":"Convertisseur gratuit décimal → fraction : transformez tout nombre décimal, y compris périodique comme 0,(3) ou 1,2(45), en fraction irréductible exacte.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien vaut 0,375 en fraction ?", "acceptedAnswer": {"@type": "Answer", "text": "375/1000, soit 3/8 après simplification."}}, {"@type": "Question", "name": "Comment saisir un nombre périodique ?", "acceptedAnswer": {"@type": "Answer", "text": "Période entre parenthèses : 0,(3) = 1/3, 0,1(6) = 1/6, 1,2(45) = 137/110."}}, {"@type": "Question", "name": "0,999… est-il vraiment égal à 1 ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : 0,(9) = 9/9 = 1, ce que montre aussi le calculateur."}}, {"@type": "Question", "name": "Comment obtenir la fraction en seizièmes la plus proche ?", "acceptedAnswer": {"@type": "Answer", "text": "Fixez le dénominateur maximal à 16 ; la meilleure fraction et son erreur s’affichent."}}, {"@type": "Question", "name": "Comment transformer une fraction en nombre décimal périodique ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le numérateur par le dénominateur en suivant les restes. 17 ÷ 12 = 1,41666…, noté 1,41(6) car le 6 se répète ; cela fait 141,67 % et 1 5/12. 1/7 = 0,(142857) a une période de six chiffres."}}]}</script>
 </body>
 </html>

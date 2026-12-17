@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v5M10 15.5h4"/></svg></div>
   <h1>Calculadora HELOC (línea de crédito sobre el valor de la vivienda)</h1>
   <p>La HELOC, muy común en EE. UU., es una línea de crédito garantizada por tu casa: durante la disposición se suelen pagar solo intereses y después capital más intereses. Esta calculadora estima la línea y muestra cuánto sube el pago al empezar la amortización.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">Los resultados son estimaciones con fines informativos y no constituyen asesoramiento financiero, fiscal ni de inversión. Tipos, precios y comisiones varían, así que confirma las cifras importantes con tu banco o un asesor cualificado antes de decidir.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Equity = valor − hipoteca. Línea = valor × CLTV − hipoteca. Pago en disposición = saldo × tasa ÷ 12 (solo intereses). Pago de amortización = saldo × r ÷ (1 − (1 + r)^−n), con r = tasa ÷ 12 y n = meses de pago. La tasa se supone constante; las HELOC reales suelen ser variables.</span></p>
 </div>
 
+<!--hld-->
+<div class="calc" id="hld">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plan para liquidar una HELOC</h2></div>
+  <p class="desc">¿Quieres cancelar la línea antes de lo que exige el banco? Introduce el saldo, el tipo y lo que puedes pagar al mes para ver cuánto tardas y cuánto pagas de intereses.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hldB">Saldo actual</label><input id="hldB" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="hldR">Tipo de interés (% anual)</label><input id="hldR" type="number" step="any" min="0" value="8.5" inputmode="decimal"></div>
+    <div class="field"><label for="hldP">Pago mensual previsto</label><input id="hldP" type="number" step="any" min="0" value="800" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Liquidado en</span><span class="big" id="hldT">—</span></div>
+    <div class="rrow"><span>Número de pagos</span><b id="hldM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intereses totales</span><b id="hldI" dir="ltr">—</b></div>
+    <div class="rrow"><span>Intereses del primer mes</span><b id="hldF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hldMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada mes se suman intereses de saldo × tipo ÷ 12 y se resta tu pago; el último pago es menor. El pago debe superar los intereses del primer mes o el saldo nunca bajará. El tipo suele ser variable, así que repite el cálculo si cambia; no incluye nuevas disposiciones.</span></p>
+  <div hidden><span data-tr="hldNo">El pago debe superar los intereses del primer mes.</span></div>
+</div>
+<!--/hld-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo funciona una HELOC</h2>
   <p>La CFPB estadounidense describe la HELOC como un crédito rotativo garantizado por tu casa: el equity es el valor menos lo que debes y el prestamista financia una parte. Con una vivienda de 450.000, 250.000 adeudados y un CLTV del 85 %, la línea ronda los 132.500. Muchos planes tienen una disposición (por ejemplo 10 años) y luego 10 o 20 años de pago.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Saldo dispuesto</th><th>Pago solo de intereses (disposición)</th><th>Pago a 10 años</th><th>Pago a 20 años</th></tr></thead><tbody><tr><td>25.000</td><td dir="ltr">177,08</td><td dir="ltr">309,96</td><td dir="ltr">216,96</td></tr><tr><td>50.000</td><td dir="ltr">354,17</td><td dir="ltr">619,93</td><td dir="ltr">433,91</td></tr><tr><td>75.000</td><td dir="ltr">531,25</td><td dir="ltr">929,89</td><td dir="ltr">650,87</td></tr><tr><td>100.000</td><td dir="ltr">708,33</td><td dir="ltr">1.239,86</td><td dir="ltr">867,82</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué es el periodo de disposición?</div><div class="faq-a">Los años (a menudo 10) en que puedes disponer y normalmente pagas solo intereses. Después empieza la amortización.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto subirá mi pago?</div><div class="faq-a">Con 50.000 al 8,5 %: de 354,17 solo intereses a 433,91 a 20 años o 619,93 a 10 años.</div></div>
   <div class="faq-item"><div class="faq-q">¿La tasa de una HELOC es fija?</div><div class="faq-a">Normalmente no: la mayoría son variables y el pago puede cambiar.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto tardo en liquidar 50.000 pagando 800 al mes?</div><div class="faq-a">Al 8,5 % los intereses del primer mes son unos 354,17, así que al principio 800 reducen el saldo en unos 446. Hacen falta 83 pagos, 6 años y 11 meses, con unos 16.266,91 de intereses, si el tipo no cambia.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -192,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora HELOC (línea de crédito sobre el valor de la vivienda)","item":"https://calcrely.com/es/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora HELOC (línea de crédito sobre el valor de la vivienda)","url":"https://calcrely.com/es/heloc-calculator.html","description":"Calculadora HELOC gratis: estima tu línea de crédito con garantía hipotecaria a partir del valor de la vivienda, el saldo y el CLTV.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto puedo pedir con una HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente valor × CLTV del prestamista menos la hipoteca: 450.000 × 85 % − 250.000 = 132.500."}}, {"@type": "Question", "name": "¿Qué es el periodo de disposición?", "acceptedAnswer": {"@type": "Answer", "text": "Los años (a menudo 10) en que puedes disponer y normalmente pagas solo intereses. Después empieza la amortización."}}, {"@type": "Question", "name": "¿Cuánto subirá mi pago?", "acceptedAnswer": {"@type": "Answer", "text": "Con 50.000 al 8,5 %: de 354,17 solo intereses a 433,91 a 20 años o 619,93 a 10 años."}}, {"@type": "Question", "name": "¿La tasa de una HELOC es fija?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no: la mayoría son variables y el pago puede cambiar."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora HELOC (línea de crédito sobre el valor de la vivienda)","item":"https://calcrely.com/es/heloc-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora HELOC (línea de crédito sobre el valor de la vivienda)","url":"https://calcrely.com/es/heloc-calculator.html","description":"Calculadora HELOC gratis: estima tu línea de crédito con garantía hipotecaria a partir del valor de la vivienda, el saldo y el CLTV.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto puedo pedir con una HELOC?", "acceptedAnswer": {"@type": "Answer", "text": "Aproximadamente valor × CLTV del prestamista menos la hipoteca: 450.000 × 85 % − 250.000 = 132.500."}}, {"@type": "Question", "name": "¿Qué es el periodo de disposición?", "acceptedAnswer": {"@type": "Answer", "text": "Los años (a menudo 10) en que puedes disponer y normalmente pagas solo intereses. Después empieza la amortización."}}, {"@type": "Question", "name": "¿Cuánto subirá mi pago?", "acceptedAnswer": {"@type": "Answer", "text": "Con 50.000 al 8,5 %: de 354,17 solo intereses a 433,91 a 20 años o 619,93 a 10 años."}}, {"@type": "Question", "name": "¿La tasa de una HELOC es fija?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no: la mayoría son variables y el pago puede cambiar."}}, {"@type": "Question", "name": "¿Cuánto tardo en liquidar 50.000 pagando 800 al mes?", "acceptedAnswer": {"@type": "Answer", "text": "Al 8,5 % los intereses del primer mes son unos 354,17, así que al principio 800 reducen el saldo en unos 446. Hacen falta 83 pagos, 6 años y 11 meses, con unos 16.266,91 de intereses, si el tipo no cambia."}}]}</script>
 </body>
 </html>

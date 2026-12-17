@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5L6 3 4 9l3 1"/><path d="M14 5l4-2 2 6-3 1"/><path d="M7 10c0 6 2 10 5 10s5-4 5-10c0-3-2-5-5-5s-5 2-5 5z"/><circle cx="10" cy="11" r=".5"/><circle cx="14" cy="11" r=".5"/><path d="M11 15h2l-1 1z"/></svg></div>
   <h1>Calculateur d’âge du chien</h1>
   <p>Une année de chien vaut-elle vraiment sept ans humains ? Pas vraiment. Les chiens mûrissent très vite pendant leurs deux premières années puis vieillissent plus lentement. Ce calculateur compare la formule ADN d’une étude de 2020 à la règle vétérinaire et indique l’étape de vie.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="dga">
@@ -120,6 +120,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Formule épigénétique (Wang et al., Cell Systems 2020) : âge humain = 16 × ln(âge du chien) + 31, ln étant le logarithme népérien. Règle AVMA/AKC : la 1re année vaut 15 ans, la 2e ajoute 9 (24 au total), puis environ 5 par an. Ancienne règle : âge × 7. Âge senior : environ 7 ans pour les petits et moyens, 6 pour les grands, 5 pour les géants.</span></p>
 </div>
+
+<!--dgp-->
+<div class="calc" id="dgp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>De l’âge humain à l’âge du chien</h2></div>
+  <p class="desc">Dans l’autre sens : saisissez un âge humain pour voir l’âge qu’aurait un chien au même stade de vie, avec les deux méthodes présentées plus haut.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dgpH">Âge humain (années)</label><input id="dgpH" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Âge du chien, formule épigénétique</span><span class="big" id="dgpE">—</span></div>
+    <div class="rrow"><span>Âge du chien, règle vétérinaire</span><b id="dgpV">—</b></div>
+    <div class="rrow"><span>Années humaines par année de chien à cet âge</span><b id="dgpR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dgpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La formule épigénétique ci-dessus est inversée : âge du chien = e^((âge humain − 31) ÷ 16). La règle vétérinaire l’est aussi : 15 années humaines pour la première année du chien, 9 pour la deuxième, puis 5 par an. Les résultats au-delà d’environ 20 ans de chien ne sont pas affichés, car peu de chiens vivent aussi longtemps.</span></p>
+  <div hidden><span data-tr="dgpBig">Au-delà de l’espérance de vie habituelle</span></div>
+</div>
+<!--/dgp-->
 
 <article class="article"><div class="article-body">
   <h2>Pourquoi « × 7 » est faux</h2>
@@ -143,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Une année de chien vaut-elle sept ans ?</div><div class="faq-a">Non. Les chiens vieillissent surtout les deux premières années : un chien d’un an équivaut à 15–31 ans humains selon la méthode.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle est la formule épigénétique ?</div><div class="faq-a">Âge humain = 16 × ln(âge du chien) + 31, d’après Wang et al. (Cell Systems, 2020), sur des labradors.</div></div>
   <div class="faq-item"><div class="faq-q">Quand un chien devient-il senior ?</div><div class="faq-a">Vers 7 ans pour les petits chiens et 5–6 ans pour les grandes races.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel âge a un chien qui correspond à une personne de 60 ans ?</div><div class="faq-a">Environ 6 ans et 2 mois selon la formule épigénétique, et 9 ans et 2 mois selon la règle vétérinaire. À cet âge, chaque année de chien supplémentaire vaut environ 2,6 années humaines selon la formule épigénétique.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -184,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’âge du chien","item":"https://calcrely.com/fr/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur d’âge du chien","url":"https://calcrely.com/fr/dog-age-calculator.html","description":"Calculateur d’âge du chien gratuit : convertissez l’âge de votre chien en années humaines avec la formule épigénétique de 2020 (16 ln(âge) + 31).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel âge a mon chien en années humaines ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon la formule ADN, un chien de 4 ans a environ 53 ans humains ; la règle AVMA donne environ 34."}}, {"@type": "Question", "name": "Une année de chien vaut-elle sept ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les chiens vieillissent surtout les deux premières années : un chien d’un an équivaut à 15–31 ans humains selon la méthode."}}, {"@type": "Question", "name": "Quelle est la formule épigénétique ?", "acceptedAnswer": {"@type": "Answer", "text": "Âge humain = 16 × ln(âge du chien) + 31, d’après Wang et al. (Cell Systems, 2020), sur des labradors."}}, {"@type": "Question", "name": "Quand un chien devient-il senior ?", "acceptedAnswer": {"@type": "Answer", "text": "Vers 7 ans pour les petits chiens et 5–6 ans pour les grandes races."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur d’âge du chien","item":"https://calcrely.com/fr/dog-age-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur d’âge du chien","url":"https://calcrely.com/fr/dog-age-calculator.html","description":"Calculateur d’âge du chien gratuit : convertissez l’âge de votre chien en années humaines avec la formule épigénétique de 2020 (16 ln(âge) + 31).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel âge a mon chien en années humaines ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon la formule ADN, un chien de 4 ans a environ 53 ans humains ; la règle AVMA donne environ 34."}}, {"@type": "Question", "name": "Une année de chien vaut-elle sept ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les chiens vieillissent surtout les deux premières années : un chien d’un an équivaut à 15–31 ans humains selon la méthode."}}, {"@type": "Question", "name": "Quelle est la formule épigénétique ?", "acceptedAnswer": {"@type": "Answer", "text": "Âge humain = 16 × ln(âge du chien) + 31, d’après Wang et al. (Cell Systems, 2020), sur des labradors."}}, {"@type": "Question", "name": "Quand un chien devient-il senior ?", "acceptedAnswer": {"@type": "Answer", "text": "Vers 7 ans pour les petits chiens et 5–6 ans pour les grandes races."}}, {"@type": "Question", "name": "Quel âge a un chien qui correspond à une personne de 60 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 6 ans et 2 mois selon la formule épigénétique, et 9 ans et 2 mois selon la règle vétérinaire. À cet âge, chaque année de chien supplémentaire vaut environ 2,6 années humaines selon la formule épigénétique."}}]}</script>
 </body>
 </html>

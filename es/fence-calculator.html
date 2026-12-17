@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l2-3 2 3v15M10 21V6l2-3 2 3v15M16 21V6l2-3 2 3v15"/><path d="M2 10h20M2 16h20"/></svg></div>
   <h1>Calculadora de cercas</h1>
   <p>¿Planeas una cerca de madera o vinilo? Introduce el largo total, la separación entre postes y las puertas, y obtén la lista de materiales —tramos, postes, travesaños y tablas— con un costo estimado.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="fnc">
@@ -128,6 +128,31 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Longitud sin puertas = longitud total − puertas × ancho. Tramos = redondeo hacia arriba (longitud ÷ separación). Postes = tramos + 1 + un poste extra por puerta. Travesaños = tramos × travesaños por tramo. Tablas = redondeo hacia arriba (longitud ÷ (ancho de tabla + espacio)), pasando pies a pulgadas (× 12) o metros a cm (× 100). Costo = longitud total × precio por unidad.</span></p>
 </div>
 
+<!--fnp-->
+<div class="calc" id="fnp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Hormigón para los hoyos de los postes</h2></div>
+  <p class="desc">¿Vas a fijar los postes con hormigón? Introduce el número de postes y el tamaño del hoyo para saber cuánto hormigón comprar. Al cambiar la unidad se convierten los valores ya introducidos.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnpU">Unidades</label><select id="fnpU"><option value="in" selected>Pulgadas, rendimiento en ft³</option><option value="cm">Centímetros, rendimiento en litros</option></select></div>
+    <div class="field"><label for="fnpN">Número de postes</label><input id="fnpN" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="fnpD">Diámetro del hoyo</label><input id="fnpD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="fnpH">Profundidad del hormigón</label><input id="fnpH" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fnpP">Ancho del poste (cuadrado)</label><input id="fnpP" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="fnpY">Rendimiento por saco (en el saco)</label><input id="fnpY" type="number" step="any" min="0" value="0.6" inputmode="decimal"></div>
+    <div class="field"><label for="fnpW">Margen por desperdicio (%)</label><input id="fnpW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Sacos a comprar</span><span class="big" id="fnpB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Hormigón por hoyo</span><b id="fnpV" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total con desperdicio</span><b id="fnpT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total en metros cúbicos</span><b id="fnpM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Por hoyo = cilindro (π × diámetro² ÷ 4 × profundidad) menos la parte del poste que queda dentro (ancho² × profundidad). Como regla práctica, el hoyo mide unas tres veces el ancho del poste y su profundidad es de un tercio a la mitad de la altura del poste sobre el suelo. Un saco de 25 kg de hormigón seco suele rendir de 11 a 13 litros; compruébalo en el saco. Si pones grava en el fondo, introduce solo la profundidad del hormigón.</span></p>
+</div>
+<!--/fnp-->
+
 <article class="article"><div class="article-body">
   <h2>Cuántos postes y tablas</h2>
   <p>Una cerca de 150 ft con una puerta de 4 ft deja 146 ft de cerca. Con postes cada 8 ft son 19 tramos y 21 postes con el poste extra de la puerta, 38 travesaños con dos por tramo y 292 tablas de 5,5 in con 0,5 in de espacio. A 25 por pie instalado, el costo es 3.750.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Longitud total de la cerca</th><th>Tramos (paneles)</th><th>Postes (con los de puertas)</th><th>Travesaños</th><th>Tablas</th></tr></thead><tbody><tr><td>50 ft</td><td dir="ltr">7</td><td dir="ltr">8</td><td dir="ltr">14</td><td dir="ltr">100</td></tr><tr><td>100 ft</td><td dir="ltr">13</td><td dir="ltr">14</td><td dir="ltr">26</td><td dir="ltr">200</td></tr><tr><td>150 ft</td><td dir="ltr">19</td><td dir="ltr">20</td><td dir="ltr">38</td><td dir="ltr">300</td></tr><tr><td>200 ft</td><td dir="ltr">25</td><td dir="ltr">26</td><td dir="ltr">50</td><td dir="ltr">400</td></tr><tr><td>300 ft</td><td dir="ltr">38</td><td dir="ltr">39</td><td dir="ltr">76</td><td dir="ltr">600</td></tr></tbody></table></div>
@@ -150,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué separación entre postes?</div><div class="faq-a">Normalmente 1,8 a 2,4 m (6 a 8 ft) en madera; el ancho del panel en cercas prefabricadas.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuántas tablas por pie?</div><div class="faq-a">Con tablas de 5,5 in y 0,5 in de espacio: 12 ÷ 6 = 2 por pie.</div></div>
   <div class="faq-item"><div class="faq-q">¿Incluyo las puertas en la longitud?</div><div class="faq-a">Introduce la longitud total con las aberturas; la calculadora resta las puertas para tablas y tramos.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántos sacos de hormigón necesito para 20 postes?</div><div class="faq-a">Para postes de 8,9 cm en hoyos de 25,4 cm de diámetro con 76,2 cm de hormigón, cada hoyo lleva unos 32,6 litros. Veinte hoyos con un 10 % de margen suman unos 717 litros, es decir, 43 sacos de 17 litros de rendimiento.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -191,7 +217,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de cercas","item":"https://calcrely.com/es/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de cercas","url":"https://calcrely.com/es/fence-calculator.html","description":"Calculadora de cercas gratis: introduce la longitud, la separación de postes, las puertas, los travesaños y el tamaño de las tablas para obtener tramos.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos postes necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la longitud entre la separación, redondea hacia arriba, suma uno y añade uno por puerta. 146 ft cada 8 ft = 19 tramos y 20 postes, o 21 con una puerta."}}, {"@type": "Question", "name": "¿Qué separación entre postes?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 1,8 a 2,4 m (6 a 8 ft) en madera; el ancho del panel en cercas prefabricadas."}}, {"@type": "Question", "name": "¿Cuántas tablas por pie?", "acceptedAnswer": {"@type": "Answer", "text": "Con tablas de 5,5 in y 0,5 in de espacio: 12 ÷ 6 = 2 por pie."}}, {"@type": "Question", "name": "¿Incluyo las puertas en la longitud?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce la longitud total con las aberturas; la calculadora resta las puertas para tablas y tramos."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de cercas","item":"https://calcrely.com/es/fence-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de cercas","url":"https://calcrely.com/es/fence-calculator.html","description":"Calculadora de cercas gratis: introduce la longitud, la separación de postes, las puertas, los travesaños y el tamaño de las tablas para obtener tramos.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos postes necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la longitud entre la separación, redondea hacia arriba, suma uno y añade uno por puerta. 146 ft cada 8 ft = 19 tramos y 20 postes, o 21 con una puerta."}}, {"@type": "Question", "name": "¿Qué separación entre postes?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente 1,8 a 2,4 m (6 a 8 ft) en madera; el ancho del panel en cercas prefabricadas."}}, {"@type": "Question", "name": "¿Cuántas tablas por pie?", "acceptedAnswer": {"@type": "Answer", "text": "Con tablas de 5,5 in y 0,5 in de espacio: 12 ÷ 6 = 2 por pie."}}, {"@type": "Question", "name": "¿Incluyo las puertas en la longitud?", "acceptedAnswer": {"@type": "Answer", "text": "Introduce la longitud total con las aberturas; la calculadora resta las puertas para tablas y tramos."}}, {"@type": "Question", "name": "¿Cuántos sacos de hormigón necesito para 20 postes?", "acceptedAnswer": {"@type": "Answer", "text": "Para postes de 8,9 cm en hoyos de 25,4 cm de diámetro con 76,2 cm de hormigón, cada hoyo lleva unos 32,6 litros. Veinte hoyos con un 10 % de margen suman unos 717 litros, es decir, 43 sacos de 17 litros de rendimiento."}}]}</script>
 </body>
 </html>

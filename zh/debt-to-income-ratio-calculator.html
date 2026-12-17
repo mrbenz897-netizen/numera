@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9.5 17.5l5-5M10 13h.01M14 17h.01"/></svg></div>
   <h1>负债收入比计算器</h1>
   <p>输入家庭收入、现有贷款月供以及新贷款月供和保险。计算器显示负债收入比、所选上限下的最高月供、该月供可支持的贷款金额以及每月剩余收入。</p>
-  <p class="t2-upd"><time datetime="2026-12-14">最后更新：2026年12月14日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ted">
@@ -126,6 +126,31 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>比例 =（现有月供 + 新月供 + 保险）÷ 收入 × 100。可承受月供 = 收入 × 上限 − 现有月供 − 保险。可贷金额 = 可承受月供 × (1 − (1 + r)^−n) ÷ r，其中 r = 年利率 ÷ 12，n = 年数 × 12。剩余 = 收入 − 全部月供。</span></p>
 </div>
 
+<!--tdp-->
+<div class="calc" id="tdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>想贷这笔钱需要多少收入</h2></div>
+  <p class="desc">反过来算：输入打算贷款的金额，看看要把负债收入比控制在 35% 以内，家庭每月净收入至少需要多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="tdpL">贷款金额</label><input id="tdpL" type="number" step="any" min="0" value="200000" inputmode="decimal"></div>
+    <div class="field"><label for="tdpR">年利率（%）</label><input id="tdpR" type="number" step="any" min="0" value="3.5" inputmode="decimal"></div>
+    <div class="field"><label for="tdpY">期限（年）</label><input id="tdpY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="tdpS">每月贷款保险</label><input id="tdpS" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="tdpO">每月其他贷款还款</label><input id="tdpO" type="number" step="any" min="0" value="300" inputmode="decimal"></div>
+    <div class="field"><label for="tdpLim">上限（%）</label><input id="tdpLim" type="number" step="any" min="0" value="35" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">所需每月净收入</span><span class="big" id="tdpI" dir="ltr">—</span></div>
+    <div class="rrow"><span>每年</span><b id="tdpA" dir="ltr">—</b></div>
+    <div class="rrow"><span>每月还款（不含保险）</span><b id="tdpP" dir="ltr">—</b></div>
+    <div class="rrow"><span>含保险的全部月还款</span><b id="tdpTot" dir="ltr">—</b></div>
+    <p class="b3-msg" id="tdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>所需收入 =（新贷款月供 + 保险 + 其他贷款月供）÷ 上限。月供按固定利率等额本息计算。与上文相同，收入指家庭税前净收入，按该规则贷款期限最长 25 年。</span></p>
+  <div hidden><span data-tr="tdpMax">该规则规定贷款期限最长 25 年。</span></div>
+</div>
+<!--/tdp-->
+
 <article class="article"><div class="article-body">
   <h2>示例</h2>
   <p>月收入 3,800，车贷 150，新房贷月供 1,150，保险 55：(150 + 1,150 + 55) ÷ 3,800 = 35.66 %，略高于 35 %。上限允许月供 1,330，新贷款不含保险可用 1,125，按 3.3 %、25 年约可贷 229,600。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>月净收入</th><th>35 % 时最高月供</th><th>可承受月供（贷款 150 + 保险 55）</th></tr></thead><tbody><tr><td>2,000</td><td dir="ltr">700</td><td dir="ltr">495</td></tr><tr><td>3,000</td><td dir="ltr">1,050</td><td dir="ltr">845</td></tr><tr><td>3,800</td><td dir="ltr">1,330</td><td dir="ltr">1,125</td></tr><tr><td>5,000</td><td dir="ltr">1,750</td><td dir="ltr">1,545</td></tr><tr><td>7,000</td><td dir="ltr">2,450</td><td dir="ltr">2,245</td></tr></tbody></table></div>
@@ -148,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">35 % 规则是什么？</div><div class="faq-a">法国 HCSF 2021 年 9 月 29 日的决定将房贷月供收入比限制在 35 %，期限限制在 25 年。</div></div>
   <div class="faq-item"><div class="faq-q">我能贷多少？</div><div class="faq-a">计算器根据你输入的利率和期限，把上限内剩余的月供换算成贷款金额。</div></div>
   <div class="faq-item"><div class="faq-q">各国上限都一样吗？</div><div class="faq-a">不一样，请填写你的银行使用的上限。</div></div>
+  <div class="faq-item"><div class="faq-q">贷 200,000、25 年期需要多少收入？</div><div class="faq-a">按 3.5% 计算，月供约 1,001.25。加上 40 的保险和 300 的其他贷款共 1,341.25，在 35% 上限下每月净收入需约 3,832.13，即每年 45,985.62。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +215,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"负债收入比计算器","item":"https://calcrely.com/zh/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"负债收入比计算器","url":"https://calcrely.com/zh/debt-to-income-ratio-calculator.html","description":"计算含保险在内的负债收入比，与法国 35 % 等上限比较，并查看最高月供和可贷金额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "负债收入比怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把每月所有贷款还款（含要求的保险）相加，除以月收入再乘以 100：1,355 ÷ 3,800 = 35.66 %。"}}, {"@type": "Question", "name": "35 % 规则是什么？", "acceptedAnswer": {"@type": "Answer", "text": "法国 HCSF 2021 年 9 月 29 日的决定将房贷月供收入比限制在 35 %，期限限制在 25 年。"}}, {"@type": "Question", "name": "我能贷多少？", "acceptedAnswer": {"@type": "Answer", "text": "计算器根据你输入的利率和期限，把上限内剩余的月供换算成贷款金额。"}}, {"@type": "Question", "name": "各国上限都一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样，请填写你的银行使用的上限。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"负债收入比计算器","item":"https://calcrely.com/zh/debt-to-income-ratio-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"负债收入比计算器","url":"https://calcrely.com/zh/debt-to-income-ratio-calculator.html","description":"计算含保险在内的负债收入比，与法国 35 % 等上限比较，并查看最高月供和可贷金额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "负债收入比怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "把每月所有贷款还款（含要求的保险）相加，除以月收入再乘以 100：1,355 ÷ 3,800 = 35.66 %。"}}, {"@type": "Question", "name": "35 % 规则是什么？", "acceptedAnswer": {"@type": "Answer", "text": "法国 HCSF 2021 年 9 月 29 日的决定将房贷月供收入比限制在 35 %，期限限制在 25 年。"}}, {"@type": "Question", "name": "我能贷多少？", "acceptedAnswer": {"@type": "Answer", "text": "计算器根据你输入的利率和期限，把上限内剩余的月供换算成贷款金额。"}}, {"@type": "Question", "name": "各国上限都一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样，请填写你的银行使用的上限。"}}, {"@type": "Question", "name": "贷 200,000、25 年期需要多少收入？", "acceptedAnswer": {"@type": "Answer", "text": "按 3.5% 计算，月供约 1,001.25。加上 40 的保险和 300 的其他贷款共 1,341.25，在 35% 上限下每月净收入需约 3,832.13，即每年 45,985.62。"}}]}</script>
 </body>
 </html>
