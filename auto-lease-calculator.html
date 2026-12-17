@@ -131,6 +131,24 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Adjusted capitalized cost = price + fees − cap cost reduction; residual = MSRP × residual %; monthly depreciation = (adjusted cap cost − residual) ÷ term; monthly rent charge = (adjusted cap cost + residual) × money factor (Federal Reserve method); base payment = depreciation + rent charge; tax is applied to the payment. Money factor × 2400 is only a rough rate comparison.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Money Factor to APR Converter</h2></div>
+  <p class="desc">Dealers quote lease interest as a money factor such as 0.00125. Convert it to an approximate APR to compare it with a loan, or the other way round.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">I have</label><select id="mfxM"><option value="mf" selected>Money factor</option><option value="apr">APR (%)</option></select></div>
+    <div class="field"><label for="mfxV">Value</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Equivalent APR</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>APR ≈ money factor × 2400, and money factor = APR ÷ 2400. The 2400 comes from 12 months × 2 (the rent charge is figured on the average of the cap cost and the residual) × 100 for percent. A money factor of 0.00125 is about 3 % APR. Ask the dealer for the buy rate: dealers may mark the money factor up.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>How a lease payment is built</h2>
   <p>US Regulation M requires a motor vehicle lease to show how the payment is derived: gross capitalized cost, capitalized cost reduction, adjusted capitalized cost, residual value, depreciation and the rent charge. With a $33,700 adjusted cap cost, a $22,040 residual and 36 months, depreciation is $323.89 a month; at a 0.0025 money factor the rent charge is $139.35, for a base payment of $463.24.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money factor</th><th>Approximate rate (money factor × 2400)</th><th>Monthly rent charge</th><th>Base monthly payment</th></tr></thead><tbody><tr><td>0.00100</td><td dir="ltr">2.4 %</td><td dir="ltr">55.74</td><td dir="ltr">379.63</td></tr><tr><td>0.00150</td><td dir="ltr">3.6 %</td><td dir="ltr">83.61</td><td dir="ltr">407.50</td></tr><tr><td>0.00200</td><td dir="ltr">4.8 %</td><td dir="ltr">111.48</td><td dir="ltr">435.37</td></tr><tr><td>0.00250</td><td dir="ltr">6.0 %</td><td dir="ltr">139.35</td><td dir="ltr">463.24</td></tr><tr><td>0.00300</td><td dir="ltr">7.2 %</td><td dir="ltr">167.22</td><td dir="ltr">491.11</td></tr><tr><td>0.00350</td><td dir="ltr">8.4 %</td><td dir="ltr">195.09</td><td dir="ltr">518.98</td></tr><tr><td>0.00400</td><td dir="ltr">9.6 %</td><td dir="ltr">222.96</td><td dir="ltr">546.85</td></tr></tbody></table></div>
@@ -153,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert a money factor to an interest rate?</div><div class="faq-a">Multiply by 2,400 for a rough comparison: 0.0025 ≈ 6 %. It is not an exact APR.</div></div>
   <div class="faq-item"><div class="faq-q">What is a residual value?</div><div class="faq-a">The value of the car at the end of the lease used to calculate the payment, usually a percentage of MSRP.</div></div>
   <div class="faq-item"><div class="faq-q">Does a bigger down payment save money?</div><div class="faq-a">It lowers depreciation and rent charge, but the money is at risk if the car is totaled early.</div></div>
+  <div class="faq-item"><div class="faq-q">What APR is a money factor of 0.00125?</div><div class="faq-a">0.00125 × 2400 = 3 %. A 6 % APR equals a money factor of 0.00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -195,6 +214,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Auto Lease Calculator","item":"https://calcrely.com/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Auto Lease Calculator","url":"https://calcrely.com/auto-lease-calculator.html","description":"Free car lease calculator: enter price, fees, down payment, MSRP, residual percentage, term and money factor to see depreciation.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a lease rent charge calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (adjusted capitalized cost + residual value), per month."}}, {"@type": "Question", "name": "How do I convert a money factor to an interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 2,400 for a rough comparison: 0.0025 ≈ 6 %. It is not an exact APR."}}, {"@type": "Question", "name": "What is a residual value?", "acceptedAnswer": {"@type": "Answer", "text": "The value of the car at the end of the lease used to calculate the payment, usually a percentage of MSRP."}}, {"@type": "Question", "name": "Does a bigger down payment save money?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers depreciation and rent charge, but the money is at risk if the car is totaled early."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a lease rent charge calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (adjusted capitalized cost + residual value), per month."}}, {"@type": "Question", "name": "How do I convert a money factor to an interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by 2,400 for a rough comparison: 0.0025 ≈ 6 %. It is not an exact APR."}}, {"@type": "Question", "name": "What is a residual value?", "acceptedAnswer": {"@type": "Answer", "text": "The value of the car at the end of the lease used to calculate the payment, usually a percentage of MSRP."}}, {"@type": "Question", "name": "Does a bigger down payment save money?", "acceptedAnswer": {"@type": "Answer", "text": "It lowers depreciation and rent charge, but the money is at risk if the car is totaled early."}}, {"@type": "Question", "name": "What APR is a money factor of 0.00125?", "acceptedAnswer": {"@type": "Answer", "text": "0.00125 × 2400 = 3 %. A 6 % APR equals a money factor of 0.00250."}}]}</script>
 </body>
 </html>

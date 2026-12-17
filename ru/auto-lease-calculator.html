@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Скорректированная стоимость = цена + сборы − снижение; остаток = MSRP × %; амортизация в месяц = (скорр. стоимость − остаток) ÷ срок; плата за финансирование в месяц = (скорр. стоимость + остаток) × money factor (метод ФРС); базовый платёж = амортизация + плата; налог начисляется на платёж. Коэффициент × 2400 — лишь грубое сравнение со ставкой.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Перевод money factor в годовую ставку</h2></div>
+  <p class="desc">В американском лизинге ставку указывают как money factor, например 0,00125. Переведите его в примерную годовую ставку или обратно.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">У меня</label><select id="mfxM"><option value="mf" selected>Money factor</option><option value="apr">Годовая ставка (%)</option></select></div>
+    <div class="field"><label for="mfxV">Значение</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Эквивалентная годовая ставка</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Годовая ставка ≈ money factor × 2400, money factor = ставка ÷ 2400. 2400 = 12 месяцев × 2 (плата начисляется на среднее между ценой и остаточной стоимостью) × 100 для процентов. В российском лизинге обычно указывают удорожание в процентах в год — это другая величина.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>Как складывается платёж</h2>
   <p>Американское Положение M требует, чтобы договор автолизинга показывал расчёт платежа: валовую и скорректированную стоимость, снижение, остаточную стоимость, амортизацию и плату за финансирование. При скорректированной стоимости 33 700 $, остатке 22 040 $ и 36 месяцах амортизация — 323,89 $ в месяц; при коэффициенте 0,0025 плата — 139,35 $, базовый платёж — 463,24 $.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money factor (коэффициент)</th><th>Примерная ставка (коэффициент × 2400)</th><th>Плата за финансирование в месяц</th><th>Базовый платёж в месяц</th></tr></thead><tbody><tr><td>0,00100</td><td dir="ltr">2,4 %</td><td dir="ltr">55,74</td><td dir="ltr">379,63</td></tr><tr><td>0,00150</td><td dir="ltr">3,6 %</td><td dir="ltr">83,61</td><td dir="ltr">407,50</td></tr><tr><td>0,00200</td><td dir="ltr">4,8 %</td><td dir="ltr">111,48</td><td dir="ltr">435,37</td></tr><tr><td>0,00250</td><td dir="ltr">6,0 %</td><td dir="ltr">139,35</td><td dir="ltr">463,24</td></tr><tr><td>0,00300</td><td dir="ltr">7,2 %</td><td dir="ltr">167,22</td><td dir="ltr">491,11</td></tr><tr><td>0,00350</td><td dir="ltr">8,4 %</td><td dir="ltr">195,09</td><td dir="ltr">518,98</td></tr><tr><td>0,00400</td><td dir="ltr">9,6 %</td><td dir="ltr">222,96</td><td dir="ltr">546,85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести money factor в ставку?</div><div class="faq-a">Умножьте на 2400 для грубого сравнения: 0,0025 ≈ 6 %. Это не точная годовая ставка.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое остаточная стоимость?</div><div class="faq-a">Стоимость машины в конце договора для расчёта платежа, обычно процент от MSRP.</div></div>
   <div class="faq-item"><div class="faq-q">Выгоден ли большой взнос?</div><div class="faq-a">Он снижает амортизацию и плату, но рискован при ранней гибели машины.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой годовой ставке соответствует money factor 0,00125?</div><div class="faq-a">0,00125 × 2400 = 3 %. Ставке 6 % соответствует money factor 0,00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор автолизинга","item":"https://calcrely.com/ru/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор автолизинга","url":"https://calcrely.com/ru/auto-lease-calculator.html","description":"Бесплатный калькулятор автолизинга: цена, сборы, взнос, рекомендованная цена, остаточная стоимость, срок и money factor.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как считается плата за финансирование?", "acceptedAnswer": {"@type": "Answer", "text": "Коэффициент × (скорректированная стоимость + остаточная стоимость) в месяц."}}, {"@type": "Question", "name": "Как перевести money factor в ставку?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 2400 для грубого сравнения: 0,0025 ≈ 6 %. Это не точная годовая ставка."}}, {"@type": "Question", "name": "Что такое остаточная стоимость?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость машины в конце договора для расчёта платежа, обычно процент от MSRP."}}, {"@type": "Question", "name": "Выгоден ли большой взнос?", "acceptedAnswer": {"@type": "Answer", "text": "Он снижает амортизацию и плату, но рискован при ранней гибели машины."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как считается плата за финансирование?", "acceptedAnswer": {"@type": "Answer", "text": "Коэффициент × (скорректированная стоимость + остаточная стоимость) в месяц."}}, {"@type": "Question", "name": "Как перевести money factor в ставку?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 2400 для грубого сравнения: 0,0025 ≈ 6 %. Это не точная годовая ставка."}}, {"@type": "Question", "name": "Что такое остаточная стоимость?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость машины в конце договора для расчёта платежа, обычно процент от MSRP."}}, {"@type": "Question", "name": "Выгоден ли большой взнос?", "acceptedAnswer": {"@type": "Answer", "text": "Он снижает амортизацию и плату, но рискован при ранней гибели машины."}}, {"@type": "Question", "name": "Какой годовой ставке соответствует money factor 0,00125?", "acceptedAnswer": {"@type": "Answer", "text": "0,00125 × 2400 = 3 %. Ставке 6 % соответствует money factor 0,00250."}}]}</script>
 </body>
 </html>

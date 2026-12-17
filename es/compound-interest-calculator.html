@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span data-i18n="how_fin_ci">Cada mes el saldo crece según la tasa anual ÷ 12 y tu aportación se suma al inicio del mes: FV = P(1+r)^n + C·[(1+r)^n − 1]/r·(1+r). Ejemplo: 10.000 al 8 % durante 15 años más 250 al mes llegan a unos 120.156: 55.000 aportados y 65.156 de intereses.</span></p>
 </div>
 
+<!--gsx-->
+<div class="calc" id="gsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>¿Cuánto ahorrar al mes para llegar a una meta?</h2></div>
+  <p class="desc">Calcula hacia atrás desde el objetivo: introduce la cantidad que quieres, lo que ya tienes, la rentabilidad esperada y los años.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gsxG">Meta de ahorro</label><input id="gsxG" type="number" step="any" min="0" value="100000" inputmode="decimal"></div>
+    <div class="field"><label for="gsxS">Ya ahorrado</label><input id="gsxS" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="gsxR">Rentabilidad esperada (% anual)</label><input id="gsxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="gsxY">Años para la meta</label><input id="gsxY" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ahorro mensual necesario</span><span class="big" id="gsxM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total aportado</span><b id="gsxC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Crecimiento por intereses</span><b id="gsxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Lo ahorrado crece hasta S × (1 + r)^n; el resto debe salir de las aportaciones: aportación = (meta − S × (1 + r)^n) × r ÷ ((1 + r)^n − 1), con r = tipo anual ÷ 12 y n = años × 12, aportando a final de mes. La rentabilidad no está garantizada; no se incluyen el IRPF del ahorro (del 19 % en adelante) ni la inflación.</span></p>
+</div>
+<!--/gsx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo funciona esta calculadora</h2>
   <p>Cada mes el saldo gana el tipo anual ÷ 12, y tu aportación se suma al inicio del mes, así que empieza a rendir de inmediato. La fórmula es:</p>
@@ -163,6 +184,7 @@
   <div class="faq-item"><div class="faq-q">¿Las aportaciones se suman al inicio o al final del mes?</div><div class="faq-a">Al inicio, así cada aportación gana intereses desde su primer mes. Con aportaciones a final de mes, el ejemplo daría 119.578,77 en lugar de 120.155,50.</div></div>
   <div class="faq-item"><div class="faq-q">¿El resultado está garantizado?</div><div class="faq-a">No. Supone una rentabilidad constante. Las inversiones reales fluctúan, y comisiones, impuestos e inflación reducen el resultado.</div></div>
   <div class="faq-item"><div class="faq-q">¿Se guardan mis datos?</div><div class="faq-a">No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto debo ahorrar al mes para tener 100.000 € en 10 años?</div><div class="faq-a">Con 10.000 € ahorrados y un 7 % anual, unos 461,64 € al mes. Aportas 65.397,16 € en total y los intereses suman unos 34.603 € antes de impuestos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -205,6 +227,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de interés compuesto con aportaciones mensuales","item":"https://calcrely.com/es/compound-interest-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de interés compuesto con aportaciones mensuales","url":"https://calcrely.com/es/compound-interest-calculator.html","description":"Calculadora de interés compuesto gratis: mira cómo crecen tus ahorros con aportaciones mensuales — valor futuro, total aportado e intereses ganados.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el interés compuesto con aportaciones mensuales?", "acceptedAnswer": {"@type": "Answer", "text": "FV = P(1 + r)^n + C × [(1 + r)^n − 1] ÷ r × (1 + r), con el tipo mensual r y n meses. Ejemplo: 10.000 al 8 % a 15 años más 250 al mes = 120.155,50."}}, {"@type": "Question", "name": "¿Cuánto tarda en duplicarse mi dinero?", "acceptedAnswer": {"@type": "Answer", "text": "La regla del 72 da una estimación: 72 ÷ 8 = 9 años al 8 %. Con capitalización mensual son unos 8,7 años exactos."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre interés simple y compuesto?", "acceptedAnswer": {"@type": "Answer", "text": "El simple se paga solo sobre el capital inicial; el compuesto también sobre los intereses anteriores. 10.000 al 8 % a 15 años son 22.000 con interés simple pero 33.069,21 con capitalización mensual."}}, {"@type": "Question", "name": "¿Las aportaciones se suman al inicio o al final del mes?", "acceptedAnswer": {"@type": "Answer", "text": "Al inicio, así cada aportación gana intereses desde su primer mes. Con aportaciones a final de mes, el ejemplo daría 119.578,77 en lugar de 120.155,50."}}, {"@type": "Question", "name": "¿El resultado está garantizado?", "acceptedAnswer": {"@type": "Answer", "text": "No. Supone una rentabilidad constante. Las inversiones reales fluctúan, y comisiones, impuestos e inflación reducen el resultado."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el interés compuesto con aportaciones mensuales?", "acceptedAnswer": {"@type": "Answer", "text": "FV = P(1 + r)^n + C × [(1 + r)^n − 1] ÷ r × (1 + r), con el tipo mensual r y n meses. Ejemplo: 10.000 al 8 % a 15 años más 250 al mes = 120.155,50."}}, {"@type": "Question", "name": "¿Cuánto tarda en duplicarse mi dinero?", "acceptedAnswer": {"@type": "Answer", "text": "La regla del 72 da una estimación: 72 ÷ 8 = 9 años al 8 %. Con capitalización mensual son unos 8,7 años exactos."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre interés simple y compuesto?", "acceptedAnswer": {"@type": "Answer", "text": "El simple se paga solo sobre el capital inicial; el compuesto también sobre los intereses anteriores. 10.000 al 8 % a 15 años son 22.000 con interés simple pero 33.069,21 con capitalización mensual."}}, {"@type": "Question", "name": "¿Las aportaciones se suman al inicio o al final del mes?", "acceptedAnswer": {"@type": "Answer", "text": "Al inicio, así cada aportación gana intereses desde su primer mes. Con aportaciones a final de mes, el ejemplo daría 119.578,77 en lugar de 120.155,50."}}, {"@type": "Question", "name": "¿El resultado está garantizado?", "acceptedAnswer": {"@type": "Answer", "text": "No. Supone una rentabilidad constante. Las inversiones reales fluctúan, y comisiones, impuestos e inflación reducen el resultado."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}, {"@type": "Question", "name": "¿Cuánto debo ahorrar al mes para tener 100.000 € en 10 años?", "acceptedAnswer": {"@type": "Answer", "text": "Con 10.000 € ahorrados y un 7 % anual, unos 461,64 € al mes. Aportas 65.397,16 € en total y los intereses suman unos 34.603 € antes de impuestos."}}]}</script>
 </body>
 </html>

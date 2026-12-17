@@ -121,6 +121,24 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>AHA-Kategorien (mmHg): normal unter 120 und unter 80; erhöht 120–129 und unter 80; Stufe 1 130–139 oder 80–89; Stufe 2 ab 140 oder ab 90; schwer über 180 und/oder über 120. Es gilt die höhere Kategorie beider Werte. Pulsdruck = systolisch − diastolisch. Der mittlere arterielle Druck (MAD/MAP) wird als diastolisch + (systolisch − diastolisch) ÷ 3 geschätzt.</span></p>
 </div>
 
+<!--mpx-->
+<div class="calc" id="mpx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Mittlerer arterieller Druck (MAD) und Pulsdruck</h2></div>
+  <p class="desc">Zwei Werte aus derselben Messung: der durchschnittliche Druck über einen Herzschlag und der Abstand zwischen oberem und unterem Wert.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpxS">Systolisch (mmHg)</label><input id="mpxS" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="mpxD">Diastolisch (mmHg)</label><input id="mpxD" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Mittlerer arterieller Druck (mmHg)</span><span class="big" id="mpxM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pulsdruck (mmHg)</span><b id="mpxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>MAD ≈ diastolisch + (systolisch − diastolisch) ÷ 3, weil das Herz etwa zwei Drittel jedes Schlags in der Entspannungsphase verbringt. Bei gesunden Erwachsenen liegt er meist bei etwa 70–100 mmHg; in der Klinik wird in der Regel ein Wert über etwa 65 mmHg angestrebt. Pulsdruck = systolisch − diastolisch, typischerweise um 40; ein hoher Pulsdruck (oft über 60) ist im Alter mit steiferen Gefäßen häufig. Die Werte ersetzen weder die Einstufung oben noch die ärztliche Beurteilung.</span></p>
+</div>
+<!--/mpx-->
+
 <article class="article"><div class="article-body">
   <h2>Die AHA-Tabelle lesen</h2>
   <p>118/76 ist normal, 124/78 erhöht, 134/82 Stufe 1, 142/88 Stufe 2, weil schon der systolische Wert 140 erreicht. Liegen beide Werte in verschiedenen Kategorien, zählt die höhere – 128/85 ist also Stufe 1.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Blutdruck-Kategorie</th><th>Systolisch</th><th>und / oder</th><th>Diastolisch</th></tr></thead><tbody><tr><td>Normal</td><td dir="ltr">< 120</td><td dir="ltr">und</td><td dir="ltr">< 80</td></tr><tr><td>Erhöht</td><td dir="ltr">120–129</td><td dir="ltr">und</td><td dir="ltr">< 80</td></tr><tr><td>Hypertonie Stufe 1</td><td dir="ltr">130–139</td><td dir="ltr">oder</td><td dir="ltr">80–89</td></tr><tr><td>Hypertonie Stufe 2</td><td dir="ltr">≥ 140</td><td dir="ltr">oder</td><td dir="ltr">≥ 90</td></tr><tr><td>Schwere Hypertonie</td><td dir="ltr">> 180</td><td dir="ltr">oder</td><td dir="ltr">> 120</td></tr></tbody></table></div>
@@ -144,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Welcher Wert ist wichtiger?</div><div class="faq-a">Beide zählen; der Rechner nimmt den Wert mit der höheren Kategorie.</div></div>
   <div class="faq-item"><div class="faq-q">Wann ist es ein Notfall?</div><div class="faq-a">Über 180 und/oder 120 mit Beschwerden wie Brustschmerz, Atemnot oder Sehstörung – Notruf 112.</div></div>
   <div class="faq-item"><div class="faq-q">Wie berechnet man den mittleren arteriellen Druck (MAD)?</div><div class="faq-a">MAD ≈ diastolisch + (systolisch − diastolisch) ÷ 3. Bei 118/76: 76 + 42 ÷ 3 = 90 mm Hg. Laut StatPearls (NCBI) ist ein MAD von mindestens 60 mm Hg nötig, um lebenswichtige Organe zu durchbluten.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie hoch ist der MAD bei 120/80?</div><div class="faq-a">80 + (120 − 80) ÷ 3 ≈ 93 mmHg, der Pulsdruck beträgt 40 mmHg. Bei 140/90 liegt der MAD bei etwa 107, der Pulsdruck bei 50.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,6 +205,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Blutdruck-Rechner","item":"https://calcrely.com/de/blood-pressure-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Blutdruck-Rechner","url":"https://calcrely.com/de/blood-pressure-calculator.html","description":"Kostenloser Blutdruck-Rechner: systolischen und diastolischen Wert eingeben und die Kategorie der American Heart Association sehen – normal, erhöht, Stufe 1, Stufe 2 oder schwer – mit nächsten Schritten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist normaler Blutdruck?", "acceptedAnswer": {"@type": "Answer", "text": "Laut AHA unter 120 systolisch und unter 80 diastolisch (mmHg)."}}, {"@type": "Question", "name": "Ist 130/80 Bluthochdruck?", "acceptedAnswer": {"@type": "Answer", "text": "Nach AHA ja – 130–139 oder 80–89 ist Hypertonie Stufe 1."}}, {"@type": "Question", "name": "Welcher Wert ist wichtiger?", "acceptedAnswer": {"@type": "Answer", "text": "Beide zählen; der Rechner nimmt den Wert mit der höheren Kategorie."}}, {"@type": "Question", "name": "Wann ist es ein Notfall?", "acceptedAnswer": {"@type": "Answer", "text": "Über 180 und/oder 120 mit Beschwerden wie Brustschmerz, Atemnot oder Sehstörung – Notruf 112."}}, {"@type": "Question", "name": "Wie berechnet man den mittleren arteriellen Druck (MAD)?", "acceptedAnswer": {"@type": "Answer", "text": "MAD ≈ diastolisch + (systolisch − diastolisch) ÷ 3. Bei 118/76: 76 + 42 ÷ 3 = 90 mm Hg. Laut StatPearls (NCBI) ist ein MAD von mindestens 60 mm Hg nötig, um lebenswichtige Organe zu durchbluten."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist normaler Blutdruck?", "acceptedAnswer": {"@type": "Answer", "text": "Laut AHA unter 120 systolisch und unter 80 diastolisch (mmHg)."}}, {"@type": "Question", "name": "Ist 130/80 Bluthochdruck?", "acceptedAnswer": {"@type": "Answer", "text": "Nach AHA ja – 130–139 oder 80–89 ist Hypertonie Stufe 1."}}, {"@type": "Question", "name": "Welcher Wert ist wichtiger?", "acceptedAnswer": {"@type": "Answer", "text": "Beide zählen; der Rechner nimmt den Wert mit der höheren Kategorie."}}, {"@type": "Question", "name": "Wann ist es ein Notfall?", "acceptedAnswer": {"@type": "Answer", "text": "Über 180 und/oder 120 mit Beschwerden wie Brustschmerz, Atemnot oder Sehstörung – Notruf 112."}}, {"@type": "Question", "name": "Wie berechnet man den mittleren arteriellen Druck (MAD)?", "acceptedAnswer": {"@type": "Answer", "text": "MAD ≈ diastolisch + (systolisch − diastolisch) ÷ 3. Bei 118/76: 76 + 42 ÷ 3 = 90 mm Hg. Laut StatPearls (NCBI) ist ein MAD von mindestens 60 mm Hg nötig, um lebenswichtige Organe zu durchbluten."}}, {"@type": "Question", "name": "Wie hoch ist der MAD bei 120/80?", "acceptedAnswer": {"@type": "Answer", "text": "80 + (120 − 80) ÷ 3 ≈ 93 mmHg, der Pulsdruck beträgt 40 mmHg. Bei 140/90 liegt der MAD bei etwa 107, der Pulsdruck bei 50."}}]}</script>
 </body>
 </html>

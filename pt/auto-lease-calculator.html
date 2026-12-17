@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Custo capitalizado ajustado = preço + taxas − redução; residual = preço de tabela × %; depreciação mensal = (custo ajustado − residual) ÷ prazo; encargo mensal = (custo ajustado + residual) × money factor (método do Federal Reserve); parcela base = depreciação + encargo; o imposto incide sobre a parcela. Money factor × 2400 é só uma comparação aproximada.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Converter money factor em taxa anual</h2></div>
+  <p class="desc">Contratos de leasing nos EUA expressam os juros como money factor, por exemplo 0,00125. Converta para uma taxa anual aproximada, ou o contrário.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">Tenho</label><select id="mfxM"><option value="mf" selected>Money factor</option><option value="apr">Taxa anual (%)</option></select></div>
+    <div class="field"><label for="mfxV">Valor</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Taxa anual equivalente</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Taxa anual ≈ money factor × 2400, e money factor = taxa ÷ 2400. 2400 = 12 meses × 2 (o encargo é calculado sobre a média entre preço e valor residual) × 100 para porcentagem. No Brasil, carro por assinatura e leasing costumam informar só a mensalidade; peça o CET para comparar.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>Como a parcela é formada</h2>
   <p>A Regulation M dos EUA exige que um leasing de veículo mostre como a parcela é obtida: custo capitalizado bruto, redução, custo ajustado, valor residual, depreciação e encargo financeiro. Com US$ 33.700 de custo ajustado, US$ 22.040 de residual e 36 meses, a depreciação é de US$ 323,89 por mês; com money factor 0,0025, o encargo é de US$ 139,35 e a parcela base, US$ 463,24.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money factor</th><th>Taxa aproximada (money factor × 2400)</th><th>Encargo financeiro mensal</th><th>Parcela base mensal</th></tr></thead><tbody><tr><td>0,00100</td><td dir="ltr">2,4 %</td><td dir="ltr">55,74</td><td dir="ltr">379,63</td></tr><tr><td>0,00150</td><td dir="ltr">3,6 %</td><td dir="ltr">83,61</td><td dir="ltr">407,50</td></tr><tr><td>0,00200</td><td dir="ltr">4,8 %</td><td dir="ltr">111,48</td><td dir="ltr">435,37</td></tr><tr><td>0,00250</td><td dir="ltr">6,0 %</td><td dir="ltr">139,35</td><td dir="ltr">463,24</td></tr><tr><td>0,00300</td><td dir="ltr">7,2 %</td><td dir="ltr">167,22</td><td dir="ltr">491,11</td></tr><tr><td>0,00350</td><td dir="ltr">8,4 %</td><td dir="ltr">195,09</td><td dir="ltr">518,98</td></tr><tr><td>0,00400</td><td dir="ltr">9,6 %</td><td dir="ltr">222,96</td><td dir="ltr">546,85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Como converter o money factor em taxa de juros?</div><div class="faq-a">Multiplique por 2.400 para comparar: 0,0025 ≈ 6 %. Não é um CET exato.</div></div>
   <div class="faq-item"><div class="faq-q">O que é valor residual?</div><div class="faq-a">O valor do carro no fim do contrato usado no cálculo da parcela, geralmente um percentual do preço de tabela.</div></div>
   <div class="faq-item"><div class="faq-q">Uma entrada grande economiza?</div><div class="faq-a">Reduz depreciação e encargo, mas fica em risco se o carro tiver perda total cedo.</div></div>
+  <div class="faq-item"><div class="faq-q">Que taxa anual é um money factor de 0,00125?</div><div class="faq-a">0,00125 × 2400 = 3 % ao ano. Uma taxa de 6 % equivale a um money factor de 0,00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de leasing de carro","item":"https://calcrely.com/pt/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de leasing de carro","url":"https://calcrely.com/pt/auto-lease-calculator.html","description":"Calculadora de leasing de carro gratuita: preço, taxas, entrada, preço de tabela, residual, prazo e money factor para ver depreciação.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como é calculado o encargo financeiro?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (custo capitalizado ajustado + valor residual), por mês."}}, {"@type": "Question", "name": "Como converter o money factor em taxa de juros?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 2.400 para comparar: 0,0025 ≈ 6 %. Não é um CET exato."}}, {"@type": "Question", "name": "O que é valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "O valor do carro no fim do contrato usado no cálculo da parcela, geralmente um percentual do preço de tabela."}}, {"@type": "Question", "name": "Uma entrada grande economiza?", "acceptedAnswer": {"@type": "Answer", "text": "Reduz depreciação e encargo, mas fica em risco se o carro tiver perda total cedo."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como é calculado o encargo financeiro?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (custo capitalizado ajustado + valor residual), por mês."}}, {"@type": "Question", "name": "Como converter o money factor em taxa de juros?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por 2.400 para comparar: 0,0025 ≈ 6 %. Não é um CET exato."}}, {"@type": "Question", "name": "O que é valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "O valor do carro no fim do contrato usado no cálculo da parcela, geralmente um percentual do preço de tabela."}}, {"@type": "Question", "name": "Uma entrada grande economiza?", "acceptedAnswer": {"@type": "Answer", "text": "Reduz depreciação e encargo, mas fica em risco se o carro tiver perda total cedo."}}, {"@type": "Question", "name": "Que taxa anual é um money factor de 0,00125?", "acceptedAnswer": {"@type": "Answer", "text": "0,00125 × 2400 = 3 % ao ano. Uma taxa de 6 % equivale a um money factor de 0,00250."}}]}</script>
 </body>
 </html>

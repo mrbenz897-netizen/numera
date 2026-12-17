@@ -119,6 +119,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span data-i18n="how_evd_dc">Desconto = preço original × % de desconto ÷ 100, e preço final = original − desconto. Exemplo: 15% sobre 200 economizam 30, você paga 170. Dois descontos seguidos (20% e depois 10%) não equivalem a 30%, e sim a 28%.</span></p>
 </div>
 
+<!--dsx-->
+<div class="calc" id="dsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Descontos acumulados: 20 % e depois mais 10 %</h2></div>
+  <p class="desc">Preço em promoção mais um cupom ou desconto de fidelidade? Informe até três descontos na ordem para ver o desconto total real.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dsxP">Preço original</label><input id="dsxP" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dsxA">Primeiro desconto (%)</label><input id="dsxA" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dsxB">Segundo desconto (%)</label><input id="dsxB" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="dsxC">Terceiro desconto (%, opcional)</label><input id="dsxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Preço final</span><span class="big" id="dsxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Desconto total real</span><b id="dsxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Economia</span><b id="dsxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Cada desconto incide sobre o preço que sobrou depois do anterior: preço final = preço × (1 − d1) × (1 − d2) × (1 − d3). Assim, 20 % e depois 10 % dão 28 %, não 30 %, e a ordem não muda o resultado. No Brasil é comum o desconto extra no Pix ou à vista, que funciona do mesmo jeito.</span></p>
+</div>
+<!--/dsx-->
+
 <article class="article"><div class="article-body">
   <h2>Como calcular um desconto</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;font-family:monospace;direction:ltr;white-space:nowrap;overflow-x:auto;font-size:.95em">Discount = Price × % ÷ 100<br>Final = Price × (1 − % ÷ 100)</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Como calcular a porcentagem de desconto?</div><div class="faq-a">(Preço antigo − novo) ÷ antigo × 100. De 80 para 60 = 25%.</div></div>
   <div class="faq-item"><div class="faq-q">O desconto é aplicado antes ou depois do imposto?</div><div class="faq-a">Num desconto percentual o preço final não muda. Num cupom de valor fixo, aplicar antes do imposto sai mais barato.</div></div>
   <div class="faq-item"><div class="faq-q">Meus dados são salvos?</div><div class="faq-a">Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto fica um produto de R$ 100 com 20 %, 10 % e 5 % de desconto?</div><div class="faq-a">R$ 100 × 0,80 × 0,90 × 0,95 = R$ 68,40, um desconto real de 31,6 % e não de 35 %. 30 % e depois 15 % sobre R$ 200 dão R$ 119, ou 40,5 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de desconto — Preço final e economia","item":"https://calcrely.com/pt/discount-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de desconto — Preço final e economia","url":"https://calcrely.com/pt/discount-calculator.html","description":"Calculadora de desconto grátis: informe o preço e a porcentagem para ver quanto você economiza e o preço final.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular 15% de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Preço × 0,15 dá o desconto a subtrair, ou direto preço × 0,85. 15% sobre 200 = 170."}}, {"@type": "Question", "name": "20% + 10% é o mesmo que 30% de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O segundo desconto incide sobre o preço reduzido: o total é 28%."}}, {"@type": "Question", "name": "Como achar o preço antes do desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o preço com desconto por (1 − desconto): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "Como calcular a porcentagem de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "(Preço antigo − novo) ÷ antigo × 100. De 80 para 60 = 25%."}}, {"@type": "Question", "name": "O desconto é aplicado antes ou depois do imposto?", "acceptedAnswer": {"@type": "Answer", "text": "Num desconto percentual o preço final não muda. Num cupom de valor fixo, aplicar antes do imposto sai mais barato."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular 15% de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Preço × 0,15 dá o desconto a subtrair, ou direto preço × 0,85. 15% sobre 200 = 170."}}, {"@type": "Question", "name": "20% + 10% é o mesmo que 30% de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O segundo desconto incide sobre o preço reduzido: o total é 28%."}}, {"@type": "Question", "name": "Como achar o preço antes do desconto?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o preço com desconto por (1 − desconto): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "Como calcular a porcentagem de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "(Preço antigo − novo) ÷ antigo × 100. De 80 para 60 = 25%."}}, {"@type": "Question", "name": "O desconto é aplicado antes ou depois do imposto?", "acceptedAnswer": {"@type": "Answer", "text": "Num desconto percentual o preço final não muda. Num cupom de valor fixo, aplicar antes do imposto sai mais barato."}}, {"@type": "Question", "name": "Meus dados são salvos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Todos os cálculos são feitos no seu navegador; nada é enviado a um servidor."}}, {"@type": "Question", "name": "Quanto fica um produto de R$ 100 com 20 %, 10 % e 5 % de desconto?", "acceptedAnswer": {"@type": "Answer", "text": "R$ 100 × 0,80 × 0,90 × 0,95 = R$ 68,40, um desconto real de 31,6 % e não de 35 %. 30 % e depois 15 % sobre R$ 200 dão R$ 119, ou 40,5 %."}}]}</script>
 </body>
 </html>

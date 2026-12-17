@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 12 (#dsx..#zsx)
+ ('discount-calculator.html', {'dsxP': 200, 'dsxA': 30, 'dsxB': 15, 'dsxC': 0}, {'dsxF': A(119, 0.005), 'dsxE': A(40.5, 0.005), 'dsxS': A(81, 0.005)}),
+ ('compound-interest-calculator.html', {'gsxG': 1000000, 'gsxS': 0, 'gsxR': 8, 'gsxY': 30}, {'gsxM': A(670.98, 0.005), 'gsxC': A(241552.47, 0.01), 'gsxI': A(758447.53, 0.01)}),
+ ('loan-calculator.html', {'laxP': 1000, 'laxR': 6, 'laxY': 30}, {'laxL': A(166791.61, 0.005), 'laxT': A(360000, 0.005), 'laxI': A(193208.39, 0.005)}),
+ ('auto-lease-calculator.html', {'mfxM': 'apr', 'mfxV': 6}, {'mfxA': A(6, 0.005), 'mfxF': A(0.0025, 0.000001)}),
+ ('blood-pressure-calculator.html', {'mpxS': 140, 'mpxD': 90}, {'mpxM': A(107, 0), 'mpxP': A(50, 0)}),
+ ('a1c-calculator.html', {'gmxU': 'mmol', 'gmxV': 10}, {'gmxG': A(7.6, 0.005), 'gmxI': A(60, 0)}),
+ ('hourly-to-salary-calculator.html', {'hwxS': 60000, 'hwxH': 37.5, 'hwxWk': 48}, {'hwxR': A(33.33, 0.005), 'hwxM': A(5000, 0.005), 'hwxW': A(1250, 0.005)}),
+ ('calorie-calculator.html', {'kbxA': '6.8', 'kbxU': 'lb', 'kbxW': 180, 'kbxM': 45}, {'kbxK': A(437, 0), 'kbxH': A(583, 0), 'kbxF': A(57, 0)}),
+ ('significant-figures-calculator.html', {'snxN': '6.02e23'}, {'snxS': T('10²³'), 'snxE': T('10²¹'), 'snxC': T('6.02E23')}),
+ ('descriptive-statistics-calculator.html', {'zsxX': 85, 'zsxM': 100, 'zsxS': 15}, {'zsxZ': A(-1, 0.005), 'zsxB': A(15.87, 0.005), 'zsxA': A(84.13, 0.005)}),
     # 17 Dec 2026 upgrades batch 11 (#brx..#tlx)
  ('amps-watts-converter.html', {'brxAh': 100, 'brxV': 12, 'brxW': 500, 'brxD': 80, 'brxE': 90}, {'brxWh': A(1200, 0.005), 'brxU': A(864, 0.005), 'brxT': T('1:44'), 'brxA': A(46.3, 0.005)}),
  ('resistor-color-code-calculator.html', {'rpxL': '4.7k 4.7k'}, {'rpxS': A(9400, 0.005), 'rpxP': A(2350, 0.005), 'rpxN': A(2, 0)}),

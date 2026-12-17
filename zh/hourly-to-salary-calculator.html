@@ -120,6 +120,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_lab_hourly">年薪 = 时薪 × 每周工时 × 每年周数，月均 = 年薪 ÷ 12。示例：时薪 25 × 40 小时 × 52 周 = 年薪 52,000，税前每月约 4,333.33。若有无薪假，请减少周数。</span></p>
 </div>
 
+<!--hwx-->
+<div class="calc" id="hwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>年薪换算时薪</h2></div>
+  <p class="desc">反向换算：输入年薪、每周工时和带薪周数，得到时薪。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hwxS">年薪</label><input id="hwxS" type="number" step="any" min="0" value="52000" inputmode="decimal"></div>
+    <div class="field"><label for="hwxH">每周工作小时</label><input id="hwxH" type="number" step="any" min="0" value="40" inputmode="decimal"></div>
+    <div class="field"><label for="hwxWk">每年带薪周数</label><input id="hwxWk" type="number" step="any" min="0" value="52" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">时薪</span><span class="big" id="hwxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>月薪（按 12 个月）</span><b id="hwxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>周薪</span><b id="hwxW" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hwxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>时薪 = 年薪 ÷ (每周工时 × 周数)。有带薪年假时保留 52 周；若想知道每个实际工作小时的收入，填实际工作周数。中国劳动法规定的标准工时为每日 8 小时、每周 40 小时，计算日工资时月计薪天数为 21.75 天。以上均为税前金额。</span></p>
+</div>
+<!--/hwx-->
+
 <article class="article"><div class="article-body">
   <h2>如何把时薪换算成工资</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;direction:ltr;white-space:normal;font-size:.95em">年薪 = 时薪 × 每周小时数 × 每年周数<br>月薪 = 年薪 ÷ 12</p>
@@ -151,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">如何把年薪换算成时薪？</div><div class="faq-a">年薪除以全年工作小时数：60,000 ÷ 2,080 = 时薪 28.85。</div></div>
   <div class="faq-item"><div class="faq-q">结果是税前还是税后？</div><div class="faq-a">税前。不包括社保、个人所得税和其他扣款。</div></div>
   <div class="faq-item"><div class="faq-q">会保存我的数据吗？</div><div class="faq-a">不会。所有计算都在你的浏览器中完成，不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">年薪 20 万元时薪多少？</div><div class="faq-a">200000 ÷ (40 × 52) ≈ 96.15 元/小时，月薪约 16666.67 元，周薪约 3846.15 元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +214,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"时薪转年薪计算器","item":"https://calcrely.com/zh/hourly-to-salary-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"时薪转年薪计算器","url":"https://calcrely.com/zh/hourly-to-salary-calculator.html","description":"免费时薪转年薪计算器：根据每周工作小时数和每年工作周数，把时薪换算成年薪和月薪。附公式、对照表和示例，以及年薪反算时薪。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "时薪 25 一年是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每周 40 小时、52 周计算：25 × 40 × 52 = 年薪 52,000，税前约每月 4,333.33。"}}, {"@type": "Question", "name": "如何把时薪换算成月薪？", "acceptedAnswer": {"@type": "Answer", "text": "时薪 × 每周小时数 × 52，再除以 12。不要乘以 4 周，否则会少算约 8%。"}}, {"@type": "Question", "name": "一年有多少工作小时？", "acceptedAnswer": {"@type": "Answer", "text": "每周 40 小时、52 周为 2,080 小时；每周 48 小时为 2,496 小时。"}}, {"@type": "Question", "name": "如何把年薪换算成时薪？", "acceptedAnswer": {"@type": "Answer", "text": "年薪除以全年工作小时数：60,000 ÷ 2,080 = 时薪 28.85。"}}, {"@type": "Question", "name": "结果是税前还是税后？", "acceptedAnswer": {"@type": "Answer", "text": "税前。不包括社保、个人所得税和其他扣款。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "时薪 25 一年是多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每周 40 小时、52 周计算：25 × 40 × 52 = 年薪 52,000，税前约每月 4,333.33。"}}, {"@type": "Question", "name": "如何把时薪换算成月薪？", "acceptedAnswer": {"@type": "Answer", "text": "时薪 × 每周小时数 × 52，再除以 12。不要乘以 4 周，否则会少算约 8%。"}}, {"@type": "Question", "name": "一年有多少工作小时？", "acceptedAnswer": {"@type": "Answer", "text": "每周 40 小时、52 周为 2,080 小时；每周 48 小时为 2,496 小时。"}}, {"@type": "Question", "name": "如何把年薪换算成时薪？", "acceptedAnswer": {"@type": "Answer", "text": "年薪除以全年工作小时数：60,000 ÷ 2,080 = 时薪 28.85。"}}, {"@type": "Question", "name": "结果是税前还是税后？", "acceptedAnswer": {"@type": "Answer", "text": "税前。不包括社保、个人所得税和其他扣款。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}, {"@type": "Question", "name": "年薪 20 万元时薪多少？", "acceptedAnswer": {"@type": "Answer", "text": "200000 ÷ (40 × 52) ≈ 96.15 元/小时，月薪约 16666.67 元，周薪约 3846.15 元。"}}]}</script>
 </body>
 </html>

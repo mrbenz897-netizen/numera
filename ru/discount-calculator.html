@@ -119,6 +119,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span data-i18n="how_evd_dc">Скидка = исходная цена × % скидки ÷ 100, итоговая цена = исходная − скидка. Пример: скидка 15 % на 200 экономит 30, к оплате 170. Две скидки подряд (20 %, затем 10 %) — это не 30 %, а 28 %.</span></p>
 </div>
 
+<!--dsx-->
+<div class="calc" id="dsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Несколько скидок подряд: 20 %, а потом ещё 10 %</h2></div>
+  <p class="desc">Цена по акции плюс промокод или скидка по карте? Введите до трёх скидок по порядку и узнайте реальную общую скидку.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dsxP">Исходная цена</label><input id="dsxP" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dsxA">Первая скидка (%)</label><input id="dsxA" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dsxB">Вторая скидка (%)</label><input id="dsxB" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="dsxC">Третья скидка (%, необязательно)</label><input id="dsxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Итоговая цена</span><span class="big" id="dsxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Реальная общая скидка</span><b id="dsxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Экономия</span><b id="dsxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждая скидка применяется к цене после предыдущей: итог = цена × (1 − с1) × (1 − с2) × (1 − с3). Поэтому 20 % и затем 10 % — это 28 %, а не 30 %, и порядок скидок не важен. Цены в российских магазинах указываются с НДС, так что скидка уменьшает и его.</span></p>
+</div>
+<!--/dsx-->
+
 <article class="article"><div class="article-body">
   <h2>Как рассчитать скидку</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;font-family:monospace;direction:ltr;white-space:nowrap;overflow-x:auto;font-size:.95em">Discount = Price × % ÷ 100<br>Final = Price × (1 − % ÷ 100)</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Как рассчитать процент скидки?</div><div class="faq-a">(Старая цена − новая) ÷ старая × 100. С 80 до 60 = 25%.</div></div>
   <div class="faq-item"><div class="faq-q">Скидка применяется до или после НДС?</div><div class="faq-a">Для процентной скидки итоговая цена не меняется. Купон на фиксированную сумму выгоднее применять до налога.</div></div>
   <div class="faq-item"><div class="faq-q">Сохраняются ли мои данные?</div><div class="faq-a">Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько стоит товар за 1000 ₽ после скидок 20 %, 10 % и 5 %?</div><div class="faq-a">1000 ₽ × 0,80 × 0,90 × 0,95 = 684 ₽ — реальная скидка 31,6 %, а не 35 %. Скидки 30 % и 15 % на 2000 ₽ дают 1190 ₽, то есть 40,5 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор скидок — итоговая цена и экономия","item":"https://calcrely.com/ru/discount-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор скидок — итоговая цена и экономия","url":"https://calcrely.com/ru/discount-calculator.html","description":"Бесплатный калькулятор скидок: введите цену и процент скидки, чтобы узнать экономию и итоговую цену. Двойные скидки, исходная цена и примеры.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать скидку 15%?", "acceptedAnswer": {"@type": "Answer", "text": "Цена × 0,15 — это сумма скидки, которую нужно вычесть; или сразу цена × 0,85. 15% от 200 = 170."}}, {"@type": "Question", "name": "20% + 10% — это скидка 30%?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Вторая скидка считается от сниженной цены, поэтому итог — 28%."}}, {"@type": "Question", "name": "Как узнать цену до скидки?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите цену со скидкой на (1 − скидка): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "Как рассчитать процент скидки?", "acceptedAnswer": {"@type": "Answer", "text": "(Старая цена − новая) ÷ старая × 100. С 80 до 60 = 25%."}}, {"@type": "Question", "name": "Скидка применяется до или после НДС?", "acceptedAnswer": {"@type": "Answer", "text": "Для процентной скидки итоговая цена не меняется. Купон на фиксированную сумму выгоднее применять до налога."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать скидку 15%?", "acceptedAnswer": {"@type": "Answer", "text": "Цена × 0,15 — это сумма скидки, которую нужно вычесть; или сразу цена × 0,85. 15% от 200 = 170."}}, {"@type": "Question", "name": "20% + 10% — это скидка 30%?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Вторая скидка считается от сниженной цены, поэтому итог — 28%."}}, {"@type": "Question", "name": "Как узнать цену до скидки?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите цену со скидкой на (1 − скидка): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "Как рассчитать процент скидки?", "acceptedAnswer": {"@type": "Answer", "text": "(Старая цена − новая) ÷ старая × 100. С 80 до 60 = 25%."}}, {"@type": "Question", "name": "Скидка применяется до или после НДС?", "acceptedAnswer": {"@type": "Answer", "text": "Для процентной скидки итоговая цена не меняется. Купон на фиксированную сумму выгоднее применять до налога."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}, {"@type": "Question", "name": "Сколько стоит товар за 1000 ₽ после скидок 20 %, 10 % и 5 %?", "acceptedAnswer": {"@type": "Answer", "text": "1000 ₽ × 0,80 × 0,90 × 0,95 = 684 ₽ — реальная скидка 31,6 %, а не 35 %. Скидки 30 % и 15 % на 2000 ₽ дают 1190 ₽, то есть 40,5 %."}}]}</script>
 </body>
 </html>

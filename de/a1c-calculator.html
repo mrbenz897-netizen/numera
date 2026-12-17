@@ -121,6 +121,24 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>eAG (mg/dl) = 28,7 × HbA1c − 46,7 (ADA, aus der ADAG-Studie). Umgekehrt: HbA1c = (eAG + 46,7) ÷ 28,7. mmol/l = mg/dl ÷ 18. Bereiche (ADA): normal unter 5,7 %, Prädiabetes 5,7–6,4 %, Diabetes ab 6,5 %.</span></p>
 </div>
 
+<!--gmx-->
+<div class="calc" id="gmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GMI aus dem CGM-Mittelwert berechnen</h2></div>
+  <p class="desc">Berichte von Glukosesensoren (CGM) zeigen oft den GMI (Glukose-Management-Indikator). Den mittleren Sensorwert aus mindestens 14 Tagen eingeben.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gmxU">Glukose-Einheit</label><select id="gmxU"><option value="mg" selected>mg/dl</option><option value="mmol">mmol/l</option></select></div>
+    <div class="field"><label for="gmxV">Mittlerer Sensorglukosewert</label><input id="gmxV" type="number" step="any" min="0" value="154" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GMI (%)</span><span class="big" id="gmxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>GMI (mmol/mol)</span><b id="gmxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>GMI (%) = 3,31 + 0,02392 × Mittelwert in mg/dl (Bergenstal et al., Diabetes Care 2018); mmol/l wird mit × 18,016 umgerechnet, mmol/mol = (% − 2,15) × 10,929. Der GMI schätzt den HbA1c, den man aus dem Sensormittel erwarten würde; der Laborwert kann um 0,5 Prozentpunkte oder mehr abweichen, etwa wegen der Lebensdauer der roten Blutkörperchen. Besprechen Sie ihn mit Ihrem Diabetesteam und ändern Sie die Therapie nicht eigenständig.</span></p>
+</div>
+<!--/gmx-->
+
 <article class="article"><div class="article-body">
   <h2>Was HbA1c bedeutet</h2>
   <p>Glukose lagert sich an das Hämoglobin der roten Blutkörperchen an, daher zeigt HbA1c den Mittelwert über etwa zwei bis drei Monate. Nach der ADA-Formel entsprechen 7 % etwa 154 mg/dl (8,6 mmol/l). Die Tabelle gibt die ADA-Umrechnungswerte wieder.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>HbA1c</th><th>eAG mg/dl</th><th>eAG mmol/l</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">126</td><td dir="ltr">7,0</td></tr><tr><td>6,5 %</td><td dir="ltr">140</td><td dir="ltr">7,8</td></tr><tr><td>7,0 %</td><td dir="ltr">154</td><td dir="ltr">8,6</td></tr><tr><td>7,5 %</td><td dir="ltr">169</td><td dir="ltr">9,4</td></tr><tr><td>8,0 %</td><td dir="ltr">183</td><td dir="ltr">10,1</td></tr><tr><td>8,5 %</td><td dir="ltr">197</td><td dir="ltr">10,9</td></tr><tr><td>9,0 %</td><td dir="ltr">212</td><td dir="ltr">11,8</td></tr><tr><td>9,5 %</td><td dir="ltr">226</td><td dir="ltr">12,6</td></tr><tr><td>10,0 %</td><td dir="ltr">240</td><td dir="ltr">13,4</td></tr></tbody></table></div>
@@ -143,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">Wie lautet die Formel?</div><div class="faq-a">eAG (mg/dl) = 28,7 × HbA1c − 46,7, wie von der American Diabetes Association verwendet.</div></div>
   <div class="faq-item"><div class="faq-q">Ab wann spricht man von Prädiabetes?</div><div class="faq-a">Die ADA nennt 5,7 % bis 6,4 %; ab 6,5 % gilt der Diabetes-Bereich.</div></div>
   <div class="faq-item"><div class="faq-q">Kann der Rechner Diabetes diagnostizieren?</div><div class="faq-a">Nein. Das können nur ärztlich bewertete, meist wiederholte Labortests.</div></div>
+  <div class="faq-item"><div class="faq-q">Welchen GMI ergibt ein Mittelwert von 154 mg/dl?</div><div class="faq-a">3,31 + 0,02392 × 154 ≈ 7,0 %, also 53 mmol/mol. 10 mmol/l (rund 180 mg/dl) ergeben etwa 7,6 % bzw. 60 mmol/mol.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -185,6 +204,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"HbA1c-Rechner (HbA1c ↔ mittlere Glukose)","item":"https://calcrely.com/de/a1c-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HbA1c-Rechner (HbA1c ↔ mittlere Glukose)","url":"https://calcrely.com/de/a1c-calculator.html","description":"Kostenloser HbA1c-Rechner mit der ADA-Formel eAG = 28,7 × HbA1c − 46,7: HbA1c in geschätzte mittlere Glukose in mg/dl und mmol/l umrechnen oder umgekehrt.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welcher Mittelwert entspricht HbA1c 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 154 mg/dl bzw. 8,6 mmol/l nach der ADA-Formel."}}, {"@type": "Question", "name": "Wie lautet die Formel?", "acceptedAnswer": {"@type": "Answer", "text": "eAG (mg/dl) = 28,7 × HbA1c − 46,7, wie von der American Diabetes Association verwendet."}}, {"@type": "Question", "name": "Ab wann spricht man von Prädiabetes?", "acceptedAnswer": {"@type": "Answer", "text": "Die ADA nennt 5,7 % bis 6,4 %; ab 6,5 % gilt der Diabetes-Bereich."}}, {"@type": "Question", "name": "Kann der Rechner Diabetes diagnostizieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das können nur ärztlich bewertete, meist wiederholte Labortests."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welcher Mittelwert entspricht HbA1c 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 154 mg/dl bzw. 8,6 mmol/l nach der ADA-Formel."}}, {"@type": "Question", "name": "Wie lautet die Formel?", "acceptedAnswer": {"@type": "Answer", "text": "eAG (mg/dl) = 28,7 × HbA1c − 46,7, wie von der American Diabetes Association verwendet."}}, {"@type": "Question", "name": "Ab wann spricht man von Prädiabetes?", "acceptedAnswer": {"@type": "Answer", "text": "Die ADA nennt 5,7 % bis 6,4 %; ab 6,5 % gilt der Diabetes-Bereich."}}, {"@type": "Question", "name": "Kann der Rechner Diabetes diagnostizieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das können nur ärztlich bewertete, meist wiederholte Labortests."}}, {"@type": "Question", "name": "Welchen GMI ergibt ein Mittelwert von 154 mg/dl?", "acceptedAnswer": {"@type": "Answer", "text": "3,31 + 0,02392 × 154 ≈ 7,0 %, also 53 mmol/mol. 10 mmol/l (rund 180 mg/dl) ergeben etwa 7,6 % bzw. 60 mmol/mol."}}]}</script>
 </body>
 </html>

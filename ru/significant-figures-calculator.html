@@ -126,6 +126,24 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Подсчёт: начните с первой ненулевой цифры и считайте все цифры справа от неё; ведущие нули не считаются никогда, нули между цифрами — всегда, конечные нули — если есть десятичная запятая. При округлении остаётся столько цифр, начиная с первой ненулевой. В сумме и разности решает наименее точный разряд, в произведении и частном — наименьшее число значащих цифр. Числа обрабатываются как точные десятичные дроби.</span></p>
 </div>
 
+<!--snx-->
+<div class="calc" id="snx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Перевод числа в стандартный вид</h2></div>
+  <p class="desc">Запишите число в стандартном (научном), инженерном и экспоненциальном E-виде. Вводите как обычно, например 0,000345, или в форме 6,02e23.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="snxN">Число</label><input id="snxN" type="text" value="0.000345" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Стандартный вид</span><span class="big" id="snxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Инженерная запись</span><b id="snxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>E-запись</span><b id="snxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="snxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Стандартный вид числа: a × 10ⁿ, где 1 ≤ |a| < 10. Инженерная запись использует только степени, кратные 3, как приставки кило, мега, милли и микро. E-запись применяется в калькуляторах и таблицах: 3,45E-4 означает 3,45 × 10⁻⁴.</span></p>
+</div>
+<!--/snx-->
+
 <article class="article"><div class="article-body">
   <h2>Подсчёт значащих цифр — примеры</h2>
   <p>Каждый пример следует правилам для ведущих, средних и конечных нулей (числа записаны с международной десятичной точкой):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Число</th><th>Значащих цифр</th><th>Почему</th></tr></thead><tbody><tr><td dir="ltr">1267</td><td dir="ltr">4</td><td>Все ненулевые цифры значащие</td></tr><tr><td dir="ltr">55.0</td><td dir="ltr">3</td><td>Конечный ноль после запятой значащий</td></tr><tr><td dir="ltr">70.607</td><td dir="ltr">5</td><td>Нули между ненулевыми цифрами значащие</td></tr><tr><td dir="ltr">0.00832407</td><td dir="ltr">6</td><td>Ведущие нули никогда не значащие</td></tr><tr><td dir="ltr">1300</td><td dir="ltr">2</td><td>Конечные нули без запятой считаются заполнителями разрядов</td></tr><tr><td dir="ltr">1300.</td><td dir="ltr">4</td><td>Десятичная точка показывает, что нули измерены</td></tr><tr><td dir="ltr">1.30 × 10³</td><td dir="ltr">3</td><td>Научная запись точно показывает значащие цифры</td></tr><tr><td dir="ltr">0.004050</td><td dir="ltr">4</td><td>Ведущие нули — нет; средние и конечные — да</td></tr></tbody></table></div>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Значащие ли конечные нули?</div><div class="faq-a">После запятой — да (в 2,50 три значащие цифры). В целом числе без запятой, например 1300, они неоднозначны и обычно считаются незначащими; пишите 1,300 × 10³, если они измерены.</div></div>
   <div class="faq-item"><div class="faq-q">Какое правило при умножении?</div><div class="faq-a">Округлите произведение или частное до наименьшего числа значащих цифр среди данных: 4,56 × 1,4 = 6,384 → 6,4.</div></div>
   <div class="faq-item"><div class="faq-q">Какое правило при сложении?</div><div class="faq-a">Округлите сумму или разность до наименее точного разряда: 1,234 + 5,6 = 6,834 → 6,8.</div></div>
+  <div class="faq-item"><div class="faq-q">Как записать 0,000345 в стандартном виде?</div><div class="faq-a">3,45 × 10⁻⁴; в инженерной записи 345 × 10⁻⁶ (345 микро), в E-записи 3.45E-4.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор значащих цифр","item":"https://calcrely.com/ru/significant-figures-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор значащих цифр","url":"https://calcrely.com/ru/significant-figures-calculator.html","description":"Бесплатный калькулятор значащих цифр: посчитайте значащие цифры числа, округлите до нужного количества и складывайте, вычитайте.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько значащих цифр в 0,004050?", "acceptedAnswer": {"@type": "Answer", "text": "Четыре: 4, 0, 5 и последний 0. Три ведущих нуля лишь задают положение запятой; ноль между 4 и 5 стоит между цифрами, а последний — после запятой."}}, {"@type": "Question", "name": "Значащие ли конечные нули?", "acceptedAnswer": {"@type": "Answer", "text": "После запятой — да (в 2,50 три значащие цифры). В целом числе без запятой, например 1300, они неоднозначны и обычно считаются незначащими; пишите 1,300 × 10³, если они измерены."}}, {"@type": "Question", "name": "Какое правило при умножении?", "acceptedAnswer": {"@type": "Answer", "text": "Округлите произведение или частное до наименьшего числа значащих цифр среди данных: 4,56 × 1,4 = 6,384 → 6,4."}}, {"@type": "Question", "name": "Какое правило при сложении?", "acceptedAnswer": {"@type": "Answer", "text": "Округлите сумму или разность до наименее точного разряда: 1,234 + 5,6 = 6,834 → 6,8."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько значащих цифр в 0,004050?", "acceptedAnswer": {"@type": "Answer", "text": "Четыре: 4, 0, 5 и последний 0. Три ведущих нуля лишь задают положение запятой; ноль между 4 и 5 стоит между цифрами, а последний — после запятой."}}, {"@type": "Question", "name": "Значащие ли конечные нули?", "acceptedAnswer": {"@type": "Answer", "text": "После запятой — да (в 2,50 три значащие цифры). В целом числе без запятой, например 1300, они неоднозначны и обычно считаются незначащими; пишите 1,300 × 10³, если они измерены."}}, {"@type": "Question", "name": "Какое правило при умножении?", "acceptedAnswer": {"@type": "Answer", "text": "Округлите произведение или частное до наименьшего числа значащих цифр среди данных: 4,56 × 1,4 = 6,384 → 6,4."}}, {"@type": "Question", "name": "Какое правило при сложении?", "acceptedAnswer": {"@type": "Answer", "text": "Округлите сумму или разность до наименее точного разряда: 1,234 + 5,6 = 6,834 → 6,8."}}, {"@type": "Question", "name": "Как записать 0,000345 в стандартном виде?", "acceptedAnswer": {"@type": "Answer", "text": "3,45 × 10⁻⁴; в инженерной записи 345 × 10⁻⁶ (345 микро), в E-записи 3.45E-4."}}]}</script>
 </body>
 </html>

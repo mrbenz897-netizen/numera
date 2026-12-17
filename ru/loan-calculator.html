@@ -121,6 +121,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span data-i18n="how_fin_loan">Используется стандартная формула аннуитета M = P·r(1+r)^n / [(1+r)^n − 1], где r — месячная ставка (годовая ÷ 12), n — число месяцев. Пример: 200 000 под 6,5 % на 30 лет — 1 264,14 в месяц и около 255 089 процентов в сумме.</span></p>
 </div>
 
+<!--lax-->
+<div class="calc" id="lax">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Какой кредит можно взять под нужный платёж</h2></div>
+  <p class="desc">Отталкивайтесь от платежа, который вам по силам: введите его, ставку и срок — получите максимальную сумму кредита.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="laxP">Посильный ежемесячный платёж</label><input id="laxP" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="laxR">Ставка (% годовых)</label><input id="laxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="laxY">Срок (лет)</label><input id="laxY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Сумма кредита</span><span class="big" id="laxL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Всего платежей</span><b id="laxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего процентов</span><b id="laxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="laxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Сумма = платёж × (1 − (1 + r)^−n) ÷ r, где r = годовая ставка ÷ 12, n = лет × 12 — формула аннуитета выше, решённая относительно суммы. Страховки и комиссии не учтены. Банки также смотрят на показатель долговой нагрузки (ПДН): чем больше доля платежей в доходе, тем сложнее получить кредит.</span></p>
+</div>
+<!--/lax-->
+
 <article class="article"><div class="article-body">
   <h2>Как рассчитывается ежемесячный платёж по кредиту?</h2>
   <p>Кредиты с фиксированной ставкой обычно погашаются аннуитетными платежами — равными суммами каждый месяц. Каждый платёж покрывает проценты за месяц и часть основного долга. Стандартная формула:</p>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Чем плоская ставка отличается от ставки на остаток?</div><div class="faq-a">Плоская ставка начисляется на исходную сумму весь срок, ставка на остаток — только на непогашенную часть. 3% flat на 5 лет соответствуют примерно 5,64% на остаток долга.</div></div>
   <div class="faq-item"><div class="faq-q">Подходит ли калькулятор для автокредита и потребкредита?</div><div class="faq-a">Да, для любого кредита с фиксированной ставкой и равными платежами. Для ипотеки со страховкой и налогами используйте ипотечные калькуляторы.</div></div>
   <div class="faq-item"><div class="faq-q">Сохраняются ли мои данные?</div><div class="faq-a">Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько можно взять в кредит с платежом 20 000 ₽ в месяц?</div><div class="faq-a">Под 20 % годовых на 5 лет — около 754 900 ₽. Всего вы выплатите 1,2 млн ₽, из них около 445 100 ₽ — проценты.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Кредитный калькулятор — ежемесячный платёж и переплата","item":"https://calcrely.com/ru/loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Кредитный калькулятор — ежемесячный платёж и переплата","url":"https://calcrely.com/ru/loan-calculator.html","description":"Бесплатный кредитный калькулятор: сумма, ставка и срок — ежемесячный платёж, общая сумма выплат и переплата. С примерами расчёта.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать ежемесячный платёж по кредиту?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле M = P × r × (1 + r)^n ÷ [(1 + r)^n − 1], где r — месячная ставка, n — число месяцев, или просто введите сумму, ставку и срок выше. Пример: 200 000 под 6,5% на 30 лет = 1 264,14 в месяц."}}, {"@type": "Question", "name": "Что такое аннуитетный платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Это одинаковый ежемесячный платёж по кредиту с фиксированной ставкой. Он состоит из процентов и основного долга; доля процентов со временем уменьшается, доля долга растёт."}}, {"@type": "Question", "name": "Всегда ли лучше меньший платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Длинный срок снижает платёж, но увеличивает переплату: в примере 255 088,98 за 30 лет против 113 598,65 за 15 лет."}}, {"@type": "Question", "name": "Чем плоская ставка отличается от ставки на остаток?", "acceptedAnswer": {"@type": "Answer", "text": "Плоская ставка начисляется на исходную сумму весь срок, ставка на остаток — только на непогашенную часть. 3% flat на 5 лет соответствуют примерно 5,64% на остаток долга."}}, {"@type": "Question", "name": "Подходит ли калькулятор для автокредита и потребкредита?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для любого кредита с фиксированной ставкой и равными платежами. Для ипотеки со страховкой и налогами используйте ипотечные калькуляторы."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать ежемесячный платёж по кредиту?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле M = P × r × (1 + r)^n ÷ [(1 + r)^n − 1], где r — месячная ставка, n — число месяцев, или просто введите сумму, ставку и срок выше. Пример: 200 000 под 6,5% на 30 лет = 1 264,14 в месяц."}}, {"@type": "Question", "name": "Что такое аннуитетный платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Это одинаковый ежемесячный платёж по кредиту с фиксированной ставкой. Он состоит из процентов и основного долга; доля процентов со временем уменьшается, доля долга растёт."}}, {"@type": "Question", "name": "Всегда ли лучше меньший платёж?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Длинный срок снижает платёж, но увеличивает переплату: в примере 255 088,98 за 30 лет против 113 598,65 за 15 лет."}}, {"@type": "Question", "name": "Чем плоская ставка отличается от ставки на остаток?", "acceptedAnswer": {"@type": "Answer", "text": "Плоская ставка начисляется на исходную сумму весь срок, ставка на остаток — только на непогашенную часть. 3% flat на 5 лет соответствуют примерно 5,64% на остаток долга."}}, {"@type": "Question", "name": "Подходит ли калькулятор для автокредита и потребкредита?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для любого кредита с фиксированной ставкой и равными платежами. Для ипотеки со страховкой и налогами используйте ипотечные калькуляторы."}}, {"@type": "Question", "name": "Сохраняются ли мои данные?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Все расчёты выполняются в вашем браузере, ничего не отправляется на сервер."}}, {"@type": "Question", "name": "Сколько можно взять в кредит с платежом 20 000 ₽ в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "Под 20 % годовых на 5 лет — около 754 900 ₽. Всего вы выплатите 1,2 млн ₽, из них около 445 100 ₽ — проценты."}}]}</script>
 </body>
 </html>

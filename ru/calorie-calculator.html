@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Базовый обмен = 10 × вес (кг) + 6,25 × рост (см) − 5 × возраст + 5 для мужчин или − 161 для женщин. Суточная норма = базовый обмен × коэффициент активности (от 1,2 до 1,9). Пример: мужчина 30 лет, 175 см, 75 кг, средняя активность: 1699 × 1,55 = 2633 ккал в день.</span></p>
 </div>
 
+<!--kbx-->
+<div class="calc" id="kbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько калорий сжигает тренировка</h2></div>
+  <p class="desc">Оцените расход калорий по значению MET занятия, вашему весу и длительности.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kbxA">Занятие</label><select id="kbxA"><option value="3.5">Ходьба, 5 км/ч · 3,5 MET</option><option value="5">Быстрая ходьба, 6,4 км/ч · 5 MET</option><option value="9.8" selected>Бег, 9,7 км/ч · 9,8 MET</option><option value="6.8">Велосипед, 16–19 км/ч · 6,8 MET</option><option value="5.8">Плавание, умеренно · 5,8 MET</option><option value="6">Силовая тренировка, интенсивно · 6 MET</option><option value="2.5">Йога (хатха) · 2,5 MET</option></select></div>
+    <div class="field"><label for="kbxU">Единицы веса</label><select id="kbxU"><option value="kg" selected>кг</option><option value="lb">фунты</option></select></div>
+    <div class="field"><label for="kbxW">Вес тела</label><input id="kbxW" type="number" step="any" min="0" value="70" inputmode="decimal"></div>
+    <div class="field"><label for="kbxM">Длительность (минут)</label><input id="kbxM" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Сожжено (ккал)</span><span class="big" id="kbxK" dir="ltr">—</span></div>
+    <div class="rrow"><span>В час (ккал)</span><b id="kbxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>Эквивалент жира (г)</span><b id="kbxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>ккал = MET × 3,5 × вес в кг ÷ 200 × минуты. Значения MET взяты из Compendium of Physical Activities. Результат включает расход в покое за это время, а реальный расход зависит от тренированности, рельефа и интенсивности. Эквивалент жира — около 7700 ккал на 1 кг жировой ткани.</span></p>
+</div>
+<!--/kbx-->
+
 <article class="article"><div class="article-body">
   <h2>Сколько калорий мне нужно в день?</h2>
   <p>Суточная потребность в калориях — это <b>общий расход энергии за день</b> (TDEE). Это энергия, которую тело тратит за 24 часа: на поддержание жизни в покое, переваривание пищи и любое движение — от похода на кухню до тяжёлой тренировки. Если вы едите примерно столько же, сколько тратите, вес стабилен. Едите меньше — худеете, больше — набираете.</p>
@@ -186,6 +207,7 @@
   <div class="faq-item"><div class="faq-q">Чем базовый обмен отличается от суточной нормы?</div><div class="faq-a">Базовый обмен — это расход в полном покое. Суточная норма добавляет к нему пищеварение, повседневное движение и спорт — именно на неё нужно ориентироваться в питании.</div></div>
   <div class="faq-item"><div class="faq-q">Насколько точен калькулятор калорий?</div><div class="faq-a">Формула Миффлина — Сан Жеора для здоровых взрослых обычно точна примерно в пределах 10 %. Мышечная масса, генетика и болезни могут менять реальную потребность.</div></div>
   <div class="faq-item"><div class="faq-q">Нужно ли прибавлять калории, сожжённые на тренировке?</div><div class="faq-a">Нет. Тренировки уже учтены в выбранном уровне активности. Если прибавить их ещё раз, потребность будет завышена.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько калорий сжигает 30 минут бега?</div><div class="faq-a">При скорости около 9,7 км/ч человек весом 70 кг сжигает примерно 360 ккал, или 720 ккал в час, — энергия около 47 г жира.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -228,6 +250,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор калорий — сколько калорий нужно в день?","item":"https://calcrely.com/ru/calorie-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор калорий — сколько калорий нужно в день?","url":"https://calcrely.com/ru/calorie-calculator.html","description":"Калькулятор калорий онлайн: суточная норма, дефицит для похудения, набор массы и БЖУ (белки, жиры, углеводы) по формуле Миффлина — Сан Жеора.","inLanguage":"ru","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько калорий нужно есть в день?", "acceptedAnswer": {"@type": "Answer", "text": "Это зависит от базового обмена и активности. Многие женщины сохраняют вес на 1800–2400 ккал, многие мужчины — на 2200–3000 ккал. Введите свои данные выше, чтобы получить личную оценку."}}, {"@type": "Question", "name": "Сколько калорий есть, чтобы похудеть?", "acceptedAnswer": {"@type": "Answer", "text": "Ешьте примерно на 250–500 ккал меньше нормы поддержания. Дефицит 500 ккал в день обычно означает потерю около 0,45 кг в неделю."}}, {"@type": "Question", "name": "Чем базовый обмен отличается от суточной нормы?", "acceptedAnswer": {"@type": "Answer", "text": "Базовый обмен — это расход в полном покое. Суточная норма добавляет к нему пищеварение, повседневное движение и спорт — именно на неё нужно ориентироваться в питании."}}, {"@type": "Question", "name": "Насколько точен калькулятор калорий?", "acceptedAnswer": {"@type": "Answer", "text": "Формула Миффлина — Сан Жеора для здоровых взрослых обычно точна примерно в пределах 10 %. Мышечная масса, генетика и болезни могут менять реальную потребность."}}, {"@type": "Question", "name": "Нужно ли прибавлять калории, сожжённые на тренировке?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Тренировки уже учтены в выбранном уровне активности. Если прибавить их ещё раз, потребность будет завышена."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько калорий нужно есть в день?", "acceptedAnswer": {"@type": "Answer", "text": "Это зависит от базового обмена и активности. Многие женщины сохраняют вес на 1800–2400 ккал, многие мужчины — на 2200–3000 ккал. Введите свои данные выше, чтобы получить личную оценку."}}, {"@type": "Question", "name": "Сколько калорий есть, чтобы похудеть?", "acceptedAnswer": {"@type": "Answer", "text": "Ешьте примерно на 250–500 ккал меньше нормы поддержания. Дефицит 500 ккал в день обычно означает потерю около 0,45 кг в неделю."}}, {"@type": "Question", "name": "Чем базовый обмен отличается от суточной нормы?", "acceptedAnswer": {"@type": "Answer", "text": "Базовый обмен — это расход в полном покое. Суточная норма добавляет к нему пищеварение, повседневное движение и спорт — именно на неё нужно ориентироваться в питании."}}, {"@type": "Question", "name": "Насколько точен калькулятор калорий?", "acceptedAnswer": {"@type": "Answer", "text": "Формула Миффлина — Сан Жеора для здоровых взрослых обычно точна примерно в пределах 10 %. Мышечная масса, генетика и болезни могут менять реальную потребность."}}, {"@type": "Question", "name": "Нужно ли прибавлять калории, сожжённые на тренировке?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Тренировки уже учтены в выбранном уровне активности. Если прибавить их ещё раз, потребность будет завышена."}}, {"@type": "Question", "name": "Сколько калорий сжигает 30 минут бега?", "acceptedAnswer": {"@type": "Answer", "text": "При скорости около 9,7 км/ч человек весом 70 кг сжигает примерно 360 ккал, или 720 ккал в час, — энергия около 47 г жира."}}]}</script>
 </body>
 </html>

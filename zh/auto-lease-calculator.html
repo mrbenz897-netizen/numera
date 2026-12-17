@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>调整后资本化成本 = 车价 + 费用 − 减项；残值 = MSRP × 残值比例；每月折旧 =（调整后成本 − 残值）÷ 租期；每月租金费用 =（调整后成本 + 残值）× 租赁系数（美联储方法）；基本月租 = 折旧 + 租金费用；税按月租计算。系数 × 2400 只是粗略的利率比较。</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>租赁货币系数与年利率换算</h2></div>
+  <p class="desc">美国汽车租赁常用货币系数（money factor，如 0.00125）表示利率。将其换算为近似年利率以便与贷款比较，或反向换算。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">我知道的是</label><select id="mfxM"><option value="mf" selected>货币系数</option><option value="apr">年利率（%）</option></select></div>
+    <div class="field"><label for="mfxV">数值</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">等效年利率</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>货币系数</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>年利率 ≈ 货币系数 × 2400，货币系数 = 年利率 ÷ 2400。2400 = 12 个月 × 2（租金利息按车价与残值的平均数计算）× 100（百分比）。经销商可能上调货币系数，可询问金融公司的基础费率。</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>月租是如何构成的</h2>
   <p>美国 M 条例要求汽车租赁合同列明月租的推导：总资本化成本、减项、调整后成本、残值、折旧和租金费用。调整后成本 33,700 美元、残值 22,040 美元、租期 36 个月时，每月折旧 323.89 美元；租赁系数 0.0025 时租金费用 139.35 美元，基本月租 463.24 美元。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>租赁系数（Money factor）</th><th>近似利率（系数 × 2400）</th><th>每月租金费用</th><th>每月基本租金</th></tr></thead><tbody><tr><td>0.00100</td><td dir="ltr">2.4 %</td><td dir="ltr">55.74</td><td dir="ltr">379.63</td></tr><tr><td>0.00150</td><td dir="ltr">3.6 %</td><td dir="ltr">83.61</td><td dir="ltr">407.50</td></tr><tr><td>0.00200</td><td dir="ltr">4.8 %</td><td dir="ltr">111.48</td><td dir="ltr">435.37</td></tr><tr><td>0.00250</td><td dir="ltr">6.0 %</td><td dir="ltr">139.35</td><td dir="ltr">463.24</td></tr><tr><td>0.00300</td><td dir="ltr">7.2 %</td><td dir="ltr">167.22</td><td dir="ltr">491.11</td></tr><tr><td>0.00350</td><td dir="ltr">8.4 %</td><td dir="ltr">195.09</td><td dir="ltr">518.98</td></tr><tr><td>0.00400</td><td dir="ltr">9.6 %</td><td dir="ltr">222.96</td><td dir="ltr">546.85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">如何把租赁系数换算成利率？</div><div class="faq-a">乘以 2,400 作粗略比较：0.0025 ≈ 6%，并非精确年利率。</div></div>
   <div class="faq-item"><div class="faq-q">什么是残值？</div><div class="faq-a">合同结束时用于计算月租的车辆价值，通常为建议零售价的百分比。</div></div>
   <div class="faq-item"><div class="faq-q">首付多更省钱吗？</div><div class="faq-a">可降低折旧和租金费用，但车辆早期全损时首付面临损失。</div></div>
+  <div class="faq-item"><div class="faq-q">货币系数 0.00125 相当于多少年利率？</div><div class="faq-a">0.00125 × 2400 = 3%。年利率 6% 对应货币系数 0.00250。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"汽车租赁计算器","item":"https://calcrely.com/zh/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"汽车租赁计算器","url":"https://calcrely.com/zh/auto-lease-calculator.html","description":"免费汽车租赁计算器：输入车价、费用、首付、建议零售价、残值比例、租期和租赁系数，按美联储方法计算折旧、租金费用和月租。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租金费用如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "每月 = 租赁系数 ×（调整后资本化成本 + 残值）。"}}, {"@type": "Question", "name": "如何把租赁系数换算成利率？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 2,400 作粗略比较：0.0025 ≈ 6%，并非精确年利率。"}}, {"@type": "Question", "name": "什么是残值？", "acceptedAnswer": {"@type": "Answer", "text": "合同结束时用于计算月租的车辆价值，通常为建议零售价的百分比。"}}, {"@type": "Question", "name": "首付多更省钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "可降低折旧和租金费用，但车辆早期全损时首付面临损失。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "租金费用如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "每月 = 租赁系数 ×（调整后资本化成本 + 残值）。"}}, {"@type": "Question", "name": "如何把租赁系数换算成利率？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 2,400 作粗略比较：0.0025 ≈ 6%，并非精确年利率。"}}, {"@type": "Question", "name": "什么是残值？", "acceptedAnswer": {"@type": "Answer", "text": "合同结束时用于计算月租的车辆价值，通常为建议零售价的百分比。"}}, {"@type": "Question", "name": "首付多更省钱吗？", "acceptedAnswer": {"@type": "Answer", "text": "可降低折旧和租金费用，但车辆早期全损时首付面临损失。"}}, {"@type": "Question", "name": "货币系数 0.00125 相当于多少年利率？", "acceptedAnswer": {"@type": "Answer", "text": "0.00125 × 2400 = 3%。年利率 6% 对应货币系数 0.00250。"}}]}</script>
 </body>
 </html>

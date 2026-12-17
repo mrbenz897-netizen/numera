@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Costo capitalizado ajustado = precio + comisiones − reducción; residual = precio de lista × %; depreciación mensual = (costo ajustado − residual) ÷ plazo; cargo financiero mensual = (costo ajustado + residual) × money factor (método de la Reserva Federal); cuota base = depreciación + cargo; el impuesto se aplica a la cuota. Money factor × 2400 es solo una comparación aproximada.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Convertir money factor a tasa anual</h2></div>
+  <p class="desc">Los contratos de leasing en EE. UU. expresan el interés como money factor, por ejemplo 0,00125. Conviértelo en una tasa anual aproximada, o al revés.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">Tengo</label><select id="mfxM"><option value="mf" selected>Money factor</option><option value="apr">Tasa anual (%)</option></select></div>
+    <div class="field"><label for="mfxV">Valor</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tasa anual equivalente</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Tasa anual ≈ money factor × 2400, y money factor = tasa ÷ 2400. 2400 = 12 meses × 2 (el cargo financiero se calcula sobre la media entre el precio y el valor residual) × 100 para el porcentaje. En España el renting suele ofrecerse con cuota cerrada sin indicar tipo de interés.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo se forma la cuota</h2>
   <p>La Regulación M de EE. UU. exige que un leasing de vehículo muestre cómo se obtiene la cuota: costo capitalizado bruto, reducción, costo ajustado, valor residual, depreciación y cargo financiero. Con 33.700 $ de costo ajustado, 22.040 $ de residual y 36 meses, la depreciación es de 323,89 $ al mes; con money factor 0,0025, el cargo es de 139,35 $ y la cuota base, 463,24 $.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money factor</th><th>Tasa aproximada (money factor × 2400)</th><th>Cargo financiero mensual</th><th>Cuota base mensual</th></tr></thead><tbody><tr><td>0,00100</td><td dir="ltr">2,4 %</td><td dir="ltr">55,74</td><td dir="ltr">379,63</td></tr><tr><td>0,00150</td><td dir="ltr">3,6 %</td><td dir="ltr">83,61</td><td dir="ltr">407,50</td></tr><tr><td>0,00200</td><td dir="ltr">4,8 %</td><td dir="ltr">111,48</td><td dir="ltr">435,37</td></tr><tr><td>0,00250</td><td dir="ltr">6,0 %</td><td dir="ltr">139,35</td><td dir="ltr">463,24</td></tr><tr><td>0,00300</td><td dir="ltr">7,2 %</td><td dir="ltr">167,22</td><td dir="ltr">491,11</td></tr><tr><td>0,00350</td><td dir="ltr">8,4 %</td><td dir="ltr">195,09</td><td dir="ltr">518,98</td></tr><tr><td>0,00400</td><td dir="ltr">9,6 %</td><td dir="ltr">222,96</td><td dir="ltr">546,85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo paso el money factor a tasa de interés?</div><div class="faq-a">Multiplíquelo por 2.400 para una comparación aproximada: 0,0025 ≈ 6 %. No es una TAE exacta.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es el valor residual?</div><div class="faq-a">El valor del coche al final del contrato usado para calcular la cuota, normalmente un porcentaje del precio de lista.</div></div>
   <div class="faq-item"><div class="faq-q">¿Una entrada grande ahorra dinero?</div><div class="faq-a">Reduce depreciación y cargo, pero se arriesga si el coche se siniestra pronto.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué tasa anual es un money factor de 0,00125?</div><div class="faq-a">0,00125 × 2400 = 3 %. Una tasa del 6 % equivale a un money factor de 0,00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de leasing de autos","item":"https://calcrely.com/es/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de leasing de autos","url":"https://calcrely.com/es/auto-lease-calculator.html","description":"Calculadora de leasing de coche gratuita: precio, comisiones, entrada, precio de lista, residual, plazo y money factor para ver la depreciación.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el cargo financiero?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (costo capitalizado ajustado + valor residual), por mes."}}, {"@type": "Question", "name": "¿Cómo paso el money factor a tasa de interés?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplíquelo por 2.400 para una comparación aproximada: 0,0025 ≈ 6 %. No es una TAE exacta."}}, {"@type": "Question", "name": "¿Qué es el valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "El valor del coche al final del contrato usado para calcular la cuota, normalmente un porcentaje del precio de lista."}}, {"@type": "Question", "name": "¿Una entrada grande ahorra dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Reduce depreciación y cargo, pero se arriesga si el coche se siniestra pronto."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el cargo financiero?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (costo capitalizado ajustado + valor residual), por mes."}}, {"@type": "Question", "name": "¿Cómo paso el money factor a tasa de interés?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplíquelo por 2.400 para una comparación aproximada: 0,0025 ≈ 6 %. No es una TAE exacta."}}, {"@type": "Question", "name": "¿Qué es el valor residual?", "acceptedAnswer": {"@type": "Answer", "text": "El valor del coche al final del contrato usado para calcular la cuota, normalmente un porcentaje del precio de lista."}}, {"@type": "Question", "name": "¿Una entrada grande ahorra dinero?", "acceptedAnswer": {"@type": "Answer", "text": "Reduce depreciación y cargo, pero se arriesga si el coche se siniestra pronto."}}, {"@type": "Question", "name": "¿Qué tasa anual es un money factor de 0,00125?", "acceptedAnswer": {"@type": "Answer", "text": "0,00125 × 2400 = 3 %. Una tasa del 6 % equivale a un money factor de 0,00250."}}]}</script>
 </body>
 </html>

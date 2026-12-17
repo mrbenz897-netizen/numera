@@ -119,6 +119,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span data-i18n="how_evd_dc">Descuento = precio original × % de descuento ÷ 100, y precio final = original − descuento. Ejemplo: un 15 % sobre 200 ahorra 30, pagas 170. Dos descuentos seguidos (20 % y luego 10 %) no equivalen al 30 %, sino al 28 %.</span></p>
 </div>
 
+<!--dsx-->
+<div class="calc" id="dsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Descuentos encadenados: 20 % y luego 10 % más</h2></div>
+  <p class="desc">¿Precio rebajado más un cupón o descuento de socio? Introduce hasta tres descuentos en orden para ver el descuento total real.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dsxP">Precio original</label><input id="dsxP" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dsxA">Primer descuento (%)</label><input id="dsxA" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dsxB">Segundo descuento (%)</label><input id="dsxB" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="dsxC">Tercer descuento (%, opcional)</label><input id="dsxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Precio final</span><span class="big" id="dsxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Descuento total real</span><b id="dsxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ahorro</span><b id="dsxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada descuento se aplica sobre el precio que queda tras el anterior: precio final = precio × (1 − d1) × (1 − d2) × (1 − d3). Así, 20 % y luego 10 % es un 28 %, no un 30 %, y el orden no cambia el resultado. En España los precios al público incluyen el IVA, así que el descuento también lo reduce.</span></p>
+</div>
+<!--/dsx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo calcular un descuento</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;font-family:monospace;direction:ltr;white-space:nowrap;overflow-x:auto;font-size:.95em">Discount = Price × % ÷ 100<br>Final = Price × (1 − % ÷ 100)</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo calculo el porcentaje de descuento?</div><div class="faq-a">(Precio antiguo − nuevo) ÷ antiguo × 100. De 80 a 60 = 25 %.</div></div>
   <div class="faq-item"><div class="faq-q">¿El descuento se aplica antes o después del IVA?</div><div class="faq-a">En un descuento porcentual el precio final no cambia. Con un cupón de importe fijo, aplicarlo antes del IVA sale más barato.</div></div>
   <div class="faq-item"><div class="faq-q">¿Se guardan mis datos?</div><div class="faq-a">No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto cuesta algo de 100 € con 20 %, 10 % y 5 % de descuento?</div><div class="faq-a">100 € × 0,80 × 0,90 × 0,95 = 68,40 €, un descuento real del 31,6 % y no del 35 %. Un 30 % y luego un 15 % sobre 200 € da 119 €, un 40,5 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de descuentos — Precio final y ahorro","item":"https://calcrely.com/es/discount-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de descuentos — Precio final y ahorro","url":"https://calcrely.com/es/discount-calculator.html","description":"Calculadora de descuentos gratis: introduce el precio y el porcentaje para ver cuánto ahorras y el precio final. Descuentos dobles, precio original y ejemplos.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo un 15 % de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "Precio × 0,15 da el descuento que restas, o directamente precio × 0,85. Un 15 % sobre 200 = 170."}}, {"@type": "Question", "name": "¿20 % + 10 % es lo mismo que un 30 %?", "acceptedAnswer": {"@type": "Answer", "text": "No. El segundo descuento se aplica al precio rebajado: el total es del 28 %."}}, {"@type": "Question", "name": "¿Cómo hallo el precio antes del descuento?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el precio rebajado entre (1 − descuento): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "¿Cómo calculo el porcentaje de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "(Precio antiguo − nuevo) ÷ antiguo × 100. De 80 a 60 = 25 %."}}, {"@type": "Question", "name": "¿El descuento se aplica antes o después del IVA?", "acceptedAnswer": {"@type": "Answer", "text": "En un descuento porcentual el precio final no cambia. Con un cupón de importe fijo, aplicarlo antes del IVA sale más barato."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo un 15 % de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "Precio × 0,15 da el descuento que restas, o directamente precio × 0,85. Un 15 % sobre 200 = 170."}}, {"@type": "Question", "name": "¿20 % + 10 % es lo mismo que un 30 %?", "acceptedAnswer": {"@type": "Answer", "text": "No. El segundo descuento se aplica al precio rebajado: el total es del 28 %."}}, {"@type": "Question", "name": "¿Cómo hallo el precio antes del descuento?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el precio rebajado entre (1 − descuento): 170 ÷ 0,85 = 200."}}, {"@type": "Question", "name": "¿Cómo calculo el porcentaje de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "(Precio antiguo − nuevo) ÷ antiguo × 100. De 80 a 60 = 25 %."}}, {"@type": "Question", "name": "¿El descuento se aplica antes o después del IVA?", "acceptedAnswer": {"@type": "Answer", "text": "En un descuento porcentual el precio final no cambia. Con un cupón de importe fijo, aplicarlo antes del IVA sale más barato."}}, {"@type": "Question", "name": "¿Se guardan mis datos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Todos los cálculos se hacen en tu navegador; no se envía nada a ningún servidor."}}, {"@type": "Question", "name": "¿Cuánto cuesta algo de 100 € con 20 %, 10 % y 5 % de descuento?", "acceptedAnswer": {"@type": "Answer", "text": "100 € × 0,80 × 0,90 × 0,95 = 68,40 €, un descuento real del 31,6 % y no del 35 %. Un 30 % y luego un 15 % sobre 200 € da 119 €, un 40,5 %."}}]}</script>
 </body>
 </html>

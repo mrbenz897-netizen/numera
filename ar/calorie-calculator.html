@@ -132,6 +132,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>BMR = 10 × الوزن (كجم) + 6.25 × الطول (سم) − 5 × العمر + 5 للرجال، أو − 161 للنساء. الاحتياج اليومي (TDEE) = BMR × معامل النشاط (من 1.2 إلى 1.9). مثال: رجل عمره 30 سنة، طوله 175 سم ووزنه 75 كجم، نشاطه متوسط: 1699 × 1.55 = 2633 سعرة يوميًا.</span></p>
 </div>
 
+<!--kbx-->
+<div class="calc" id="kbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>السعرات المحروقة أثناء التمرين</h2></div>
+  <p class="desc">قدّر السعرات التي يحرقها نشاط ما من قيمته الأيضية ووزنك ومدة النشاط.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kbxA">النشاط</label><select id="kbxA"><option value="3.5">مشي بسرعة 5 كم في الساعة، 3.5</option><option value="5">مشي سريع 6.4 كم في الساعة، 5</option><option value="9.8" selected>جري بسرعة 9.7 كم في الساعة، 9.8</option><option value="6.8">دراجة بسرعة 16 إلى 19 كم في الساعة، 6.8</option><option value="5.8">سباحة متوسطة، 5.8</option><option value="6">تمارين أثقال قوية، 6</option><option value="2.5">يوغا، 2.5</option></select></div>
+    <div class="field"><label for="kbxU">وحدة الوزن</label><select id="kbxU"><option value="kg" selected>كيلوغرام</option><option value="lb">رطل</option></select></div>
+    <div class="field"><label for="kbxW">وزن الجسم</label><input id="kbxW" type="number" step="any" min="0" value="70" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="kbxM">المدة بالدقائق</label><input id="kbxM" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">السعرات المحروقة</span><span class="big" id="kbxK" dir="ltr">—</span></div>
+    <div class="rrow"><span>في الساعة</span><b id="kbxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>ما يعادلها من الدهون بالغرام</span><b id="kbxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>السعرات = المكافئ الأيضي × 3.5 × الوزن بالكيلوغرام ÷ 200 × الدقائق، والرقم بجانب كل نشاط هو مكافئه الأيضي من موسوعة الأنشطة البدنية. وتشمل النتيجة الطاقة التي كنت ستحرقها في الراحة أصلًا، والحرق الفعلي يختلف باللياقة والأرض والشدة، فاعتبرها تقديرًا. ومعادل الدهون على أساس نحو 7700 سعر لكل كيلوغرام دهون. وفي الحر الشديد تمرن في الصباح الباكر أو المساء واشرب الماء.</span></p>
+</div>
+<!--/kbx-->
+
 <article class="article"><div class="article-body">
   <h2>كم سعرة حرارية أحتاج في اليوم؟</h2>
   <p>يُسمى احتياجك اليومي من السعرات <b>TDEE</b> أي إجمالي الطاقة المستهلكة يوميًا. وهي الطاقة التي يستخدمها جسمك خلال 24 ساعة: للبقاء حيًا في الراحة، ولهضم الطعام، وللحركة من المشي داخل البيت حتى التمرين القوي. إذا أكلت سعرات تساوي احتياجك تقريبًا يبقى وزنك ثابتًا، وإذا أكلت أقل ينقص وزنك، وإذا أكلت أكثر يزيد.</p>
@@ -188,6 +209,7 @@
   <div class="faq-item"><div class="faq-q">ما الفرق بين BMR وTDEE؟</div><div class="faq-a">BMR هو ما تحرقه في الراحة التامة، أما TDEE فهو BMR مضافًا إليه ما تحرقه في الهضم والحركة اليومية والرياضة، وهو الرقم الذي تبني عليه نظامك الغذائي.</div></div>
   <div class="faq-item"><div class="faq-q">ما مدى دقة حاسبة السعرات؟</div><div class="faq-a">معادلة ميفلين-سانت جيور تكون عادة ضمن نحو 10% للبالغين الأصحاء. الكتلة العضلية والوراثة والحالة الصحية قد تغير احتياجك الحقيقي، فعدّل حسب اتجاه وزنك.</div></div>
   <div class="faq-item"><div class="faq-q">هل أضيف السعرات التي أحرقها في الرياضة؟</div><div class="faq-a">الرياضة محسوبة بالفعل في مستوى النشاط الذي تختاره، فلا تضفها مرة ثانية حتى لا تبالغ في تقدير احتياجك.</div></div>
+  <div class="faq-item"><div class="faq-q">كم سعرًا يحرق الجري 30 دقيقة؟</div><div class="faq-a">بسرعة نحو 9.7 كم في الساعة يحرق شخص وزنه 70 كيلوغرامًا نحو 360 سعرًا، أي 720 في الساعة، وهي طاقة نحو 47 غرام دهون.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -230,6 +252,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة السعرات الحرارية — كم سعرة يحتاج جسمك يوميًا؟","item":"https://calcrely.com/ar/calorie-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة السعرات الحرارية — كم سعرة يحتاج جسمك يوميًا؟","url":"https://calcrely.com/ar/calorie-calculator.html","description":"حاسبة السعرات الحرارية المجانية: اعرف احتياجك اليومي من السعرات (TDEE) ومعدل الأيض الأساسي، وكم تأكل لإنقاص الوزن أو تثبيته أو زيادته. نتيجة فورية.","inLanguage":"ar","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم سعرة حرارية يجب أن آكل يوميًا؟", "acceptedAnswer": {"@type": "Answer", "text": "يعتمد ذلك على معدل الأيض ومستوى النشاط. كثير من النساء يثبت وزنهن على 1800–2400 سعرة، وكثير من الرجال على 2200–3000 سعرة. أدخل بياناتك أعلاه لتحصل على تقدير شخصي."}}, {"@type": "Question", "name": "كم سعرة آكل لإنقاص وزني؟", "acceptedAnswer": {"@type": "Answer", "text": "كُل أقل من سعرات التثبيت بنحو 250–500 سعرة. عجز 500 سعرة يوميًا يعني عادة نزول نحو 0.45 كجم أسبوعيًا."}}, {"@type": "Question", "name": "ما الفرق بين BMR وTDEE؟", "acceptedAnswer": {"@type": "Answer", "text": "BMR هو ما تحرقه في الراحة التامة، أما TDEE فهو BMR مضافًا إليه ما تحرقه في الهضم والحركة اليومية والرياضة، وهو الرقم الذي تبني عليه نظامك الغذائي."}}, {"@type": "Question", "name": "ما مدى دقة حاسبة السعرات؟", "acceptedAnswer": {"@type": "Answer", "text": "معادلة ميفلين-سانت جيور تكون عادة ضمن نحو 10% للبالغين الأصحاء. الكتلة العضلية والوراثة والحالة الصحية قد تغير احتياجك الحقيقي، فعدّل حسب اتجاه وزنك."}}, {"@type": "Question", "name": "هل أضيف السعرات التي أحرقها في الرياضة؟", "acceptedAnswer": {"@type": "Answer", "text": "الرياضة محسوبة بالفعل في مستوى النشاط الذي تختاره، فلا تضفها مرة ثانية حتى لا تبالغ في تقدير احتياجك."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم سعرة حرارية يجب أن آكل يوميًا؟", "acceptedAnswer": {"@type": "Answer", "text": "يعتمد ذلك على معدل الأيض ومستوى النشاط. كثير من النساء يثبت وزنهن على 1800–2400 سعرة، وكثير من الرجال على 2200–3000 سعرة. أدخل بياناتك أعلاه لتحصل على تقدير شخصي."}}, {"@type": "Question", "name": "كم سعرة آكل لإنقاص وزني؟", "acceptedAnswer": {"@type": "Answer", "text": "كُل أقل من سعرات التثبيت بنحو 250–500 سعرة. عجز 500 سعرة يوميًا يعني عادة نزول نحو 0.45 كجم أسبوعيًا."}}, {"@type": "Question", "name": "ما الفرق بين BMR وTDEE؟", "acceptedAnswer": {"@type": "Answer", "text": "BMR هو ما تحرقه في الراحة التامة، أما TDEE فهو BMR مضافًا إليه ما تحرقه في الهضم والحركة اليومية والرياضة، وهو الرقم الذي تبني عليه نظامك الغذائي."}}, {"@type": "Question", "name": "ما مدى دقة حاسبة السعرات؟", "acceptedAnswer": {"@type": "Answer", "text": "معادلة ميفلين-سانت جيور تكون عادة ضمن نحو 10% للبالغين الأصحاء. الكتلة العضلية والوراثة والحالة الصحية قد تغير احتياجك الحقيقي، فعدّل حسب اتجاه وزنك."}}, {"@type": "Question", "name": "هل أضيف السعرات التي أحرقها في الرياضة؟", "acceptedAnswer": {"@type": "Answer", "text": "الرياضة محسوبة بالفعل في مستوى النشاط الذي تختاره، فلا تضفها مرة ثانية حتى لا تبالغ في تقدير احتياجك."}}, {"@type": "Question", "name": "كم سعرًا يحرق الجري 30 دقيقة؟", "acceptedAnswer": {"@type": "Answer", "text": "بسرعة نحو 9.7 كم في الساعة يحرق شخص وزنه 70 كيلوغرامًا نحو 360 سعرًا، أي 720 في الساعة، وهي طاقة نحو 47 غرام دهون."}}]}</script>
 </body>
 </html>

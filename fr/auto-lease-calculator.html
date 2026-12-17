@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Coût capitalisé ajusté = prix + frais − apport ; résiduel = prix catalogue × % ; amortissement mensuel = (coût ajusté − résiduel) ÷ durée ; frais de financement mensuels = (coût ajusté + résiduel) × money factor (méthode de la Réserve fédérale) ; loyer de base = amortissement + frais ; la taxe s’applique au loyer. Money factor × 2400 n’est qu’une comparaison approximative.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Convertir un money factor en taux annuel</h2></div>
+  <p class="desc">Les contrats de leasing américains expriment le taux en money factor, par exemple 0,00125. Convertissez-le en taux annuel approximatif, ou l’inverse.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">J’ai</label><select id="mfxM"><option value="mf" selected>Money factor</option><option value="apr">Taux annuel (%)</option></select></div>
+    <div class="field"><label for="mfxV">Valeur</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Taux annuel équivalent</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Taux annuel ≈ money factor × 2400, et money factor = taux ÷ 2400. 2400 = 12 mois × 2 (le loyer financier est calculé sur la moyenne entre prix du véhicule et valeur résiduelle) × 100 pour le pourcentage. En France, les offres de LOA et LLD indiquent plutôt le loyer mensuel et, pour la LOA, le coût total.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>Comment se construit le loyer</h2>
   <p>La réglementation américaine M impose qu’un contrat de location automobile montre le calcul du loyer : coût capitalisé brut, apport, coût ajusté, valeur résiduelle, amortissement et frais de financement. Avec 33 700 $ de coût ajusté, 22 040 $ de résiduel et 36 mois, l’amortissement est de 323,89 $ par mois ; avec un money factor de 0,0025, les frais sont de 139,35 $, soit 463,24 $ de loyer de base.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money factor</th><th>Taux approximatif (money factor × 2400)</th><th>Frais de financement mensuels</th><th>Loyer de base mensuel</th></tr></thead><tbody><tr><td>0,00100</td><td dir="ltr">2,4 %</td><td dir="ltr">55,74</td><td dir="ltr">379,63</td></tr><tr><td>0,00150</td><td dir="ltr">3,6 %</td><td dir="ltr">83,61</td><td dir="ltr">407,50</td></tr><tr><td>0,00200</td><td dir="ltr">4,8 %</td><td dir="ltr">111,48</td><td dir="ltr">435,37</td></tr><tr><td>0,00250</td><td dir="ltr">6,0 %</td><td dir="ltr">139,35</td><td dir="ltr">463,24</td></tr><tr><td>0,00300</td><td dir="ltr">7,2 %</td><td dir="ltr">167,22</td><td dir="ltr">491,11</td></tr><tr><td>0,00350</td><td dir="ltr">8,4 %</td><td dir="ltr">195,09</td><td dir="ltr">518,98</td></tr><tr><td>0,00400</td><td dir="ltr">9,6 %</td><td dir="ltr">222,96</td><td dir="ltr">546,85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Comment convertir un money factor en taux ?</div><div class="faq-a">Multipliez par 2 400 pour une comparaison approximative : 0,0025 ≈ 6 %. Ce n’est pas un TAEG exact.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que la valeur résiduelle ?</div><div class="faq-a">La valeur du véhicule en fin de contrat utilisée pour calculer le loyer, souvent un pourcentage du prix catalogue.</div></div>
   <div class="faq-item"><div class="faq-q">Un gros apport fait-il économiser ?</div><div class="faq-a">Il réduit amortissement et frais, mais il est exposé si la voiture est détruite tôt.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel taux correspond à un money factor de 0,00125 ?</div><div class="faq-a">0,00125 × 2400 = 3 %. Un taux de 6 % correspond à un money factor de 0,00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de location automobile","item":"https://calcrely.com/fr/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de location automobile","url":"https://calcrely.com/fr/auto-lease-calculator.html","description":"Calculateur de location de voiture gratuit : prix, frais, apport, prix catalogue, valeur résiduelle, durée et money factor pour voir l’amortissement.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sont calculés les frais de financement ?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (coût capitalisé ajusté + valeur résiduelle), par mois."}}, {"@type": "Question", "name": "Comment convertir un money factor en taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez par 2 400 pour une comparaison approximative : 0,0025 ≈ 6 %. Ce n’est pas un TAEG exact."}}, {"@type": "Question", "name": "Qu’est-ce que la valeur résiduelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La valeur du véhicule en fin de contrat utilisée pour calculer le loyer, souvent un pourcentage du prix catalogue."}}, {"@type": "Question", "name": "Un gros apport fait-il économiser ?", "acceptedAnswer": {"@type": "Answer", "text": "Il réduit amortissement et frais, mais il est exposé si la voiture est détruite tôt."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sont calculés les frais de financement ?", "acceptedAnswer": {"@type": "Answer", "text": "Money factor × (coût capitalisé ajusté + valeur résiduelle), par mois."}}, {"@type": "Question", "name": "Comment convertir un money factor en taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez par 2 400 pour une comparaison approximative : 0,0025 ≈ 6 %. Ce n’est pas un TAEG exact."}}, {"@type": "Question", "name": "Qu’est-ce que la valeur résiduelle ?", "acceptedAnswer": {"@type": "Answer", "text": "La valeur du véhicule en fin de contrat utilisée pour calculer le loyer, souvent un pourcentage du prix catalogue."}}, {"@type": "Question", "name": "Un gros apport fait-il économiser ?", "acceptedAnswer": {"@type": "Answer", "text": "Il réduit amortissement et frais, mais il est exposé si la voiture est détruite tôt."}}, {"@type": "Question", "name": "Quel taux correspond à un money factor de 0,00125 ?", "acceptedAnswer": {"@type": "Answer", "text": "0,00125 × 2400 = 3 %. Un taux de 6 % correspond à un money factor de 0,00250."}}]}</script>
 </body>
 </html>

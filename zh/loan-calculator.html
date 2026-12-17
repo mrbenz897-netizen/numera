@@ -121,6 +121,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_fin_loan">使用标准等额本息公式 M = P·r(1+r)^n / [(1+r)^n − 1]，其中 r 为月利率（年利率 ÷ 12），n 为月数。示例：200,000 按 6.5% 贷 30 年，每月还款 1,264.14，总利息约 255,089。</span></p>
 </div>
 
+<!--lax-->
+<div class="calc" id="lax">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按月供能贷多少钱</h2></div>
+  <p class="desc">从能承受的月供出发：输入月供、年利率和期限，得到可贷的最高金额。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="laxP">可承受的月供</label><input id="laxP" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+    <div class="field"><label for="laxR">年利率（%）</label><input id="laxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="laxY">贷款期限（年）</label><input id="laxY" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">可贷金额</span><span class="big" id="laxL" dir="ltr">—</span></div>
+    <div class="rrow"><span>还款总额</span><b id="laxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>利息总额</span><b id="laxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="laxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>可贷金额 = 月供 × (1 − (1 + r)^−n) ÷ r，r = 年利率 ÷ 12，n = 年数 × 12，即上方等额本息公式反推本金。未含手续费和保险。银行通常要求月供不超过月收入的一半左右。</span></p>
+</div>
+<!--/lax-->
+
 <article class="article"><div class="article-body">
   <h2>贷款月供是怎么计算的？</h2>
   <p>固定利率贷款通常按等额本息方式偿还：每月还款额相同，其中包含当月利息和一部分本金。标准公式为：</p>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">平息利率和按剩余本金计息有什么区别？</div><div class="faq-a">平息利率在整个期限内按初始金额计息，按剩余本金计息只对未还部分计息。5 年期平息 3% 约相当于按剩余本金计息 5.64%。</div></div>
   <div class="faq-item"><div class="faq-q">车贷、个人贷款也能用吗？</div><div class="faq-a">可以，适用于任何固定利率、每月等额还款的贷款。含税费和保险的房贷请使用房贷计算器。</div></div>
   <div class="faq-item"><div class="faq-q">会保存我的数据吗？</div><div class="faq-a">不会。所有计算都在你的浏览器中完成，输入的内容不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">月供 3000 元、利率 3.5%、30 年能贷多少？</div><div class="faq-a">约 66.8 万元，还款总额 108 万元，利息约 41.2 万元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -197,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"贷款计算器 — 月供与总利息","item":"https://calcrely.com/zh/loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"贷款计算器 — 月供与总利息","url":"https://calcrely.com/zh/loan-calculator.html","description":"免费贷款计算器：输入贷款金额、年利率和期限，立即算出每月还款额、还款总额和总利息。附计算示例、等额本息与平息（Flat）利率的区别和省息技巧。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算贷款月供？", "acceptedAnswer": {"@type": "Answer", "text": "使用公式 M = P × r × (1 + r)^n ÷ [(1 + r)^n − 1]，r 为月利率，n 为月数；也可以直接在上方输入金额、利率和期限。示例：200,000、6.5%、30 年，月供 1,264.14。"}}, {"@type": "Question", "name": "什么是等额本息？", "acceptedAnswer": {"@type": "Answer", "text": "固定利率贷款每月偿还相同金额的方式。每期还款包含利息和本金，随着时间推移，利息部分逐渐减少，本金部分逐渐增加。"}}, {"@type": "Question", "name": "月供越低越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。期限越长月供越低，但总利息越高：示例中 30 年利息为 255,088.98，15 年为 113,598.65。"}}, {"@type": "Question", "name": "平息利率和按剩余本金计息有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "平息利率在整个期限内按初始金额计息，按剩余本金计息只对未还部分计息。5 年期平息 3% 约相当于按剩余本金计息 5.64%。"}}, {"@type": "Question", "name": "车贷、个人贷款也能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，适用于任何固定利率、每月等额还款的贷款。含税费和保险的房贷请使用房贷计算器。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，输入的内容不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算贷款月供？", "acceptedAnswer": {"@type": "Answer", "text": "使用公式 M = P × r × (1 + r)^n ÷ [(1 + r)^n − 1]，r 为月利率，n 为月数；也可以直接在上方输入金额、利率和期限。示例：200,000、6.5%、30 年，月供 1,264.14。"}}, {"@type": "Question", "name": "什么是等额本息？", "acceptedAnswer": {"@type": "Answer", "text": "固定利率贷款每月偿还相同金额的方式。每期还款包含利息和本金，随着时间推移，利息部分逐渐减少，本金部分逐渐增加。"}}, {"@type": "Question", "name": "月供越低越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。期限越长月供越低，但总利息越高：示例中 30 年利息为 255,088.98，15 年为 113,598.65。"}}, {"@type": "Question", "name": "平息利率和按剩余本金计息有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "平息利率在整个期限内按初始金额计息，按剩余本金计息只对未还部分计息。5 年期平息 3% 约相当于按剩余本金计息 5.64%。"}}, {"@type": "Question", "name": "车贷、个人贷款也能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以，适用于任何固定利率、每月等额还款的贷款。含税费和保险的房贷请使用房贷计算器。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，输入的内容不会发送到服务器。"}}, {"@type": "Question", "name": "月供 3000 元、利率 3.5%、30 年能贷多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 66.8 万元，还款总额 108 万元，利息约 41.2 万元。"}}]}</script>
 </body>
 </html>

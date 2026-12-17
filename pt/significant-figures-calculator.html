@@ -126,6 +126,24 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Contar: comece no primeiro algarismo não nulo e conte todos à direita; zeros à esquerda nunca contam, zeros intermediários sempre contam e zeros finais contam quando há vírgula decimal. O arredondamento mantém essa quantidade a partir do primeiro algarismo não nulo. Em somas e subtrações vale a casa decimal menos precisa; em produtos e quocientes, o menor número de algarismos significativos. Os números são tratados como decimais exatos.</span></p>
 </div>
 
+<!--snx-->
+<div class="calc" id="snx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Conversor para notação científica</h2></div>
+  <p class="desc">Escreva qualquer número em notação científica, de engenharia e E. Digite normalmente, como 0,000345, ou na forma 6,02e23.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="snxN">Número</label><input id="snxN" type="text" value="0.000345" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Notação científica</span><span class="big" id="snxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Notação de engenharia</span><b id="snxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Notação E</span><b id="snxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="snxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A notação científica escreve um número como a × 10ⁿ com 1 ≤ |a| < 10. A de engenharia usa só potências múltiplas de 3, como os prefixos quilo, mega, mili e micro. A notação E é a das calculadoras e planilhas: 3,45E-4 significa 3,45 × 10⁻⁴.</span></p>
+</div>
+<!--/snx-->
+
 <article class="article"><div class="article-body">
   <h2>Contar algarismos significativos — exemplos</h2>
   <p>Cada exemplo aplica as regras dos zeros à esquerda, intermediários e finais (números com ponto decimal internacional):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Número</th><th>Algarismos significativos</th><th>Por quê</th></tr></thead><tbody><tr><td dir="ltr">1267</td><td dir="ltr">4</td><td>Todos os algarismos não nulos contam</td></tr><tr><td dir="ltr">55.0</td><td dir="ltr">3</td><td>Um zero final após a vírgula conta</td></tr><tr><td dir="ltr">70.607</td><td dir="ltr">5</td><td>Zeros intermediários contam</td></tr><tr><td dir="ltr">0.00832407</td><td dir="ltr">6</td><td>Zeros à esquerda nunca contam</td></tr><tr><td dir="ltr">1300</td><td dir="ltr">2</td><td>Zeros finais sem vírgula são tratados como marcadores de posição</td></tr><tr><td dir="ltr">1300.</td><td dir="ltr">4</td><td>O ponto decimal mostra que os zeros foram medidos</td></tr><tr><td dir="ltr">1.30 × 10³</td><td dir="ltr">3</td><td>A notação científica mostra exatamente os algarismos significativos</td></tr><tr><td dir="ltr">0.004050</td><td dir="ltr">4</td><td>Zeros à esquerda não; intermediários e finais sim</td></tr></tbody></table></div>
@@ -148,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Zeros finais são significativos?</div><div class="faq-a">Depois da vírgula, sim (2,50 tem três). Num inteiro sem vírgula como 1300 são ambíguos e costumam ser tratados como não significativos; escreva 1,300 × 10³ se foram medidos.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a regra na multiplicação?</div><div class="faq-a">Arredonde o produto ou quociente para o menor número de algarismos significativos dos dados: 4,56 × 1,4 = 6,384, escrito 6,4.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a regra na adição?</div><div class="faq-a">Arredonde a soma ou diferença para a casa decimal menos precisa: 1,234 + 5,6 = 6,834, escrito 6,8.</div></div>
+  <div class="faq-item"><div class="faq-q">Como escrever 0,000345 em notação científica?</div><div class="faq-a">3,45 × 10⁻⁴; em notação de engenharia 345 × 10⁻⁶ (345 micro) e em notação E 3.45E-4.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de algarismos significativos","item":"https://calcrely.com/pt/significant-figures-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de algarismos significativos","url":"https://calcrely.com/pt/significant-figures-calculator.html","description":"Calculadora grátis de algarismos significativos: conte os algarismos significativos de um número, arredonde para a quantidade desejada e some, subtraia.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos algarismos significativos tem 0,004050?", "acceptedAnswer": {"@type": "Answer", "text": "Quatro: 4, 0, 5 e o último 0. Os três zeros à esquerda só posicionam a vírgula; o zero entre 4 e 5 é intermediário e o último vem depois da vírgula."}}, {"@type": "Question", "name": "Zeros finais são significativos?", "acceptedAnswer": {"@type": "Answer", "text": "Depois da vírgula, sim (2,50 tem três). Num inteiro sem vírgula como 1300 são ambíguos e costumam ser tratados como não significativos; escreva 1,300 × 10³ se foram medidos."}}, {"@type": "Question", "name": "Qual a regra na multiplicação?", "acceptedAnswer": {"@type": "Answer", "text": "Arredonde o produto ou quociente para o menor número de algarismos significativos dos dados: 4,56 × 1,4 = 6,384, escrito 6,4."}}, {"@type": "Question", "name": "Qual a regra na adição?", "acceptedAnswer": {"@type": "Answer", "text": "Arredonde a soma ou diferença para a casa decimal menos precisa: 1,234 + 5,6 = 6,834, escrito 6,8."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos algarismos significativos tem 0,004050?", "acceptedAnswer": {"@type": "Answer", "text": "Quatro: 4, 0, 5 e o último 0. Os três zeros à esquerda só posicionam a vírgula; o zero entre 4 e 5 é intermediário e o último vem depois da vírgula."}}, {"@type": "Question", "name": "Zeros finais são significativos?", "acceptedAnswer": {"@type": "Answer", "text": "Depois da vírgula, sim (2,50 tem três). Num inteiro sem vírgula como 1300 são ambíguos e costumam ser tratados como não significativos; escreva 1,300 × 10³ se foram medidos."}}, {"@type": "Question", "name": "Qual a regra na multiplicação?", "acceptedAnswer": {"@type": "Answer", "text": "Arredonde o produto ou quociente para o menor número de algarismos significativos dos dados: 4,56 × 1,4 = 6,384, escrito 6,4."}}, {"@type": "Question", "name": "Qual a regra na adição?", "acceptedAnswer": {"@type": "Answer", "text": "Arredonde a soma ou diferença para a casa decimal menos precisa: 1,234 + 5,6 = 6,834, escrito 6,8."}}, {"@type": "Question", "name": "Como escrever 0,000345 em notação científica?", "acceptedAnswer": {"@type": "Answer", "text": "3,45 × 10⁻⁴; em notação de engenharia 345 × 10⁻⁶ (345 micro) e em notação E 3.45E-4."}}]}</script>
 </body>
 </html>

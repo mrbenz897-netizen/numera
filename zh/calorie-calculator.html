@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>BMR = 10 × 体重（kg）+ 6.25 × 身高（cm）− 5 × 年龄，男性 + 5，女性 − 161。每日总消耗（TDEE）= BMR × 活动系数（1.2 至 1.9）。例如：30 岁男性，175 cm，75 kg，中度活动：1699 × 1.55 = 每天 2633 千卡。</span></p>
 </div>
 
+<!--kbx-->
+<div class="calc" id="kbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>运动消耗多少卡路里</h2></div>
+  <p class="desc">根据运动的 MET 值、体重和时长估算消耗的热量。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kbxA">运动</label><select id="kbxA"><option value="3.5">步行，5 km/h · 3.5 MET</option><option value="5">快走，6.4 km/h · 5 MET</option><option value="9.8" selected>跑步，9.7 km/h · 9.8 MET</option><option value="6.8">骑行，16–19 km/h · 6.8 MET</option><option value="5.8">游泳，中等强度 · 5.8 MET</option><option value="6">力量训练，高强度 · 6 MET</option><option value="2.5">瑜伽（哈他）· 2.5 MET</option></select></div>
+    <div class="field"><label for="kbxU">体重单位</label><select id="kbxU"><option value="kg" selected>千克</option><option value="lb">磅</option></select></div>
+    <div class="field"><label for="kbxW">体重</label><input id="kbxW" type="number" step="any" min="0" value="70" inputmode="decimal"></div>
+    <div class="field"><label for="kbxM">时长（分钟）</label><input id="kbxM" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">消耗热量（千卡）</span><span class="big" id="kbxK" dir="ltr">—</span></div>
+    <div class="rrow"><span>每小时（千卡）</span><b id="kbxH" dir="ltr">—</b></div>
+    <div class="rrow"><span>相当于脂肪（克）</span><b id="kbxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>千卡 = MET × 3.5 × 体重（千克）÷ 200 × 分钟。MET 值来自《身体活动纲要》（Compendium of Physical Activities）。结果包含这段时间的静息消耗，实际消耗因体能、地形和强度而异，仅供估算。脂肪当量按每千克体脂约 7700 千卡计算。</span></p>
+</div>
+<!--/kbx-->
+
 <article class="article"><div class="article-body">
   <h2>我每天需要多少卡路里？</h2>
   <p>每天所需的热量称为 <b>每日总能量消耗（TDEE）</b>，即身体 24 小时内消耗的全部能量：维持静息时的生命活动、消化食物，以及从走到厨房到高强度训练的各种活动。如果摄入的热量与 TDEE 大致相等，体重保持稳定；吃得少就会变瘦，吃得多就会变胖。</p>
@@ -186,6 +207,7 @@
   <div class="faq-item"><div class="faq-q">BMR 和 TDEE 有什么区别？</div><div class="faq-a">BMR 是完全静息时的消耗；TDEE 是 BMR 加上消化、日常活动和运动的消耗，饮食计划应以 TDEE 为依据。</div></div>
   <div class="faq-item"><div class="faq-q">这个卡路里计算器准确吗？</div><div class="faq-a">对健康成年人，Mifflin-St Jeor 公式的误差通常在 10% 左右。肌肉量、遗传和疾病都可能影响实际需求，请根据体重变化调整。</div></div>
   <div class="faq-item"><div class="faq-q">运动消耗的热量需要再加回来吗？</div><div class="faq-a">不需要。运动已经包含在所选的活动水平中，重复相加会高估您的需求。</div></div>
+  <div class="faq-item"><div class="faq-q">跑步 30 分钟消耗多少热量？</div><div class="faq-a">以约 9.7 km/h 的速度，70 千克的人约消耗 360 千卡，即每小时 720 千卡，相当于约 47 克脂肪的能量。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -228,6 +250,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"卡路里计算器 — 我每天需要多少卡路里？","item":"https://calcrely.com/zh/calorie-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"卡路里计算器 — 我每天需要多少卡路里？","url":"https://calcrely.com/zh/calorie-calculator.html","description":"免费卡路里计算器：计算每日所需热量（TDEE）和基础代谢率（BMR），并给出减重、维持或增重的每日热量目标。支持公制和英制，即时出结果。","inLanguage":"zh","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我每天应该吃多少卡路里？", "acceptedAnswer": {"@type": "Answer", "text": "取决于基础代谢率和活动水平。许多女性在 1800–2400 千卡时体重稳定，许多男性在 2200–3000 千卡时稳定。在上方输入您的数据即可获得个人估算。"}}, {"@type": "Question", "name": "减肥每天应该吃多少卡路里？", "acceptedAnswer": {"@type": "Answer", "text": "比维持热量少吃约 250–500 千卡。每天 500 千卡的缺口通常意味着每周减重约 0.45 千克。"}}, {"@type": "Question", "name": "BMR 和 TDEE 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "BMR 是完全静息时的消耗；TDEE 是 BMR 加上消化、日常活动和运动的消耗，饮食计划应以 TDEE 为依据。"}}, {"@type": "Question", "name": "这个卡路里计算器准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "对健康成年人，Mifflin-St Jeor 公式的误差通常在 10% 左右。肌肉量、遗传和疾病都可能影响实际需求，请根据体重变化调整。"}}, {"@type": "Question", "name": "运动消耗的热量需要再加回来吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。运动已经包含在所选的活动水平中，重复相加会高估您的需求。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "我每天应该吃多少卡路里？", "acceptedAnswer": {"@type": "Answer", "text": "取决于基础代谢率和活动水平。许多女性在 1800–2400 千卡时体重稳定，许多男性在 2200–3000 千卡时稳定。在上方输入您的数据即可获得个人估算。"}}, {"@type": "Question", "name": "减肥每天应该吃多少卡路里？", "acceptedAnswer": {"@type": "Answer", "text": "比维持热量少吃约 250–500 千卡。每天 500 千卡的缺口通常意味着每周减重约 0.45 千克。"}}, {"@type": "Question", "name": "BMR 和 TDEE 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "BMR 是完全静息时的消耗；TDEE 是 BMR 加上消化、日常活动和运动的消耗，饮食计划应以 TDEE 为依据。"}}, {"@type": "Question", "name": "这个卡路里计算器准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "对健康成年人，Mifflin-St Jeor 公式的误差通常在 10% 左右。肌肉量、遗传和疾病都可能影响实际需求，请根据体重变化调整。"}}, {"@type": "Question", "name": "运动消耗的热量需要再加回来吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。运动已经包含在所选的活动水平中，重复相加会高估您的需求。"}}, {"@type": "Question", "name": "跑步 30 分钟消耗多少热量？", "acceptedAnswer": {"@type": "Answer", "text": "以约 9.7 km/h 的速度，70 千克的人约消耗 360 千卡，即每小时 720 千卡，相当于约 47 克脂肪的能量。"}}]}</script>
 </body>
 </html>

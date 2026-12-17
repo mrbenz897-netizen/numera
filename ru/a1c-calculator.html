@@ -121,6 +121,24 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>eAG (мг/дл) = 28,7 × HbA1c − 46,7 (ADA, исследование ADAG). Обратно: HbA1c = (eAG + 46,7) ÷ 28,7. ммоль/л = мг/дл ÷ 18. Диапазоны (ADA): норма ниже 5,7 %, предиабет 5,7–6,4 %, диабет 6,5 % и выше.</span></p>
 </div>
 
+<!--gmx-->
+<div class="calc" id="gmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>GMI по средней глюкозе сенсора</h2></div>
+  <p class="desc">Отчёты систем непрерывного мониторинга глюкозы часто показывают GMI (индикатор управления глюкозой). Введите среднюю глюкозу как минимум за 14 дней.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gmxU">Единицы глюкозы</label><select id="gmxU"><option value="mg" selected>мг/дл</option><option value="mmol">ммоль/л</option></select></div>
+    <div class="field"><label for="gmxV">Средняя глюкоза сенсора</label><input id="gmxV" type="number" step="any" min="0" value="154" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">GMI (%)</span><span class="big" id="gmxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>GMI (ммоль/моль)</span><b id="gmxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gmxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>GMI (%) = 3,31 + 0,02392 × средняя глюкоза в мг/дл (Bergenstal и соавт., Diabetes Care, 2018); ммоль/л переводятся умножением на 18,016, ммоль/моль = (% − 2,15) × 10,929. GMI оценивает ожидаемый HbA1c по среднему значению сенсора; лабораторный HbA1c может отличаться на 0,5 пункта и больше, например из-за срока жизни эритроцитов. Обсуждайте его с врачом и не меняйте лечение самостоятельно.</span></p>
+</div>
+<!--/gmx-->
+
 <article class="article"><div class="article-body">
   <h2>Что показывает HbA1c</h2>
   <p>Глюкоза связывается с гемоглобином эритроцитов, поэтому HbA1c отражает среднее за два-три месяца. По формуле ADA 7 % соответствуют примерно 154 мг/дл (8,6 ммоль/л). В таблице — значения пересчёта ADA.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>HbA1c</th><th>eAG мг/дл</th><th>eAG ммоль/л</th></tr></thead><tbody><tr><td>6,0 %</td><td dir="ltr">126</td><td dir="ltr">7,0</td></tr><tr><td>6,5 %</td><td dir="ltr">140</td><td dir="ltr">7,8</td></tr><tr><td>7,0 %</td><td dir="ltr">154</td><td dir="ltr">8,6</td></tr><tr><td>7,5 %</td><td dir="ltr">169</td><td dir="ltr">9,4</td></tr><tr><td>8,0 %</td><td dir="ltr">183</td><td dir="ltr">10,1</td></tr><tr><td>8,5 %</td><td dir="ltr">197</td><td dir="ltr">10,9</td></tr><tr><td>9,0 %</td><td dir="ltr">212</td><td dir="ltr">11,8</td></tr><tr><td>9,5 %</td><td dir="ltr">226</td><td dir="ltr">12,6</td></tr><tr><td>10,0 %</td><td dir="ltr">240</td><td dir="ltr">13,4</td></tr></tbody></table></div>
@@ -143,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">Какая формула?</div><div class="faq-a">eAG (мг/дл) = 28,7 × HbA1c − 46,7 — её использует Американская диабетическая ассоциация.</div></div>
   <div class="faq-item"><div class="faq-q">Какой HbA1c означает предиабет?</div><div class="faq-a">ADA указывает 5,7–6,4 %; 6,5 % и выше — диапазон диабета.</div></div>
   <div class="faq-item"><div class="faq-q">Может ли калькулятор поставить диагноз?</div><div class="faq-a">Нет. Это возможно только по лабораторным анализам, обычно повторным, в интерпретации врача.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой GMI при средней глюкозе 8,5 ммоль/л?</div><div class="faq-a">8,5 × 18,016 ≈ 153 мг/дл, GMI ≈ 3,31 + 0,02392 × 153 ≈ 7,0 %, или 53 ммоль/моль. При 10 ммоль/л — около 7,6 %, или 60 ммоль/моль.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -185,6 +204,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор HbA1c (HbA1c ↔ средняя глюкоза)","item":"https://calcrely.com/ru/a1c-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор HbA1c (HbA1c ↔ средняя глюкоза)","url":"https://calcrely.com/ru/a1c-calculator.html","description":"Бесплатный калькулятор HbA1c по формуле ADA eAG = 28,7 × HbA1c − 46,7: переведите HbA1c в расчётную среднюю глюкозу в мг/дл и ммоль/л или обратно.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая средняя глюкоза при HbA1c 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Около 154 мг/дл, или 8,6 ммоль/л, по формуле ADA."}}, {"@type": "Question", "name": "Какая формула?", "acceptedAnswer": {"@type": "Answer", "text": "eAG (мг/дл) = 28,7 × HbA1c − 46,7 — её использует Американская диабетическая ассоциация."}}, {"@type": "Question", "name": "Какой HbA1c означает предиабет?", "acceptedAnswer": {"@type": "Answer", "text": "ADA указывает 5,7–6,4 %; 6,5 % и выше — диапазон диабета."}}, {"@type": "Question", "name": "Может ли калькулятор поставить диагноз?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это возможно только по лабораторным анализам, обычно повторным, в интерпретации врача."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая средняя глюкоза при HbA1c 7 %?", "acceptedAnswer": {"@type": "Answer", "text": "Около 154 мг/дл, или 8,6 ммоль/л, по формуле ADA."}}, {"@type": "Question", "name": "Какая формула?", "acceptedAnswer": {"@type": "Answer", "text": "eAG (мг/дл) = 28,7 × HbA1c − 46,7 — её использует Американская диабетическая ассоциация."}}, {"@type": "Question", "name": "Какой HbA1c означает предиабет?", "acceptedAnswer": {"@type": "Answer", "text": "ADA указывает 5,7–6,4 %; 6,5 % и выше — диапазон диабета."}}, {"@type": "Question", "name": "Может ли калькулятор поставить диагноз?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Это возможно только по лабораторным анализам, обычно повторным, в интерпретации врача."}}, {"@type": "Question", "name": "Какой GMI при средней глюкозе 8,5 ммоль/л?", "acceptedAnswer": {"@type": "Answer", "text": "8,5 × 18,016 ≈ 153 мг/дл, GMI ≈ 3,31 + 0,02392 × 153 ≈ 7,0 %, или 53 ммоль/моль. При 10 ммоль/л — около 7,6 %, или 60 ммоль/моль."}}]}</script>
 </body>
 </html>

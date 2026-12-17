@@ -119,6 +119,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="how_evd_dc">折扣金额 = 原价 × 折扣比例 ÷ 100，最终价格 = 原价 − 折扣金额。示例：200 打 15% 折扣省 30，实付 170。连续两次折扣（如先 20% 再 10%）不等于 30%，而是 28%。</span></p>
 </div>
 
+<!--dsx-->
+<div class="calc" id="dsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>叠加折扣：先打八折再打九折</h2></div>
+  <p class="desc">促销价再叠加优惠券或会员折扣？按顺序输入最多三个折扣，查看真实的总折扣。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dsxP">原价</label><input id="dsxP" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="dsxA">第一次折扣（减 %）</label><input id="dsxA" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="dsxB">第二次折扣（减 %）</label><input id="dsxB" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="dsxC">第三次折扣（减 %，可选）</label><input id="dsxC" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">最终价格</span><span class="big" id="dsxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>真实总折扣</span><b id="dsxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>节省金额</span><b id="dsxS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个折扣都作用于上一次折扣后的价格：最终价 = 原价 × (1 − d1) × (1 − d2) × (1 − d3)。所以减 20% 再减 10% 实际是减 28%（七二折），不是 30%，折扣顺序也不影响结果。注意中文的“八折”表示付 80%，即减 20%。</span></p>
+</div>
+<!--/dsx-->
+
 <article class="article"><div class="article-body">
   <h2>如何计算折扣</h2>
   <p style="text-align:center;background:var(--bg);padding:12px;border-radius:8px;font-family:monospace;direction:ltr;white-space:nowrap;overflow-x:auto;font-size:.95em">Discount = Price × % ÷ 100<br>Final = Price × (1 − % ÷ 100)</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">如何计算折扣百分比？</div><div class="faq-a">(原价 − 现价) ÷ 原价 × 100。从 80 到 60 为 25%。</div></div>
   <div class="faq-item"><div class="faq-q">折扣在税前还是税后计算？</div><div class="faq-a">百分比折扣不影响最终价格；固定金额优惠券在税前使用更划算。</div></div>
   <div class="faq-item"><div class="faq-q">会保存我的数据吗？</div><div class="faq-a">不会。所有计算都在你的浏览器中完成，不会发送到服务器。</div></div>
+  <div class="faq-item"><div class="faq-q">100 元先八折、再九折、再九五折是多少？</div><div class="faq-a">100 × 0.80 × 0.90 × 0.95 = 68.40 元，真实折扣为减 31.6%，而非 35%。200 元先七折再八五折为 119 元，即减 40.5%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"折扣计算器 — 折后价与节省金额","item":"https://calcrely.com/zh/discount-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"折扣计算器 — 折后价与节省金额","url":"https://calcrely.com/zh/discount-calculator.html","description":"免费折扣计算器：输入原价和折扣百分比，立即算出节省金额和折后价。附叠加折扣、反推原价、折扣与增值税顺序等示例。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "15% 的折扣怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "原价 × 0.15 得到折扣金额再减去，或直接原价 × 0.85。200 减 15% = 170。"}}, {"@type": "Question", "name": "减 20% 再减 10% 等于减 30% 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不等于。第二次折扣基于已降价后的价格，总折扣为 28%。"}}, {"@type": "Question", "name": "如何算出打折前的原价？", "acceptedAnswer": {"@type": "Answer", "text": "折后价 ÷ (1 − 折扣)：170 ÷ 0.85 = 200。"}}, {"@type": "Question", "name": "如何计算折扣百分比？", "acceptedAnswer": {"@type": "Answer", "text": "(原价 − 现价) ÷ 原价 × 100。从 80 到 60 为 25%。"}}, {"@type": "Question", "name": "折扣在税前还是税后计算？", "acceptedAnswer": {"@type": "Answer", "text": "百分比折扣不影响最终价格；固定金额优惠券在税前使用更划算。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "15% 的折扣怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "原价 × 0.15 得到折扣金额再减去，或直接原价 × 0.85。200 减 15% = 170。"}}, {"@type": "Question", "name": "减 20% 再减 10% 等于减 30% 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不等于。第二次折扣基于已降价后的价格，总折扣为 28%。"}}, {"@type": "Question", "name": "如何算出打折前的原价？", "acceptedAnswer": {"@type": "Answer", "text": "折后价 ÷ (1 − 折扣)：170 ÷ 0.85 = 200。"}}, {"@type": "Question", "name": "如何计算折扣百分比？", "acceptedAnswer": {"@type": "Answer", "text": "(原价 − 现价) ÷ 原价 × 100。从 80 到 60 为 25%。"}}, {"@type": "Question", "name": "折扣在税前还是税后计算？", "acceptedAnswer": {"@type": "Answer", "text": "百分比折扣不影响最终价格；固定金额优惠券在税前使用更划算。"}}, {"@type": "Question", "name": "会保存我的数据吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有计算都在你的浏览器中完成，不会发送到服务器。"}}, {"@type": "Question", "name": "100 元先八折、再九折、再九五折是多少？", "acceptedAnswer": {"@type": "Answer", "text": "100 × 0.80 × 0.90 × 0.95 = 68.40 元，真实折扣为减 31.6%，而非 35%。200 元先七折再八五折为 119 元，即减 40.5%。"}}]}</script>
 </body>
 </html>

@@ -132,6 +132,24 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>التكلفة المرسملة المعدّلة = السعر + الرسوم − تخفيض التكلفة؛ القيمة المتبقية = MSRP × النسبة؛ الاستهلاك الشهري = (التكلفة المعدّلة − المتبقية) ÷ المدة؛ رسم الإيجار الشهري = (التكلفة المعدّلة + المتبقية) × معامل التمويل (طريقة الاحتياطي الفيدرالي)؛ القسط الأساسي = الاستهلاك + رسم الإيجار، ثم تُضاف الضريبة. المعامل × 2400 مقارنة تقريبية فقط.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تحويل معامل المال إلى معدل فائدة سنوي</h2></div>
+  <p class="desc">يعبر معرض السيارات عن فائدة التأجير بمعامل مال مثل <span dir="ltr">0.00125</span>. حوّله إلى معدل سنوي تقريبي لتقارنه بقرض، أو العكس.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">لدي</label><select id="mfxM"><option value="mf" selected>معامل المال</option><option value="apr">المعدل السنوي</option></select></div>
+    <div class="field"><label for="mfxV">القيمة</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">المعدل السنوي المكافئ</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>معامل المال</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المعدل السنوي ≈ معامل المال × 2400، ومعامل المال = المعدل ÷ 2400. والرقم 2400 يأتي من 12 شهرًا × 2 لأن رسوم الإيجار تُحسب على متوسط تكلفة السيارة وقيمتها المتبقية × 100 للنسبة المئوية. فمعامل 0.00125 يساوي نحو 3 بالمئة سنويًا. واسأل عن المعامل الأساسي لأن بعض المعارض ترفعه.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>كيف يُبنى قسط التأجير؟</h2>
   <p>تُلزم اللائحة الأمريكية M عقود تأجير السيارات بعرض طريقة حساب القسط: التكلفة المرسملة الإجمالية، وتخفيض التكلفة، والتكلفة المعدّلة، والقيمة المتبقية، والاستهلاك، ورسم الإيجار. مع تكلفة معدّلة 33,700 دولار وقيمة متبقية 22,040 و36 شهرًا يكون الاستهلاك 323.89 شهريًا، وبمعامل 0.0025 يكون رسم الإيجار 139.35، فيصبح القسط الأساسي 463.24.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>معامل التمويل (Money factor)</th><th>المعدل التقريبي (المعامل × 2400)</th><th>رسم الإيجار الشهري</th><th>القسط الأساسي الشهري</th></tr></thead><tbody><tr><td>0.00100</td><td dir="ltr">2.4 %</td><td dir="ltr">55.74</td><td dir="ltr">379.63</td></tr><tr><td>0.00150</td><td dir="ltr">3.6 %</td><td dir="ltr">83.61</td><td dir="ltr">407.50</td></tr><tr><td>0.00200</td><td dir="ltr">4.8 %</td><td dir="ltr">111.48</td><td dir="ltr">435.37</td></tr><tr><td>0.00250</td><td dir="ltr">6.0 %</td><td dir="ltr">139.35</td><td dir="ltr">463.24</td></tr><tr><td>0.00300</td><td dir="ltr">7.2 %</td><td dir="ltr">167.22</td><td dir="ltr">491.11</td></tr><tr><td>0.00350</td><td dir="ltr">8.4 %</td><td dir="ltr">195.09</td><td dir="ltr">518.98</td></tr><tr><td>0.00400</td><td dir="ltr">9.6 %</td><td dir="ltr">222.96</td><td dir="ltr">546.85</td></tr></tbody></table></div>
@@ -154,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل معامل التمويل إلى نسبة فائدة؟</div><div class="faq-a">اضربه في 2,400 للمقارنة التقريبية: 0.0025 ≈ 6 %، وهي ليست نسبة سنوية دقيقة.</div></div>
   <div class="faq-item"><div class="faq-q">ما القيمة المتبقية؟</div><div class="faq-a">قيمة السيارة في نهاية العقد المستخدمة لحساب القسط، وغالبًا نسبة من السعر الرسمي.</div></div>
   <div class="faq-item"><div class="faq-q">هل الدفعة الأولى الكبيرة توفر المال؟</div><div class="faq-a">تخفض الاستهلاك ورسم الإيجار، لكنها معرّضة للضياع إذا تلفت السيارة مبكرًا.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يساوي معامل مال 0.00125 كمعدل سنوي؟</div><div class="faq-a">0.00125 × 2400 = 3 بالمئة. ومعدل 6 بالمئة سنويًا يساوي معامل مال 0.00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -196,6 +215,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة تأجير السيارات","item":"https://calcrely.com/ar/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة تأجير السيارات","url":"https://calcrely.com/ar/auto-lease-calculator.html","description":"حاسبة تأجير سيارة مجانية: أدخل السعر والرسوم والدفعة الأولى والسعر الرسمي ونسبة القيمة المتبقية والمدة ومعامل التمويل لترى الاستهلاك ورسم الإيجار.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب رسم الإيجار في التأجير؟", "acceptedAnswer": {"@type": "Answer", "text": "معامل التمويل × (التكلفة المرسملة المعدّلة + القيمة المتبقية) شهريًا."}}, {"@type": "Question", "name": "كيف أحوّل معامل التمويل إلى نسبة فائدة؟", "acceptedAnswer": {"@type": "Answer", "text": "اضربه في 2,400 للمقارنة التقريبية: 0.0025 ≈ 6 %، وهي ليست نسبة سنوية دقيقة."}}, {"@type": "Question", "name": "ما القيمة المتبقية؟", "acceptedAnswer": {"@type": "Answer", "text": "قيمة السيارة في نهاية العقد المستخدمة لحساب القسط، وغالبًا نسبة من السعر الرسمي."}}, {"@type": "Question", "name": "هل الدفعة الأولى الكبيرة توفر المال؟", "acceptedAnswer": {"@type": "Answer", "text": "تخفض الاستهلاك ورسم الإيجار، لكنها معرّضة للضياع إذا تلفت السيارة مبكرًا."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب رسم الإيجار في التأجير؟", "acceptedAnswer": {"@type": "Answer", "text": "معامل التمويل × (التكلفة المرسملة المعدّلة + القيمة المتبقية) شهريًا."}}, {"@type": "Question", "name": "كيف أحوّل معامل التمويل إلى نسبة فائدة؟", "acceptedAnswer": {"@type": "Answer", "text": "اضربه في 2,400 للمقارنة التقريبية: 0.0025 ≈ 6 %، وهي ليست نسبة سنوية دقيقة."}}, {"@type": "Question", "name": "ما القيمة المتبقية؟", "acceptedAnswer": {"@type": "Answer", "text": "قيمة السيارة في نهاية العقد المستخدمة لحساب القسط، وغالبًا نسبة من السعر الرسمي."}}, {"@type": "Question", "name": "هل الدفعة الأولى الكبيرة توفر المال؟", "acceptedAnswer": {"@type": "Answer", "text": "تخفض الاستهلاك ورسم الإيجار، لكنها معرّضة للضياع إذا تلفت السيارة مبكرًا."}}, {"@type": "Question", "name": "كم يساوي معامل مال 0.00125 كمعدل سنوي؟", "acceptedAnswer": {"@type": "Answer", "text": "0.00125 × 2400 = 3 بالمئة. ومعدل 6 بالمئة سنويًا يساوي معامل مال 0.00250."}}]}</script>
 </body>
 </html>

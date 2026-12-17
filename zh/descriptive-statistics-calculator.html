@@ -141,6 +141,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>平均数等于总和除以 n。计算中位数、四分位数和极差时先对数据排序。样本方差用离差平方和除以 n − 1，总体方差除以 N，标准差是它们的平方根。超出 Q1 − 1.5·IQR 或 Q3 + 1.5·IQR 的值标记为可能的离群值。偏度为校正的费希尔–皮尔逊系数 G1，峰度以超额峰度给出（正态分布为 0）。</span></p>
 </div>
 
+<!--zsx-->
+<div class="calc" id="zsx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Z 分数与百分位</h2></div>
+  <p class="desc">某个值有多不寻常？输入它以及平均值和标准差（例如上方汇总中的结果），得到 z 分数和正态分布百分位。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="zsxX">数值</label><input id="zsxX" type="number" step="any" value="130"></div>
+    <div class="field"><label for="zsxM">平均值</label><input id="zsxM" type="number" step="any" value="100"></div>
+    <div class="field"><label for="zsxS">标准差</label><input id="zsxS" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Z 分数</span><span class="big" id="zsxZ" dir="ltr">—</span></div>
+    <div class="rrow"><span>低于该值的比例（百分位）</span><b id="zsxB" dir="ltr">—</b></div>
+    <div class="rrow"><span>高于该值的比例</span><b id="zsxA" dir="ltr">—</b></div>
+    <p class="b3-msg" id="zsxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>z = (数值 − 平均值) ÷ 标准差，即距离平均值多少个标准差。百分位按标准正态分布计算，仅在数据大致呈钟形时准确；约 95% 的值落在 z = ±1.96 之内。样本很小或明显偏态时，应直接计数求比例。</span></p>
+</div>
+<!--/zsx-->
+
 <article class="article"><div class="article-body">
   <h2>各统计量及其公式</h2>
   <p>计算器给出以下指标。n 为数值个数，x̄ 为平均数，m2、m3、m4 分别为离差的平方、立方和四次方的平均值。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>统计量</th><th>公式</th><th>含义</th></tr></thead><tbody><tr><td>平均数</td><td dir="ltr">x̄ = Σx / n</td><td>数据的平衡点</td></tr><tr><td>中位数</td><td dir="ltr">x[(n + 1) / 2]</td><td>排序后位于中间的值；不易受离群值影响</td></tr><tr><td>样本方差</td><td dir="ltr">s² = Σ(x − x̄)² / (n − 1)</td><td>数据为样本时的离散程度</td></tr><tr><td>总体方差</td><td dir="ltr">σ² = Σ(x − μ)² / N</td><td>数据为整个总体时的离散程度</td></tr><tr><td>标准误</td><td dir="ltr">SE = s / √n</td><td>样本平均数估计总体平均数的精度</td></tr><tr><td>变异系数</td><td dir="ltr">CV = s / |x̄| × 100 %</td><td>相对于平均数的离散程度</td></tr><tr><td>四分位距</td><td dir="ltr">IQR = Q3 − Q1</td><td>中间 50% 数据的离散程度</td></tr><tr><td>离群值界限</td><td dir="ltr">Q1 − 1.5·IQR, Q3 + 1.5·IQR</td><td>界限之外的值为可能的离群值</td></tr><tr><td>偏度</td><td dir="ltr">G1 = √(n(n − 1)) / (n − 2) · m3 / m2^1.5</td><td>0 = 对称；> 0 右尾长；< 0 左尾长</td></tr><tr><td>超额峰度</td><td dir="ltr">m4 / m2² − 3</td><td>0 = 正态；> 0 厚尾；< 0 薄尾</td></tr><tr><td>几何平均数</td><td dir="ltr">(x1 · x2 · … · xn)^(1/n)</td><td>平均增长倍数；所有值 > 0</td></tr><tr><td>调和平均数</td><td dir="ltr">n / Σ(1/x)</td><td>比率的平均；所有值 > 0</td></tr></tbody></table></div>
@@ -164,6 +184,7 @@
   <div class="faq-item"><div class="faq-q">为什么我的四分位数和 Excel 不同？</div><div class="faq-a">Excel 的 QUARTILE.INC 和 QUARTILE.EXC 使用的插值公式与大多数教科书和 TI-84 采用的两半中位数法不同。切换四分位数方法即可与对照的工具一致。</div></div>
   <div class="faq-item"><div class="faq-q">如果没有众数怎么办？</div><div class="faq-a">如果每个值都只出现一次，数据就没有众数，计算器会注明。如果多个值并列出现次数最多，会全部列出（双峰或多峰数据）。</div></div>
   <div class="faq-item"><div class="faq-q">计算器显示的是哪种峰度？</div><div class="faq-a">超额峰度 m4 / m2² − 3：正态分布为 0，厚尾数据大于 0，薄尾数据小于 0。偏度为校正的费希尔–皮尔逊系数 G1，与 Excel 的 SKEW 相同。</div></div>
+  <div class="faq-item"><div class="faq-q">平均 100、标准差 15 时，130 的 z 分数是多少？</div><div class="faq-a">(130 − 100) ÷ 15 = 2.00，正态总体中约 97.72% 低于它，2.28% 高于它。85 的 z 分数为 −1.00，处于第 15.87 百分位。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -206,6 +227,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"描述统计计算器","item":"https://calcrely.com/zh/descriptive-statistics-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"描述统计计算器","url":"https://calcrely.com/zh/descriptive-statistics-calculator.html","description":"免费一站式统计计算器：粘贴数据即可得到平均数、中位数、众数、极差、四分位数、四分位距、离群值、样本和总体方差与标准差、标准误、变异系数、偏度和峰度。","inLanguage":"zh","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "应该用样本标准差还是总体标准差？", "acceptedAnswer": {"@type": "Answer", "text": "当数据是从更大群体中抽取的样本时（调查、实验和作业中最常见），使用样本标准差 s（除以 n − 1）。只有当数据涵盖群体的每个成员时，才使用总体标准差 σ（除以 N）。计算器两者都显示。"}}, {"@type": "Question", "name": "如何判断离群值？", "acceptedAnswer": {"@type": "Answer", "text": "使用 1.5 × IQR 规则：如果某个值小于 Q1 − 1.5·IQR 或大于 Q3 + 1.5·IQR，就是可能的离群值。可能的离群值需要进一步检查——它们可能是错误，也可能确实不寻常。"}}, {"@type": "Question", "name": "为什么我的四分位数和 Excel 不同？", "acceptedAnswer": {"@type": "Answer", "text": "Excel 的 QUARTILE.INC 和 QUARTILE.EXC 使用的插值公式与大多数教科书和 TI-84 采用的两半中位数法不同。切换四分位数方法即可与对照的工具一致。"}}, {"@type": "Question", "name": "如果没有众数怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "如果每个值都只出现一次，数据就没有众数，计算器会注明。如果多个值并列出现次数最多，会全部列出（双峰或多峰数据）。"}}, {"@type": "Question", "name": "计算器显示的是哪种峰度？", "acceptedAnswer": {"@type": "Answer", "text": "超额峰度 m4 / m2² − 3：正态分布为 0，厚尾数据大于 0，薄尾数据小于 0。偏度为校正的费希尔–皮尔逊系数 G1，与 Excel 的 SKEW 相同。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "应该用样本标准差还是总体标准差？", "acceptedAnswer": {"@type": "Answer", "text": "当数据是从更大群体中抽取的样本时（调查、实验和作业中最常见），使用样本标准差 s（除以 n − 1）。只有当数据涵盖群体的每个成员时，才使用总体标准差 σ（除以 N）。计算器两者都显示。"}}, {"@type": "Question", "name": "如何判断离群值？", "acceptedAnswer": {"@type": "Answer", "text": "使用 1.5 × IQR 规则：如果某个值小于 Q1 − 1.5·IQR 或大于 Q3 + 1.5·IQR，就是可能的离群值。可能的离群值需要进一步检查——它们可能是错误，也可能确实不寻常。"}}, {"@type": "Question", "name": "为什么我的四分位数和 Excel 不同？", "acceptedAnswer": {"@type": "Answer", "text": "Excel 的 QUARTILE.INC 和 QUARTILE.EXC 使用的插值公式与大多数教科书和 TI-84 采用的两半中位数法不同。切换四分位数方法即可与对照的工具一致。"}}, {"@type": "Question", "name": "如果没有众数怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "如果每个值都只出现一次，数据就没有众数，计算器会注明。如果多个值并列出现次数最多，会全部列出（双峰或多峰数据）。"}}, {"@type": "Question", "name": "计算器显示的是哪种峰度？", "acceptedAnswer": {"@type": "Answer", "text": "超额峰度 m4 / m2² − 3：正态分布为 0，厚尾数据大于 0，薄尾数据小于 0。偏度为校正的费希尔–皮尔逊系数 G1，与 Excel 的 SKEW 相同。"}}, {"@type": "Question", "name": "平均 100、标准差 15 时，130 的 z 分数是多少？", "acceptedAnswer": {"@type": "Answer", "text": "(130 − 100) ÷ 15 = 2.00，正态总体中约 97.72% 低于它，2.28% 高于它。85 的 z 分数为 −1.00，处于第 15.87 百分位。"}}]}</script>
 </body>
 </html>

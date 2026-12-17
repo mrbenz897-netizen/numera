@@ -130,6 +130,24 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Bereinigte Leasingbasis = Preis + Gebühren − Anzahlung; Restwert = Listenpreis × Restwert-%; Abschreibung pro Monat = (Leasingbasis − Restwert) ÷ Laufzeit; Finanzierungsgebühr pro Monat = (Leasingbasis + Restwert) × Money Factor (Methode der US-Notenbank); Grundrate = Abschreibung + Gebühr; danach Steuer auf die Rate. Money Factor × 2400 ist nur ein grober Zinsvergleich.</span></p>
 </div>
 
+<!--mfx-->
+<div class="calc" id="mfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Money Factor in Zinssatz umrechnen</h2></div>
+  <p class="desc">US-Leasingverträge nennen den Zins als Money Factor, etwa 0,00125. Hier in einen ungefähren Jahreszins umrechnen oder umgekehrt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mfxM">Ich habe</label><select id="mfxM"><option value="mf" selected>Money Factor</option><option value="apr">Jahreszins (%)</option></select></div>
+    <div class="field"><label for="mfxV">Wert</label><input id="mfxV" type="number" step="any" min="0" value="0.00125" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Entsprechender Jahreszins</span><span class="big" id="mfxA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Money Factor</span><b id="mfxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jahreszins ≈ Money Factor × 2400, Money Factor = Jahreszins ÷ 2400. 2400 = 12 Monate × 2 (die Leasinggebühr wird auf den Mittelwert aus Fahrzeugpreis und Restwert berechnet) × 100 für Prozent. In Deutschland wird beim Leasing meist direkt die Rate genannt; den Money Factor brauchen Sie vor allem bei US-Angeboten.</span></p>
+</div>
+<!--/mfx-->
+
 <article class="article"><div class="article-body">
   <h2>Wie eine Leasingrate entsteht</h2>
   <p>Die US-Regulation M verlangt, dass ein Kfz-Leasingvertrag die Herleitung der Rate zeigt: Bruttoleasingbasis, Anzahlung, bereinigte Basis, Restwert, Abschreibung und Finanzierungsgebühr. Bei 33.700 $ Basis, 22.040 $ Restwert und 36 Monaten beträgt die Abschreibung 323,89 $ im Monat; mit Money Factor 0,0025 kommen 139,35 $ hinzu – Grundrate 463,24 $.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Money Factor</th><th>Ungefährer Zins (Money Factor × 2400)</th><th>Monatliche Finanzierungsgebühr</th><th>Grundrate pro Monat</th></tr></thead><tbody><tr><td>0,00100</td><td dir="ltr">2,4 %</td><td dir="ltr">55,74</td><td dir="ltr">379,63</td></tr><tr><td>0,00150</td><td dir="ltr">3,6 %</td><td dir="ltr">83,61</td><td dir="ltr">407,50</td></tr><tr><td>0,00200</td><td dir="ltr">4,8 %</td><td dir="ltr">111,48</td><td dir="ltr">435,37</td></tr><tr><td>0,00250</td><td dir="ltr">6,0 %</td><td dir="ltr">139,35</td><td dir="ltr">463,24</td></tr><tr><td>0,00300</td><td dir="ltr">7,2 %</td><td dir="ltr">167,22</td><td dir="ltr">491,11</td></tr><tr><td>0,00350</td><td dir="ltr">8,4 %</td><td dir="ltr">195,09</td><td dir="ltr">518,98</td></tr><tr><td>0,00400</td><td dir="ltr">9,6 %</td><td dir="ltr">222,96</td><td dir="ltr">546,85</td></tr></tbody></table></div>
@@ -152,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechne ich den Money Factor in einen Zins um?</div><div class="faq-a">Mal 2.400 für einen groben Vergleich: 0,0025 ≈ 6 %. Das ist kein exakter Effektivzins.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Restwert?</div><div class="faq-a">Der für die Rate angesetzte Wert des Autos am Vertragsende, meist ein Prozentsatz vom Listenpreis.</div></div>
   <div class="faq-item"><div class="faq-q">Lohnt sich eine hohe Anzahlung?</div><div class="faq-a">Sie senkt Abschreibung und Gebühr, ist bei frühem Totalschaden aber meist verloren.</div></div>
+  <div class="faq-item"><div class="faq-q">Welchem Zins entspricht ein Money Factor von 0,00125?</div><div class="faq-a">0,00125 × 2400 = 3 %. 6 % Jahreszins entsprechen einem Money Factor von 0,00250.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -194,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Auto-Leasingrechner","item":"https://calcrely.com/de/auto-lease-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Auto-Leasingrechner","url":"https://calcrely.com/de/auto-lease-calculator.html","description":"Kostenloser Auto-Leasingrechner: Preis, Gebühren, Anzahlung, Listenpreis, Restwert, Laufzeit und Money Factor eingeben und Abschreibung.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die Finanzierungsgebühr berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Money Factor × (bereinigte Leasingbasis + Restwert), pro Monat."}}, {"@type": "Question", "name": "Wie rechne ich den Money Factor in einen Zins um?", "acceptedAnswer": {"@type": "Answer", "text": "Mal 2.400 für einen groben Vergleich: 0,0025 ≈ 6 %. Das ist kein exakter Effektivzins."}}, {"@type": "Question", "name": "Was ist der Restwert?", "acceptedAnswer": {"@type": "Answer", "text": "Der für die Rate angesetzte Wert des Autos am Vertragsende, meist ein Prozentsatz vom Listenpreis."}}, {"@type": "Question", "name": "Lohnt sich eine hohe Anzahlung?", "acceptedAnswer": {"@type": "Answer", "text": "Sie senkt Abschreibung und Gebühr, ist bei frühem Totalschaden aber meist verloren."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die Finanzierungsgebühr berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Money Factor × (bereinigte Leasingbasis + Restwert), pro Monat."}}, {"@type": "Question", "name": "Wie rechne ich den Money Factor in einen Zins um?", "acceptedAnswer": {"@type": "Answer", "text": "Mal 2.400 für einen groben Vergleich: 0,0025 ≈ 6 %. Das ist kein exakter Effektivzins."}}, {"@type": "Question", "name": "Was ist der Restwert?", "acceptedAnswer": {"@type": "Answer", "text": "Der für die Rate angesetzte Wert des Autos am Vertragsende, meist ein Prozentsatz vom Listenpreis."}}, {"@type": "Question", "name": "Lohnt sich eine hohe Anzahlung?", "acceptedAnswer": {"@type": "Answer", "text": "Sie senkt Abschreibung und Gebühr, ist bei frühem Totalschaden aber meist verloren."}}, {"@type": "Question", "name": "Welchem Zins entspricht ein Money Factor von 0,00125?", "acceptedAnswer": {"@type": "Answer", "text": "0,00125 × 2400 = 3 %. 6 % Jahreszins entsprechen einem Money Factor von 0,00250."}}]}</script>
 </body>
 </html>
