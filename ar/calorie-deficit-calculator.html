@@ -132,6 +132,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>معدل الأيض = 10 × الوزن (كجم) + 6.25 × الطول (سم) − 5 × العمر + 5 للرجال أو − 161 للنساء. سعرات الثبات = معدل الأيض × معامل النشاط. الهدف = سعرات الثبات − العجز. النزول الأسبوعي ≈ العجز × 7 ÷ 7,700 سعرة لكل كجم. الأسابيع = (الوزن − الهدف) ÷ النزول الأسبوعي.</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>العجز اللازم للوصول في موعد محدد</h2></div>
+  <p class="desc">عندك موعد محدد؟ أدخل الوزن الذي تريد خسارته وعدد الأسابيع لتعرف العجز اليومي في السعرات المطلوب، وهل هذه السرعة واقعية.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">الوحدة</label><select id="qdxU"><option value="kg" selected>كجم</option><option value="lb">رطل</option></select></div>
+    <div class="field"><label for="qdxL">الوزن المطلوب خسارته</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="qdxW">عدد الأسابيع حتى الموعد</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">العجز اليومي المطلوب (سعرة)</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>الخسارة في الأسبوع</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>تقييم السرعة</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يعتمد الحساب على القاعدة الشائعة: نحو 7700 سعرة لكل كيلوجرام من الدهون (3500 لكل رطل)، أي العجز اليومي = الوزن × 7700 ÷ (الأسابيع × 7). وتنصح أغلب الإرشادات بخسارة 0.5 إلى 1 كجم أسبوعيًا، فالخسارة الأسرع يصعب الاستمرار عليها وتُفقد عضلات أكثر. وتبطؤ الخسارة عادة مع نزول الوزن، فاعتبر الناتج تقديرًا مبدئيًا. وفي رمضان يمكن توزيع السعرات بين الإفطار والسحور دون تغيير الحساب.</span></p>
+  <div hidden><span data-tr="kg">كجم</span><span data-tr="lb">رطل</span><span data-tr="ok">سرعة معتدلة يمكن الاستمرار عليها عادة</span><span data-tr="hi">سريعة، في الحد الأعلى للتوصيات المعتادة</span><span data-tr="fast">سريعة جدًا، امنح نفسك أسابيع أكثر</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>كيف يعمل التقدير</h2>
   <p>تأتي سعرات الثبات من معادلة ميفلين-سانت جيور مضروبة في معامل النشاط. رجل عمره 35 عامًا ووزنه 90 كجم وطوله 178 سم معدل أيضه نحو 1,843 سعرة، ومع نشاط خفيف تكون سعرات الثبات نحو 2,533. تناول 500 سعرة أقل يعطي هدفًا يقارب 2,033 سعرة يوميًا، أي نحو 0.45 كجم أسبوعيًا، فيستغرق الوصول إلى 80 كجم نحو 22 أسبوعًا نظريًا.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>العجز اليومي (سعرة)</th><th>العجز الأسبوعي (سعرة)</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1,750</td><td dir="ltr">0.23</td><td dir="ltr">0.50</td></tr><tr><td>500</td><td dir="ltr">3,500</td><td dir="ltr">0.45</td><td dir="ltr">1.00</td></tr><tr><td>750</td><td dir="ltr">5,250</td><td dir="ltr">0.68</td><td dir="ltr">1.50</td></tr><tr><td>1,000</td><td dir="ltr">7,000</td><td dir="ltr">0.91</td><td dir="ltr">2.00</td></tr></tbody></table></div>
@@ -154,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">كم ينقص وزني بعجز 500 سعرة؟</div><div class="faq-a">نحو 0.45 كجم أسبوعيًا في البداية وفق قاعدة 7,700 سعرة/كجم، لكن النزول الفعلي يتباطأ عادةً مع تكيف الجسم.</div></div>
   <div class="faq-item"><div class="faq-q">هل الأكل تحت معدل الأيض الأساسي آمن؟</div><div class="faq-a">العجز الأصغر أسهل في الاستمرار لمعظم الناس. إذا كان الهدف أقل من معدل الأيض ففكّر في عجز أصغر واستشر مختصًا.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا لا ينزل وزني كل أسبوع؟</div><div class="faq-a">السوائل والملح والطعام في الجهاز الهضمي تسبب تذبذبًا يوميًا؛ انظر إلى الاتجاه على مدى عدة أسابيع.</div></div>
+  <div class="faq-item"><div class="faq-q">كم سعرة أحتاج أن أنقص يوميًا لأخسر 5 كيلو في 10 أسابيع؟</div><div class="faq-a">5 × 7700 ÷ 70 يومًا ≈ 550 سعرة يوميًا، أي نصف كيلو أسبوعيًا، وهي سرعة معتدلة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -196,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العجز في السعرات الحرارية","item":"https://calcrely.com/ar/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة العجز في السعرات الحرارية","url":"https://calcrely.com/ar/calorie-deficit-calculator.html","description":"حاسبة العجز في السعرات مجانًا: تقدّر معدل الأيض الأساسي والسعرات اليومية بمعادلة ميفلين-سانت جيور، ثم اختر العجز اليومي لترى السعرات المستهدفة.","inLanguage":"ar","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب العجز في السعرات؟", "acceptedAnswer": {"@type": "Answer", "text": "قدّر سعرات الثبات واطرح منها العجز الذي تختاره. مع سعرات ثبات 2,533 وعجز 500 يكون الهدف نحو 2,033 سعرة يوميًا."}}, {"@type": "Question", "name": "كم ينقص وزني بعجز 500 سعرة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 0.45 كجم أسبوعيًا في البداية وفق قاعدة 7,700 سعرة/كجم، لكن النزول الفعلي يتباطأ عادةً مع تكيف الجسم."}}, {"@type": "Question", "name": "هل الأكل تحت معدل الأيض الأساسي آمن؟", "acceptedAnswer": {"@type": "Answer", "text": "العجز الأصغر أسهل في الاستمرار لمعظم الناس. إذا كان الهدف أقل من معدل الأيض ففكّر في عجز أصغر واستشر مختصًا."}}, {"@type": "Question", "name": "لماذا لا ينزل وزني كل أسبوع؟", "acceptedAnswer": {"@type": "Answer", "text": "السوائل والملح والطعام في الجهاز الهضمي تسبب تذبذبًا يوميًا؛ انظر إلى الاتجاه على مدى عدة أسابيع."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب العجز في السعرات؟", "acceptedAnswer": {"@type": "Answer", "text": "قدّر سعرات الثبات واطرح منها العجز الذي تختاره. مع سعرات ثبات 2,533 وعجز 500 يكون الهدف نحو 2,033 سعرة يوميًا."}}, {"@type": "Question", "name": "كم ينقص وزني بعجز 500 سعرة؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 0.45 كجم أسبوعيًا في البداية وفق قاعدة 7,700 سعرة/كجم، لكن النزول الفعلي يتباطأ عادةً مع تكيف الجسم."}}, {"@type": "Question", "name": "هل الأكل تحت معدل الأيض الأساسي آمن؟", "acceptedAnswer": {"@type": "Answer", "text": "العجز الأصغر أسهل في الاستمرار لمعظم الناس. إذا كان الهدف أقل من معدل الأيض ففكّر في عجز أصغر واستشر مختصًا."}}, {"@type": "Question", "name": "لماذا لا ينزل وزني كل أسبوع؟", "acceptedAnswer": {"@type": "Answer", "text": "السوائل والملح والطعام في الجهاز الهضمي تسبب تذبذبًا يوميًا؛ انظر إلى الاتجاه على مدى عدة أسابيع."}}, {"@type": "Question", "name": "كم سعرة أحتاج أن أنقص يوميًا لأخسر 5 كيلو في 10 أسابيع؟", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7700 ÷ 70 يومًا ≈ 550 سعرة يوميًا، أي نصف كيلو أسبوعيًا، وهي سرعة معتدلة."}}]}</script>
 </body>
 </html>

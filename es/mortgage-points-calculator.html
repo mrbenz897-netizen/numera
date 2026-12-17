@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Costo = préstamo × puntos ÷ 100. Cuota mensual (capital + interés) = L × r ÷ (1 − (1 + r)^−n), con r = tasa anual ÷ 12 y n = meses, para ambas tasas. Ahorro = cuota sin puntos − cuota con puntos. Equilibrio = costo ÷ ahorro mensual. Ganancia neta = ahorro × meses − costo (sin intereses sobre el ahorro).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>¿Comprar puntos o pedir menos préstamo?</h2></div>
+  <p class="desc">Compara dos usos del mismo dinero: comprar puntos para bajar el tipo de interés o usarlo para pedir menos préstamo al tipo normal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Importe del préstamo</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Plazo (años)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Tipo sin puntos (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Puntos (1 punto = 1 % del préstamo)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Tipo con puntos (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resultado</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Cuota mensual comprando puntos</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cuota mensual pidiendo menos</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dinero usado en ambos casos</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Coste de los puntos = préstamo × puntos ÷ 100. La opción 1 mantiene todo el préstamo al tipo menor; la opción 2 resta ese dinero del préstamo y mantiene el tipo normal; ambas usan la fórmula de cuota francesa. En España no suelen venderse puntos, pero la misma comparación sirve para bonificaciones con coste (seguros vinculados) o para aportar más entrada.</span></p>
+  <div hidden><span data-tr="pts">Comprar puntos ahorra {x} al mes</span><span data-tr="pay">Pedir menos ahorra {x} al mes</span><span data-tr="eq">Las dos opciones cuestan lo mismo al mes</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo funcionan los puntos</h2>
   <p>Un punto equivale al 1 % del préstamo: sobre 180.000 $, 0,375 puntos cuestan 675 $. En el ejemplo de la CFPB estadounidense, eso baja la tasa a 30 años del 5,0 % al 4,875 % y ahorra unos 14 $ al mes (13,70 $ exactos), así que el costo se recupera en unos 50 meses. La tabla muestra 300.000 $ al 7 % suponiendo 0,25 puntos de tasa menos por punto.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Puntos de descuento</th><th>Costo de los puntos</th><th>Tasa con puntos (%)</th><th>Ahorro mensual</th><th>Equilibrio (meses)</th></tr></thead><tbody><tr><td>0,500</td><td dir="ltr">1.500</td><td dir="ltr">6,875 %</td><td dir="ltr">25,12</td><td dir="ltr">59,7</td></tr><tr><td>1,000</td><td dir="ltr">3.000</td><td dir="ltr">6,750 %</td><td dir="ltr">50,11</td><td dir="ltr">59,9</td></tr><tr><td>1,500</td><td dir="ltr">4.500</td><td dir="ltr">6,625 %</td><td dir="ltr">74,97</td><td dir="ltr">60,0</td></tr><tr><td>2,000</td><td dir="ltr">6.000</td><td dir="ltr">6,500 %</td><td dir="ltr">99,70</td><td dir="ltr">60,2</td></tr><tr><td>3,000</td><td dir="ltr">9.000</td><td dir="ltr">6,250 %</td><td dir="ltr">148,76</td><td dir="ltr">60,5</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto baja la tasa un punto?</div><div class="faq-a">Depende del prestamista, el tipo de préstamo y el mercado; pida ofertas por escrito.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula el equilibrio?</div><div class="faq-a">Divida el costo de los puntos entre el ahorro mensual.</div></div>
   <div class="faq-item"><div class="faq-q">¿Valen la pena?</div><div class="faq-a">Normalmente solo si mantiene el préstamo más tiempo que el periodo de equilibrio.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Es mejor comprar puntos o dar más entrada?</div><div class="faq-a">Con 300.000 € a 30 años, 2 puntos (6.000 €) que bajan el tipo del 7 % al 6,5 % dejan la cuota en 1.896,20 €, frente a 1.955,99 € pidiendo 294.000 € al 7 %: los puntos ahorran 59,79 € al mes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -191,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de puntos hipotecarios","item":"https://calcrely.com/es/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de puntos hipotecarios","url":"https://calcrely.com/es/mortgage-points-calculator.html","description":"Calculadora de puntos de descuento gratuita: vea cuánto cuestan, cuánto bajan la cuota mensual y cuántos meses tarda en recuperarlos.","inLanguage":"es","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta un punto?", "acceptedAnswer": {"@type": "Answer", "text": "El 1 % del préstamo: 3.000 $ en un préstamo de 300.000 $."}}, {"@type": "Question", "name": "¿Cuánto baja la tasa un punto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del prestamista, el tipo de préstamo y el mercado; pida ofertas por escrito."}}, {"@type": "Question", "name": "¿Cómo se calcula el equilibrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el costo de los puntos entre el ahorro mensual."}}, {"@type": "Question", "name": "¿Valen la pena?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente solo si mantiene el préstamo más tiempo que el periodo de equilibrio."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta un punto?", "acceptedAnswer": {"@type": "Answer", "text": "El 1 % del préstamo: 3.000 $ en un préstamo de 300.000 $."}}, {"@type": "Question", "name": "¿Cuánto baja la tasa un punto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del prestamista, el tipo de préstamo y el mercado; pida ofertas por escrito."}}, {"@type": "Question", "name": "¿Cómo se calcula el equilibrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida el costo de los puntos entre el ahorro mensual."}}, {"@type": "Question", "name": "¿Valen la pena?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente solo si mantiene el préstamo más tiempo que el periodo de equilibrio."}}, {"@type": "Question", "name": "¿Es mejor comprar puntos o dar más entrada?", "acceptedAnswer": {"@type": "Answer", "text": "Con 300.000 € a 30 años, 2 puntos (6.000 €) que bajan el tipo del 7 % al 6,5 % dejan la cuota en 1.896,20 €, frente a 1.955,99 € pidiendo 294.000 € al 7 %: los puntos ahorran 59,79 € al mes."}}]}</script>
 </body>
 </html>

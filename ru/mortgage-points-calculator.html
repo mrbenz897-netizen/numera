@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Стоимость = кредит × пункты ÷ 100. Ежемесячный платёж = L × r ÷ (1 − (1 + r)^−n), где r = годовая ставка ÷ 12, n — число месяцев, для обеих ставок. Экономия = платёж без пунктов − с пунктами. Окупаемость = стоимость ÷ экономия. Чистая выгода = экономия × месяцы − стоимость (без процентов на сбережения).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Купить дисконтные пункты или взять меньше кредит?</h2></div>
+  <p class="desc">Сравните два способа использовать одни и те же деньги: заплатить за снижение ставки или уменьшить сумму кредита при обычной ставке.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Сумма кредита</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Срок (лет)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Ставка без пунктов (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Пункты (1 пункт = 1 % кредита)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Ставка с пунктами (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Итог</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Ежемесячный платёж с пунктами</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Платёж при меньшем кредите</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Сумма в обоих вариантах</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Стоимость пунктов = кредит × пункты ÷ 100. Вариант 1 — полный кредит по сниженной ставке, вариант 2 — та же сумма идёт в погашение тела при обычной ставке; оба по формуле аннуитетного платежа. В России аналог — «субсидирование ставки» или разовая комиссия за снижение ставки; сравните её с увеличением первоначального взноса.</span></p>
+  <div hidden><span data-tr="pts">Пункты экономят {x} в месяц</span><span data-tr="pay">Меньший кредит экономит {x} в месяц</span><span data-tr="eq">Оба варианта стоят одинаково в месяц</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>Как работают пункты</h2>
   <p>Один пункт — 1 % суммы кредита: при 180 000 $ 0,375 пункта стоят 675 $. В примере CFPB это снижает ставку на 30 лет с 5,0 % до 4,875 % и экономит около 14 $ в месяц (точно 13,70 $), так что затраты окупаются примерно за 50 месяцев. В таблице — кредит 300 000 $ под 7 % при условном снижении на 0,25 п. п. за пункт.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Дисконтные пункты</th><th>Стоимость пунктов</th><th>Ставка с пунктами (%)</th><th>Экономия в месяц</th><th>Окупаемость (мес.)</th></tr></thead><tbody><tr><td>0,500</td><td dir="ltr">1 500</td><td dir="ltr">6,875 %</td><td dir="ltr">25,12</td><td dir="ltr">59,7</td></tr><tr><td>1,000</td><td dir="ltr">3 000</td><td dir="ltr">6,750 %</td><td dir="ltr">50,11</td><td dir="ltr">59,9</td></tr><tr><td>1,500</td><td dir="ltr">4 500</td><td dir="ltr">6,625 %</td><td dir="ltr">74,97</td><td dir="ltr">60,0</td></tr><tr><td>2,000</td><td dir="ltr">6 000</td><td dir="ltr">6,500 %</td><td dir="ltr">99,70</td><td dir="ltr">60,2</td></tr><tr><td>3,000</td><td dir="ltr">9 000</td><td dir="ltr">6,250 %</td><td dir="ltr">148,76</td><td dir="ltr">60,5</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">На сколько пункт снижает ставку?</div><div class="faq-a">Зависит от кредитора, вида кредита и рынка; просите предложения письменно.</div></div>
   <div class="faq-item"><div class="faq-q">Как посчитать окупаемость?</div><div class="faq-a">Стоимость пунктов ÷ ежемесячная экономия.</div></div>
   <div class="faq-item"><div class="faq-q">Выгодны ли пункты?</div><div class="faq-a">Обычно только если держать кредит дольше срока окупаемости.</div></div>
+  <div class="faq-item"><div class="faq-q">Что выгоднее: снизить ставку за комиссию или внести больше?</div><div class="faq-a">Для 300 000 на 30 лет 2 пункта (6000), снижающие ставку с 7 % до 6,5 %, дают платёж 1896,20, а кредит 294 000 под 7 % — 1955,99: пункты экономят 59,79 в месяц.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -191,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор ипотечных пунктов","item":"https://calcrely.com/ru/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор ипотечных пунктов","url":"https://calcrely.com/ru/mortgage-points-calculator.html","description":"Бесплатный калькулятор дисконтных пунктов: стоимость пунктов, снижение ежемесячного платежа и срок окупаемости по ставкам, предложенным кредитором.","inLanguage":"ru","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит один пункт?", "acceptedAnswer": {"@type": "Answer", "text": "1 % суммы кредита — 3000 $ при кредите 300 000 $."}}, {"@type": "Question", "name": "На сколько пункт снижает ставку?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от кредитора, вида кредита и рынка; просите предложения письменно."}}, {"@type": "Question", "name": "Как посчитать окупаемость?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость пунктов ÷ ежемесячная экономия."}}, {"@type": "Question", "name": "Выгодны ли пункты?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно только если держать кредит дольше срока окупаемости."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит один пункт?", "acceptedAnswer": {"@type": "Answer", "text": "1 % суммы кредита — 3000 $ при кредите 300 000 $."}}, {"@type": "Question", "name": "На сколько пункт снижает ставку?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от кредитора, вида кредита и рынка; просите предложения письменно."}}, {"@type": "Question", "name": "Как посчитать окупаемость?", "acceptedAnswer": {"@type": "Answer", "text": "Стоимость пунктов ÷ ежемесячная экономия."}}, {"@type": "Question", "name": "Выгодны ли пункты?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно только если держать кредит дольше срока окупаемости."}}, {"@type": "Question", "name": "Что выгоднее: снизить ставку за комиссию или внести больше?", "acceptedAnswer": {"@type": "Answer", "text": "Для 300 000 на 30 лет 2 пункта (6000), снижающие ставку с 7 % до 6,5 %, дают платёж 1896,20, а кредит 294 000 под 7 % — 1955,99: пункты экономят 59,79 в месяц."}}]}</script>
 </body>
 </html>

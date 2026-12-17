@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>ИМТ = вес (кг) ÷ рост (м)². Диапазоны из таблицы CDC (Institute of Medicine) в фунтах, пересчёт 1 фунт = 0,45359237 кг. Целевой вес = вес до беременности + диапазон. «Осталось набрать» сравнивает текущую прибавку с общим диапазоном и не учитывает срок беременности.</span></p>
 </div>
 
+<!--pnx-->
+<div class="calc" id="pnx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Прибавка веса по неделям беременности</h2></div>
+  <p class="desc">Показывает рекомендуемую прибавку в неделю для вашей группы ИМТ и обычный диапазон к текущей неделе беременности.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pnxC">ИМТ до беременности</label><select id="pnxC"><option value="u">Дефицит массы (меньше 18,5)</option><option value="n" selected>Норма (18,5–24,9)</option><option value="o">Избыточный вес (25–29,9)</option><option value="b">Ожирение (30 и больше)</option></select></div>
+    <div class="field"><label for="pnxW">Неделя беременности</label><input id="pnxW" type="number" step="1" min="0" value="24" inputmode="decimal"></div>
+    <div class="field"><label for="pnxU">Единицы</label><select id="pnxU"><option value="kg" selected>кг</option><option value="lb">фунты</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Прибавка в неделю (2-й и 3-й триместры)</span><span class="big" id="pnxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Обычная прибавка к этой неделе</span><b id="pnxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Прибавка за всю беременность</span><b id="pnxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pnxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>По рекомендациям Института медицины США (одноплодная беременность), на которые опираются и российские врачи: около 0,5–2 кг за первые 13 недель, затем равномерно примерно 0,36–0,45 кг в неделю при нормальном весе, немного больше при дефиците массы и меньше при избыточном весе или ожирении. Значение для текущей недели — сумма этой схемы; реальная прибавка редко идёт ровно, поэтому обсудите свои цели с врачом. При двойне диапазоны выше.</span></p>
+  <div hidden><span data-tr="kg">кг</span><span data-tr="lb">фунт.</span><span data-tr="wk">в неделю</span></div>
+</div>
+<!--/pnx-->
+
 <article class="article"><div class="article-body">
   <h2>Рекомендуемая прибавка по ИМТ</h2>
   <p>Сколько веса набирать, зависит от индекса массы тела (ИМТ) до беременности. CDC со ссылкой на Institute of Medicine рекомендует приведённые ниже диапазоны при одноплодной беременности и двойне. Например, женщина ростом 165 см и весом 60 кг до беременности имеет ИМТ 22,0 (нормальный вес) и должна набрать 25–35 фунтов, то есть около 11,3–15,9 кг, за всю беременность. При тройне и более обсудите цель с врачом.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>До беременности</th><th>BMI</th><th>Один ребёнок (lb / kg)</th><th>Двойня (lb / kg)</th></tr></thead><tbody><tr><td>Недостаточный вес</td><td dir="ltr">< 18.5</td><td dir="ltr">28–40 / 12.7–18.1</td><td dir="ltr">50–62 / 22.7–28.1*</td></tr><tr><td>Нормальный вес</td><td dir="ltr">18.5–24.9</td><td dir="ltr">25–35 / 11.3–15.9</td><td dir="ltr">37–54 / 16.8–24.5</td></tr><tr><td>Избыточный вес</td><td dir="ltr">25.0–29.9</td><td dir="ltr">15–25 / 6.8–11.3</td><td dir="ltr">31–50 / 14.1–22.7</td></tr><tr><td>Ожирение</td><td dir="ltr">30.0+</td><td dir="ltr">11–20 / 5.0–9.1</td><td dir="ltr">25–42 / 11.3–19.1</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">А при двойне?</div><div class="faq-a">37–54 фунта при нормальном весе, 31–50 при избыточном и 25–42 при ожирении; при недостаточном весе CDC указывает 50–62 фунта.</div></div>
   <div class="faq-item"><div class="faq-q">Нужно ли есть за двоих?</div><div class="faq-a">Нет. По данным CDC, в первом триместре дополнительные калории обычно не нужны, во втором — около 340 в день, в третьем — около 450.</div></div>
   <div class="faq-item"><div class="faq-q">Какой вес вводить?</div><div class="faq-a">Вес непосредственно перед беременностью: рекомендация основана на ИМТ до беременности.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько нужно набирать в неделю во время беременности?</div><div class="faq-a">Во 2-м и 3-м триместрах примерно 0,36–0,45 кг в неделю при нормальном ИМТ, 0,45–0,59 кг при дефиците массы, 0,23–0,32 кг при избыточном весе и 0,18–0,27 кг при ожирении. К 24-й неделе при нормальном ИМТ обычно набирается около 4,5–7 кг.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор набора веса при беременности","item":"https://calcrely.com/ru/pregnancy-weight-gain-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор набора веса при беременности","url":"https://calcrely.com/ru/pregnancy-weight-gain-calculator.html","description":"Бесплатный калькулятор набора веса при беременности: категория ИМТ до беременности, рекомендуемая общая прибавка при одном ребёнке.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько веса нужно набрать за беременность?", "acceptedAnswer": {"@type": "Answer", "text": "При одном ребёнке: 28–40 фунтов при недостаточном весе, 25–35 при нормальном, 15–25 при избыточном и 11–20 при ожирении (CDC / Institute of Medicine)."}}, {"@type": "Question", "name": "А при двойне?", "acceptedAnswer": {"@type": "Answer", "text": "37–54 фунта при нормальном весе, 31–50 при избыточном и 25–42 при ожирении; при недостаточном весе CDC указывает 50–62 фунта."}}, {"@type": "Question", "name": "Нужно ли есть за двоих?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. По данным CDC, в первом триместре дополнительные калории обычно не нужны, во втором — около 340 в день, в третьем — около 450."}}, {"@type": "Question", "name": "Какой вес вводить?", "acceptedAnswer": {"@type": "Answer", "text": "Вес непосредственно перед беременностью: рекомендация основана на ИМТ до беременности."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько веса нужно набрать за беременность?", "acceptedAnswer": {"@type": "Answer", "text": "При одном ребёнке: 28–40 фунтов при недостаточном весе, 25–35 при нормальном, 15–25 при избыточном и 11–20 при ожирении (CDC / Institute of Medicine)."}}, {"@type": "Question", "name": "А при двойне?", "acceptedAnswer": {"@type": "Answer", "text": "37–54 фунта при нормальном весе, 31–50 при избыточном и 25–42 при ожирении; при недостаточном весе CDC указывает 50–62 фунта."}}, {"@type": "Question", "name": "Нужно ли есть за двоих?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. По данным CDC, в первом триместре дополнительные калории обычно не нужны, во втором — около 340 в день, в третьем — около 450."}}, {"@type": "Question", "name": "Какой вес вводить?", "acceptedAnswer": {"@type": "Answer", "text": "Вес непосредственно перед беременностью: рекомендация основана на ИМТ до беременности."}}, {"@type": "Question", "name": "Сколько нужно набирать в неделю во время беременности?", "acceptedAnswer": {"@type": "Answer", "text": "Во 2-м и 3-м триместрах примерно 0,36–0,45 кг в неделю при нормальном ИМТ, 0,45–0,59 кг при дефиците массы, 0,23–0,32 кг при избыточном весе и 0,18–0,27 кг при ожирении. К 24-й неделе при нормальном ИМТ обычно набирается около 4,5–7 кг."}}]}</script>
 </body>
 </html>

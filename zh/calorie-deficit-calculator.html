@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>基础代谢 = 10 × 体重（kg）+ 6.25 × 身高（cm）− 5 × 年龄 + 5（男）或 − 161（女）。维持热量 = 基础代谢 × 活动系数。目标 = 维持热量 − 缺口。每周减重 ≈ 缺口 × 7 ÷ 每公斤 7,700 千卡。周数 =（体重 − 目标）÷ 每周减重。</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按目标日期计算热量缺口</h2></div>
+  <p class="desc">有目标日期？输入想减的重量和周数，查看每天需要的热量缺口，以及这个速度是否现实。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">单位</label><select id="qdxU"><option value="kg" selected>千克</option><option value="lb">磅</option></select></div>
+    <div class="field"><label for="qdxL">想减的重量</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="qdxW">距目标日期的周数</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每天需要的热量缺口（千卡）</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>每周减重</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>速度评估</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>按常用经验值计算：每千克脂肪约 7,700 千卡，每日缺口 = 重量 × 7,700 ÷（周数 × 7）。多数指南建议每周减 0.5–1 千克（1–2 斤）；减得更快难以坚持，也会流失更多肌肉。随着体重下降，速度通常会变慢，结果仅供起步参考。</span></p>
+  <div hidden><span data-tr="kg">千克</span><span data-tr="lb">磅</span><span data-tr="ok">速度适中，通常可以坚持</span><span data-tr="hi">较快，处于常见建议的上限</span><span data-tr="fast">过快，建议延长周数</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>估算原理</h2>
   <p>维持热量由 Mifflin-St Jeor 公式乘以活动系数得出。35 岁男性、90 公斤、178 厘米，基础代谢约 1,843 千卡，轻度活动时维持热量约 2,533 千卡。少吃 500 千卡，目标约为每天 2,033 千卡，约每周 0.45 公斤，理论上约 22 周降到 80 公斤。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每日缺口（千卡）</th><th>每周缺口（千卡）</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1,750</td><td dir="ltr">0.23</td><td dir="ltr">0.50</td></tr><tr><td>500</td><td dir="ltr">3,500</td><td dir="ltr">0.45</td><td dir="ltr">1.00</td></tr><tr><td>750</td><td dir="ltr">5,250</td><td dir="ltr">0.68</td><td dir="ltr">1.50</td></tr><tr><td>1,000</td><td dir="ltr">7,000</td><td dir="ltr">0.91</td><td dir="ltr">2.00</td></tr></tbody></table></div>
@@ -152,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">每天缺口 500 千卡能减多少？</div><div class="faq-a">按每公斤 7,700 千卡规则，起初约每周 0.45 公斤，但实际减重通常会逐渐变慢。</div></div>
   <div class="faq-item"><div class="faq-q">吃得低于基础代谢安全吗？</div><div class="faq-a">较小的缺口更容易坚持。若目标低于基础代谢，建议缩小缺口并咨询专业人士。</div></div>
   <div class="faq-item"><div class="faq-q">为什么体重不是每周都降？</div><div class="faq-a">水分、盐分和肠道内容物会造成波动，应看几周的趋势。</div></div>
+  <div class="faq-item"><div class="faq-q">10 周减 5 公斤，每天需要多少热量缺口？</div><div class="faq-a">5 × 7,700 ÷ 70 天 ≈ 每天 550 千卡，即每周约 0.5 千克（1 斤），属于适中速度。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -194,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"热量缺口计算器","item":"https://calcrely.com/zh/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"热量缺口计算器","url":"https://calcrely.com/zh/calorie-deficit-calculator.html","description":"免费热量缺口计算器：用 Mifflin-St Jeor 公式估算基础代谢和每日总消耗，选择每日热量缺口，查看每日摄入目标、预计每周减重、达到目标体重所需周数及预计日期。","inLanguage":"zh","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算热量缺口？", "acceptedAnswer": {"@type": "Answer", "text": "估算维持热量再减去选择的缺口。维持热量 2,533 千卡、缺口 500 千卡时，目标约为每天 2,033 千卡。"}}, {"@type": "Question", "name": "每天缺口 500 千卡能减多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每公斤 7,700 千卡规则，起初约每周 0.45 公斤，但实际减重通常会逐渐变慢。"}}, {"@type": "Question", "name": "吃得低于基础代谢安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "较小的缺口更容易坚持。若目标低于基础代谢，建议缩小缺口并咨询专业人士。"}}, {"@type": "Question", "name": "为什么体重不是每周都降？", "acceptedAnswer": {"@type": "Answer", "text": "水分、盐分和肠道内容物会造成波动，应看几周的趋势。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算热量缺口？", "acceptedAnswer": {"@type": "Answer", "text": "估算维持热量再减去选择的缺口。维持热量 2,533 千卡、缺口 500 千卡时，目标约为每天 2,033 千卡。"}}, {"@type": "Question", "name": "每天缺口 500 千卡能减多少？", "acceptedAnswer": {"@type": "Answer", "text": "按每公斤 7,700 千卡规则，起初约每周 0.45 公斤，但实际减重通常会逐渐变慢。"}}, {"@type": "Question", "name": "吃得低于基础代谢安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "较小的缺口更容易坚持。若目标低于基础代谢，建议缩小缺口并咨询专业人士。"}}, {"@type": "Question", "name": "为什么体重不是每周都降？", "acceptedAnswer": {"@type": "Answer", "text": "水分、盐分和肠道内容物会造成波动，应看几周的趋势。"}}, {"@type": "Question", "name": "10 周减 5 公斤，每天需要多少热量缺口？", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7,700 ÷ 70 天 ≈ 每天 550 千卡，即每周约 0.5 千克（1 斤），属于适中速度。"}}]}</script>
 </body>
 </html>

@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Coût = prêt × points ÷ 100. Mensualité (capital + intérêts) = L × r ÷ (1 − (1 + r)^−n) avec r = taux annuel ÷ 12 et n = nombre de mois, pour les deux taux. Économie = mensualité sans points − avec points. Seuil = coût ÷ économie mensuelle. Gain net = économie × mois de détention − coût (sans intérêts sur l’épargne).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Racheter des points ou emprunter moins ?</h2></div>
+  <p class="desc">Comparez deux usages de la même somme : payer des points pour obtenir un taux plus bas, ou réduire le montant emprunté au taux normal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Montant du prêt</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Durée (années)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Taux sans points (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Points (1 point = 1 % du prêt)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Taux avec points (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Résultat</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Mensualité avec les points</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mensualité en empruntant moins</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Somme utilisée dans les deux cas</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Coût des points = prêt × points ÷ 100. L’option 1 garde tout le prêt au taux réduit ; l’option 2 retire la même somme du prêt au taux normal ; les deux utilisent la formule classique de mensualité. En France les points sont rares, mais la même logique vaut pour des frais de dossier plus élevés contre un meilleur taux, ou pour un apport supplémentaire.</span></p>
+  <div hidden><span data-tr="pts">Les points font économiser {x} par mois</span><span data-tr="pay">Emprunter moins fait économiser {x} par mois</span><span data-tr="eq">Les deux options coûtent autant par mois</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>Fonctionnement des points</h2>
   <p>Un point vaut 1 % du prêt : sur 180 000 $, 0,375 point coûte 675 $. Dans l’exemple du CFPB américain, cela fait passer un taux sur 30 ans de 5,0 % à 4,875 % et économise environ 14 $ par mois (13,70 $ exactement) : le coût est amorti en 50 mois environ. Le tableau montre un prêt de 300 000 $ à 7 % avec une baisse supposée de 0,25 point de taux par point.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Points de remise</th><th>Coût des points</th><th>Taux avec points (%)</th><th>Économie mensuelle</th><th>Seuil (mois)</th></tr></thead><tbody><tr><td>0,500</td><td dir="ltr">1 500</td><td dir="ltr">6,875 %</td><td dir="ltr">25,12</td><td dir="ltr">59,7</td></tr><tr><td>1,000</td><td dir="ltr">3 000</td><td dir="ltr">6,750 %</td><td dir="ltr">50,11</td><td dir="ltr">59,9</td></tr><tr><td>1,500</td><td dir="ltr">4 500</td><td dir="ltr">6,625 %</td><td dir="ltr">74,97</td><td dir="ltr">60,0</td></tr><tr><td>2,000</td><td dir="ltr">6 000</td><td dir="ltr">6,500 %</td><td dir="ltr">99,70</td><td dir="ltr">60,2</td></tr><tr><td>3,000</td><td dir="ltr">9 000</td><td dir="ltr">6,250 %</td><td dir="ltr">148,76</td><td dir="ltr">60,5</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">De combien un point baisse-t-il le taux ?</div><div class="faq-a">Cela dépend du prêteur, du type de prêt et du marché ; demandez des offres écrites.</div></div>
   <div class="faq-item"><div class="faq-q">Comment calculer le seuil de rentabilité ?</div><div class="faq-a">Divisez le coût des points par l’économie mensuelle.</div></div>
   <div class="faq-item"><div class="faq-q">Les points valent-ils le coup ?</div><div class="faq-a">En général seulement si vous gardez le prêt plus longtemps que le seuil.</div></div>
+  <div class="faq-item"><div class="faq-q">Vaut-il mieux payer des points ou augmenter l’apport ?</div><div class="faq-a">Pour 300 000 € sur 30 ans, 2 points (6 000 €) qui font passer le taux de 7 % à 6,5 % donnent une mensualité de 1 896,20 €, contre 1 955,99 € pour 294 000 € à 7 % : les points font économiser 59,79 € par mois.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -191,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de points hypothécaires","item":"https://calcrely.com/fr/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de points hypothécaires","url":"https://calcrely.com/fr/mortgage-points-calculator.html","description":"Calculateur de points de remise gratuit : coût des points, baisse de la mensualité et nombre de mois avant rentabilité.","inLanguage":"fr","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte un point ?", "acceptedAnswer": {"@type": "Answer", "text": "1 % du montant du prêt — 3 000 $ pour 300 000 $."}}, {"@type": "Question", "name": "De combien un point baisse-t-il le taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du prêteur, du type de prêt et du marché ; demandez des offres écrites."}}, {"@type": "Question", "name": "Comment calculer le seuil de rentabilité ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le coût des points par l’économie mensuelle."}}, {"@type": "Question", "name": "Les points valent-ils le coup ?", "acceptedAnswer": {"@type": "Answer", "text": "En général seulement si vous gardez le prêt plus longtemps que le seuil."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte un point ?", "acceptedAnswer": {"@type": "Answer", "text": "1 % du montant du prêt — 3 000 $ pour 300 000 $."}}, {"@type": "Question", "name": "De combien un point baisse-t-il le taux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend du prêteur, du type de prêt et du marché ; demandez des offres écrites."}}, {"@type": "Question", "name": "Comment calculer le seuil de rentabilité ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le coût des points par l’économie mensuelle."}}, {"@type": "Question", "name": "Les points valent-ils le coup ?", "acceptedAnswer": {"@type": "Answer", "text": "En général seulement si vous gardez le prêt plus longtemps que le seuil."}}, {"@type": "Question", "name": "Vaut-il mieux payer des points ou augmenter l’apport ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour 300 000 € sur 30 ans, 2 points (6 000 €) qui font passer le taux de 7 % à 6,5 % donnent une mensualité de 1 896,20 €, contre 1 955,99 € pour 294 000 € à 7 % : les points font économiser 59,79 € par mois."}}]}</script>
 </body>
 </html>

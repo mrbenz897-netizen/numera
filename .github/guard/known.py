@@ -314,6 +314,13 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 17 Dec 2026 upgrades batch 15 (#pnx..#psx)
+ ('pregnancy-weight-gain-calculator.html', {'pnxC': 'n', 'pnxW': 30, 'pnxU': 'lb'}, {'pnxT': T('25.0–35.0')}),
+ ('ovulation-calculator.html', {'vbxD1': '2026-10-01', 'vbxD2': '2026-10-29', 'vbxD3': '2026-11-29'}, {'vbxA': A(29.5, 0.05), 'vbxV': A(3, 0)}),
+ ('calorie-deficit-calculator.html', {'qdxU': 'kg', 'qdxL': 5, 'qdxW': 4}, {'qdxD': A(1375, 0)}),
+ ('day-counter.html', {'bteD': '1990-03-15', 'bteT': '2027-01-01'}, {'bteN': A(73, 0), 'bteY': A(37, 0)}),
+ ('mortgage-points-calculator.html', {'mpbL': 300000, 'mpbT': 30, 'mpbR': 7, 'mpbP': 2, 'mpbR2': 6.5}, {'mpbA': A(1896.20, 0.005), 'mpbB': A(1955.99, 0.005), 'mpbC': A(6000, 0.005)}),
+ ('annuity-payout-calculator.html', {'psxB': 300000, 'psxR': 5, 'psxG': 2, 'psxN': 25}, {'psxF': A(17457.95, 0.005), 'psxM': A(1454.83, 0.005), 'psxL': A(28080.01, 0.005), 'psxT': A(559183.31, 0.005)}),
     # 17 Dec 2026 upgrades batch 14 (#bex..#dhx)
  ('bmi-calculator.html', {'bexU': 'i', 'bexH': 69, 'bexW': 200, 'bexT2': 25}, {'bexT': A(169.3, 0.05), 'bexB': A(29.5, 0.05), 'bexD': A(-30.7, 0.05)}),
  ('waist-to-height-ratio-calculator.html', {'whxHt': 69}, {'whxM': A(34.5, 0.05), 'whxL': A(27.6, 0.05), 'whxH': A(41.4, 0.05)}),

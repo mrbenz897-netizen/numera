@@ -131,6 +131,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5 (men) or − 161 (women). TDEE = BMR × activity factor. Target = TDEE − deficit. Weekly loss ≈ deficit × 7 ÷ 7,700 kcal per kg. Weeks = (weight − goal) ÷ weekly loss.</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Deficit Needed for a Deadline</h2></div>
+  <p class="desc">Have a date in mind? Enter how much you want to lose and in how many weeks to see the daily calorie deficit it would take, and whether that pace is realistic.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">Unit</label><select id="qdxU"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+    <div class="field"><label for="qdxL">Weight to lose</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="qdxW">Weeks until the date</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Daily deficit needed (kcal)</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Loss per week</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pace check</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Uses the common rule of thumb of about 7,700 kcal per kg (3,500 kcal per lb) of body fat: deficit per day = weight × 7,700 ÷ (weeks × 7). Most guidance suggests losing about 0.5–1 kg (1–2 lb) a week; faster loss is harder to keep up and loses more muscle. The real rate usually slows over time as your body gets lighter, so treat the result as a starting estimate.</span></p>
+  <div hidden><span data-tr="kg">kg</span><span data-tr="lb">lb</span><span data-tr="ok">Moderate pace — usually sustainable</span><span data-tr="hi">Fast — the upper end of usual advice</span><span data-tr="fast">Too fast — give yourself more weeks</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>How the estimate works</h2>
   <p>Maintenance calories come from the Mifflin-St Jeor equation multiplied by an activity factor. A 35-year-old man weighing 90 kg at 178 cm has a BMR of about 1,843 kcal and, lightly active, a TDEE of about 2,533 kcal. Eating 500 kcal less gives a target of about 2,033 kcal a day, roughly 0.45 kg a week, so reaching 80 kg takes about 22 weeks on paper.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Daily deficit (kcal)</th><th>Weekly deficit (kcal)</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1,750</td><td dir="ltr">0.23</td><td dir="ltr">0.50</td></tr><tr><td>500</td><td dir="ltr">3,500</td><td dir="ltr">0.45</td><td dir="ltr">1.00</td></tr><tr><td>750</td><td dir="ltr">5,250</td><td dir="ltr">0.68</td><td dir="ltr">1.50</td></tr><tr><td>1,000</td><td dir="ltr">7,000</td><td dir="ltr">0.91</td><td dir="ltr">2.00</td></tr></tbody></table></div>
@@ -153,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">How much weight will a 500 calorie deficit lose?</div><div class="faq-a">About 0.45 kg (1 lb) a week at first by the 7,700 kcal/kg rule, but real loss usually slows as the body adapts.</div></div>
   <div class="faq-item"><div class="faq-q">Is it safe to eat below my BMR?</div><div class="faq-a">For most people a smaller deficit is easier to sustain. If a target is below your BMR, consider a smaller deficit and ask a health professional.</div></div>
   <div class="faq-item"><div class="faq-q">Why does my weight not drop every week?</div><div class="faq-a">Water, salt and food in the gut cause day-to-day swings. Look at the trend over several weeks.</div></div>
+  <div class="faq-item"><div class="faq-q">What deficit do I need to lose 5 kg in 10 weeks?</div><div class="faq-a">5 × 7,700 ÷ 70 days ≈ 550 kcal a day, which is 0.5 kg a week — a moderate pace. Losing 10 lb in 10 weeks needs about 500 kcal a day.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -195,6 +217,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Calorie Deficit Calculator","item":"https://calcrely.com/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calorie Deficit Calculator","url":"https://calcrely.com/calorie-deficit-calculator.html","description":"Free calorie deficit calculator: estimate your BMR and TDEE with the Mifflin-St Jeor equation, choose a daily deficit, and see your calorie target.","inLanguage":"en","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate your maintenance calories (TDEE) and subtract the deficit you choose. With a TDEE of 2,533 kcal and a 500 kcal deficit, the target is about 2,033 kcal a day."}}, {"@type": "Question", "name": "How much weight will a 500 calorie deficit lose?", "acceptedAnswer": {"@type": "Answer", "text": "About 0.45 kg (1 lb) a week at first by the 7,700 kcal/kg rule, but real loss usually slows as the body adapts."}}, {"@type": "Question", "name": "Is it safe to eat below my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "For most people a smaller deficit is easier to sustain. If a target is below your BMR, consider a smaller deficit and ask a health professional."}}, {"@type": "Question", "name": "Why does my weight not drop every week?", "acceptedAnswer": {"@type": "Answer", "text": "Water, salt and food in the gut cause day-to-day swings. Look at the trend over several weeks."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my calorie deficit?", "acceptedAnswer": {"@type": "Answer", "text": "Estimate your maintenance calories (TDEE) and subtract the deficit you choose. With a TDEE of 2,533 kcal and a 500 kcal deficit, the target is about 2,033 kcal a day."}}, {"@type": "Question", "name": "How much weight will a 500 calorie deficit lose?", "acceptedAnswer": {"@type": "Answer", "text": "About 0.45 kg (1 lb) a week at first by the 7,700 kcal/kg rule, but real loss usually slows as the body adapts."}}, {"@type": "Question", "name": "Is it safe to eat below my BMR?", "acceptedAnswer": {"@type": "Answer", "text": "For most people a smaller deficit is easier to sustain. If a target is below your BMR, consider a smaller deficit and ask a health professional."}}, {"@type": "Question", "name": "Why does my weight not drop every week?", "acceptedAnswer": {"@type": "Answer", "text": "Water, salt and food in the gut cause day-to-day swings. Look at the trend over several weeks."}}, {"@type": "Question", "name": "What deficit do I need to lose 5 kg in 10 weeks?", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7,700 ÷ 70 days ≈ 550 kcal a day, which is 0.5 kg a week — a moderate pace. Losing 10 lb in 10 weeks needs about 500 kcal a day."}}]}</script>
 </body>
 </html>

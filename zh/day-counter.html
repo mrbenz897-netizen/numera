@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>自然日模式下日期正好移动 N 天。工作日模式下逐日前进，只计算不在所选周末的日子；开始日期本身不计入。最后一行显示对应的自然日数。</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>距离生日或纪念日还有几天</h2></div>
+  <p class="desc">输入生日、结婚纪念日或任何年度事件的原始日期，计算距下一次还有多少天，以及那天是星期几。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">原始日期（如出生日期）</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">起算日期（留空为今天）</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">距下一次的天数</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>下一次日期</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>第几个生日或纪念日</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>计算器查找起算日当天或之后第一次出现相同月日的日期，并计算相隔天数；0 表示就是今天。2 月 29 日在非闰年按 2 月 28 日计算（也有人在 3 月 1 日庆祝）。按公历计算；农历生日每年对应的公历日期不同。周年数 = 下一次的年份 − 原始年份。</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>如何计算两个日期之间的天数</h2>
   <p>计算两个日期之间的天数，就是用结束日期减去开始日期。1 月 1 日到 1 月 31 日相减是 30 天，但如果首尾两天都算则是 31 天——这由“包含结束日期”选项控制。合同、通知期和旅行通常两天都算，而年龄和利息计算一般不算。下表列出 2027 年（1 月 1 日至 12 月 31 日，包含结束日）在各种周末类型下的天数：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>周末</th><th>工作日</th><th>周末天数</th></tr></thead><tbody><tr><td>周六和周日</td><td>261</td><td>104</td></tr><tr><td>周五和周六</td><td>260</td><td>105</td></tr><tr><td>仅周五</td><td>312</td><td>53</td></tr><tr><td>仅周日</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">2027 年有多少个工作日？</div><div class="faq-a">按周六、周日双休计算，2027 年有 261 个工作日（未扣除法定节假日和调休）。</div></div>
   <div class="faq-item"><div class="faq-q">会扣除法定节假日吗？</div><div class="faq-a">不会。节假日因国家和年份而异，请自行从工作日中扣除。</div></div>
   <div class="faq-item"><div class="faq-q">如何在日期上加工作日？</div><div class="faq-a">使用“在日期上加减天数”，选择“仅工作日”和你的周末类型即可。</div></div>
+  <div class="faq-item"><div class="faq-q">距离我的生日还有多少天？</div><div class="faq-a">从 2027 年 1 月 1 日算起，3 月 15 日的生日还有 73 天（1 月剩 30 天，再加 2 月 28 天和 3 月 15 天）。1990 年 3 月 15 日出生的人当天满 37 岁。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"天数计算器","item":"https://calcrely.com/zh/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"天数计算器","url":"https://calcrely.com/zh/day-counter.html","description":"免费天数计算器：计算两个日期之间的天数（可选是否包含结束日），查看周六周日、周五周六等不同周末下的工作日和周末天数，并可在日期上加减自然日或工作日。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "计数包含结束日期吗？", "acceptedAnswer": {"@type": "Answer", "text": "只有勾选“包含结束日期”时才包含；否则显示两个日期的直接差值。"}}, {"@type": "Question", "name": "2027 年有多少个工作日？", "acceptedAnswer": {"@type": "Answer", "text": "按周六、周日双休计算，2027 年有 261 个工作日（未扣除法定节假日和调休）。"}}, {"@type": "Question", "name": "会扣除法定节假日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。节假日因国家和年份而异，请自行从工作日中扣除。"}}, {"@type": "Question", "name": "如何在日期上加工作日？", "acceptedAnswer": {"@type": "Answer", "text": "使用“在日期上加减天数”，选择“仅工作日”和你的周末类型即可。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "计数包含结束日期吗？", "acceptedAnswer": {"@type": "Answer", "text": "只有勾选“包含结束日期”时才包含；否则显示两个日期的直接差值。"}}, {"@type": "Question", "name": "2027 年有多少个工作日？", "acceptedAnswer": {"@type": "Answer", "text": "按周六、周日双休计算，2027 年有 261 个工作日（未扣除法定节假日和调休）。"}}, {"@type": "Question", "name": "会扣除法定节假日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。节假日因国家和年份而异，请自行从工作日中扣除。"}}, {"@type": "Question", "name": "如何在日期上加工作日？", "acceptedAnswer": {"@type": "Answer", "text": "使用“在日期上加减天数”，选择“仅工作日”和你的周末类型即可。"}}, {"@type": "Question", "name": "距离我的生日还有多少天？", "acceptedAnswer": {"@type": "Answer", "text": "从 2027 年 1 月 1 日算起，3 月 15 日的生日还有 73 天（1 月剩 30 天，再加 2 月 28 天和 3 月 15 天）。1990 年 3 月 15 日出生的人当天满 37 岁。"}}]}</script>
 </body>
 </html>

@@ -128,6 +128,30 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Cost = loan × points ÷ 100. Monthly principal-and-interest payment = L × r ÷ (1 − (1 + r)^−n) with r = annual rate ÷ 12 and n = months, for both rates. Monthly savings = payment without points − payment with points. Break-even = cost ÷ monthly savings. Net gain = monthly savings × months kept − cost (no interest on savings).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Points or a Smaller Loan?</h2></div>
+  <p class="desc">Compare two uses of the same cash: buying discount points for a lower rate, or using that money to borrow less at the normal rate.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Loan amount</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Term (years)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Rate without points (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Points (1 point = 1 % of the loan)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Rate with points (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Result</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Monthly payment if you buy points</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monthly payment if you borrow less instead</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cash used either way</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Points cost = loan × points ÷ 100. Option 1 keeps the full loan at the lower rate; option 2 subtracts the same cash from the loan and keeps the normal rate. Both use the standard monthly payment formula. Points usually win if you keep the loan for many years; borrowing less leaves a smaller balance, which is better if you might sell or refinance early. Check whether your lender lets you prepay without a penalty.</span></p>
+  <div hidden><span data-tr="pts">Buying points saves {x} per month</span><span data-tr="pay">Borrowing less saves {x} per month</span><span data-tr="eq">Both options cost the same per month</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>How discount points work</h2>
   <p>One point equals 1 % of the loan amount: on $180,000, 0.375 points cost $675. In the CFPB’s example, that lowers a 30-year rate from 5.0 % to 4.875 % and saves about $14 a month ($13.70 exactly), so the cost is recovered in about 50 months. The table shows a $300,000 loan at 7 % with an assumed 0.25-point rate cut per point.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Discount points</th><th>Cost of the points</th><th>Interest rate with points (%)</th><th>Monthly savings</th><th>Break-even (months)</th></tr></thead><tbody><tr><td>0.500</td><td dir="ltr">1,500</td><td dir="ltr">6.875 %</td><td dir="ltr">25.12</td><td dir="ltr">59.7</td></tr><tr><td>1.000</td><td dir="ltr">3,000</td><td dir="ltr">6.750 %</td><td dir="ltr">50.11</td><td dir="ltr">59.9</td></tr><tr><td>1.500</td><td dir="ltr">4,500</td><td dir="ltr">6.625 %</td><td dir="ltr">74.97</td><td dir="ltr">60.0</td></tr><tr><td>2.000</td><td dir="ltr">6,000</td><td dir="ltr">6.500 %</td><td dir="ltr">99.70</td><td dir="ltr">60.2</td></tr><tr><td>3.000</td><td dir="ltr">9,000</td><td dir="ltr">6.250 %</td><td dir="ltr">148.76</td><td dir="ltr">60.5</td></tr></tbody></table></div>
@@ -150,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">How much does a point lower the rate?</div><div class="faq-a">It varies by lender, loan type and market; ask for quotes in writing.</div></div>
   <div class="faq-item"><div class="faq-q">How do I calculate the break-even?</div><div class="faq-a">Divide the cost of the points by the monthly payment savings.</div></div>
   <div class="faq-item"><div class="faq-q">Are points worth it?</div><div class="faq-a">Usually only if you keep the loan longer than the break-even period.</div></div>
+  <div class="faq-item"><div class="faq-q">Is it better to buy points or make a bigger down payment?</div><div class="faq-a">On a $300,000, 30-year loan, 2 points ($6,000) that cut the rate from 7 % to 6.5 % give a payment of $1,896.20, while borrowing $294,000 at 7 % costs $1,955.99, so points save $59.79 a month. The smaller loan still leaves you $6,000 less to repay if you sell early.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -192,6 +217,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Mortgage Points Calculator","item":"https://calcrely.com/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Mortgage Points Calculator","url":"https://calcrely.com/mortgage-points-calculator.html","description":"Free mortgage points calculator: see what discount points cost, how much they lower your monthly payment and how many months it takes to break even.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does one mortgage point cost?", "acceptedAnswer": {"@type": "Answer", "text": "1 % of the loan amount — $3,000 on a $300,000 loan."}}, {"@type": "Question", "name": "How much does a point lower the rate?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by lender, loan type and market; ask for quotes in writing."}}, {"@type": "Question", "name": "How do I calculate the break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the cost of the points by the monthly payment savings."}}, {"@type": "Question", "name": "Are points worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Usually only if you keep the loan longer than the break-even period."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does one mortgage point cost?", "acceptedAnswer": {"@type": "Answer", "text": "1 % of the loan amount — $3,000 on a $300,000 loan."}}, {"@type": "Question", "name": "How much does a point lower the rate?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by lender, loan type and market; ask for quotes in writing."}}, {"@type": "Question", "name": "How do I calculate the break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the cost of the points by the monthly payment savings."}}, {"@type": "Question", "name": "Are points worth it?", "acceptedAnswer": {"@type": "Answer", "text": "Usually only if you keep the loan longer than the break-even period."}}, {"@type": "Question", "name": "Is it better to buy points or make a bigger down payment?", "acceptedAnswer": {"@type": "Answer", "text": "On a $300,000, 30-year loan, 2 points ($6,000) that cut the rate from 7 % to 6.5 % give a payment of $1,896.20, while borrowing $294,000 at 7 % costs $1,955.99, so points save $59.79 a month. The smaller loan still leaves you $6,000 less to repay if you sell early."}}]}</script>
 </body>
 </html>

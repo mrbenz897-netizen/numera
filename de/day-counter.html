@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Im Kalendermodus wird das Datum um genau N Tage verschoben. Im Arbeitstagmodus geht das Tool Tag für Tag weiter und zählt nur Tage, die nicht auf das gewählte Wochenende fallen; der Starttag selbst zählt nicht. Die letzte Zeile zeigt, wie viele Kalendertage das sind.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Tage bis zum Geburtstag oder Jahrestag</h2></div>
+  <p class="desc">Geben Sie das ursprüngliche Datum eines Geburtstags, Hochzeitstags oder Jahrestags ein und sehen Sie, wie viele Tage es noch bis zum nächsten Mal sind und auf welchen Wochentag er fällt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Ursprüngliches Datum (z. B. Geburtsdatum)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Zählen ab (leer = heute)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Tage bis zum nächsten Mal</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nächstes Datum</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Der wievielte Geburtstag bzw. Jahrestag</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Gesucht wird das nächste Mal, an dem Tag und Monat am oder nach dem Startdatum wiederkehren; dazwischen werden die Tage gezählt, 0 heißt heute. Für den 29. Februar wird in Nicht-Schaltjahren der 28. Februar verwendet (rechtlich gilt in Deutschland für das Alter der Ablauf des 28. Februar, § 188 BGB). Die Zahl ist das nächste Jahr minus das Ursprungsjahr.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>So zählt man Tage zwischen zwei Daten</h2>
   <p>Für die Tage zwischen zwei Daten ziehen Sie das Startdatum vom Enddatum ab. Vom 1. bis 31. Januar sind es rechnerisch 30 Tage, aber 31, wenn erster und letzter Tag mitzählen – das steuert die Option „Enddatum mitzählen“. Verträge, Kündigungsfristen und Reisen zählen oft beide Tage, Alters- und Zinsberechnungen meist nicht. Die Tabelle zeigt das Jahr 2027 (1. Januar bis 31. Dezember, Endtag inklusive) für jedes Wochenendmuster:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Wochenendtage</th><th>Arbeitstage</th><th>Wochenendtage</th></tr></thead><tbody><tr><td>Samstag & Sonntag</td><td>261</td><td>104</td></tr><tr><td>Freitag & Samstag</td><td>260</td><td>105</td></tr><tr><td>Nur Freitag</td><td>312</td><td>53</td></tr><tr><td>Nur Sonntag</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">Wie viele Arbeitstage hat 2027?</div><div class="faq-a">Bei einem Samstag–Sonntag-Wochenende hat 2027 genau 261 Arbeitstage, vor Abzug der Feiertage.</div></div>
   <div class="faq-item"><div class="faq-q">Werden Feiertage abgezogen?</div><div class="faq-a">Nein. Feiertage hängen von Land und Jahr ab; ziehen Sie sie selbst von der Zahl der Arbeitstage ab.</div></div>
   <div class="faq-item"><div class="faq-q">Wie addiere ich Arbeitstage zu einem Datum?</div><div class="faq-a">Nutzen Sie „Tage zu einem Datum addieren oder abziehen“, wählen Sie „Nur Arbeitstage“ und Ihr Wochenende.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viele Tage sind es noch bis zu meinem Geburtstag?</div><div class="faq-a">Ab dem 1. Januar 2027 sind es bis zum 15. März 73 Tage (30 Tage im Januar, dann 28 im Februar und 15 im März). Wer am 15. März 1990 geboren ist, wird an diesem Tag 37.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Tagerechner","item":"https://calcrely.com/de/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Tagerechner","url":"https://calcrely.com/de/day-counter.html","description":"Kostenloser Tagerechner: Tage zwischen zwei Daten mit oder ohne Endtag zählen, Arbeitstage und Wochenendtage für ein Samstag–Sonntag-.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zählt das Enddatum mit?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenn „Enddatum mitzählen“ aktiviert ist. Sonst zeigt das Tool die reine Differenz der beiden Daten."}}, {"@type": "Question", "name": "Wie viele Arbeitstage hat 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Bei einem Samstag–Sonntag-Wochenende hat 2027 genau 261 Arbeitstage, vor Abzug der Feiertage."}}, {"@type": "Question", "name": "Werden Feiertage abgezogen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Feiertage hängen von Land und Jahr ab; ziehen Sie sie selbst von der Zahl der Arbeitstage ab."}}, {"@type": "Question", "name": "Wie addiere ich Arbeitstage zu einem Datum?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie „Tage zu einem Datum addieren oder abziehen“, wählen Sie „Nur Arbeitstage“ und Ihr Wochenende."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Zählt das Enddatum mit?", "acceptedAnswer": {"@type": "Answer", "text": "Nur wenn „Enddatum mitzählen“ aktiviert ist. Sonst zeigt das Tool die reine Differenz der beiden Daten."}}, {"@type": "Question", "name": "Wie viele Arbeitstage hat 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Bei einem Samstag–Sonntag-Wochenende hat 2027 genau 261 Arbeitstage, vor Abzug der Feiertage."}}, {"@type": "Question", "name": "Werden Feiertage abgezogen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Feiertage hängen von Land und Jahr ab; ziehen Sie sie selbst von der Zahl der Arbeitstage ab."}}, {"@type": "Question", "name": "Wie addiere ich Arbeitstage zu einem Datum?", "acceptedAnswer": {"@type": "Answer", "text": "Nutzen Sie „Tage zu einem Datum addieren oder abziehen“, wählen Sie „Nur Arbeitstage“ und Ihr Wochenende."}}, {"@type": "Question", "name": "Wie viele Tage sind es noch bis zu meinem Geburtstag?", "acceptedAnswer": {"@type": "Answer", "text": "Ab dem 1. Januar 2027 sind es bis zum 15. März 73 Tage (30 Tage im Januar, dann 28 im Februar und 15 im März). Wer am 15. März 1990 geboren ist, wird an diesem Tag 37."}}]}</script>
 </body>
 </html>

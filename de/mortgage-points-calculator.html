@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kosten = Darlehen × Punkte ÷ 100. Monatsrate (Zins + Tilgung) = L × r ÷ (1 − (1 + r)^−n) mit r = Jahreszins ÷ 12 und n = Monate, für beide Zinssätze. Ersparnis = Rate ohne − Rate mit Punkten. Break-even = Kosten ÷ Ersparnis. Nettovorteil = Ersparnis × Haltemonate − Kosten (ohne Verzinsung).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Disagio oder weniger Kredit?</h2></div>
+  <p class="desc">Vergleichen Sie zwei Verwendungen desselben Geldes: Disagio bzw. Punkte für einen niedrigeren Zins kaufen oder damit weniger Kredit zum normalen Zins aufnehmen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Darlehensbetrag</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Laufzeit (Jahre)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Zins ohne Disagio (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Disagio in Punkten (1 = 1 % des Darlehens)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Zins mit Disagio (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ergebnis</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Monatsrate mit Disagio</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Monatsrate mit kleinerem Darlehen</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Eingesetztes Geld in beiden Fällen</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kosten = Darlehen × Punkte ÷ 100. Variante 1 behält das volle Darlehen zum niedrigeren Zins, Variante 2 zieht dasselbe Geld vom Darlehen ab und behält den normalen Zins; gerechnet wird mit der üblichen Annuitätenformel über die volle Laufzeit. In Deutschland ist ein Disagio heute selten und betrifft meist die Zinsbindung; prüfen Sie, ob das Geld als zusätzliches Eigenkapital den Zins sogar senkt (bessere Beleihungsquote).</span></p>
+  <div hidden><span data-tr="pts">Das Disagio spart {x} pro Monat</span><span data-tr="pay">Weniger Kredit spart {x} pro Monat</span><span data-tr="eq">Beide Varianten kosten monatlich gleich viel</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>So funktionieren Discount Points</h2>
   <p>Ein Punkt entspricht 1 % des Darlehens: Bei 180.000 $ kosten 0,375 Punkte 675 $. Im Beispiel der US-Verbraucherschutzbehörde CFPB senkt das den 30-Jahres-Zins von 5,0 % auf 4,875 % und spart etwa 14 $ im Monat (genau 13,70 $) – die Kosten sind nach rund 50 Monaten wieder drin. Die Tabelle zeigt 300.000 $ zu 7 % mit angenommen 0,25 Prozentpunkten Zinssenkung je Punkt.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Discount Points</th><th>Kosten der Punkte</th><th>Zinssatz mit Punkten (%)</th><th>Ersparnis pro Monat</th><th>Break-even (Monate)</th></tr></thead><tbody><tr><td>0,500</td><td dir="ltr">1.500</td><td dir="ltr">6,875 %</td><td dir="ltr">25,12</td><td dir="ltr">59,7</td></tr><tr><td>1,000</td><td dir="ltr">3.000</td><td dir="ltr">6,750 %</td><td dir="ltr">50,11</td><td dir="ltr">59,9</td></tr><tr><td>1,500</td><td dir="ltr">4.500</td><td dir="ltr">6,625 %</td><td dir="ltr">74,97</td><td dir="ltr">60,0</td></tr><tr><td>2,000</td><td dir="ltr">6.000</td><td dir="ltr">6,500 %</td><td dir="ltr">99,70</td><td dir="ltr">60,2</td></tr><tr><td>3,000</td><td dir="ltr">9.000</td><td dir="ltr">6,250 %</td><td dir="ltr">148,76</td><td dir="ltr">60,5</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Um wie viel sinkt der Zins je Punkt?</div><div class="faq-a">Das hängt von Kreditgeber, Darlehensart und Markt ab; Angebote schriftlich einholen.</div></div>
   <div class="faq-item"><div class="faq-q">Wie berechne ich den Break-even?</div><div class="faq-a">Kosten der Punkte ÷ monatliche Ersparnis.</div></div>
   <div class="faq-item"><div class="faq-q">Lohnen sich Punkte?</div><div class="faq-a">Meist nur, wenn Sie das Darlehen länger als bis zum Break-even halten.</div></div>
+  <div class="faq-item"><div class="faq-q">Lohnt sich ein Disagio oder mehr Eigenkapital?</div><div class="faq-a">Bei 300.000 € über 30 Jahre senken 2 Punkte (6.000 €) den Zins von 7 % auf 6,5 %: Rate 1.896,20 €. 294.000 € zu 7 % kosten 1.955,99 €, das Disagio spart also 59,79 € im Monat – vorausgesetzt, Sie behalten das Darlehen lange.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -191,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Mortgage-Points-Rechner","item":"https://calcrely.com/de/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Mortgage-Points-Rechner","url":"https://calcrely.com/de/mortgage-points-calculator.html","description":"Rechner für Discount Points (Disagio): Kosten der Punkte, niedrigere Monatsrate und Monate bis zum Break-even aus den Zinsangeboten berechnen.","inLanguage":"de","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was kostet ein Punkt?", "acceptedAnswer": {"@type": "Answer", "text": "1 % des Darlehens – 3.000 $ bei 300.000 $."}}, {"@type": "Question", "name": "Um wie viel sinkt der Zins je Punkt?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Kreditgeber, Darlehensart und Markt ab; Angebote schriftlich einholen."}}, {"@type": "Question", "name": "Wie berechne ich den Break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Kosten der Punkte ÷ monatliche Ersparnis."}}, {"@type": "Question", "name": "Lohnen sich Punkte?", "acceptedAnswer": {"@type": "Answer", "text": "Meist nur, wenn Sie das Darlehen länger als bis zum Break-even halten."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was kostet ein Punkt?", "acceptedAnswer": {"@type": "Answer", "text": "1 % des Darlehens – 3.000 $ bei 300.000 $."}}, {"@type": "Question", "name": "Um wie viel sinkt der Zins je Punkt?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt von Kreditgeber, Darlehensart und Markt ab; Angebote schriftlich einholen."}}, {"@type": "Question", "name": "Wie berechne ich den Break-even?", "acceptedAnswer": {"@type": "Answer", "text": "Kosten der Punkte ÷ monatliche Ersparnis."}}, {"@type": "Question", "name": "Lohnen sich Punkte?", "acceptedAnswer": {"@type": "Answer", "text": "Meist nur, wenn Sie das Darlehen länger als bis zum Break-even halten."}}, {"@type": "Question", "name": "Lohnt sich ein Disagio oder mehr Eigenkapital?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 300.000 € über 30 Jahre senken 2 Punkte (6.000 €) den Zins von 7 % auf 6,5 %: Rate 1.896,20 €. 294.000 € zu 7 % kosten 1.955,99 €, das Disagio spart also 59,79 € im Monat – vorausgesetzt, Sie behalten das Darlehen lange."}}]}</script>
 </body>
 </html>

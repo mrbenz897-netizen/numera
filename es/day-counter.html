@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>En modo natural, la fecha se mueve exactamente N días. En modo hábil, la herramienta avanza día a día y solo cuenta los días que no son del fin de semana elegido; la fecha de inicio no se cuenta. La última línea muestra cuántos días naturales supone.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Días que faltan para un cumpleaños o aniversario</h2></div>
+  <p class="desc">Introduce la fecha original de un cumpleaños, una boda o cualquier evento anual para contar los días que faltan hasta el próximo y ver en qué día de la semana cae.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Fecha original (p. ej. de nacimiento)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Contar desde (vacío = hoy)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Días hasta el próximo</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Próxima fecha</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Qué cumpleaños o aniversario</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Se busca la próxima vez que se repiten el mismo día y mes a partir de la fecha de inicio y se cuentan los días; 0 significa que es hoy. Para el 29 de febrero se usa el 28 de febrero en los años no bisiestos (hay quien lo celebra el 1 de marzo). El número es el año siguiente menos el año original.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo contar los días entre dos fechas</h2>
   <p>Para contar los días entre dos fechas, resta la fecha inicial de la final. Del 1 al 31 de enero hay 30 días por resta, pero 31 si cuentas el primer y el último día: eso controla la opción «incluir la fecha final». Contratos, preavisos y viajes suelen contar ambos días; los cálculos de edad o intereses, normalmente no. La tabla muestra el año 2027 (del 1 de enero al 31 de diciembre, con la fecha final incluida) para cada tipo de fin de semana:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Días de fin de semana</th><th>Días hábiles</th><th>Días de fin de semana</th></tr></thead><tbody><tr><td>Sábado y domingo</td><td>261</td><td>104</td></tr><tr><td>Viernes y sábado</td><td>260</td><td>105</td></tr><tr><td>Solo viernes</td><td>312</td><td>53</td></tr><tr><td>Solo domingo</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos días hábiles tiene 2027?</div><div class="faq-a">Con fin de semana de sábado y domingo, 2027 tiene 261 días hábiles, antes de restar festivos.</div></div>
   <div class="faq-item"><div class="faq-q">¿Se excluyen los festivos?</div><div class="faq-a">No. Dependen del país y del año: réstalos tú del número de días hábiles.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo sumo días hábiles a una fecha?</div><div class="faq-a">Usa «Sumar o restar días a una fecha», elige «Solo días hábiles» y tu fin de semana.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuántos días faltan para mi cumpleaños?</div><div class="faq-a">Contando desde el 1 de enero de 2027, un cumpleaños el 15 de marzo está a 73 días (30 días restantes de enero, luego 28 de febrero y 15 de marzo). Quien nació el 15 de marzo de 1990 cumple ese día 37 años.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Contador de días","item":"https://calcrely.com/es/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Contador de días","url":"https://calcrely.com/es/day-counter.html","description":"Contador de días gratis: días entre dos fechas, días hábiles y de fin de semana, y suma o resta de días naturales o hábiles a una fecha.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El recuento incluye la fecha final?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si marcas «Incluir la fecha final». Si no, la herramienta muestra la diferencia simple entre las dos fechas."}}, {"@type": "Question", "name": "¿Cuántos días hábiles tiene 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Con fin de semana de sábado y domingo, 2027 tiene 261 días hábiles, antes de restar festivos."}}, {"@type": "Question", "name": "¿Se excluyen los festivos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dependen del país y del año: réstalos tú del número de días hábiles."}}, {"@type": "Question", "name": "¿Cómo sumo días hábiles a una fecha?", "acceptedAnswer": {"@type": "Answer", "text": "Usa «Sumar o restar días a una fecha», elige «Solo días hábiles» y tu fin de semana."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El recuento incluye la fecha final?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si marcas «Incluir la fecha final». Si no, la herramienta muestra la diferencia simple entre las dos fechas."}}, {"@type": "Question", "name": "¿Cuántos días hábiles tiene 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Con fin de semana de sábado y domingo, 2027 tiene 261 días hábiles, antes de restar festivos."}}, {"@type": "Question", "name": "¿Se excluyen los festivos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Dependen del país y del año: réstalos tú del número de días hábiles."}}, {"@type": "Question", "name": "¿Cómo sumo días hábiles a una fecha?", "acceptedAnswer": {"@type": "Answer", "text": "Usa «Sumar o restar días a una fecha», elige «Solo días hábiles» y tu fin de semana."}}, {"@type": "Question", "name": "¿Cuántos días faltan para mi cumpleaños?", "acceptedAnswer": {"@type": "Answer", "text": "Contando desde el 1 de enero de 2027, un cumpleaños el 15 de marzo está a 73 días (30 días restantes de enero, luego 28 de febrero y 15 de marzo). Quien nació el 15 de marzo de 1990 cumple ese día 37 años."}}]}</script>
 </body>
 </html>

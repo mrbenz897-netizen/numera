@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>En mode calendaire, la date avance d’exactement N jours. En mode jours ouvrés, l’outil avance jour par jour et ne compte que les jours hors week-end choisi ; la date de départ n’est pas comptée. La dernière ligne indique le nombre de jours calendaires correspondant.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Jours avant un anniversaire</h2></div>
+  <p class="desc">Saisissez la date d’origine d’un anniversaire, d’un mariage ou de tout événement annuel pour compter les jours jusqu’au prochain et savoir quel jour de la semaine il tombe.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Date d’origine (ex. date de naissance)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Compter à partir du (vide = aujourd’hui)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Jours avant le prochain</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Prochaine date</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Quel anniversaire</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le calcul cherche la prochaine fois où le même jour et le même mois reviennent à partir de la date de départ, puis compte les jours ; 0 signifie aujourd’hui. Pour un 29 février, le 28 février est utilisé les années non bissextiles (certains fêtent le 1er mars). Le numéro est l’année suivante moins l’année d’origine.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>Comment compter les jours entre deux dates</h2>
   <p>Pour compter les jours entre deux dates, soustrayez la date de début de la date de fin. Du 1er au 31 janvier, il y a 30 jours par soustraction, mais 31 si l’on compte le premier et le dernier jour : c’est le rôle de l’option « inclure la date de fin ». Contrats, préavis et voyages comptent souvent les deux jours, contrairement aux calculs d’âge ou d’intérêts. Le tableau présente l’année 2027 (du 1er janvier au 31 décembre, date de fin incluse) pour chaque type de week-end :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Jours de week-end</th><th>Jours ouvrés</th><th>Jours de week-end</th></tr></thead><tbody><tr><td>Samedi et dimanche</td><td>261</td><td>104</td></tr><tr><td>Vendredi et samedi</td><td>260</td><td>105</td></tr><tr><td>Vendredi seulement</td><td>312</td><td>53</td></tr><tr><td>Dimanche seulement</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">Combien de jours ouvrés compte 2027 ?</div><div class="faq-a">Avec un week-end samedi–dimanche, 2027 compte 261 jours ouvrés, avant les jours fériés.</div></div>
   <div class="faq-item"><div class="faq-q">Les jours fériés sont-ils exclus ?</div><div class="faq-a">Non. Ils dépendent du pays et de l’année : retirez-les vous-même du nombre de jours ouvrés.</div></div>
   <div class="faq-item"><div class="faq-q">Comment ajouter des jours ouvrés à une date ?</div><div class="faq-a">Utilisez « Ajouter ou retirer des jours à une date », choisissez « Jours ouvrés uniquement » et votre week-end.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de jours avant mon anniversaire ?</div><div class="faq-a">À partir du 1er janvier 2027, un anniversaire le 15 mars arrive dans 73 jours (30 jours restants en janvier, puis 28 en février et 15 en mars). Une personne née le 15 mars 1990 aura alors 37 ans.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Compteur de jours","item":"https://calcrely.com/fr/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Compteur de jours","url":"https://calcrely.com/fr/day-counter.html","description":"Compteur de jours gratuit : comptez les jours entre deux dates avec ou sans le dernier jour, voyez les jours ouvrés.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le décompte inclut-il la date de fin ?", "acceptedAnswer": {"@type": "Answer", "text": "Seulement si vous cochez « Inclure la date de fin ». Sinon, l’outil affiche la simple différence entre les deux dates."}}, {"@type": "Question", "name": "Combien de jours ouvrés compte 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec un week-end samedi–dimanche, 2027 compte 261 jours ouvrés, avant les jours fériés."}}, {"@type": "Question", "name": "Les jours fériés sont-ils exclus ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ils dépendent du pays et de l’année : retirez-les vous-même du nombre de jours ouvrés."}}, {"@type": "Question", "name": "Comment ajouter des jours ouvrés à une date ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez « Ajouter ou retirer des jours à une date », choisissez « Jours ouvrés uniquement » et votre week-end."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le décompte inclut-il la date de fin ?", "acceptedAnswer": {"@type": "Answer", "text": "Seulement si vous cochez « Inclure la date de fin ». Sinon, l’outil affiche la simple différence entre les deux dates."}}, {"@type": "Question", "name": "Combien de jours ouvrés compte 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec un week-end samedi–dimanche, 2027 compte 261 jours ouvrés, avant les jours fériés."}}, {"@type": "Question", "name": "Les jours fériés sont-ils exclus ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Ils dépendent du pays et de l’année : retirez-les vous-même du nombre de jours ouvrés."}}, {"@type": "Question", "name": "Comment ajouter des jours ouvrés à une date ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez « Ajouter ou retirer des jours à une date », choisissez « Jours ouvrés uniquement » et votre week-end."}}, {"@type": "Question", "name": "Combien de jours avant mon anniversaire ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir du 1er janvier 2027, un anniversaire le 15 mars arrive dans 73 jours (30 jours restants en janvier, puis 28 en février et 15 en mars). Une personne née le 15 mars 1990 aura alors 37 ans."}}]}</script>
 </body>
 </html>

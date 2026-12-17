@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>В календарном режиме дата сдвигается ровно на N дней. В режиме рабочих дней инструмент идёт по одному дню и считает только дни вне выбранных выходных; сама начальная дата не считается. Последняя строка показывает, сколько это календарных дней.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько дней до дня рождения или годовщины</h2></div>
+  <p class="desc">Введите исходную дату дня рождения, свадьбы или другого ежегодного события — узнаете, сколько дней осталось до следующего раза и на какой день недели он выпадет.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Исходная дата (например, рождения)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Считать от (пусто = сегодня)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Дней до следующего раза</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Следующая дата</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Какой по счёту день рождения или годовщина</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Калькулятор ищет ближайшую дату с тем же числом и месяцем начиная с даты отсчёта и считает дни между ними; 0 — значит сегодня. Для 29 февраля в невисокосный год берётся 28 февраля (некоторые отмечают 1 марта). Номер — следующий год минус исходный год.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>Как посчитать дни между датами</h2>
   <p>Чтобы узнать число дней между датами, вычтите начальную дату из конечной. С 1 по 31 января по разности выходит 30 дней, но 31, если считать и первый, и последний день, — за это отвечает опция «учитывать конечную дату». В договорах, сроках уведомления и поездках обычно считают оба дня, а в расчётах возраста и процентов — нет. В таблице показан 2027 год (с 1 января по 31 декабря, конечная дата включена) для каждого варианта выходных:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Выходные дни</th><th>Рабочих дней</th><th>Выходных дней</th></tr></thead><tbody><tr><td>Суббота и воскресенье</td><td>261</td><td>104</td></tr><tr><td>Пятница и суббота</td><td>260</td><td>105</td></tr><tr><td>Только пятница</td><td>312</td><td>53</td></tr><tr><td>Только воскресенье</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">Сколько рабочих дней в 2027 году при пятидневке?</div><div class="faq-a">При выходных в субботу и воскресенье в 2027 году 261 рабочий день без учёта праздников и переносов.</div></div>
   <div class="faq-item"><div class="faq-q">Исключаются ли праздники?</div><div class="faq-a">Нет. Они зависят от страны и года, поэтому вычтите их сами из числа рабочих дней.</div></div>
   <div class="faq-item"><div class="faq-q">Как прибавить рабочие дни к дате?</div><div class="faq-a">Используйте «Прибавить или вычесть дни из даты», выберите «Только рабочие дни» и свои выходные.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько дней до моего дня рождения?</div><div class="faq-a">Если считать от 1 января 2027 года, до 15 марта остаётся 73 дня (30 дней января, затем 28 февраля и 15 марта). Родившемуся 15 марта 1990 года в этот день исполнится 37 лет.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Счётчик дней","item":"https://calcrely.com/ru/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Счётчик дней","url":"https://calcrely.com/ru/day-counter.html","description":"Счётчик дней: сколько дней между датами, сколько из них рабочих и выходных, а также прибавление и вычитание календарных или рабочих дней.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Учитывается ли конечная дата?", "acceptedAnswer": {"@type": "Answer", "text": "Только если отмечено «Учитывать конечную дату». Иначе инструмент показывает простую разность двух дат."}}, {"@type": "Question", "name": "Сколько рабочих дней в 2027 году при пятидневке?", "acceptedAnswer": {"@type": "Answer", "text": "При выходных в субботу и воскресенье в 2027 году 261 рабочий день без учёта праздников и переносов."}}, {"@type": "Question", "name": "Исключаются ли праздники?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Они зависят от страны и года, поэтому вычтите их сами из числа рабочих дней."}}, {"@type": "Question", "name": "Как прибавить рабочие дни к дате?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте «Прибавить или вычесть дни из даты», выберите «Только рабочие дни» и свои выходные."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Учитывается ли конечная дата?", "acceptedAnswer": {"@type": "Answer", "text": "Только если отмечено «Учитывать конечную дату». Иначе инструмент показывает простую разность двух дат."}}, {"@type": "Question", "name": "Сколько рабочих дней в 2027 году при пятидневке?", "acceptedAnswer": {"@type": "Answer", "text": "При выходных в субботу и воскресенье в 2027 году 261 рабочий день без учёта праздников и переносов."}}, {"@type": "Question", "name": "Исключаются ли праздники?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Они зависят от страны и года, поэтому вычтите их сами из числа рабочих дней."}}, {"@type": "Question", "name": "Как прибавить рабочие дни к дате?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте «Прибавить или вычесть дни из даты», выберите «Только рабочие дни» и свои выходные."}}, {"@type": "Question", "name": "Сколько дней до моего дня рождения?", "acceptedAnswer": {"@type": "Answer", "text": "Если считать от 1 января 2027 года, до 15 марта остаётся 73 дня (30 дней января, затем 28 февраля и 15 марта). Родившемуся 15 марта 1990 года в этот день исполнится 37 лет."}}]}</script>
 </body>
 </html>

@@ -127,6 +127,30 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Custo = empréstimo × pontos ÷ 100. Parcela mensal (principal + juros) = L × r ÷ (1 − (1 + r)^−n), com r = taxa anual ÷ 12 e n = meses, para as duas taxas. Economia = parcela sem pontos − com pontos. Equilíbrio = custo ÷ economia mensal. Ganho líquido = economia × meses − custo (sem juros sobre a economia).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Comprar pontos ou financiar menos?</h2></div>
+  <p class="desc">Compare dois usos do mesmo dinheiro: comprar pontos para reduzir a taxa ou usar o valor para financiar menos à taxa normal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">Valor do financiamento</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="mpbT">Prazo (anos)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR">Taxa sem pontos (%)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="mpbP">Pontos (1 ponto = 1 % do valor)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="mpbR2">Taxa com pontos (%)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Resultado</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>Parcela comprando pontos</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Parcela financiando menos</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dinheiro usado nos dois casos</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Custo dos pontos = financiamento × pontos ÷ 100. A opção 1 mantém o valor total à taxa menor; a opção 2 tira o mesmo dinheiro do financiamento e mantém a taxa normal; ambas usam a parcela fixa (Price). No Brasil o mais comum é o SAC e não há pontos, mas a mesma lógica vale para usar o FGTS ou uma entrada maior.</span></p>
+  <div hidden><span data-tr="pts">Comprar pontos economiza {x} por mês</span><span data-tr="pay">Financiar menos economiza {x} por mês</span><span data-tr="eq">As duas opções custam o mesmo por mês</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>Como funcionam os pontos</h2>
   <p>Um ponto equivale a 1 % do empréstimo: em US$ 180.000, 0,375 ponto custa US$ 675. No exemplo do CFPB americano, isso reduz a taxa de 30 anos de 5,0 % para 4,875 % e economiza cerca de US$ 14 por mês (US$ 13,70 exatos), recuperando o custo em uns 50 meses. A tabela mostra US$ 300.000 a 7 % supondo 0,25 ponto percentual a menos por ponto.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pontos de desconto</th><th>Custo dos pontos</th><th>Taxa com pontos (%)</th><th>Economia mensal</th><th>Equilíbrio (meses)</th></tr></thead><tbody><tr><td>0,500</td><td dir="ltr">1.500</td><td dir="ltr">6,875 %</td><td dir="ltr">25,12</td><td dir="ltr">59,7</td></tr><tr><td>1,000</td><td dir="ltr">3.000</td><td dir="ltr">6,750 %</td><td dir="ltr">50,11</td><td dir="ltr">59,9</td></tr><tr><td>1,500</td><td dir="ltr">4.500</td><td dir="ltr">6,625 %</td><td dir="ltr">74,97</td><td dir="ltr">60,0</td></tr><tr><td>2,000</td><td dir="ltr">6.000</td><td dir="ltr">6,500 %</td><td dir="ltr">99,70</td><td dir="ltr">60,2</td></tr><tr><td>3,000</td><td dir="ltr">9.000</td><td dir="ltr">6,250 %</td><td dir="ltr">148,76</td><td dir="ltr">60,5</td></tr></tbody></table></div>
@@ -149,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Quanto um ponto reduz a taxa?</div><div class="faq-a">Depende do credor, do tipo de empréstimo e do mercado; peça cotações por escrito.</div></div>
   <div class="faq-item"><div class="faq-q">Como calcular o equilíbrio?</div><div class="faq-a">Divida o custo dos pontos pela economia mensal.</div></div>
   <div class="faq-item"><div class="faq-q">Vale a pena?</div><div class="faq-a">Em geral só se você mantiver o empréstimo além do ponto de equilíbrio.</div></div>
+  <div class="faq-item"><div class="faq-q">É melhor comprar pontos ou dar uma entrada maior?</div><div class="faq-a">Em 300.000 por 30 anos, 2 pontos (6.000) que baixam a taxa de 7 % para 6,5 % dão parcela de 1.896,20, contra 1.955,99 financiando 294.000 a 7 %: os pontos economizam 59,79 por mês.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -191,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de pontos de hipoteca","item":"https://calcrely.com/pt/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de pontos de hipoteca","url":"https://calcrely.com/pt/mortgage-points-calculator.html","description":"Calculadora de pontos de desconto gratuita: veja o custo dos pontos, quanto a parcela cai e em quantos meses você recupera o valor.","inLanguage":"pt","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa um ponto?", "acceptedAnswer": {"@type": "Answer", "text": "1 % do empréstimo — US$ 3.000 em US$ 300.000."}}, {"@type": "Question", "name": "Quanto um ponto reduz a taxa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do credor, do tipo de empréstimo e do mercado; peça cotações por escrito."}}, {"@type": "Question", "name": "Como calcular o equilíbrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o custo dos pontos pela economia mensal."}}, {"@type": "Question", "name": "Vale a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral só se você mantiver o empréstimo além do ponto de equilíbrio."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa um ponto?", "acceptedAnswer": {"@type": "Answer", "text": "1 % do empréstimo — US$ 3.000 em US$ 300.000."}}, {"@type": "Question", "name": "Quanto um ponto reduz a taxa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do credor, do tipo de empréstimo e do mercado; peça cotações por escrito."}}, {"@type": "Question", "name": "Como calcular o equilíbrio?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o custo dos pontos pela economia mensal."}}, {"@type": "Question", "name": "Vale a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral só se você mantiver o empréstimo além do ponto de equilíbrio."}}, {"@type": "Question", "name": "É melhor comprar pontos ou dar uma entrada maior?", "acceptedAnswer": {"@type": "Answer", "text": "Em 300.000 por 30 anos, 2 pontos (6.000) que baixam a taxa de 7 % para 6,5 % dão parcela de 1.896,20, contra 1.955,99 financiando 294.000 a 7 %: os pontos economizam 59,79 por mês."}}]}</script>
 </body>
 </html>

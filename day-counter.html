@@ -145,6 +145,25 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Calendar mode moves the date by exactly N days. Working-day mode steps one day at a time and counts only days that are not on the selected weekend; the start date itself is not counted. The last line shows how many calendar days that covers.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Days Until a Birthday or Anniversary</h2></div>
+  <p class="desc">Enter the original date of a birthday, wedding or any yearly event to count the days until it comes round again and see which weekday it falls on.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Original date (e.g. date of birth)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Count from (empty = today)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Days until the next one</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Next date</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Which birthday or anniversary</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The calculator finds the next time the same month and day comes round on or after the count-from date and counts the days in between; 0 means it is today. For 29 February in a non-leap year it uses 28 February (some people celebrate on 1 March instead). The anniversary number is the next year minus the original year.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>How to count days between dates</h2>
   <p>To count the days between two dates, subtract the start date from the end date. From 1 January to 31 January is 30 days by subtraction, but 31 days if you count both the first and the last day — the "include the end date" option controls this. Contracts, notice periods and travel plans often count both days, while age and interest calculations usually do not. The table shows the year 2027 (1 January to 31 December, end date included) for each weekend pattern:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Weekend days</th><th>Working days</th><th>Weekend days</th></tr></thead><tbody><tr><td>Saturday & Sunday</td><td>261</td><td>104</td></tr><tr><td>Friday & Saturday</td><td>260</td><td>105</td></tr><tr><td>Friday only</td><td>312</td><td>53</td></tr><tr><td>Sunday only</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -167,6 +186,7 @@
   <div class="faq-item"><div class="faq-q">How many working days are in 2027?</div><div class="faq-a">With a Saturday–Sunday weekend, 2027 has 261 working days; with a Friday–Saturday weekend it has 260, before public holidays.</div></div>
   <div class="faq-item"><div class="faq-q">Are public holidays excluded?</div><div class="faq-a">No. Holidays depend on the country and year, so subtract them yourself from the working-day count.</div></div>
   <div class="faq-item"><div class="faq-q">How do I add working days to a date?</div><div class="faq-a">Use "Add or subtract days from a date", choose "Working days only" and your weekend; the tool skips weekend days.</div></div>
+  <div class="faq-item"><div class="faq-q">How many days until my birthday?</div><div class="faq-a">Counting from 1 January 2027, a birthday on 15 March is 73 days away (30 days left in January, then 28 in February and 15 in March). Someone born on 15 March 1990 turns 37 that day.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -209,6 +229,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Day Counter","item":"https://calcrely.com/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Day Counter","url":"https://calcrely.com/day-counter.html","description":"Free day counter: count the days between two dates with or without the end day, see working days and weekend days for a Saturday–Sunday.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the day count include the end date?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you tick \"Include the end date\". Without it, the tool shows the plain difference between the two dates."}}, {"@type": "Question", "name": "How many working days are in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With a Saturday–Sunday weekend, 2027 has 261 working days; with a Friday–Saturday weekend it has 260, before public holidays."}}, {"@type": "Question", "name": "Are public holidays excluded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Holidays depend on the country and year, so subtract them yourself from the working-day count."}}, {"@type": "Question", "name": "How do I add working days to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Use \"Add or subtract days from a date\", choose \"Working days only\" and your weekend; the tool skips weekend days."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the day count include the end date?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you tick \"Include the end date\". Without it, the tool shows the plain difference between the two dates."}}, {"@type": "Question", "name": "How many working days are in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With a Saturday–Sunday weekend, 2027 has 261 working days; with a Friday–Saturday weekend it has 260, before public holidays."}}, {"@type": "Question", "name": "Are public holidays excluded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Holidays depend on the country and year, so subtract them yourself from the working-day count."}}, {"@type": "Question", "name": "How do I add working days to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Use \"Add or subtract days from a date\", choose \"Working days only\" and your weekend; the tool skips weekend days."}}, {"@type": "Question", "name": "How many days until my birthday?", "acceptedAnswer": {"@type": "Answer", "text": "Counting from 1 January 2027, a birthday on 15 March is 73 days away (30 days left in January, then 28 in February and 15 in March). Someone born on 15 March 1990 turns 37 that day."}}]}</script>
 </body>
 </html>

@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Metabolismo basal = 10 × peso (kg) + 6,25 × altura (cm) − 5 × edad + 5 (hombres) o − 161 (mujeres). Mantenimiento = basal × factor de actividad. Objetivo = mantenimiento − déficit. Pérdida semanal ≈ déficit × 7 ÷ 7.700 kcal por kg. Semanas = (peso − meta) ÷ pérdida semanal.</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Déficit necesario para una fecha</h2></div>
+  <p class="desc">¿Tienes una fecha en mente? Indica cuánto quieres perder y en cuántas semanas para ver el déficit calórico diario necesario y si ese ritmo es realista.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">Unidad</label><select id="qdxU"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+    <div class="field"><label for="qdxL">Peso a perder</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="qdxW">Semanas hasta la fecha</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Déficit diario necesario (kcal)</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pérdida por semana</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ritmo</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Se usa la regla habitual de unas 7.700 kcal por kg de grasa: déficit diario = peso × 7.700 ÷ (semanas × 7). La mayoría de las guías aconsejan perder 0,5–1 kg por semana; perder más rápido cuesta mantenerlo y hace perder más músculo. El ritmo suele frenarse con el tiempo, así que toma el resultado como una estimación inicial.</span></p>
+  <div hidden><span data-tr="kg">kg</span><span data-tr="lb">lb</span><span data-tr="ok">Ritmo moderado, normalmente sostenible</span><span data-tr="hi">Rápido, en el límite alto de lo recomendado</span><span data-tr="fast">Demasiado rápido: date más semanas</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo funciona la estimación</h2>
   <p>Las calorías de mantenimiento salen de la ecuación de Mifflin-St Jeor multiplicada por un factor de actividad. Un hombre de 35 años, 90 kg y 178 cm tiene un basal de unas 1.843 kcal y, con actividad ligera, un mantenimiento de unas 2.533 kcal. Comer 500 kcal menos da unas 2.033 kcal al día, cerca de 0,45 kg por semana: llegar a 80 kg llevaría unas 22 semanas en teoría.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Déficit diario (kcal)</th><th>Déficit semanal (kcal)</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1.750</td><td dir="ltr">0,23</td><td dir="ltr">0,50</td></tr><tr><td>500</td><td dir="ltr">3.500</td><td dir="ltr">0,45</td><td dir="ltr">1,00</td></tr><tr><td>750</td><td dir="ltr">5.250</td><td dir="ltr">0,68</td><td dir="ltr">1,50</td></tr><tr><td>1.000</td><td dir="ltr">7.000</td><td dir="ltr">0,91</td><td dir="ltr">2,00</td></tr></tbody></table></div>
@@ -152,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuánto bajo con 500 kcal de déficit?</div><div class="faq-a">Unos 0,45 kg por semana al principio según la regla de 7.700 kcal/kg, pero la pérdida real suele frenarse.</div></div>
   <div class="faq-item"><div class="faq-q">¿Es seguro comer por debajo del basal?</div><div class="faq-a">Un déficit menor es más fácil de sostener. Si el objetivo queda por debajo, reduce el déficit y consulta a un profesional.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué no bajo cada semana?</div><div class="faq-a">El agua, la sal y la comida en el intestino causan oscilaciones. Mira la tendencia de varias semanas.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué déficit necesito para perder 5 kg en 10 semanas?</div><div class="faq-a">5 × 7.700 ÷ 70 días ≈ 550 kcal al día, es decir, 0,5 kg por semana: un ritmo moderado.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -194,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de déficit calórico","item":"https://calcrely.com/es/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de déficit calórico","url":"https://calcrely.com/es/calorie-deficit-calculator.html","description":"Calculadora de déficit calórico gratis: estima tu metabolismo basal y gasto total con la ecuación de Mifflin-St Jeor.","inLanguage":"es","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo mi déficit calórico?", "acceptedAnswer": {"@type": "Answer", "text": "Estima tus calorías de mantenimiento y resta el déficit elegido. Con 2.533 kcal y 500 kcal de déficit, el objetivo es de unas 2.033 kcal al día."}}, {"@type": "Question", "name": "¿Cuánto bajo con 500 kcal de déficit?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 0,45 kg por semana al principio según la regla de 7.700 kcal/kg, pero la pérdida real suele frenarse."}}, {"@type": "Question", "name": "¿Es seguro comer por debajo del basal?", "acceptedAnswer": {"@type": "Answer", "text": "Un déficit menor es más fácil de sostener. Si el objetivo queda por debajo, reduce el déficit y consulta a un profesional."}}, {"@type": "Question", "name": "¿Por qué no bajo cada semana?", "acceptedAnswer": {"@type": "Answer", "text": "El agua, la sal y la comida en el intestino causan oscilaciones. Mira la tendencia de varias semanas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo mi déficit calórico?", "acceptedAnswer": {"@type": "Answer", "text": "Estima tus calorías de mantenimiento y resta el déficit elegido. Con 2.533 kcal y 500 kcal de déficit, el objetivo es de unas 2.033 kcal al día."}}, {"@type": "Question", "name": "¿Cuánto bajo con 500 kcal de déficit?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 0,45 kg por semana al principio según la regla de 7.700 kcal/kg, pero la pérdida real suele frenarse."}}, {"@type": "Question", "name": "¿Es seguro comer por debajo del basal?", "acceptedAnswer": {"@type": "Answer", "text": "Un déficit menor es más fácil de sostener. Si el objetivo queda por debajo, reduce el déficit y consulta a un profesional."}}, {"@type": "Question", "name": "¿Por qué no bajo cada semana?", "acceptedAnswer": {"@type": "Answer", "text": "El agua, la sal y la comida en el intestino causan oscilaciones. Mira la tendencia de varias semanas."}}, {"@type": "Question", "name": "¿Qué déficit necesito para perder 5 kg en 10 semanas?", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7.700 ÷ 70 días ≈ 550 kcal al día, es decir, 0,5 kg por semana: un ritmo moderado."}}]}</script>
 </body>
 </html>

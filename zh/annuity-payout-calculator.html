@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>领取额 = P × r ÷ (1 − (1 + r)^−n)，其中 r = 年利率 ÷ 每年领取次数，n = 年数 × 每年领取次数（利率为 0 时为 P ÷ n）。期初领取时结果再除以 (1 + r)。领取期限：n = −ln(1 − P × r ÷ 领取额) ÷ ln(1 + r)，向上取整，最后一笔较少。总额和余额表由逐期模拟得到。</span></p>
 </div>
 
+<!--psx-->
+<div class="calc" id="psx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>随通胀增长的领取金额</h2></div>
+  <p class="desc">规划每年递增、保持购买力的收入：查看本金可支持的第一年领取额，以及最后一年的领取额。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="psxB">初始本金</label><input id="psxB" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="psxR">年收益率（%）</label><input id="psxR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="psxG">每年增长率（通胀 %）</label><input id="psxG" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="psxN">领取年数</label><input id="psxN" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">第一年领取额</span><span class="big" id="psxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>第一年每月</span><b id="psxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>最后一年领取额</span><b id="psxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>累计领取</span><b id="psxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="psxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>增长型年金：首年领取额 = 本金 ×（r − g）÷（1 −（(1 + g) ÷ (1 + r)）ⁿ），每年年末领取，每年按 g 递增，n 年后本金正好用完。若 r = g，首年领取额 = 本金 ×（1 + r）÷ n。固定领取起点更高，但会被通胀侵蚀：通胀 2% 时，25 年后购买力约下降 39%。未考虑税费。</span></p>
+</div>
+<!--/psx-->
+
 <article class="article"><div class="article-body">
   <h2>每 100,000 的每月领取额</h2>
   <p>在各利率下，于各期限内用完 100,000 的每月固定领取额（月末领取）。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>利率</th><th>10 年</th><th>15 年</th><th>20 年</th><th>25 年</th><th>30 年</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">965.61</td><td dir="ltr">690.58</td><td dir="ltr">554.60</td><td dir="ltr">474.21</td><td dir="ltr">421.60</td></tr><tr><td dir="ltr">4 %</td><td dir="ltr">1,012.45</td><td dir="ltr">739.69</td><td dir="ltr">605.98</td><td dir="ltr">527.84</td><td dir="ltr">477.42</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">1,060.66</td><td dir="ltr">790.79</td><td dir="ltr">659.96</td><td dir="ltr">584.59</td><td dir="ltr">536.82</td></tr><tr><td dir="ltr">6 %</td><td dir="ltr">1,110.21</td><td dir="ltr">843.86</td><td dir="ltr">716.43</td><td dir="ltr">644.30</td><td dir="ltr">599.55</td></tr><tr><td dir="ltr">7 %</td><td dir="ltr">1,161.08</td><td dir="ltr">898.83</td><td dir="ltr">775.30</td><td dir="ltr">706.78</td><td dir="ltr">665.30</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">1,213.28</td><td dir="ltr">955.65</td><td dir="ltr">836.44</td><td dir="ltr">771.82</td><td dir="ltr">733.76</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">按固定金额领取，钱能用多久？</div><div class="faq-a">选择“领取能持续多久”。100,000、6% 收益、每月领取 1,000，可领 139 次（约 11.6 年），最后一笔较少。</div></div>
   <div class="faq-item"><div class="faq-q">期初领取和期末领取有什么区别？</div><div class="faq-a">期初领取立即开始，余额少计一期利息：示例中为 712.87，而不是 716.43。</div></div>
   <div class="faq-item"><div class="faq-q">这和终身年金报价一样吗？</div><div class="faq-a">不一样。终身年金还取决于年龄、预期寿命和保险公司的定价。本工具计算已知利率下的固定期限领取。</div></div>
+  <div class="faq-item"><div class="faq-q">如果按通胀逐年增加，每年能取多少？</div><div class="faq-a">30 万本金、年收益 5%，每年递增 2%、领取 25 年，第一年为 17,457.95（约每月 1,454.83），最后一年为 28,080.01。若每年固定领取则为 21,285.74。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"年金领取计算器","item":"https://calcrely.com/zh/annuity-payout-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"年金领取计算器","url":"https://calcrely.com/zh/annuity-payout-calculator.html","description":"免费年金领取计算器：计算一笔资金在给定利率下于固定期限内每月、每季或每年可领取的固定金额，或按选定金额领取能持续多久，并提供逐年余额表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100,000 每月能领多少？", "acceptedAnswer": {"@type": "Answer", "text": "年利率 6%、20 年、月末领取：716.43。30 年：599.55。10 年：1,110.21。"}}, {"@type": "Question", "name": "按固定金额领取，钱能用多久？", "acceptedAnswer": {"@type": "Answer", "text": "选择“领取能持续多久”。100,000、6% 收益、每月领取 1,000，可领 139 次（约 11.6 年），最后一笔较少。"}}, {"@type": "Question", "name": "期初领取和期末领取有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "期初领取立即开始，余额少计一期利息：示例中为 712.87，而不是 716.43。"}}, {"@type": "Question", "name": "这和终身年金报价一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样。终身年金还取决于年龄、预期寿命和保险公司的定价。本工具计算已知利率下的固定期限领取。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100,000 每月能领多少？", "acceptedAnswer": {"@type": "Answer", "text": "年利率 6%、20 年、月末领取：716.43。30 年：599.55。10 年：1,110.21。"}}, {"@type": "Question", "name": "按固定金额领取，钱能用多久？", "acceptedAnswer": {"@type": "Answer", "text": "选择“领取能持续多久”。100,000、6% 收益、每月领取 1,000，可领 139 次（约 11.6 年），最后一笔较少。"}}, {"@type": "Question", "name": "期初领取和期末领取有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "期初领取立即开始，余额少计一期利息：示例中为 712.87，而不是 716.43。"}}, {"@type": "Question", "name": "这和终身年金报价一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样。终身年金还取决于年龄、预期寿命和保险公司的定价。本工具计算已知利率下的固定期限领取。"}}, {"@type": "Question", "name": "如果按通胀逐年增加，每年能取多少？", "acceptedAnswer": {"@type": "Answer", "text": "30 万本金、年收益 5%，每年递增 2%、领取 25 年，第一年为 17,457.95（约每月 1,454.83），最后一年为 28,080.01。若每年固定领取则为 21,285.74。"}}]}</script>
 </body>
 </html>

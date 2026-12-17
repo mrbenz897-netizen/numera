@@ -129,6 +129,30 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>التكلفة = القرض × النقاط ÷ 100. القسط الشهري (أصل + فائدة) = L × r ÷ (1 − (1 + r)^−n) حيث r = السعر السنوي ÷ 12 وn عدد الأشهر، للسعرين. التوفير الشهري = القسط بدون نقاط − القسط مع النقاط. التعادل = التكلفة ÷ التوفير الشهري. صافي الربح = التوفير × أشهر الاحتفاظ − التكلفة (بلا فائدة على المدخرات).</span></p>
 </div>
 
+<!--mpb-->
+<div class="calc" id="mpb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>نقاط الخصم أم قرض أصغر؟</h2></div>
+  <p class="desc">قارن بين استخدامين لنفس المبلغ: شراء نقاط خصم مقابل نسبة أقل، أو استخدام المبلغ لتقليل القرض بالنسبة العادية.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mpbL">مبلغ القرض</label><input id="mpbL" type="number" step="any" min="0" value="300000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="mpbT">المدة (سنوات)</label><input id="mpbT" type="number" step="1" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="mpbR">النسبة بدون نقاط (بالمئة)</label><input id="mpbR" type="number" step="any" min="0" value="7" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="mpbP">عدد النقاط (النقطة = 1 بالمئة من القرض)</label><input id="mpbP" type="number" step="any" min="0" value="2" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="mpbR2">النسبة مع النقاط (بالمئة)</label><input id="mpbR2" type="number" step="any" min="0" value="6.5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">النتيجة</span><span class="big" id="mpbS">—</span></div>
+    <div class="rrow"><span>القسط الشهري مع شراء النقاط</span><b id="mpbA" dir="ltr">—</b></div>
+    <div class="rrow"><span>القسط الشهري مع قرض أصغر</span><b id="mpbB" dir="ltr">—</b></div>
+    <div class="rrow"><span>المبلغ المستخدم في الحالتين</span><b id="mpbC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mpbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تكلفة النقاط = القرض × عدد النقاط ÷ 100. الخيار الأول يبقي القرض كاملًا بنسبة أقل، والثاني يطرح نفس المبلغ من القرض ويبقي النسبة العادية، والقسطان بمعادلة القسط الشهري المعتادة. النقاط تكسب غالبًا إذا احتفظت بالقرض سنوات طويلة، والقرض الأصغر يترك رصيدًا أقل وهو أفضل إذا قد تبيع أو تعيد التمويل مبكرًا. وفي التمويل العقاري الإسلامي بالسعودية لا توجد نقاط عادة، لكن نفس المقارنة تصلح بين رسوم مقدمة وهامش ربح أقل.</span></p>
+  <div hidden><span data-tr="pts">شراء النقاط يوفر {x} شهريًا</span><span data-tr="pay">تقليل القرض يوفر {x} شهريًا</span><span data-tr="eq">الخياران متساويان في القسط الشهري</span></div>
+</div>
+<!--/mpb-->
+
 <article class="article"><div class="article-body">
   <h2>كيف تعمل نقاط الخصم؟</h2>
   <p>النقطة الواحدة = 1 % من مبلغ القرض: على 180,000 دولار تكلف 0.375 نقطة 675 دولارًا. في مثال مكتب الحماية المالية للمستهلك CFPB يخفض ذلك سعر قرض 30 سنة من 5.0 % إلى 4.875 % ويوفر نحو 14 دولارًا شهريًا (13.70 بالضبط)، فتُسترد التكلفة في نحو 50 شهرًا. يعرض الجدول قرضًا بقيمة 300,000 بسعر 7 % مع افتراض خفض 0.25 لكل نقطة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>نقاط الخصم</th><th>تكلفة النقاط</th><th>سعر الفائدة مع النقاط (%)</th><th>التوفير الشهري</th><th>التعادل (أشهر)</th></tr></thead><tbody><tr><td>0.500</td><td dir="ltr">1,500</td><td dir="ltr">6.875 %</td><td dir="ltr">25.12</td><td dir="ltr">59.7</td></tr><tr><td>1.000</td><td dir="ltr">3,000</td><td dir="ltr">6.750 %</td><td dir="ltr">50.11</td><td dir="ltr">59.9</td></tr><tr><td>1.500</td><td dir="ltr">4,500</td><td dir="ltr">6.625 %</td><td dir="ltr">74.97</td><td dir="ltr">60.0</td></tr><tr><td>2.000</td><td dir="ltr">6,000</td><td dir="ltr">6.500 %</td><td dir="ltr">99.70</td><td dir="ltr">60.2</td></tr><tr><td>3.000</td><td dir="ltr">9,000</td><td dir="ltr">6.250 %</td><td dir="ltr">148.76</td><td dir="ltr">60.5</td></tr></tbody></table></div>
@@ -151,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">كم تخفض النقطة السعر؟</div><div class="faq-a">يختلف حسب المقرض ونوع القرض والسوق؛ اطلب العروض مكتوبة.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحسب نقطة التعادل؟</div><div class="faq-a">اقسم تكلفة النقاط على التوفير في القسط الشهري.</div></div>
   <div class="faq-item"><div class="faq-q">هل النقاط تستحق؟</div><div class="faq-a">غالبًا فقط إذا احتفظت بالقرض أطول من مدة التعادل.</div></div>
+  <div class="faq-item"><div class="faq-q">أيهما أفضل: شراء نقاط الخصم أم زيادة الدفعة المقدمة؟</div><div class="faq-a">في قرض 300000 لمدة 30 سنة، نقطتان (6000) تخفضان النسبة من 7 إلى 6.5 بالمئة فيصبح القسط 1896.20، بينما اقتراض 294000 بنسبة 7 بالمئة قسطه 1955.99، فتوفر النقاط 59.79 شهريًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -193,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة نقاط الرهن العقاري","item":"https://calcrely.com/ar/mortgage-points-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة نقاط الرهن العقاري","url":"https://calcrely.com/ar/mortgage-points-calculator.html","description":"حاسبة نقاط الرهن العقاري مجانًا: اعرف تكلفة نقاط الخصم ومقدار انخفاض القسط الشهري وعدد الأشهر حتى نقطة التعادل باستخدام الأسعار التي يعرضها المقرض.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تكلف نقطة الرهن الواحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "1 % من مبلغ القرض — 3,000 دولار على قرض 300,000."}}, {"@type": "Question", "name": "كم تخفض النقطة السعر؟", "acceptedAnswer": {"@type": "Answer", "text": "يختلف حسب المقرض ونوع القرض والسوق؛ اطلب العروض مكتوبة."}}, {"@type": "Question", "name": "كيف أحسب نقطة التعادل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم تكلفة النقاط على التوفير في القسط الشهري."}}, {"@type": "Question", "name": "هل النقاط تستحق؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا فقط إذا احتفظت بالقرض أطول من مدة التعادل."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تكلف نقطة الرهن الواحدة؟", "acceptedAnswer": {"@type": "Answer", "text": "1 % من مبلغ القرض — 3,000 دولار على قرض 300,000."}}, {"@type": "Question", "name": "كم تخفض النقطة السعر؟", "acceptedAnswer": {"@type": "Answer", "text": "يختلف حسب المقرض ونوع القرض والسوق؛ اطلب العروض مكتوبة."}}, {"@type": "Question", "name": "كيف أحسب نقطة التعادل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم تكلفة النقاط على التوفير في القسط الشهري."}}, {"@type": "Question", "name": "هل النقاط تستحق؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا فقط إذا احتفظت بالقرض أطول من مدة التعادل."}}, {"@type": "Question", "name": "أيهما أفضل: شراء نقاط الخصم أم زيادة الدفعة المقدمة؟", "acceptedAnswer": {"@type": "Answer", "text": "في قرض 300000 لمدة 30 سنة، نقطتان (6000) تخفضان النسبة من 7 إلى 6.5 بالمئة فيصبح القسط 1896.20، بينما اقتراض 294000 بنسبة 7 بالمئة قسطه 1955.99، فتوفر النقاط 59.79 شهريًا."}}]}</script>
 </body>
 </html>

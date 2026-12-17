@@ -144,6 +144,25 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>No modo corrido, a data anda exatamente N dias. No modo de dias úteis, a ferramenta avança dia a dia e só conta os dias fora do fim de semana escolhido; a data inicial não é contada. A última linha mostra quantos dias corridos isso representa.</span></p>
 </div>
 
+<!--bte-->
+<div class="calc" id="bte">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dias até um aniversário</h2></div>
+  <p class="desc">Informe a data original de um aniversário, casamento ou qualquer evento anual para contar os dias até o próximo e ver em que dia da semana ele cai.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bteD">Data original (ex.: nascimento)</label><input id="bteD" type="date" value="1990-03-15"></div>
+    <div class="field"><label for="bteT">Contar a partir de (vazio = hoje)</label><input id="bteT" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dias até o próximo</span><span class="big" id="bteN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Próxima data</span><b id="bteW">—</b></div>
+    <div class="rrow"><span>Qual aniversário</span><b id="bteY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bteMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A calculadora procura a próxima vez em que o mesmo dia e mês se repetem a partir da data inicial e conta os dias; 0 significa que é hoje. Para 29 de fevereiro, usa 28 de fevereiro nos anos não bissextos (há quem comemore em 1º de março). O número é o próximo ano menos o ano original.</span></p>
+</div>
+<!--/bte-->
+
 <article class="article"><div class="article-body">
   <h2>Como contar os dias entre duas datas</h2>
   <p>Para contar os dias entre duas datas, subtraia a data inicial da final. De 1 a 31 de janeiro há 30 dias pela subtração, mas 31 se você contar o primeiro e o último dia — é isso que a opção “incluir a data final” controla. Contratos, avisos prévios e viagens costumam contar os dois dias; cálculos de idade e juros, geralmente não. A tabela mostra o ano de 2027 (de 1º de janeiro a 31 de dezembro, com a data final incluída) para cada tipo de fim de semana:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Dias de fim de semana</th><th>Dias úteis</th><th>Dias de fim de semana</th></tr></thead><tbody><tr><td>Sábado e domingo</td><td>261</td><td>104</td></tr><tr><td>Sexta e sábado</td><td>260</td><td>105</td></tr><tr><td>Só sexta-feira</td><td>312</td><td>53</td></tr><tr><td>Só domingo</td><td>313</td><td>52</td></tr></tbody></table></div>
@@ -166,6 +185,7 @@
   <div class="faq-item"><div class="faq-q">Quantos dias úteis tem 2027?</div><div class="faq-a">Com fim de semana de sábado e domingo, 2027 tem 261 dias úteis, antes dos feriados.</div></div>
   <div class="faq-item"><div class="faq-q">Os feriados são excluídos?</div><div class="faq-a">Não. Eles dependem do país e do ano; subtraia-os você mesmo do número de dias úteis.</div></div>
   <div class="faq-item"><div class="faq-q">Como somar dias úteis a uma data?</div><div class="faq-a">Use “Somar ou subtrair dias de uma data”, escolha “Somente dias úteis” e o seu fim de semana.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos dias faltam para o meu aniversário?</div><div class="faq-a">Contando a partir de 1º de janeiro de 2027, um aniversário em 15 de março está a 73 dias (30 dias restantes de janeiro, depois 28 de fevereiro e 15 de março). Quem nasceu em 15 de março de 1990 completa 37 anos nesse dia.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -208,6 +228,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Contador de dias","item":"https://calcrely.com/pt/day-counter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Contador de dias","url":"https://calcrely.com/pt/day-counter.html","description":"Contador de dias grátis: conte os dias entre duas datas com ou sem o último dia, veja os dias úteis e os de fim de semana (sábado–domingo, sexta–sábado…).","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A contagem inclui a data final?", "acceptedAnswer": {"@type": "Answer", "text": "Só se você marcar “Incluir a data final”. Sem isso, a ferramenta mostra a diferença simples entre as duas datas."}}, {"@type": "Question", "name": "Quantos dias úteis tem 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Com fim de semana de sábado e domingo, 2027 tem 261 dias úteis, antes dos feriados."}}, {"@type": "Question", "name": "Os feriados são excluídos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Eles dependem do país e do ano; subtraia-os você mesmo do número de dias úteis."}}, {"@type": "Question", "name": "Como somar dias úteis a uma data?", "acceptedAnswer": {"@type": "Answer", "text": "Use “Somar ou subtrair dias de uma data”, escolha “Somente dias úteis” e o seu fim de semana."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A contagem inclui a data final?", "acceptedAnswer": {"@type": "Answer", "text": "Só se você marcar “Incluir a data final”. Sem isso, a ferramenta mostra a diferença simples entre as duas datas."}}, {"@type": "Question", "name": "Quantos dias úteis tem 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Com fim de semana de sábado e domingo, 2027 tem 261 dias úteis, antes dos feriados."}}, {"@type": "Question", "name": "Os feriados são excluídos?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Eles dependem do país e do ano; subtraia-os você mesmo do número de dias úteis."}}, {"@type": "Question", "name": "Como somar dias úteis a uma data?", "acceptedAnswer": {"@type": "Answer", "text": "Use “Somar ou subtrair dias de uma data”, escolha “Somente dias úteis” e o seu fim de semana."}}, {"@type": "Question", "name": "Quantos dias faltam para o meu aniversário?", "acceptedAnswer": {"@type": "Answer", "text": "Contando a partir de 1º de janeiro de 2027, um aniversário em 15 de março está a 73 dias (30 dias restantes de janeiro, depois 28 de fevereiro e 15 de março). Quem nasceu em 15 de março de 1990 completa 37 anos nesse dia."}}]}</script>
 </body>
 </html>

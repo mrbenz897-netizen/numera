@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Pagamento = P × r ÷ (1 − (1 + r)^−n), com r = taxa anual ÷ pagamentos por ano e n = anos × pagamentos por ano (P ÷ n com taxa 0). Com pagamentos no início, o resultado é dividido por (1 + r). Duração: n = −ln(1 − P × r ÷ pagamento) ÷ ln(1 + r), arredondado para cima; o último pagamento é menor. Totais e tabela vêm de uma simulação período a período.</span></p>
 </div>
 
+<!--psx-->
+<div class="calc" id="psx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Renda que sobe com a inflação</h2></div>
+  <p class="desc">Planeje uma renda que aumenta todo ano para manter o poder de compra: veja a renda do primeiro ano e a do último.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="psxB">Saldo inicial</label><input id="psxB" type="number" step="any" min="0" value="300000" inputmode="decimal"></div>
+    <div class="field"><label for="psxR">Rentabilidade (% ao ano)</label><input id="psxR" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="psxG">Reajuste anual (% de inflação)</label><input id="psxG" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="psxN">Anos de recebimento</label><input id="psxN" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Renda do 1º ano</span><span class="big" id="psxF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Por mês no 1º ano</span><b id="psxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Renda do último ano</span><b id="psxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total recebido</span><b id="psxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="psxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Renda crescente: primeiro pagamento = saldo × (r − g) ÷ (1 − ((1 + g) ÷ (1 + r))ⁿ), pago no fim de cada ano e reajustado em g ao ano até o saldo acabar em n anos. Se r = g, é saldo × (1 + r) ÷ n. Uma renda fixa começa maior, mas perde poder de compra: com 2 % de inflação, compra-se cerca de 39 % menos após 25 anos. Impostos não incluídos.</span></p>
+</div>
+<!--/psx-->
+
 <article class="article"><div class="article-body">
   <h2>Pagamento mensal por 100.000</h2>
   <p>Pagamento mensal fixo (fim do mês) que consome 100.000 em cada prazo a cada taxa.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Taxa</th><th>10 anos</th><th>15 anos</th><th>20 anos</th><th>25 anos</th><th>30 anos</th></tr></thead><tbody><tr><td dir="ltr">3 %</td><td dir="ltr">965,61</td><td dir="ltr">690,58</td><td dir="ltr">554,60</td><td dir="ltr">474,21</td><td dir="ltr">421,60</td></tr><tr><td dir="ltr">4 %</td><td dir="ltr">1.012,45</td><td dir="ltr">739,69</td><td dir="ltr">605,98</td><td dir="ltr">527,84</td><td dir="ltr">477,42</td></tr><tr><td dir="ltr">5 %</td><td dir="ltr">1.060,66</td><td dir="ltr">790,79</td><td dir="ltr">659,96</td><td dir="ltr">584,59</td><td dir="ltr">536,82</td></tr><tr><td dir="ltr">6 %</td><td dir="ltr">1.110,21</td><td dir="ltr">843,86</td><td dir="ltr">716,43</td><td dir="ltr">644,30</td><td dir="ltr">599,55</td></tr><tr><td dir="ltr">7 %</td><td dir="ltr">1.161,08</td><td dir="ltr">898,83</td><td dir="ltr">775,30</td><td dir="ltr">706,78</td><td dir="ltr">665,30</td></tr><tr><td dir="ltr">8 %</td><td dir="ltr">1.213,28</td><td dir="ltr">955,65</td><td dir="ltr">836,44</td><td dir="ltr">771,82</td><td dir="ltr">733,76</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Quanto tempo meu dinheiro dura com saque fixo?</div><div class="faq-a">Escolha “Quanto tempo o pagamento dura”. 100.000 a 6 % com saque de 1.000 por mês duram 139 pagamentos (cerca de 11,6 anos); o último é menor.</div></div>
   <div class="faq-item"><div class="faq-q">Qual a diferença entre pagamentos no início e no fim?</div><div class="faq-a">Pagamentos no início começam imediatamente e o saldo rende um período a menos: 712,87 em vez de 716,43 no exemplo.</div></div>
   <div class="faq-item"><div class="faq-q">É o mesmo que uma cotação de renda vitalícia?</div><div class="faq-a">Não. A renda vitalícia também depende de idade, expectativa de vida e precificação da seguradora. Esta ferramenta calcula uma renda por prazo fixo com taxa conhecida.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto posso retirar se reajustar pela inflação?</div><div class="faq-a">Com 300.000 rendendo 5 % ao ano, uma renda reajustada em 2 % ao ano por 25 anos começa em 17.457,95 (cerca de 1.454,83 por mês) e termina em 28.080,01. Uma renda fixa seria de 21.285,74 por ano.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de renda de anuidade","item":"https://calcrely.com/pt/annuity-payout-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de renda de anuidade","url":"https://calcrely.com/pt/annuity-payout-calculator.html","description":"Calculadora grátis de renda (anuidade): calcule a renda fixa mensal, trimestral ou anual que um montante pode pagar por um prazo a uma taxa de juros.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto 100.000 pagam por mês?", "acceptedAnswer": {"@type": "Answer", "text": "A 6 % por 20 anos com pagamentos no fim do mês: 716,43. Por 30 anos: 599,55. Por 10 anos: 1.110,21."}}, {"@type": "Question", "name": "Quanto tempo meu dinheiro dura com saque fixo?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha “Quanto tempo o pagamento dura”. 100.000 a 6 % com saque de 1.000 por mês duram 139 pagamentos (cerca de 11,6 anos); o último é menor."}}, {"@type": "Question", "name": "Qual a diferença entre pagamentos no início e no fim?", "acceptedAnswer": {"@type": "Answer", "text": "Pagamentos no início começam imediatamente e o saldo rende um período a menos: 712,87 em vez de 716,43 no exemplo."}}, {"@type": "Question", "name": "É o mesmo que uma cotação de renda vitalícia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A renda vitalícia também depende de idade, expectativa de vida e precificação da seguradora. Esta ferramenta calcula uma renda por prazo fixo com taxa conhecida."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto 100.000 pagam por mês?", "acceptedAnswer": {"@type": "Answer", "text": "A 6 % por 20 anos com pagamentos no fim do mês: 716,43. Por 30 anos: 599,55. Por 10 anos: 1.110,21."}}, {"@type": "Question", "name": "Quanto tempo meu dinheiro dura com saque fixo?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha “Quanto tempo o pagamento dura”. 100.000 a 6 % com saque de 1.000 por mês duram 139 pagamentos (cerca de 11,6 anos); o último é menor."}}, {"@type": "Question", "name": "Qual a diferença entre pagamentos no início e no fim?", "acceptedAnswer": {"@type": "Answer", "text": "Pagamentos no início começam imediatamente e o saldo rende um período a menos: 712,87 em vez de 716,43 no exemplo."}}, {"@type": "Question", "name": "É o mesmo que uma cotação de renda vitalícia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A renda vitalícia também depende de idade, expectativa de vida e precificação da seguradora. Esta ferramenta calcula uma renda por prazo fixo com taxa conhecida."}}, {"@type": "Question", "name": "Quanto posso retirar se reajustar pela inflação?", "acceptedAnswer": {"@type": "Answer", "text": "Com 300.000 rendendo 5 % ao ano, uma renda reajustada em 2 % ao ano por 25 anos começa em 17.457,95 (cerca de 1.454,83 por mês) e termina em 28.080,01. Uma renda fixa seria de 21.285,74 por ano."}}]}</script>
 </body>
 </html>

@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Métabolisme de base = 10 × poids (kg) + 6,25 × taille (cm) − 5 × âge + 5 (hommes) ou − 161 (femmes). Entretien = métabolisme × facteur d’activité. Cible = entretien − déficit. Perte hebdo ≈ déficit × 7 ÷ 7 700 kcal par kg. Semaines = (poids − cible) ÷ perte hebdo.</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Déficit nécessaire pour une date</h2></div>
+  <p class="desc">Vous visez une date ? Indiquez combien vous voulez perdre et en combien de semaines pour voir le déficit calorique quotidien nécessaire et si ce rythme est réaliste.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">Unité</label><select id="qdxU"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+    <div class="field"><label for="qdxL">Poids à perdre</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="qdxW">Semaines jusqu’à la date</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Déficit quotidien nécessaire (kcal)</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Perte par semaine</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rythme</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le calcul utilise la règle courante d’environ 7 700 kcal par kg de graisse : déficit par jour = poids × 7 700 ÷ (semaines × 7). La plupart des recommandations conseillent 0,5 à 1 kg par semaine ; une perte plus rapide est difficile à maintenir et fait perdre plus de muscle. La perte ralentit souvent avec le temps, le résultat est donc une estimation de départ.</span></p>
+  <div hidden><span data-tr="kg">kg</span><span data-tr="lb">lb</span><span data-tr="ok">Rythme modéré, généralement tenable</span><span data-tr="hi">Rapide, limite haute des recommandations</span><span data-tr="fast">Trop rapide, prévoyez plus de semaines</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>Comment fonctionne l’estimation</h2>
   <p>Les calories d’entretien viennent de l’équation de Mifflin-St Jeor multipliée par un facteur d’activité. Un homme de 35 ans, 90 kg, 178 cm a un métabolisme de base d’environ 1 843 kcal et, peu actif, un entretien d’environ 2 533 kcal. Manger 500 kcal de moins donne environ 2 033 kcal par jour, soit 0,45 kg par semaine : 80 kg seraient atteints en 22 semaines environ, sur le papier.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Déficit quotidien (kcal)</th><th>Déficit hebdomadaire (kcal)</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1 750</td><td dir="ltr">0,23</td><td dir="ltr">0,50</td></tr><tr><td>500</td><td dir="ltr">3 500</td><td dir="ltr">0,45</td><td dir="ltr">1,00</td></tr><tr><td>750</td><td dir="ltr">5 250</td><td dir="ltr">0,68</td><td dir="ltr">1,50</td></tr><tr><td>1 000</td><td dir="ltr">7 000</td><td dir="ltr">0,91</td><td dir="ltr">2,00</td></tr></tbody></table></div>
@@ -152,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Combien perd-on avec 500 kcal de déficit ?</div><div class="faq-a">Environ 0,45 kg par semaine au début selon la règle des 7 700 kcal/kg, mais la perte réelle ralentit généralement.</div></div>
   <div class="faq-item"><div class="faq-q">Peut-on manger sous son métabolisme de base ?</div><div class="faq-a">Un déficit plus faible est plus facile à tenir. Si la cible est en dessous, réduisez le déficit et consultez un professionnel.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi mon poids ne baisse-t-il pas chaque semaine ?</div><div class="faq-a">L’eau, le sel et le contenu digestif font varier le poids. Regardez la tendance sur plusieurs semaines.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel déficit pour perdre 5 kg en 10 semaines ?</div><div class="faq-a">5 × 7 700 ÷ 70 jours ≈ 550 kcal par jour, soit 0,5 kg par semaine : un rythme modéré.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -194,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de déficit calorique","item":"https://calcrely.com/fr/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de déficit calorique","url":"https://calcrely.com/fr/calorie-deficit-calculator.html","description":"Calculateur de déficit calorique gratuit : estimez métabolisme de base et dépense totale avec l’équation de Mifflin-St Jeor.","inLanguage":"fr","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer son déficit calorique ?", "acceptedAnswer": {"@type": "Answer", "text": "Estimez vos calories d’entretien et soustrayez le déficit choisi. Avec 2 533 kcal et 500 kcal de déficit, la cible est d’environ 2 033 kcal par jour."}}, {"@type": "Question", "name": "Combien perd-on avec 500 kcal de déficit ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 0,45 kg par semaine au début selon la règle des 7 700 kcal/kg, mais la perte réelle ralentit généralement."}}, {"@type": "Question", "name": "Peut-on manger sous son métabolisme de base ?", "acceptedAnswer": {"@type": "Answer", "text": "Un déficit plus faible est plus facile à tenir. Si la cible est en dessous, réduisez le déficit et consultez un professionnel."}}, {"@type": "Question", "name": "Pourquoi mon poids ne baisse-t-il pas chaque semaine ?", "acceptedAnswer": {"@type": "Answer", "text": "L’eau, le sel et le contenu digestif font varier le poids. Regardez la tendance sur plusieurs semaines."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer son déficit calorique ?", "acceptedAnswer": {"@type": "Answer", "text": "Estimez vos calories d’entretien et soustrayez le déficit choisi. Avec 2 533 kcal et 500 kcal de déficit, la cible est d’environ 2 033 kcal par jour."}}, {"@type": "Question", "name": "Combien perd-on avec 500 kcal de déficit ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 0,45 kg par semaine au début selon la règle des 7 700 kcal/kg, mais la perte réelle ralentit généralement."}}, {"@type": "Question", "name": "Peut-on manger sous son métabolisme de base ?", "acceptedAnswer": {"@type": "Answer", "text": "Un déficit plus faible est plus facile à tenir. Si la cible est en dessous, réduisez le déficit et consultez un professionnel."}}, {"@type": "Question", "name": "Pourquoi mon poids ne baisse-t-il pas chaque semaine ?", "acceptedAnswer": {"@type": "Answer", "text": "L’eau, le sel et le contenu digestif font varier le poids. Regardez la tendance sur plusieurs semaines."}}, {"@type": "Question", "name": "Quel déficit pour perdre 5 kg en 10 semaines ?", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7 700 ÷ 70 jours ≈ 550 kcal par jour, soit 0,5 kg par semaine : un rythme modéré."}}]}</script>
 </body>
 </html>

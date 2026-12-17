@@ -130,6 +130,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>TMB = 10 × peso (kg) + 6,25 × altura (cm) − 5 × idade + 5 (homens) ou − 161 (mulheres). Manutenção = TMB × fator de atividade. Meta = manutenção − déficit. Perda semanal ≈ déficit × 7 ÷ 7.700 kcal por kg. Semanas = (peso − meta) ÷ perda semanal.</span></p>
 </div>
 
+<!--qdx-->
+<div class="calc" id="qdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Déficit necessário para uma data</h2></div>
+  <p class="desc">Tem uma data em mente? Informe quanto quer perder e em quantas semanas para ver o déficit calórico diário necessário e se esse ritmo é realista.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="qdxU">Unidade</label><select id="qdxU"><option value="kg" selected>kg</option><option value="lb">lb</option></select></div>
+    <div class="field"><label for="qdxL">Peso a perder</label><input id="qdxL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="qdxW">Semanas até a data</label><input id="qdxW" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Déficit diário necessário (kcal)</span><span class="big" id="qdxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Perda por semana</span><b id="qdxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ritmo</span><b id="qdxC">—</b></div>
+    <p class="b3-msg" id="qdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Usa a regra prática de cerca de 7.700 kcal por kg de gordura: déficit diário = peso × 7.700 ÷ (semanas × 7). A maioria das orientações recomenda perder 0,5–1 kg por semana; perder mais rápido é difícil de manter e consome mais músculo. O ritmo costuma desacelerar com o tempo, então trate o resultado como uma estimativa inicial.</span></p>
+  <div hidden><span data-tr="kg">kg</span><span data-tr="lb">lb</span><span data-tr="ok">Ritmo moderado, geralmente sustentável</span><span data-tr="hi">Rápido, no limite superior das recomendações</span><span data-tr="fast">Rápido demais: dê a si mesmo mais semanas</span></div>
+</div>
+<!--/qdx-->
+
 <article class="article"><div class="article-body">
   <h2>Como a estimativa funciona</h2>
   <p>As calorias de manutenção vêm da equação de Mifflin-St Jeor multiplicada por um fator de atividade. Um homem de 35 anos, 90 kg e 178 cm tem TMB de cerca de 1.843 kcal e, com atividade leve, manutenção de cerca de 2.533 kcal. Comer 500 kcal a menos dá cerca de 2.033 kcal por dia, uns 0,45 kg por semana: chegar a 80 kg levaria cerca de 22 semanas no papel.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Déficit diário (kcal)</th><th>Déficit semanal (kcal)</th><th>kg</th><th>lb</th></tr></thead><tbody><tr><td>250</td><td dir="ltr">1.750</td><td dir="ltr">0,23</td><td dir="ltr">0,50</td></tr><tr><td>500</td><td dir="ltr">3.500</td><td dir="ltr">0,45</td><td dir="ltr">1,00</td></tr><tr><td>750</td><td dir="ltr">5.250</td><td dir="ltr">0,68</td><td dir="ltr">1,50</td></tr><tr><td>1.000</td><td dir="ltr">7.000</td><td dir="ltr">0,91</td><td dir="ltr">2,00</td></tr></tbody></table></div>
@@ -152,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Quanto perco com déficit de 500 kcal?</div><div class="faq-a">Cerca de 0,45 kg por semana no início pela regra de 7.700 kcal/kg, mas a perda real costuma desacelerar.</div></div>
   <div class="faq-item"><div class="faq-q">É seguro comer abaixo da TMB?</div><div class="faq-a">Um déficit menor é mais fácil de manter. Se a meta ficar abaixo, reduza o déficit e consulte um profissional.</div></div>
   <div class="faq-item"><div class="faq-q">Por que meu peso não cai toda semana?</div><div class="faq-a">Água, sal e conteúdo intestinal causam oscilações. Observe a tendência ao longo de semanas.</div></div>
+  <div class="faq-item"><div class="faq-q">Que déficit preciso para perder 5 kg em 10 semanas?</div><div class="faq-a">5 × 7.700 ÷ 70 dias ≈ 550 kcal por dia, ou 0,5 kg por semana: um ritmo moderado.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -194,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de déficit calórico","item":"https://calcrely.com/pt/calorie-deficit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de déficit calórico","url":"https://calcrely.com/pt/calorie-deficit-calculator.html","description":"Calculadora de déficit calórico grátis: estime sua taxa metabólica basal e gasto total pela equação de Mifflin-St Jeor.","inLanguage":"pt","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular meu déficit calórico?", "acceptedAnswer": {"@type": "Answer", "text": "Estime as calorias de manutenção e subtraia o déficit escolhido. Com 2.533 kcal e déficit de 500 kcal, a meta é cerca de 2.033 kcal por dia."}}, {"@type": "Question", "name": "Quanto perco com déficit de 500 kcal?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 0,45 kg por semana no início pela regra de 7.700 kcal/kg, mas a perda real costuma desacelerar."}}, {"@type": "Question", "name": "É seguro comer abaixo da TMB?", "acceptedAnswer": {"@type": "Answer", "text": "Um déficit menor é mais fácil de manter. Se a meta ficar abaixo, reduza o déficit e consulte um profissional."}}, {"@type": "Question", "name": "Por que meu peso não cai toda semana?", "acceptedAnswer": {"@type": "Answer", "text": "Água, sal e conteúdo intestinal causam oscilações. Observe a tendência ao longo de semanas."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular meu déficit calórico?", "acceptedAnswer": {"@type": "Answer", "text": "Estime as calorias de manutenção e subtraia o déficit escolhido. Com 2.533 kcal e déficit de 500 kcal, a meta é cerca de 2.033 kcal por dia."}}, {"@type": "Question", "name": "Quanto perco com déficit de 500 kcal?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 0,45 kg por semana no início pela regra de 7.700 kcal/kg, mas a perda real costuma desacelerar."}}, {"@type": "Question", "name": "É seguro comer abaixo da TMB?", "acceptedAnswer": {"@type": "Answer", "text": "Um déficit menor é mais fácil de manter. Se a meta ficar abaixo, reduza o déficit e consulte um profissional."}}, {"@type": "Question", "name": "Por que meu peso não cai toda semana?", "acceptedAnswer": {"@type": "Answer", "text": "Água, sal e conteúdo intestinal causam oscilações. Observe a tendência ao longo de semanas."}}, {"@type": "Question", "name": "Que déficit preciso para perder 5 kg em 10 semanas?", "acceptedAnswer": {"@type": "Answer", "text": "5 × 7.700 ÷ 70 dias ≈ 550 kcal por dia, ou 0,5 kg por semana: um ritmo moderado."}}]}</script>
 </body>
 </html>

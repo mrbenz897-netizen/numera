@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>BMI = 体重（千克）÷ 身高（米）²。范围取自 CDC 表格（医学研究所），以磅为单位，按 1 磅 = 0.45359237 千克换算。目标体重 = 孕前体重 + 范围。“还可增重”将目前增重与总范围比较，未考虑孕周。</span></p>
 </div>
 
+<!--pnx-->
+<div class="calc" id="pnx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>孕期每周体重增长</h2></div>
+  <p class="desc">按孕前 BMI 分组，查看每周建议增重，以及到当前孕周通常累计的增重范围。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pnxC">孕前 BMI</label><select id="pnxC"><option value="u">偏瘦（低于 18.5）</option><option value="n" selected>正常（18.5–24.9）</option><option value="o">超重（25–29.9）</option><option value="b">肥胖（30 及以上）</option></select></div>
+    <div class="field"><label for="pnxW">孕周</label><input id="pnxW" type="number" step="1" min="0" value="24" inputmode="decimal"></div>
+    <div class="field"><label for="pnxU">单位</label><select id="pnxU"><option value="kg" selected>千克</option><option value="lb">磅</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每周增重（孕中期和孕晚期）</span><span class="big" id="pnxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>到本周的通常累计增重</span><b id="pnxS" dir="ltr">—</b></div>
+    <div class="rrow"><span>整个孕期总增重</span><b id="pnxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pnxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>依据美国医学研究所（IOM）单胎妊娠指南：孕早期 13 周内约增重 0.5–2 千克，之后按 BMI 分组每周稳定增长，正常体重约 0.36–0.45 千克，偏瘦稍多，超重和肥胖较少。本周数值是按此模式累计得出；实际增重很少呈直线，请与产科医生沟通个人目标。中国的 BMI 分组（超重 24、肥胖 28）略有不同。双胎范围更高。</span></p>
+  <div hidden><span data-tr="kg">千克</span><span data-tr="lb">磅</span><span data-tr="wk">每周</span></div>
+</div>
+<!--/pnx-->
+
 <article class="article"><div class="article-body">
   <h2>按 BMI 的推荐增重</h2>
   <p>孕期应增加多少体重取决于孕前的体重指数（BMI）。美国 CDC 引用医学研究所的建议，针对单胎和双胎妊娠给出下表中的范围。例如，身高 165 厘米、孕前体重 60 千克的女性 BMI 为 22.0（体重正常），整个孕期应增重 25–35 磅，约 11.3–15.9 千克。三胞胎及以上请咨询医护人员。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>孕前</th><th>BMI</th><th>单胎 (lb / kg)</th><th>双胎 (lb / kg)</th></tr></thead><tbody><tr><td>体重过轻</td><td dir="ltr">< 18.5</td><td dir="ltr">28–40 / 12.7–18.1</td><td dir="ltr">50–62 / 22.7–28.1*</td></tr><tr><td>体重正常</td><td dir="ltr">18.5–24.9</td><td dir="ltr">25–35 / 11.3–15.9</td><td dir="ltr">37–54 / 16.8–24.5</td></tr><tr><td>超重</td><td dir="ltr">25.0–29.9</td><td dir="ltr">15–25 / 6.8–11.3</td><td dir="ltr">31–50 / 14.1–22.7</td></tr><tr><td>肥胖</td><td dir="ltr">30.0+</td><td dir="ltr">11–20 / 5.0–9.1</td><td dir="ltr">25–42 / 11.3–19.1</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">双胎应该增重多少？</div><div class="faq-a">体重正常 37–54 磅，超重 31–50 磅，肥胖 25–42 磅；体重过轻者 CDC 给出 50–62 磅。</div></div>
   <div class="faq-item"><div class="faq-q">需要“一人吃两人补”吗？</div><div class="faq-a">不需要。CDC 表示孕早期通常不需要额外热量，孕中期每天约增加 340 千卡，孕晚期约 450 千卡。</div></div>
   <div class="faq-item"><div class="faq-q">应该输入哪个体重？</div><div class="faq-a">怀孕前的体重，因为推荐值基于孕前 BMI。</div></div>
+  <div class="faq-item"><div class="faq-q">孕期每周应该长多少斤？</div><div class="faq-a">孕中晚期，孕前体重正常者每周约 0.36–0.45 千克（约 0.7–0.9 斤），偏瘦者 0.45–0.59 千克，超重者 0.23–0.32 千克，肥胖者 0.18–0.27 千克。到孕 24 周，正常体重者通常累计增重约 4.5–7 千克。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"孕期体重增长计算器","item":"https://calcrely.com/zh/pregnancy-weight-gain-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"孕期体重增长计算器","url":"https://calcrely.com/zh/pregnancy-weight-gain-calculator.html","description":"免费孕期体重增长计算器：根据孕前 BMI 分类，给出单胎或双胎的推荐总增重（美国 CDC / 医学研究所）、目标体重范围以及目前已增加的体重。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怀孕期间应该增重多少？", "acceptedAnswer": {"@type": "Answer", "text": "单胎：体重过轻 28–40 磅，体重正常 25–35 磅，超重 15–25 磅，肥胖 11–20 磅（CDC / 医学研究所）。"}}, {"@type": "Question", "name": "双胎应该增重多少？", "acceptedAnswer": {"@type": "Answer", "text": "体重正常 37–54 磅，超重 31–50 磅，肥胖 25–42 磅；体重过轻者 CDC 给出 50–62 磅。"}}, {"@type": "Question", "name": "需要“一人吃两人补”吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。CDC 表示孕早期通常不需要额外热量，孕中期每天约增加 340 千卡，孕晚期约 450 千卡。"}}, {"@type": "Question", "name": "应该输入哪个体重？", "acceptedAnswer": {"@type": "Answer", "text": "怀孕前的体重，因为推荐值基于孕前 BMI。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怀孕期间应该增重多少？", "acceptedAnswer": {"@type": "Answer", "text": "单胎：体重过轻 28–40 磅，体重正常 25–35 磅，超重 15–25 磅，肥胖 11–20 磅（CDC / 医学研究所）。"}}, {"@type": "Question", "name": "双胎应该增重多少？", "acceptedAnswer": {"@type": "Answer", "text": "体重正常 37–54 磅，超重 31–50 磅，肥胖 25–42 磅；体重过轻者 CDC 给出 50–62 磅。"}}, {"@type": "Question", "name": "需要“一人吃两人补”吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。CDC 表示孕早期通常不需要额外热量，孕中期每天约增加 340 千卡，孕晚期约 450 千卡。"}}, {"@type": "Question", "name": "应该输入哪个体重？", "acceptedAnswer": {"@type": "Answer", "text": "怀孕前的体重，因为推荐值基于孕前 BMI。"}}, {"@type": "Question", "name": "孕期每周应该长多少斤？", "acceptedAnswer": {"@type": "Answer", "text": "孕中晚期，孕前体重正常者每周约 0.36–0.45 千克（约 0.7–0.9 斤），偏瘦者 0.45–0.59 千克，超重者 0.23–0.32 千克，肥胖者 0.18–0.27 千克。到孕 24 周，正常体重者通常累计增重约 4.5–7 千克。"}}]}</script>
 </body>
 </html>
