@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-3 2-2-2-2 2-3-2-3 2z"/><path d="M9 15l6-6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg></div>
   <h1>增值税计算器 — 含税价与不含税价互算</h1>
   <p>在不含税价格上加上增值税，或计算含税价格中已包含多少增值税。选择所在国家或地区的税率，也可以手动输入任意税率。</p>
-  <p class="t2-upd"><time datetime="2026-12-16">最后更新：2026年12月16日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
   <div class="cur-bar"><label for="curSel" data-i18n="curLabel">货币</label><select id="curSel"><option value="CNY">CNY</option></select><small data-i18n="curNote">请以该货币输入所有金额。仅更改货币标识，不进行任何汇率换算。</small></div>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
@@ -127,6 +127,23 @@
     <div class="rrow"><span>增值税额</span><b id="vtTax">—</b></div>
     <div class="rrow"><span style="font-weight:800;color:var(--ok)">含税价（价税合计）</span><span class="big" id="vtGross">—</span></div>
   </div>
+  <!--vtinv-->
+  <div class="result vt-inv" id="vtInv">
+    <div class="rtitle">多项商品发票</div>
+    <p class="desc" style="margin:4px 0 10px">为每项商品输入数量和单价，上方选择的税率将用于发票总额。</p>
+    <div class="field" style="margin-bottom:10px"><label for="vtInvMode">输入的价格为</label><select id="vtInvMode"><option value="ex" selected>不含税</option><option value="in">含税</option></select></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:6px;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:4px"><span>数量</span><span>单价</span><span></span></div>
+    <div id="vtLines" data-n="3">
+      <div class="vt-line" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:6px;margin-bottom:6px"><input id="vtQ1" class="vtQ" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="2" aria-label="数量"><input id="vtP1" class="vtP" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="50" aria-label="单价"><button type="button" data-vtinv="del" aria-label="删除该项" title="删除该项" style="width:34px;border:1px solid var(--line,#d0d7e2);border-radius:10px;background:var(--card,#fff);color:inherit;cursor:pointer">✕</button></div>
+      <div class="vt-line" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:6px;margin-bottom:6px"><input id="vtQ2" class="vtQ" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="1" aria-label="数量"><input id="vtP2" class="vtP" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="120" aria-label="单价"><button type="button" data-vtinv="del" aria-label="删除该项" title="删除该项" style="width:34px;border:1px solid var(--line,#d0d7e2);border-radius:10px;background:var(--card,#fff);color:inherit;cursor:pointer">✕</button></div>
+      <div class="vt-line" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 34px;gap:6px;margin-bottom:6px"><input id="vtQ3" class="vtQ" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="5" aria-label="数量"><input id="vtP3" class="vtP" type="number" min="0" step="any" style="width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d0d7e2);border-radius:10px;font:inherit;background:var(--card,#fff);color:inherit" value="8" aria-label="单价"><button type="button" data-vtinv="del" aria-label="删除该项" title="删除该项" style="width:34px;border:1px solid var(--line,#d0d7e2);border-radius:10px;background:var(--card,#fff);color:inherit;cursor:pointer">✕</button></div>
+    </div>
+    <button type="button" data-vtinv="add" style="padding:6px 12px;border:1px solid var(--line,#d0d7e2);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit;font-size:.9rem;cursor:pointer">+ 添加一项</button>
+    <div class="rrow"><span>不含税合计</span><b id="vtInvNet">—</b></div>
+    <div class="rrow"><span>税额</span><b id="vtInvTax">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">含税总计</span><span class="big" id="vtInvGross">—</span></div>
+  </div>
+  <!--/vtinv-->
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>加税：税额 = 不含税价 × 税率 ÷ 100，含税价 = 不含税价 + 税额。价税分离：不含税价 = 含税价 ÷（1 + 税率 ÷ 100），税额 = 含税价 − 不含税价。例如税率 13%：1,000 + 130 税额 = 1,130；1,130 ÷ 1.13 = 1,000。</span></p>
 </div>
 
@@ -185,6 +202,7 @@
   <div class="faq-item"><div class="faq-q">为什么不能直接用含税价乘以 13%？</div><div class="faq-a">因为增值税是按不含税价计算的，而不是按含税总价。在税率 13% 的含税价中，税额只占约 11.50%。</div></div>
   <div class="faq-item"><div class="faq-q">列表中的税率是最新的吗？</div><div class="faq-a">列表显示的是常见的标准税率，但税率可能调整，部分商品适用低税率或免税。您随时可以在税率栏中手动输入准确的税率。</div></div>
   <div class="faq-item"><div class="faq-q">计算器会换算货币吗？</div><div class="faq-a">不会。货币菜单只改变结果旁显示的货币符号，所有金额都保持您输入的货币。</div></div>
+  <div class="faq-item"><div class="faq-q">多项商品的发票如何计算增值税？</div><div class="faq-a">每项商品用数量 × 单价，再把各行相加得到不含税合计；税额 = 合计 × 税率 ÷ 100，含税总计 = 合计 + 税额。例如税率 13%：2 × 50 + 1 × 120 + 5 × 8 = 260，税额 33.80，总计 293.80。“多项商品发票”模块最多可计算 30 行，价格可选不含税或含税。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -226,7 +244,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"增值税计算器 — 含税价与不含税价互算","item":"https://calcrely.com/zh/vat-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"增值税计算器 — 含税价与不含税价互算","url":"https://calcrely.com/zh/vat-calculator.html","description":"免费在线增值税计算器：由不含税价计算含税价，或从含税价中分离出增值税（价税分离）。支持中国 13%、9%、6% 以及其他国家和地区的税率。","inLanguage":"zh","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "13% 的增值税怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用不含税价乘以 0.13 得到税额，乘以 1.13 得到含税价。例如 400 × 1.13 = 452，其中 52 为增值税。"}}, {"@type": "Question", "name": "已知含税价，怎么算不含税价？", "acceptedAnswer": {"@type": "Answer", "text": "用含税价除以（1 + 税率）。税率 13% 时除以 1.13，9% 时除以 1.09，6% 时除以 1.06。"}}, {"@type": "Question", "name": "为什么不能直接用含税价乘以 13%？", "acceptedAnswer": {"@type": "Answer", "text": "因为增值税是按不含税价计算的，而不是按含税总价。在税率 13% 的含税价中，税额只占约 11.50%。"}}, {"@type": "Question", "name": "列表中的税率是最新的吗？", "acceptedAnswer": {"@type": "Answer", "text": "列表显示的是常见的标准税率，但税率可能调整，部分商品适用低税率或免税。您随时可以在税率栏中手动输入准确的税率。"}}, {"@type": "Question", "name": "计算器会换算货币吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。货币菜单只改变结果旁显示的货币符号，所有金额都保持您输入的货币。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"增值税计算器 — 含税价与不含税价互算","item":"https://calcrely.com/zh/vat-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"增值税计算器 — 含税价与不含税价互算","url":"https://calcrely.com/zh/vat-calculator.html","description":"免费在线增值税计算器：由不含税价计算含税价，或从含税价中分离出增值税（价税分离）。支持中国 13%、9%、6% 以及其他国家和地区的税率。","inLanguage":"zh","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "13% 的增值税怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "用不含税价乘以 0.13 得到税额，乘以 1.13 得到含税价。例如 400 × 1.13 = 452，其中 52 为增值税。"}}, {"@type": "Question", "name": "已知含税价，怎么算不含税价？", "acceptedAnswer": {"@type": "Answer", "text": "用含税价除以（1 + 税率）。税率 13% 时除以 1.13，9% 时除以 1.09，6% 时除以 1.06。"}}, {"@type": "Question", "name": "为什么不能直接用含税价乘以 13%？", "acceptedAnswer": {"@type": "Answer", "text": "因为增值税是按不含税价计算的，而不是按含税总价。在税率 13% 的含税价中，税额只占约 11.50%。"}}, {"@type": "Question", "name": "列表中的税率是最新的吗？", "acceptedAnswer": {"@type": "Answer", "text": "列表显示的是常见的标准税率，但税率可能调整，部分商品适用低税率或免税。您随时可以在税率栏中手动输入准确的税率。"}}, {"@type": "Question", "name": "计算器会换算货币吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。货币菜单只改变结果旁显示的货币符号，所有金额都保持您输入的货币。"}}, {"@type": "Question", "name": "多项商品的发票如何计算增值税？", "acceptedAnswer": {"@type": "Answer", "text": "每项商品用数量 × 单价，再把各行相加得到不含税合计；税额 = 合计 × 税率 ÷ 100，含税总计 = 合计 + 税额。例如税率 13%：2 × 50 + 1 × 120 + 5 × 8 = 260，税额 33.80，总计 293.80。“多项商品发票”模块最多可计算 30 行，价格可选不含税或含税。"}}]}</script>
 </body>
 </html>

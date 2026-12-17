@@ -1637,12 +1637,47 @@ function vatCalc(){
     preset.value = 'custom'; preset.dataset.last = 'custom';
   }
   const amt = get('vtAmount'), rate = get('vtRate');
+  vtInvCalc();
   if(!(amt >= 0) || !(rate >= 0) || rate > 100){ ['vtNet','vtTax','vtGross'].forEach(id => setT(id, '—')); return; }
   let net, tax, gross;
   if($('vtMode').value === 'remove'){ gross = amt; net = amt / (1 + rate / 100); tax = gross - net; }
   else { net = amt; tax = amt * rate / 100; gross = net + tax; }
   setT('vtNet', money(net)); setT('vtTax', money(tax)); setT('vtGross', money(gross));
 }
+
+/* Multi-item invoice (17 Dec 2026): quantity x unit price per line, VAT at the rate above, prices before or including VAT */
+function vtInvCalc(){
+  const box = $('vtInv'); if(!box) return;
+  const rate = get('vtRate'), inc = $('vtInvMode') && $('vtInvMode').value === 'in';
+  let sum = 0, n = 0, bad = false;
+  box.querySelectorAll('.vt-line').forEach(r => {
+    const q = parseFloat(r.querySelector('.vtQ').value), p = parseFloat(r.querySelector('.vtP').value);
+    if(isNaN(q) && isNaN(p)) return;
+    if(!(q >= 0) || !(p >= 0)){ bad = true; return; }
+    sum += q * p; n++;
+  });
+  if(bad || !(rate >= 0) || rate > 100){ ['vtInvNet','vtInvTax','vtInvGross'].forEach(id => setT(id, '—')); return; }
+  const net = inc ? sum / (1 + rate / 100) : sum, gross = inc ? sum : sum * (1 + rate / 100);
+  setT('vtInvNet', money(net)); setT('vtInvTax', money(gross - net)); setT('vtInvGross', money(gross));
+}
+document.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-vtinv]') : null;
+  if(!t || !$('vtLines')) return;
+  const list = $('vtLines');
+  if(t.dataset.vtinv === 'add'){
+    const rows = list.querySelectorAll('.vt-line'); if(rows.length >= 30) return;
+    const last = rows[rows.length - 1], k = (parseInt(list.dataset.n || rows.length, 10) || rows.length) + 1;
+    list.dataset.n = k;
+    const row = last.cloneNode(true);
+    row.querySelectorAll('input').forEach(inp => { const c = inp.classList.contains('vtQ') ? 'vtQ' : 'vtP'; inp.id = c + k; inp.value = c === 'vtQ' ? '1' : ''; inp.defaultValue = inp.value; });
+    list.appendChild(row); row.querySelector('.vtP').focus();
+  } else if(t.dataset.vtinv === 'del'){
+    const row = t.closest('.vt-line');
+    if(list.querySelectorAll('.vt-line').length > 1) row.remove();
+    else row.querySelectorAll('input').forEach(inp => { inp.value = ''; });
+  }
+  vtInvCalc();
+});
 
 /* ===== Zakat calculator (audited Dec 2026) =====
    zkParseNumber  : the one place where typed text becomes a number (Arabic-Indic and Persian digits, Arabic
