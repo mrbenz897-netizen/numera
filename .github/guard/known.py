@@ -403,6 +403,8 @@ V = [
  ('construction-calculators.html', {'rcLength': 10, 'rcWidth': 8, 'rcPitch': 6}, {'rcArea': 80 * math.sqrt(1.25)}),
  ('construction-calculators.html', {'flLength': 5, 'flWidth': 4, 'flPrice': 20}, {'flArea': 20, 'flCost': 400}),
  ('rebar-weight-calculator.html', {'rbDia': '12', 'rbLen': 12, 'rbCount': 100}, {'rbKgm': A(144 / 162, 0.002), 'rbTotal': A(math.pi / 4 * 0.012 ** 2 * 7850 * 1200, 0.05), 'rbMeters': 1200}),
+ # steel list (17 Dec): defaults Ø12 6 m x20 + Ø8 6 m x30 + Ø16 12 m x10 = 366.96 kg; +10 % = 403.66 kg
+ ('rebar-weight-calculator.html', {'rlAllow': 10}, {'rlNet': A(366.96, 0.06), 'rlTotal': A(403.66, 0.06)}),
  ('land-area-calculator.html', {'lcU': 'm', 'lcX1': 0, 'lcY1': 0, 'lcX2': 42, 'lcY2': 0, 'lcX3': 47, 'lcY3': 31, 'lcX4': -4, 'lcY4': 28}, {'lcM2': 1371, 'lcHa': 0.1371, 'lcDun': 1.371}),
  ('land-area-calculator.html', {'lqU': 'm', 'lqA': 30, 'lqB': 40, 'lqC': 36, 'lqD': 35, 'lqP': 50}, {'lqM2': A(lq, 0.6)}),
  ('land-area-calculator.html', {'ltU': 'm', 'ltA': 30, 'ltB': 40, 'ltC': 50}, {'ltM2': 600, 'ltPer': 120, 'ltAcre': 600 / 4046.8564224}),

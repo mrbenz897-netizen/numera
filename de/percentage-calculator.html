@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
   <h1>Prozentrechner — Prozent einfach berechnen</h1>
   <p>Fünf schnelle Rechner für alle Prozentfragen im Alltag: Rabatte, Trinkgeld, Noten, Preisänderungen, Gehaltserhöhungen und mehr. Zahlen eingeben — das Ergebnis erscheint sofort.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Zuletzt aktualisiert: 16. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 <div class="calc" id="pct">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
@@ -171,6 +171,24 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Grundwert = Prozentwert ÷ Prozentsatz × 100. 45 ÷ 30 × 100 = 150.</span></p>
 </div>
+<!--pctseq-->
+<div class="calc" id="pct-seq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+  <h2>Mehrere Prozente nacheinander (Rabatt auf Rabatt)</h2></div>
+  <p class="desc">Beispiel: 200 um 10 % erhöht und danach um 10 % gesenkt ergibt 198, nicht 200. Für eine Senkung ein Minus eingeben.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pq6a">Ausgangswert</label><input id="pq6a" type="number" value="200" step="any"></div>
+    <div class="field"><label for="pq6b">1. Änderung (%)</label><input id="pq6b" type="number" value="10" step="any"></div>
+    <div class="field"><label for="pq6c">2. Änderung (%)</label><input id="pq6c" type="number" value="-10" step="any"></div>
+    <div class="field"><label for="pq6d">3. Änderung (%, optional)</label><input id="pq6d" type="number" step="any" placeholder="0"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Endwert</span><span class="big" id="pq6r">—</span></div>
+    <div class="rrow"><span>Gesamtänderung (ein gleichwertiger Prozentsatz)</span><b id="pq6t">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jede Änderung bezieht sich auf das Ergebnis der vorherigen: Endwert = Start × (1 + p₁/100) × (1 + p₂/100) × (1 + p₃/100). 200 × 1,10 × 0,90 = 198, also insgesamt −1 %.</span></p>
+</div>
+<!--/pctseq-->
 
 <article class="article"><div class="article-body">
   <h2>Was bedeutet Prozent?</h2>
@@ -224,6 +242,7 @@
   <div class="faq-item"><div class="faq-q">Wie berechne ich eine prozentuale Steigerung?</div><div class="faq-a">Neuen Wert minus alten Wert, geteilt durch den alten Wert, mal 100. Von 40 auf 50: 10 ÷ 40 × 100 = 25 %.</div></div>
   <div class="faq-item"><div class="faq-q">Wie finde ich den ursprünglichen Preis vor dem Rabatt?</div><div class="faq-a">Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 68 € nach 15 % Rabatt waren vorher 68 ÷ 0,85 = 80 €.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Unterschied zwischen Prozent und Prozentpunkten?</div><div class="faq-a">Prozentpunkte sind die einfache Differenz zweier Prozentzahlen (5 % − 4 % = 1 Prozentpunkt). Die prozentuale Veränderung vergleicht relativ (1 ÷ 4 = 25 % mehr).</div></div>
+  <div class="faq-item"><div class="faq-q">Heben sich 10 % Erhöhung und 10 % Senkung auf?</div><div class="faq-a">Nein, denn der zweite Prozentsatz bezieht sich auf einen anderen Grundwert. 200 + 10 % = 220, 220 − 10 % = 198 – insgesamt −1 %. Ebenso ergeben 20 % und danach 10 % Rabatt zusammen 28 %, nicht 30 % (0,8 × 0,9 = 0,72). Der Rechner „Mehrere Prozente nacheinander“ multipliziert die Faktoren für bis zu drei Schritte und zeigt den gleichwertigen Gesamtprozentsatz.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -265,7 +284,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Prozentrechner — Prozent einfach berechnen","item":"https://calcrely.com/de/percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Prozentrechner — Prozent einfach berechnen","url":"https://calcrely.com/de/percentage-calculator.html","description":"Prozentwert = Grundwert × Prozentsatz ÷ 100. Prozentrechner mit Tabelle gängiger Prozente, Prozentsatz, Grundwert, Veränderung und Rabatt. Kostenlos.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich Prozent von einer Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Zahl mal Prozentsatz geteilt durch 100. Beispiel: 20 % von 350 = 350 × 20 ÷ 100 = 70."}}, {"@type": "Question", "name": "Wie viel Prozent sind X von Y?", "acceptedAnswer": {"@type": "Answer", "text": "Teil durch Ganzes mal 100. Beispiel: 18 von 24 = 18 ÷ 24 × 100 = 75 %."}}, {"@type": "Question", "name": "Wie berechne ich eine prozentuale Steigerung?", "acceptedAnswer": {"@type": "Answer", "text": "Neuen Wert minus alten Wert, geteilt durch den alten Wert, mal 100. Von 40 auf 50: 10 ÷ 40 × 100 = 25 %."}}, {"@type": "Question", "name": "Wie finde ich den ursprünglichen Preis vor dem Rabatt?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 68 € nach 15 % Rabatt waren vorher 68 ÷ 0,85 = 80 €."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "acceptedAnswer": {"@type": "Answer", "text": "Prozentpunkte sind die einfache Differenz zweier Prozentzahlen (5 % − 4 % = 1 Prozentpunkt). Die prozentuale Veränderung vergleicht relativ (1 ÷ 4 = 25 % mehr)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Prozentrechner — Prozent einfach berechnen","item":"https://calcrely.com/de/percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Prozentrechner — Prozent einfach berechnen","url":"https://calcrely.com/de/percentage-calculator.html","description":"Prozentwert = Grundwert × Prozentsatz ÷ 100. Prozentrechner mit Tabelle gängiger Prozente, Prozentsatz, Grundwert, Veränderung und Rabatt. Kostenlos.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich Prozent von einer Zahl?", "acceptedAnswer": {"@type": "Answer", "text": "Zahl mal Prozentsatz geteilt durch 100. Beispiel: 20 % von 350 = 350 × 20 ÷ 100 = 70."}}, {"@type": "Question", "name": "Wie viel Prozent sind X von Y?", "acceptedAnswer": {"@type": "Answer", "text": "Teil durch Ganzes mal 100. Beispiel: 18 von 24 = 18 ÷ 24 × 100 = 75 %."}}, {"@type": "Question", "name": "Wie berechne ich eine prozentuale Steigerung?", "acceptedAnswer": {"@type": "Answer", "text": "Neuen Wert minus alten Wert, geteilt durch den alten Wert, mal 100. Von 40 auf 50: 10 ÷ 40 × 100 = 25 %."}}, {"@type": "Question", "name": "Wie finde ich den ursprünglichen Preis vor dem Rabatt?", "acceptedAnswer": {"@type": "Answer", "text": "Teilen Sie den reduzierten Preis durch (1 − Rabatt ÷ 100). 68 € nach 15 % Rabatt waren vorher 68 ÷ 0,85 = 80 €."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Prozent und Prozentpunkten?", "acceptedAnswer": {"@type": "Answer", "text": "Prozentpunkte sind die einfache Differenz zweier Prozentzahlen (5 % − 4 % = 1 Prozentpunkt). Die prozentuale Veränderung vergleicht relativ (1 ÷ 4 = 25 % mehr)."}}, {"@type": "Question", "name": "Heben sich 10 % Erhöhung und 10 % Senkung auf?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, denn der zweite Prozentsatz bezieht sich auf einen anderen Grundwert. 200 + 10 % = 220, 220 − 10 % = 198 – insgesamt −1 %. Ebenso ergeben 20 % und danach 10 % Rabatt zusammen 28 %, nicht 30 % (0,8 × 0,9 = 0,72). Der Rechner „Mehrere Prozente nacheinander“ multipliziert die Faktoren für bis zu drei Schritte und zeigt den gleichwertigen Gesamtprozentsatz."}}]}</script>
 </body>
 </html>

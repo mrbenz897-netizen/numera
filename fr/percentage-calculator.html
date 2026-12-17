@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
   <h1>Calcul pourcentage — calcul augmentation pourcentage, baisse et part</h1>
   <p>Cinq calculateurs rapides pour toutes les questions de pourcentage du quotidien : soldes, pourboires, notes, évolution des prix, augmentations de salaire… Tapez vos nombres, la réponse s’affiche aussitôt.</p>
-  <p class="t2-upd"><time datetime="2026-12-16">Dernière mise à jour : 16 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <div class="calc" id="pct">
   <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
@@ -171,6 +171,24 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Total = partie ÷ pourcentage × 100. 45 ÷ 30 × 100 = 150.</span></p>
 </div>
+<!--pctseq-->
+<div class="calc" id="pct-seq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+  <h2>Pourcentages successifs (remise sur remise)</h2></div>
+  <p class="desc">Exemple : 200 augmenté de 10 % puis diminué de 10 % donne 198, pas 200. Mettez un signe moins pour une baisse.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pq6a">Valeur de départ</label><input id="pq6a" type="number" value="200" step="any"></div>
+    <div class="field"><label for="pq6b">1re variation (%)</label><input id="pq6b" type="number" value="10" step="any"></div>
+    <div class="field"><label for="pq6c">2e variation (%)</label><input id="pq6c" type="number" value="-10" step="any"></div>
+    <div class="field"><label for="pq6d">3e variation (%, facultatif)</label><input id="pq6d" type="number" step="any" placeholder="0"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valeur finale</span><span class="big" id="pq6r">—</span></div>
+    <div class="rrow"><span>Variation totale (un pourcentage équivalent)</span><b id="pq6t">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque variation s’applique au résultat de la précédente : final = départ × (1 + p₁/100) × (1 + p₂/100) × (1 + p₃/100). 200 × 1,10 × 0,90 = 198, soit −1 % au total.</span></p>
+</div>
+<!--/pctseq-->
 
 <article class="article"><div class="article-body">
   <h2>Qu’est-ce qu’un pourcentage ?</h2>
@@ -223,6 +241,7 @@
   <div class="faq-item"><div class="faq-q">Comment calculer une augmentation en pourcentage ?</div><div class="faq-a">Valeur finale moins valeur initiale, divisée par la valeur initiale, fois 100. De 40 à 50 : 10 ÷ 40 × 100 = 25 %.</div></div>
   <div class="faq-item"><div class="faq-q">Comment retrouver le prix avant remise ?</div><div class="faq-a">Divisez le prix soldé par (1 − remise ÷ 100). Un prix de 68 € après 15 % de remise valait 68 ÷ 0,85 = 80 €.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle différence entre pourcentage et point de pourcentage ?</div><div class="faq-a">Les points sont la simple différence entre deux pourcentages (5 % − 4 % = 1 point). Le taux d’évolution les compare en relatif (1 ÷ 4 = 25 % de plus).</div></div>
+  <div class="faq-item"><div class="faq-q">Une hausse de 10 % puis une baisse de 10 % s’annulent-elles ?</div><div class="faq-a">Non, car le second pourcentage porte sur une autre base. 200 + 10 % = 220, puis 220 − 10 % = 198 : −1 % au total. De même, deux remises de 20 % puis 10 % font 28 %, pas 30 % (0,8 × 0,9 = 0,72). L’outil « Pourcentages successifs » multiplie les coefficients sur trois étapes au plus et donne le pourcentage global équivalent.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -264,7 +283,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul de pourcentage","item":"https://calcrely.com/fr/percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul de pourcentage","url":"https://calcrely.com/fr/percentage-calculator.html","description":"X % d’un nombre = nombre × X ÷ 100. Calculateur de pourcentage avec tableau des pourcentages courants, évolution, taux et valeur initiale. Gratuit.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le pourcentage d’un nombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez le nombre par le pourcentage puis divisez par 100. Exemple : 20 % de 350 = 350 × 20 ÷ 100 = 70."}}, {"@type": "Question", "name": "Comment savoir quel pourcentage représente un nombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la partie par le total et multipliez par 100. Exemple : 18 sur 24 = 18 ÷ 24 × 100 = 75 %."}}, {"@type": "Question", "name": "Comment calculer une augmentation en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Valeur finale moins valeur initiale, divisée par la valeur initiale, fois 100. De 40 à 50 : 10 ÷ 40 × 100 = 25 %."}}, {"@type": "Question", "name": "Comment retrouver le prix avant remise ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le prix soldé par (1 − remise ÷ 100). Un prix de 68 € après 15 % de remise valait 68 ÷ 0,85 = 80 €."}}, {"@type": "Question", "name": "Quelle différence entre pourcentage et point de pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Les points sont la simple différence entre deux pourcentages (5 % − 4 % = 1 point). Le taux d’évolution les compare en relatif (1 ÷ 4 = 25 % de plus)."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul de pourcentage","item":"https://calcrely.com/fr/percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calcul de pourcentage","url":"https://calcrely.com/fr/percentage-calculator.html","description":"X % d’un nombre = nombre × X ÷ 100. Calculateur de pourcentage avec tableau des pourcentages courants, évolution, taux et valeur initiale. Gratuit.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le pourcentage d’un nombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez le nombre par le pourcentage puis divisez par 100. Exemple : 20 % de 350 = 350 × 20 ÷ 100 = 70."}}, {"@type": "Question", "name": "Comment savoir quel pourcentage représente un nombre ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la partie par le total et multipliez par 100. Exemple : 18 sur 24 = 18 ÷ 24 × 100 = 75 %."}}, {"@type": "Question", "name": "Comment calculer une augmentation en pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Valeur finale moins valeur initiale, divisée par la valeur initiale, fois 100. De 40 à 50 : 10 ÷ 40 × 100 = 25 %."}}, {"@type": "Question", "name": "Comment retrouver le prix avant remise ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le prix soldé par (1 − remise ÷ 100). Un prix de 68 € après 15 % de remise valait 68 ÷ 0,85 = 80 €."}}, {"@type": "Question", "name": "Quelle différence entre pourcentage et point de pourcentage ?", "acceptedAnswer": {"@type": "Answer", "text": "Les points sont la simple différence entre deux pourcentages (5 % − 4 % = 1 point). Le taux d’évolution les compare en relatif (1 ÷ 4 = 25 % de plus)."}}, {"@type": "Question", "name": "Une hausse de 10 % puis une baisse de 10 % s’annulent-elles ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, car le second pourcentage porte sur une autre base. 200 + 10 % = 220, puis 220 − 10 % = 198 : −1 % au total. De même, deux remises de 20 % puis 10 % font 28 %, pas 30 % (0,8 × 0,9 = 0,72). L’outil « Pourcentages successifs » multiplie les coefficients sur trois étapes au plus et donne le pourcentage global équivalent."}}]}</script>
 </body>
 </html>

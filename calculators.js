@@ -2309,6 +2309,18 @@ function pctPageCalc(){
   else { setT('pq3r', '—'); setT('pq3d', '—'); }
   const a4 = get('pq4a'), b4 = get('pq4b'); setT('pq4up', n(a4 * (1 + b4 / 100), 4)); setT('pq4dn', n(a4 * (1 - b4 / 100), 4));
   const a5 = get('pq5a'), b5 = get('pq5b'); setT('pq5r', b5 ? n(a5 / b5 * 100, 4) : '—');
+
+  /* successive changes (17 Dec 2026): blank steps count as 0 %; a step below -100 % is rejected */
+  if($('pq6r')){
+    const st = ['pq6b', 'pq6c', 'pq6d'].map(id => $(id) && $(id).value !== '' ? get(id) : 0), a6 = get('pq6a');
+    if(st.some(p => !isFinite(p) || p < -100) || !isFinite(a6)){ setT('pq6r', '—'); setT('pq6t', '—'); }
+    else {
+      const f = st.reduce((m, p) => m * (1 + p / 100), 1), ch = (f - 1) * 100, chr = Math.round(ch * 1e8) / 1e8;
+      setT('pq6r', n(a6 * f, 4));
+      const pt = (chr > 0 ? '+' : chr < 0 ? '−' : '') + n(Math.abs(chr), 4) + '%';
+      setT('pq6t', pageLangCode() === 'ar' ? '\u2066' + pt + '\u2069' : pt);
+    }
+  }
 }
 /* Age calculator */
 /* Age page (upgraded 17 Dec 2026): Gregorian or Hijri (Umm al-Qura) birth date, Hijri age, nominal age (zh),
@@ -2751,7 +2763,45 @@ function rebarCalc(){
   setT('rbPerTon', d > 0 && len > 0 ? f(1000 / bar, 1) + ' ' + tr('rbBars') : '—');
   setT('rbMeters', ok ? f(len * n, 1) + ' ' + tr('rbM') : '—');
   setT('rbCost', ok && price > 0 ? money(total / 1000 * price) : '—');
+  rlCalc();
 }
+/* steel list (17 Dec 2026): several positions, each = kg/m(d) x length x count; allowance % is the user's own assumption */
+function rlCalc(){
+  const box = $('rlList'); if(!box) return;
+  const allow = $('rlAllow') && $('rlAllow').value !== '' ? get('rlAllow') : 0, price = get('rbPrice');
+  const f = (v, dd) => isFinite(v) ? v.toLocaleString(pageLangCode() === 'ar' ? 'en-US' : curLocale(), {minimumFractionDigits: dd, maximumFractionDigits: dd}) : '—';
+  let net = 0, n = 0, bad = false;
+  box.querySelectorAll('.rl-line').forEach(r => {
+    const d = parseFloat(r.querySelector('.rlD').value), L = parseFloat(r.querySelector('.rlL').value), c = parseFloat(r.querySelector('.rlN').value);
+    if(isNaN(L) && isNaN(c)) return;
+    if(!(d > 0) || !(L >= 0) || !(c >= 0)){ bad = true; return; }
+    net += Math.PI / 4 * d * d * 7850 / 1e6 * L * c; n++;
+  });
+  if(bad || !n || !(allow >= 0) || allow > 100){ ['rlNet','rlExtra','rlTotal','rlTons','rlCost'].forEach(id => setT(id, '—')); return; }
+  const extra = net * allow / 100, total = net + extra;
+  setT('rlNet', f(net, 1) + ' ' + tr('rbKg')); setT('rlExtra', f(extra, 1) + ' ' + tr('rbKg'));
+  setT('rlTotal', f(total, 1) + ' ' + tr('rbKg')); setT('rlTons', f(total / 1000, 3) + ' ' + tr('rbTon'));
+  setT('rlCost', price > 0 ? money(total / 1000 * price) : '—');
+}
+document.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-rlist]') : null;
+  if(!t || !$('rlLines')) return;
+  const list = $('rlLines');
+  if(t.dataset.rlist === 'add'){
+    const rows = list.querySelectorAll('.rl-line'); if(rows.length >= 30) return;
+    const last = rows[rows.length - 1], k = (parseInt(list.dataset.n || rows.length, 10) || rows.length) + 1;
+    list.dataset.n = k;
+    const row = last.cloneNode(true), sel = row.querySelector('.rlD');
+    sel.id = 'rlD' + k; sel.value = last.querySelector('.rlD').value;
+    row.querySelectorAll('input').forEach(inp => { const c = inp.classList.contains('rlL') ? 'rlL' : 'rlN'; inp.id = c + k; inp.value = c === 'rlL' ? '12' : ''; inp.defaultValue = inp.value; });
+    list.appendChild(row); row.querySelector('.rlN').focus();
+  } else if(t.dataset.rlist === 'del'){
+    const row = t.closest('.rl-line');
+    if(list.querySelectorAll('.rl-line').length > 1) row.remove();
+    else row.querySelectorAll('input').forEach(inp => { inp.value = ''; });
+  }
+  rlCalc();
+});
 
 // ===== BATCH 21 (engineers: bricks/blocks, concrete mix, plaster, tiles) =====
 const BK_PRESET = {eg: [25, 12, 6], blk20: [40, 20, 20], blk15: [40, 15, 20], blk10: [40, 10, 20], nf: [24, 11.5, 7.1], us: [19.4, 9.2, 5.7]};
