@@ -121,6 +121,30 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>النسبة الموزونة = الثانوية × وزنها ÷ 100 + القدرات × وزنها ÷ 100 + التحصيلي × وزنه ÷ 100، ويجب أن يكون مجموع الأوزان 100%. مثال بأوزان 30/30/40: 92 × 0.30 + 88 × 0.30 + 85 × 0.40 = 27.6 + 26.4 + 34.0 = 88.00%.</span></p>
 </div>
 
+<!--wfx-->
+<div class="calc" id="wfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>درجة التحصيلي المطلوبة</h2></div>
+  <p class="desc">عندك نسبة الثانوية ودرجة القدرات؟ اعرف درجة التحصيلي التي توصلك إلى النسبة الموزونة التي تريدها.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wfxH">نسبة الثانوية</label><input id="wfxH" type="number" step="any" min="0" value="95" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wfxQ">درجة القدرات</label><input id="wfxQ" type="number" step="any" min="0" value="80" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wfxW1">وزن الثانوية (%)</label><input id="wfxW1" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wfxW2">وزن القدرات (%)</label><input id="wfxW2" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wfxW3">وزن التحصيلي (%)</label><input id="wfxW3" type="number" step="any" min="0" value="40" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="wfxT">النسبة الموزونة المستهدفة</label><input id="wfxT" type="number" step="any" min="0" value="90" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">درجة التحصيلي المطلوبة</span><span class="big" id="wfxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>أعلى نسبة موزونة ممكنة (تحصيلي 100)</span><b id="wfxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>النتيجة</span><b id="wfxS">—</b></div>
+    <p class="b3-msg" id="wfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>التحصيلي المطلوب = (النسبة المستهدفة − الثانوية × وزنها − القدرات × وزنها) ÷ وزن التحصيلي. ومجموع الأوزان يجب أن يساوي 100، وتأكد من أوزان جامعتك وكليتك لأنها تختلف.</span></p>
+  <div hidden><span data-tr="ok">ممكن الوصول إليها</span><span data-tr="no">غير ممكنة بهذه الأوزان</span><span data-tr="done">وصلت إليها بالفعل</span></div>
+</div>
+<!--/wfx-->
+
 <article class="article"><div class="article-body">
   <h2>ما هي النسبة الموزونة؟</h2>
   <p>النسبة الموزونة درجة واحدة تستخدمها الجامعات السعودية لترتيب المتقدمين. فبدلًا من النظر إلى نسبة الثانوية وحدها، تجمع ثلاث نتائج، تُضرب كل منها في وزن محدد: نسبة الثانوية العامة، ودرجة اختبار القدرات العامة، ودرجة الاختبار التحصيلي.</p>
@@ -167,6 +191,7 @@
   <div class="faq-item"><div class="faq-q">ماذا لو كان تخصصي لا يشترط التحصيلي؟</div><div class="faq-a">اختر نظام 50% / 50%، أو أدخل أوزانًا مخصصة واجعل وزن التحصيلي 0%.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا تظهر رسالة تنبيه في الحاسبة؟</div><div class="faq-a">يجب أن يكون مجموع الأوزان 100% بالضبط، وأن تكون كل درجة بين 0 و100. صحّح القيم لتظهر النتيجة.</div></div>
   <div class="faq-item"><div class="faq-q">هل النسبة الموزونة المرتفعة تضمن القبول؟</div><div class="faq-a">لا. يعتمد القبول على عدد المقاعد ودرجات المتقدمين الآخرين، والنسب الدنيا تتغير كل عام.</div></div>
+  <div class="faq-item"><div class="faq-q">كم أحتاج في التحصيلي لنسبة موزونة 90؟</div><div class="faq-a">مع ثانوية 95 بالمئة وقدرات 80 وأوزان 30/30/40: (90 − 28.5 − 24) ÷ 0.4 = 93.75. وأعلى نسبة ممكنة بهذه الدرجات 92.5.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -209,6 +234,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة النسبة الموزونة (الجامعات السعودية)","item":"https://calcrely.com/ar/weighted-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة النسبة الموزونة (الجامعات السعودية)","url":"https://calcrely.com/ar/weighted-percentage-calculator.html","description":"احسب نسبتك الموزونة للقبول في الجامعات السعودية من نسبة الثانوية ودرجة القدرات والتحصيلي، بأوزان 30/30/40 أو 40/30/30 أو أوزان تختارها بنفسك.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب النسبة الموزونة 30 30 40؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب نسبة الثانوية في 0.30، ودرجة القدرات في 0.30، ودرجة التحصيلي في 0.40، ثم اجمع النتائج الثلاث."}}, {"@type": "Question", "name": "هل الأوزان واحدة في كل الجامعات؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تختلف الأوزان من جامعة لأخرى، وأحيانًا بين التخصصات داخل الجامعة نفسها، فتأكد منها دائمًا في موقع القبول الرسمي."}}, {"@type": "Question", "name": "ماذا لو كان تخصصي لا يشترط التحصيلي؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر نظام 50% / 50%، أو أدخل أوزانًا مخصصة واجعل وزن التحصيلي 0%."}}, {"@type": "Question", "name": "لماذا تظهر رسالة تنبيه في الحاسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "يجب أن يكون مجموع الأوزان 100% بالضبط، وأن تكون كل درجة بين 0 و100. صحّح القيم لتظهر النتيجة."}}, {"@type": "Question", "name": "هل النسبة الموزونة المرتفعة تضمن القبول؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يعتمد القبول على عدد المقاعد ودرجات المتقدمين الآخرين، والنسب الدنيا تتغير كل عام."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب النسبة الموزونة 30 30 40؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب نسبة الثانوية في 0.30، ودرجة القدرات في 0.30، ودرجة التحصيلي في 0.40، ثم اجمع النتائج الثلاث."}}, {"@type": "Question", "name": "هل الأوزان واحدة في كل الجامعات؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. تختلف الأوزان من جامعة لأخرى، وأحيانًا بين التخصصات داخل الجامعة نفسها، فتأكد منها دائمًا في موقع القبول الرسمي."}}, {"@type": "Question", "name": "ماذا لو كان تخصصي لا يشترط التحصيلي؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر نظام 50% / 50%، أو أدخل أوزانًا مخصصة واجعل وزن التحصيلي 0%."}}, {"@type": "Question", "name": "لماذا تظهر رسالة تنبيه في الحاسبة؟", "acceptedAnswer": {"@type": "Answer", "text": "يجب أن يكون مجموع الأوزان 100% بالضبط، وأن تكون كل درجة بين 0 و100. صحّح القيم لتظهر النتيجة."}}, {"@type": "Question", "name": "هل النسبة الموزونة المرتفعة تضمن القبول؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يعتمد القبول على عدد المقاعد ودرجات المتقدمين الآخرين، والنسب الدنيا تتغير كل عام."}}, {"@type": "Question", "name": "كم أحتاج في التحصيلي لنسبة موزونة 90؟", "acceptedAnswer": {"@type": "Answer", "text": "مع ثانوية 95 بالمئة وقدرات 80 وأوزان 30/30/40: (90 − 28.5 − 24) ÷ 0.4 = 93.75. وأعلى نسبة ممكنة بهذه الدرجات 92.5."}}]}</script>
 </body>
 </html>

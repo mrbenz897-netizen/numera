@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>التوزيع المطلوب = رصيد الحساب في 31 ديسمبر من العام السابق ÷ فترة التوزيع لعمرك من جدول العمر الموحد (الجدول III في النشرة 590-B). العام القادم: (الرصيد − التوزيع) × (1 + النمو) ÷ معامل العمر التالي.</span></p>
 </div>
 
+<!--rdq-->
+<div class="calc" id="rdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>التوزيع الإلزامي بعد استقطاع الضريبة</h2></div>
+  <p class="desc">اعرف المبلغ الذي يصل فعلًا إلى حسابك بعد الاستقطاع الفيدرالي واستقطاع الولاية، إجمالًا وشهريًا.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rdqA">مبلغ التوزيع الإلزامي</label><input id="rdqA" type="number" step="any" min="0" value="10000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rdqF">الاستقطاع الفيدرالي (%)</label><input id="rdqF" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rdqS">استقطاع الولاية (%)</label><input id="rdqS" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الصافي بعد الاستقطاع</span><span class="big" id="rdqN" dir="ltr">—</span></div>
+    <div class="rrow"><span>إجمالي المستقطع</span><b id="rdqW" dir="ltr">—</b></div>
+    <div class="rrow"><span>الصافي شهريًا إذا وُزّع على 12 شهرًا</span><b id="rdqM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المستقطع = التوزيع × (النسبة الفيدرالية + نسبة الولاية). توزيعات حساب IRA يُستقطع منها افتراضيًا 10 بالمئة فيدراليًا ما لم تختر نسبة أخرى في نموذج <span dir="ltr">W-4R</span> من 0 إلى 100 بالمئة. والاستقطاع دفعة مقدمة، والضريبة الحقيقية تُسوّى في الإقرار.</span></p>
+</div>
+<!--/rdq-->
+
 <article class="article"><div class="article-body">
   <h2>من يلزمه التوزيع المطلوب</h2>
   <p>تحدد النشرة 590-B سن البدء الإلزامي بـ 73 عامًا للسنوات الضريبية 2023 وما بعدها. أول توزيع يكون عن السنة التي تبلغ فيها 73، وما بعده مستحق بحلول 31 ديسمبر من كل عام. ولا تخضع حسابات Roth IRA للتوزيع المطلوب ما دام مالكها الأصلي حيًا.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>العمر</th><th>فترة التوزيع (جدول العمر الموحد)</th><th>التوزيع لكل 100,000</th></tr></thead><tbody><tr><td>73</td><td dir="ltr">26.5</td><td dir="ltr">3,773.58</td></tr><tr><td>75</td><td dir="ltr">24.6</td><td dir="ltr">4,065.04</td></tr><tr><td>80</td><td dir="ltr">20.2</td><td dir="ltr">4,950.50</td></tr><tr><td>85</td><td dir="ltr">16.0</td><td dir="ltr">6,250.00</td></tr><tr><td>90</td><td dir="ltr">12.2</td><td dir="ltr">8,196.72</td></tr><tr><td>95</td><td dir="ltr">8.9</td><td dir="ltr">11,235.96</td></tr><tr><td>100</td><td dir="ltr">6.4</td><td dir="ltr">15,625.00</td></tr></tbody></table></div>
@@ -147,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">في أي عمر يبدأ التوزيع المطلوب؟</div><div class="faq-a">للسنوات الضريبية 2023 وما بعدها تحدده مصلحة الضرائب بـ 73 عامًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل لحسابات Roth IRA توزيع مطلوب؟</div><div class="faq-a">لا، ما دام المالك الأصلي حيًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكنني سحب أكثر من المطلوب؟</div><div class="faq-a">نعم. التوزيع المطلوب حد أدنى، وأي سحب إضافي يُعامل ضريبيًا كتوزيع عادي.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يُستقطع من التوزيع الإلزامي للضريبة؟</div><div class="faq-a">في حساب IRA تُستقطع 10 بالمئة فيدراليًا افتراضيًا ما لم تختر نسبة أخرى، وكثير من الولايات تضيف نسبتها. توزيع 10,000 مع 10 بالمئة فيدرالي و5 بالمئة للولاية يصرف 8,500.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الحد الأدنى للتوزيع المطلوب (RMD)","item":"https://calcrely.com/ar/rmd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة الحد الأدنى للتوزيع المطلوب (RMD)","url":"https://calcrely.com/ar/rmd-calculator.html","description":"حاسبة RMD مجانية: اقسم رصيد حساب IRA أو 401(k) في 31 ديسمبر على معامل جدول العمر الموحد من مصلحة الضرائب الأمريكية لتعرف الحد الأدنى المطلوب سحبه هذا العام.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب التوزيع المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم رصيد الحساب في 31 ديسمبر من العام الماضي على فترة التوزيع لعمرك في جدول العمر الموحد. عند 75 عامًا المعامل 24.6، فرصيد 500,000 يعطي نحو 20,325."}}, {"@type": "Question", "name": "في أي عمر يبدأ التوزيع المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "للسنوات الضريبية 2023 وما بعدها تحدده مصلحة الضرائب بـ 73 عامًا."}}, {"@type": "Question", "name": "هل لحسابات Roth IRA توزيع مطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، ما دام المالك الأصلي حيًا."}}, {"@type": "Question", "name": "هل يمكنني سحب أكثر من المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. التوزيع المطلوب حد أدنى، وأي سحب إضافي يُعامل ضريبيًا كتوزيع عادي."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب التوزيع المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم رصيد الحساب في 31 ديسمبر من العام الماضي على فترة التوزيع لعمرك في جدول العمر الموحد. عند 75 عامًا المعامل 24.6، فرصيد 500,000 يعطي نحو 20,325."}}, {"@type": "Question", "name": "في أي عمر يبدأ التوزيع المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "للسنوات الضريبية 2023 وما بعدها تحدده مصلحة الضرائب بـ 73 عامًا."}}, {"@type": "Question", "name": "هل لحسابات Roth IRA توزيع مطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، ما دام المالك الأصلي حيًا."}}, {"@type": "Question", "name": "هل يمكنني سحب أكثر من المطلوب؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. التوزيع المطلوب حد أدنى، وأي سحب إضافي يُعامل ضريبيًا كتوزيع عادي."}}, {"@type": "Question", "name": "كم يُستقطع من التوزيع الإلزامي للضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "في حساب IRA تُستقطع 10 بالمئة فيدراليًا افتراضيًا ما لم تختر نسبة أخرى، وكثير من الولايات تضيف نسبتها. توزيع 10,000 مع 10 بالمئة فيدرالي و5 بالمئة للولاية يصرف 8,500."}}]}</script>
 </body>
 </html>

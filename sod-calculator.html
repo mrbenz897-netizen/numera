@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Lawn area = length × width. Area to order = lawn area × (1 + extra ÷ 100). Pieces = area to order ÷ area of one piece, rounded up; a 16 × 24 in slab is 2.67 ft² and a 2 × 5 ft roll is 10 ft². Pallets = area to order ÷ pallet coverage, rounded up. Cost = area to order × price per ft² or m².</span></p>
 </div>
 
+<!--sdq-->
+<div class="calc" id="sdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Round and Triangular Lawn Areas</h2></div>
+  <p class="desc">Add a circular bed or a triangular corner to your lawn area. Use the same unit for every length; the result is in that unit squared.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdqD">Circle diameter (0 = none)</label><input id="sdqD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="sdqB">Triangle base (0 = none)</label><input id="sdqB" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="sdqH">Triangle height</label><input id="sdqH" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Total extra area</span><span class="big" id="sdqS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Circle area</span><b id="sdqC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Triangle area</span><b id="sdqT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Circle = π × diameter² ÷ 4; triangle = base × height ÷ 2, where the height is measured at a right angle to the base. Add the total to the rectangle above, then add your cutting allowance.</span></p>
+</div>
+<!--/sdq-->
+
 <article class="article"><div class="article-body">
   <h2>Worked example</h2>
   <p>A 30 × 20 ft lawn is 600 ft². With 5 % extra you order 630 ft²: 237 slabs of 16 × 24 in, or 63 rolls of 2 × 5 ft. If a pallet covers 450 ft², that is 1.4 pallets, so 2 pallets, or 1 pallet plus loose pieces if your supplier sells them. In metric, a 10 × 6 m lawn is 60 m²; with 5 % extra that is 63 m², or 63 rolls of 1 m².</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Lawn area</th><th>With 5 % extra</th><th>16 × 24 in slabs</th><th>2 × 5 ft rolls</th><th>1 m² rolls</th></tr></thead><tbody><tr><td>200 ft²</td><td dir="ltr">210 ft²</td><td dir="ltr">79</td><td dir="ltr">21</td><td dir="ltr">20</td></tr><tr><td>500 ft²</td><td dir="ltr">525 ft²</td><td dir="ltr">197</td><td dir="ltr">53</td><td dir="ltr">49</td></tr><tr><td>1,000 ft²</td><td dir="ltr">1,050 ft²</td><td dir="ltr">394</td><td dir="ltr">105</td><td dir="ltr">98</td></tr><tr><td>2,000 ft²</td><td dir="ltr">2,100 ft²</td><td dir="ltr">788</td><td dir="ltr">210</td><td dir="ltr">196</td></tr><tr><td>20 m²</td><td dir="ltr">21.00 m²</td><td dir="ltr">85</td><td dir="ltr">23</td><td dir="ltr">21</td></tr><tr><td>50 m²</td><td dir="ltr">52.50 m²</td><td dir="ltr">212</td><td dir="ltr">57</td><td dir="ltr">53</td></tr><tr><td>100 m²</td><td dir="ltr">105.00 m²</td><td dir="ltr">424</td><td dir="ltr">114</td><td dir="ltr">105</td></tr><tr><td>250 m²</td><td dir="ltr">262.50 m²</td><td dir="ltr">1,060</td><td dir="ltr">283</td><td dir="ltr">263</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">How many square feet is a pallet of sod?</div><div class="faq-a">It depends on the farm, the grass and the piece size. Use the coverage printed on your supplier’s quote and enter it in the pallet field.</div></div>
   <div class="faq-item"><div class="faq-q">How big is a piece of sod?</div><div class="faq-a">Common sizes include 16 × 24 in slabs (2.67 ft²) and 2 × 5 ft rolls (10 ft²); metric turf rolls are often 1 m². Check the size with your supplier.</div></div>
   <div class="faq-item"><div class="faq-q">How much extra sod should I order?</div><div class="faq-a">A small extra covers cuts along edges and beds. The default is 5 %; lawns with many curves need more.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I measure a round or triangular lawn for sod?</div><div class="faq-a">For a circle, measure across the middle: a 10 ft circle is about 78.5 ft². For a triangle, multiply the base by the height and halve it: 8 × 6 ÷ 2 = 24.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -190,6 +211,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Sod Calculator (Turf Slabs, Rolls and Pallets)","item":"https://calcrely.com/sod-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Sod Calculator (Turf Slabs, Rolls and Pallets)","url":"https://calcrely.com/sod-calculator.html","description":"Sod calculator: enter the lawn size to get the area to order with extra, how many slabs or rolls of turf, how many pallets and the estimated cost, in ft² or m².","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much sod do I need for 1,000 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "With 5 % extra, 1,050 ft²: 394 slabs of 16 × 24 in or 105 rolls of 10 ft². At 450 ft² per pallet that is 2.33 pallets, so 3 pallets."}}, {"@type": "Question", "name": "How many square feet is a pallet of sod?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the farm, the grass and the piece size. Use the coverage printed on your supplier’s quote and enter it in the pallet field."}}, {"@type": "Question", "name": "How big is a piece of sod?", "acceptedAnswer": {"@type": "Answer", "text": "Common sizes include 16 × 24 in slabs (2.67 ft²) and 2 × 5 ft rolls (10 ft²); metric turf rolls are often 1 m². Check the size with your supplier."}}, {"@type": "Question", "name": "How much extra sod should I order?", "acceptedAnswer": {"@type": "Answer", "text": "A small extra covers cuts along edges and beds. The default is 5 %; lawns with many curves need more."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much sod do I need for 1,000 square feet?", "acceptedAnswer": {"@type": "Answer", "text": "With 5 % extra, 1,050 ft²: 394 slabs of 16 × 24 in or 105 rolls of 10 ft². At 450 ft² per pallet that is 2.33 pallets, so 3 pallets."}}, {"@type": "Question", "name": "How many square feet is a pallet of sod?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the farm, the grass and the piece size. Use the coverage printed on your supplier’s quote and enter it in the pallet field."}}, {"@type": "Question", "name": "How big is a piece of sod?", "acceptedAnswer": {"@type": "Answer", "text": "Common sizes include 16 × 24 in slabs (2.67 ft²) and 2 × 5 ft rolls (10 ft²); metric turf rolls are often 1 m². Check the size with your supplier."}}, {"@type": "Question", "name": "How much extra sod should I order?", "acceptedAnswer": {"@type": "Answer", "text": "A small extra covers cuts along edges and beds. The default is 5 %; lawns with many curves need more."}}, {"@type": "Question", "name": "How do I measure a round or triangular lawn for sod?", "acceptedAnswer": {"@type": "Answer", "text": "For a circle, measure across the middle: a 10 ft circle is about 78.5 ft². For a triangle, multiply the base by the height and halve it: 8 × 6 ÷ 2 = 24."}}]}</script>
 </body>
 </html>

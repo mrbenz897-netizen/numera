@@ -129,6 +129,25 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Прибыль = цена продажи − база − расходы. Долгосрочная прибыль ложится поверх обычного дохода: часть ниже порога 0 % не облагается, до порога 15 % — 15 %, выше — 20 %. Краткосрочно = налог на (доход + прибыль) − налог на доход (шкалы 2026/2027). NIIT = 3,8 % × меньшее из прибыли и превышения MAGI над 200 000 (одинокий/глава), 250 000 (совместно) или 125 000 (раздельно).</span></p>
 </div>
 
+<!--cgx-->
+<div class="calc" id="cgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Когда доход станет долгосрочным?</h2></div>
+  <p class="desc">Введите дату покупки и узнайте первый день, когда продажа облагается по ставкам США для долгосрочного прироста капитала.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgxP">Дата покупки</label><input id="cgxP" type="date" value="2026-03-15"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Первая дата долгосрочной продажи</span><span class="big" id="cgxD">—</span></div>
+    <div class="rrow"><span>Осталось ждать дней</span><b id="cgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Статус сегодня</span><b id="cgxS">—</b></div>
+    <p class="b3-msg" id="cgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Актив нужно держать больше года. Срок начинается со следующего дня после покупки и включает день продажи, поэтому первый долгосрочный день — следующий после годовщины сделки (публикация IRS 550). Унаследованное имущество всегда считается долгосрочным.</span></p>
+  <div hidden><span data-tr="y">Уже долгосрочный</span><span data-tr="n">Пока краткосрочный</span></div>
+</div>
+<!--/cgx-->
+
 <article class="article"><div class="article-body">
   <h2>Долгосрочный и краткосрочный прирост</h2>
   <p>IRS считает актив, которым владели больше года, долгосрочным; год и меньше — краткосрочным, он облагается как зарплата. Большая часть долгосрочной прибыли облагается по 0, 15 или 20 %. В 2026 году одинокий платит 0 %, пока налогооблагаемый доход не выше 49 450. При прочем доходе 80 000 долгосрочная прибыль 30 000 стоит 4 500 (15 %), а 10 000 краткосрочной — 2 200 по ставке 22 %.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Статус налогоплательщика</th><th>0 % до</th><th>Зона 15 %</th><th>20 % свыше</th></tr></thead><tbody><tr><td>Одинокий</td><td dir="ltr">49 450</td><td dir="ltr">49 451 – 545 500</td><td dir="ltr">> 545 500</td></tr><tr><td>В браке, совместная декларация</td><td dir="ltr">98 900</td><td dir="ltr">98 901 – 613 700</td><td dir="ltr">> 613 700</td></tr><tr><td>В браке, раздельная декларация</td><td dir="ltr">49 450</td><td dir="ltr">49 451 – 306 850</td><td dir="ltr">> 306 850</td></tr><tr><td>Глава домохозяйства</td><td dir="ltr">66 200</td><td dir="ltr">66 201 – 579 600</td><td dir="ltr">> 579 600</td></tr></tbody></table></div>
@@ -151,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Сколько нужно владеть активом?</div><div class="faq-a">Больше года, считая со дня после покупки по день продажи.</div></div>
   <div class="faq-item"><div class="faq-q">Когда применяется NIIT 3,8 %?</div><div class="faq-a">Когда MAGI превышает 200 000 (одинокий), 250 000 (совместно) или 125 000 (раздельно).</div></div>
   <div class="faq-item"><div class="faq-q">Какой убыток можно вычесть?</div><div class="faq-a">До 3 000 в год из прочего дохода (1 500 при раздельной декларации); остаток переносится.</div></div>
+  <div class="faq-item"><div class="faq-q">Учитывается ли день покупки в годовом сроке?</div><div class="faq-a">Нет, отсчёт идёт со следующего дня. Акции, купленные 15 марта 2027 года и проданные 15 марта 2028 года, — краткосрочные; с 16 марта 2028 года — долгосрочные.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор налога на прирост капитала (США)","item":"https://calcrely.com/ru/capital-gains-tax-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор налога на прирост капитала (США)","url":"https://calcrely.com/ru/capital-gains-tax-calculator.html","description":"Бесплатный калькулятор федерального налога США на прирост капитала 2026 и 2027: цена покупки и продажи, срок владения, статус и доход.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие пороги долгосрочного налога в 2026 году?", "acceptedAnswer": {"@type": "Answer", "text": "0 % до 49 450 налогооблагаемого дохода для одиноких (98 900 совместно, 66 200 глава), 15 % до 545 500 (613 700 совместно), выше — 20 %."}}, {"@type": "Question", "name": "Сколько нужно владеть активом?", "acceptedAnswer": {"@type": "Answer", "text": "Больше года, считая со дня после покупки по день продажи."}}, {"@type": "Question", "name": "Когда применяется NIIT 3,8 %?", "acceptedAnswer": {"@type": "Answer", "text": "Когда MAGI превышает 200 000 (одинокий), 250 000 (совместно) или 125 000 (раздельно)."}}, {"@type": "Question", "name": "Какой убыток можно вычесть?", "acceptedAnswer": {"@type": "Answer", "text": "До 3 000 в год из прочего дохода (1 500 при раздельной декларации); остаток переносится."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какие пороги долгосрочного налога в 2026 году?", "acceptedAnswer": {"@type": "Answer", "text": "0 % до 49 450 налогооблагаемого дохода для одиноких (98 900 совместно, 66 200 глава), 15 % до 545 500 (613 700 совместно), выше — 20 %."}}, {"@type": "Question", "name": "Сколько нужно владеть активом?", "acceptedAnswer": {"@type": "Answer", "text": "Больше года, считая со дня после покупки по день продажи."}}, {"@type": "Question", "name": "Когда применяется NIIT 3,8 %?", "acceptedAnswer": {"@type": "Answer", "text": "Когда MAGI превышает 200 000 (одинокий), 250 000 (совместно) или 125 000 (раздельно)."}}, {"@type": "Question", "name": "Какой убыток можно вычесть?", "acceptedAnswer": {"@type": "Answer", "text": "До 3 000 в год из прочего дохода (1 500 при раздельной декларации); остаток переносится."}}, {"@type": "Question", "name": "Учитывается ли день покупки в годовом сроке?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, отсчёт идёт со следующего дня. Акции, купленные 15 марта 2027 года и проданные 15 марта 2028 года, — краткосрочные; с 16 марта 2028 года — долгосрочные."}}]}</script>
 </body>
 </html>

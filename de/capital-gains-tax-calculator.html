@@ -129,6 +129,25 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Gewinn = Verkaufspreis − Anschaffungskosten − Kosten. Langfristige Gewinne liegen oberhalb des übrigen Einkommens: der Teil unter der 0-%-Grenze ist steuerfrei, bis zur 15-%-Grenze gelten 15 %, darüber 20 %. Kurzfristig = Steuer auf (Einkommen + Gewinn) − Steuer auf Einkommen (Tarife 2026/2027). NIIT = 3,8 % × Minimum aus Gewinn und MAGI über 200.000 (Single/HoH), 250.000 (gemeinsam) bzw. 125.000 (getrennt).</span></p>
 </div>
 
+<!--cgx-->
+<div class="calc" id="cgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ab wann gilt die Haltedauer als langfristig?</h2></div>
+  <p class="desc">Geben Sie das Kaufdatum ein und sehen Sie den ersten Tag, an dem ein Verkauf zu den US-Sätzen für langfristige Gewinne besteuert wird.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgxP">Kaufdatum</label><input id="cgxP" type="date" value="2026-03-15"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Erster langfristiger Verkaufstag</span><span class="big" id="cgxD">—</span></div>
+    <div class="rrow"><span>Noch zu wartende Tage</span><b id="cgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Status heute</span><b id="cgxS">—</b></div>
+    <p class="b3-msg" id="cgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Die Haltedauer muss mehr als ein Jahr betragen. Sie beginnt am Tag nach dem Kauf und schließt den Verkaufstag ein – der erste langfristige Tag ist also der Tag nach dem ersten Jahrestag des Handelstags (IRS-Publikation 550). Geerbtes Vermögen gilt immer als langfristig.</span></p>
+  <div hidden><span data-tr="y">Bereits langfristig</span><span data-tr="n">Noch kurzfristig</span></div>
+</div>
+<!--/cgx-->
+
 <article class="article"><div class="article-body">
   <h2>Langfristig vs. kurzfristig</h2>
   <p>Der IRS wertet über ein Jahr gehaltene Vermögenswerte als langfristig; bis ein Jahr gilt als kurzfristig und wird wie Lohn besteuert. Die meisten langfristigen Gewinne kosten 0, 15 oder 20 %. 2026 zahlen Ledige 0 %, solange das zu versteuernde Einkommen 49.450 nicht übersteigt. Bei 80.000 übrigem Einkommen kostet ein langfristiger Gewinn von 30.000 genau 4.500 (15 %); 10.000 kurzfristig kosten 2.200 im 22-%-Tarif.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Veranlagungsstatus</th><th>0 % bis</th><th>15-%-Zone</th><th>20 % über</th></tr></thead><tbody><tr><td>Ledig (Single)</td><td dir="ltr">49.450</td><td dir="ltr">49.451 – 545.500</td><td dir="ltr">> 545.500</td></tr><tr><td>Verheiratet, gemeinsam</td><td dir="ltr">98.900</td><td dir="ltr">98.901 – 613.700</td><td dir="ltr">> 613.700</td></tr><tr><td>Verheiratet, getrennt</td><td dir="ltr">49.450</td><td dir="ltr">49.451 – 306.850</td><td dir="ltr">> 306.850</td></tr><tr><td>Haushaltsvorstand (HoH)</td><td dir="ltr">66.200</td><td dir="ltr">66.201 – 579.600</td><td dir="ltr">> 579.600</td></tr></tbody></table></div>
@@ -151,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Wie lange muss ich halten?</div><div class="faq-a">Mehr als ein Jahr. Der IRS zählt vom Tag nach dem Kauf bis zum Verkaufstag.</div></div>
   <div class="faq-item"><div class="faq-q">Wann fällt die 3,8 % NIIT an?</div><div class="faq-a">Wenn das MAGI 200.000 (ledig), 250.000 (gemeinsam) oder 125.000 (getrennt) übersteigt.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel Verlust ist abziehbar?</div><div class="faq-a">Bis zu 3.000 pro Jahr vom übrigen Einkommen (1.500 bei getrennter Veranlagung); der Rest wird vorgetragen.</div></div>
+  <div class="faq-item"><div class="faq-q">Zählt der Kauftag zur einjährigen Haltedauer?</div><div class="faq-a">Nein, gezählt wird ab dem Folgetag. Am 15. März 2027 gekaufte Aktien sind beim Verkauf am 15. März 2028 kurzfristig, ab dem 16. März 2028 langfristig.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -193,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"US-Kapitalertragssteuer-Rechner (Capital Gains Tax)","item":"https://calcrely.com/de/capital-gains-tax-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"US-Kapitalertragssteuer-Rechner (Capital Gains Tax)","url":"https://calcrely.com/de/capital-gains-tax-calculator.html","description":"Kostenloser Rechner für die US-Capital-Gains-Tax 2026 und 2027: Kauf- und Verkaufspreis, Haltedauer, Status und Einkommen eingeben.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Sätze gelten 2026 für langfristige Gewinne?", "acceptedAnswer": {"@type": "Answer", "text": "0 % bis 49.450 zu versteuerndes Einkommen bei Ledigen (98.900 gemeinsam, 66.200 HoH), 15 % bis 545.500 (613.700 gemeinsam), darüber 20 %."}}, {"@type": "Question", "name": "Wie lange muss ich halten?", "acceptedAnswer": {"@type": "Answer", "text": "Mehr als ein Jahr. Der IRS zählt vom Tag nach dem Kauf bis zum Verkaufstag."}}, {"@type": "Question", "name": "Wann fällt die 3,8 % NIIT an?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn das MAGI 200.000 (ledig), 250.000 (gemeinsam) oder 125.000 (getrennt) übersteigt."}}, {"@type": "Question", "name": "Wie viel Verlust ist abziehbar?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 3.000 pro Jahr vom übrigen Einkommen (1.500 bei getrennter Veranlagung); der Rest wird vorgetragen."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Sätze gelten 2026 für langfristige Gewinne?", "acceptedAnswer": {"@type": "Answer", "text": "0 % bis 49.450 zu versteuerndes Einkommen bei Ledigen (98.900 gemeinsam, 66.200 HoH), 15 % bis 545.500 (613.700 gemeinsam), darüber 20 %."}}, {"@type": "Question", "name": "Wie lange muss ich halten?", "acceptedAnswer": {"@type": "Answer", "text": "Mehr als ein Jahr. Der IRS zählt vom Tag nach dem Kauf bis zum Verkaufstag."}}, {"@type": "Question", "name": "Wann fällt die 3,8 % NIIT an?", "acceptedAnswer": {"@type": "Answer", "text": "Wenn das MAGI 200.000 (ledig), 250.000 (gemeinsam) oder 125.000 (getrennt) übersteigt."}}, {"@type": "Question", "name": "Wie viel Verlust ist abziehbar?", "acceptedAnswer": {"@type": "Answer", "text": "Bis zu 3.000 pro Jahr vom übrigen Einkommen (1.500 bei getrennter Veranlagung); der Rest wird vorgetragen."}}, {"@type": "Question", "name": "Zählt der Kauftag zur einjährigen Haltedauer?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, gezählt wird ab dem Folgetag. Am 15. März 2027 gekaufte Aktien sind beim Verkauf am 15. März 2028 kurzfristig, ab dem 16. März 2028 langfristig."}}]}</script>
 </body>
 </html>

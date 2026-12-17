@@ -124,6 +124,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>孕龄 = 所选日期 − 末次月经第一天。按预产期：末次月经 = 预产期 − 280 天；按受孕日：末次月经 = 受孕日 − 14 天。满周数 = 天数 ÷ 7（向下取整），当前孕周 = 满周数 + 1。预产期 = 末次月经 + 280 天（40 周）。孕早期至 13+6 周，孕中期 14+0 至 27+6 周，孕晚期自 28+0 周起。</span></p>
 </div>
 
+<!--pwx-->
+<div class="calc" id="pwx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>我什么时候怀孕满 X 周？</h2></div>
+  <p class="desc">查出到达任意孕周的日期，方便预约 NT（12 周）或大排畸（20 周左右）检查、安排产假。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pwxL">末次月经第一天</label><input id="pwxL" type="date" value="2026-09-01"></div>
+    <div class="field"><label for="pwxW">孕周（1–42）</label><input id="pwxW" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">恰好满这些周的日期</span><span class="big" id="pwxD">—</span></div>
+    <div class="rrow"><span>该孕周的最后一天</span><b id="pwxE">—</b></div>
+    <div class="rrow"><span>距今天数（负数 = 已过）</span><b id="pwxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pwxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>“孕 20 周”指末次月经第一天后 20 × 7 = 140 天，所以日期 = 该日 + 7 × 周数，这一周持续到 6 天后。如果早孕 B 超调整过孕周，请输入与 B 超相符的末次月经日期。</span></p>
+</div>
+<!--/pwx-->
+
 <article class="article"><div class="article-body">
   <h2>三个孕期一览</h2>
   <p>13+6 表示满 13 周零 6 天。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>孕期阶段</th><th>周 + 天</th><th>主要特点</th></tr></thead><tbody><tr><td>孕早期</td><td dir="ltr">0+0 – 13+6</td><td>受精及主要器官形成</td></tr><tr><td>孕中期</td><td dir="ltr">14+0 – 27+6</td><td>快速生长发育</td></tr><tr><td>孕晚期</td><td dir="ltr">28+0 – 40+6</td><td>体重增加，器官为出生后的生活成熟</td></tr></tbody></table></div>
@@ -146,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">孕中期从什么时候开始？</div><div class="faq-a">从 14 周 0 天开始；孕晚期从 28 周 0 天开始。</div></div>
   <div class="faq-item"><div class="faq-q">“孕 12 周”就是第 12 周吗？</div><div class="faq-a">不完全是。满 12 周意味着正处于第 13 周。</div></div>
   <div class="faq-item"><div class="faq-q">可以用受孕日期计算吗？</div><div class="faq-a">可以。孕龄按受孕前 14 天开始月经来计算，所以计算器会减去 14 天。</div></div>
+  <div class="faq-item"><div class="faq-q">我什么时候满孕 20 周？</div><div class="faq-a">在末次月经第一天加 140 天。9 月 1 日来月经，则 1 月 19 日满 20 周，正是大排畸检查的常见时间（20–24 周）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"孕周计算器","item":"https://calcrely.com/zh/pregnancy-week-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"孕周计算器","url":"https://calcrely.com/zh/pregnancy-week-calculator.html","description":"免费孕周计算器：根据末次月经、预产期或受孕日期计算怀孕几周几天，并显示孕期阶段、预产期、剩余天数和该阶段的典型发育。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算自己怀孕几周？", "acceptedAnswer": {"@type": "Answer", "text": "从末次月经第一天数到今天，再除以 7。75 天就是 10 周 5 天，即孕第 11 周。"}}, {"@type": "Question", "name": "孕中期从什么时候开始？", "acceptedAnswer": {"@type": "Answer", "text": "从 14 周 0 天开始；孕晚期从 28 周 0 天开始。"}}, {"@type": "Question", "name": "“孕 12 周”就是第 12 周吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全是。满 12 周意味着正处于第 13 周。"}}, {"@type": "Question", "name": "可以用受孕日期计算吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。孕龄按受孕前 14 天开始月经来计算，所以计算器会减去 14 天。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎么计算自己怀孕几周？", "acceptedAnswer": {"@type": "Answer", "text": "从末次月经第一天数到今天，再除以 7。75 天就是 10 周 5 天，即孕第 11 周。"}}, {"@type": "Question", "name": "孕中期从什么时候开始？", "acceptedAnswer": {"@type": "Answer", "text": "从 14 周 0 天开始；孕晚期从 28 周 0 天开始。"}}, {"@type": "Question", "name": "“孕 12 周”就是第 12 周吗？", "acceptedAnswer": {"@type": "Answer", "text": "不完全是。满 12 周意味着正处于第 13 周。"}}, {"@type": "Question", "name": "可以用受孕日期计算吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。孕龄按受孕前 14 天开始月经来计算，所以计算器会减去 14 天。"}}, {"@type": "Question", "name": "我什么时候满孕 20 周？", "acceptedAnswer": {"@type": "Answer", "text": "在末次月经第一天加 140 天。9 月 1 日来月经，则 1 月 19 日满 20 周，正是大排畸检查的常见时间（20–24 周）。"}}]}</script>
 </body>
 </html>

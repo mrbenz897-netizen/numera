@@ -125,6 +125,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>PIA = 90 % des AIME bis zum ersten Bend Point + 32 % zwischen den Bend Points + 15 % darüber, abgerundet auf volle 0,10 $ (2026: 1.286 $ und 7.749 $). Früher Beginn kürzt den PIA um 5/9 von 1 % pro Monat für die ersten 36 Monate und 5/12 von 1 % für jeden weiteren Monat; Zuschläge für späteren Beginn betragen 2/3 von 1 % pro Monat (8 % pro Jahr) bis 70 für Jahrgänge ab 1943. Rentenanpassungen, Hinzuverdienstgrenze, Steuern und Medicare-Beiträge sind nicht berücksichtigt.</span></p>
 </div>
 
+<!--ssx-->
+<div class="calc" id="ssx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Break-even-Alter: früh beantragen oder warten?</h2></div>
+  <p class="desc">Geben Sie die Monatsrente für zwei Antragsalter aus Ihrem SSA-Bescheid ein und sehen Sie, ab welchem Alter sich Warten lohnt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ssxA1">Früheres Antragsalter</label><input id="ssxA1" type="number" step="1" min="0" value="62" inputmode="decimal"></div>
+    <div class="field"><label for="ssxB1">Monatsrente in diesem Alter</label><input id="ssxB1" type="number" step="any" min="0" value="1400" inputmode="decimal"></div>
+    <div class="field"><label for="ssxA2">Späteres Antragsalter</label><input id="ssxA2" type="number" step="1" min="0" value="70" inputmode="decimal"></div>
+    <div class="field"><label for="ssxB2">Monatsrente in diesem Alter</label><input id="ssxB2" type="number" step="any" min="0" value="2480" inputmode="decimal"></div>
+    <div class="field"><label for="ssxX">Summen vergleichen bis Alter</label><input id="ssxX" type="number" step="1" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Break-even-Alter</span><span class="big" id="ssxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Summe bei frühem Antrag</span><b id="ssxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Summe bei spätem Antrag</span><b id="ssxL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ssxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Break-even-Alter = (spätere Rente × späteres Alter − frühere Rente × früheres Alter) ÷ (Differenz der Renten) – ab dann haben die höheren Zahlungen die Jahre ohne Zahlung ausgeglichen. Ohne Rentenanpassungen, Steuern, Zinsen und Ehegattenleistungen. Ihre Zahlen: ssa.gov/myaccount.</span></p>
+</div>
+<!--/ssx-->
+
 <article class="article"><div class="article-body">
   <h2>Vom AIME zum PIA</h2>
   <p>Die Social Security Administration (SSA) indexiert die 35 besten Verdienstjahre, bildet den Monatsdurchschnitt (AIME) und wendet eine Formel mit zwei „Bend Points“ an. Wer 2026 berechtigt wird (62 wird), hat Bend Points von 1.286 $ und 7.749 $; 2027 sind es 1.340 $ und 8.077 $. Weil die Sätze von 90 % über 32 % auf 15 % fallen, erhalten Geringverdiener einen größeren Anteil zurück.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Geboren</th><th>Volle Altersgrenze</th><th>Rente mit 62</th><th>Rente mit 70</th></tr></thead><tbody><tr><td>1943–1954</td><td dir="ltr">66 Jahre 0 Monate</td><td dir="ltr">75,00 %</td><td dir="ltr">132,00 %</td></tr><tr><td>1955</td><td dir="ltr">66 Jahre 2 Monate</td><td dir="ltr">74,17 %</td><td dir="ltr">130,67 %</td></tr><tr><td>1956</td><td dir="ltr">66 Jahre 4 Monate</td><td dir="ltr">73,33 %</td><td dir="ltr">129,33 %</td></tr><tr><td>1957</td><td dir="ltr">66 Jahre 6 Monate</td><td dir="ltr">72,50 %</td><td dir="ltr">128,00 %</td></tr><tr><td>1958</td><td dir="ltr">66 Jahre 8 Monate</td><td dir="ltr">71,67 %</td><td dir="ltr">126,67 %</td></tr><tr><td>1959</td><td dir="ltr">66 Jahre 10 Monate</td><td dir="ltr">70,83 %</td><td dir="ltr">125,33 %</td></tr><tr><td>1960+</td><td dir="ltr">67 Jahre 0 Monate</td><td dir="ltr">70,00 %</td><td dir="ltr">124,00 %</td></tr></tbody></table></div>
@@ -147,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Wann ist meine volle Altersgrenze?</div><div class="faq-a">66 bei Geburt 1943–1954, dann 2 Monate mehr pro Jahrgang bis 67 ab Jahrgang 1960.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel weniger gibt es mit 62?</div><div class="faq-a">Für Jahrgänge ab 1960 70 % des PIA – 30 % weniger.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel mehr bringt Warten bis 70?</div><div class="faq-a">8 % pro Jahr nach der vollen Altersgrenze, also 124 % des PIA bei Altersgrenze 67.</div></div>
+  <div class="faq-item"><div class="faq-q">Ab welchem Alter lohnt sich spätere US-Rente (Social Security)?</div><div class="faq-a">Bei 1.400 im Monat mit 62 gegenüber 2.480 mit 70 bei etwa 80,4 Jahren. Bis 85 ergeben sich 386.400 gegenüber 446.400.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Social-Security-Rechner (US-Rente)","item":"https://calcrely.com/de/social-security-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Social-Security-Rechner (US-Rente)","url":"https://calcrely.com/de/social-security-calculator.html","description":"Kostenloser Rechner für die US-Rente (Social Security): aus dem AIME mit der Bend-Point-Formel der SSA den Primary Insurance Amount berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die Social-Security-Rente berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Die SSA berechnet den PIA aus dem AIME: 90 % bis zum ersten Bend Point, 32 % bis zum zweiten, 15 % darüber, abgerundet auf 0,10 $. Danach wird er an den Rentenbeginn angepasst."}}, {"@type": "Question", "name": "Wann ist meine volle Altersgrenze?", "acceptedAnswer": {"@type": "Answer", "text": "66 bei Geburt 1943–1954, dann 2 Monate mehr pro Jahrgang bis 67 ab Jahrgang 1960."}}, {"@type": "Question", "name": "Wie viel weniger gibt es mit 62?", "acceptedAnswer": {"@type": "Answer", "text": "Für Jahrgänge ab 1960 70 % des PIA – 30 % weniger."}}, {"@type": "Question", "name": "Wie viel mehr bringt Warten bis 70?", "acceptedAnswer": {"@type": "Answer", "text": "8 % pro Jahr nach der vollen Altersgrenze, also 124 % des PIA bei Altersgrenze 67."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die Social-Security-Rente berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Die SSA berechnet den PIA aus dem AIME: 90 % bis zum ersten Bend Point, 32 % bis zum zweiten, 15 % darüber, abgerundet auf 0,10 $. Danach wird er an den Rentenbeginn angepasst."}}, {"@type": "Question", "name": "Wann ist meine volle Altersgrenze?", "acceptedAnswer": {"@type": "Answer", "text": "66 bei Geburt 1943–1954, dann 2 Monate mehr pro Jahrgang bis 67 ab Jahrgang 1960."}}, {"@type": "Question", "name": "Wie viel weniger gibt es mit 62?", "acceptedAnswer": {"@type": "Answer", "text": "Für Jahrgänge ab 1960 70 % des PIA – 30 % weniger."}}, {"@type": "Question", "name": "Wie viel mehr bringt Warten bis 70?", "acceptedAnswer": {"@type": "Answer", "text": "8 % pro Jahr nach der vollen Altersgrenze, also 124 % des PIA bei Altersgrenze 67."}}, {"@type": "Question", "name": "Ab welchem Alter lohnt sich spätere US-Rente (Social Security)?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 1.400 im Monat mit 62 gegenüber 2.480 mit 70 bei etwa 80,4 Jahren. Bis 85 ergeben sich 386.400 gegenüber 446.400."}}]}</script>
 </body>
 </html>

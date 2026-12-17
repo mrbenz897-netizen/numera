@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>基本上限 = min(7,500 或 50 岁起 8,600, 劳动收入)。余量 = 区间上限 − MAGI；区间宽度 = 15,000（单身）或 10,000（合并及分开）。余量 ≥ 宽度：全额；余量 ≤ 0：不可缴；否则 上限 × 余量 ÷ 宽度，向上取整到 10，至少 200。余额 = 余额 × (1 + r) + 允许缴款，逐年计算。</span></p>
 </div>
 
+<!--rtx-->
+<div class="calc" id="rtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Roth 还是传统账户：哪个留下更多？</h2></div>
+  <p class="desc">按现在和退休时的税率，比较同一笔税前金额放进 Roth（现在交税）和传统账户（以后交税）的结果。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtxC">税前金额</label><input id="rtxC" type="number" step="any" min="0" value="7000" inputmode="decimal"></div>
+    <div class="field"><label for="rtxN">当前税率（%）</label><input id="rtxN" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="rtxL">退休时预期税率（%）</label><input id="rtxL" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="rtxY">距提取年数</label><input id="rtxY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="rtxG">年回报率（%）</label><input id="rtxG" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Roth 多出（+）或少（−）</span><span class="big" id="rtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Roth 税后</span><b id="rtxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>传统账户税后</span><b id="rtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Roth = 金额 ×（1 − 当前税率）× 增长；传统 = 金额 × 增长 ×（1 − 未来税率），增长 =（1 + 回报率）^年数。税率相同时两者完全一样，关键在于未来税率更高还是更低。未计州税和 RMD。</span></p>
+</div>
+<!--/rtx-->
+
 <article class="article"><div class="article-body">
   <h2>Roth IRA 收入逐步取消区间</h2>
   <p>依据 IRS 新闻稿 IR-2025-111 和 IR-2026-136。低于区间可全额缴款，高于区间不可缴款。两年 IRA 上限均为 7,500 美元，50 岁起再加 1,100。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>申报身份</th><th>2026 逐步取消区间（MAGI）</th><th>2027 逐步取消区间（MAGI）</th></tr></thead><tbody><tr><td>单身、户主或分开申报（全年分居）</td><td dir="ltr">153,000 – 168,000</td><td dir="ltr">158,000 – 173,000</td></tr><tr><td>夫妻合并申报 / 符合条件的丧偶者</td><td dir="ltr">242,000 – 252,000</td><td dir="ltr">250,000 – 260,000</td></tr><tr><td>夫妻分开申报（与配偶同住）</td><td dir="ltr">0 – 10,000</td><td dir="ltr">0 – 10,000</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">2027 年 Roth IRA 收入限制是多少？</div><div class="faq-a">单身和户主：MAGI 158,000 至 173,000 逐步取消。合并申报：250,000 至 260,000。分开申报（同住）：0 至 10,000。</div></div>
   <div class="faq-item"><div class="faq-q">MAGI 为 160,000 能缴多少？</div><div class="faq-a">2026 年单身：4,000 美元 =（168,000 − 160,000）÷ 15,000 × 7,500。</div></div>
   <div class="faq-item"><div class="faq-q">超额缴款会怎样？</div><div class="faq-a">超额部分在账户中每多留一年就征收 6% 的税。可在报税截止日前连同收益取出或重新定性。</div></div>
+  <div class="faq-item"><div class="faq-q">Roth IRA 和传统 IRA 哪个更好？</div><div class="faq-a">取决于现在与退休时的税率。税前 7,000、25 年、7% 回报：现在 22% 的 Roth 约 29,634；以后 12% 的传统账户约 33,433。若以后税率为 30%，Roth 约多 3,039。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"Roth IRA 计算器","item":"https://calcrely.com/zh/roth-ira-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Roth IRA 计算器","url":"https://calcrely.com/zh/roth-ira-calculator.html","description":"免费 Roth IRA 计算器：按 IRS 官方收入逐步取消区间和 8606 表工作表的取整规则，计算 2026 或 2027 年最高可缴金额，检查是否超额缴款，并预测退休时的免税余额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 和 2027 年 Roth IRA 上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "两年均为 7,500 美元，50 岁起 8,600，但不得超过应税劳动收入。该上限与传统 IRA 共用。"}}, {"@type": "Question", "name": "2027 年 Roth IRA 收入限制是多少？", "acceptedAnswer": {"@type": "Answer", "text": "单身和户主：MAGI 158,000 至 173,000 逐步取消。合并申报：250,000 至 260,000。分开申报（同住）：0 至 10,000。"}}, {"@type": "Question", "name": "MAGI 为 160,000 能缴多少？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年单身：4,000 美元 =（168,000 − 160,000）÷ 15,000 × 7,500。"}}, {"@type": "Question", "name": "超额缴款会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "超额部分在账户中每多留一年就征收 6% 的税。可在报税截止日前连同收益取出或重新定性。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 和 2027 年 Roth IRA 上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "两年均为 7,500 美元，50 岁起 8,600，但不得超过应税劳动收入。该上限与传统 IRA 共用。"}}, {"@type": "Question", "name": "2027 年 Roth IRA 收入限制是多少？", "acceptedAnswer": {"@type": "Answer", "text": "单身和户主：MAGI 158,000 至 173,000 逐步取消。合并申报：250,000 至 260,000。分开申报（同住）：0 至 10,000。"}}, {"@type": "Question", "name": "MAGI 为 160,000 能缴多少？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年单身：4,000 美元 =（168,000 − 160,000）÷ 15,000 × 7,500。"}}, {"@type": "Question", "name": "超额缴款会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "超额部分在账户中每多留一年就征收 6% 的税。可在报税截止日前连同收益取出或重新定性。"}}, {"@type": "Question", "name": "Roth IRA 和传统 IRA 哪个更好？", "acceptedAnswer": {"@type": "Answer", "text": "取决于现在与退休时的税率。税前 7,000、25 年、7% 回报：现在 22% 的 Roth 约 29,634；以后 12% 的传统账户约 33,433。若以后税率为 30%，Roth 约多 3,039。"}}]}</script>
 </body>
 </html>

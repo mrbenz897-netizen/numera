@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>RMD = Kontostand am 31. Dezember des Vorjahres ÷ Ausschüttungszeitraum für Ihr Alter laut IRS Uniform Lifetime Table (Tabelle III in Publikation 590-B). Nächstes Jahr: (Stand − RMD) × (1 + Wachstum) ÷ Faktor des nächsten Alters.</span></p>
 </div>
 
+<!--rdq-->
+<div class="calc" id="rdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>RMD nach Steuereinbehalt</h2></div>
+  <p class="desc">Sehen Sie, was nach Einbehalt von Bundes- und Staatssteuer tatsächlich auf Ihrem Konto ankommt – gesamt und pro Monat.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rdqA">RMD-Betrag</label><input id="rdqA" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="rdqF">Bundessteuer-Einbehalt (%)</label><input id="rdqF" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="rdqS">Einbehalt des Bundesstaats (%)</label><input id="rdqS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Netto-RMD nach Einbehalt</span><span class="big" id="rdqN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Einbehalt gesamt</span><b id="rdqW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Netto pro Monat bei 12 Raten</span><b id="rdqM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Einbehalt = RMD × (Bundes-% + Staats-%). Bei IRA-Auszahlungen gilt standardmäßig 10 % Bundessteuer, sofern Sie auf Formular W-4R keinen anderen Satz zwischen 0 und 100 % wählen. Der Einbehalt ist eine Vorauszahlung; die tatsächliche Steuer ergibt sich aus der Steuererklärung.</span></p>
+</div>
+<!--/rdq-->
+
 <article class="article"><div class="article-body">
   <h2>Wer eine RMD entnehmen muss</h2>
   <p>Laut IRS-Publikation 590-B liegt das Beginnalter ab Steuerjahr 2023 bei 73. Die erste RMD gilt für das Jahr, in dem Sie 73 werden; spätere sind jeweils bis 31. Dezember fällig. Roth-IRAs haben zu Lebzeiten des ursprünglichen Inhabers keine RMD.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Alter</th><th>Ausschüttungszeitraum (Uniform Lifetime Table)</th><th>RMD je 100.000</th></tr></thead><tbody><tr><td>73</td><td dir="ltr">26,5</td><td dir="ltr">3.773,58</td></tr><tr><td>75</td><td dir="ltr">24,6</td><td dir="ltr">4.065,04</td></tr><tr><td>80</td><td dir="ltr">20,2</td><td dir="ltr">4.950,50</td></tr><tr><td>85</td><td dir="ltr">16,0</td><td dir="ltr">6.250,00</td></tr><tr><td>90</td><td dir="ltr">12,2</td><td dir="ltr">8.196,72</td></tr><tr><td>95</td><td dir="ltr">8,9</td><td dir="ltr">11.235,96</td></tr><tr><td>100</td><td dir="ltr">6,4</td><td dir="ltr">15.625,00</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Ab welchem Alter gilt die RMD?</div><div class="faq-a">Ab Steuerjahr 2023 mit 73 Jahren.</div></div>
   <div class="faq-item"><div class="faq-q">Haben Roth-IRAs eine RMD?</div><div class="faq-a">Nicht zu Lebzeiten des ursprünglichen Inhabers.</div></div>
   <div class="faq-item"><div class="faq-q">Darf ich mehr entnehmen?</div><div class="faq-a">Ja. Die RMD ist ein Minimum; Mehrentnahmen werden normal versteuert.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viel Steuer wird von einer RMD einbehalten?</div><div class="faq-a">Bei einer IRA standardmäßig 10 % Bundessteuer, wenn Sie auf Formular W-4R nichts anderes wählen; viele Bundesstaaten behalten zusätzlich ein. 10.000 mit 10 % + 5 % ergeben 8.500 netto.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"RMD-Rechner (US-Pflichtentnahme)","item":"https://calcrely.com/de/rmd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"RMD-Rechner (US-Pflichtentnahme)","url":"https://calcrely.com/de/rmd-calculator.html","description":"Kostenloser RMD-Rechner: Teilen Sie den IRA- oder 401(k)-Stand vom 31. Dezember durch den Faktor der IRS-Tabelle Uniform Lifetime.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die RMD berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Kontostand am 31. Dezember des Vorjahres geteilt durch den Ausschüttungszeitraum Ihres Alters in der Uniform Lifetime Table. Mit 75 ist der Faktor 24,6 – bei 500.000 also rund 20.325."}}, {"@type": "Question", "name": "Ab welchem Alter gilt die RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Ab Steuerjahr 2023 mit 73 Jahren."}}, {"@type": "Question", "name": "Haben Roth-IRAs eine RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht zu Lebzeiten des ursprünglichen Inhabers."}}, {"@type": "Question", "name": "Darf ich mehr entnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die RMD ist ein Minimum; Mehrentnahmen werden normal versteuert."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird die RMD berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Kontostand am 31. Dezember des Vorjahres geteilt durch den Ausschüttungszeitraum Ihres Alters in der Uniform Lifetime Table. Mit 75 ist der Faktor 24,6 – bei 500.000 also rund 20.325."}}, {"@type": "Question", "name": "Ab welchem Alter gilt die RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Ab Steuerjahr 2023 mit 73 Jahren."}}, {"@type": "Question", "name": "Haben Roth-IRAs eine RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht zu Lebzeiten des ursprünglichen Inhabers."}}, {"@type": "Question", "name": "Darf ich mehr entnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die RMD ist ein Minimum; Mehrentnahmen werden normal versteuert."}}, {"@type": "Question", "name": "Wie viel Steuer wird von einer RMD einbehalten?", "acceptedAnswer": {"@type": "Answer", "text": "Bei einer IRA standardmäßig 10 % Bundessteuer, wenn Sie auf Formular W-4R nichts anderes wählen; viele Bundesstaaten behalten zusätzlich ein. 10.000 mit 10 % + 5 % ergeben 8.500 netto."}}]}</script>
 </body>
 </html>

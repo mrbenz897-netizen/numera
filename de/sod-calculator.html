@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Rasenfläche = Länge × Breite. Bestellfläche = Rasenfläche × (1 + Zugabe ÷ 100). Stück = Bestellfläche ÷ Fläche eines Stücks, aufgerundet. Paletten = Bestellfläche ÷ Fläche pro Palette, aufgerundet. Kosten = Bestellfläche × Preis pro m² bzw. ft².</span></p>
 </div>
 
+<!--sdq-->
+<div class="calc" id="sdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Runde und dreieckige Rasenflächen</h2></div>
+  <p class="desc">Rechnen Sie ein rundes Beet oder eine dreieckige Ecke hinzu. Alle Längen in derselben Einheit; das Ergebnis ist diese Einheit zum Quadrat.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdqD">Kreisdurchmesser (0 = keiner)</label><input id="sdqD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="sdqB">Dreieck-Grundseite (0 = keins)</label><input id="sdqB" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="sdqH">Dreieck-Höhe</label><input id="sdqH" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Zusätzliche Fläche gesamt</span><span class="big" id="sdqS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Kreisfläche</span><b id="sdqC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dreiecksfläche</span><b id="sdqT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kreis = π × Durchmesser² ÷ 4; Dreieck = Grundseite × Höhe ÷ 2, die Höhe rechtwinklig zur Grundseite gemessen. Zur Rechteckfläche oben addieren und dann den Verschnitt aufschlagen.</span></p>
+</div>
+<!--/sdq-->
+
 <article class="article"><div class="article-body">
   <h2>Rechenbeispiel</h2>
   <p>Ein Rasen von 10 × 6 m hat 60 m². Mit 5 % Zugabe bestellen Sie 63 m², also 63 Rollen à 1 m². Deckt eine Palette 50 m², sind das 1,26 Paletten, also 2 Paletten, oder 1 Palette plus einzelne Rollen, falls der Lieferant sie verkauft. Bei 100 m² sind es mit Zugabe 105 m², also 105 Rollen und 3 Paletten à 50 m².</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Rasenfläche</th><th>Mit 5 % Zugabe</th><th>Soden 16 × 24 in</th><th>Rollen 2 × 5 ft</th><th>Rollen 1 m²</th></tr></thead><tbody><tr><td>200 ft²</td><td dir="ltr">210 ft²</td><td dir="ltr">79</td><td dir="ltr">21</td><td dir="ltr">20</td></tr><tr><td>500 ft²</td><td dir="ltr">525 ft²</td><td dir="ltr">197</td><td dir="ltr">53</td><td dir="ltr">49</td></tr><tr><td>1.000 ft²</td><td dir="ltr">1.050 ft²</td><td dir="ltr">394</td><td dir="ltr">105</td><td dir="ltr">98</td></tr><tr><td>2.000 ft²</td><td dir="ltr">2.100 ft²</td><td dir="ltr">788</td><td dir="ltr">210</td><td dir="ltr">196</td></tr><tr><td>20 m²</td><td dir="ltr">21,00 m²</td><td dir="ltr">85</td><td dir="ltr">23</td><td dir="ltr">21</td></tr><tr><td>50 m²</td><td dir="ltr">52,50 m²</td><td dir="ltr">212</td><td dir="ltr">57</td><td dir="ltr">53</td></tr><tr><td>100 m²</td><td dir="ltr">105,00 m²</td><td dir="ltr">424</td><td dir="ltr">114</td><td dir="ltr">105</td></tr><tr><td>250 m²</td><td dir="ltr">262,50 m²</td><td dir="ltr">1.060</td><td dir="ltr">283</td><td dir="ltr">263</td></tr></tbody></table></div>
@@ -147,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Wie viele m² sind auf einer Palette Rollrasen?</div><div class="faq-a">Das hängt vom Anbieter, der Rasensorte und der Rollengröße ab. Nehmen Sie den Wert aus dem Angebot Ihres Lieferanten und tragen Sie ihn ins Palettenfeld ein.</div></div>
   <div class="faq-item"><div class="faq-q">Wie groß ist eine Rolle Rollrasen?</div><div class="faq-a">Häufig ist 1 m² (40 × 250 cm); daneben gibt es andere Formate. Prüfen Sie die Größe beim Lieferanten.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel Zugabe sollte ich bestellen?</div><div class="faq-a">Eine kleine Zugabe deckt den Zuschnitt an Rändern und Beeten. Standard sind 5 %; Flächen mit vielen Rundungen brauchen mehr.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie messe ich eine runde oder dreieckige Rasenfläche aus?</div><div class="faq-a">Beim Kreis den Durchmesser durch die Mitte messen: 10 m Durchmesser ergeben etwa 78,5 m². Beim Dreieck Grundseite mal Höhe durch 2: 8 × 6 ÷ 2 = 24.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Rollrasen-Rechner (Rollen, Paletten, Kosten)","item":"https://calcrely.com/de/sod-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Rollrasen-Rechner (Rollen, Paletten, Kosten)","url":"https://calcrely.com/de/sod-calculator.html","description":"Rollrasen-Rechner: Rasenmaße eingeben und die Bestellfläche mit Zugabe, die Anzahl der Rollen, die Paletten und die geschätzten Kosten erhalten, in m² oder ft².","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Rollrasen brauche ich für 100 m²?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 5 % Zugabe 105 m², also 105 Rollen à 1 m². Bei 50 m² pro Palette sind das 2,1 Paletten, also 3 Paletten."}}, {"@type": "Question", "name": "Wie viele m² sind auf einer Palette Rollrasen?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Anbieter, der Rasensorte und der Rollengröße ab. Nehmen Sie den Wert aus dem Angebot Ihres Lieferanten und tragen Sie ihn ins Palettenfeld ein."}}, {"@type": "Question", "name": "Wie groß ist eine Rolle Rollrasen?", "acceptedAnswer": {"@type": "Answer", "text": "Häufig ist 1 m² (40 × 250 cm); daneben gibt es andere Formate. Prüfen Sie die Größe beim Lieferanten."}}, {"@type": "Question", "name": "Wie viel Zugabe sollte ich bestellen?", "acceptedAnswer": {"@type": "Answer", "text": "Eine kleine Zugabe deckt den Zuschnitt an Rändern und Beeten. Standard sind 5 %; Flächen mit vielen Rundungen brauchen mehr."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Rollrasen brauche ich für 100 m²?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 5 % Zugabe 105 m², also 105 Rollen à 1 m². Bei 50 m² pro Palette sind das 2,1 Paletten, also 3 Paletten."}}, {"@type": "Question", "name": "Wie viele m² sind auf einer Palette Rollrasen?", "acceptedAnswer": {"@type": "Answer", "text": "Das hängt vom Anbieter, der Rasensorte und der Rollengröße ab. Nehmen Sie den Wert aus dem Angebot Ihres Lieferanten und tragen Sie ihn ins Palettenfeld ein."}}, {"@type": "Question", "name": "Wie groß ist eine Rolle Rollrasen?", "acceptedAnswer": {"@type": "Answer", "text": "Häufig ist 1 m² (40 × 250 cm); daneben gibt es andere Formate. Prüfen Sie die Größe beim Lieferanten."}}, {"@type": "Question", "name": "Wie viel Zugabe sollte ich bestellen?", "acceptedAnswer": {"@type": "Answer", "text": "Eine kleine Zugabe deckt den Zuschnitt an Rändern und Beeten. Standard sind 5 %; Flächen mit vielen Rundungen brauchen mehr."}}, {"@type": "Question", "name": "Wie messe ich eine runde oder dreieckige Rasenfläche aus?", "acceptedAnswer": {"@type": "Answer", "text": "Beim Kreis den Durchmesser durch die Mitte messen: 10 m Durchmesser ergeben etwa 78,5 m². Beim Dreieck Grundseite mal Höhe durch 2: 8 × 6 ÷ 2 = 24."}}]}</script>
 </body>
 </html>

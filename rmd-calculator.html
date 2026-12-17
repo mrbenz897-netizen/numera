@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>RMD = account balance on December 31 of the previous year ÷ distribution period for your age from the IRS Uniform Lifetime Table (Table III in Publication 590-B). Next year: (balance − RMD) × (1 + growth) ÷ the factor for the next age.</span></p>
 </div>
 
+<!--rdq-->
+<div class="calc" id="rdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Your RMD After Tax Withholding</h2></div>
+  <p class="desc">See what actually lands in your bank account after federal and state withholding, in total and per month.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rdqA">RMD amount</label><input id="rdqA" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="rdqF">Federal withholding (%)</label><input id="rdqF" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="rdqS">State withholding (%)</label><input id="rdqS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Net RMD after withholding</span><span class="big" id="rdqN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total withheld</span><b id="rdqW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Net per month if spread over 12 months</span><b id="rdqM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Withheld = RMD × (federal % + state %). IRA payouts default to 10 % federal withholding unless you choose another rate on Form W-4R, from 0 % to 100 %; employer plans withhold 20 % on amounts that could be rolled over, but RMDs themselves cannot be rolled over. Withholding is a prepayment: your real tax is settled on your return.</span></p>
+</div>
+<!--/rdq-->
+
 <article class="article"><div class="article-body">
   <h2>Who must take an RMD</h2>
   <p>IRS Publication 590-B sets the required beginning age at 73 for tax years 2023 and later. Your first RMD is for the year you turn 73; later RMDs are due by December 31 each year. Roth IRAs have no RMDs while the original owner is alive.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Age</th><th>Distribution period (Uniform Lifetime Table)</th><th>RMD per 100,000</th></tr></thead><tbody><tr><td>73</td><td dir="ltr">26.5</td><td dir="ltr">3,773.58</td></tr><tr><td>75</td><td dir="ltr">24.6</td><td dir="ltr">4,065.04</td></tr><tr><td>80</td><td dir="ltr">20.2</td><td dir="ltr">4,950.50</td></tr><tr><td>85</td><td dir="ltr">16.0</td><td dir="ltr">6,250.00</td></tr><tr><td>90</td><td dir="ltr">12.2</td><td dir="ltr">8,196.72</td></tr><tr><td>95</td><td dir="ltr">8.9</td><td dir="ltr">11,235.96</td></tr><tr><td>100</td><td dir="ltr">6.4</td><td dir="ltr">15,625.00</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">At what age do RMDs start?</div><div class="faq-a">For tax years 2023 and later, the IRS sets the age at 73.</div></div>
   <div class="faq-item"><div class="faq-q">Do Roth IRAs have RMDs?</div><div class="faq-a">Not while the original owner is alive.</div></div>
   <div class="faq-item"><div class="faq-q">Can I take more than the RMD?</div><div class="faq-a">Yes. The RMD is a minimum; any extra withdrawal is simply taxed as a normal distribution.</div></div>
+  <div class="faq-item"><div class="faq-q">How much tax is withheld from an RMD?</div><div class="faq-a">For an IRA, 10 % federal by default unless you elect a different rate on Form W-4R; many states add their own. A 10,000 RMD with 10 % federal and 5 % state withholding pays out 8,500.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -188,6 +209,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"RMD Calculator","item":"https://calcrely.com/rmd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"RMD Calculator","url":"https://calcrely.com/rmd-calculator.html","description":"Free RMD calculator: divide your December 31 IRA or 401(k) balance by the IRS Uniform Lifetime Table factor to get this year’s required minimum distribution.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is an RMD calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the account balance on December 31 of last year by the distribution period for your age in the IRS Uniform Lifetime Table. At 75 the factor is 24.6, so 500,000 gives about 20,325."}}, {"@type": "Question", "name": "At what age do RMDs start?", "acceptedAnswer": {"@type": "Answer", "text": "For tax years 2023 and later, the IRS sets the age at 73."}}, {"@type": "Question", "name": "Do Roth IRAs have RMDs?", "acceptedAnswer": {"@type": "Answer", "text": "Not while the original owner is alive."}}, {"@type": "Question", "name": "Can I take more than the RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The RMD is a minimum; any extra withdrawal is simply taxed as a normal distribution."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is an RMD calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the account balance on December 31 of last year by the distribution period for your age in the IRS Uniform Lifetime Table. At 75 the factor is 24.6, so 500,000 gives about 20,325."}}, {"@type": "Question", "name": "At what age do RMDs start?", "acceptedAnswer": {"@type": "Answer", "text": "For tax years 2023 and later, the IRS sets the age at 73."}}, {"@type": "Question", "name": "Do Roth IRAs have RMDs?", "acceptedAnswer": {"@type": "Answer", "text": "Not while the original owner is alive."}}, {"@type": "Question", "name": "Can I take more than the RMD?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The RMD is a minimum; any extra withdrawal is simply taxed as a normal distribution."}}, {"@type": "Question", "name": "How much tax is withheld from an RMD?", "acceptedAnswer": {"@type": "Answer", "text": "For an IRA, 10 % federal by default unless you elect a different rate on Form W-4R; many states add their own. A 10,000 RMD with 10 % federal and 5 % state withholding pays out 8,500."}}]}</script>
 </body>
 </html>

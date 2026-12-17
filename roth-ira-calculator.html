@@ -130,6 +130,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Base limit = min(7,500 or 8,600 at 50+, compensation). Remaining room = upper limit − MAGI; range = 15,000 (single) or 10,000 (joint and separate). If room ≥ range, full limit; if room ≤ 0, nothing; otherwise limit × room ÷ range, rounded up to the next 10, at least 200. Balance = balance × (1 + r) + allowed contribution, each year until retirement.</span></p>
 </div>
 
+<!--rtx-->
+<div class="calc" id="rtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Roth or Traditional: Which Leaves You More?</h2></div>
+  <p class="desc">Compare the same pre-tax savings in a Roth (tax now) and a traditional account (tax later) at your tax rate today and in retirement.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtxC">Pre-tax amount you set aside</label><input id="rtxC" type="number" step="any" min="0" value="7000" inputmode="decimal"></div>
+    <div class="field"><label for="rtxN">Tax rate now (%)</label><input id="rtxN" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="rtxL">Expected tax rate in retirement (%)</label><input id="rtxL" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="rtxY">Years until withdrawal</label><input id="rtxY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="rtxG">Annual return (%)</label><input id="rtxG" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Roth advantage (+) or disadvantage (−)</span><span class="big" id="rtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Roth, after tax</span><b id="rtxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Traditional, after tax</span><b id="rtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Roth = amount × (1 − tax now) × growth; traditional = amount × growth × (1 − tax later), with growth = (1 + return)^years. With equal rates the two are identical, so the choice comes down to whether your rate will be higher or lower later. This ignores state tax, RMDs and the higher Roth limit in pre-tax terms.</span></p>
+</div>
+<!--/rtx-->
+
 <article class="article"><div class="article-body">
   <h2>Roth IRA income phase-out ranges</h2>
   <p>From IRS news releases IR-2025-111 and IR-2026-136. Below the range you can contribute the full limit; above it, nothing. The IRA limit is 7,500 in both years, plus 1,100 from age 50.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Filing status</th><th>2026 phase-out (MAGI)</th><th>2027 phase-out (MAGI)</th></tr></thead><tbody><tr><td>Single, head of household, or married filing separately (lived apart all year)</td><td dir="ltr">153,000 – 168,000</td><td dir="ltr">158,000 – 173,000</td></tr><tr><td>Married filing jointly / qualifying surviving spouse</td><td dir="ltr">242,000 – 252,000</td><td dir="ltr">250,000 – 260,000</td></tr><tr><td>Married filing separately (lived with spouse)</td><td dir="ltr">0 – 10,000</td><td dir="ltr">0 – 10,000</td></tr></tbody></table></div>
@@ -152,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">What are the 2027 Roth IRA income limits?</div><div class="faq-a">Single and head of household: phase-out from 158,000 to 173,000 of MAGI. Married filing jointly: 250,000 to 260,000. Married filing separately (lived together): 0 to 10,000.</div></div>
   <div class="faq-item"><div class="faq-q">How much can I contribute with a MAGI of 160,000?</div><div class="faq-a">As a single filer in 2026, 4,000: (168,000 − 160,000) ÷ 15,000 × 7,500.</div></div>
   <div class="faq-item"><div class="faq-q">What happens if I contribute too much?</div><div class="faq-a">The excess is subject to a 6 % tax for each year it stays in the account. You can withdraw it with its earnings or recharacterize it before the tax-filing deadline.</div></div>
+  <div class="faq-item"><div class="faq-q">Is a Roth or a traditional IRA better?</div><div class="faq-a">It depends on your tax rate now versus in retirement. 7,000 pre-tax over 25 years at 7 %: Roth at 22 % now gives about 29,634; traditional at 12 % later gives about 33,433. If your later rate were 30 %, the Roth would win by about 3,039.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,6 +217,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Roth IRA Calculator","item":"https://calcrely.com/roth-ira-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Roth IRA Calculator","url":"https://calcrely.com/roth-ira-calculator.html","description":"Free Roth IRA calculator: find your maximum 2026 or 2027 Roth IRA contribution with the official IRS income phase-out ranges and worksheet rounding.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Roth IRA limit for 2026 and 2027?", "acceptedAnswer": {"@type": "Answer", "text": "7,500 in both years, or 8,600 if you are 50 or older, but never more than your taxable compensation. The limit is shared with traditional IRAs."}}, {"@type": "Question", "name": "What are the 2027 Roth IRA income limits?", "acceptedAnswer": {"@type": "Answer", "text": "Single and head of household: phase-out from 158,000 to 173,000 of MAGI. Married filing jointly: 250,000 to 260,000. Married filing separately (lived together): 0 to 10,000."}}, {"@type": "Question", "name": "How much can I contribute with a MAGI of 160,000?", "acceptedAnswer": {"@type": "Answer", "text": "As a single filer in 2026, 4,000: (168,000 − 160,000) ÷ 15,000 × 7,500."}}, {"@type": "Question", "name": "What happens if I contribute too much?", "acceptedAnswer": {"@type": "Answer", "text": "The excess is subject to a 6 % tax for each year it stays in the account. You can withdraw it with its earnings or recharacterize it before the tax-filing deadline."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the Roth IRA limit for 2026 and 2027?", "acceptedAnswer": {"@type": "Answer", "text": "7,500 in both years, or 8,600 if you are 50 or older, but never more than your taxable compensation. The limit is shared with traditional IRAs."}}, {"@type": "Question", "name": "What are the 2027 Roth IRA income limits?", "acceptedAnswer": {"@type": "Answer", "text": "Single and head of household: phase-out from 158,000 to 173,000 of MAGI. Married filing jointly: 250,000 to 260,000. Married filing separately (lived together): 0 to 10,000."}}, {"@type": "Question", "name": "How much can I contribute with a MAGI of 160,000?", "acceptedAnswer": {"@type": "Answer", "text": "As a single filer in 2026, 4,000: (168,000 − 160,000) ÷ 15,000 × 7,500."}}, {"@type": "Question", "name": "What happens if I contribute too much?", "acceptedAnswer": {"@type": "Answer", "text": "The excess is subject to a 6 % tax for each year it stays in the account. You can withdraw it with its earnings or recharacterize it before the tax-filing deadline."}}, {"@type": "Question", "name": "Is a Roth or a traditional IRA better?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your tax rate now versus in retirement. 7,000 pre-tax over 25 years at 7 %: Roth at 22 % now gives about 29,634; traditional at 12 % later gives about 33,433. If your later rate were 30 %, the Roth would win by about 3,039."}}]}</script>
 </body>
 </html>

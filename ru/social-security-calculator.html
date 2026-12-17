@@ -125,6 +125,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>PIA = 90 % AIME до первой точки перелома + 32 % между точками + 15 % выше второй, с округлением вниз до 0,10 $ (2026: 1 286 $ и 7 749 $). Ранний выход уменьшает PIA на 5/9 от 1 % в месяц за первые 36 месяцев и на 5/12 от 1 % за каждый следующий; отсрочка добавляет 2/3 от 1 % в месяц (8 % в год) до 70 лет для родившихся в 1943 г. и позже. Индексация, проверка заработка, налоги и Medicare не учитываются.</span></p>
 </div>
 
+<!--ssx-->
+<div class="calc" id="ssx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Возраст безубыточности: оформлять раньше или ждать?</h2></div>
+  <p class="desc">Введите ежемесячную пенсию для двух возрастов оформления из выписки SSA и узнайте, с какого возраста ожидание окупается.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ssxA1">Ранний возраст оформления</label><input id="ssxA1" type="number" step="1" min="0" value="62" inputmode="decimal"></div>
+    <div class="field"><label for="ssxB1">Пенсия в месяц в этом возрасте</label><input id="ssxB1" type="number" step="any" min="0" value="1400" inputmode="decimal"></div>
+    <div class="field"><label for="ssxA2">Поздний возраст оформления</label><input id="ssxA2" type="number" step="1" min="0" value="70" inputmode="decimal"></div>
+    <div class="field"><label for="ssxB2">Пенсия в месяц в этом возрасте</label><input id="ssxB2" type="number" step="any" min="0" value="2480" inputmode="decimal"></div>
+    <div class="field"><label for="ssxX">Сравнить суммы до возраста</label><input id="ssxX" type="number" step="1" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Возраст безубыточности</span><span class="big" id="ssxB" dir="ltr">—</span></div>
+    <div class="rrow"><span>Всего получено при раннем оформлении</span><b id="ssxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего получено при позднем оформлении</span><b id="ssxL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ssxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Возраст безубыточности = (поздняя пенсия × поздний возраст − ранняя пенсия × ранний возраст) ÷ (разница пенсий): момент, когда большие выплаты компенсировали годы без выплат. Без индексации, налогов, процентов и выплат супругу. Ваши данные: ssa.gov/myaccount.</span></p>
+</div>
+<!--/ssx-->
+
 <article class="article"><div class="article-body">
   <h2>От AIME к PIA</h2>
   <p>Social Security Administration (SSA) индексирует 35 лет с наибольшим заработком, вычисляет средний месячный заработок (AIME) и применяет формулу с двумя точками перелома. Для тех, кто получает право (исполняется 62) в 2026 г., это 1 286 $ и 7 749 $; в 2027 г. — 1 340 $ и 8 077 $. Поскольку ставки падают с 90 % до 32 % и 15 %, люди с низким заработком получают большую долю.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Год рождения</th><th>Полный пенсионный возраст</th><th>Пенсия в 62</th><th>Пенсия в 70</th></tr></thead><tbody><tr><td>1943–1954</td><td dir="ltr">66 лет 0 мес.</td><td dir="ltr">75,00 %</td><td dir="ltr">132,00 %</td></tr><tr><td>1955</td><td dir="ltr">66 лет 2 мес.</td><td dir="ltr">74,17 %</td><td dir="ltr">130,67 %</td></tr><tr><td>1956</td><td dir="ltr">66 лет 4 мес.</td><td dir="ltr">73,33 %</td><td dir="ltr">129,33 %</td></tr><tr><td>1957</td><td dir="ltr">66 лет 6 мес.</td><td dir="ltr">72,50 %</td><td dir="ltr">128,00 %</td></tr><tr><td>1958</td><td dir="ltr">66 лет 8 мес.</td><td dir="ltr">71,67 %</td><td dir="ltr">126,67 %</td></tr><tr><td>1959</td><td dir="ltr">66 лет 10 мес.</td><td dir="ltr">70,83 %</td><td dir="ltr">125,33 %</td></tr><tr><td>1960+</td><td dir="ltr">67 лет 0 мес.</td><td dir="ltr">70,00 %</td><td dir="ltr">124,00 %</td></tr></tbody></table></div>
@@ -147,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Каков мой полный пенсионный возраст?</div><div class="faq-a">66 лет для 1943–1954 г. р., затем +2 месяца за каждый год до 67 лет для 1960 г. р. и позже.</div></div>
   <div class="faq-item"><div class="faq-q">Насколько меньше в 62?</div><div class="faq-a">Для родившихся в 1960 г. и позже — 70 % PIA, то есть на 30 % меньше.</div></div>
   <div class="faq-item"><div class="faq-q">Насколько больше, если ждать до 70?</div><div class="faq-a">8 % за каждый год после полного возраста, то есть 124 % PIA при полном возрасте 67.</div></div>
+  <div class="faq-item"><div class="faq-q">С какого возраста выгодно позже оформлять Social Security?</div><div class="faq-a">При 1 400 в месяц в 62 против 2 480 в 70 — примерно с 80,4 лет. К 85 годам суммы составят 386 400 против 446 400.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор пенсии Social Security (США)","item":"https://calcrely.com/ru/social-security-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор пенсии Social Security (США)","url":"https://calcrely.com/ru/social-security-calculator.html","description":"Бесплатный калькулятор пенсии США (Social Security): переведите AIME в основную страховую сумму по формуле SSA с точками перелома.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается пенсия?", "acceptedAnswer": {"@type": "Answer", "text": "SSA вычисляет PIA из AIME: 90 % до первой точки перелома, 32 % до второй и 15 % выше, с округлением вниз до 0,10 $, затем корректирует по возрасту начала выплат."}}, {"@type": "Question", "name": "Каков мой полный пенсионный возраст?", "acceptedAnswer": {"@type": "Answer", "text": "66 лет для 1943–1954 г. р., затем +2 месяца за каждый год до 67 лет для 1960 г. р. и позже."}}, {"@type": "Question", "name": "Насколько меньше в 62?", "acceptedAnswer": {"@type": "Answer", "text": "Для родившихся в 1960 г. и позже — 70 % PIA, то есть на 30 % меньше."}}, {"@type": "Question", "name": "Насколько больше, если ждать до 70?", "acceptedAnswer": {"@type": "Answer", "text": "8 % за каждый год после полного возраста, то есть 124 % PIA при полном возрасте 67."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается пенсия?", "acceptedAnswer": {"@type": "Answer", "text": "SSA вычисляет PIA из AIME: 90 % до первой точки перелома, 32 % до второй и 15 % выше, с округлением вниз до 0,10 $, затем корректирует по возрасту начала выплат."}}, {"@type": "Question", "name": "Каков мой полный пенсионный возраст?", "acceptedAnswer": {"@type": "Answer", "text": "66 лет для 1943–1954 г. р., затем +2 месяца за каждый год до 67 лет для 1960 г. р. и позже."}}, {"@type": "Question", "name": "Насколько меньше в 62?", "acceptedAnswer": {"@type": "Answer", "text": "Для родившихся в 1960 г. и позже — 70 % PIA, то есть на 30 % меньше."}}, {"@type": "Question", "name": "Насколько больше, если ждать до 70?", "acceptedAnswer": {"@type": "Answer", "text": "8 % за каждый год после полного возраста, то есть 124 % PIA при полном возрасте 67."}}, {"@type": "Question", "name": "С какого возраста выгодно позже оформлять Social Security?", "acceptedAnswer": {"@type": "Answer", "text": "При 1 400 в месяц в 62 против 2 480 в 70 — примерно с 80,4 лет. К 85 годам суммы составят 386 400 против 446 400."}}]}</script>
 </body>
 </html>

@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Limite básico = mín(7.500 ou 8.600 a partir dos 50, renda do trabalho). Margem = limite superior − MAGI; faixa = 15.000 (solteiro) ou 10.000 (conjunta e separada). Margem ≥ faixa: limite integral; ≤ 0: nada; senão limite × margem ÷ faixa, arredondado para a dezena acima, mínimo 200. Saldo = saldo × (1 + r) + contribuição permitida, a cada ano.</span></p>
 </div>
 
+<!--rtx-->
+<div class="calc" id="rtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Roth ou tradicional: qual rende mais?</h2></div>
+  <p class="desc">Compare o mesmo valor antes do imposto numa conta Roth (imposto agora) e numa tradicional (imposto depois) pela sua alíquota hoje e na aposentadoria.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtxC">Valor antes do imposto</label><input id="rtxC" type="number" step="any" min="0" value="7000" inputmode="decimal"></div>
+    <div class="field"><label for="rtxN">Alíquota atual (%)</label><input id="rtxN" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="rtxL">Alíquota prevista na aposentadoria (%)</label><input id="rtxL" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="rtxY">Anos até o saque</label><input id="rtxY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="rtxG">Retorno anual (%)</label><input id="rtxG" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Vantagem (+) ou desvantagem (−) da Roth</span><span class="big" id="rtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Roth, após o imposto</span><b id="rtxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tradicional, após o imposto</span><b id="rtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Roth = valor × (1 − imposto agora) × crescimento; tradicional = valor × crescimento × (1 − imposto depois), com crescimento = (1 + retorno)^anos. Com alíquotas iguais dão o mesmo: decide se a sua alíquota será maior ou menor depois. Sem imposto estadual nem RMD.</span></p>
+</div>
+<!--/rtx-->
+
 <article class="article"><div class="article-body">
   <h2>Faixas de redução da Roth IRA</h2>
   <p>Conforme os comunicados do IRS IR-2025-111 e IR-2026-136. Abaixo da faixa, contribuição integral; acima, nenhuma. O limite IRA é 7.500 USD nos dois anos, mais 1.100 a partir dos 50.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Situação</th><th>Redução 2026 (MAGI)</th><th>Redução 2027 (MAGI)</th></tr></thead><tbody><tr><td>Solteiro, chefe de família ou casado em separado (morou separado o ano todo)</td><td dir="ltr">153.000 – 168.000</td><td dir="ltr">158.000 – 173.000</td></tr><tr><td>Casado, declaração conjunta / cônjuge sobrevivente</td><td dir="ltr">242.000 – 252.000</td><td dir="ltr">250.000 – 260.000</td></tr><tr><td>Casado em separado (morou com o cônjuge)</td><td dir="ltr">0 – 10.000</td><td dir="ltr">0 – 10.000</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Quais são os limites de renda de 2027?</div><div class="faq-a">Solteiro e chefe de família: redução de 158.000 a 173.000 USD de MAGI. Conjunta: 250.000 a 260.000. Separada (morando juntos): 0 a 10.000.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto posso contribuir com MAGI de 160.000?</div><div class="faq-a">Solteiro em 2026: 4.000 USD = (168.000 − 160.000) ÷ 15.000 × 7.500.</div></div>
   <div class="faq-item"><div class="faq-q">E se eu contribuir demais?</div><div class="faq-a">O excesso paga 6 % a cada ano em que fica na conta. Você pode retirá-lo com os ganhos ou reclassificá-lo antes do prazo da declaração.</div></div>
+  <div class="faq-item"><div class="faq-q">É melhor uma IRA Roth ou tradicional?</div><div class="faq-a">Depende da alíquota agora versus na aposentadoria. 7.000 antes do imposto por 25 anos a 7 %: Roth com 22 % agora ≈ 29.634; tradicional com 12 % depois ≈ 33.433. Com 30 % depois, a Roth ganharia por cerca de 3.039.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -193,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora Roth IRA","item":"https://calcrely.com/pt/roth-ira-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora Roth IRA","url":"https://calcrely.com/pt/roth-ira-calculator.html","description":"Calculadora Roth IRA grátis: descubra sua contribuição máxima em 2026 ou 2027 pelas faixas oficiais de redução do IRS.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o limite da Roth IRA em 2026 e 2027?", "acceptedAnswer": {"@type": "Answer", "text": "7.500 USD nos dois anos, 8.600 a partir dos 50, sem passar da sua renda do trabalho tributável. O limite é compartilhado com as IRAs tradicionais."}}, {"@type": "Question", "name": "Quais são os limites de renda de 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Solteiro e chefe de família: redução de 158.000 a 173.000 USD de MAGI. Conjunta: 250.000 a 260.000. Separada (morando juntos): 0 a 10.000."}}, {"@type": "Question", "name": "Quanto posso contribuir com MAGI de 160.000?", "acceptedAnswer": {"@type": "Answer", "text": "Solteiro em 2026: 4.000 USD = (168.000 − 160.000) ÷ 15.000 × 7.500."}}, {"@type": "Question", "name": "E se eu contribuir demais?", "acceptedAnswer": {"@type": "Answer", "text": "O excesso paga 6 % a cada ano em que fica na conta. Você pode retirá-lo com os ganhos ou reclassificá-lo antes do prazo da declaração."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o limite da Roth IRA em 2026 e 2027?", "acceptedAnswer": {"@type": "Answer", "text": "7.500 USD nos dois anos, 8.600 a partir dos 50, sem passar da sua renda do trabalho tributável. O limite é compartilhado com as IRAs tradicionais."}}, {"@type": "Question", "name": "Quais são os limites de renda de 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Solteiro e chefe de família: redução de 158.000 a 173.000 USD de MAGI. Conjunta: 250.000 a 260.000. Separada (morando juntos): 0 a 10.000."}}, {"@type": "Question", "name": "Quanto posso contribuir com MAGI de 160.000?", "acceptedAnswer": {"@type": "Answer", "text": "Solteiro em 2026: 4.000 USD = (168.000 − 160.000) ÷ 15.000 × 7.500."}}, {"@type": "Question", "name": "E se eu contribuir demais?", "acceptedAnswer": {"@type": "Answer", "text": "O excesso paga 6 % a cada ano em que fica na conta. Você pode retirá-lo com os ganhos ou reclassificá-lo antes do prazo da declaração."}}, {"@type": "Question", "name": "É melhor uma IRA Roth ou tradicional?", "acceptedAnswer": {"@type": "Answer", "text": "Depende da alíquota agora versus na aposentadoria. 7.000 antes do imposto por 25 anos a 7 %: Roth com 22 % agora ≈ 29.634; tradicional com 12 % depois ≈ 33.433. Com 30 % depois, a Roth ganharia por cerca de 3.039."}}]}</script>
 </body>
 </html>

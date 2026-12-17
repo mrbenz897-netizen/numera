@@ -125,6 +125,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Площадь = длина × ширина. Площадь к заказу = площадь × (1 + запас ÷ 100). Куски = площадь к заказу ÷ площадь одного куска с округлением вверх. Поддоны = площадь к заказу ÷ площадь на поддоне с округлением вверх. Стоимость = площадь к заказу × цена за м² или ft².</span></p>
 </div>
 
+<!--sdq-->
+<div class="calc" id="sdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Круглые и треугольные участки газона</h2></div>
+  <p class="desc">Добавьте круглую клумбу или треугольный угол к площади газона. Все длины в одних единицах; результат — в квадрате этих единиц.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdqD">Диаметр круга (0 — нет)</label><input id="sdqD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="sdqB">Основание треугольника (0 — нет)</label><input id="sdqB" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="sdqH">Высота треугольника</label><input id="sdqH" type="number" step="any" min="0" value="6" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Дополнительная площадь всего</span><span class="big" id="sdqS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Площадь круга</span><b id="sdqC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Площадь треугольника</span><b id="sdqT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Круг = π × диаметр² ÷ 4; треугольник = основание × высота ÷ 2, высота измеряется под прямым углом к основанию. Прибавьте итог к прямоугольнику выше, затем запас на подрезку.</span></p>
+</div>
+<!--/sdq-->
+
 <article class="article"><div class="article-body">
   <h2>Пример расчёта</h2>
   <p>Газон 10 × 6 м — это 60 м². С запасом 5 % заказываете 63 м², то есть 63 рулона по 1 м². Если поддон вмещает 50 м², это 1,26 поддона: 2 поддона или 1 поддон плюс отдельные рулоны, если поставщик их продаёт. Для 100 м² с запасом нужно 105 м²: 105 рулонов и 3 поддона по 50 м².</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Площадь</th><th>С запасом 5 %</th><th>Пласты 16 × 24 in</th><th>Рулоны 2 × 5 ft</th><th>Рулоны 1 м²</th></tr></thead><tbody><tr><td>200 ft²</td><td dir="ltr">210 ft²</td><td dir="ltr">79</td><td dir="ltr">21</td><td dir="ltr">20</td></tr><tr><td>500 ft²</td><td dir="ltr">525 ft²</td><td dir="ltr">197</td><td dir="ltr">53</td><td dir="ltr">49</td></tr><tr><td>1 000 ft²</td><td dir="ltr">1 050 ft²</td><td dir="ltr">394</td><td dir="ltr">105</td><td dir="ltr">98</td></tr><tr><td>2 000 ft²</td><td dir="ltr">2 100 ft²</td><td dir="ltr">788</td><td dir="ltr">210</td><td dir="ltr">196</td></tr><tr><td>20 m²</td><td dir="ltr">21,00 m²</td><td dir="ltr">85</td><td dir="ltr">23</td><td dir="ltr">21</td></tr><tr><td>50 m²</td><td dir="ltr">52,50 m²</td><td dir="ltr">212</td><td dir="ltr">57</td><td dir="ltr">53</td></tr><tr><td>100 m²</td><td dir="ltr">105,00 m²</td><td dir="ltr">424</td><td dir="ltr">114</td><td dir="ltr">105</td></tr><tr><td>250 m²</td><td dir="ltr">262,50 m²</td><td dir="ltr">1 060</td><td dir="ltr">283</td><td dir="ltr">263</td></tr></tbody></table></div>
@@ -147,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Сколько м² газона на одном поддоне?</div><div class="faq-a">Зависит от производителя, сорта и размера рулона. Возьмите площадь из предложения поставщика и введите её в поле поддона.</div></div>
   <div class="faq-item"><div class="faq-q">Какой размер у рулона газона?</div><div class="faq-a">Часто встречается рулон 1 м² (40 × 250 см), но бывают и другие форматы. Уточните размер у поставщика.</div></div>
   <div class="faq-item"><div class="faq-q">Какой запас заказывать?</div><div class="faq-a">Небольшой запас покрывает подрезку по краям и у клумб. По умолчанию 5 %; участкам с плавными изгибами нужно больше.</div></div>
+  <div class="faq-item"><div class="faq-q">Как измерить круглый или треугольный газон?</div><div class="faq-a">У круга измерьте диаметр через центр: при 10 м площадь около 78,5 м². У треугольника — основание × высота ÷ 2: 8 × 6 ÷ 2 = 24.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -189,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор рулонного газона (рулоны, поддоны, стоимость)","item":"https://calcrely.com/ru/sod-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор рулонного газона (рулоны, поддоны, стоимость)","url":"https://calcrely.com/ru/sod-calculator.html","description":"Калькулятор рулонного газона: введите размеры участка и узнайте площадь к заказу с запасом, число рулонов, поддонов и стоимость, в м² или ft².","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рулонного газона нужно на 100 м²?", "acceptedAnswer": {"@type": "Answer", "text": "С запасом 5 % — 105 м², то есть 105 рулонов по 1 м². При 50 м² на поддоне это 2,1 поддона, значит, 3 поддона."}}, {"@type": "Question", "name": "Сколько м² газона на одном поддоне?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от производителя, сорта и размера рулона. Возьмите площадь из предложения поставщика и введите её в поле поддона."}}, {"@type": "Question", "name": "Какой размер у рулона газона?", "acceptedAnswer": {"@type": "Answer", "text": "Часто встречается рулон 1 м² (40 × 250 см), но бывают и другие форматы. Уточните размер у поставщика."}}, {"@type": "Question", "name": "Какой запас заказывать?", "acceptedAnswer": {"@type": "Answer", "text": "Небольшой запас покрывает подрезку по краям и у клумб. По умолчанию 5 %; участкам с плавными изгибами нужно больше."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько рулонного газона нужно на 100 м²?", "acceptedAnswer": {"@type": "Answer", "text": "С запасом 5 % — 105 м², то есть 105 рулонов по 1 м². При 50 м² на поддоне это 2,1 поддона, значит, 3 поддона."}}, {"@type": "Question", "name": "Сколько м² газона на одном поддоне?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от производителя, сорта и размера рулона. Возьмите площадь из предложения поставщика и введите её в поле поддона."}}, {"@type": "Question", "name": "Какой размер у рулона газона?", "acceptedAnswer": {"@type": "Answer", "text": "Часто встречается рулон 1 м² (40 × 250 см), но бывают и другие форматы. Уточните размер у поставщика."}}, {"@type": "Question", "name": "Какой запас заказывать?", "acceptedAnswer": {"@type": "Answer", "text": "Небольшой запас покрывает подрезку по краям и у клумб. По умолчанию 5 %; участкам с плавными изгибами нужно больше."}}, {"@type": "Question", "name": "Как измерить круглый или треугольный газон?", "acceptedAnswer": {"@type": "Answer", "text": "У круга измерьте диаметр через центр: при 10 м площадь около 78,5 м². У треугольника — основание × высота ÷ 2: 8 × 6 ÷ 2 = 24."}}]}</script>
 </body>
 </html>

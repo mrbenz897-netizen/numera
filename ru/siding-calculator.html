@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Стены = 2 × (длина + ширина) × высота. Фронтоны = число × ширина × высота фронтона ÷ 2. Площадь обшивки = стены + фронтоны − проёмы. Площадь к заказу = площадь × (1 + запас ÷ 100). Squares = площадь к заказу ÷ 9,29 м² (100 ft²). Стоимость = м² × цена за м² или squares × цена за square.</span></p>
 </div>
 
+<!--sgx-->
+<div class="calc" id="sgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>J-профиль вокруг проёмов</h2></div>
+  <p class="desc">Оцените обрамление окон и дверей и сколько целых планок купить. Все длины в одних единицах.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sgxN">Количество окон и дверей</label><input id="sgxN" type="number" step="1" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="sgxW">Средняя ширина</label><input id="sgxW" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="sgxH">Средняя высота</label><input id="sgxH" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="sgxPc">Длина одной планки</label><input id="sgxPc" type="number" step="any" min="0" value="12.5" inputmode="decimal"></div>
+    <div class="field"><label for="sgxX">Запас на подрезку под углом (%)</label><input id="sgxX" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Планок купить</span><span class="big" id="sgxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Длина обрамления проёмов</span><b id="sgxL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Длина = проёмы × 2 × (ширина + высота), то есть периметр каждого проёма. Планки = длина × (1 + запас) ÷ длина планки с округлением вверх. Под окнами с отливом профиль часто не ставят, поэтому это безопасная оценка сверху.</span></p>
+</div>
+<!--/sgx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример расчёта</h2>
   <p>Дом 12 × 9 м со стенами 2,8 м: 2 × 21 × 2,8 = 117,6 м² стен. Два фронтона шириной 9 м и высотой 2 м добавляют 2 × 9 × 2 ÷ 2 = 18 м². За вычетом 15 м² окон и дверей остаётся 120,6 м². С запасом 10 % заказываете 132,66 м².</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Дом (Д × Ш × В)</th><th>Стены</th><th>2 фронтона</th><th>Стены + фронтоны</th><th>Squares +10 % (без вычета проёмов)</th></tr></thead><tbody><tr><td>30 × 20 × 8 ft</td><td dir="ltr">800 ft²</td><td dir="ltr">120 ft²</td><td dir="ltr">920 ft²</td><td dir="ltr">11 (10,12)</td></tr><tr><td>40 × 30 × 9 ft</td><td dir="ltr">1 260 ft²</td><td dir="ltr">180 ft²</td><td dir="ltr">1 440 ft²</td><td dir="ltr">16 (15,84)</td></tr><tr><td>50 × 30 × 9 ft</td><td dir="ltr">1 440 ft²</td><td dir="ltr">180 ft²</td><td dir="ltr">1 620 ft²</td><td dir="ltr">18 (17,82)</td></tr><tr><td>60 × 40 × 10 ft</td><td dir="ltr">2 000 ft²</td><td dir="ltr">240 ft²</td><td dir="ltr">2 240 ft²</td><td dir="ltr">25 (24,64)</td></tr><tr><td>8 × 6 × 2,7 m</td><td dir="ltr">75,60 m²</td><td dir="ltr">12,00 m²</td><td dir="ltr">87,60 m²</td><td dir="ltr">11 (10,37)</td></tr><tr><td>10 × 8 × 2,8 m</td><td dir="ltr">100,80 m²</td><td dir="ltr">16,00 m²</td><td dir="ltr">116,80 m²</td><td dir="ltr">14 (13,83)</td></tr><tr><td>12 × 9 × 2,8 m</td><td dir="ltr">117,60 m²</td><td dir="ltr">18,00 m²</td><td dir="ltr">135,60 m²</td><td dir="ltr">17 (16,06)</td></tr><tr><td>15 × 10 × 3,0 m</td><td dir="ltr">150,00 m²</td><td dir="ltr">20,00 m²</td><td dir="ltr">170,00 m²</td><td dir="ltr">21 (20,13)</td></tr></tbody></table></div>
@@ -150,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Как посчитать площадь фронтона?</div><div class="faq-a">Фронтон — треугольник: ширина × высота ÷ 2, высота от карниза до конька. Ширина 9 м и высота 2 м дают 9 м².</div></div>
   <div class="faq-item"><div class="faq-q">Нужно ли вычитать окна и двери?</div><div class="faq-a">Крупные проёмы, например гаражные ворота, — да. Небольшие окна часто оставляют в площади, так как обрезки редко пригодны.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое square?</div><div class="faq-a">Североамериканская единица в 100 ft², около 9,29 м². Калькулятор показывает её для товаров, которые продаются так.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько J-профиля нужно на окна?</div><div class="faq-a">Каждому проёму нужен его периметр: окно 1 × 1,2 м — 4,4 м. Восемь таких окон — 35,2 м, с запасом 10 % это 11 планок по 3,81 м.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -192,6 +214,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор сайдинга (стены, фронтоны, площадь)","item":"https://calcrely.com/ru/siding-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор сайдинга (стены, фронтоны, площадь)","url":"https://calcrely.com/ru/siding-calculator.html","description":"Калькулятор сайдинга: введите размеры дома, высоту стен, фронтоны и проёмы и узнайте площадь обшивки, количество к заказу с запасом и стоимость.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько сайдинга нужно на дом 10 × 8 м?", "acceptedAnswer": {"@type": "Answer", "text": "При стенах 2,8 м и двух фронтонах высотой 2 м: 100,8 м² стен + 16 м² фронтонов = 116,8 м² без вычета проёмов, с запасом 10 % — 128,48 м²."}}, {"@type": "Question", "name": "Как посчитать площадь фронтона?", "acceptedAnswer": {"@type": "Answer", "text": "Фронтон — треугольник: ширина × высота ÷ 2, высота от карниза до конька. Ширина 9 м и высота 2 м дают 9 м²."}}, {"@type": "Question", "name": "Нужно ли вычитать окна и двери?", "acceptedAnswer": {"@type": "Answer", "text": "Крупные проёмы, например гаражные ворота, — да. Небольшие окна часто оставляют в площади, так как обрезки редко пригодны."}}, {"@type": "Question", "name": "Что такое square?", "acceptedAnswer": {"@type": "Answer", "text": "Североамериканская единица в 100 ft², около 9,29 м². Калькулятор показывает её для товаров, которые продаются так."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько сайдинга нужно на дом 10 × 8 м?", "acceptedAnswer": {"@type": "Answer", "text": "При стенах 2,8 м и двух фронтонах высотой 2 м: 100,8 м² стен + 16 м² фронтонов = 116,8 м² без вычета проёмов, с запасом 10 % — 128,48 м²."}}, {"@type": "Question", "name": "Как посчитать площадь фронтона?", "acceptedAnswer": {"@type": "Answer", "text": "Фронтон — треугольник: ширина × высота ÷ 2, высота от карниза до конька. Ширина 9 м и высота 2 м дают 9 м²."}}, {"@type": "Question", "name": "Нужно ли вычитать окна и двери?", "acceptedAnswer": {"@type": "Answer", "text": "Крупные проёмы, например гаражные ворота, — да. Небольшие окна часто оставляют в площади, так как обрезки редко пригодны."}}, {"@type": "Question", "name": "Что такое square?", "acceptedAnswer": {"@type": "Answer", "text": "Североамериканская единица в 100 ft², около 9,29 м². Калькулятор показывает её для товаров, которые продаются так."}}, {"@type": "Question", "name": "Сколько J-профиля нужно на окна?", "acceptedAnswer": {"@type": "Answer", "text": "Каждому проёму нужен его периметр: окно 1 × 1,2 м — 4,4 м. Восемь таких окон — 35,2 м, с запасом 10 % это 11 планок по 3,81 м."}}]}</script>
 </body>
 </html>

@@ -129,6 +129,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>收益 = 卖出价 − 成本 − 费用。长期收益叠加在普通应税收入之上：低于 0% 门槛的部分免税，至 15% 门槛的部分按 15%，其余按 20%。短期税 = (收入 + 收益) 的税 − 收入的税（2026/2027 税率表）。NIIT = 3.8% × 收益与 MAGI 超过 200,000（单身/户主）、250,000（合并）或 125,000（分开）部分中的较小者。</span></p>
 </div>
 
+<!--cgx-->
+<div class="calc" id="cgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>什么时候算长期持有？</h2></div>
+  <p class="desc">输入买入（成交）日期，查看出售可按美国长期资本利得税率计税的第一天。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cgxP">买入日期</label><input id="cgxP" type="date" value="2026-03-15"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">首个长期出售日</span><span class="big" id="cgxD">—</span></div>
+    <div class="rrow"><span>还需等待天数</span><b id="cgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>今天的状态</span><b id="cgxS">—</b></div>
+    <p class="b3-msg" id="cgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>持有期必须超过一年。持有期从买入次日开始并包含卖出当天，所以首个长期日是成交日一周年的次日（IRS 第 550 号出版物）。继承的资产一律视为长期。</span></p>
+  <div hidden><span data-tr="y">已是长期</span><span data-tr="n">仍为短期</span></div>
+</div>
+<!--/cgx-->
+
 <article class="article"><div class="article-body">
   <h2>长期与短期</h2>
   <p>IRS 把持有超过一年的资产视为长期；一年或以下为短期，按工资一样征税。大多数长期收益税率为 0%、15% 或 20%。2026 年单身申报者在应税收入不超过 49,450 时长期收益税率为 0%。若其他应税收入为 80,000，30,000 的长期收益税为 4,500（15%）；同样 10,000 的短期收益按 22% 增加 2,200。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>申报身份</th><th>0% 上限</th><th>15% 区间</th><th>20% 以上</th></tr></thead><tbody><tr><td>单身</td><td dir="ltr">49,450</td><td dir="ltr">49,451 – 545,500</td><td dir="ltr">> 545,500</td></tr><tr><td>已婚合并申报</td><td dir="ltr">98,900</td><td dir="ltr">98,901 – 613,700</td><td dir="ltr">> 613,700</td></tr><tr><td>已婚分开申报</td><td dir="ltr">49,450</td><td dir="ltr">49,451 – 306,850</td><td dir="ltr">> 306,850</td></tr><tr><td>户主</td><td dir="ltr">66,200</td><td dir="ltr">66,201 – 579,600</td><td dir="ltr">> 579,600</td></tr></tbody></table></div>
@@ -151,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">资产要持有多久才算长期？</div><div class="faq-a">超过一年，从取得次日算起至出售当日。</div></div>
   <div class="faq-item"><div class="faq-q">3.8% 的 NIIT 何时适用？</div><div class="faq-a">当 MAGI 超过 200,000（单身）、250,000（已婚合并）或 125,000（已婚分开）时。</div></div>
   <div class="faq-item"><div class="faq-q">资本损失最多能扣多少？</div><div class="faq-a">每年最多抵减其他收入 3,000（分开申报 1,500），其余结转。</div></div>
+  <div class="faq-item"><div class="faq-q">买入当天算在一年持有期里吗？</div><div class="faq-a">不算，从成交次日开始计。2027 年 3 月 15 日买入的股票，2028 年 3 月 15 日卖出为短期；2028 年 3 月 16 日或之后卖出为长期。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -193,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"资本利得税计算器（美国）","item":"https://calcrely.com/zh/capital-gains-tax-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"资本利得税计算器（美国）","url":"https://calcrely.com/zh/capital-gains-tax-calculator.html","description":"免费美国联邦资本利得税计算器（2026、2027）：输入买入价与卖出价、持有期、申报身份和收入，查看 0/15/20% 的分配、短期税、3.8% 投资净收入税以及税后所得。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年长期资本利得税区间是多少？", "acceptedAnswer": {"@type": "Answer", "text": "单身应税收入 49,450 以内为 0%（合并 98,900，户主 66,200），545,500 以内为 15%（合并 613,700），以上为 20%。"}}, {"@type": "Question", "name": "资产要持有多久才算长期？", "acceptedAnswer": {"@type": "Answer", "text": "超过一年，从取得次日算起至出售当日。"}}, {"@type": "Question", "name": "3.8% 的 NIIT 何时适用？", "acceptedAnswer": {"@type": "Answer", "text": "当 MAGI 超过 200,000（单身）、250,000（已婚合并）或 125,000（已婚分开）时。"}}, {"@type": "Question", "name": "资本损失最多能扣多少？", "acceptedAnswer": {"@type": "Answer", "text": "每年最多抵减其他收入 3,000（分开申报 1,500），其余结转。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年长期资本利得税区间是多少？", "acceptedAnswer": {"@type": "Answer", "text": "单身应税收入 49,450 以内为 0%（合并 98,900，户主 66,200），545,500 以内为 15%（合并 613,700），以上为 20%。"}}, {"@type": "Question", "name": "资产要持有多久才算长期？", "acceptedAnswer": {"@type": "Answer", "text": "超过一年，从取得次日算起至出售当日。"}}, {"@type": "Question", "name": "3.8% 的 NIIT 何时适用？", "acceptedAnswer": {"@type": "Answer", "text": "当 MAGI 超过 200,000（单身）、250,000（已婚合并）或 125,000（已婚分开）时。"}}, {"@type": "Question", "name": "资本损失最多能扣多少？", "acceptedAnswer": {"@type": "Answer", "text": "每年最多抵减其他收入 3,000（分开申报 1,500），其余结转。"}}, {"@type": "Question", "name": "买入当天算在一年持有期里吗？", "acceptedAnswer": {"@type": "Answer", "text": "不算，从成交次日开始计。2027 年 3 月 15 日买入的股票，2028 年 3 月 15 日卖出为短期；2028 年 3 月 16 日或之后卖出为长期。"}}]}</script>
 </body>
 </html>

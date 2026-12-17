@@ -129,6 +129,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Базовый лимит = min(7 500 или 8 600 с 50 лет, трудовой доход). Запас = верхняя граница − MAGI; диапазон = 15 000 (одинокий) или 10 000 (совместно и раздельно). Запас ≥ диапазона: полный лимит; ≤ 0: ничего; иначе лимит × запас ÷ диапазон, округление вверх до 10, минимум 200. Баланс = баланс × (1 + r) + разрешённый взнос каждый год.</span></p>
 </div>
 
+<!--rtx-->
+<div class="calc" id="rtx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Roth или традиционный: где останется больше?</h2></div>
+  <p class="desc">Сравните одну и ту же сумму до налога на счёте Roth (налог сейчас) и традиционном (налог потом) при вашей ставке сейчас и на пенсии.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rtxC">Сумма до налога</label><input id="rtxC" type="number" step="any" min="0" value="7000" inputmode="decimal"></div>
+    <div class="field"><label for="rtxN">Ставка налога сейчас (%)</label><input id="rtxN" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="rtxL">Ожидаемая ставка на пенсии (%)</label><input id="rtxL" type="number" step="any" min="0" value="12" inputmode="decimal"></div>
+    <div class="field"><label for="rtxY">Лет до снятия</label><input id="rtxY" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="rtxG">Годовая доходность (%)</label><input id="rtxG" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Выгода (+) или проигрыш (−) Roth</span><span class="big" id="rtxD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Roth после налога</span><b id="rtxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Традиционный после налога</span><b id="rtxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rtxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Roth = сумма × (1 − налог сейчас) × рост; традиционный = сумма × рост × (1 − налог потом), рост = (1 + доходность)^лет. При равных ставках результат одинаков — всё решает, будет ли ставка позже выше или ниже. Без налога штата и RMD.</span></p>
+</div>
+<!--/rtx-->
+
 <article class="article"><div class="article-body">
   <h2>Диапазоны ограничения Roth IRA по доходу</h2>
   <p>По пресс-релизам IRS IR-2025-111 и IR-2026-136. Ниже диапазона — полный взнос, выше — никакого. Лимит IRA в оба года 7 500 USD, плюс 1 100 с 50 лет.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Статус</th><th>Диапазон 2026 (MAGI)</th><th>Диапазон 2027 (MAGI)</th></tr></thead><tbody><tr><td>Одинокий, глава домохозяйства или раздельно (весь год жили отдельно)</td><td dir="ltr">153 000 – 168 000</td><td dir="ltr">158 000 – 173 000</td></tr><tr><td>Супруги, совместно / вдовец(-а) с правом</td><td dir="ltr">242 000 – 252 000</td><td dir="ltr">250 000 – 260 000</td></tr><tr><td>Супруги, раздельно (жили вместе)</td><td dir="ltr">0 – 10 000</td><td dir="ltr">0 – 10 000</td></tr></tbody></table></div>
@@ -151,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Какие лимиты дохода в 2027 году?</div><div class="faq-a">Одинокий и глава домохозяйства: сокращение от 158 000 до 173 000 USD MAGI. Совместно: 250 000–260 000. Раздельно (живя вместе): 0–10 000.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько можно внести при MAGI 160 000?</div><div class="faq-a">Одинокий, 2026 год: 4 000 USD = (168 000 − 160 000) ÷ 15 000 × 7 500.</div></div>
   <div class="faq-item"><div class="faq-q">Что будет при излишнем взносе?</div><div class="faq-a">На излишек начисляется налог 6 % за каждый год, пока он на счёте. Его можно изъять с доходом или переквалифицировать до срока подачи декларации.</div></div>
+  <div class="faq-item"><div class="faq-q">Что лучше: Roth IRA или традиционная IRA?</div><div class="faq-a">Зависит от ставки сейчас и на пенсии. 7 000 до налога, 25 лет, 7 %: Roth при 22 % сейчас ≈ 29 634; традиционный при 12 % потом ≈ 33 433. При 30 % потом Roth выиграл бы около 3 039.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -193,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор Roth IRA","item":"https://calcrely.com/ru/roth-ira-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор Roth IRA","url":"https://calcrely.com/ru/roth-ira-calculator.html","description":"Бесплатный калькулятор Roth IRA: максимальный взнос на 2026 или 2027 год по официальным диапазонам IRS и правилу округления из рабочего листа формы 8606.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой лимит Roth IRA в 2026 и 2027 годах?", "acceptedAnswer": {"@type": "Answer", "text": "7 500 USD в оба года, 8 600 с 50 лет, но не больше облагаемого трудового дохода. Лимит общий с традиционными IRA."}}, {"@type": "Question", "name": "Какие лимиты дохода в 2027 году?", "acceptedAnswer": {"@type": "Answer", "text": "Одинокий и глава домохозяйства: сокращение от 158 000 до 173 000 USD MAGI. Совместно: 250 000–260 000. Раздельно (живя вместе): 0–10 000."}}, {"@type": "Question", "name": "Сколько можно внести при MAGI 160 000?", "acceptedAnswer": {"@type": "Answer", "text": "Одинокий, 2026 год: 4 000 USD = (168 000 − 160 000) ÷ 15 000 × 7 500."}}, {"@type": "Question", "name": "Что будет при излишнем взносе?", "acceptedAnswer": {"@type": "Answer", "text": "На излишек начисляется налог 6 % за каждый год, пока он на счёте. Его можно изъять с доходом или переквалифицировать до срока подачи декларации."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой лимит Roth IRA в 2026 и 2027 годах?", "acceptedAnswer": {"@type": "Answer", "text": "7 500 USD в оба года, 8 600 с 50 лет, но не больше облагаемого трудового дохода. Лимит общий с традиционными IRA."}}, {"@type": "Question", "name": "Какие лимиты дохода в 2027 году?", "acceptedAnswer": {"@type": "Answer", "text": "Одинокий и глава домохозяйства: сокращение от 158 000 до 173 000 USD MAGI. Совместно: 250 000–260 000. Раздельно (живя вместе): 0–10 000."}}, {"@type": "Question", "name": "Сколько можно внести при MAGI 160 000?", "acceptedAnswer": {"@type": "Answer", "text": "Одинокий, 2026 год: 4 000 USD = (168 000 − 160 000) ÷ 15 000 × 7 500."}}, {"@type": "Question", "name": "Что будет при излишнем взносе?", "acceptedAnswer": {"@type": "Answer", "text": "На излишек начисляется налог 6 % за каждый год, пока он на счёте. Его можно изъять с доходом или переквалифицировать до срока подачи декларации."}}, {"@type": "Question", "name": "Что лучше: Roth IRA или традиционная IRA?", "acceptedAnswer": {"@type": "Answer", "text": "Зависит от ставки сейчас и на пенсии. 7 000 до налога, 25 лет, 7 %: Roth при 22 % сейчас ≈ 29 634; традиционный при 12 % потом ≈ 33 433. При 30 % потом Roth выиграл бы около 3 039."}}]}</script>
 </body>
 </html>

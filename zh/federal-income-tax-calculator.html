@@ -130,6 +130,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>应税收入 = 总收入 − 税前扣除 − max(标准扣除, 逐项扣除)。每段应税收入按所在级距税率计税（10%、12%、22%、24%、32%、35%、37%）。抵免后税额 = 税额 − 抵免（不低于零）。实际税率 = 税额 ÷ 总收入。退税 = 已预扣 − 税额。</span></p>
 </div>
 
+<!--fbx-->
+<div class="calc" id="fbx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>奖金到手多少</h2></div>
+  <p class="desc">在美国，单独发放的奖金通常按 22% 的联邦补充工资税率统一预扣。看看实际到账多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fbxB">奖金金额</label><input id="fbxB" type="number" step="any" min="0" value="5000" inputmode="decimal"></div>
+    <div class="field"><label for="fbxS">州预扣（%）</label><input id="fbxS" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">到手奖金</span><span class="big" id="fbxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>联邦预扣（22%；超过 100 万部分 37%）</span><b id="fbxF" dir="ltr">—</b></div>
+    <div class="rrow"><span>社保和医保（7.65%）</span><b id="fbxI" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fbxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>联邦 = 奖金的 22%（全年超过 1,000,000 的部分按 37%），社保 6.2%、医保 1.45%（IRS 第 15 号出版物）。工资超过社保年度上限后不再扣社保。预扣不是最终税额：报税时奖金按实际税级计算，可能退税或补税。</span></p>
+</div>
+<!--/fbx-->
+
 <article class="article"><div class="article-body">
   <h2>2026 与 2027 联邦税率级距（应税收入，美元）</h2>
   <p>依据 IRS Revenue Procedure 2025-32 和 2026-35。2026 年标准扣除：单身/分开申报 16,100，合并申报 32,200，户主 24,150；2027 年：16,600、33,200 和 24,925。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>税率</th><th>单身 2026</th><th>合并 2026</th><th>单身 2027</th><th>合并 2027</th></tr></thead><tbody><tr><td dir="ltr">10 %</td><td dir="ltr">0 – 12,400</td><td dir="ltr">0 – 24,800</td><td dir="ltr">0 – 12,800</td><td dir="ltr">0 – 25,600</td></tr><tr><td dir="ltr">12 %</td><td dir="ltr">12,400 – 50,400</td><td dir="ltr">24,800 – 100,800</td><td dir="ltr">12,800 – 52,025</td><td dir="ltr">25,600 – 104,050</td></tr><tr><td dir="ltr">22 %</td><td dir="ltr">50,400 – 105,700</td><td dir="ltr">100,800 – 211,400</td><td dir="ltr">52,025 – 109,125</td><td dir="ltr">104,050 – 218,250</td></tr><tr><td dir="ltr">24 %</td><td dir="ltr">105,700 – 201,775</td><td dir="ltr">211,400 – 403,550</td><td dir="ltr">109,125 – 208,325</td><td dir="ltr">218,250 – 416,650</td></tr><tr><td dir="ltr">32 %</td><td dir="ltr">201,775 – 256,225</td><td dir="ltr">403,550 – 512,450</td><td dir="ltr">208,325 – 264,550</td><td dir="ltr">416,650 – 529,100</td></tr><tr><td dir="ltr">35 %</td><td dir="ltr">256,225 – 640,600</td><td dir="ltr">512,450 – 768,700</td><td dir="ltr">264,550 – 661,375</td><td dir="ltr">529,100 – 793,650</td></tr><tr><td dir="ltr">37 %</td><td dir="ltr">640,600 +</td><td dir="ltr">768,700 +</td><td dir="ltr">661,375 +</td><td dir="ltr">793,650 +</td></tr></tbody></table></div>
@@ -152,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">2026 和 2027 年的标准扣除是多少？</div><div class="faq-a">2026：单身/分开申报 16,100，合并 32,200，户主 24,150。2027：16,600、33,200 和 24,925 美元。</div></div>
   <div class="faq-item"><div class="faq-q">收入 85,000 美元要交多少联邦税？</div><div class="faq-a">2026 年单身、401(k) 缴纳 5,000 并使用标准扣除：应税收入 63,900，税额 8,770 美元，约占总收入 10.3%。</div></div>
   <div class="faq-item"><div class="faq-q">加薪会让全部收入进入更高级距吗？</div><div class="faq-a">不会。只有超过级距门槛的部分按更高税率征税，因此加薪后税后收入总会增加（抵免逐步取消的情况除外）。</div></div>
+  <div class="faq-item"><div class="faq-q">美国奖金要扣多少税？</div><div class="faq-a">通常联邦 22%，加社保和医保 7.65%，再加州税。5,000 奖金在无州税时到手约 3,517.50。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -194,6 +214,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"美国联邦所得税计算器（2026 和 2027）","item":"https://calcrely.com/zh/federal-income-tax-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"美国联邦所得税计算器（2026 和 2027）","url":"https://calcrely.com/zh/federal-income-tax-calculator.html","description":"免费美国联邦所得税计算器（2026 和 2027 税年）：采用 IRS 官方税率级距和标准扣除额，适用于单身、夫妻合并或分开申报及户主 —— 计算应税收入、税额、边际税率和实际税率，以及退税或应补税额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年单身申报的联邦税率级距是多少？", "acceptedAnswer": {"@type": "Answer", "text": "应税收入 12,400 美元以内 10%；至 50,400 为 12%；至 105,700 为 22%；至 201,775 为 24%；至 256,225 为 32%；至 640,600 为 35%；以上 37%（IRS Rev. Proc. 2025-32）。"}}, {"@type": "Question", "name": "2026 和 2027 年的标准扣除是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2026：单身/分开申报 16,100，合并 32,200，户主 24,150。2027：16,600、33,200 和 24,925 美元。"}}, {"@type": "Question", "name": "收入 85,000 美元要交多少联邦税？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年单身、401(k) 缴纳 5,000 并使用标准扣除：应税收入 63,900，税额 8,770 美元，约占总收入 10.3%。"}}, {"@type": "Question", "name": "加薪会让全部收入进入更高级距吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。只有超过级距门槛的部分按更高税率征税，因此加薪后税后收入总会增加（抵免逐步取消的情况除外）。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026 年单身申报的联邦税率级距是多少？", "acceptedAnswer": {"@type": "Answer", "text": "应税收入 12,400 美元以内 10%；至 50,400 为 12%；至 105,700 为 22%；至 201,775 为 24%；至 256,225 为 32%；至 640,600 为 35%；以上 37%（IRS Rev. Proc. 2025-32）。"}}, {"@type": "Question", "name": "2026 和 2027 年的标准扣除是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2026：单身/分开申报 16,100，合并 32,200，户主 24,150。2027：16,600、33,200 和 24,925 美元。"}}, {"@type": "Question", "name": "收入 85,000 美元要交多少联邦税？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年单身、401(k) 缴纳 5,000 并使用标准扣除：应税收入 63,900，税额 8,770 美元，约占总收入 10.3%。"}}, {"@type": "Question", "name": "加薪会让全部收入进入更高级距吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。只有超过级距门槛的部分按更高税率征税，因此加薪后税后收入总会增加（抵免逐步取消的情况除外）。"}}, {"@type": "Question", "name": "美国奖金要扣多少税？", "acceptedAnswer": {"@type": "Answer", "text": "通常联邦 22%，加社保和医保 7.65%，再加州税。5,000 奖金在无州税时到手约 3,517.50。"}}]}</script>
 </body>
 </html>

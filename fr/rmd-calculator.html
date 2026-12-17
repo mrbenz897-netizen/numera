@@ -123,6 +123,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>RMD = solde au 31 décembre de l’année précédente ÷ période de distribution de votre âge dans la table IRS Uniform Lifetime (table III de la publication 590-B). L’an prochain : (solde − RMD) × (1 + croissance) ÷ facteur de l’âge suivant.</span></p>
 </div>
 
+<!--rdq-->
+<div class="calc" id="rdq">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Votre RMD après retenue d’impôt</h2></div>
+  <p class="desc">Voyez ce qui arrive réellement sur votre compte après les retenues fédérale et de l’État, au total et par mois.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rdqA">Montant de la RMD</label><input id="rdqA" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+    <div class="field"><label for="rdqF">Retenue fédérale (%)</label><input id="rdqF" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="rdqS">Retenue de l’État (%)</label><input id="rdqS" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">RMD nette après retenue</span><span class="big" id="rdqN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total retenu</span><b id="rdqW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Net par mois sur 12 mois</span><b id="rdqM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rdqMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Retenue = RMD × (% fédéral + % État). Les retraits d’IRA subissent par défaut 10 % de retenue fédérale, sauf autre taux choisi sur le formulaire W-4R (de 0 à 100 %). La retenue est un acompte : l’impôt réel est calculé dans la déclaration.</span></p>
+</div>
+<!--/rdq-->
+
 <article class="article"><div class="article-body">
   <h2>Qui doit retirer une RMD</h2>
   <p>La publication IRS 590-B fixe l’âge de début à 73 ans pour les années fiscales 2023 et suivantes. La première RMD vaut pour l’année de vos 73 ans ; les suivantes sont dues au 31 décembre. Les Roth IRA n’ont pas de RMD du vivant du titulaire d’origine.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Âge</th><th>Période de distribution (Uniform Lifetime Table)</th><th>RMD pour 100 000</th></tr></thead><tbody><tr><td>73</td><td dir="ltr">26,5</td><td dir="ltr">3 773,58</td></tr><tr><td>75</td><td dir="ltr">24,6</td><td dir="ltr">4 065,04</td></tr><tr><td>80</td><td dir="ltr">20,2</td><td dir="ltr">4 950,50</td></tr><tr><td>85</td><td dir="ltr">16,0</td><td dir="ltr">6 250,00</td></tr><tr><td>90</td><td dir="ltr">12,2</td><td dir="ltr">8 196,72</td></tr><tr><td>95</td><td dir="ltr">8,9</td><td dir="ltr">11 235,96</td></tr><tr><td>100</td><td dir="ltr">6,4</td><td dir="ltr">15 625,00</td></tr></tbody></table></div>
@@ -145,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">À quel âge commencent les RMD ?</div><div class="faq-a">À 73 ans pour les années fiscales 2023 et suivantes.</div></div>
   <div class="faq-item"><div class="faq-q">Les Roth IRA ont-ils des RMD ?</div><div class="faq-a">Non, du vivant du titulaire d’origine.</div></div>
   <div class="faq-item"><div class="faq-q">Puis-je retirer davantage ?</div><div class="faq-a">Oui. La RMD est un minimum ; le surplus est imposé comme une distribution ordinaire.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle retenue d’impôt sur une RMD ?</div><div class="faq-a">Pour une IRA, 10 % fédéral par défaut sauf autre choix sur le formulaire W-4R ; beaucoup d’États ajoutent la leur. Une RMD de 10 000 avec 10 % + 5 % verse 8 500.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -187,6 +208,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur RMD (retrait minimum américain)","item":"https://calcrely.com/fr/rmd-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur RMD (retrait minimum américain)","url":"https://calcrely.com/fr/rmd-calculator.html","description":"Calculateur RMD gratuit : solde IRA ou 401(k) divisé par le facteur IRS Uniform Lifetime pour la distribution minimale de l’année et par mois.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on la RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "On divise le solde au 31 décembre de l’an dernier par la période de distribution de votre âge dans la table Uniform Lifetime. À 75 ans le facteur est 24,6 : 500 000 donne environ 20 325."}}, {"@type": "Question", "name": "À quel âge commencent les RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "À 73 ans pour les années fiscales 2023 et suivantes."}}, {"@type": "Question", "name": "Les Roth IRA ont-ils des RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, du vivant du titulaire d’origine."}}, {"@type": "Question", "name": "Puis-je retirer davantage ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La RMD est un minimum ; le surplus est imposé comme une distribution ordinaire."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on la RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "On divise le solde au 31 décembre de l’an dernier par la période de distribution de votre âge dans la table Uniform Lifetime. À 75 ans le facteur est 24,6 : 500 000 donne environ 20 325."}}, {"@type": "Question", "name": "À quel âge commencent les RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "À 73 ans pour les années fiscales 2023 et suivantes."}}, {"@type": "Question", "name": "Les Roth IRA ont-ils des RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, du vivant du titulaire d’origine."}}, {"@type": "Question", "name": "Puis-je retirer davantage ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La RMD est un minimum ; le surplus est imposé comme une distribution ordinaire."}}, {"@type": "Question", "name": "Quelle retenue d’impôt sur une RMD ?", "acceptedAnswer": {"@type": "Answer", "text": "Pour une IRA, 10 % fédéral par défaut sauf autre choix sur le formulaire W-4R ; beaucoup d’États ajoutent la leur. Une RMD de 10 000 avec 10 % + 5 % verse 8 500."}}]}</script>
 </body>
 </html>
