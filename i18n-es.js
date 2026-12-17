@@ -3240,5 +3240,7 @@ libDesc25:"Entiende los costes fijos, los costes variables y el margen de contri
 libTitle26:"Salario bruto y neto: cómo leer tu sueldo y tu nómina",
 libDesc26:"Entiende el sueldo neto, las deducciones y los periodos de pago con un ejemplo práctico, sin dar por hechas las reglas fiscales de un solo país.",
 libTitle27:"Coste de gasolina de un viaje: calcula litros, precio y presupuesto",
-libDesc27:"Estima lo que costará un trayecto en coche con la distancia, el consumo y el precio del combustible, más un margen realista para desvíos y cambios de precio."
+libDesc27:"Estima lo que costará un trayecto en coche con la distancia, el consumo y el precio del combustible, más un margen realista para desvíos y cambios de precio.",
+calArticleQ3:"Si como exactamente mi gasto diario (TDEE), ¿mi peso se mantendrá igual?",
+calArticleA3:"No exactamente. El gasto energético total es una estimación, y tanto las calorías que quemas como las que comes cambian cada día. Úsalo como punto de partida para mantener el peso y ajústalo poco a poco según la tendencia de varias semanas, no según la báscula de un día a otro."
 };

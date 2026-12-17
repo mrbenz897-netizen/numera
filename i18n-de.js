@@ -2866,5 +2866,7 @@ libDesc25:"Verstehen Sie Fixkosten, variable Kosten und Deckungsbeitrag – und 
 libTitle26:"Brutto- und Nettogehalt: So verstehen Sie Ihre Gehaltsabrechnung",
 libDesc26:"So berechnen Sie Ihr ungefähres Nettogehalt, prüfen Abzüge und vergleichen Zahlungszeiträume – ohne pauschale Steuerannahmen.",
 libTitle27:"Spritkosten für eine Reise berechnen: Liter, Preis und Fahrbudget",
-libDesc27:"Schätzen Sie Tankkosten aus Strecke, Verbrauch und Kraftstoffpreis – mit Reserve für Umwege und Preisschwankungen."
+libDesc27:"Schätzen Sie Tankkosten aus Strecke, Verbrauch und Kraftstoffpreis – mit Reserve für Umwege und Preisschwankungen.",
+calArticleQ3:"Bleibt mein Gewicht gleich, wenn ich genau meinen Gesamtumsatz esse?",
+calArticleA3:"Nicht ganz. Der Gesamtumsatz (TDEE) ist ein Schätzwert, und sowohl Verbrauch als auch Zufuhr schwanken von Tag zu Tag. Nutzen Sie ihn als Ausgangspunkt zum Halten des Gewichts und passen Sie langsam an – nach dem Gewichtstrend über mehrere Wochen, nicht nach einzelnen Tagen auf der Waage."
 };

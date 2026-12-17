@@ -2866,5 +2866,7 @@ libDesc25:"Comprenez coûts fixes, coûts variables et marge sur coût variable,
 libTitle26:"Salaire brut ou net : comprendre et calculer sa fiche de paie",
 libDesc26:"Comprenez votre salaire réellement versé, les retenues et les périodes de paie grâce à un exemple sans règle fiscale universelle.",
 libTitle27:"Coût du carburant pour un trajet : litres, prix et budget voyage",
-libDesc27:"Estimez le coût d’un trajet grâce à la distance, la consommation et le prix du carburant, en prévoyant les détours."
+libDesc27:"Estimez le coût d’un trajet grâce à la distance, la consommation et le prix du carburant, en prévoyant les détours.",
+calArticleQ3:"Si je mange exactement ma dépense quotidienne (TDEE), mon poids restera-t-il stable ?",
+calArticleA3:"Pas exactement. La dépense énergétique totale est une estimation, et les calories brûlées comme celles consommées varient d’un jour à l’autre. Prenez-la comme point de départ pour maintenir votre poids, puis ajustez progressivement selon la tendance sur plusieurs semaines plutôt que selon la balance au jour le jour."
 };

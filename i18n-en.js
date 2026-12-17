@@ -2866,5 +2866,7 @@ libDesc25:"Understand fixed costs, variable costs, and contribution margin—the
 libTitle26:"Gross vs. Net Pay: How to Read Your Salary and Paycheck",
 libDesc26:"Understand take-home pay, deductions, and pay periods with a practical example—without assuming one country’s tax rules.",
 libTitle27:"Road Trip Fuel Cost: Calculate Liters, Price, and Trip Budget",
-libDesc27:"Estimate what a drive will cost using distance, fuel economy, and fuel price—plus a realistic allowance for detours and changing prices."
+libDesc27:"Estimate what a drive will cost using distance, fuel economy, and fuel price—plus a realistic allowance for detours and changing prices.",
+calArticleQ3:"If I eat exactly my TDEE, will my weight stay the same?",
+calArticleA3:"Not exactly. TDEE is an estimate, and both the calories you burn and the calories you eat change from day to day. Treat it as a starting point for maintenance, then adjust slowly based on your weight trend over several weeks rather than day-to-day changes on the scale."
 };

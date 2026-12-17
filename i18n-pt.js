@@ -3240,5 +3240,7 @@ libDesc25:"Entenda custos fixos, custos variáveis e margem de contribuição, e
 libTitle26:"Salário bruto e líquido: como entender seu salário e seu contracheque",
 libDesc26:"Entenda o salário líquido, os descontos e os períodos de pagamento com um exemplo prático, sem supor as regras fiscais de um único país.",
 libTitle27:"Custo de combustível da viagem: calcule litros, preço e orçamento",
-libDesc27:"Estime quanto vai custar uma viagem de carro com distância, consumo e preço do combustível, mais uma margem realista para desvios e variação de preço."
+libDesc27:"Estime quanto vai custar uma viagem de carro com distância, consumo e preço do combustível, mais uma margem realista para desvios e variação de preço.",
+calArticleQ3:"Se eu comer exatamente o meu gasto diário (TDEE), meu peso fica igual?",
+calArticleA3:"Não exatamente. O gasto energético total é uma estimativa, e tanto as calorias gastas quanto as ingeridas mudam de um dia para o outro. Use-o como ponto de partida para manter o peso e ajuste aos poucos conforme a tendência de várias semanas, não pela balança de cada dia."
 };
