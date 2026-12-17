@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
   <h1>Конвертер крутящего момента</h1>
   <p>Моменты затяжки в большинстве стран указывают в ньютон-метрах, а в США — в фунт-футах или фунт-дюймах. Введите значение и увидите его в восьми единицах — для динамометрических ключей, колёсных гаек и характеристик двигателя.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="trq">
@@ -123,6 +123,42 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Значение переводится в ньютон-метры, затем в каждую единицу: 1 lbf·ft = 1,355818 Н·м; 1 lbf·in = 0,1129848 Н·м; 1 ozf·in = 0,007061552 Н·м; 1 кгс·м = 9,80665 Н·м; 1 кгс·см = 0,0980665 Н·м. Результаты — шесть значащих цифр.</span></p>
 </div>
 
+<!--trx-->
+<div class="calc" id="trx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4-4 4 4-4 4"/><path d="M18 6L5 19"/><circle cx="4" cy="20" r="2"/></svg></div>
+  <h2>Крутящий момент по силе и плечу</h2></div>
+  <p class="desc">Момент = сила × плечо × sin(угла). 90° — если давите перпендикулярно ключу.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trxF">Сила</label><input id="trxF" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="trxFU">Единица силы</label><select id="trxFU"><option value="N" selected>N</option><option value="kgf">kgf</option><option value="lbf">lbf</option></select></div>
+    <div class="field"><label for="trxL">Плечо</label><input id="trxL" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+    <div class="field"><label for="trxLU">Единица длины</label><select id="trxLU"><option value="m" selected>m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option><option value="ft">ft</option></select></div>
+    <div class="field"><label for="trxA">Угол между силой и рычагом (°)</label><input id="trxA" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">N·m</span><span class="big" id="trxNm" dir="ltr">—</span></div>
+    <div class="rrow"><span>lbf·ft</span><b id="trxLbft" dir="ltr">—</b></div>
+    <div class="rrow"><span>lbf·in</span><b id="trxLbin" dir="ltr">—</b></div>
+    <div class="rrow"><span>kgf·m</span><b id="trxKgm" dir="ltr">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Момент (Н·м) = сила (Н) × длина (м) × sin(угла); 1 lbf·ft = 1,3558179 Н·м, 1 кгс·м = 9,80665 Н·м. Пример: 200 Н × 0,3 м = 60 Н·м.</span></p>
+</div>
+<div class="calc" id="trw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13"/><path d="M16 9h5v6h-5z"/><path d="M7 9v6"/></svg></div>
+  <h2>Настройка динамометрического ключа с удлинителем</h2></div>
+  <p class="desc">Удлинитель (разрезная головка, переходник) на одной линии с ключом делает фактический момент больше показаний. Введите нужный момент и обе длины (в одних единицах), чтобы узнать значение для настройки.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trwT">Нужный момент (любые единицы)</label><input id="trwT" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="trwL">Длина ключа (от рукоятки до квадрата)</label><input id="trwL" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="trwE">Длина удлинителя (по оси ключа)</label><input id="trwE" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Установите на ключе</span><span class="big" id="trwSet" dir="ltr">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Настройка = нужный момент × L ÷ (L + E) для удлинителя по оси ключа. Пример: 100 × 45 ÷ (45 + 10) = 81,82.</span></p>
+</div>
+<!--/trx-->
+
 <article class="article"><div class="article-body">
   <h2>Ньютон-метры и фунт-футы</h2>
   <p>Крутящий момент — сила, умноженная на плечо. Ньютон-метр — момент силы 1 Н на плече 1 м. Фунт-сила-фут — 1 lbf на плече 1 фут, это 1,355818 Н·м, поэтому 100 Н·м — около 73,76 lbf·ft. В таблице — типичные моменты затяжки.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Момент</th><th>lbf·ft</th><th>lbf·in</th><th>kgf·m</th></tr></thead><tbody><tr><td>10 N·m</td><td dir="ltr">7,38</td><td dir="ltr">88,5</td><td dir="ltr">1,020</td></tr><tr><td>25 N·m</td><td dir="ltr">18,44</td><td dir="ltr">221,3</td><td dir="ltr">2,549</td></tr><tr><td>50 N·m</td><td dir="ltr">36,88</td><td dir="ltr">442,5</td><td dir="ltr">5,099</td></tr><tr><td>100 N·m</td><td dir="ltr">73,76</td><td dir="ltr">885,1</td><td dir="ltr">10,197</td></tr><tr><td>120 N·m</td><td dir="ltr">88,51</td><td dir="ltr">1 062,1</td><td dir="ltr">12,237</td></tr><tr><td>200 N·m</td><td dir="ltr">147,51</td><td dir="ltr">1 770,1</td><td dir="ltr">20,394</td></tr><tr><td>400 N·m</td><td dir="ltr">295,02</td><td dir="ltr">3 540,3</td><td dir="ltr">40,789</td></tr></tbody></table></div>
@@ -145,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">Сколько Н·м в 1 lb-ft?</div><div class="faq-a">1,355818 Н·м.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести lbf·in в lbf·ft?</div><div class="faq-a">Разделить на 12: 120 lbf·in = 10 lbf·ft.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое кгс·м?</div><div class="faq-a">Момент одной килограмм-силы на плече 1 м, ровно 9,80665 Н·м.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать крутящий момент по силе и длине?</div><div class="faq-a">Умножьте силу на плечо — расстояние от оси вращения до точки приложения силы: 200 Н на ключе длиной 0,3 м дают 60 Н·м (44,25 lbf·ft). Если сила приложена под углом, умножьте на синус угла. С удлинителем по оси динамометрического ключа выставляйте нужный момент × L ÷ (L + E): для 100 Н·м при ключе 45 см и удлинителе 10 см — 81,82 Н·м. Оба инструмента на этой странице.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -186,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер крутящего момента","item":"https://calcrely.com/ru/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Конвертер крутящего момента","url":"https://calcrely.com/ru/torque-converter.html","description":"Бесплатный конвертер крутящего момента: ньютон-метры в фунт-футы, фунт-дюймы, унция-дюймы, килограмм-сила-метры и обратно по коэффициентам NIST. Удобно для колёсных гаек, болтов и данных двигателя.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько lb-ft в 100 Н·м?", "acceptedAnswer": {"@type": "Answer", "text": "Около 73,76 lbf·ft."}}, {"@type": "Question", "name": "Сколько Н·м в 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 Н·м."}}, {"@type": "Question", "name": "Как перевести lbf·in в lbf·ft?", "acceptedAnswer": {"@type": "Answer", "text": "Разделить на 12: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Что такое кгс·м?", "acceptedAnswer": {"@type": "Answer", "text": "Момент одной килограмм-силы на плече 1 м, ровно 9,80665 Н·м."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер крутящего момента","item":"https://calcrely.com/ru/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер крутящего момента","url":"https://calcrely.com/ru/torque-converter.html","description":"Бесплатный конвертер крутящего момента: ньютон-метры в фунт-футы, фунт-дюймы, унция-дюймы, килограмм-сила-метры и обратно по коэффициентам NIST. Удобно для колёсных гаек, болтов и данных двигателя.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько lb-ft в 100 Н·м?", "acceptedAnswer": {"@type": "Answer", "text": "Около 73,76 lbf·ft."}}, {"@type": "Question", "name": "Сколько Н·м в 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 Н·м."}}, {"@type": "Question", "name": "Как перевести lbf·in в lbf·ft?", "acceptedAnswer": {"@type": "Answer", "text": "Разделить на 12: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Что такое кгс·м?", "acceptedAnswer": {"@type": "Answer", "text": "Момент одной килограмм-силы на плече 1 м, ровно 9,80665 Н·м."}}, {"@type": "Question", "name": "Как рассчитать крутящий момент по силе и длине?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте силу на плечо — расстояние от оси вращения до точки приложения силы: 200 Н на ключе длиной 0,3 м дают 60 Н·м (44,25 lbf·ft). Если сила приложена под углом, умножьте на синус угла. С удлинителем по оси динамометрического ключа выставляйте нужный момент × L ÷ (L + E): для 100 Н·м при ключе 45 см и удлинителе 10 см — 81,82 Н·м. Оба инструмента на этой странице."}}]}</script>
 </body>
 </html>

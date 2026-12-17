@@ -204,6 +204,7 @@ V = [
  ('ac-btu-calculator.html', {'btuSun': 'shade', 'btuPeople': 2}, {'btuNeed': 7200}),
  ('period-calculator.html', {'pdLmp': '2027-03-01', 'pdCycle': 28, 'pdLen': 5}, {'pdNext': T('29 March 2027'), 'pdOv': T('15 March'), 'pdFert': T('10 Mar – 16 Mar')}),
  ('period-calculator.html', {'pdLmp': '2027-03-01', 'pdCycle': 35, 'pdLen': 5}, {'pdNext': T('5 April 2027'), 'pdOv': T('22 March')}),
+ ('period-calculator.html', {'pdaD1': '2026-10-29', 'pdaD2': '2026-09-01', 'pdaD3': '2026-11-26', 'pdaD4': '2026-09-29'}, {'pdaN': A(3, 0), 'pdaAvg': A(28.7, 0.05), 'pdaVar': A(2, 0), 'pdaNext': T('25 December')}),   # cycles 28, 30, 28; next = 26 Nov + 29
  ('car-loan-calculator.html', {'alPrice': 100000, 'alDown': 20000, 'alRate': 5, 'alYears': 5, 'alBalloon': 0, 'alType': 'reducing'},
   {'alFinanced': 80000, 'alMonthly': 80000 * (5 / 1200) / (1 - (1 + 5 / 1200) ** -60), 'alInterest': 80000 * (5 / 1200) / (1 - (1 + 5 / 1200) ** -60) * 60 - 80000}),
  ('car-loan-calculator.html', {'alType': 'flat'}, {'alMonthly': (80000 + 80000 * 0.05 * 5) / 60, 'alInterest': 20000, 'alApr': 9.15}),
@@ -755,6 +756,8 @@ V += [
  ('pressure-converter.html', {'prsVal': 1, 'prsFrom': 'atm'}, {'prsPsi': A(14.6959, 0.0001), 'prsMmhg': A(760, 0.001), 'prsTorr': A(760, 0.001), 'prsInhg': A(29.9213, 0.0001)}),
  ('torque-converter.html', {'trqVal': 100, 'trqFrom': 'Nm'},
   {'trqLbfft': A(73.7562, 0.0001), 'trqLbfin': A(885.075, 0.001), 'trqOzfin': A(14161.2, 0.1), 'trqKgfm': A(10.1972, 0.0001), 'trqKgfcm': A(1019.72, 0.01)}),
+ ('torque-converter.html', {'trxF': 200, 'trxFU': 'N', 'trxL': 0.3, 'trxLU': 'm', 'trxA': 90}, {'trxNm': A(60, 0.001), 'trxLbft': A(44.2537, 0.001)}),
+ ('torque-converter.html', {'trwT': 100, 'trwL': 45, 'trwE': 10}, {'trwSet': A(81.818, 0.01)}),   # 100 x 45 / 55
  ('trig-calculator.html', {'trgAng': 30, 'trgUnit': 'deg', 'trgX': 0.5},
   {'trgSin': A(0.5, 1e-6), 'trgCos': A(0.866025, 1e-6), 'trgTan': A(0.57735, 1e-6), 'trgCsc': A(2, 1e-6), 'trgSec': A(1.154701, 1e-6), 'trgCot': A(1.732051, 1e-6), 'trgRad': A(0.523599, 1e-6),
    'trgAsin': T('30'), 'trgAcos': T('60'), 'trgAtan': T('26.5651')}),

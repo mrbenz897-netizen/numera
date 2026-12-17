@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
   <h1>Drehmoment-Umrechner</h1>
   <p>Drehmomentangaben stehen fast überall in Newtonmetern, in den USA aber in Pound-Feet oder Pound-Inch. Einmal eingeben und in acht Einheiten sehen – nützlich für Drehmomentschlüssel, Radmuttern und Motordaten.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="trq">
@@ -123,6 +123,42 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der Wert wird in Newtonmeter und dann in jede Einheit umgerechnet: 1 lbf·ft = 1,355818 N·m; 1 lbf·in = 0,1129848 N·m; 1 ozf·in = 0,007061552 N·m; 1 kgf·m (kpm) = 9,80665 N·m; 1 kgf·cm = 0,0980665 N·m. Ergebnisse mit sechs signifikanten Stellen.</span></p>
 </div>
 
+<!--trx-->
+<div class="calc" id="trx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4-4 4 4-4 4"/><path d="M18 6L5 19"/><circle cx="4" cy="20" r="2"/></svg></div>
+  <h2>Drehmoment aus Kraft und Hebelarm</h2></div>
+  <p class="desc">Drehmoment = Kraft × Hebelarm × sin(Winkel). 90°, wenn du rechtwinklig zum Schlüssel drückst.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trxF">Kraft</label><input id="trxF" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="trxFU">Krafteinheit</label><select id="trxFU"><option value="N" selected>N</option><option value="kgf">kgf</option><option value="lbf">lbf</option></select></div>
+    <div class="field"><label for="trxL">Hebelarm</label><input id="trxL" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+    <div class="field"><label for="trxLU">Längeneinheit</label><select id="trxLU"><option value="m" selected>m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option><option value="ft">ft</option></select></div>
+    <div class="field"><label for="trxA">Winkel zwischen Kraft und Hebel (°)</label><input id="trxA" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">N·m</span><span class="big" id="trxNm" dir="ltr">—</span></div>
+    <div class="rrow"><span>lbf·ft</span><b id="trxLbft" dir="ltr">—</b></div>
+    <div class="rrow"><span>lbf·in</span><b id="trxLbin" dir="ltr">—</b></div>
+    <div class="rrow"><span>kgf·m</span><b id="trxKgm" dir="ltr">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Drehmoment (N·m) = Kraft (N) × Länge (m) × sin(Winkel); 1 lbf·ft = 1,3558179 N·m, 1 kgf·m = 9,80665 N·m. Beispiel: 200 N × 0,3 m = 60 N·m.</span></p>
+</div>
+<div class="calc" id="trw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13"/><path d="M16 9h5v6h-5z"/><path d="M7 9v6"/></svg></div>
+  <h2>Drehmomentschlüssel mit Verlängerung einstellen</h2></div>
+  <p class="desc">Eine Verlängerung (Hahnenfuß, Adapter) in Schlüsselrichtung erhöht das tatsächliche Drehmoment. Soll-Drehmoment und beide Längen (gleiche Einheit) eingeben, um den Einstellwert zu erhalten.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trwT">Soll-Drehmoment (beliebige Einheit)</label><input id="trwT" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="trwL">Schlüssellänge (Griff bis Vierkant)</label><input id="trwL" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="trwE">Länge der Verlängerung (in Linie)</label><input id="trwE" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Schlüssel einstellen auf</span><span class="big" id="trwSet" dir="ltr">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Einstellwert = Soll × L ÷ (L + E), für eine Verlängerung in Schlüsselrichtung. Beispiel: 100 × 45 ÷ (45 + 10) = 81,82.</span></p>
+</div>
+<!--/trx-->
+
 <article class="article"><div class="article-body">
   <h2>Newtonmeter und Pound-Feet</h2>
   <p>Drehmoment ist Kraft mal Hebelarm. Ein Newtonmeter ist das Moment von 1 N an 1 m. Ein Pound-force-Fuß ist 1 lbf an 1 ft und entspricht 1,355818 N·m; 100 N·m sind also etwa 73,76 lbf·ft. Die Tabelle zeigt typische Anzugsmomente.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Drehmoment</th><th>lbf·ft</th><th>lbf·in</th><th>kgf·m</th></tr></thead><tbody><tr><td>10 N·m</td><td dir="ltr">7,38</td><td dir="ltr">88,5</td><td dir="ltr">1,020</td></tr><tr><td>25 N·m</td><td dir="ltr">18,44</td><td dir="ltr">221,3</td><td dir="ltr">2,549</td></tr><tr><td>50 N·m</td><td dir="ltr">36,88</td><td dir="ltr">442,5</td><td dir="ltr">5,099</td></tr><tr><td>100 N·m</td><td dir="ltr">73,76</td><td dir="ltr">885,1</td><td dir="ltr">10,197</td></tr><tr><td>120 N·m</td><td dir="ltr">88,51</td><td dir="ltr">1.062,1</td><td dir="ltr">12,237</td></tr><tr><td>200 N·m</td><td dir="ltr">147,51</td><td dir="ltr">1.770,1</td><td dir="ltr">20,394</td></tr><tr><td>400 N·m</td><td dir="ltr">295,02</td><td dir="ltr">3.540,3</td><td dir="ltr">40,789</td></tr></tbody></table></div>
@@ -145,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">Wie viel Nm ist 1 lb-ft?</div><div class="faq-a">1,355818 N·m.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich lbf·in in lbf·ft um?</div><div class="faq-a">Durch 12 teilen: 120 lbf·in = 10 lbf·ft.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist ein Kilopondmeter?</div><div class="faq-a">Das Moment von 1 kp an 1 m, genau 9,80665 N·m.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich das Drehmoment aus Kraft und Länge?</div><div class="faq-a">Kraft mal Hebelarm, gemessen von der Drehachse bis zum Kraftangriff: 200 N an einem 0,3 m langen Schlüssel ergeben 60 N·m (44,25 lbf·ft). Bei schräger Kraft mit dem Sinus des Winkels multiplizieren. Mit einer Verlängerung in Linie stellt man den Drehmomentschlüssel auf Soll × L ÷ (L + E): für 100 N·m bei 45 cm Schlüssel und 10 cm Verlängerung auf 81,82 N·m. Beide Werkzeuge stehen auf dieser Seite.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Drehmoment-Umrechner","item":"https://calcrely.com/de/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Drehmoment-Umrechner","url":"https://calcrely.com/de/torque-converter.html","description":"Kostenloser Drehmoment-Umrechner: Newtonmeter in Pound-Feet, Pound-Inch, Ounce-Inch, Kilopondmeter und zurück umrechnen, mit NIST-Faktoren. Praktisch für Radmuttern, Schrauben und Motordaten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel lb-ft sind 100 Nm?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 73,76 lbf·ft."}}, {"@type": "Question", "name": "Wie viel Nm ist 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "Wie rechne ich lbf·in in lbf·ft um?", "acceptedAnswer": {"@type": "Answer", "text": "Durch 12 teilen: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Was ist ein Kilopondmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Das Moment von 1 kp an 1 m, genau 9,80665 N·m."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Drehmoment-Umrechner","item":"https://calcrely.com/de/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Drehmoment-Umrechner","url":"https://calcrely.com/de/torque-converter.html","description":"Kostenloser Drehmoment-Umrechner: Newtonmeter in Pound-Feet, Pound-Inch, Ounce-Inch, Kilopondmeter und zurück umrechnen, mit NIST-Faktoren. Praktisch für Radmuttern, Schrauben und Motordaten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel lb-ft sind 100 Nm?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 73,76 lbf·ft."}}, {"@type": "Question", "name": "Wie viel Nm ist 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "Wie rechne ich lbf·in in lbf·ft um?", "acceptedAnswer": {"@type": "Answer", "text": "Durch 12 teilen: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Was ist ein Kilopondmeter?", "acceptedAnswer": {"@type": "Answer", "text": "Das Moment von 1 kp an 1 m, genau 9,80665 N·m."}}, {"@type": "Question", "name": "Wie berechne ich das Drehmoment aus Kraft und Länge?", "acceptedAnswer": {"@type": "Answer", "text": "Kraft mal Hebelarm, gemessen von der Drehachse bis zum Kraftangriff: 200 N an einem 0,3 m langen Schlüssel ergeben 60 N·m (44,25 lbf·ft). Bei schräger Kraft mit dem Sinus des Winkels multiplizieren. Mit einer Verlängerung in Linie stellt man den Drehmomentschlüssel auf Soll × L ÷ (L + E): für 100 N·m bei 45 cm Schlüssel und 10 cm Verlängerung auf 81,82 N·m. Beide Werkzeuge stehen auf dieser Seite."}}]}</script>
 </body>
 </html>

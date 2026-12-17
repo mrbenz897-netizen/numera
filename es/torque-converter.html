@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
   <h1>Conversor de par de torsión</h1>
   <p>Los pares de apriete se dan en newton metros en casi todo el mundo y en libras-pie o libras-pulgada en EE. UU. Introduzca un valor y véalo en ocho unidades: útil para llaves dinamométricas, tuercas de rueda y datos de motor.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="trq">
@@ -123,6 +123,42 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>El valor se convierte a newton metros y luego a cada unidad: 1 lbf·ft = 1,355818 N·m; 1 lbf·in = 0,1129848 N·m; 1 ozf·in = 0,007061552 N·m; 1 kgf·m = 9,80665 N·m; 1 kgf·cm = 0,0980665 N·m. Resultados con seis cifras significativas.</span></p>
 </div>
 
+<!--trx-->
+<div class="calc" id="trx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4-4 4 4-4 4"/><path d="M18 6L5 19"/><circle cx="4" cy="20" r="2"/></svg></div>
+  <h2>Par de torsión a partir de fuerza y brazo de palanca</h2></div>
+  <p class="desc">Par = fuerza × brazo de palanca × sen(ángulo). Usa 90° si empujas en ángulo recto con la llave.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trxF">Fuerza</label><input id="trxF" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="trxFU">Unidad de fuerza</label><select id="trxFU"><option value="N" selected>N</option><option value="kgf">kgf</option><option value="lbf">lbf</option></select></div>
+    <div class="field"><label for="trxL">Brazo de palanca</label><input id="trxL" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+    <div class="field"><label for="trxLU">Unidad de longitud</label><select id="trxLU"><option value="m" selected>m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option><option value="ft">ft</option></select></div>
+    <div class="field"><label for="trxA">Ángulo entre fuerza y palanca (°)</label><input id="trxA" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">N·m</span><span class="big" id="trxNm" dir="ltr">—</span></div>
+    <div class="rrow"><span>lbf·ft</span><b id="trxLbft" dir="ltr">—</b></div>
+    <div class="rrow"><span>lbf·in</span><b id="trxLbin" dir="ltr">—</b></div>
+    <div class="rrow"><span>kgf·m</span><b id="trxKgm" dir="ltr">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Par (N·m) = fuerza (N) × longitud (m) × sen(ángulo); 1 lbf·ft = 1,3558179 N·m y 1 kgf·m = 9,80665 N·m. Ejemplo: 200 N × 0,3 m = 60 N·m.</span></p>
+</div>
+<div class="calc" id="trw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13"/><path d="M16 9h5v6h-5z"/><path d="M7 9v6"/></svg></div>
+  <h2>Ajuste de la llave dinamométrica con extensión</h2></div>
+  <p class="desc">Una extensión (pata de gallo, adaptador) alineada con la llave hace que el par real sea mayor que el marcado. Introduce el par que necesitas y las dos longitudes (misma unidad) para obtener el valor de ajuste.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trwT">Par que necesitas (cualquier unidad)</label><input id="trwT" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="trwL">Longitud de la llave (empuñadura al cuadradillo)</label><input id="trwL" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="trwE">Longitud de la extensión (alineada)</label><input id="trwE" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ajusta la llave a</span><span class="big" id="trwSet" dir="ltr">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Ajuste = par deseado × L ÷ (L + E), para una extensión alineada con la llave. Ejemplo: 100 × 45 ÷ (45 + 10) = 81,82.</span></p>
+</div>
+<!--/trx-->
+
 <article class="article"><div class="article-body">
   <h2>Newton metros y libras-pie</h2>
   <p>El par es una fuerza por el brazo de palanca. Un newton metro es el par de 1 N a 1 m. Una libra-fuerza pie es 1 lbf a 1 pie, igual a 1,355818 N·m; por tanto 100 N·m son unos 73,76 lbf·ft. La tabla convierte pares habituales.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Par</th><th>lbf·ft</th><th>lbf·in</th><th>kgf·m</th></tr></thead><tbody><tr><td>10 N·m</td><td dir="ltr">7,38</td><td dir="ltr">88,5</td><td dir="ltr">1,020</td></tr><tr><td>25 N·m</td><td dir="ltr">18,44</td><td dir="ltr">221,3</td><td dir="ltr">2,549</td></tr><tr><td>50 N·m</td><td dir="ltr">36,88</td><td dir="ltr">442,5</td><td dir="ltr">5,099</td></tr><tr><td>100 N·m</td><td dir="ltr">73,76</td><td dir="ltr">885,1</td><td dir="ltr">10,197</td></tr><tr><td>120 N·m</td><td dir="ltr">88,51</td><td dir="ltr">1.062,1</td><td dir="ltr">12,237</td></tr><tr><td>200 N·m</td><td dir="ltr">147,51</td><td dir="ltr">1.770,1</td><td dir="ltr">20,394</td></tr><tr><td>400 N·m</td><td dir="ltr">295,02</td><td dir="ltr">3.540,3</td><td dir="ltr">40,789</td></tr></tbody></table></div>
@@ -145,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos N·m es 1 lb-ft?</div><div class="faq-a">1,355818 N·m.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo paso de lbf·in a lbf·ft?</div><div class="faq-a">Divida entre 12: 120 lbf·in = 10 lbf·ft.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es un kgf·m?</div><div class="faq-a">El par de un kilogramo-fuerza a un metro, exactamente 9,80665 N·m.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se calcula el par a partir de la fuerza y la longitud?</div><div class="faq-a">Multiplica la fuerza por el brazo de palanca, medido desde el eje de giro hasta donde actúa la fuerza: 200 N en una llave de 0,3 m dan 60 N·m (44,25 lbf·ft). Si empujas en ángulo, multiplica por el seno de ese ángulo. Con una extensión alineada en una llave dinamométrica, ajústala a par deseado × L ÷ (L + E): para 100 N·m con una llave de 45 cm y una extensión de 10 cm, ajusta 81,82 N·m. Las dos herramientas están en esta página.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -186,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Conversor de par de torsión","item":"https://calcrely.com/es/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Conversor de par de torsión","url":"https://calcrely.com/es/torque-converter.html","description":"Conversor de par gratuito: convierta newton metros a libras-pie, libras-pulgada, onzas-pulgada, kilogramos-fuerza metro y viceversa, con factores del NIST. Útil para tuercas de rueda, tornillos y motores.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas lb-ft son 100 N·m?", "acceptedAnswer": {"@type": "Answer", "text": "Unas 73,76 lbf·ft."}}, {"@type": "Question", "name": "¿Cuántos N·m es 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "¿Cómo paso de lbf·in a lbf·ft?", "acceptedAnswer": {"@type": "Answer", "text": "Divida entre 12: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "¿Qué es un kgf·m?", "acceptedAnswer": {"@type": "Answer", "text": "El par de un kilogramo-fuerza a un metro, exactamente 9,80665 N·m."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Conversor de par de torsión","item":"https://calcrely.com/es/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Conversor de par de torsión","url":"https://calcrely.com/es/torque-converter.html","description":"Conversor de par gratuito: convierta newton metros a libras-pie, libras-pulgada, onzas-pulgada, kilogramos-fuerza metro y viceversa, con factores del NIST. Útil para tuercas de rueda, tornillos y motores.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas lb-ft son 100 N·m?", "acceptedAnswer": {"@type": "Answer", "text": "Unas 73,76 lbf·ft."}}, {"@type": "Question", "name": "¿Cuántos N·m es 1 lb-ft?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "¿Cómo paso de lbf·in a lbf·ft?", "acceptedAnswer": {"@type": "Answer", "text": "Divida entre 12: 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "¿Qué es un kgf·m?", "acceptedAnswer": {"@type": "Answer", "text": "El par de un kilogramo-fuerza a un metro, exactamente 9,80665 N·m."}}, {"@type": "Question", "name": "¿Cómo se calcula el par a partir de la fuerza y la longitud?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la fuerza por el brazo de palanca, medido desde el eje de giro hasta donde actúa la fuerza: 200 N en una llave de 0,3 m dan 60 N·m (44,25 lbf·ft). Si empujas en ángulo, multiplica por el seno de ese ángulo. Con una extensión alineada en una llave dinamométrica, ajústala a par deseado × L ÷ (L + E): para 100 N·m con una llave de 45 cm y una extensión de 10 cm, ajusta 81,82 N·m. Las dos herramientas están en esta página."}}]}</script>
 </body>
 </html>

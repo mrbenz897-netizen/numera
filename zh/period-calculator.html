@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2"/></svg></div>
   <h1>月经周期计算器：下次月经什么时候来？</h1>
   <p>输入末次月经的第一天、平常的周期天数和经期天数，即可看到下次月经、之后六次月经、今天是周期第几天以及估算的排卵日。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">这些工具为健康成年人提供一般性估算，不构成医疗建议、诊断或治疗。请就个人情况咨询医生或合格的医疗专业人员。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -124,6 +124,32 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>下次月经 = 末次月经第一天 + 周期天数（重复直到今天或之后）。结束 = 开始 + 经期天数 − 1。排卵日 ≈ 下次月经前 14 天；易孕期 ≈ 排卵前 5 天至排卵后 1 天。</span></p>
 </div>
 
+<!--pda-->
+<div class="calc" id="pda">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h2M14 14h2M8 18h2"/></svg></div>
+  <h2>根据以往月经计算平均周期</h2></div>
+  <p class="desc">周期不规律？输入最近 3 到 6 次月经的第一天（顺序不限）。平均值比单个月更准确。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pdaD1">月经开始日 1</label><input id="pdaD1" type="date" value=""></div>
+    <div class="field"><label for="pdaD2">月经开始日 2</label><input id="pdaD2" type="date" value=""></div>
+    <div class="field"><label for="pdaD3">月经开始日 3</label><input id="pdaD3" type="date" value=""></div>
+    <div class="field"><label for="pdaD4">月经开始日 4</label><input id="pdaD4" type="date" value=""></div>
+    <div class="field"><label for="pdaD5">月经开始日 5</label><input id="pdaD5" type="date" value=""></div>
+    <div class="field"><label for="pdaD6">月经开始日 6</label><input id="pdaD6" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>计入的周期数</span><b id="pdaN">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">平均周期</span><span class="big" id="pdaAvg">—</span></div>
+    <div class="rrow"><span>最短 – 最长</span><b id="pdaRng">—</b></div>
+    <div class="rrow"><span>相差</span><b id="pdaVar">—</b></div>
+    <div class="rrow"><span>下次开始（按平均值）</span><b id="pdaNext">—</b></div>
+    <p class="b3-msg" id="pdaMsg" aria-live="polite" data-out="你的平均周期不在常见的 21–35 天范围内。如果这是新情况或让你担心，请咨询医生。" data-few="请至少输入 3 个不同的开始日期。"></p>
+    <button type="button" id="pdaUse" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff;margin-top:10px" hidden>把平均值用于上方计算器</button>
+  </div>
+  <div hidden><span data-tr="pdaDays">天</span></div>
+</div>
+<!--/pda-->
+
 <article class="article"><div class="article-body">
   <h2>什么是正常的月经周期？</h2>
   <p>据英国国家医疗服务体系（NHS），大多数女性大约每 28 天来一次月经，但间隔在 21 到 35 天之间都很常见。经期持续 2 到 7 天，通常约 5 天，前 2 天出血最多。每个月的周期可能略有不同，所以这里的日期是估算。</p>
@@ -146,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">计算器准确吗？</div><div class="faq-a">周期规律时比较准确。压力、生病、出行或激素变化都可能让月经提前或推迟几天。</div></div>
   <div class="faq-item"><div class="faq-q">可以用来避孕吗？</div><div class="faq-a">不可以。日期只是估算，而且精子最多可存活 7 天，日历法不是可靠的避孕方法。</div></div>
   <div class="faq-item"><div class="faq-q">经期一般持续几天？</div><div class="faq-a">据 NHS，2 到 7 天，通常约 5 天。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样计算平均月经周期？</div><div class="faq-a">记下几次月经的第一天，数出相邻两次开始日之间的天数：例如 9 月 1 日到 9 月 29 日为 28 天，9 月 29 日到 10 月 29 日为 30 天，10 月 29 日到 11 月 26 日为 28 天，平均为 (28 + 30 + 28) ÷ 3 = 28.7 天。“根据以往月经计算平均周期”工具最多可算 6 个日期，显示最短和最长周期，并可把平均值填入主计算器。英国国民保健署（NHS）指出，周期通常为 21 到 35 天。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"月经周期计算器：下次月经什么时候来？","item":"https://calcrely.com/zh/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"月经周期计算器：下次月经什么时候来？","url":"https://calcrely.com/zh/period-calculator.html","description":"免费月经计算器：输入末次月经第一天和周期天数，查看接下来几个月的月经日期、今天是周期第几天，以及估算的排卵日和易孕期。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎样计算周期天数？", "acceptedAnswer": {"@type": "Answer", "text": "从月经第一天（第 1 天）数到下次月经开始的前一天。如果月经在 12 月 1 日和 29 日开始，周期就是 28 天。"}}, {"@type": "Question", "name": "计算器准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "周期规律时比较准确。压力、生病、出行或激素变化都可能让月经提前或推迟几天。"}}, {"@type": "Question", "name": "可以用来避孕吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。日期只是估算，而且精子最多可存活 7 天，日历法不是可靠的避孕方法。"}}, {"@type": "Question", "name": "经期一般持续几天？", "acceptedAnswer": {"@type": "Answer", "text": "据 NHS，2 到 7 天，通常约 5 天。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"月经周期计算器：下次月经什么时候来？","item":"https://calcrely.com/zh/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"月经周期计算器：下次月经什么时候来？","url":"https://calcrely.com/zh/period-calculator.html","description":"免费月经计算器：输入末次月经第一天和周期天数，查看接下来几个月的月经日期、今天是周期第几天，以及估算的排卵日和易孕期。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎样计算周期天数？", "acceptedAnswer": {"@type": "Answer", "text": "从月经第一天（第 1 天）数到下次月经开始的前一天。如果月经在 12 月 1 日和 29 日开始，周期就是 28 天。"}}, {"@type": "Question", "name": "计算器准确吗？", "acceptedAnswer": {"@type": "Answer", "text": "周期规律时比较准确。压力、生病、出行或激素变化都可能让月经提前或推迟几天。"}}, {"@type": "Question", "name": "可以用来避孕吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。日期只是估算，而且精子最多可存活 7 天，日历法不是可靠的避孕方法。"}}, {"@type": "Question", "name": "经期一般持续几天？", "acceptedAnswer": {"@type": "Answer", "text": "据 NHS，2 到 7 天，通常约 5 天。"}}, {"@type": "Question", "name": "怎样计算平均月经周期？", "acceptedAnswer": {"@type": "Answer", "text": "记下几次月经的第一天，数出相邻两次开始日之间的天数：例如 9 月 1 日到 9 月 29 日为 28 天，9 月 29 日到 10 月 29 日为 30 天，10 月 29 日到 11 月 26 日为 28 天，平均为 (28 + 30 + 28) ÷ 3 = 28.7 天。“根据以往月经计算平均周期”工具最多可算 6 个日期，显示最短和最长周期，并可把平均值填入主计算器。英国国民保健署（NHS）指出，周期通常为 21 到 35 天。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
   <h1>Convertisseur de couple</h1>
   <p>Les couples de serrage sont donnés en newtons-mètres presque partout, mais en livres-pieds ou livres-pouces aux États-Unis. Saisissez une valeur et voyez-la en huit unités — utile pour clés dynamométriques, écrous de roue et fiches moteur.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="trq">
@@ -123,6 +123,42 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La valeur est convertie en newtons-mètres puis dans chaque unité : 1 lbf·ft = 1,355818 N·m ; 1 lbf·in = 0,1129848 N·m ; 1 ozf·in = 0,007061552 N·m ; 1 kgf·m = 9,80665 N·m ; 1 kgf·cm = 0,0980665 N·m. Résultats à six chiffres significatifs.</span></p>
 </div>
 
+<!--trx-->
+<div class="calc" id="trx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4-4 4 4-4 4"/><path d="M18 6L5 19"/><circle cx="4" cy="20" r="2"/></svg></div>
+  <h2>Couple à partir de la force et du bras de levier</h2></div>
+  <p class="desc">Couple = force × bras de levier × sin(angle). Prenez 90° si vous poussez perpendiculairement à la clé.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trxF">Force</label><input id="trxF" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="trxFU">Unité de force</label><select id="trxFU"><option value="N" selected>N</option><option value="kgf">kgf</option><option value="lbf">lbf</option></select></div>
+    <div class="field"><label for="trxL">Bras de levier</label><input id="trxL" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+    <div class="field"><label for="trxLU">Unité de longueur</label><select id="trxLU"><option value="m" selected>m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option><option value="ft">ft</option></select></div>
+    <div class="field"><label for="trxA">Angle entre force et levier (°)</label><input id="trxA" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">N·m</span><span class="big" id="trxNm" dir="ltr">—</span></div>
+    <div class="rrow"><span>lbf·ft</span><b id="trxLbft" dir="ltr">—</b></div>
+    <div class="rrow"><span>lbf·in</span><b id="trxLbin" dir="ltr">—</b></div>
+    <div class="rrow"><span>kgf·m</span><b id="trxKgm" dir="ltr">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Couple (N·m) = force (N) × longueur (m) × sin(angle) ; 1 lbf·ft = 1,3558179 N·m et 1 kgf·m = 9,80665 N·m. Exemple : 200 N × 0,3 m = 60 N·m.</span></p>
+</div>
+<div class="calc" id="trw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13"/><path d="M16 9h5v6h-5z"/><path d="M7 9v6"/></svg></div>
+  <h2>Réglage d’une clé dynamométrique avec rallonge</h2></div>
+  <p class="desc">Une rallonge (patte d’oie, adaptateur) dans l’axe de la clé rend le couple réel plus élevé que l’affichage. Saisissez le couple voulu et les deux longueurs (même unité) pour obtenir la valeur de réglage.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trwT">Couple voulu (toute unité)</label><input id="trwT" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="trwL">Longueur de la clé (poignée à carré)</label><input id="trwL" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="trwE">Longueur de la rallonge (dans l’axe)</label><input id="trwE" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Régler la clé sur</span><span class="big" id="trwSet" dir="ltr">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Réglage = couple voulu × L ÷ (L + E), pour une rallonge dans l’axe de la clé. Exemple : 100 × 45 ÷ (45 + 10) = 81,82.</span></p>
+</div>
+<!--/trx-->
+
 <article class="article"><div class="article-body">
   <h2>Newtons-mètres et livres-pieds</h2>
   <p>Le couple est une force multipliée par un bras de levier. Un newton-mètre est le couple d’une force de 1 N à 1 m. Une livre-force pied vaut 1 lbf à 1 pied, soit 1,355818 N·m ; 100 N·m font donc environ 73,76 lbf·ft. Le tableau convertit des couples courants.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Couple</th><th>lbf·ft</th><th>lbf·in</th><th>kgf·m</th></tr></thead><tbody><tr><td>10 N·m</td><td dir="ltr">7,38</td><td dir="ltr">88,5</td><td dir="ltr">1,020</td></tr><tr><td>25 N·m</td><td dir="ltr">18,44</td><td dir="ltr">221,3</td><td dir="ltr">2,549</td></tr><tr><td>50 N·m</td><td dir="ltr">36,88</td><td dir="ltr">442,5</td><td dir="ltr">5,099</td></tr><tr><td>100 N·m</td><td dir="ltr">73,76</td><td dir="ltr">885,1</td><td dir="ltr">10,197</td></tr><tr><td>120 N·m</td><td dir="ltr">88,51</td><td dir="ltr">1 062,1</td><td dir="ltr">12,237</td></tr><tr><td>200 N·m</td><td dir="ltr">147,51</td><td dir="ltr">1 770,1</td><td dir="ltr">20,394</td></tr><tr><td>400 N·m</td><td dir="ltr">295,02</td><td dir="ltr">3 540,3</td><td dir="ltr">40,789</td></tr></tbody></table></div>
@@ -145,6 +181,7 @@
   <div class="faq-item"><div class="faq-q">Combien de N·m fait 1 lb-ft ?</div><div class="faq-a">1,355818 N·m.</div></div>
   <div class="faq-item"><div class="faq-q">Comment passer de lbf·in à lbf·ft ?</div><div class="faq-a">Diviser par 12 : 120 lbf·in = 10 lbf·ft.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce qu’un kgf·m ?</div><div class="faq-a">Le couple d’un kilogramme-force à un mètre, exactement 9,80665 N·m.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer un couple à partir de la force et de la longueur ?</div><div class="faq-a">Multipliez la force par le bras de levier, mesuré de l’axe de rotation au point d’application : 200 N sur une clé de 0,3 m donnent 60 N·m (44,25 lbf·ft). Si la force est inclinée, multipliez par le sinus de l’angle. Avec une rallonge dans l’axe d’une clé dynamométrique, réglez-la sur couple voulu × L ÷ (L + E) : pour 100 N·m avec une clé de 45 cm et une rallonge de 10 cm, réglez 81,82 N·m. Les deux outils sont sur cette page.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -186,7 +223,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de couple","item":"https://calcrely.com/fr/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Convertisseur de couple","url":"https://calcrely.com/fr/torque-converter.html","description":"Convertisseur de couple gratuit : newtons-mètres en livres-pieds, livres-pouces, onces-pouces, kilogrammes-force mètre et inversement.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de lb-ft font 100 N·m ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 73,76 lbf·ft."}}, {"@type": "Question", "name": "Combien de N·m fait 1 lb-ft ?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "Comment passer de lbf·in à lbf·ft ?", "acceptedAnswer": {"@type": "Answer", "text": "Diviser par 12 : 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Qu’est-ce qu’un kgf·m ?", "acceptedAnswer": {"@type": "Answer", "text": "Le couple d’un kilogramme-force à un mètre, exactement 9,80665 N·m."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de couple","item":"https://calcrely.com/fr/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur de couple","url":"https://calcrely.com/fr/torque-converter.html","description":"Convertisseur de couple gratuit : newtons-mètres en livres-pieds, livres-pouces, onces-pouces, kilogrammes-force mètre et inversement.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de lb-ft font 100 N·m ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 73,76 lbf·ft."}}, {"@type": "Question", "name": "Combien de N·m fait 1 lb-ft ?", "acceptedAnswer": {"@type": "Answer", "text": "1,355818 N·m."}}, {"@type": "Question", "name": "Comment passer de lbf·in à lbf·ft ?", "acceptedAnswer": {"@type": "Answer", "text": "Diviser par 12 : 120 lbf·in = 10 lbf·ft."}}, {"@type": "Question", "name": "Qu’est-ce qu’un kgf·m ?", "acceptedAnswer": {"@type": "Answer", "text": "Le couple d’un kilogramme-force à un mètre, exactement 9,80665 N·m."}}, {"@type": "Question", "name": "Comment calculer un couple à partir de la force et de la longueur ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez la force par le bras de levier, mesuré de l’axe de rotation au point d’application : 200 N sur une clé de 0,3 m donnent 60 N·m (44,25 lbf·ft). Si la force est inclinée, multipliez par le sinus de l’angle. Avec une rallonge dans l’axe d’une clé dynamométrique, réglez-la sur couple voulu × L ÷ (L + E) : pour 100 N·m avec une clé de 45 cm et une rallonge de 10 cm, réglez 81,82 N·m. Les deux outils sont sur cette page."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2"/></svg></div>
   <h1>Калькулятор месячных: когда начнутся следующие?</h1>
   <p>Введите первый день последних месячных, обычную длину цикла и продолжительность кровотечения. Вы увидите следующие месячные, ещё шесть после них, сегодняшний день цикла и примерную дату овуляции.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Эти инструменты дают общие оценки для здоровых взрослых и не являются медицинской консультацией, диагнозом или лечением. Обсудите свою ситуацию с врачом или квалифицированным медицинским специалистом.</span> <a href="disclaimer.html" data-i18n="ymylMore">Читать полный текст отказа от ответственности</a></p>
 
@@ -124,6 +124,32 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Следующие месячные = первый день последних + длина цикла (повторяется до сегодняшнего дня или позже). Конец = начало + длительность − 1. Овуляция ≈ за 14 дней до следующих месячных; фертильные дни ≈ от 5 дней до до 1 дня после.</span></p>
 </div>
 
+<!--pda-->
+<div class="calc" id="pda">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h2M14 14h2M8 18h2"/></svg></div>
+  <h2>Средняя длина цикла по прошлым месячным</h2></div>
+  <p class="desc">Нерегулярный цикл? Введите первый день последних 3–6 месячных (в любом порядке). Среднее точнее, чем один месяц.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pdaD1">Начало месячных 1</label><input id="pdaD1" type="date" value=""></div>
+    <div class="field"><label for="pdaD2">Начало месячных 2</label><input id="pdaD2" type="date" value=""></div>
+    <div class="field"><label for="pdaD3">Начало месячных 3</label><input id="pdaD3" type="date" value=""></div>
+    <div class="field"><label for="pdaD4">Начало месячных 4</label><input id="pdaD4" type="date" value=""></div>
+    <div class="field"><label for="pdaD5">Начало месячных 5</label><input id="pdaD5" type="date" value=""></div>
+    <div class="field"><label for="pdaD6">Начало месячных 6</label><input id="pdaD6" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Учтено циклов</span><b id="pdaN">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Средний цикл</span><span class="big" id="pdaAvg">—</span></div>
+    <div class="rrow"><span>Самый короткий – самый длинный</span><b id="pdaRng">—</b></div>
+    <div class="rrow"><span>Разница</span><b id="pdaVar">—</b></div>
+    <div class="rrow"><span>Следующее начало (по среднему)</span><b id="pdaNext">—</b></div>
+    <p class="b3-msg" id="pdaMsg" aria-live="polite" data-out="Ваше среднее вне обычных 21–35 дней. Если это впервые или вас это беспокоит, обратитесь к врачу." data-few="Введите не менее 3 разных дат начала."></p>
+    <button type="button" id="pdaUse" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff;margin-top:10px" hidden>Подставить среднее в калькулятор выше</button>
+  </div>
+  <div hidden><span data-tr="pdaDays">дн.</span></div>
+</div>
+<!--/pda-->
+
 <article class="article"><div class="article-body">
   <h2>Какой цикл считается нормальным?</h2>
   <p>По данным NHS (служба здравоохранения Великобритании), у большинства женщин месячные приходят примерно каждые 28 дней, но обычен и интервал от 21 до 35 дней. Месячные длятся от 2 до 7 дней, обычно около 5, и сильнее всего в первые 2 дня. Цикл может немного меняться от месяца к месяцу, поэтому даты — это оценка.</p>
@@ -146,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Насколько точен калькулятор?</div><div class="faq-a">При регулярном цикле — достаточно точен. Стресс, болезнь, поездки или гормональные изменения могут сдвинуть месячные на несколько дней.</div></div>
   <div class="faq-item"><div class="faq-q">Можно ли использовать его для предохранения?</div><div class="faq-a">Нет. Даты приблизительные, а сперматозоиды могут жить до 7 дней — календарь не является надёжной контрацепцией.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько обычно длятся месячные?</div><div class="faq-a">По данным NHS — от 2 до 7 дней, обычно около 5.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать среднюю длину цикла?</div><div class="faq-a">Запишите первый день нескольких месячных и посчитайте дни между началами: например, 1 сен → 29 сен — 28 дней, 29 сен → 29 окт — 30 дней, 29 окт → 26 ноя — 28 дней; среднее — (28 + 30 + 28) ÷ 3 = 28,7 дня. Инструмент «Средняя длина цикла по прошлым месячным» считает это для 6 дат, показывает самый короткий и самый длинный цикл и может подставить среднее в основной калькулятор. По данным NHS, цикл обычно длится от 21 до 35 дней.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор месячных: когда начнутся следующие?","item":"https://calcrely.com/ru/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор месячных: когда начнутся следующие?","url":"https://calcrely.com/ru/period-calculator.html","description":"Бесплатный калькулятор менструального цикла: введите первый день последних месячных и длину цикла, чтобы увидеть даты следующих месячных.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать длину цикла?", "acceptedAnswer": {"@type": "Answer", "text": "Считайте от первого дня месячных (день 1) до дня перед началом следующих. Если месячные начались 1 и 29 декабря, цикл — 28 дней."}}, {"@type": "Question", "name": "Насколько точен калькулятор?", "acceptedAnswer": {"@type": "Answer", "text": "При регулярном цикле — достаточно точен. Стресс, болезнь, поездки или гормональные изменения могут сдвинуть месячные на несколько дней."}}, {"@type": "Question", "name": "Можно ли использовать его для предохранения?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Даты приблизительные, а сперматозоиды могут жить до 7 дней — календарь не является надёжной контрацепцией."}}, {"@type": "Question", "name": "Сколько обычно длятся месячные?", "acceptedAnswer": {"@type": "Answer", "text": "По данным NHS — от 2 до 7 дней, обычно около 5."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор месячных: когда начнутся следующие?","item":"https://calcrely.com/ru/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор месячных: когда начнутся следующие?","url":"https://calcrely.com/ru/period-calculator.html","description":"Бесплатный калькулятор менструального цикла: введите первый день последних месячных и длину цикла, чтобы увидеть даты следующих месячных.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как посчитать длину цикла?", "acceptedAnswer": {"@type": "Answer", "text": "Считайте от первого дня месячных (день 1) до дня перед началом следующих. Если месячные начались 1 и 29 декабря, цикл — 28 дней."}}, {"@type": "Question", "name": "Насколько точен калькулятор?", "acceptedAnswer": {"@type": "Answer", "text": "При регулярном цикле — достаточно точен. Стресс, болезнь, поездки или гормональные изменения могут сдвинуть месячные на несколько дней."}}, {"@type": "Question", "name": "Можно ли использовать его для предохранения?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Даты приблизительные, а сперматозоиды могут жить до 7 дней — календарь не является надёжной контрацепцией."}}, {"@type": "Question", "name": "Сколько обычно длятся месячные?", "acceptedAnswer": {"@type": "Answer", "text": "По данным NHS — от 2 до 7 дней, обычно около 5."}}, {"@type": "Question", "name": "Как рассчитать среднюю длину цикла?", "acceptedAnswer": {"@type": "Answer", "text": "Запишите первый день нескольких месячных и посчитайте дни между началами: например, 1 сен → 29 сен — 28 дней, 29 сен → 29 окт — 30 дней, 29 окт → 26 ноя — 28 дней; среднее — (28 + 30 + 28) ÷ 3 = 28,7 дня. Инструмент «Средняя длина цикла по прошлым месячным» считает это для 6 дат, показывает самый короткий и самый длинный цикл и может подставить среднее в основной калькулятор. По данным NHS, цикл обычно длится от 21 до 35 дней."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2"/></svg></div>
   <h1>Calculateur de règles : quand arrivent mes prochaines règles ?</h1>
   <p>Indiquez le premier jour de vos dernières règles, la durée habituelle de votre cycle et le nombre de jours de saignement. Vous verrez vos prochaines règles, les six suivantes, le jour du cycle et l’ovulation estimée.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Dernière mise à jour : 11 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Ces outils donnent des estimations générales pour des adultes en bonne santé et ne constituent ni un avis médical, ni un diagnostic, ni un traitement. Parlez de votre situation à un médecin ou à un professionnel de santé qualifié.</span> <a href="disclaimer.html" data-i18n="ymylMore">Lire l’avertissement complet</a></p>
 
@@ -124,6 +124,32 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Prochaines règles = premier jour des dernières règles + durée du cycle (répété jusqu’à aujourd’hui ou après). Fin = début + durée − 1. Ovulation ≈ 14 jours avant les règles suivantes ; jours fertiles ≈ 5 jours avant à 1 jour après.</span></p>
 </div>
 
+<!--pda-->
+<div class="calc" id="pda">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h2M14 14h2M8 18h2"/></svg></div>
+  <h2>Durée moyenne du cycle à partir des règles précédentes</h2></div>
+  <p class="desc">Cycles irréguliers ? Saisissez le premier jour de vos 3 à 6 dernières règles (dans n’importe quel ordre). La moyenne est plus fiable qu’un seul mois.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pdaD1">Début des règles 1</label><input id="pdaD1" type="date" value=""></div>
+    <div class="field"><label for="pdaD2">Début des règles 2</label><input id="pdaD2" type="date" value=""></div>
+    <div class="field"><label for="pdaD3">Début des règles 3</label><input id="pdaD3" type="date" value=""></div>
+    <div class="field"><label for="pdaD4">Début des règles 4</label><input id="pdaD4" type="date" value=""></div>
+    <div class="field"><label for="pdaD5">Début des règles 5</label><input id="pdaD5" type="date" value=""></div>
+    <div class="field"><label for="pdaD6">Début des règles 6</label><input id="pdaD6" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Cycles comptés</span><b id="pdaN">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Cycle moyen</span><span class="big" id="pdaAvg">—</span></div>
+    <div class="rrow"><span>Le plus court – le plus long</span><b id="pdaRng">—</b></div>
+    <div class="rrow"><span>Écart</span><b id="pdaVar">—</b></div>
+    <div class="rrow"><span>Prochain début (selon la moyenne)</span><b id="pdaNext">—</b></div>
+    <p class="b3-msg" id="pdaMsg" aria-live="polite" data-out="Votre moyenne est en dehors des 21 à 35 jours habituels. Si c’est nouveau ou si cela vous inquiète, parlez-en à un médecin." data-few="Saisissez au moins 3 dates de début différentes."></p>
+    <button type="button" id="pdaUse" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff;margin-top:10px" hidden>Utiliser cette moyenne ci-dessus</button>
+  </div>
+  <div hidden><span data-tr="pdaDays">jours</span></div>
+</div>
+<!--/pda-->
+
 <article class="article"><div class="article-body">
   <h2>Qu’est-ce qu’un cycle normal ?</h2>
   <p>Selon le NHS (service de santé britannique), la plupart des femmes ont leurs règles environ tous les 28 jours, mais un intervalle de 21 à 35 jours est courant. Les règles durent de 2 à 7 jours, souvent environ 5, et sont plus abondantes les 2 premiers jours. Le cycle varie un peu d’un mois à l’autre : les dates sont des estimations.</p>
@@ -146,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">Ce calculateur est-il précis ?</div><div class="faq-a">Oui pour un cycle régulier. Stress, maladie, voyage ou changements hormonaux peuvent décaler les règles de quelques jours.</div></div>
   <div class="faq-item"><div class="faq-q">Puis-je l’utiliser comme contraception ?</div><div class="faq-a">Non. Les dates sont estimées et les spermatozoïdes peuvent survivre jusqu’à 7 jours : le calendrier n’est pas une contraception fiable.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de temps durent les règles ?</div><div class="faq-a">Selon le NHS, de 2 à 7 jours, souvent environ 5 jours.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la durée moyenne de son cycle ?</div><div class="faq-a">Notez le premier jour de plusieurs règles et comptez les jours entre deux débuts : par exemple 1er sept. → 29 sept. = 28 jours, 29 sept. → 29 oct. = 30 jours, 29 oct. → 26 nov. = 28 jours ; la moyenne vaut (28 + 30 + 28) ÷ 3 = 28,7 jours. L’outil « Durée moyenne du cycle à partir des règles précédentes » le fait pour 6 dates au maximum, affiche le cycle le plus court et le plus long et peut reporter la moyenne dans le calculateur principal. Selon le NHS, un cycle dure le plus souvent de 21 à 35 jours.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -187,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de règles : quand arrivent mes prochaines règles ?","item":"https://calcrely.com/fr/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculateur de règles : quand arrivent mes prochaines règles ?","url":"https://calcrely.com/fr/period-calculator.html","description":"Calculateur de règles gratuit : indiquez le premier jour de vos dernières règles et la durée de votre cycle pour voir les dates de vos prochaines règles.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la durée de mon cycle ?", "acceptedAnswer": {"@type": "Answer", "text": "Comptez du premier jour des règles (jour 1) jusqu’à la veille des règles suivantes. Si elles commencent le 1er et le 29 décembre, le cycle dure 28 jours."}}, {"@type": "Question", "name": "Ce calculateur est-il précis ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui pour un cycle régulier. Stress, maladie, voyage ou changements hormonaux peuvent décaler les règles de quelques jours."}}, {"@type": "Question", "name": "Puis-je l’utiliser comme contraception ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les dates sont estimées et les spermatozoïdes peuvent survivre jusqu’à 7 jours : le calendrier n’est pas une contraception fiable."}}, {"@type": "Question", "name": "Combien de temps durent les règles ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon le NHS, de 2 à 7 jours, souvent environ 5 jours."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de règles : quand arrivent mes prochaines règles ?","item":"https://calcrely.com/fr/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de règles : quand arrivent mes prochaines règles ?","url":"https://calcrely.com/fr/period-calculator.html","description":"Calculateur de règles gratuit : indiquez le premier jour de vos dernières règles et la durée de votre cycle pour voir les dates de vos prochaines règles.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la durée de mon cycle ?", "acceptedAnswer": {"@type": "Answer", "text": "Comptez du premier jour des règles (jour 1) jusqu’à la veille des règles suivantes. Si elles commencent le 1er et le 29 décembre, le cycle dure 28 jours."}}, {"@type": "Question", "name": "Ce calculateur est-il précis ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui pour un cycle régulier. Stress, maladie, voyage ou changements hormonaux peuvent décaler les règles de quelques jours."}}, {"@type": "Question", "name": "Puis-je l’utiliser comme contraception ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les dates sont estimées et les spermatozoïdes peuvent survivre jusqu’à 7 jours : le calendrier n’est pas une contraception fiable."}}, {"@type": "Question", "name": "Combien de temps durent les règles ?", "acceptedAnswer": {"@type": "Answer", "text": "Selon le NHS, de 2 à 7 jours, souvent environ 5 jours."}}, {"@type": "Question", "name": "Comment calculer la durée moyenne de son cycle ?", "acceptedAnswer": {"@type": "Answer", "text": "Notez le premier jour de plusieurs règles et comptez les jours entre deux débuts : par exemple 1er sept. → 29 sept. = 28 jours, 29 sept. → 29 oct. = 30 jours, 29 oct. → 26 nov. = 28 jours ; la moyenne vaut (28 + 30 + 28) ÷ 3 = 28,7 jours. L’outil « Durée moyenne du cycle à partir des règles précédentes » le fait pour 6 dates au maximum, affiche le cycle le plus court et le plus long et peut reporter la moyenne dans le calculateur principal. Selon le NHS, un cycle dure le plus souvent de 21 à 35 jours."}}]}</script>
 </body>
 </html>

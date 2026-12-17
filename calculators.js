@@ -4120,6 +4120,36 @@ function pdCalc(){
   if(ul){ ul.innerHTML = ''; for(let i = 0; i < 6; i++){ const s = next + i * cyc * day; const li = document.createElement('li'); li.textContent = S(s) + ' – ' + D(s + (len - 1) * day); ul.appendChild(li); } }
 }
 
+/* Period upgrade (17 Dec 2026): average cycle from up to 6 past start dates; 21–35 days = NHS usual range (cited on the page). */
+function pdaDays(v){
+  const t = new Intl.NumberFormat(nwLoc(), {maximumFractionDigits: 1, numberingSystem: 'latn'}).format(v);
+  if(pageLangCode() !== 'ar') return t + ' ' + tr('pdaDays');
+  if(Math.round(v) !== v) return '\u2066' + t + '\u2069 يوم';
+  return v === 0 ? '0 يوم' : v === 1 ? 'يوم واحد' : v === 2 ? 'يومان' : v <= 10 ? v + ' أيام' : v + ' يومًا';
+}
+function pdaCalc(){
+  if(!$('pda')) return;
+  const ids = ['pdaN', 'pdaAvg', 'pdaRng', 'pdaVar', 'pdaNext'], msg = $('pdaMsg'), btn = $('pdaUse'), day = 86400000;
+  const ts = [...new Set([1, 2, 3, 4, 5, 6].map(i => $('pdaD' + i) && $('pdaD' + i).value).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v || '')))].map(v => Date.parse(v + 'T00:00:00Z')).sort((a, b) => a - b);
+  const cyc = []; for(let i = 1; i < ts.length; i++) cyc.push(Math.round((ts[i] - ts[i - 1]) / day));
+  if(cyc.length < 2){ ids.forEach(i => setT(i, '—')); if(btn) btn.hidden = true; if(msg) msg.textContent = ts.length ? (msg.dataset.few || '') : ''; return; }
+  const avg = cyc.reduce((a, x) => a + x, 0) / cyc.length, a1 = Math.round(avg * 10) / 10, mn = Math.min(...cyc), mx = Math.max(...cyc);
+  const f = new Intl.DateTimeFormat(nwLoc(), {weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC'});
+  setT('pdaN', String(cyc.length)); setT('pdaAvg', pdaDays(a1));
+  setT('pdaRng', pdaDays(mn) + ' – ' + pdaDays(mx)); setT('pdaVar', pdaDays(mx - mn));
+  setT('pdaNext', f.format(new Date(ts[ts.length - 1] + Math.round(avg) * day)));
+  if(msg) msg.textContent = (avg < 21 || avg > 35) ? (msg.dataset.out || '') : '';
+  if(btn){ btn.hidden = !(Math.round(avg) >= 20 && Math.round(avg) <= 45); btn.dataset.v = String(Math.round(avg)); }
+}
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('#pdaUse'); if(!b || !$('pdCycle')) return;
+  const last = [...[1, 2, 3, 4, 5, 6].map(i => $('pdaD' + i) && $('pdaD' + i).value).filter(v => /^\d{4}-\d{2}-\d{2}$/.test(v || ''))].sort().pop();
+  $('pdCycle').value = b.dataset.v; if(last && $('pdLmp')) $('pdLmp').value = last;
+  pdCalc(); $('pdCycle').dispatchEvent(new Event('input', {bubbles: true}));
+  const top = $('pdLmp') && $('pdLmp').closest('.calc'); if(top && top.scrollIntoView) top.scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^pdaD\d$/.test(e.target.id || '')) pdaCalc(); }));
+document.addEventListener('numera:languagechange', pdaCalc); document.addEventListener('DOMContentLoaded', pdaCalc);
 /* Car loan: reducing balance (annuity with optional final/balloon payment) or flat rate (profit on the full financed amount for the whole term). */
 function alPay(P, r, n, B){ return r === 0 ? (P - B) / n : (P - B / Math.pow(1 + r, n)) * r / (1 - Math.pow(1 + r, -n)); }
 function alApr(P, M, n, B){
@@ -6846,6 +6876,22 @@ function trqCalc(){
   b20Conv('trq', B20TQ, {trqNm: ['Nm', 'N·m'], trqKnm: ['kNm', 'kN·m'], trqNcm: ['Ncm', 'N·cm'], trqLbfft: ['lbfft', 'lbf·ft'], trqLbfin: ['lbfin', 'lbf·in'],
     trqOzfin: ['ozfin', 'ozf·in'], trqKgfm: ['kgfm', 'kgf·m'], trqKgfcm: ['kgfcm', 'kgf·cm']}, 0);
 }
+/* Torque upgrade (17 Dec 2026): torque from force x lever (x sin angle); torque wrench setting with an in-line extension. */
+function trxCalc(){
+  if(!$('trx')) return;
+  const ids = ['trxNm', 'trxLbft', 'trxLbin', 'trxKgm'], F = {N: 1, kgf: 9.80665, lbf: 4.4482216152605}, L = {m: 1, cm: 0.01, mm: 0.001, in: 0.0254, ft: 0.3048};
+  const f = fnV('trxF'), ln = fnV('trxL'), a = fnV('trxA'), fu = F[$('trxFU').value], lu = L[$('trxLU').value];
+  if(!fnOk(f, 0, 1e12) || !fnOk(ln, 0, 1e9) || !fnOk(a, 0, 180) || !fu || !lu){ ids.forEach(i => setT(i, '—')); return; }
+  const nm = f * fu * ln * lu * Math.sin(a * Math.PI / 180), r = Math.abs(nm) < 1e-12 ? 0 : nm;
+  setT('trxNm', fnM(r, 3)); setT('trxLbft', fnM(r / B20TQ.lbfft, 3)); setT('trxLbin', fnM(r / B20TQ.lbfin, 2)); setT('trxKgm', fnM(r / B20TQ.kgfm, 4));
+}
+function trwCalc(){
+  if(!$('trw')) return;
+  const t = fnV('trwT'), wl = fnV('trwL'), e = fnV('trwE');
+  setT('trwSet', fnOk(t, 0, 1e9) && fnOk(wl, 1e-9, 1e9) && fnOk(e, 0, 1e9) ? fnM(t * wl / (wl + e), 2) : '—');
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const id = (e.target && e.target.id) || ''; if(/^trx[A-Z]/.test(id)) trxCalc(); else if(/^trw[A-Z]/.test(id)) trwCalc(); }));
+['numera:languagechange', 'DOMContentLoaded'].forEach(ev => document.addEventListener(ev, () => { trxCalc(); trwCalc(); }));
 const B20BW = {bps: 1, kbps: 1e3, Mbps: 1e6, Gbps: 1e9, Tbps: 1e12, Bps: 8, kBps: 8e3, MBps: 8e6, GBps: 8e9, KiBps: 8192, MiBps: 8388608, GiBps: 8589934592};
 function bwcCalc(){
   const base = b20Conv('bwc', B20BW, {bwcBps: ['bps', 'bit/s'], bwcKbps: ['kbps', 'kbit/s'], bwcMbps: ['Mbps', 'Mbit/s'], bwcGbps: ['Gbps', 'Gbit/s'], bwcByte: ['Bps', 'B/s'],

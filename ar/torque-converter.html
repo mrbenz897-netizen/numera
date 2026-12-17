@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
   <h1>محول عزم الدوران</h1>
   <p>تُكتب مواصفات العزم بالنيوتن متر في معظم العالم وبالرطل قدم أو الرطل بوصة في أمريكا. أدخل القيمة مرة واحدة لتراها بثماني وحدات — مفيد لمفاتيح العزم وصواميل العجلات وبيانات المحركات.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="trq">
@@ -125,6 +125,42 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تُحوَّل القيمة إلى نيوتن متر ثم إلى كل وحدة: 1 lbf·ft = ‏1.355818 N·m؛ 1 lbf·in = ‏0.1129848 N·m؛ 1 ozf·in = ‏0.007061552 N·m؛ 1 kgf·m = ‏9.80665 N·m؛ 1 kgf·cm = ‏0.0980665 N·m. تُعرض النتائج بستة أرقام معنوية.</span></p>
 </div>
 
+<!--trx-->
+<div class="calc" id="trx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4-4 4 4-4 4"/><path d="M18 6L5 19"/><circle cx="4" cy="20" r="2"/></svg></div>
+  <h2>عزم الدوران من القوة وطول الذراع</h2></div>
+  <p class="desc">العزم = القوة × طول الذراع × جيب الزاوية. استخدم 90° عندما تدفع عموديًا على المفتاح أو الذراع.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trxF">القوة</label><input id="trxF" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="trxFU">وحدة القوة</label><select id="trxFU"><option value="N" selected>N</option><option value="kgf">kgf</option><option value="lbf">lbf</option></select></div>
+    <div class="field"><label for="trxL">طول الذراع</label><input id="trxL" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+    <div class="field"><label for="trxLU">وحدة الطول</label><select id="trxLU"><option value="m" selected>m</option><option value="cm">cm</option><option value="mm">mm</option><option value="in">in</option><option value="ft">ft</option></select></div>
+    <div class="field"><label for="trxA">الزاوية بين القوة والذراع (°)</label><input id="trxA" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="90" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">N·m</span><span class="big" id="trxNm" dir="ltr">—</span></div>
+    <div class="rrow"><span>lbf·ft</span><b id="trxLbft" dir="ltr">—</b></div>
+    <div class="rrow"><span>lbf·in</span><b id="trxLbin" dir="ltr">—</b></div>
+    <div class="rrow"><span>kgf·m</span><b id="trxKgm" dir="ltr">—</b></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>العزم (N·m) = القوة (N) × الطول (m) × جيب الزاوية، و<span dir="ltr" style="white-space:nowrap">1 lbf·ft = 1.3558179 N·m</span> و<span dir="ltr" style="white-space:nowrap">1 kgf·m = 9.80665 N·m</span>. مثال: <span dir="ltr" style="white-space:nowrap">200 N × 0.3 m = 60 N·m</span>.</span></p>
+</div>
+<div class="calc" id="trw">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h13"/><path d="M16 9h5v6h-5z"/><path d="M7 9v6"/></svg></div>
+  <h2>ضبط مفتاح العزم مع وصلة إضافية</h2></div>
+  <p class="desc">الوصلة الممتدة على استقامة المفتاح تجعل العزم الحقيقي أكبر من قراءة المفتاح. أدخل العزم المطلوب والطولين بالوحدة نفسها لتعرف القيمة التي تضبطها.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trwT">العزم المطلوب (بأي وحدة)</label><input id="trwT" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="trwL">طول المفتاح (من المقبض إلى محور الربط)</label><input id="trwL" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="45" inputmode="decimal"></div>
+    <div class="field"><label for="trwE">طول الوصلة (على استقامته)</label><input id="trwE" dir="ltr" style="text-align:right" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">اضبط المفتاح على</span><span class="big" id="trwSet" dir="ltr">—</span></div>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القيمة = العزم المطلوب × <span dir="ltr" style="white-space:nowrap">L ÷ (L + E)</span>، لوصلة على استقامة المفتاح. مثال: <span dir="ltr" style="white-space:nowrap">100 × 45 ÷ (45 + 10) = 81.82</span>.</span></p>
+</div>
+<!--/trx-->
+
 <article class="article"><div class="article-body">
   <h2>النيوتن متر والرطل قدم</h2>
   <p>العزم هو القوة مضروبة في ذراع الرافعة. النيوتن متر هو عزم قوة 1 نيوتن على بعد 1 م، والرطل قوة قدم هو 1 lbf على بعد 1 قدم ويساوي 1.355818 N·m، لذا فإن 100 N·m نحو 73.76 lbf·ft. يحوّل الجدول إعدادات مفاتيح شائعة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>العزم</th><th>lbf·ft</th><th>lbf·in</th><th>kgf·m</th></tr></thead><tbody><tr><td>10 N·m</td><td dir="ltr">7.38</td><td dir="ltr">88.5</td><td dir="ltr">1.020</td></tr><tr><td>25 N·m</td><td dir="ltr">18.44</td><td dir="ltr">221.3</td><td dir="ltr">2.549</td></tr><tr><td>50 N·m</td><td dir="ltr">36.88</td><td dir="ltr">442.5</td><td dir="ltr">5.099</td></tr><tr><td>100 N·m</td><td dir="ltr">73.76</td><td dir="ltr">885.1</td><td dir="ltr">10.197</td></tr><tr><td>120 N·m</td><td dir="ltr">88.51</td><td dir="ltr">1,062.1</td><td dir="ltr">12.237</td></tr><tr><td>200 N·m</td><td dir="ltr">147.51</td><td dir="ltr">1,770.1</td><td dir="ltr">20.394</td></tr><tr><td>400 N·m</td><td dir="ltr">295.02</td><td dir="ltr">3,540.3</td><td dir="ltr">40.789</td></tr></tbody></table></div>
@@ -147,6 +183,7 @@
   <div class="faq-item"><div class="faq-q">كم نيوتن متر في 1 رطل قدم؟</div><div class="faq-a">1.355818 N·m.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحوّل lbf·in إلى lbf·ft؟</div><div class="faq-a">اقسم على 12: ‏120 lbf·in = ‏10 lbf·ft.</div></div>
   <div class="faq-item"><div class="faq-q">ما الكيلوغرام قوة متر؟</div><div class="faq-a">عزم كيلوغرام قوة واحد على بعد متر، ويساوي 9.80665 N·m بالضبط.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب عزم الدوران من القوة والطول؟</div><div class="faq-a">اضرب القوة في طول الذراع مقيسًا من محور الدوران إلى نقطة تأثير القوة: قوة 200 نيوتن على مفتاح طوله 0.3 متر تعطي 60 نيوتن متر (44.25 رطل قدم). وإذا كانت القوة مائلة فاضرب في جيب الزاوية. ومع وصلة على استقامة مفتاح العزم اضبطه على: العزم المطلوب × <span dir="ltr" style="white-space:nowrap">L ÷ (L + E)</span>؛ فلعزم 100 نيوتن متر بمفتاح 45 سم ووصلة 10 سم اضبط 81.82 نيوتن متر. الأداتان في هذه الصفحة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -188,7 +225,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول عزم الدوران","item":"https://calcrely.com/ar/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"محول عزم الدوران","url":"https://calcrely.com/ar/torque-converter.html","description":"محول عزم الدوران مجانًا: حوّل النيوتن متر إلى رطل قدم ورطل بوصة وأونصة بوصة وكيلوغرام قوة متر والعكس بمعاملات NIST.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم رطل قدم في 100 نيوتن متر؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 73.76 lbf·ft."}}, {"@type": "Question", "name": "كم نيوتن متر في 1 رطل قدم؟", "acceptedAnswer": {"@type": "Answer", "text": "1.355818 N·m."}}, {"@type": "Question", "name": "كيف أحوّل lbf·in إلى lbf·ft؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 12: ‏120 lbf·in = ‏10 lbf·ft."}}, {"@type": "Question", "name": "ما الكيلوغرام قوة متر؟", "acceptedAnswer": {"@type": "Answer", "text": "عزم كيلوغرام قوة واحد على بعد متر، ويساوي 9.80665 N·m بالضبط."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول عزم الدوران","item":"https://calcrely.com/ar/torque-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"محول عزم الدوران","url":"https://calcrely.com/ar/torque-converter.html","description":"محول عزم الدوران مجانًا: حوّل النيوتن متر إلى رطل قدم ورطل بوصة وأونصة بوصة وكيلوغرام قوة متر والعكس بمعاملات NIST.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم رطل قدم في 100 نيوتن متر؟", "acceptedAnswer": {"@type": "Answer", "text": "نحو 73.76 lbf·ft."}}, {"@type": "Question", "name": "كم نيوتن متر في 1 رطل قدم؟", "acceptedAnswer": {"@type": "Answer", "text": "1.355818 N·m."}}, {"@type": "Question", "name": "كيف أحوّل lbf·in إلى lbf·ft؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم على 12: ‏120 lbf·in = ‏10 lbf·ft."}}, {"@type": "Question", "name": "ما الكيلوغرام قوة متر؟", "acceptedAnswer": {"@type": "Answer", "text": "عزم كيلوغرام قوة واحد على بعد متر، ويساوي 9.80665 N·m بالضبط."}}, {"@type": "Question", "name": "كيف أحسب عزم الدوران من القوة والطول؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب القوة في طول الذراع مقيسًا من محور الدوران إلى نقطة تأثير القوة: قوة 200 نيوتن على مفتاح طوله 0.3 متر تعطي 60 نيوتن متر (44.25 رطل قدم). وإذا كانت القوة مائلة فاضرب في جيب الزاوية. ومع وصلة على استقامة مفتاح العزم اضبطه على: العزم المطلوب × L ÷ (L + E)؛ فلعزم 100 نيوتن متر بمفتاح 45 سم ووصلة 10 سم اضبط 81.82 نيوتن متر. الأداتان في هذه الصفحة."}}]}</script>
 </body>
 </html>

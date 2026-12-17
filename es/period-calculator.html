@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><circle cx="12" cy="16" r="2"/></svg></div>
   <h1>Calculadora de periodo: ¿cuándo me baja la próxima regla?</h1>
   <p>Introduce el primer día de tu última regla, la duración habitual de tu ciclo y cuántos días dura el sangrado. Verás tu próxima regla, las seis siguientes, el día del ciclo de hoy y la ovulación estimada.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylMed">Estas herramientas ofrecen estimaciones generales para adultos sanos y no son consejo médico, diagnóstico ni tratamiento. Consulta tu situación personal con un médico o profesional sanitario cualificado.</span> <a href="disclaimer.html" data-i18n="ymylMore">Leer el aviso legal completo</a></p>
 
@@ -124,6 +124,32 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Próxima regla = primer día de la última regla + duración del ciclo (repetido hasta hoy o después). Fin = inicio + duración − 1. Ovulación ≈ 14 días antes de la siguiente regla; días fértiles ≈ de 5 días antes a 1 día después.</span></p>
 </div>
 
+<!--pda-->
+<div class="calc" id="pda">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14h2M14 14h2M8 18h2"/></svg></div>
+  <h2>Duración media del ciclo según tus reglas anteriores</h2></div>
+  <p class="desc">¿Ciclos irregulares? Introduce el primer día de tus últimas 3 a 6 reglas (en cualquier orden). La media es más fiable que un solo mes.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pdaD1">Inicio de la regla 1</label><input id="pdaD1" type="date" value=""></div>
+    <div class="field"><label for="pdaD2">Inicio de la regla 2</label><input id="pdaD2" type="date" value=""></div>
+    <div class="field"><label for="pdaD3">Inicio de la regla 3</label><input id="pdaD3" type="date" value=""></div>
+    <div class="field"><label for="pdaD4">Inicio de la regla 4</label><input id="pdaD4" type="date" value=""></div>
+    <div class="field"><label for="pdaD5">Inicio de la regla 5</label><input id="pdaD5" type="date" value=""></div>
+    <div class="field"><label for="pdaD6">Inicio de la regla 6</label><input id="pdaD6" type="date" value=""></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Ciclos contados</span><b id="pdaN">—</b></div>
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ciclo medio</span><span class="big" id="pdaAvg">—</span></div>
+    <div class="rrow"><span>Más corto – más largo</span><b id="pdaRng">—</b></div>
+    <div class="rrow"><span>Diferencia</span><b id="pdaVar">—</b></div>
+    <div class="rrow"><span>Próximo inicio (según la media)</span><b id="pdaNext">—</b></div>
+    <p class="b3-msg" id="pdaMsg" aria-live="polite" data-out="Tu media está fuera de los 21 a 35 días habituales. Si es algo nuevo o te preocupa, consulta con un médico." data-few="Introduce al menos 3 fechas de inicio distintas."></p>
+    <button type="button" id="pdaUse" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;font:700 13px/1.2 inherit;font-family:inherit;cursor:pointer;border:1px solid transparent;background:linear-gradient(135deg,#4c60df,#3346c4);color:#fff;margin-top:10px" hidden>Usar esta media arriba</button>
+  </div>
+  <div hidden><span data-tr="pdaDays">días</span></div>
+</div>
+<!--/pda-->
+
 <article class="article"><div class="article-body">
   <h2>¿Qué es un ciclo normal?</h2>
   <p>Según el NHS (servicio de salud británico), la mayoría de las mujeres tiene la regla más o menos cada 28 días, pero es habitual que el intervalo vaya de 21 a 35 días. La regla dura de 2 a 7 días, normalmente unos 5, y es más abundante los 2 primeros días. Tu ciclo puede variar un poco cada mes, así que las fechas son estimaciones.</p>
@@ -146,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué precisión tiene?</div><div class="faq-a">Es precisa con ciclos regulares. El estrés, una enfermedad, los viajes o cambios hormonales pueden adelantar o retrasar la regla unos días.</div></div>
   <div class="faq-item"><div class="faq-q">¿Sirve para evitar un embarazo?</div><div class="faq-a">No. Las fechas son estimaciones y los espermatozoides pueden sobrevivir hasta 7 días: el calendario no es un método anticonceptivo fiable.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto dura normalmente la regla?</div><div class="faq-a">Según el NHS, de 2 a 7 días, normalmente unos 5.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo calculo la duración media de mi ciclo?</div><div class="faq-a">Apunta el primer día de varias reglas y cuenta los días entre cada inicio: por ejemplo, 1 sep → 29 sep son 28 días, 29 sep → 29 oct son 30 días y 29 oct → 26 nov son 28 días; la media es (28 + 30 + 28) ÷ 3 = 28,7 días. La herramienta «Duración media del ciclo según tus reglas anteriores» lo hace con hasta 6 fechas, muestra el ciclo más corto y el más largo y puede pasar la media a la calculadora principal. Según el NHS, el ciclo suele durar de 21 a 35 días.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -187,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de periodo: ¿cuándo me baja la próxima regla?","item":"https://calcrely.com/es/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de periodo: ¿cuándo me baja la próxima regla?","url":"https://calcrely.com/es/period-calculator.html","description":"Calculadora de periodo gratis: introduce el primer día de tu última regla y la duración del ciclo para ver las fechas de tus próximas reglas.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la duración de mi ciclo?", "acceptedAnswer": {"@type": "Answer", "text": "Cuenta desde el primer día de la regla (día 1) hasta el día antes de que empiece la siguiente. Si empiezan el 1 y el 29 de diciembre, el ciclo dura 28 días."}}, {"@type": "Question", "name": "¿Qué precisión tiene?", "acceptedAnswer": {"@type": "Answer", "text": "Es precisa con ciclos regulares. El estrés, una enfermedad, los viajes o cambios hormonales pueden adelantar o retrasar la regla unos días."}}, {"@type": "Question", "name": "¿Sirve para evitar un embarazo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las fechas son estimaciones y los espermatozoides pueden sobrevivir hasta 7 días: el calendario no es un método anticonceptivo fiable."}}, {"@type": "Question", "name": "¿Cuánto dura normalmente la regla?", "acceptedAnswer": {"@type": "Answer", "text": "Según el NHS, de 2 a 7 días, normalmente unos 5."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de periodo: ¿cuándo me baja la próxima regla?","item":"https://calcrely.com/es/period-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de periodo: ¿cuándo me baja la próxima regla?","url":"https://calcrely.com/es/period-calculator.html","description":"Calculadora de periodo gratis: introduce el primer día de tu última regla y la duración del ciclo para ver las fechas de tus próximas reglas.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo la duración de mi ciclo?", "acceptedAnswer": {"@type": "Answer", "text": "Cuenta desde el primer día de la regla (día 1) hasta el día antes de que empiece la siguiente. Si empiezan el 1 y el 29 de diciembre, el ciclo dura 28 días."}}, {"@type": "Question", "name": "¿Qué precisión tiene?", "acceptedAnswer": {"@type": "Answer", "text": "Es precisa con ciclos regulares. El estrés, una enfermedad, los viajes o cambios hormonales pueden adelantar o retrasar la regla unos días."}}, {"@type": "Question", "name": "¿Sirve para evitar un embarazo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las fechas son estimaciones y los espermatozoides pueden sobrevivir hasta 7 días: el calendario no es un método anticonceptivo fiable."}}, {"@type": "Question", "name": "¿Cuánto dura normalmente la regla?", "acceptedAnswer": {"@type": "Answer", "text": "Según el NHS, de 2 a 7 días, normalmente unos 5."}}, {"@type": "Question", "name": "¿Cómo calculo la duración media de mi ciclo?", "acceptedAnswer": {"@type": "Answer", "text": "Apunta el primer día de varias reglas y cuenta los días entre cada inicio: por ejemplo, 1 sep → 29 sep son 28 días, 29 sep → 29 oct son 30 días y 29 oct → 26 nov son 28 días; la media es (28 + 30 + 28) ÷ 3 = 28,7 días. La herramienta «Duración media del ciclo según tus reglas anteriores» lo hace con hasta 6 fechas, muestra el ciclo más corto y el más largo y puede pasar la media a la calculadora principal. Según el NHS, el ciclo suele durar de 21 a 35 días."}}]}</script>
 </body>
 </html>
