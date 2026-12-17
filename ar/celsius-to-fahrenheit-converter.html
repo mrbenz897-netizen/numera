@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت</h1>
   <p>اكتب درجة الحرارة بالمئوية (سيليزيوس) لتحصل عليها بالفهرنهايت، أو اعكس الاتجاه. القيم السالبة مقبولة، وتظهر النتيجة بالكلفن أيضًا.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="1.8" data-off="32" data-x="kelvin" data-a="°C" data-b="°F" data-neg="1">
@@ -119,6 +119,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>من °م إلى °ف: اضرب في 1.8 ثم أضف 32. ومن °ف إلى °م: اطرح 32 ثم اقسم على 1.8. هذه هي العلاقات الدقيقة في NIST SP 811؛ فـ0°م = 32°ف و100°م = 212°ف.</span></p>
 </div>
+
+<!--uxi-->
+<div class="calc" id="uxi">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تحويل فرق درجات الحرارة بين السلسيوس والفهرنهايت</h2></div>
+  <p class="desc">ارتفاع الحرارة 10 درجات سلسيوس لا يساوي 50 فهرنهايت. فروق الحرارة، مثل تقلبات الطقس أو تغيير ضبط الفرن أو المكيّف أو ارتفاع الحمّى، تُحوَّل بالضرب في 1.8 فقط دون إضافة 32.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxiD">مقدار التغيّر</label><input id="uxiD" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="uxiDir">التغيّر بوحدة</label><select id="uxiDir"><option value="c" selected>درجة سلسيوس</option><option value="f">درجة فهرنهايت</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">التغيّر بالوحدة الأخرى</span><span class="big" id="uxiOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>التغيّر بالكلفن</span><b id="uxiK" dir="ltr">—</b></div>
+    <div class="rrow"><span>نفس الرقم كدرجة حرارة</span><b id="uxiAbs" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxiMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>للفرق: فرق الفهرنهايت = فرق السلسيوس × 1.8، وفرق السلسيوس = فرق الفهرنهايت ÷ 1.8. أما إضافة 32 أو طرحها فتكون لدرجات الحرارة الفعلية فقط لأنها تنقل نقطة الصفر، وتغيّر درجة سلسيوس واحدة يساوي تغيّر كلفن واحد.</span></p>
+</div>
+<!--/uxi-->
 
 <article class="article"><div class="article-body">
   <h2>جدول تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت</h2>
@@ -142,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل من الفهرنهايت إلى المئوية؟</div><div class="faq-a">°م = (°ف − 32) ÷ 1.8. مثال: (98.6 − 32) ÷ 1.8 = 37°م.</div></div>
   <div class="faq-item"><div class="faq-q">هل 37°م حرارة طبيعية للجسم؟</div><div class="faq-a">37°م تساوي 98.6°ف، وهي القيمة المرجعية التقليدية لحرارة الجسم؛ و38°م (100.4°ف) حدّ شائع للحمى.</div></div>
   <div class="faq-item"><div class="faq-q">عند أي درجة تتساوى المئوية والفهرنهايت؟</div><div class="faq-a">عند −40: −40°م = −40°ف.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يساوي ارتفاع الحرارة 10 درجات سلسيوس بالفهرنهايت؟</div><div class="faq-a">ارتفاع 10 درجات سلسيوس = ارتفاع 10 × 1.8 = 18 درجة فهرنهايت، وليس 50. فإضافة 32 تُستخدم فقط عند تحويل قراءة حرارة، إذ إن 10 درجات سلسيوس كدرجة حرارة = 50 فهرنهايت. وبالمثل، تغيّر 5 درجات فهرنهايت = 5 ÷ 1.8 ≈ 2.78 درجة سلسيوس. أداة فرق الحرارة أعلاه تعرض الاثنين حتى لا يحدث الخلط.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -183,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت","item":"https://calcrely.com/ar/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت","url":"https://calcrely.com/ar/celsius-to-fahrenheit-converter.html","description":"حوّل من الدرجة المئوية إلى الفهرنهايت والعكس فورًا: °ف = °م × 1.8 + 32. حرارة الجسم والفرن والطقس، مع جدول والكلفن والقانون.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما قانون التحويل من المئوية إلى الفهرنهايت؟", "acceptedAnswer": {"@type": "Answer", "text": "°ف = °م × 1.8 + 32. مثال: 25°م × 1.8 + 32 = 77°ف."}}, {"@type": "Question", "name": "كيف أحوّل من الفهرنهايت إلى المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "°م = (°ف − 32) ÷ 1.8. مثال: (98.6 − 32) ÷ 1.8 = 37°م."}}, {"@type": "Question", "name": "هل 37°م حرارة طبيعية للجسم؟", "acceptedAnswer": {"@type": "Answer", "text": "37°م تساوي 98.6°ف، وهي القيمة المرجعية التقليدية لحرارة الجسم؛ و38°م (100.4°ف) حدّ شائع للحمى."}}, {"@type": "Question", "name": "عند أي درجة تتساوى المئوية والفهرنهايت؟", "acceptedAnswer": {"@type": "Answer", "text": "عند −40: −40°م = −40°ف."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت","item":"https://calcrely.com/ar/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"تحويل درجة مئوية (سيليزيوس) إلى فهرنهايت","url":"https://calcrely.com/ar/celsius-to-fahrenheit-converter.html","description":"حوّل من الدرجة المئوية إلى الفهرنهايت والعكس فورًا: °ف = °م × 1.8 + 32. حرارة الجسم والفرن والطقس، مع جدول والكلفن والقانون.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما قانون التحويل من المئوية إلى الفهرنهايت؟", "acceptedAnswer": {"@type": "Answer", "text": "°ف = °م × 1.8 + 32. مثال: 25°م × 1.8 + 32 = 77°ف."}}, {"@type": "Question", "name": "كيف أحوّل من الفهرنهايت إلى المئوية؟", "acceptedAnswer": {"@type": "Answer", "text": "°م = (°ف − 32) ÷ 1.8. مثال: (98.6 − 32) ÷ 1.8 = 37°م."}}, {"@type": "Question", "name": "هل 37°م حرارة طبيعية للجسم؟", "acceptedAnswer": {"@type": "Answer", "text": "37°م تساوي 98.6°ف، وهي القيمة المرجعية التقليدية لحرارة الجسم؛ و38°م (100.4°ف) حدّ شائع للحمى."}}, {"@type": "Question", "name": "عند أي درجة تتساوى المئوية والفهرنهايت؟", "acceptedAnswer": {"@type": "Answer", "text": "عند −40: −40°م = −40°ف."}}, {"@type": "Question", "name": "كم يساوي ارتفاع الحرارة 10 درجات سلسيوس بالفهرنهايت؟", "acceptedAnswer": {"@type": "Answer", "text": "ارتفاع 10 درجات سلسيوس = ارتفاع 10 × 1.8 = 18 درجة فهرنهايت، وليس 50. فإضافة 32 تُستخدم فقط عند تحويل قراءة حرارة، إذ إن 10 درجات سلسيوس كدرجة حرارة = 50 فهرنهايت. وبالمثل، تغيّر 5 درجات فهرنهايت = 5 ÷ 1.8 ≈ 2.78 درجة سلسيوس. أداة فرق الحرارة أعلاه تعرض الاثنين حتى لا يحدث الخلط."}}]}</script>
 </body>
 </html>

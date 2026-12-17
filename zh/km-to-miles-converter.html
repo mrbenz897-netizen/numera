@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>公里换算英里</h1>
   <p>输入公里数值即可得到英里，也可切换方向把英里换回公里。结果随输入实时更新，依据精确定义 <span dir="ltr">1 英里 = 1.609344 公里</span>。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="0.621371192237334" data-off="0" data-x="" data-a="km" data-d="1.609344" data-b="mi">
@@ -116,6 +116,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>公里 → 英里：乘以 ≈ 0.621371。英里 → 公里：乘以 1.609344。系数来自精确定义 1 英里 = 1.609344 公里；只在显示时取整。</span></p>
 </div>
+
+<!--uxc-->
+<div class="calc" id="uxc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>跑步配速：每公里分钟 ⇄ 每英里分钟</h2></div>
+  <p class="desc">训练计划和比赛成绩里常同时出现 min/km 和 min/mile。输入配速，即可看到另一种单位、km/h 和 mph 速度以及全马完赛时间。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxcMin">分钟</label><input id="uxcMin" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="uxcSec">秒</label><input id="uxcSec" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="uxcDir">配速单位</label><select id="uxcDir"><option value="km" selected>每公里（min/km）</option><option value="mi">每英里（min/mi）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">换算后的配速</span><span class="big" id="uxcPace" dir="ltr">—</span></div>
+    <div class="rrow"><span>速度（km/h）</span><b id="uxcKmh" dir="ltr">—</b></div>
+    <div class="rrow"><span>速度（mph）</span><b id="uxcMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>以此配速跑全马</span><b id="uxcMar" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每英里配速 = 每公里配速 × 1.609344；每公里配速 = 每英里配速 ÷ 1.609344（1 英里 = 1.609344 公里，精确值）。速度 = 60 ÷ 配速（分钟）。全马 = 42.195 公里 × 每公里配速。</span></p>
+</div>
+<!--/uxc-->
 
 <article class="article"><div class="article-body">
   <h2>公里与英里换算表</h2>
@@ -139,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">1 英里等于多少公里？</div><div class="faq-a">1 英里 = 1.609344 公里，因为精确地 1 英里 = 1.609344 公里。</div></div>
   <div class="faq-item"><div class="faq-q">怎样把公里换算成英里？</div><div class="faq-a">除以 1.609344。例如：5 公里 ÷ 1.609344 = 3.1069 英里。</div></div>
   <div class="faq-item"><div class="faq-q">10 英里是多少公里？</div><div class="faq-a">10 英里 = 16.0934 公里。</div></div>
+  <div class="faq-item"><div class="faq-q">每公里 5:30 的配速等于每英里多少？</div><div class="faq-a">乘以 1.609344：5 分 30 秒 = 每公里 330 秒，× 1.609344 = 531 秒，所以 5:30/公里 ≈ 8:51/英里，相当于 10.91 km/h（6.78 mph），全马约 3:52:04 完赛。反过来，8:00/英里 ≈ 4:58/公里。上方的配速换算工具可换算任意配速。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -180,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"公里换算英里","item":"https://calcrely.com/zh/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"公里换算英里","url":"https://calcrely.com/zh/km-to-miles-converter.html","description":"在线将公里换算为英里，也可反向换算。1 公里 = 0.621371 英里；精确定义 1 英里 = 1.609344 公里。附换算表、示例和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 公里等于多少英里？", "acceptedAnswer": {"@type": "Answer", "text": "1 公里 ≈ 0.621371 英里。"}}, {"@type": "Question", "name": "1 英里等于多少公里？", "acceptedAnswer": {"@type": "Answer", "text": "1 英里 = 1.609344 公里，因为精确地 1 英里 = 1.609344 公里。"}}, {"@type": "Question", "name": "怎样把公里换算成英里？", "acceptedAnswer": {"@type": "Answer", "text": "除以 1.609344。例如：5 公里 ÷ 1.609344 = 3.1069 英里。"}}, {"@type": "Question", "name": "10 英里是多少公里？", "acceptedAnswer": {"@type": "Answer", "text": "10 英里 = 16.0934 公里。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"公里换算英里","item":"https://calcrely.com/zh/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"公里换算英里","url":"https://calcrely.com/zh/km-to-miles-converter.html","description":"在线将公里换算为英里，也可反向换算。1 公里 = 0.621371 英里；精确定义 1 英里 = 1.609344 公里。附换算表、示例和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 公里等于多少英里？", "acceptedAnswer": {"@type": "Answer", "text": "1 公里 ≈ 0.621371 英里。"}}, {"@type": "Question", "name": "1 英里等于多少公里？", "acceptedAnswer": {"@type": "Answer", "text": "1 英里 = 1.609344 公里，因为精确地 1 英里 = 1.609344 公里。"}}, {"@type": "Question", "name": "怎样把公里换算成英里？", "acceptedAnswer": {"@type": "Answer", "text": "除以 1.609344。例如：5 公里 ÷ 1.609344 = 3.1069 英里。"}}, {"@type": "Question", "name": "10 英里是多少公里？", "acceptedAnswer": {"@type": "Answer", "text": "10 英里 = 16.0934 公里。"}}, {"@type": "Question", "name": "每公里 5:30 的配速等于每英里多少？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 1.609344：5 分 30 秒 = 每公里 330 秒，× 1.609344 = 531 秒，所以 5:30/公里 ≈ 8:51/英里，相当于 10.91 km/h（6.78 mph），全马约 3:52:04 完赛。反过来，8:00/英里 ≈ 4:58/公里。上方的配速换算工具可换算任意配速。"}}]}</script>
 </body>
 </html>

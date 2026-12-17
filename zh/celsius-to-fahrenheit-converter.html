@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>摄氏度换算华氏度</h1>
   <p>输入摄氏温度即可得到华氏温度，也可切换方向。支持负数，结果同时显示开尔文。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="1.8" data-off="32" data-x="kelvin" data-a="°C" data-b="°F" data-neg="1">
@@ -117,6 +117,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>°C → °F：乘以 1.8 再加 32。°F → °C：减去 32 再除以 1.8。这是 NIST SP 811 中的精确关系；0 °C = 32 °F，100 °C = 212 °F。</span></p>
 </div>
+
+<!--uxi-->
+<div class="calc" id="uxi">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>温差换算：°C ⇄ °F</h2></div>
+  <p class="desc">升高 10 °C 并不是 50 °F。温度差——天气变化、烤箱或恒温器调整、体温升高——只乘以 1.8 换算，不加 32。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxiD">变化量（温差）</label><input id="uxiD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="uxiDir">温差单位</label><select id="uxiDir"><option value="c" selected>摄氏度（°C）</option><option value="f">华氏度（°F）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">另一单位的温差</span><span class="big" id="uxiOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>以开尔文表示的温差</span><b id="uxiK" dir="ltr">—</b></div>
+    <div class="rrow"><span>同一数字作为温度</span><b id="uxiAbs" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxiMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>温差：Δ°F = Δ°C × 1.8，Δ°C = Δ°F ÷ 1.8。加 32（或减 32）只用于实际温度，因为它移动了零点；变化 1 °C 等于变化 1 K。</span></p>
+</div>
+<!--/uxi-->
 
 <article class="article"><div class="article-body">
   <h2>摄氏度与华氏度换算表</h2>
@@ -140,6 +159,7 @@
   <div class="faq-item"><div class="faq-q">华氏度怎么换算成摄氏度？</div><div class="faq-a">°C = (°F − 32) ÷ 1.8。例如：(98.6 − 32) ÷ 1.8 = 37 °C。</div></div>
   <div class="faq-item"><div class="faq-q">37 °C 是正常体温吗？</div><div class="faq-a">37 °C 即 98.6 °F，是体温的经典参考值；38 °C（100.4 °F）是常见的发热界限。</div></div>
   <div class="faq-item"><div class="faq-q">摄氏度和华氏度在什么温度相等？</div><div class="faq-a">在 −40：−40 °C = −40 °F。</div></div>
+  <div class="faq-item"><div class="faq-q">升温 10 °C 等于多少华氏度？</div><div class="faq-a">升高 10 °C 相当于升高 10 × 1.8 = 18 °F，而不是 50 °F。加 32 只在换算温度读数时使用（作为温度，10 °C = 50 °F）。同样，变化 5 °F 等于 5 ÷ 1.8 ≈ 2.78 °C。上方的温差换算工具同时显示两者，避免混淆。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -181,7 +201,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"摄氏度换算华氏度","item":"https://calcrely.com/zh/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"摄氏度换算华氏度","url":"https://calcrely.com/zh/celsius-to-fahrenheit-converter.html","description":"摄氏度与华氏度在线互换：°F = °C × 1.8 + 32。体温、烤箱和天气温度，附换算表、开尔文和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "摄氏度换算华氏度的公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1.8 + 32。例如：25 °C × 1.8 + 32 = 77 °F。"}}, {"@type": "Question", "name": "华氏度怎么换算成摄氏度？", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1.8。例如：(98.6 − 32) ÷ 1.8 = 37 °C。"}}, {"@type": "Question", "name": "37 °C 是正常体温吗？", "acceptedAnswer": {"@type": "Answer", "text": "37 °C 即 98.6 °F，是体温的经典参考值；38 °C（100.4 °F）是常见的发热界限。"}}, {"@type": "Question", "name": "摄氏度和华氏度在什么温度相等？", "acceptedAnswer": {"@type": "Answer", "text": "在 −40：−40 °C = −40 °F。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"摄氏度换算华氏度","item":"https://calcrely.com/zh/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"摄氏度换算华氏度","url":"https://calcrely.com/zh/celsius-to-fahrenheit-converter.html","description":"摄氏度与华氏度在线互换：°F = °C × 1.8 + 32。体温、烤箱和天气温度，附换算表、开尔文和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "摄氏度换算华氏度的公式是什么？", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1.8 + 32。例如：25 °C × 1.8 + 32 = 77 °F。"}}, {"@type": "Question", "name": "华氏度怎么换算成摄氏度？", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1.8。例如：(98.6 − 32) ÷ 1.8 = 37 °C。"}}, {"@type": "Question", "name": "37 °C 是正常体温吗？", "acceptedAnswer": {"@type": "Answer", "text": "37 °C 即 98.6 °F，是体温的经典参考值；38 °C（100.4 °F）是常见的发热界限。"}}, {"@type": "Question", "name": "摄氏度和华氏度在什么温度相等？", "acceptedAnswer": {"@type": "Answer", "text": "在 −40：−40 °C = −40 °F。"}}, {"@type": "Question", "name": "升温 10 °C 等于多少华氏度？", "acceptedAnswer": {"@type": "Answer", "text": "升高 10 °C 相当于升高 10 × 1.8 = 18 °F，而不是 50 °F。加 32 只在换算温度读数时使用（作为温度，10 °C = 50 °F）。同样，变化 5 °F 等于 5 ÷ 1.8 ≈ 2.78 °C。上方的温差换算工具同时显示两者，避免混淆。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Convertisseur kilomètres par heure en miles par heure</h1>
   <p>Saisissez une valeur en kilomètres par heure pour obtenir des miles par heure, ou inversez le sens pour revenir aux kilomètres par heure. Le résultat s’affiche pendant la saisie et repose sur la définition exacte <span dir="ltr">1 mph = 1,609344 km/h</span>.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Dernière mise à jour : 14 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="0.621371192237334" data-off="0" data-x="knot" data-a="km/h" data-d="1.609344" data-b="mph">
@@ -117,6 +117,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>km/h → mph : multipliez par ≈ 0,621371. mph → km/h : multipliez par 1,609344. Le facteur découle de la définition exacte 1 mph = 1,609344 km/h ; seul l’affichage est arrondi.</span></p>
 </div>
+
+<!--uxj-->
+<div class="calc" id="uxj">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Temps de trajet selon la distance et la vitesse (km ou miles)</h2></div>
+  <p class="desc">Combien de temps dure le trajet ? Saisissez une distance en kilomètres ou en miles et une vitesse moyenne en km/h ou mph — les unités peuvent différer, par exemple un trajet en km et une vitesse en mph.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxjD">Distance</label><input id="uxjD" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="uxjDU">Unité de distance</label><select id="uxjDU"><option value="km" selected>kilomètres (km)</option><option value="mi">miles (mi)</option></select></div>
+    <div class="field"><label for="uxjS">Vitesse moyenne</label><input id="uxjS" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="uxjSU">Unité de vitesse</label><select id="uxjSU"><option value="kmh" selected>km/h</option><option value="mph">mph</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Temps de trajet</span><span class="big" id="uxjT">—</span></div>
+    <div class="rrow"><span>Heures décimales</span><b id="uxjDec">—</b></div>
+    <div class="rrow"><span>Vitesse dans l’autre unité</span><b id="uxjAlt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Distance dans l’autre unité</span><b id="uxjDist" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxjMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Temps = distance ÷ vitesse, après avoir mis les deux dans la même unité (1 mile = 1,609344 km exactement). Le résultat est le temps de conduite seul : ajoutez les arrêts, la circulation et les pauses.</span></p>
+  <div hidden><span data-tr="uxjH">h</span><span data-tr="uxjM">min</span></div>
+</div>
+<!--/uxj-->
 
 <article class="article"><div class="article-body">
   <h2>Tableau de conversion kilomètres par heure – miles par heure</h2>
@@ -140,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">1 mph, c’est combien de kilomètres par heure ?</div><div class="faq-a">1 mph = 1,609344 km/h, car 1 mph = 1,609344 km/h exactement.</div></div>
   <div class="faq-item"><div class="faq-q">Comment convertir des kilomètres par heure en miles par heure ?</div><div class="faq-a">Divisez par 1,609344. Exemple : 100 km/h ÷ 1,609344 = 62,1371 mph.</div></div>
   <div class="faq-item"><div class="faq-q">Combien font 10 mph en kilomètres par heure ?</div><div class="faq-a">10 mph = 16,0934 km/h.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de temps pour faire 100 km à 80 km/h ?</div><div class="faq-a">100 km ÷ 80 km/h = 1,25 heure = 1 h 15 min. À 60 mph (96,56 km/h), les mêmes 100 km prennent environ 1 h 2 min. L’outil de temps de trajet ci-dessus mélange librement km, miles, km/h et mph ; il n’inclut ni arrêts ni bouchons.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -181,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur kilomètres par heure en miles par heure","item":"https://calcrely.com/fr/kmh-to-mph-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Convertisseur kilomètres par heure en miles par heure","url":"https://calcrely.com/fr/kmh-to-mph-converter.html","description":"Convertissez kilomètres par heure en miles par heure et inversement, instantanément. 1 km/h = 0,621371 mph ; définition exacte 1 mph = 1,609344 km/h. Avec tableau, exemples et formule.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 km/h, c’est combien de miles par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "1 km/h ≈ 0,621371 mph."}}, {"@type": "Question", "name": "1 mph, c’est combien de kilomètres par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "1 mph = 1,609344 km/h, car 1 mph = 1,609344 km/h exactement."}}, {"@type": "Question", "name": "Comment convertir des kilomètres par heure en miles par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 1,609344. Exemple : 100 km/h ÷ 1,609344 = 62,1371 mph."}}, {"@type": "Question", "name": "Combien font 10 mph en kilomètres par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "10 mph = 16,0934 km/h."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur kilomètres par heure en miles par heure","item":"https://calcrely.com/fr/kmh-to-mph-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur kilomètres par heure en miles par heure","url":"https://calcrely.com/fr/kmh-to-mph-converter.html","description":"Convertissez kilomètres par heure en miles par heure et inversement, instantanément. 1 km/h = 0,621371 mph ; définition exacte 1 mph = 1,609344 km/h. Avec tableau, exemples et formule.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 km/h, c’est combien de miles par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "1 km/h ≈ 0,621371 mph."}}, {"@type": "Question", "name": "1 mph, c’est combien de kilomètres par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "1 mph = 1,609344 km/h, car 1 mph = 1,609344 km/h exactement."}}, {"@type": "Question", "name": "Comment convertir des kilomètres par heure en miles par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez par 1,609344. Exemple : 100 km/h ÷ 1,609344 = 62,1371 mph."}}, {"@type": "Question", "name": "Combien font 10 mph en kilomètres par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "10 mph = 16,0934 km/h."}}, {"@type": "Question", "name": "Combien de temps pour faire 100 km à 80 km/h ?", "acceptedAnswer": {"@type": "Answer", "text": "100 km ÷ 80 km/h = 1,25 heure = 1 h 15 min. À 60 mph (96,56 km/h), les mêmes 100 km prennent environ 1 h 2 min. L’outil de temps de trajet ci-dessus mélange librement km, miles, km/h et mph ; il n’inclut ni arrêts ni bouchons."}}]}</script>
 </body>
 </html>

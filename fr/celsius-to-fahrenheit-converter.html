@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Convertisseur Celsius en Fahrenheit</h1>
   <p>Saisissez une température en degrés Celsius pour obtenir des Fahrenheit, ou inversez le sens. Les valeurs négatives sont acceptées et le résultat indique aussi les kelvins.</p>
-  <p class="t2-upd"><time datetime="2026-12-14">Dernière mise à jour : 14 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="1.8" data-off="32" data-x="kelvin" data-a="°C" data-b="°F" data-neg="1">
@@ -117,6 +117,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>°C → °F : multipliez par 1,8 puis ajoutez 32. °F → °C : retranchez 32 puis divisez par 1,8. Ce sont les relations exactes du NIST SP 811 ; 0 °C = 32 °F et 100 °C = 212 °F.</span></p>
 </div>
+
+<!--uxi-->
+<div class="calc" id="uxi">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Écart de température : °C ⇄ °F</h2></div>
+  <p class="desc">Une hausse de 10 °C ne fait pas 50 °F. Les écarts de température — variations météo, réglage du four ou du thermostat, fièvre qui monte — se convertissent avec le seul facteur 1,8, sans le +32.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxiD">Écart (variation)</label><input id="uxiD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="uxiDir">Écart exprimé en</label><select id="uxiDir"><option value="c" selected>degrés Celsius (°C)</option><option value="f">degrés Fahrenheit (°F)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Écart dans l’autre unité</span><span class="big" id="uxiOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>Écart en kelvins</span><b id="uxiK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Le même nombre comme température</span><b id="uxiAbs" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxiMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Pour un écart : Δ°F = Δ°C × 1,8 et Δ°C = Δ°F ÷ 1,8. Le +32 (ou −32) ne s’applique qu’aux températures réelles, car il décale le zéro ; une variation de 1 °C vaut une variation de 1 K.</span></p>
+</div>
+<!--/uxi-->
 
 <article class="article"><div class="article-body">
   <h2>Tableau de conversion Celsius – Fahrenheit</h2>
@@ -140,6 +159,7 @@
   <div class="faq-item"><div class="faq-q">Comment convertir des Fahrenheit en Celsius ?</div><div class="faq-a">°C = (°F − 32) ÷ 1,8. Exemple : (98,6 − 32) ÷ 1,8 = 37 °C.</div></div>
   <div class="faq-item"><div class="faq-q">37 °C est-elle une température corporelle normale ?</div><div class="faq-a">37 °C font 98,6 °F, la valeur de référence classique de la température corporelle ; 38 °C (100,4 °F) est un seuil de fièvre courant.</div></div>
   <div class="faq-item"><div class="faq-q">À quelle température Celsius et Fahrenheit sont-ils égaux ?</div><div class="faq-a">À −40 : −40 °C = −40 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de degrés Fahrenheit pour une hausse de 10 °C ?</div><div class="faq-a">Une hausse de 10 °C correspond à une hausse de 10 × 1,8 = 18 °F, et non 50 °F. Le +32 ne sert que pour convertir une température relevée (10 °C = 50 °F en tant que température). De même, une variation de 5 °F vaut 5 ÷ 1,8 ≈ 2,78 °C. L’outil d’écart de température ci-dessus affiche les deux pour éviter la confusion.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -181,7 +201,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur Celsius en Fahrenheit","item":"https://calcrely.com/fr/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Convertisseur Celsius en Fahrenheit","url":"https://calcrely.com/fr/celsius-to-fahrenheit-converter.html","description":"Convertissez Celsius en Fahrenheit et inversement : °F = °C × 1,8 + 32. Température corporelle, four, météo — avec tableau, kelvins et formule.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule Celsius → Fahrenheit ?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Exemple : 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Comment convertir des Fahrenheit en Celsius ?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Exemple : (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "37 °C est-elle une température corporelle normale ?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C font 98,6 °F, la valeur de référence classique de la température corporelle ; 38 °C (100,4 °F) est un seuil de fièvre courant."}}, {"@type": "Question", "name": "À quelle température Celsius et Fahrenheit sont-ils égaux ?", "acceptedAnswer": {"@type": "Answer", "text": "À −40 : −40 °C = −40 °F."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur Celsius en Fahrenheit","item":"https://calcrely.com/fr/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur Celsius en Fahrenheit","url":"https://calcrely.com/fr/celsius-to-fahrenheit-converter.html","description":"Convertissez Celsius en Fahrenheit et inversement : °F = °C × 1,8 + 32. Température corporelle, four, météo — avec tableau, kelvins et formule.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quelle est la formule Celsius → Fahrenheit ?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Exemple : 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Comment convertir des Fahrenheit en Celsius ?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Exemple : (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "37 °C est-elle une température corporelle normale ?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C font 98,6 °F, la valeur de référence classique de la température corporelle ; 38 °C (100,4 °F) est un seuil de fièvre courant."}}, {"@type": "Question", "name": "À quelle température Celsius et Fahrenheit sont-ils égaux ?", "acceptedAnswer": {"@type": "Answer", "text": "À −40 : −40 °C = −40 °F."}}, {"@type": "Question", "name": "Combien de degrés Fahrenheit pour une hausse de 10 °C ?", "acceptedAnswer": {"@type": "Answer", "text": "Une hausse de 10 °C correspond à une hausse de 10 × 1,8 = 18 °F, et non 50 °F. Le +32 ne sert que pour convertir une température relevée (10 °C = 50 °F en tant que température). De même, une variation de 5 °F vaut 5 ÷ 1,8 ≈ 2,78 °C. L’outil d’écart de température ci-dessus affiche les deux pour éviter la confusion."}}]}</script>
 </body>
 </html>

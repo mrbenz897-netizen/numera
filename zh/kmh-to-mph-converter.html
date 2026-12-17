@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>公里/小时换算英里/小时</h1>
   <p>输入公里/小时数值即可得到英里/小时，也可切换方向把英里/小时换回公里/小时。结果随输入实时更新，依据精确定义 <span dir="ltr">1 英里/小时 = 1.609344 公里/小时</span>。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="0.621371192237334" data-off="0" data-x="knot" data-a="km/h" data-d="1.609344" data-b="mph">
@@ -117,6 +117,29 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>公里/小时 → 英里/小时：乘以 ≈ 0.621371。英里/小时 → 公里/小时：乘以 1.609344。系数来自精确定义 1 英里/小时 = 1.609344 公里/小时；只在显示时取整。</span></p>
 </div>
+
+<!--uxj-->
+<div class="calc" id="uxj">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>根据距离和速度计算行程时间（公里或英里）</h2></div>
+  <p class="desc">开车要多久？输入以公里或英里为单位的距离和以 km/h 或 mph 为单位的平均速度，单位可以不同，例如路线用公里、速度用 mph。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxjD">距离</label><input id="uxjD" type="number" step="any" min="0" value="100" inputmode="decimal"></div>
+    <div class="field"><label for="uxjDU">距离单位</label><select id="uxjDU"><option value="km" selected>公里（km）</option><option value="mi">英里（mi）</option></select></div>
+    <div class="field"><label for="uxjS">平均速度</label><input id="uxjS" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="uxjSU">速度单位</label><select id="uxjSU"><option value="kmh" selected>km/h</option><option value="mph">mph</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">行程时间</span><span class="big" id="uxjT">—</span></div>
+    <div class="rrow"><span>小时（小数）</span><b id="uxjDec">—</b></div>
+    <div class="rrow"><span>另一单位的速度</span><b id="uxjAlt" dir="ltr">—</b></div>
+    <div class="rrow"><span>另一单位的距离</span><b id="uxjDist" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxjMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>时间 = 距离 ÷ 速度（先统一单位，1 英里 = 1.609344 公里精确值）。结果仅为驾驶时间，停车、堵车和休息需自行加上。</span></p>
+  <div hidden><span data-tr="uxjH">小时</span><span data-tr="uxjM">分钟</span></div>
+</div>
+<!--/uxj-->
 
 <article class="article"><div class="article-body">
   <h2>公里/小时与英里/小时换算表</h2>
@@ -140,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">1 英里/小时等于多少公里/小时？</div><div class="faq-a">1 英里/小时 = 1.609344 公里/小时，因为精确地 1 英里/小时 = 1.609344 公里/小时。</div></div>
   <div class="faq-item"><div class="faq-q">怎样把公里/小时换算成英里/小时？</div><div class="faq-a">除以 1.609344。例如：100 公里/小时 ÷ 1.609344 = 62.1371 英里/小时。</div></div>
   <div class="faq-item"><div class="faq-q">10 英里/小时是多少公里/小时？</div><div class="faq-a">10 英里/小时 = 16.0934 公里/小时。</div></div>
+  <div class="faq-item"><div class="faq-q">以 80 km/h 行驶 100 公里需要多久？</div><div class="faq-a">100 公里 ÷ 80 km/h = 1.25 小时 = 1 小时 15 分钟。以 60 mph（96.56 km/h）行驶同样 100 公里约需 1 小时 2 分钟。上方的行程时间工具可自由组合公里、英里、km/h 和 mph，不含停车和堵车时间。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -181,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"公里/小时换算英里/小时","item":"https://calcrely.com/zh/kmh-to-mph-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"公里/小时换算英里/小时","url":"https://calcrely.com/zh/kmh-to-mph-converter.html","description":"在线将公里/小时换算为英里/小时，也可反向换算。1 公里/小时 = 0.621371 英里/小时；精确定义 1 英里/小时 = 1.609344 公里/小时。附换算表、示例和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 公里/小时等于多少英里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "1 公里/小时 ≈ 0.621371 英里/小时。"}}, {"@type": "Question", "name": "1 英里/小时等于多少公里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "1 英里/小时 = 1.609344 公里/小时，因为精确地 1 英里/小时 = 1.609344 公里/小时。"}}, {"@type": "Question", "name": "怎样把公里/小时换算成英里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "除以 1.609344。例如：100 公里/小时 ÷ 1.609344 = 62.1371 英里/小时。"}}, {"@type": "Question", "name": "10 英里/小时是多少公里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "10 英里/小时 = 16.0934 公里/小时。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"公里/小时换算英里/小时","item":"https://calcrely.com/zh/kmh-to-mph-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"公里/小时换算英里/小时","url":"https://calcrely.com/zh/kmh-to-mph-converter.html","description":"在线将公里/小时换算为英里/小时，也可反向换算。1 公里/小时 = 0.621371 英里/小时；精确定义 1 英里/小时 = 1.609344 公里/小时。附换算表、示例和公式。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 公里/小时等于多少英里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "1 公里/小时 ≈ 0.621371 英里/小时。"}}, {"@type": "Question", "name": "1 英里/小时等于多少公里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "1 英里/小时 = 1.609344 公里/小时，因为精确地 1 英里/小时 = 1.609344 公里/小时。"}}, {"@type": "Question", "name": "怎样把公里/小时换算成英里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "除以 1.609344。例如：100 公里/小时 ÷ 1.609344 = 62.1371 英里/小时。"}}, {"@type": "Question", "name": "10 英里/小时是多少公里/小时？", "acceptedAnswer": {"@type": "Answer", "text": "10 英里/小时 = 16.0934 公里/小时。"}}, {"@type": "Question", "name": "以 80 km/h 行驶 100 公里需要多久？", "acceptedAnswer": {"@type": "Answer", "text": "100 公里 ÷ 80 km/h = 1.25 小时 = 1 小时 15 分钟。以 60 mph（96.56 km/h）行驶同样 100 公里约需 1 小时 2 分钟。上方的行程时间工具可自由组合公里、英里、km/h 和 mph，不含停车和堵车时间。"}}]}</script>
 </body>
 </html>

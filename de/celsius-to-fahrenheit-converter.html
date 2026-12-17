@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Celsius in Fahrenheit umrechnen</h1>
   <p>Geben Sie eine Temperatur in Grad Celsius ein und erhalten Sie Fahrenheit – oder kehren Sie die Richtung um. Negative Werte gehen, zusätzlich wird Kelvin angezeigt.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="1.8" data-off="32" data-x="kelvin" data-a="°C" data-b="°F" data-neg="1">
@@ -117,6 +117,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>°C → °F: mit 1,8 multiplizieren, dann 32 addieren. °F → °C: 32 abziehen, dann durch 1,8 teilen. Das sind die exakten Beziehungen aus NIST SP 811; 0 °C = 32 °F und 100 °C = 212 °F.</span></p>
 </div>
+
+<!--uxi-->
+<div class="calc" id="uxi">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Temperaturdifferenz: °C ⇄ °F</h2></div>
+  <p class="desc">Ein Anstieg um 10 °C sind nicht 50 °F. Temperaturunterschiede – Wetterschwankungen, Ofen- oder Thermostatänderungen, steigendes Fieber – werden nur mit dem Faktor 1,8 umgerechnet, ohne +32.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxiD">Änderung (Differenz)</label><input id="uxiD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="uxiDir">Änderung angegeben in</label><select id="uxiDir"><option value="c" selected>Grad Celsius (°C)</option><option value="f">Grad Fahrenheit (°F)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Änderung in der anderen Einheit</span><span class="big" id="uxiOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>Änderung in Kelvin</span><b id="uxiK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Dieselbe Zahl als Temperatur</span><b id="uxiAbs" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxiMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Für eine Differenz gilt: Δ°F = Δ°C × 1,8 und Δ°C = Δ°F ÷ 1,8. Das +32 (bzw. −32) gilt nur für echte Temperaturen, weil es den Nullpunkt verschiebt; eine Änderung um 1 °C entspricht 1 K.</span></p>
+</div>
+<!--/uxi-->
 
 <article class="article"><div class="article-body">
   <h2>Umrechnungstabelle Celsius – Fahrenheit</h2>
@@ -140,6 +159,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechne ich Fahrenheit in Celsius um?</div><div class="faq-a">°C = (°F − 32) ÷ 1,8. Beispiel: (98,6 − 32) ÷ 1,8 = 37 °C.</div></div>
   <div class="faq-item"><div class="faq-q">Sind 37 °C normale Körpertemperatur?</div><div class="faq-a">37 °C sind 98,6 °F, der klassische Bezugswert der Körpertemperatur; 38 °C (100,4 °F) gelten häufig als Fiebergrenze.</div></div>
   <div class="faq-item"><div class="faq-q">Bei welcher Temperatur sind Celsius und Fahrenheit gleich?</div><div class="faq-a">Bei −40: −40 °C = −40 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viel Fahrenheit sind 10 °C Temperaturanstieg?</div><div class="faq-a">Ein Anstieg um 10 °C ist ein Anstieg um 10 × 1,8 = 18 °F – nicht 50 °F. Das +32 gilt nur beim Umrechnen eines Messwerts (10 °C als Temperatur = 50 °F). Ebenso sind 5 °F Änderung 5 ÷ 1,8 ≈ 2,78 °C. Das Werkzeug für Temperaturdifferenzen oben zeigt beides, damit nichts verwechselt wird.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -181,7 +201,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Celsius in Fahrenheit umrechnen","item":"https://calcrely.com/de/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Celsius in Fahrenheit umrechnen","url":"https://calcrely.com/de/celsius-to-fahrenheit-converter.html","description":"Celsius in Fahrenheit und zurück sofort umrechnen: °F = °C × 1,8 + 32. Körpertemperatur, Backofen, Wetter – mit Tabelle, Kelvin und Formel.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lautet die Formel von Celsius in Fahrenheit?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Beispiel: 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Wie rechne ich Fahrenheit in Celsius um?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Beispiel: (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "Sind 37 °C normale Körpertemperatur?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C sind 98,6 °F, der klassische Bezugswert der Körpertemperatur; 38 °C (100,4 °F) gelten häufig als Fiebergrenze."}}, {"@type": "Question", "name": "Bei welcher Temperatur sind Celsius und Fahrenheit gleich?", "acceptedAnswer": {"@type": "Answer", "text": "Bei −40: −40 °C = −40 °F."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Celsius in Fahrenheit umrechnen","item":"https://calcrely.com/de/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Celsius in Fahrenheit umrechnen","url":"https://calcrely.com/de/celsius-to-fahrenheit-converter.html","description":"Celsius in Fahrenheit und zurück sofort umrechnen: °F = °C × 1,8 + 32. Körpertemperatur, Backofen, Wetter – mit Tabelle, Kelvin und Formel.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lautet die Formel von Celsius in Fahrenheit?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Beispiel: 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Wie rechne ich Fahrenheit in Celsius um?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Beispiel: (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "Sind 37 °C normale Körpertemperatur?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C sind 98,6 °F, der klassische Bezugswert der Körpertemperatur; 38 °C (100,4 °F) gelten häufig als Fiebergrenze."}}, {"@type": "Question", "name": "Bei welcher Temperatur sind Celsius und Fahrenheit gleich?", "acceptedAnswer": {"@type": "Answer", "text": "Bei −40: −40 °C = −40 °F."}}, {"@type": "Question", "name": "Wie viel Fahrenheit sind 10 °C Temperaturanstieg?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Anstieg um 10 °C ist ein Anstieg um 10 × 1,8 = 18 °F – nicht 50 °F. Das +32 gilt nur beim Umrechnen eines Messwerts (10 °C als Temperatur = 50 °F). Ebenso sind 5 °F Änderung 5 ÷ 1,8 ≈ 2,78 °C. Das Werkzeug für Temperaturdifferenzen oben zeigt beides, damit nichts verwechselt wird."}}]}</script>
 </body>
 </html>

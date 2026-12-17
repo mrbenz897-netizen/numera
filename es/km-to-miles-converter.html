@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Convertidor de kilómetros a millas</h1>
   <p>Escribe un valor en kilómetros para obtener millas, o cambia el sentido para pasar de millas a kilómetros. El resultado se actualiza al escribir y usa la definición exacta <span dir="ltr">1 mi = 1,609344 km</span>.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="0.621371192237334" data-off="0" data-x="" data-a="km" data-d="1.609344" data-b="mi">
@@ -116,6 +116,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>km → mi: multiplica por ≈ 0,621371. mi → km: multiplica por 1,609344. El factor sale de la definición exacta 1 mi = 1,609344 km; solo se redondea lo que se muestra.</span></p>
 </div>
+
+<!--uxc-->
+<div class="calc" id="uxc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ritmo de carrera: minutos por kilómetro ⇄ minutos por milla</h2></div>
+  <p class="desc">Los planes de entrenamiento y los resultados mezclan min/km y min/milla. Introduce un ritmo y míralo en la otra unidad, como velocidad en km/h y mph y como tiempo de maratón.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxcMin">Minutos</label><input id="uxcMin" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="uxcSec">Segundos</label><input id="uxcSec" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="uxcDir">Ritmo indicado</label><select id="uxcDir"><option value="km" selected>por kilómetro (min/km)</option><option value="mi">por milla (min/mi)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ritmo convertido</span><span class="big" id="uxcPace" dir="ltr">—</span></div>
+    <div class="rrow"><span>Velocidad (km/h)</span><b id="uxcKmh" dir="ltr">—</b></div>
+    <div class="rrow"><span>Velocidad (mph)</span><b id="uxcMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>Maratón a este ritmo</span><b id="uxcMar" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>min/milla = min/km × 1,609344; min/km = min/milla ÷ 1,609344 (1 milla = 1,609344 km exactos). Velocidad = 60 ÷ ritmo en minutos. Maratón = 42,195 km × ritmo por km.</span></p>
+</div>
+<!--/uxc-->
 
 <article class="article"><div class="article-body">
   <h2>Tabla de conversión de kilómetros a millas</h2>
@@ -139,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos kilómetros hay en 1 mi?</div><div class="faq-a">1 mi = 1,609344 km, porque 1 mi = 1,609344 km exactamente.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo convierto kilómetros a millas?</div><div class="faq-a">Divide entre 1,609344. Ejemplo: 5 km ÷ 1,609344 = 3,1069 mi.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto son 10 mi en kilómetros?</div><div class="faq-a">10 mi = 16,0934 km.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto es 5:30 por km en minutos por milla?</div><div class="faq-a">Multiplica por 1,609344: 5 min 30 s = 330 s por km × 1,609344 = 531 s, así que 5:30/km ≈ 8:51/milla; son 10,91 km/h (6,78 mph) y un maratón en unas 3:52:04. Al revés, 8:00/milla ≈ 4:58/km. El conversor de ritmo de arriba sirve para cualquier ritmo.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -180,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Convertidor de kilómetros a millas","item":"https://calcrely.com/es/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Convertidor de kilómetros a millas","url":"https://calcrely.com/es/km-to-miles-converter.html","description":"Convierte kilómetros a millas y viceversa al instante. 1 km = 0,621371 mi; definición exacta 1 mi = 1,609344 km. Con tabla de conversión, ejemplos y fórmula.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas millas hay en 1 km?", "acceptedAnswer": {"@type": "Answer", "text": "1 km ≈ 0,621371 mi."}}, {"@type": "Question", "name": "¿Cuántos kilómetros hay en 1 mi?", "acceptedAnswer": {"@type": "Answer", "text": "1 mi = 1,609344 km, porque 1 mi = 1,609344 km exactamente."}}, {"@type": "Question", "name": "¿Cómo convierto kilómetros a millas?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre 1,609344. Ejemplo: 5 km ÷ 1,609344 = 3,1069 mi."}}, {"@type": "Question", "name": "¿Cuánto son 10 mi en kilómetros?", "acceptedAnswer": {"@type": "Answer", "text": "10 mi = 16,0934 km."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Convertidor de kilómetros a millas","item":"https://calcrely.com/es/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertidor de kilómetros a millas","url":"https://calcrely.com/es/km-to-miles-converter.html","description":"Convierte kilómetros a millas y viceversa al instante. 1 km = 0,621371 mi; definición exacta 1 mi = 1,609344 km. Con tabla de conversión, ejemplos y fórmula.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas millas hay en 1 km?", "acceptedAnswer": {"@type": "Answer", "text": "1 km ≈ 0,621371 mi."}}, {"@type": "Question", "name": "¿Cuántos kilómetros hay en 1 mi?", "acceptedAnswer": {"@type": "Answer", "text": "1 mi = 1,609344 km, porque 1 mi = 1,609344 km exactamente."}}, {"@type": "Question", "name": "¿Cómo convierto kilómetros a millas?", "acceptedAnswer": {"@type": "Answer", "text": "Divide entre 1,609344. Ejemplo: 5 km ÷ 1,609344 = 3,1069 mi."}}, {"@type": "Question", "name": "¿Cuánto son 10 mi en kilómetros?", "acceptedAnswer": {"@type": "Answer", "text": "10 mi = 16,0934 km."}}, {"@type": "Question", "name": "¿Cuánto es 5:30 por km en minutos por milla?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica por 1,609344: 5 min 30 s = 330 s por km × 1,609344 = 531 s, así que 5:30/km ≈ 8:51/milla; son 10,91 km/h (6,78 mph) y un maratón en unas 3:52:04. Al revés, 8:00/milla ≈ 4:58/km. El conversor de ritmo de arriba sirve para cualquier ritmo."}}]}</script>
 </body>
 </html>

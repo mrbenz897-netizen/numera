@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Конвертер градусов Цельсия в градусы Фаренгейта</h1>
   <p>Введите температуру в градусах Цельсия и получите Фаренгейт — или поменяйте направление. Отрицательные значения допустимы, дополнительно показываются кельвины.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="1.8" data-off="32" data-x="kelvin" data-a="°C" data-b="°F" data-neg="1">
@@ -117,6 +117,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>°C → °F: умножьте на 1,8 и прибавьте 32. °F → °C: вычтите 32 и разделите на 1,8. Это точные соотношения из NIST SP 811; 0 °C = 32 °F, 100 °C = 212 °F.</span></p>
 </div>
+
+<!--uxi-->
+<div class="calc" id="uxi">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Разница температур: °C ⇄ °F</h2></div>
+  <p class="desc">Рост на 10 °C — это не 50 °F. Разницу температур — перепады погоды, изменение настройки духовки или термостата, повышение температуры тела — пересчитывают только множителем 1,8, без +32.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxiD">Изменение (разница)</label><input id="uxiD" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="uxiDir">Изменение в</label><select id="uxiDir"><option value="c" selected>градусах Цельсия (°C)</option><option value="f">градусах Фаренгейта (°F)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Изменение в другой шкале</span><span class="big" id="uxiOut" dir="ltr">—</span></div>
+    <div class="rrow"><span>Изменение в кельвинах</span><b id="uxiK" dir="ltr">—</b></div>
+    <div class="rrow"><span>То же число как температура</span><b id="uxiAbs" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxiMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Для разницы: Δ°F = Δ°C × 1,8 и Δ°C = Δ°F ÷ 1,8. Прибавка 32 (или вычитание) нужна только для самих температур, потому что сдвигает ноль шкалы; изменение на 1 °C равно изменению на 1 K.</span></p>
+</div>
+<!--/uxi-->
 
 <article class="article"><div class="article-body">
   <h2>Таблица перевода градусов Цельсия в градусы Фаренгейта</h2>
@@ -140,6 +159,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести Фаренгейт в Цельсий?</div><div class="faq-a">°C = (°F − 32) ÷ 1,8. Пример: (98,6 − 32) ÷ 1,8 = 37 °C.</div></div>
   <div class="faq-item"><div class="faq-q">37 °C — нормальная температура тела?</div><div class="faq-a">37 °C — это 98,6 °F, классическое опорное значение температуры тела; 38 °C (100,4 °F) — частый порог лихорадки.</div></div>
   <div class="faq-item"><div class="faq-q">При какой температуре Цельсий и Фаренгейт равны?</div><div class="faq-a">При −40: −40 °C = −40 °F.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько по Фаренгейту повышение температуры на 10 °C?</div><div class="faq-a">Рост на 10 °C — это рост на 10 × 1,8 = 18 °F, а не на 50 °F. Прибавка 32 используется только при пересчёте показания термометра (10 °C как температура = 50 °F). Так же изменение на 5 °F — это 5 ÷ 1,8 ≈ 2,78 °C. Инструмент разницы температур выше показывает оба значения, чтобы их не путать.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -181,7 +201,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер градусов Цельсия в градусы Фаренгейта","item":"https://calcrely.com/ru/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Конвертер градусов Цельсия в градусы Фаренгейта","url":"https://calcrely.com/ru/celsius-to-fahrenheit-converter.html","description":"Перевод градусов Цельсия в Фаренгейт и обратно: °F = °C × 1,8 + 32. Температура тела, духовки и погоды — с таблицей, кельвинами и формулой.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая формула перевода Цельсия в Фаренгейт?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Пример: 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Как перевести Фаренгейт в Цельсий?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Пример: (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "37 °C — нормальная температура тела?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C — это 98,6 °F, классическое опорное значение температуры тела; 38 °C (100,4 °F) — частый порог лихорадки."}}, {"@type": "Question", "name": "При какой температуре Цельсий и Фаренгейт равны?", "acceptedAnswer": {"@type": "Answer", "text": "При −40: −40 °C = −40 °F."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер градусов Цельсия в градусы Фаренгейта","item":"https://calcrely.com/ru/celsius-to-fahrenheit-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер градусов Цельсия в градусы Фаренгейта","url":"https://calcrely.com/ru/celsius-to-fahrenheit-converter.html","description":"Перевод градусов Цельсия в Фаренгейт и обратно: °F = °C × 1,8 + 32. Температура тела, духовки и погоды — с таблицей, кельвинами и формулой.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какая формула перевода Цельсия в Фаренгейт?", "acceptedAnswer": {"@type": "Answer", "text": "°F = °C × 1,8 + 32. Пример: 25 °C × 1,8 + 32 = 77 °F."}}, {"@type": "Question", "name": "Как перевести Фаренгейт в Цельсий?", "acceptedAnswer": {"@type": "Answer", "text": "°C = (°F − 32) ÷ 1,8. Пример: (98,6 − 32) ÷ 1,8 = 37 °C."}}, {"@type": "Question", "name": "37 °C — нормальная температура тела?", "acceptedAnswer": {"@type": "Answer", "text": "37 °C — это 98,6 °F, классическое опорное значение температуры тела; 38 °C (100,4 °F) — частый порог лихорадки."}}, {"@type": "Question", "name": "При какой температуре Цельсий и Фаренгейт равны?", "acceptedAnswer": {"@type": "Answer", "text": "При −40: −40 °C = −40 °F."}}, {"@type": "Question", "name": "Сколько по Фаренгейту повышение температуры на 10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Рост на 10 °C — это рост на 10 × 1,8 = 18 °F, а не на 50 °F. Прибавка 32 используется только при пересчёте показания термометра (10 °C как температура = 50 °F). Так же изменение на 5 °F — это 5 ÷ 1,8 ≈ 2,78 °C. Инструмент разницы температур выше показывает оба значения, чтобы их не путать."}}]}</script>
 </body>
 </html>

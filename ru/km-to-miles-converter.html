@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></div>
   <h1>Конвертер километров в мили</h1>
   <p>Введите значение — и получите результат; направление можно поменять. Расчёт идёт по мере ввода и опирается на точное определение <span dir="ltr">1 mi = 1,609344 км</span>.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="ucv" data-k="0.621371192237334" data-off="0" data-x="" data-a="km" data-d="1.609344" data-b="mi">
@@ -116,6 +116,27 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>км → mi: умножьте на ≈ 0,621371. mi → км: умножьте на 1,609344. Коэффициент следует из точного определения 1 mi = 1,609344 км; округляется только вывод.</span></p>
 </div>
+
+<!--uxc-->
+<div class="calc" id="uxc">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Темп бега: минуты на километр ⇄ минуты на милю</h2></div>
+  <p class="desc">В планах тренировок и протоколах встречаются и мин/км, и мин/миля. Введите темп и получите его в другой единице, скорость в км/ч и милях в час и время марафона.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="uxcMin">Минуты</label><input id="uxcMin" type="number" step="1" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="uxcSec">Секунды</label><input id="uxcSec" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="uxcDir">Темп указан</label><select id="uxcDir"><option value="km" selected>на километр (мин/км)</option><option value="mi">на милю (мин/миля)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Пересчитанный темп</span><span class="big" id="uxcPace" dir="ltr">—</span></div>
+    <div class="rrow"><span>Скорость (км/ч)</span><b id="uxcKmh" dir="ltr">—</b></div>
+    <div class="rrow"><span>Скорость (миль/ч)</span><b id="uxcMph" dir="ltr">—</b></div>
+    <div class="rrow"><span>Марафон в этом темпе</span><b id="uxcMar" dir="ltr">—</b></div>
+    <p class="b3-msg" id="uxcMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>мин/миля = мин/км × 1,609344; мин/км = мин/миля ÷ 1,609344 (1 миля = 1,609344 км точно). Скорость = 60 ÷ темп в минутах. Марафон = 42,195 км × темп на км.</span></p>
+</div>
+<!--/uxc-->
 
 <article class="article"><div class="article-body">
   <h2>Таблица перевода километров в мили</h2>
@@ -139,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">1 mi — это сколько километров?</div><div class="faq-a">1 mi = 1,609344 км, поскольку точно 1 mi = 1,609344 км.</div></div>
   <div class="faq-item"><div class="faq-q">Как перевести километры в мили?</div><div class="faq-a">Разделите на 1,609344. Пример: 5 км ÷ 1,609344 = 3,1069 mi.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько километров в 10 mi?</div><div class="faq-a">10 mi = 16,0934 км.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько 5:30 на км в минутах на милю?</div><div class="faq-a">Умножьте на 1,609344: 5 мин 30 с = 330 с на км × 1,609344 = 531 с, то есть 5:30/км ≈ 8:51/миля — это 10,91 км/ч (6,78 миль/ч) и марафон примерно за 3:52:04. Обратно: 8:00/миля ≈ 4:58/км. Конвертер темпа выше пересчитает любой темп.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -180,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер километров в мили","item":"https://calcrely.com/ru/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Конвертер километров в мили","url":"https://calcrely.com/ru/km-to-miles-converter.html","description":"Переводите километры в мили и обратно мгновенно. 1 км = 0,621371 mi; точное определение 1 mi = 1,609344 км. С таблицей перевода, примерами и формулой.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 км — это сколько миль?", "acceptedAnswer": {"@type": "Answer", "text": "1 км ≈ 0,621371 mi."}}, {"@type": "Question", "name": "1 mi — это сколько километров?", "acceptedAnswer": {"@type": "Answer", "text": "1 mi = 1,609344 км, поскольку точно 1 mi = 1,609344 км."}}, {"@type": "Question", "name": "Как перевести километры в мили?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 1,609344. Пример: 5 км ÷ 1,609344 = 3,1069 mi."}}, {"@type": "Question", "name": "Сколько километров в 10 mi?", "acceptedAnswer": {"@type": "Answer", "text": "10 mi = 16,0934 км."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер километров в мили","item":"https://calcrely.com/ru/km-to-miles-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер километров в мили","url":"https://calcrely.com/ru/km-to-miles-converter.html","description":"Переводите километры в мили и обратно мгновенно. 1 км = 0,621371 mi; точное определение 1 mi = 1,609344 км. С таблицей перевода, примерами и формулой.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 км — это сколько миль?", "acceptedAnswer": {"@type": "Answer", "text": "1 км ≈ 0,621371 mi."}}, {"@type": "Question", "name": "1 mi — это сколько километров?", "acceptedAnswer": {"@type": "Answer", "text": "1 mi = 1,609344 км, поскольку точно 1 mi = 1,609344 км."}}, {"@type": "Question", "name": "Как перевести километры в мили?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите на 1,609344. Пример: 5 км ÷ 1,609344 = 3,1069 mi."}}, {"@type": "Question", "name": "Сколько километров в 10 mi?", "acceptedAnswer": {"@type": "Answer", "text": "10 mi = 16,0934 км."}}, {"@type": "Question", "name": "Сколько 5:30 на км в минутах на милю?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте на 1,609344: 5 мин 30 с = 330 с на км × 1,609344 = 531 с, то есть 5:30/км ≈ 8:51/миля — это 10,91 км/ч (6,78 миль/ч) и марафон примерно за 3:52:04. Обратно: 8:00/миля ≈ 4:58/км. Конвертер темпа выше пересчитает любой темп."}}]}</script>
 </body>
 </html>
