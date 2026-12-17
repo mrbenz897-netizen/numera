@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6M12 2v3"/></svg></div>
   <h1>倒计时计算器</h1>
   <p>距离生日、婚礼、假期、考试或新年还有几天？选择日期即可看到以天数、周加天、月加天以及工作日表示的倒计时，另有实时时钟倒数到活动当天零点。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="cdn">
@@ -119,6 +119,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>天数 = 活动日期 − 今天（日历天，不含今天）。周 = 天数 ÷ 7，余数为天。月 = 从今天起的完整日历月数加剩余天数（月末日期会调整，例如 1 月 31 日 → 2 月 28 日）。工作日 = 今天之后至活动当天（含）的周一至周五；未扣除法定节假日。</span></p>
 </div>
+
+<!--cdb-->
+<div class="calc" id="cdb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>距离每年固定日期还有几天（生日、纪念日、节日）</h2></div>
+  <p class="desc">为每年重复的日期倒计时——生日、结婚纪念日或圣诞节——无需输入年份。填写起始年份，还能看到即将到来的是第几个生日或纪念日。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdbM">月份</label><select id="cdbM"><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12" selected>12月</option></select></div>
+    <div class="field"><label for="cdbD">日</label><input id="cdbD" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="cdbY">起始年份（可选）</label><input id="cdbY" type="number" step="1" min="0" value="" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">剩余天数</span><span class="big" id="cdbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>下一次日期</span><b id="cdbDate">—</b></div>
+    <div class="rrow"><span>折合周和天</span><b id="cdbWk">—</b></div>
+    <div class="rrow"><span>当天满几年</span><b id="cdbAge" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>工具读取你设备上的今天日期，找到所选月日的下一次出现（若今年还没到就是今年，否则是明年），并计算天数。2 月 29 日会倒数到下一个闰年。此处为公历日期。</span></p>
+  <div hidden><span data-tr="cdbToday">就是今天！</span><span data-tr="cdbW">周</span><span data-tr="cdbDd">天</span></div>
+</div>
+<!--/cdb-->
 
 <article class="article"><div class="article-body">
   <h2>如何计算距离活动的天数</h2>
@@ -142,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">倒计时包含今天吗？</div><div class="faq-a">不包含。计算今天之后到活动当天（含）的日历天数。</div></div>
   <div class="faq-item"><div class="faq-q">工作日会扣除节假日吗？</div><div class="faq-a">不会。工作日仅指周一至周五；节假日请手动扣除。</div></div>
   <div class="faq-item"><div class="faq-q">可以计算距离过去某天多少天吗？</div><div class="faq-a">可以。选择过去的日期，结果会显示是多少天前。</div></div>
+  <div class="faq-item"><div class="faq-q">距离我的下一个生日还有多少天？</div><div class="faq-a">选择你的出生月份和日期：工具会找到这个日期的下一次出现，并从今天开始计算天数，无需输入年份。填写出生年份还能看到是几岁生日。例如，从 12 月 1 日到 12 月 25 日还有 24 天。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"倒计时计算器","item":"https://calcrely.com/zh/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"倒计时计算器","url":"https://calcrely.com/zh/countdown-calculator.html","description":"免费倒计时计算器：选择日期，查看距离生日、婚礼、假期、考试或新年还有多少天 —— 以天、周、月和工作日显示，并附带时分秒实时计时器。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "距离新年还有几天？", "acceptedAnswer": {"@type": "Answer", "text": "保留默认日期（下一个 1 月 1 日），计算器会显示从今天起的天数、周数和实时计时。"}}, {"@type": "Question", "name": "倒计时包含今天吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。计算今天之后到活动当天（含）的日历天数。"}}, {"@type": "Question", "name": "工作日会扣除节假日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。工作日仅指周一至周五；节假日请手动扣除。"}}, {"@type": "Question", "name": "可以计算距离过去某天多少天吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。选择过去的日期，结果会显示是多少天前。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"倒计时计算器","item":"https://calcrely.com/zh/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"倒计时计算器","url":"https://calcrely.com/zh/countdown-calculator.html","description":"免费倒计时计算器：选择日期，查看距离生日、婚礼、假期、考试或新年还有多少天 —— 以天、周、月和工作日显示，并附带时分秒实时计时器。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "距离新年还有几天？", "acceptedAnswer": {"@type": "Answer", "text": "保留默认日期（下一个 1 月 1 日），计算器会显示从今天起的天数、周数和实时计时。"}}, {"@type": "Question", "name": "倒计时包含今天吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。计算今天之后到活动当天（含）的日历天数。"}}, {"@type": "Question", "name": "工作日会扣除节假日吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。工作日仅指周一至周五；节假日请手动扣除。"}}, {"@type": "Question", "name": "可以计算距离过去某天多少天吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。选择过去的日期，结果会显示是多少天前。"}}, {"@type": "Question", "name": "距离我的下一个生日还有多少天？", "acceptedAnswer": {"@type": "Answer", "text": "选择你的出生月份和日期：工具会找到这个日期的下一次出现，并从今天开始计算天数，无需输入年份。填写出生年份还能看到是几岁生日。例如，从 12 月 1 日到 12 月 25 日还有 24 天。"}}]}</script>
 </body>
 </html>

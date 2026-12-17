@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>Circle Calculator</h1>
   <p>Know one measurement of a circle and need the rest? Enter the radius, the diameter, the circumference or the area and the calculator works out the other three. Measured a round table with a tape, or know only the floor area of a round room? Start from whatever you have.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Last updated: December 12, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Everything follows from the radius r: d = 2r, C = 2πr = πd and A = πr². Going backwards, r = d ÷ 2, r = C ÷ (2π) and r = √(A ÷ π). π ≈ 3.14159265 is used at full precision; results are rounded for display only.</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Arc Length, Sector Area and Chord</h2></div>
+  <p class="desc">Working with a slice of a circle — a pizza slice, a curved path or an arch? Enter the radius and the central angle in degrees.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">Radius</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="ciaA">Central angle (degrees)</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Arc length</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Sector area</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Chord length</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Segment area</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>With θ in radians (θ = degrees × π ÷ 180): arc length = r·θ, sector area = ½·r²·θ, chord = 2r·sin(θ/2), and segment area = sector − ½·r²·sin θ. Units follow the radius; areas are in that unit squared.</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>Circle measurements for common radii</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">How do I get the radius from the circumference?</div><div class="faq-a">Divide the circumference by 2π. A circumference of 10 m gives r = 1.5915 m.</div></div>
   <div class="faq-item"><div class="faq-q">How do I find the diameter from the area?</div><div class="faq-a">d = 2 × √(A ÷ π). An area of 100 cm² gives a diameter of 11.284 cm.</div></div>
   <div class="faq-item"><div class="faq-q">What is the circumference of a circle with radius 5?</div><div class="faq-a">C = 2π × 5 = 31.416 in the same unit.</div></div>
+  <div class="faq-item"><div class="faq-q">How do you find the arc length and sector area?</div><div class="faq-a">Convert the angle to radians, then arc = r × θ and sector = ½ × r² × θ. For r = 10 and 60°: θ = π/3 ≈ 1.0472, so the arc is about 10.472 and the sector area about 52.36. The chord is 2 × 10 × sin 30° = 10, and the segment between chord and arc is about 9.06.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -184,7 +205,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Circle Calculator","item":"https://calcrely.com/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Circle Calculator","url":"https://calcrely.com/circle-calculator.html","description":"Free circle calculator: enter any one of radius, diameter, circumference or area and get the other three instantly, in mm, cm, m, inches or feet.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find the area of a circle from the diameter?", "acceptedAnswer": {"@type": "Answer", "text": "Halve the diameter to get the radius, then use A = πr². A 10 cm circle has r = 5 cm and A = 78.54 cm²."}}, {"@type": "Question", "name": "How do I get the radius from the circumference?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the circumference by 2π. A circumference of 10 m gives r = 1.5915 m."}}, {"@type": "Question", "name": "How do I find the diameter from the area?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). An area of 100 cm² gives a diameter of 11.284 cm."}}, {"@type": "Question", "name": "What is the circumference of a circle with radius 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416 in the same unit."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Circle Calculator","item":"https://calcrely.com/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Circle Calculator","url":"https://calcrely.com/circle-calculator.html","description":"Free circle calculator: enter any one of radius, diameter, circumference or area and get the other three instantly, in mm, cm, m, inches or feet.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find the area of a circle from the diameter?", "acceptedAnswer": {"@type": "Answer", "text": "Halve the diameter to get the radius, then use A = πr². A 10 cm circle has r = 5 cm and A = 78.54 cm²."}}, {"@type": "Question", "name": "How do I get the radius from the circumference?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the circumference by 2π. A circumference of 10 m gives r = 1.5915 m."}}, {"@type": "Question", "name": "How do I find the diameter from the area?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). An area of 100 cm² gives a diameter of 11.284 cm."}}, {"@type": "Question", "name": "What is the circumference of a circle with radius 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416 in the same unit."}}, {"@type": "Question", "name": "How do you find the arc length and sector area?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the angle to radians, then arc = r × θ and sector = ½ × r² × θ. For r = 10 and 60°: θ = π/3 ≈ 1.0472, so the arc is about 10.472 and the sector area about 52.36. The chord is 2 × 10 × sin 30° = 10, and the segment between chord and arc is about 9.06."}}]}</script>
 </body>
 </html>

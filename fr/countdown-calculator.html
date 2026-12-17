@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6M12 2v3"/></svg></div>
   <h1>Calculateur de compte à rebours</h1>
   <p>Combien de jours avant votre anniversaire, votre mariage, vos vacances, un examen ou le Nouvel An ? Choisissez la date pour voir le compte à rebours en jours, en semaines et jours, en mois et jours et en jours ouvrés, avec une horloge qui décompte jusqu’à minuit au début du jour J.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="cdn">
@@ -119,6 +119,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Jours = date de l’événement − aujourd’hui (jours calendaires, aujourd’hui non compté). Semaines = jours ÷ 7, reste en jours. Mois = mois calendaires complets depuis aujourd’hui puis jours restants (fins de mois ajustées, ex. 31 janv. → 28 févr.). Jours ouvrés = lundis à vendredis après aujourd’hui jusqu’au jour J inclus ; les jours fériés ne sont pas retirés.</span></p>
 </div>
+
+<!--cdb-->
+<div class="calc" id="cdb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Jours avant une date annuelle (anniversaire, fête)</h2></div>
+  <p class="desc">Compte à rebours vers une date qui revient chaque année – anniversaire, anniversaire de mariage ou Noël – sans saisir l’année. Ajoutez l’année de départ pour voir quel anniversaire arrive.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdbM">Mois</label><select id="cdbM"><option value="1">janvier</option><option value="2">février</option><option value="3">mars</option><option value="4">avril</option><option value="5">mai</option><option value="6">juin</option><option value="7">juillet</option><option value="8">août</option><option value="9">septembre</option><option value="10">octobre</option><option value="11">novembre</option><option value="12" selected>décembre</option></select></div>
+    <div class="field"><label for="cdbD">Jour</label><input id="cdbD" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="cdbY">Année de départ (facultatif)</label><input id="cdbY" type="number" step="1" min="0" value="" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Jours restants</span><span class="big" id="cdbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Prochaine occurrence</span><b id="cdbDate">—</b></div>
+    <div class="rrow"><span>En semaines et jours</span><b id="cdbWk">—</b></div>
+    <div class="rrow"><span>Années révolues ce jour-là</span><b id="cdbAge" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’outil prend la date du jour de votre appareil, trouve la prochaine occurrence du mois et du jour choisis (cette année si elle n’est pas passée, sinon l’an prochain) et compte les jours. Un 29 février compte jusqu’à la prochaine année bissextile.</span></p>
+  <div hidden><span data-tr="cdbToday">Aujourd’hui !</span><span data-tr="cdbW">semaines</span><span data-tr="cdbDd">jours</span></div>
+</div>
+<!--/cdb-->
 
 <article class="article"><div class="article-body">
   <h2>Compter les jours avant l’événement</h2>
@@ -142,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Le compte inclut-il aujourd’hui ?</div><div class="faq-a">Non. Il compte les jours calendaires après aujourd’hui jusqu’au jour J inclus.</div></div>
   <div class="faq-item"><div class="faq-q">Les jours fériés sont-ils retirés ?</div><div class="faq-a">Non. Les jours ouvrés sont du lundi au vendredi ; retirez les fériés manuellement.</div></div>
   <div class="faq-item"><div class="faq-q">Puis-je compter depuis une date passée ?</div><div class="faq-a">Oui. Choisissez une date passée : le résultat indique il y a combien de jours.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de jours avant mon prochain anniversaire ?</div><div class="faq-a">Choisissez votre mois et votre jour de naissance : l’outil trouve la prochaine occurrence et compte les jours depuis aujourd’hui, sans saisir l’année. Ajoutez l’année de naissance pour savoir quel âge vous fêterez. Par exemple, du 1er décembre au 25 décembre, il reste 24 jours.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de compte à rebours","item":"https://calcrely.com/fr/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de compte à rebours","url":"https://calcrely.com/fr/countdown-calculator.html","description":"Compte à rebours gratuit : choisissez une date pour voir combien de jours restent avant un anniversaire, un mariage, des vacances.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours avant le Nouvel An ?", "acceptedAnswer": {"@type": "Answer", "text": "Laissez la date par défaut (prochain 1er janvier) : le calculateur affiche jours, semaines et minuteur depuis aujourd’hui."}}, {"@type": "Question", "name": "Le compte inclut-il aujourd’hui ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il compte les jours calendaires après aujourd’hui jusqu’au jour J inclus."}}, {"@type": "Question", "name": "Les jours fériés sont-ils retirés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les jours ouvrés sont du lundi au vendredi ; retirez les fériés manuellement."}}, {"@type": "Question", "name": "Puis-je compter depuis une date passée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez une date passée : le résultat indique il y a combien de jours."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de compte à rebours","item":"https://calcrely.com/fr/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de compte à rebours","url":"https://calcrely.com/fr/countdown-calculator.html","description":"Compte à rebours gratuit : choisissez une date pour voir combien de jours restent avant un anniversaire, un mariage, des vacances.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de jours avant le Nouvel An ?", "acceptedAnswer": {"@type": "Answer", "text": "Laissez la date par défaut (prochain 1er janvier) : le calculateur affiche jours, semaines et minuteur depuis aujourd’hui."}}, {"@type": "Question", "name": "Le compte inclut-il aujourd’hui ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il compte les jours calendaires après aujourd’hui jusqu’au jour J inclus."}}, {"@type": "Question", "name": "Les jours fériés sont-ils retirés ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Les jours ouvrés sont du lundi au vendredi ; retirez les fériés manuellement."}}, {"@type": "Question", "name": "Puis-je compter depuis une date passée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Choisissez une date passée : le résultat indique il y a combien de jours."}}, {"@type": "Question", "name": "Combien de jours avant mon prochain anniversaire ?", "acceptedAnswer": {"@type": "Answer", "text": "Choisissez votre mois et votre jour de naissance : l’outil trouve la prochaine occurrence et compte les jours depuis aujourd’hui, sans saisir l’année. Ajoutez l’année de naissance pour savoir quel âge vous fêterez. Par exemple, du 1er décembre au 25 décembre, il reste 24 jours."}}]}</script>
 </body>
 </html>

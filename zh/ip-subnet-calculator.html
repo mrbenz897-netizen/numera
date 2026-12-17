@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
   <h1>IP 子网计算器（IPv4 / CIDR）</h1>
   <p>输入 IPv4 地址和前缀长度，或直接粘贴 CIDR 形式，如 10.20.30.40/20。计算器显示网络、掩码、主机范围、广播地址，以及该地址是私有还是公网地址。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ip">
@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>掩码 = 前缀个 1，其余为 0。网络 = 地址 AND 掩码；广播 = 网络 OR 掩码取反。可用主机 = 2^(32 − 前缀) − 2；/31 在点对点链路上有 2 个可用地址（RFC 3021），/32 为单个主机。</span></p>
 </div>
 
+<!--ipd-->
+<div class="calc" id="ipd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按主机数量计算子网大小</h2></div>
+  <p class="desc">在规划网络？输入每个子网需要容纳的设备数和要划分的地址块前缀（如 /24），即可得到能容纳的最小子网。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ipdH">每个子网需要的主机数</label><input id="ipdH" type="number" step="1" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="ipdP">上级地址块前缀（/n）</label><input id="ipdP" type="number" step="1" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">最小前缀</span><span class="big" id="ipdC" dir="ltr">—</span></div>
+    <div class="rrow"><span>子网掩码</span><b id="ipdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>每个子网可用主机数</span><b id="ipdU" dir="ltr">—</b></div>
+    <div class="rrow"><span>地址块内可划分的子网数</span><b id="ipdN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ipdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>子网需要“主机数 + 2”个地址（网络地址和广播地址），向上取整到 2 的幂。前缀 = 32 − log₂(大小)，可用主机 = 2^(32 − 前缀) − 2，上级 /n 地址块可划分 2^(前缀 − n) 个这样的子网。请为扩容预留空间。</span></p>
+</div>
+<!--/ipd-->
+
 <article class="article"><div class="article-body">
   <h2>CIDR 前缀速查表</h2>
   <p>无类别域间路由 CIDR（RFC 4632）把网络写成地址加前缀长度，即标识网络的前导位数。比如 192.168.1.0/24 有 24 位网络位和 8 位主机位，共 256 个地址。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>前缀</th><th>子网掩码</th><th>地址数</th><th>可用主机</th></tr></thead><tbody><tr><td>/8</td><td dir="ltr">255.0.0.0</td><td>16,777,216</td><td>16,777,214</td></tr><tr><td>/16</td><td dir="ltr">255.255.0.0</td><td>65,536</td><td>65,534</td></tr><tr><td>/20</td><td dir="ltr">255.255.240.0</td><td>4,096</td><td>4,094</td></tr><tr><td>/22</td><td dir="ltr">255.255.252.0</td><td>1,024</td><td>1,022</td></tr><tr><td>/23</td><td dir="ltr">255.255.254.0</td><td>512</td><td>510</td></tr><tr><td>/24</td><td dir="ltr">255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td dir="ltr">255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td dir="ltr">255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td dir="ltr">255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td dir="ltr">255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td dir="ltr">255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td dir="ltr">255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td dir="ltr">255.255.255.254</td><td>2</td><td>2*</td></tr><tr><td>/32</td><td dir="ltr">255.255.255.255</td><td>1</td><td>1</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">/26 的子网掩码是什么？</div><div class="faq-a">255.255.255.192，每个子网 64 个地址、62 个可用主机。</div></div>
   <div class="faq-item"><div class="faq-q">192.168.1.10 是公网 IP 吗？</div><div class="faq-a">不是。192.168.0.0/16 是 RFC 1918 规定的私有地址范围之一。</div></div>
   <div class="faq-item"><div class="faq-q">什么是通配符掩码？</div><div class="faq-a">子网掩码取反（/24 为 0.0.0.255），路由器在访问控制列表中使用。</div></div>
+  <div class="faq-item"><div class="faq-q">如何根据主机数量选择子网大小？</div><div class="faq-a">主机数加 2，再向上取整到 2 的幂。50 台主机需要 52 个地址，即 64 个：对应 /26，掩码 255.255.255.192，可用 62 个；一个 /24 可划分 4 个。100 台主机需要 /25（可用 126 个）。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"IP 子网计算器（IPv4 / CIDR）","item":"https://calcrely.com/zh/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"IP 子网计算器（IPv4 / CIDR）","url":"https://calcrely.com/zh/ip-subnet-calculator.html","description":"免费 IPv4 子网计算器：输入 IP 地址和前缀（如 192.168.1.10/24），得到网络地址、子网掩码、通配符掩码、首个和最后一个可用主机、广播地址及主机数量。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "/24 有多少台主机？", "acceptedAnswer": {"@type": "Answer", "text": "256 个地址、254 个可用主机：第一个（网络）和最后一个（广播）被保留。"}}, {"@type": "Question", "name": "/26 的子网掩码是什么？", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192，每个子网 64 个地址、62 个可用主机。"}}, {"@type": "Question", "name": "192.168.1.10 是公网 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。192.168.0.0/16 是 RFC 1918 规定的私有地址范围之一。"}}, {"@type": "Question", "name": "什么是通配符掩码？", "acceptedAnswer": {"@type": "Answer", "text": "子网掩码取反（/24 为 0.0.0.255），路由器在访问控制列表中使用。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"IP 子网计算器（IPv4 / CIDR）","item":"https://calcrely.com/zh/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"IP 子网计算器（IPv4 / CIDR）","url":"https://calcrely.com/zh/ip-subnet-calculator.html","description":"免费 IPv4 子网计算器：输入 IP 地址和前缀（如 192.168.1.10/24），得到网络地址、子网掩码、通配符掩码、首个和最后一个可用主机、广播地址及主机数量。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "/24 有多少台主机？", "acceptedAnswer": {"@type": "Answer", "text": "256 个地址、254 个可用主机：第一个（网络）和最后一个（广播）被保留。"}}, {"@type": "Question", "name": "/26 的子网掩码是什么？", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192，每个子网 64 个地址、62 个可用主机。"}}, {"@type": "Question", "name": "192.168.1.10 是公网 IP 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。192.168.0.0/16 是 RFC 1918 规定的私有地址范围之一。"}}, {"@type": "Question", "name": "什么是通配符掩码？", "acceptedAnswer": {"@type": "Answer", "text": "子网掩码取反（/24 为 0.0.0.255），路由器在访问控制列表中使用。"}}, {"@type": "Question", "name": "如何根据主机数量选择子网大小？", "acceptedAnswer": {"@type": "Answer", "text": "主机数加 2，再向上取整到 2 的幂。50 台主机需要 52 个地址，即 64 个：对应 /26，掩码 255.255.255.192，可用 62 个；一个 /24 可划分 4 个。100 台主机需要 /25（可用 126 个）。"}}]}</script>
 </body>
 </html>

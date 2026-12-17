@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>Calculateur de cercle</h1>
   <p>Vous connaissez une mesure d’un cercle et il vous faut les autres ? Saisissez le rayon, le diamètre, la circonférence ou l’aire : le calculateur trouve les trois autres. Une table ronde mesurée au mètre ruban, ou seulement la surface d’une pièce ronde ? Partez de ce que vous avez.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Dernière mise à jour : 12 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Tout découle du rayon r : d = 2r, C = 2πr = πd et A = πr². À l’inverse : r = d ÷ 2, r = C ÷ (2π) et r = √(A ÷ π). π ≈ 3,14159265 est utilisé en pleine précision ; seul l’affichage est arrondi.</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Longueur d’arc, aire du secteur et corde</h2></div>
+  <p class="desc">Une part de cercle – part de pizza, allée courbe ou arc de porte ? Saisissez le rayon et l’angle au centre en degrés.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">Rayon</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="ciaA">Angle au centre (degrés)</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Longueur de l’arc</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Aire du secteur</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Longueur de la corde</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Aire du segment</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Avec θ en radians (θ = degrés × π ÷ 180) : arc = r·θ, secteur = ½·r²·θ, corde = 2r·sin(θ/2), segment = secteur − ½·r²·sin θ. Les longueurs sont dans l’unité du rayon, les aires dans son carré.</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>Mesures du cercle pour des rayons courants</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Comment obtenir le rayon à partir de la circonférence ?</div><div class="faq-a">Divisez la circonférence par 2π. 10 m de circonférence donnent r = 1,5915 m.</div></div>
   <div class="faq-item"><div class="faq-q">Comment trouver le diamètre à partir de l’aire ?</div><div class="faq-a">d = 2 × √(A ÷ π). Une aire de 100 cm² donne un diamètre de 11,284 cm.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle est la circonférence d’un cercle de rayon 5 ?</div><div class="faq-a">C = 2π × 5 = 31,416 dans la même unité.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la longueur d’un arc et l’aire d’un secteur ?</div><div class="faq-a">Convertissez l’angle en radians, puis arc = r × θ et secteur = ½ × r² × θ. Pour r = 10 et 60° : θ = π/3 ≈ 1,0472, donc l’arc vaut environ 10,472 et le secteur 52,36. La corde vaut 2 × 10 × sin 30° = 10, et le segment entre corde et arc environ 9,06.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de cercle","item":"https://calcrely.com/fr/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculateur de cercle","url":"https://calcrely.com/fr/circle-calculator.html","description":"Calculateur de cercle gratuit : saisissez le rayon, le diamètre, la circonférence ou l’aire et obtenez aussitôt les trois autres valeurs, en mm, cm, m.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer l’aire d’un cercle à partir du diamètre ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le diamètre par 2 pour le rayon, puis A = πr². Un cercle de 10 cm de diamètre a r = 5 cm et A = 78,54 cm²."}}, {"@type": "Question", "name": "Comment obtenir le rayon à partir de la circonférence ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la circonférence par 2π. 10 m de circonférence donnent r = 1,5915 m."}}, {"@type": "Question", "name": "Comment trouver le diamètre à partir de l’aire ?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). Une aire de 100 cm² donne un diamètre de 11,284 cm."}}, {"@type": "Question", "name": "Quelle est la circonférence d’un cercle de rayon 5 ?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 dans la même unité."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de cercle","item":"https://calcrely.com/fr/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de cercle","url":"https://calcrely.com/fr/circle-calculator.html","description":"Calculateur de cercle gratuit : saisissez le rayon, le diamètre, la circonférence ou l’aire et obtenez aussitôt les trois autres valeurs, en mm, cm, m.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer l’aire d’un cercle à partir du diamètre ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le diamètre par 2 pour le rayon, puis A = πr². Un cercle de 10 cm de diamètre a r = 5 cm et A = 78,54 cm²."}}, {"@type": "Question", "name": "Comment obtenir le rayon à partir de la circonférence ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez la circonférence par 2π. 10 m de circonférence donnent r = 1,5915 m."}}, {"@type": "Question", "name": "Comment trouver le diamètre à partir de l’aire ?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). Une aire de 100 cm² donne un diamètre de 11,284 cm."}}, {"@type": "Question", "name": "Quelle est la circonférence d’un cercle de rayon 5 ?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 dans la même unité."}}, {"@type": "Question", "name": "Comment calculer la longueur d’un arc et l’aire d’un secteur ?", "acceptedAnswer": {"@type": "Answer", "text": "Convertissez l’angle en radians, puis arc = r × θ et secteur = ½ × r² × θ. Pour r = 10 et 60° : θ = π/3 ≈ 1,0472, donc l’arc vaut environ 10,472 et le secteur 52,36. La corde vaut 2 × 10 × sin 30° = 10, et le segment entre corde et arc environ 9,06."}}]}</script>
 </body>
 </html>

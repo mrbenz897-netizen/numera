@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></svg></div>
   <h1>Convertisseur d’horodatage Unix</h1>
   <p>Les ordinateurs stockent souvent l’heure sous forme d’horodatage Unix — le nombre de secondes depuis minuit UTC le 1er janvier 1970 (l’epoch). Ce convertisseur traduit dans les deux sens, directement dans votre navigateur.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="unx">
@@ -125,6 +125,29 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le temps Unix compte les secondes depuis 1970-01-01T00:00:00Z ; JavaScript stocke des millisecondes depuis la même epoch. La détection auto lit les valeurs de 100 000 000 000 ou plus comme des millisecondes. La reconversion utilise Date.UTC : la date saisie est lue en UTC.</span></p>
 </div>
 
+<!--dtg-->
+<div class="calc" id="dtg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Générateur de timestamp Discord</h2></div>
+  <p class="desc">Choisissez une date et une heure dans votre fuseau horaire et copiez le code de timestamp Discord : chaque membre du serveur le voit à son heure locale.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtgD">Date</label><input id="dtgD" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="dtgT">Heure (votre fuseau)</label><input id="dtgT" type="time" step="60" value="20:00"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Timestamp Unix (secondes)</span><span class="big" id="dtgU" dir="ltr">—</span></div>
+    <div class="rrow"><span>Date et heure complètes</span><b id="dtgF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Date et heure (par défaut)</span><b id="dtgf" dir="ltr">—</b></div>
+    <div class="rrow"><span>Relatif (« dans 2 jours »)</span><b id="dtgR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Date courte</span><b id="dtgd" dir="ltr">—</b></div>
+    <div class="rrow"><span>Heure courte</span><b id="dtgt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Votre fuseau horaire</span><b id="dtgZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Discord transforme &lt;t:SECONDES:STYLE&gt; en une date affichée dans le fuseau et la langue de chaque lecteur. Styles : t heure courte, T avec secondes, d date courte, D date longue, f date et heure (par défaut), F avec le jour, s et S date courte avec heure, R relatif.</span></p>
+</div>
+<!--/dtg-->
+
 <article class="article"><div class="article-body">
   <h2>Qu’est-ce qu’un horodatage Unix ?</h2>
   <p>C’est un nombre unique qui identifie un instant indépendamment des fuseaux horaires. 0 correspond à minuit UTC le 1er janvier 1970 ; 1 700 000 000 au 14 novembre 2023 à 22:13:20 UTC. Les valeurs négatives sont antérieures à 1970. Le tableau liste des horodatages connus.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Horodatage</th><th>Date et heure UTC</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">1970-01-01T00:00:00Z</td></tr><tr><td>1000000000</td><td dir="ltr">2001-09-09T01:46:40Z</td></tr><tr><td>1700000000</td><td dir="ltr">2023-11-14T22:13:20Z</td></tr><tr><td>1798761600</td><td dir="ltr">2027-01-01T00:00:00Z</td></tr><tr><td>2147483647</td><td dir="ltr">2038-01-19T03:14:07Z</td></tr></tbody></table></div>
@@ -137,7 +160,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Sources et vérification</h2>
   <p class="trust-date"><b>Dernière vérification:</b> <time datetime="2026-12-13">13 décembre 2026</time> · par l’équipe Calcrely · <a href="about.html#editorial">Notre méthode de vérification</a></p>
-  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date : une date JavaScript est le nombre de millisecondes depuis l’epoch, minuit au début du 1er janvier 1970 UTC ; plage valide ±8,64 × 10^15 ms ; les méthodes d’heure locale utilisent le fuseau de l’appareil, consulté le 13 décembre 2026</a></li></ol>
+  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date : une date JavaScript est le nombre de millisecondes depuis l’epoch, minuit au début du 1er janvier 1970 UTC ; plage valide ±8,64 × 10^15 ms ; les méthodes d’heure locale utilisent le fuseau de l’appareil, consulté le 13 décembre 2026</a></li><li>Discord Developer Docs — <a href="https://docs.discord.com/developers/reference#message-formatting" rel="noopener">Message Formatting: timestamp styles</a></li></ol>
   <p class="trust-note">Les règles et les montants officiels peuvent changer. Si vous remarquez une valeur dépassée, signalez-la via la <a href="contact.html">page de contact</a> et nous la corrigerons.</p>
 </section>
 
@@ -147,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Comment convertir un horodatage en date ?</div><div class="faq-a">Collez-le dans le convertisseur : il affiche la date UTC, la date locale et la forme ISO 8601.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi mon horodatage a-t-il 13 chiffres ?</div><div class="faq-a">Il est en millisecondes. Divisez par 1 000 ou laissez l’unité en détection auto.</div></div>
   <div class="faq-item"><div class="faq-q">Que se passe-t-il en 2038 ?</div><div class="faq-a">Les horodatages signés 32 bits débordent le 19 janvier 2038 à 03:14:07 UTC ; pas les systèmes 64 bits.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment créer un timestamp Discord qui s’affiche dans le fuseau de chacun ?</div><div class="faq-a">Convertissez votre date et votre heure en timestamp Unix en secondes, puis collez-le sous la forme &lt;t:1798833600:F&gt; avec votre nombre. 1798833600 correspond au 1er janvier 2027 à 20:00 UTC (21:00 à Paris). Utilisez :R pour un compte à rebours (« dans 3 heures ») ou :t pour l’heure seule.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -188,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur d’horodatage Unix","item":"https://calcrely.com/fr/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Convertisseur d’horodatage Unix","url":"https://calcrely.com/fr/unix-timestamp-converter.html","description":"Convertisseur d’horodatage Unix gratuit : transformez des secondes ou millisecondes epoch en date lisible UTC et locale (ISO 8601).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu’est-ce que le temps epoch ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nombre de secondes écoulées depuis 00:00:00 UTC le 1er janvier 1970, hors secondes intercalaires."}}, {"@type": "Question", "name": "Comment convertir un horodatage en date ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez-le dans le convertisseur : il affiche la date UTC, la date locale et la forme ISO 8601."}}, {"@type": "Question", "name": "Pourquoi mon horodatage a-t-il 13 chiffres ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est en millisecondes. Divisez par 1 000 ou laissez l’unité en détection auto."}}, {"@type": "Question", "name": "Que se passe-t-il en 2038 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les horodatages signés 32 bits débordent le 19 janvier 2038 à 03:14:07 UTC ; pas les systèmes 64 bits."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur d’horodatage Unix","item":"https://calcrely.com/fr/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur d’horodatage Unix","url":"https://calcrely.com/fr/unix-timestamp-converter.html","description":"Convertisseur d’horodatage Unix gratuit : transformez des secondes ou millisecondes epoch en date lisible UTC et locale (ISO 8601).","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu’est-ce que le temps epoch ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nombre de secondes écoulées depuis 00:00:00 UTC le 1er janvier 1970, hors secondes intercalaires."}}, {"@type": "Question", "name": "Comment convertir un horodatage en date ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez-le dans le convertisseur : il affiche la date UTC, la date locale et la forme ISO 8601."}}, {"@type": "Question", "name": "Pourquoi mon horodatage a-t-il 13 chiffres ?", "acceptedAnswer": {"@type": "Answer", "text": "Il est en millisecondes. Divisez par 1 000 ou laissez l’unité en détection auto."}}, {"@type": "Question", "name": "Que se passe-t-il en 2038 ?", "acceptedAnswer": {"@type": "Answer", "text": "Les horodatages signés 32 bits débordent le 19 janvier 2038 à 03:14:07 UTC ; pas les systèmes 64 bits."}}, {"@type": "Question", "name": "Comment créer un timestamp Discord qui s’affiche dans le fuseau de chacun ?", "acceptedAnswer": {"@type": "Answer", "text": "Convertissez votre date et votre heure en timestamp Unix en secondes, puis collez-le sous la forme <t:1798833600:F> avec votre nombre. 1798833600 correspond au 1er janvier 2027 à 20:00 UTC (21:00 à Paris). Utilisez :R pour un compte à rebours (« dans 3 heures ») ou :t pour l’heure seule."}}]}</script>
 </body>
 </html>

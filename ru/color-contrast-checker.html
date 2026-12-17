@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>Проверка контрастности цветов</h1>
   <p>Слишком светлый текст на своём фоне трудно читать многим людям, особенно со слабым зрением. Инструмент вычисляет коэффициент контрастности по руководству W3C по доступности веб-контента (WCAG 2.2) и показывает, каким уровням соответствуют ваши цвета.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый цвет переводится в относительную яркость L = 0,2126 R + 0,7152 G + 0,0722 B, каждый канал sRGB линеаризуется (c ≤ 0,04045 ? c/12,92 : ((c + 0,055)/1,055)^2,4). Коэффициент = (L1 + 0,05) ÷ (L2 + 0,05), светлый к тёмному, от 1:1 до 21:1. Значение отсекается, а не округляется вверх: 4,499 не показывается как 4,50.</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Мало контраста? Ближайший подходящий цвет текста</h2></div>
+  <p class="desc">Цвет не проходит WCAG? Введите цвета текста и фона и нужный уровень — получите ближайший цвет текста того же тона, который проходит проверку.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">Цвет текста (hex)</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfB">Цвет фона (hex)</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfL">Цель</label><select id="ccfL"><option value="3">3:1 — крупный текст, UI (AA)</option><option value="4.5" selected>4,5:1 — обычный текст (AA)</option><option value="7">7:1 — обычный текст (AAA)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Ближайший подходящий цвет</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Его коэффициент контраста</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Текущий коэффициент контраста</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Инструмент сохраняет тон и насыщенность цвета текста и шаг за шагом меняет светлоту — темнее или светлее (в сторону от фона), пока коэффициент контраста WCAG не достигнет цели. Результат — минимальное изменение, которое проходит.</span></p>
+  <div hidden><span data-tr="ccfErr">Ни один оттенок этого тона не достигает цели на этом фоне — смените фон.</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>Уровни контрастности WCAG</h2>
   <p>Критерий успеха 1.4.3 (уровень AA) WCAG 2.2 требует не менее 4,5:1 для обычного текста и 3:1 для крупного. Критерий 1.4.6 (AAA) повышает требования до 7:1 и 4,5:1. Критерий 1.4.11 требует 3:1 для элементов интерфейса и значимой графики. Крупный текст — от 18 пунктов или от 14 пунктов полужирным.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Текст</th><th>Фон</th><th>Коэффициент контрастности</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21,00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3,03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8,59:1</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">А уровень AAA?</div><div class="faq-a">Не менее 7:1 для обычного текста и 4,5:1 для крупного (критерий 1.4.6).</div></div>
   <div class="faq-item"><div class="faq-q">Как вычисляется коэффициент?</div><div class="faq-a">(L1 + 0,05) ÷ (L2 + 0,05), где L1 и L2 — относительная яркость более светлого и более тёмного цвета.</div></div>
   <div class="faq-item"><div class="faq-q">Проходит ли #777777 на белом AA?</div><div class="faq-a">Нет, около 4,47:1; #767676 с 4,54:1 — самый светлый нейтральный серый, который проходит.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой серый рядом с #777777 проходит AA на белом?</div><div class="faq-a">#777777 на белом даёт 4,47:1 — чуть меньше нужных 4,5:1 для обычного текста. На шаг темнее, #767676, даёт 4,54:1 и проходит AA. Для AAA (7:1) на белом нужен примерно #595959. Крупному тексту (24 px или 18,66 px жирным) достаточно 3:1.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -185,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Проверка контрастности цветов","item":"https://calcrely.com/ru/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Проверка контрастности цветов","url":"https://calcrely.com/ru/color-contrast-checker.html","description":"Бесплатная проверка контрастности: введите hex-цвета текста и фона, получите коэффициент контрастности WCAG 2.2 и узнайте.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой коэффициент требует WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 4,5:1 для обычного текста и 3:1 для крупного (критерий 1.4.3)."}}, {"@type": "Question", "name": "А уровень AAA?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 7:1 для обычного текста и 4,5:1 для крупного (критерий 1.4.6)."}}, {"@type": "Question", "name": "Как вычисляется коэффициент?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), где L1 и L2 — относительная яркость более светлого и более тёмного цвета."}}, {"@type": "Question", "name": "Проходит ли #777777 на белом AA?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, около 4,47:1; #767676 с 4,54:1 — самый светлый нейтральный серый, который проходит."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Проверка контрастности цветов","item":"https://calcrely.com/ru/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Проверка контрастности цветов","url":"https://calcrely.com/ru/color-contrast-checker.html","description":"Бесплатная проверка контрастности: введите hex-цвета текста и фона, получите коэффициент контрастности WCAG 2.2 и узнайте.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой коэффициент требует WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 4,5:1 для обычного текста и 3:1 для крупного (критерий 1.4.3)."}}, {"@type": "Question", "name": "А уровень AAA?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 7:1 для обычного текста и 4,5:1 для крупного (критерий 1.4.6)."}}, {"@type": "Question", "name": "Как вычисляется коэффициент?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), где L1 и L2 — относительная яркость более светлого и более тёмного цвета."}}, {"@type": "Question", "name": "Проходит ли #777777 на белом AA?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, около 4,47:1; #767676 с 4,54:1 — самый светлый нейтральный серый, который проходит."}}, {"@type": "Question", "name": "Какой серый рядом с #777777 проходит AA на белом?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 на белом даёт 4,47:1 — чуть меньше нужных 4,5:1 для обычного текста. На шаг темнее, #767676, даёт 4,54:1 и проходит AA. Для AAA (7:1) на белом нужен примерно #595959. Крупному тексту (24 px или 18,66 px жирным) достаточно 3:1."}}]}</script>
 </body>
 </html>

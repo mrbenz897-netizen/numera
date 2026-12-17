@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>Calculadora de círculo</h1>
   <p>¿Conoces una medida de un círculo y necesitas las demás? Introduce el radio, el diámetro, la circunferencia o el área y la calculadora obtiene las otras tres. ¿Mediste una mesa redonda con cinta métrica o solo conoces la superficie de una sala circular? Empieza por lo que tengas.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última actualización: 12 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Todo se deduce del radio r: d = 2r, C = 2πr = πd y A = πr². A la inversa: r = d ÷ 2, r = C ÷ (2π) y r = √(A ÷ π). Se usa π ≈ 3,14159265 con precisión completa; solo se redondea lo que se muestra.</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Longitud de arco, área del sector y cuerda</h2></div>
+  <p class="desc">¿Trabajas con un trozo de círculo: una porción de pizza, un camino curvo o un arco? Introduce el radio y el ángulo central en grados.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">Radio</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="ciaA">Ángulo central (grados)</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Longitud del arco</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Área del sector</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Longitud de la cuerda</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Área del segmento</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Con θ en radianes (θ = grados × π ÷ 180): arco = r·θ, sector = ½·r²·θ, cuerda = 2r·sen(θ/2) y segmento = sector − ½·r²·sen θ. Las longitudes van en la unidad del radio y las áreas en su cuadrado.</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>Medidas del círculo para radios habituales</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo obtengo el radio a partir de la circunferencia?</div><div class="faq-a">Divide la circunferencia entre 2π. 10 m de circunferencia dan r = 1,5915 m.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo hallo el diámetro a partir del área?</div><div class="faq-a">d = 2 × √(A ÷ π). Un área de 100 cm² da un diámetro de 11,284 cm.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuál es la circunferencia de un círculo de radio 5?</div><div class="faq-a">C = 2π × 5 = 31,416 en la misma unidad.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se calcula la longitud de arco y el área de un sector?</div><div class="faq-a">Pasa el ángulo a radianes; después arco = r × θ y sector = ½ × r² × θ. Para r = 10 y 60°: θ = π/3 ≈ 1,0472, así que el arco mide unos 10,472 y el sector unos 52,36. La cuerda es 2 × 10 × sen 30° = 10 y el segmento entre cuerda y arco, unos 9,06.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de círculo","item":"https://calcrely.com/es/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de círculo","url":"https://calcrely.com/es/circle-calculator.html","description":"Calculadora de círculo gratis: introduce el radio, el diámetro, la circunferencia o el área y obtén al instante los otros tres valores, en mm, cm, m.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el área de un círculo a partir del diámetro?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el diámetro entre 2 para obtener el radio y aplica A = πr². Un círculo de 10 cm de diámetro tiene r = 5 cm y A = 78,54 cm²."}}, {"@type": "Question", "name": "¿Cómo obtengo el radio a partir de la circunferencia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la circunferencia entre 2π. 10 m de circunferencia dan r = 1,5915 m."}}, {"@type": "Question", "name": "¿Cómo hallo el diámetro a partir del área?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). Un área de 100 cm² da un diámetro de 11,284 cm."}}, {"@type": "Question", "name": "¿Cuál es la circunferencia de un círculo de radio 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 en la misma unidad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de círculo","item":"https://calcrely.com/es/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de círculo","url":"https://calcrely.com/es/circle-calculator.html","description":"Calculadora de círculo gratis: introduce el radio, el diámetro, la circunferencia o el área y obtén al instante los otros tres valores, en mm, cm, m.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo calculo el área de un círculo a partir del diámetro?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el diámetro entre 2 para obtener el radio y aplica A = πr². Un círculo de 10 cm de diámetro tiene r = 5 cm y A = 78,54 cm²."}}, {"@type": "Question", "name": "¿Cómo obtengo el radio a partir de la circunferencia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide la circunferencia entre 2π. 10 m de circunferencia dan r = 1,5915 m."}}, {"@type": "Question", "name": "¿Cómo hallo el diámetro a partir del área?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). Un área de 100 cm² da un diámetro de 11,284 cm."}}, {"@type": "Question", "name": "¿Cuál es la circunferencia de un círculo de radio 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 en la misma unidad."}}, {"@type": "Question", "name": "¿Cómo se calcula la longitud de arco y el área de un sector?", "acceptedAnswer": {"@type": "Answer", "text": "Pasa el ángulo a radianes; después arco = r × θ y sector = ½ × r² × θ. Para r = 10 y 60°: θ = π/3 ≈ 1,0472, así que el arco mide unos 10,472 y el sector unos 52,36. La cuerda es 2 × 10 × sen 30° = 10 y el segmento entre cuerda y arco, unos 9,06."}}]}</script>
 </body>
 </html>

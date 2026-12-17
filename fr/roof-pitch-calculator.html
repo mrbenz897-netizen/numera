@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Calculateur de pente de toit</h1>
   <p>Indiquez de combien le toit monte sur une distance horizontale donnée pour obtenir la pente au format X/12, l’angle en degrés, la pente en pourcentage et le coefficient qui transforme une mesure à plat en longueur le long du rampant.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Pente = hauteur ÷ distance × 12 (X/12). Angle = arctan(hauteur ÷ distance). Pourcentage = hauteur ÷ distance × 100. Coefficient = √(hauteur² + distance²) ÷ distance. Chevron = portée horizontale × coefficient ; surface inclinée = surface au sol × coefficient. Débords et faîtière non inclus.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Surface de toiture à partir de l’emprise et de la pente</h2></div>
+  <p class="desc">Combien de couverture faut-il ? Indiquez l’emprise au sol du toit, débords compris, la pente en degrés, en x/12 ou en pourcentage, et une marge de chutes.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Emprise au sol (débords compris)</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Pente exprimée en</label><select id="rpsU"><option value="deg" selected>Degrés</option><option value="x12">Montée sur 12 (x/12)</option><option value="pct">Pourcentage (%)</option></select></div>
+    <div class="field"><label for="rpsV">Valeur de la pente</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Marge de chutes (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Surface de toiture inclinée</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Surface à commander avec chutes</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Coefficient de pente</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Surface en plus due à la pente</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Surface inclinée = emprise × coefficient de pente, avec coefficient = 1 ÷ cos(angle) = √(1 + (hauteur ÷ longueur)²). Il est identique pour un toit à deux pans, à quatre pans ou monopente de même pente. Le résultat est dans l’unité de l’emprise (m², ft²).</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Pente, degrés et pourcentage</h2>
   <p>Un toit 6/12 monte de 6 pour 12 : 26,57°, 50 % et coefficient 1,118. Un 12/12 correspond à 45° et 100 %. Pour 12 pieds de portée horizontale, un chevron 6/12 mesure 13,42 pieds avant débord. Le tableau va de 1/12 à 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pente</th><th>Angle</th><th>Pente en %</th><th>Coefficient de pente</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4,76°</td><td dir="ltr">8,3 %</td><td dir="ltr">1,003</td></tr><tr><td>2/12</td><td dir="ltr">9,46°</td><td dir="ltr">16,7 %</td><td dir="ltr">1,014</td></tr><tr><td>3/12</td><td dir="ltr">14,04°</td><td dir="ltr">25,0 %</td><td dir="ltr">1,031</td></tr><tr><td>4/12</td><td dir="ltr">18,43°</td><td dir="ltr">33,3 %</td><td dir="ltr">1,054</td></tr><tr><td>5/12</td><td dir="ltr">22,62°</td><td dir="ltr">41,7 %</td><td dir="ltr">1,083</td></tr><tr><td>6/12</td><td dir="ltr">26,57°</td><td dir="ltr">50,0 %</td><td dir="ltr">1,118</td></tr><tr><td>7/12</td><td dir="ltr">30,26°</td><td dir="ltr">58,3 %</td><td dir="ltr">1,158</td></tr><tr><td>8/12</td><td dir="ltr">33,69°</td><td dir="ltr">66,7 %</td><td dir="ltr">1,202</td></tr><tr><td>9/12</td><td dir="ltr">36,87°</td><td dir="ltr">75,0 %</td><td dir="ltr">1,250</td></tr><tr><td>10/12</td><td dir="ltr">39,81°</td><td dir="ltr">83,3 %</td><td dir="ltr">1,302</td></tr><tr><td>11/12</td><td dir="ltr">42,51°</td><td dir="ltr">91,7 %</td><td dir="ltr">1,357</td></tr><tr><td>12/12</td><td dir="ltr">45,00°</td><td dir="ltr">100,0 %</td><td dir="ltr">1,414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Comment convertir une pente en degrés ?</div><div class="faq-a">Angle = arctan(hauteur ÷ distance) ; pour X/12, arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le coefficient de pente ?</div><div class="faq-a">√(hauteur² + distance²) ÷ distance — 1,118 pour 6/12.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle pente fait 45 degrés ?</div><div class="faq-a">12/12, soit 100 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la surface d’un toit à partir de la surface au sol et de la pente ?</div><div class="faq-a">Multipliez l’emprise, débords compris, par le coefficient de pente. À 30°, il vaut 1 ÷ cos 30° ≈ 1,1547 : 120 m² d’emprise donnent environ 138,56 m² de toiture, soit 152,42 m² avec 10 % de chutes. À 45°, le coefficient est d’environ 1,414.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de pente de toit","item":"https://calcrely.com/fr/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de pente de toit","url":"https://calcrely.com/fr/roof-pitch-calculator.html","description":"Calculateur de pente de toit gratuit : convertissez hauteur et distance en pente X/12, en degrés et en pourcentage, avec coefficient de pente.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel angle pour une pente 6/12 ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 26,57 degrés, soit 50 %."}}, {"@type": "Question", "name": "Comment convertir une pente en degrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Angle = arctan(hauteur ÷ distance) ; pour X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Qu’est-ce que le coefficient de pente ?", "acceptedAnswer": {"@type": "Answer", "text": "√(hauteur² + distance²) ÷ distance — 1,118 pour 6/12."}}, {"@type": "Question", "name": "Quelle pente fait 45 degrés ?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, soit 100 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de pente de toit","item":"https://calcrely.com/fr/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de pente de toit","url":"https://calcrely.com/fr/roof-pitch-calculator.html","description":"Calculateur de pente de toit gratuit : convertissez hauteur et distance en pente X/12, en degrés et en pourcentage, avec coefficient de pente.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel angle pour une pente 6/12 ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 26,57 degrés, soit 50 %."}}, {"@type": "Question", "name": "Comment convertir une pente en degrés ?", "acceptedAnswer": {"@type": "Answer", "text": "Angle = arctan(hauteur ÷ distance) ; pour X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Qu’est-ce que le coefficient de pente ?", "acceptedAnswer": {"@type": "Answer", "text": "√(hauteur² + distance²) ÷ distance — 1,118 pour 6/12."}}, {"@type": "Question", "name": "Quelle pente fait 45 degrés ?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, soit 100 %."}}, {"@type": "Question", "name": "Comment calculer la surface d’un toit à partir de la surface au sol et de la pente ?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliez l’emprise, débords compris, par le coefficient de pente. À 30°, il vaut 1 ÷ cos 30° ≈ 1,1547 : 120 m² d’emprise donnent environ 138,56 m² de toiture, soit 152,42 m² avec 10 % de chutes. À 45°, le coefficient est d’environ 1,414."}}]}</script>
 </body>
 </html>

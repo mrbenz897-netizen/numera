@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6M12 2v3"/></svg></div>
   <h1>Calculadora de contagem regressiva</h1>
   <p>Quantos dias faltam para seu aniversário, casamento, férias, prova ou Ano-Novo? Escolha a data e veja a contagem em dias, em semanas e dias, em meses e dias e em dias úteis, com um relógio que conta até a meia-noite no início do dia do evento.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="cdn">
@@ -119,6 +119,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Dias = data do evento − hoje (dias corridos, sem contar hoje). Semanas = dias ÷ 7, com o resto em dias. Meses = meses completos a partir de hoje e depois os dias restantes (fins de mês ajustados, ex.: 31 jan → 28 fev). Dias úteis = segundas a sextas depois de hoje até o dia do evento, inclusive; feriados não são descontados.</span></p>
 </div>
+
+<!--cdb-->
+<div class="calc" id="cdb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Quantos dias faltam para uma data anual (aniversário, festa)</h2></div>
+  <p class="desc">Contagem regressiva para uma data que se repete todo ano – aniversário, bodas ou Natal – sem digitar o ano. Inclua o ano de início para ver qual aniversário está chegando.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdbM">Mês</label><select id="cdbM"><option value="1">janeiro</option><option value="2">fevereiro</option><option value="3">março</option><option value="4">abril</option><option value="5">maio</option><option value="6">junho</option><option value="7">julho</option><option value="8">agosto</option><option value="9">setembro</option><option value="10">outubro</option><option value="11">novembro</option><option value="12" selected>dezembro</option></select></div>
+    <div class="field"><label for="cdbD">Dia</label><input id="cdbD" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="cdbY">Ano de início (opcional)</label><input id="cdbY" type="number" step="1" min="0" value="" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Dias que faltam</span><span class="big" id="cdbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Próxima data</span><b id="cdbDate">—</b></div>
+    <div class="rrow"><span>Em semanas e dias</span><b id="cdbWk">—</b></div>
+    <div class="rrow"><span>Anos completos nesse dia</span><b id="cdbAge" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A ferramenta usa a data de hoje do seu aparelho, encontra a próxima vez que o mês e o dia escolhidos acontecem (este ano, se ainda não passou; senão, no próximo) e conta os dias. Um 29 de fevereiro conta até o próximo ano bissexto.</span></p>
+  <div hidden><span data-tr="cdbToday">Hoje!</span><span data-tr="cdbW">semanas</span><span data-tr="cdbDd">dias</span></div>
+</div>
+<!--/cdb-->
 
 <article class="article"><div class="article-body">
   <h2>Contando os dias até o evento</h2>
@@ -142,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">A contagem inclui hoje?</div><div class="faq-a">Não. Conta os dias corridos depois de hoje até o dia do evento, inclusive.</div></div>
   <div class="faq-item"><div class="faq-q">Os feriados são descontados dos dias úteis?</div><div class="faq-a">Não. Dias úteis são só de segunda a sexta; desconte os feriados manualmente.</div></div>
   <div class="faq-item"><div class="faq-q">Posso contar desde uma data passada?</div><div class="faq-a">Sim. Escolha uma data passada e o resultado mostra há quantos dias foi.</div></div>
+  <div class="faq-item"><div class="faq-q">Quantos dias faltam para o meu aniversário?</div><div class="faq-a">Escolha o mês e o dia do seu aniversário: a ferramenta encontra a próxima ocorrência e conta os dias a partir de hoje, sem digitar o ano. Inclua o ano de nascimento para ver quantos anos você fará. Por exemplo, de 1º de dezembro até o Natal faltam 24 dias.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -183,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de contagem regressiva","item":"https://calcrely.com/pt/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de contagem regressiva","url":"https://calcrely.com/pt/countdown-calculator.html","description":"Contagem regressiva grátis: escolha uma data para ver quantos dias faltam para aniversário, casamento, férias, prova ou Ano-Novo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias faltam para o Ano-Novo?", "acceptedAnswer": {"@type": "Answer", "text": "Deixe a data padrão (próximo 1º de janeiro) e a calculadora mostra dias, semanas e o cronômetro a partir de hoje."}}, {"@type": "Question", "name": "A contagem inclui hoje?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Conta os dias corridos depois de hoje até o dia do evento, inclusive."}}, {"@type": "Question", "name": "Os feriados são descontados dos dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Dias úteis são só de segunda a sexta; desconte os feriados manualmente."}}, {"@type": "Question", "name": "Posso contar desde uma data passada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha uma data passada e o resultado mostra há quantos dias foi."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de contagem regressiva","item":"https://calcrely.com/pt/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de contagem regressiva","url":"https://calcrely.com/pt/countdown-calculator.html","description":"Contagem regressiva grátis: escolha uma data para ver quantos dias faltam para aniversário, casamento, férias, prova ou Ano-Novo.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos dias faltam para o Ano-Novo?", "acceptedAnswer": {"@type": "Answer", "text": "Deixe a data padrão (próximo 1º de janeiro) e a calculadora mostra dias, semanas e o cronômetro a partir de hoje."}}, {"@type": "Question", "name": "A contagem inclui hoje?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Conta os dias corridos depois de hoje até o dia do evento, inclusive."}}, {"@type": "Question", "name": "Os feriados são descontados dos dias úteis?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Dias úteis são só de segunda a sexta; desconte os feriados manualmente."}}, {"@type": "Question", "name": "Posso contar desde uma data passada?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha uma data passada e o resultado mostra há quantos dias foi."}}, {"@type": "Question", "name": "Quantos dias faltam para o meu aniversário?", "acceptedAnswer": {"@type": "Answer", "text": "Escolha o mês e o dia do seu aniversário: a ferramenta encontra a próxima ocorrência e conta os dias a partir de hoje, sem digitar o ano. Inclua o ano de nascimento para ver quantos anos você fará. Por exemplo, de 1º de dezembro até o Natal faltam 24 dias."}}]}</script>
 </body>
 </html>

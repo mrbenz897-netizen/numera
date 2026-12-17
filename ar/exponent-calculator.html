@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-12M4 8l7 12"/><path d="M15 6.5a2 2 0 1 1 3.4 1.4L15 11h4"/></svg></div>
   <h1>حاسبة الأسس (القوى)</h1>
   <p>احسب <span dir="ltr" style="white-space:nowrap">aⁿ</span> لأي أساس وأي أس — صحيح أو سالب أو كسري — واعرض الإجابة بالصيغة العادية والعلمية، مع الأرقام الدقيقة للقوى الصحيحة الكبيرة مثل <span dir="ltr" style="white-space:nowrap">2¹⁰⁰</span>.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="exn">
@@ -120,6 +120,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span><span dir="ltr" style="white-space:nowrap">aⁿ</span> يعني ضرب a في نفسه n مرة <span dir="ltr" style="white-space:nowrap">(2⁵ = 2 × 2 × 2 × 2 × 2 = 32)</span>. الأس السالب: <span dir="ltr" style="white-space:nowrap">a⁻ⁿ = 1 ÷ aⁿ</span>. الأس الكسري: <span dir="ltr" style="white-space:nowrap">a^(1/n)</span> هو الجذر النوني، فمثلًا <span dir="ltr" style="white-space:nowrap">9^0.5 = 3</span>. و<span dir="ltr" style="white-space:nowrap">a⁰ = 1</span>. وتعتمد الصيغة العلمية على <span dir="ltr" style="white-space:nowrap">log₁₀|aⁿ| = n × log₁₀|a|</span>، مما يحفظ دقة النتائج الكبيرة جدًا والصغيرة جدًا في نحو 10 أرقام معنوية.</span></p>
 </div>
+
+<!--exh-->
+<div class="calc" id="exh">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>إيجاد الأس المجهول</h2></div>
+  <p class="desc">تعرف الأساس والناتج ولا تعرف الأس؟ مثلًا 2 أُسّ كم يساوي 1000؟ أدخل الاثنين لتعرف الأس.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="exhB">الأساس</label><input id="exhB" type="number" step="any" min="0" value="2" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="exhY">الناتج</label><input id="exhY" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الأس</span><span class="big" id="exhX" dir="ltr">—</span></div>
+    <div class="rrow"><span>أقرب قوة صحيحة أقل</span><b id="exhLo" dir="ltr">—</b></div>
+    <div class="rrow"><span>أقرب قوة صحيحة أكبر</span><b id="exhHi" dir="ltr">—</b></div>
+    <div class="rrow"><span>اللوغاريتم العشري للناتج</span><b id="exhL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="exhMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>بأخذ اللوغاريتم للطرفين يكون الأس = لوغاريتم الناتج ÷ لوغاريتم الأساس، بشرط استخدام نفس نوع اللوغاريتم في البسط والمقام. ويجب أن يكون الأساس موجبًا ولا يساوي 1، وأن يكون الناتج موجبًا.</span></p>
+</div>
+<!--/exh-->
 
 <article class="article"><div class="article-body">
   <h2>قواعد الأسس</h2>
@@ -143,6 +163,7 @@
   <div class="faq-item"><div class="faq-q">ماذا يعني الأس السالب؟</div><div class="faq-a">يعني المقلوب: ⁦a⁻ⁿ = 1 ÷ aⁿ⁩، فمثلًا ⁦2⁻³ = 1/8 = 0.125⁩.</div></div>
   <div class="faq-item"><div class="faq-q">ما الأس الكسري؟</div><div class="faq-a">هو جذر: ⁦a^(1/2) = √a⁩ و⁦a^(1/3) = ∛a⁩، فيكون ⁦16^0.5 = 4⁩ و⁦8^(1/3) = 2⁩.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا يساوي أي عدد أس صفر واحدًا؟</div><div class="faq-a">لأن ⁦aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰⁩، وأي عدد غير صفري مقسومًا على نفسه يساوي 1.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أجد الأس إذا عرفت الأساس والناتج؟</div><div class="faq-a">اقسم اللوغاريتمين: الأس = لوغاريتم الناتج ÷ لوغاريتم الأساس. فإذا كان 2 أُسّ س = 1000 فإن س = 3 ÷ <span dir="ltr">0.30103</span> أي نحو <span dir="ltr">9.9658</span>، بين 512 و1024. وإذا كان <span dir="ltr">1.05</span> أُسّ س = 2 فإن س نحو <span dir="ltr">14.21</span>، أي أن المال الذي ينمو 5% سنويًا يتضاعف في أكثر قليلًا من 14 سنة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -184,7 +205,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الأسس (القوى)","item":"https://calcrely.com/ar/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة الأسس (القوى)","url":"https://calcrely.com/ar/exponent-calculator.html","description":"حاسبة الأسس مجانًا: ارفع أي أساس لأي أس، حتى السالب والكسري، مع الصيغة العلمية والقيمة الصحيحة الدقيقة واللوغاريتم العشري.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يساوي 2 أس 10؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦2¹⁰ = 1,024⁩."}}, {"@type": "Question", "name": "ماذا يعني الأس السالب؟", "acceptedAnswer": {"@type": "Answer", "text": "يعني المقلوب: ⁦a⁻ⁿ = 1 ÷ aⁿ⁩، فمثلًا ⁦2⁻³ = 1/8 = 0.125⁩."}}, {"@type": "Question", "name": "ما الأس الكسري؟", "acceptedAnswer": {"@type": "Answer", "text": "هو جذر: ⁦a^(1/2) = √a⁩ و⁦a^(1/3) = ∛a⁩، فيكون ⁦16^0.5 = 4⁩ و⁦8^(1/3) = 2⁩."}}, {"@type": "Question", "name": "لماذا يساوي أي عدد أس صفر واحدًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن ⁦aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰⁩، وأي عدد غير صفري مقسومًا على نفسه يساوي 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الأسس (القوى)","item":"https://calcrely.com/ar/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الأسس (القوى)","url":"https://calcrely.com/ar/exponent-calculator.html","description":"حاسبة الأسس مجانًا: ارفع أي أساس لأي أس، حتى السالب والكسري، مع الصيغة العلمية والقيمة الصحيحة الدقيقة واللوغاريتم العشري.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يساوي 2 أس 10؟", "acceptedAnswer": {"@type": "Answer", "text": "⁦2¹⁰ = 1,024⁩."}}, {"@type": "Question", "name": "ماذا يعني الأس السالب؟", "acceptedAnswer": {"@type": "Answer", "text": "يعني المقلوب: ⁦a⁻ⁿ = 1 ÷ aⁿ⁩، فمثلًا ⁦2⁻³ = 1/8 = 0.125⁩."}}, {"@type": "Question", "name": "ما الأس الكسري؟", "acceptedAnswer": {"@type": "Answer", "text": "هو جذر: ⁦a^(1/2) = √a⁩ و⁦a^(1/3) = ∛a⁩، فيكون ⁦16^0.5 = 4⁩ و⁦8^(1/3) = 2⁩."}}, {"@type": "Question", "name": "لماذا يساوي أي عدد أس صفر واحدًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن ⁦aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰⁩، وأي عدد غير صفري مقسومًا على نفسه يساوي 1."}}, {"@type": "Question", "name": "كيف أجد الأس إذا عرفت الأساس والناتج؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم اللوغاريتمين: الأس = لوغاريتم الناتج ÷ لوغاريتم الأساس. فإذا كان 2 أُسّ س = 1000 فإن س = 3 ÷ 0.30103 أي نحو 9.9658، بين 512 و1024. وإذا كان 1.05 أُسّ س = 2 فإن س نحو 14.21، أي أن المال الذي ينمو 5% سنويًا يتضاعف في أكثر قليلًا من 14 سنة."}}]}</script>
 </body>
 </html>

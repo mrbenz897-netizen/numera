@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></div>
   <h1>Бросок кубиков и вероятности</h1>
   <p>Выберите количество кубиков, тип (от d4 до d100) и необязательный модификатор, например +2, и нажмите «Бросить». Ниже — точная вероятность нужной суммы, среднее и самая вероятная сумма.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="dice">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый кубик бросается через crypto.getRandomValues с методом отбраковки, поэтому все грани равновероятны. Вероятности точные: распределение суммы строится последовательным объединением кубиков (свёртка). Среднее = кубики × (грани + 1) ÷ 2 + модификатор.</span></p>
 </div>
 
+<!--dcp-->
+<div class="calc" id="dcp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Вероятность выпадения нужного числа</h2></div>
+  <p class="desc">Каковы шансы, что выпадет хотя бы одна шестёрка? Укажите число кубиков, количество граней и сколько раз должна выпасть выбранная грань.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dcpN">Число кубиков (или бросков)</label><input id="dcpN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dcpS">Граней у кубика</label><input id="dcpS" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="dcpK">Не меньше стольких раз</label><input id="dcpK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Вероятность не меньше стольких</span><span class="big" id="dcpP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Примерно 1 из</span><b id="dcpO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ожидаемое число выпадений</span><b id="dcpE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Вероятность ни одного</span><b id="dcpZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dcpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый кубик показывает выбранную грань с вероятностью p = 1 ÷ граней. Вероятность ровно k выпадений на n кубиках равна C(n,k)·p^k·(1−p)^(n−k); инструмент суммирует от вашего k до n. При k = 1 это просто 1 − (1 − p)^n.</span></p>
+</div>
+<!--/dcp-->
+
 <article class="article"><div class="article-body">
   <h2>Честный бросок в браузере</h2>
   <p>Инструмент использует Web Crypto API (crypto.getRandomValues) — криптографически стойкий источник случайности браузера — и отбрасывает значения, которые сделали бы некоторые грани чуть вероятнее (метод отбраковки). Ничего не отправляется на сервер; бросок показывается по кубикам с модификатором, например 4 + 2 + 3 = 9.</p>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Какова вероятность выбросить 7 двумя кубиками?</div><div class="faq-a">6 из 36, около 16,67 %. Это самая вероятная сумма для 2d6.</div></div>
   <div class="faq-item"><div class="faq-q">Каково среднее значение 3d6?</div><div class="faq-a">3 × (6 + 1) ÷ 2 = 10,5.</div></div>
   <div class="faq-item"><div class="faq-q">Что означает 2d6+3?</div><div class="faq-a">Бросить два шестигранных кубика, сложить и прибавить 3: количество = 2, тип = d6, модификатор = 3.</div></div>
+  <div class="faq-item"><div class="faq-q">Какова вероятность выбросить хотя бы одну 6 на 4 кубиках?</div><div class="faq-a">1 − (5/6)^4 = 1 − 625/1296 ≈ 51,77 % — чуть лучше, чем подбросить монету. На 2 кубиках — 11/36 ≈ 30,56 %, а в среднем на 4 кубиках выпадает 4 ÷ 6 ≈ 0,67 шестёрки.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Бросок кубиков и вероятности","item":"https://calcrely.com/ru/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Бросок кубиков и вероятности","url":"https://calcrely.com/ru/dice-roller.html","description":"Бесплатный бросок кубиков онлайн: до 30 кубиков от 4 до 100 граней с модификатором, криптографический генератор случайных чисел.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Этот бросок действительно случайный?", "acceptedAnswer": {"@type": "Answer", "text": "Да: используется криптографический генератор браузера (Web Crypto) с методом отбраковки, поэтому у каждой грани одинаковый шанс в каждом броске."}}, {"@type": "Question", "name": "Какова вероятность выбросить 7 двумя кубиками?", "acceptedAnswer": {"@type": "Answer", "text": "6 из 36, около 16,67 %. Это самая вероятная сумма для 2d6."}}, {"@type": "Question", "name": "Каково среднее значение 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10,5."}}, {"@type": "Question", "name": "Что означает 2d6+3?", "acceptedAnswer": {"@type": "Answer", "text": "Бросить два шестигранных кубика, сложить и прибавить 3: количество = 2, тип = d6, модификатор = 3."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Бросок кубиков и вероятности","item":"https://calcrely.com/ru/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Бросок кубиков и вероятности","url":"https://calcrely.com/ru/dice-roller.html","description":"Бесплатный бросок кубиков онлайн: до 30 кубиков от 4 до 100 граней с модификатором, криптографический генератор случайных чисел.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Этот бросок действительно случайный?", "acceptedAnswer": {"@type": "Answer", "text": "Да: используется криптографический генератор браузера (Web Crypto) с методом отбраковки, поэтому у каждой грани одинаковый шанс в каждом броске."}}, {"@type": "Question", "name": "Какова вероятность выбросить 7 двумя кубиками?", "acceptedAnswer": {"@type": "Answer", "text": "6 из 36, около 16,67 %. Это самая вероятная сумма для 2d6."}}, {"@type": "Question", "name": "Каково среднее значение 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10,5."}}, {"@type": "Question", "name": "Что означает 2d6+3?", "acceptedAnswer": {"@type": "Answer", "text": "Бросить два шестигранных кубика, сложить и прибавить 3: количество = 2, тип = d6, модификатор = 3."}}, {"@type": "Question", "name": "Какова вероятность выбросить хотя бы одну 6 на 4 кубиках?", "acceptedAnswer": {"@type": "Answer", "text": "1 − (5/6)^4 = 1 − 625/1296 ≈ 51,77 % — чуть лучше, чем подбросить монету. На 2 кубиках — 11/36 ≈ 30,56 %, а в среднем на 4 кубиках выпадает 4 ÷ 6 ≈ 0,67 шестёрки."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M12 4v16"/></svg></div>
   <h1>Conversor de feddan (feddan, kirat, sahm)</h1>
   <p>Converta áreas de terreno egípcias entre feddan, kirat e sahm e as unidades métricas e imperiais usadas em contratos e plantas: metros quadrados, hectares, acres e pés quadrados, nos dois sentidos.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="fdn">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>1 feddan = 24 kirat = 576 sahm = 4.200 m²; 1 kirat = 175 m²; 1 sahm = 4.200 ÷ 576 ≈ 7,2917 m². Área em m² = feddan × 4.200 + kirat × 175 + sahm × 7,2917. 1 hectare = 10.000 m²; 1 acre = 43.560 ft² = 4.046,856 m²; 1 ft² = 0,09290304 m².</span></p>
 </div>
 
+<!--fdp-->
+<div class="calc" id="fdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Preço do terreno por feddan, kirat e metro quadrado</h2></div>
+  <p class="desc">Comparando ofertas de terreno com preços em unidades diferentes? Informe a área, a unidade e o preço total para ver o preço por m², kirat, feddan e sahm.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdpA">Área do terreno</label><input id="fdpA" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="fdpU">Unidade</label><select id="fdpU"><option value="fed">Feddan</option><option value="kir" selected>Kirat</option><option value="m2">Metro quadrado</option></select></div>
+    <div class="field"><label for="fdpP">Preço total</label><input id="fdpP" type="number" step="any" min="0" value="350000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Preço por m²</span><span class="big" id="fdpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Preço por kirat</span><b id="fdpK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Preço por feddan</span><b id="fdpF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Preço por sahm</span><b id="fdpS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A área é primeiro convertida em m² (1 feddan = 24 kirats = 4.200 m², 1 kirat = 24 sahms = 175 m², 1 sahm ≈ 7,29 m²). Preço por m² = preço total ÷ área; os outros preços multiplicam esse valor pelo tamanho de cada unidade.</span></p>
+</div>
+<!--/fdp-->
+
 <article class="article"><div class="article-body">
   <h2>Feddan, kirat e sahm em outras unidades</h2>
   <p>Valores arredondados para exibição.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Unidade</th><th>Metros quadrados</th><th>Feddan</th><th>Acres</th></tr></thead><tbody><tr><td>1 feddan</td><td dir="ltr">4.200,00</td><td dir="ltr">1,000000</td><td dir="ltr">1,037843</td></tr><tr><td>1 kirat</td><td dir="ltr">175,00</td><td dir="ltr">0,041667</td><td dir="ltr">0,043243</td></tr><tr><td>1 sahm</td><td dir="ltr">7,29</td><td dir="ltr">0,001736</td><td dir="ltr">0,001802</td></tr><tr><td>1 acre</td><td dir="ltr">4.046,86</td><td dir="ltr">0,963537</td><td dir="ltr">1,000000</td></tr><tr><td>1 hectare</td><td dir="ltr">10.000,00</td><td dir="ltr">2,380952</td><td dir="ltr">2,471054</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Quantos kirat tem um feddan?</div><div class="faq-a">Um feddan tem 24 kirat, e um kirat tem 175 m². Cada kirat tem 24 sahm, então um feddan tem 576 sahm.</div></div>
   <div class="faq-item"><div class="faq-q">Quantos acres tem um feddan?</div><div class="faq-a">Um feddan tem cerca de 1,0378 acre (4.200 ÷ 4.046,856), um pouco mais que um acre.</div></div>
   <div class="faq-item"><div class="faq-q">Como converter metros quadrados em feddans?</div><div class="faq-a">Divida por 4.200. Exemplo: 10.000 m² ÷ 4.200 = 2,381 feddans, ou seja, 2 feddans, 9 kirat e 3,43 sahm.</div></div>
+  <div class="faq-item"><div class="faq-q">Como converter o preço por kirat em preço por metro quadrado?</div><div class="faq-a">Divida o preço do kirat por 175, pois um kirat tem 175 m². Um terreno de 2 kirats (350 m²) por 350.000 custa 1.000 por m², ou seja, 175.000 por kirat, 4.200.000 por feddan e cerca de 7.291,67 por sahm.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -187,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Conversor de feddan (feddan, kirat, sahm)","item":"https://calcrely.com/pt/feddan-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Conversor de feddan (feddan, kirat, sahm)","url":"https://calcrely.com/pt/feddan-converter.html","description":"Conversor de feddan grátis: converta feddan, kirat e sahm egípcios em metros quadrados, hectares, acres e pés quadrados, ou qualquer área em feddan.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos metros quadrados tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem 4.200 metros quadrados, ou 0,42 hectare."}}, {"@type": "Question", "name": "Quantos kirat tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem 24 kirat, e um kirat tem 175 m². Cada kirat tem 24 sahm, então um feddan tem 576 sahm."}}, {"@type": "Question", "name": "Quantos acres tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem cerca de 1,0378 acre (4.200 ÷ 4.046,856), um pouco mais que um acre."}}, {"@type": "Question", "name": "Como converter metros quadrados em feddans?", "acceptedAnswer": {"@type": "Answer", "text": "Divida por 4.200. Exemplo: 10.000 m² ÷ 4.200 = 2,381 feddans, ou seja, 2 feddans, 9 kirat e 3,43 sahm."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Conversor de feddan (feddan, kirat, sahm)","item":"https://calcrely.com/pt/feddan-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Conversor de feddan (feddan, kirat, sahm)","url":"https://calcrely.com/pt/feddan-converter.html","description":"Conversor de feddan grátis: converta feddan, kirat e sahm egípcios em metros quadrados, hectares, acres e pés quadrados, ou qualquer área em feddan.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quantos metros quadrados tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem 4.200 metros quadrados, ou 0,42 hectare."}}, {"@type": "Question", "name": "Quantos kirat tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem 24 kirat, e um kirat tem 175 m². Cada kirat tem 24 sahm, então um feddan tem 576 sahm."}}, {"@type": "Question", "name": "Quantos acres tem um feddan?", "acceptedAnswer": {"@type": "Answer", "text": "Um feddan tem cerca de 1,0378 acre (4.200 ÷ 4.046,856), um pouco mais que um acre."}}, {"@type": "Question", "name": "Como converter metros quadrados em feddans?", "acceptedAnswer": {"@type": "Answer", "text": "Divida por 4.200. Exemplo: 10.000 m² ÷ 4.200 = 2,381 feddans, ou seja, 2 feddans, 9 kirat e 3,43 sahm."}}, {"@type": "Question", "name": "Como converter o preço por kirat em preço por metro quadrado?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o preço do kirat por 175, pois um kirat tem 175 m². Um terreno de 2 kirats (350 m²) por 350.000 custa 1.000 por m², ou seja, 175.000 por kirat, 4.200.000 por feddan e cerca de 7.291,67 por sahm."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>Калькулятор круга</h1>
   <p>Знаете одну величину круга и нужны остальные? Введите радиус, диаметр, длину окружности или площадь — калькулятор найдёт оставшиеся три. Измерили круглый стол рулеткой или знаете только площадь круглой комнаты? Начните с того, что есть.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Последнее обновление: 12 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Всё следует из радиуса r: d = 2r, C = 2πr = πd и S = πr². Обратно: r = d ÷ 2, r = C ÷ (2π) и r = √(S ÷ π). Используется π ≈ 3,14159265 с полной точностью; округляется только вывод.</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Длина дуги, площадь сектора и хорда</h2></div>
+  <p class="desc">Работаете с частью круга — куском пиццы, изогнутой дорожкой или аркой? Введите радиус и центральный угол в градусах.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">Радиус</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="ciaA">Центральный угол (градусы)</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Длина дуги</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>Площадь сектора</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>Длина хорды</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Площадь сегмента</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>При θ в радианах (θ = градусы × π ÷ 180): дуга = r·θ, сектор = ½·r²·θ, хорда = 2r·sin(θ/2), сегмент = сектор − ½·r²·sin θ. Длины — в единицах радиуса, площади — в их квадрате.</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>Размеры круга для типичных радиусов</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Как найти радиус по длине окружности?</div><div class="faq-a">Разделите длину окружности на 2π. При C = 10 м радиус r = 1,5915 м.</div></div>
   <div class="faq-item"><div class="faq-q">Как найти диаметр по площади?</div><div class="faq-a">d = 2 × √(S ÷ π). Площадь 100 см² даёт диаметр 11,284 см.</div></div>
   <div class="faq-item"><div class="faq-q">Какова длина окружности радиусом 5?</div><div class="faq-a">C = 2π × 5 = 31,416 в тех же единицах.</div></div>
+  <div class="faq-item"><div class="faq-q">Как найти длину дуги и площадь сектора?</div><div class="faq-a">Переведите угол в радианы, затем дуга = r × θ, сектор = ½ × r² × θ. При r = 10 и 60°: θ = π/3 ≈ 1,0472, дуга ≈ 10,472, площадь сектора ≈ 52,36. Хорда равна 2 × 10 × sin 30° = 10, а сегмент между хордой и дугой ≈ 9,06.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор круга","item":"https://calcrely.com/ru/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Калькулятор круга","url":"https://calcrely.com/ru/circle-calculator.html","description":"Бесплатный калькулятор круга: введите радиус, диаметр, длину окружности или площадь и сразу получите остальные три величины.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти площадь круга по диаметру?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите диаметр на 2, чтобы получить радиус, затем S = πr². Круг диаметром 10 см: r = 5 см, S = 78,54 см²."}}, {"@type": "Question", "name": "Как найти радиус по длине окружности?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите длину окружности на 2π. При C = 10 м радиус r = 1,5915 м."}}, {"@type": "Question", "name": "Как найти диаметр по площади?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(S ÷ π). Площадь 100 см² даёт диаметр 11,284 см."}}, {"@type": "Question", "name": "Какова длина окружности радиусом 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 в тех же единицах."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор круга","item":"https://calcrely.com/ru/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор круга","url":"https://calcrely.com/ru/circle-calculator.html","description":"Бесплатный калькулятор круга: введите радиус, диаметр, длину окружности или площадь и сразу получите остальные три величины.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как найти площадь круга по диаметру?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите диаметр на 2, чтобы получить радиус, затем S = πr². Круг диаметром 10 см: r = 5 см, S = 78,54 см²."}}, {"@type": "Question", "name": "Как найти радиус по длине окружности?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите длину окружности на 2π. При C = 10 м радиус r = 1,5915 м."}}, {"@type": "Question", "name": "Как найти диаметр по площади?", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(S ÷ π). Площадь 100 см² даёт диаметр 11,284 см."}}, {"@type": "Question", "name": "Какова длина окружности радиусом 5?", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31,416 в тех же единицах."}}, {"@type": "Question", "name": "Как найти длину дуги и площадь сектора?", "acceptedAnswer": {"@type": "Answer", "text": "Переведите угол в радианы, затем дуга = r × θ, сектор = ½ × r² × θ. При r = 10 и 60°: θ = π/3 ≈ 1,0472, дуга ≈ 10,472, площадь сектора ≈ 52,36. Хорда равна 2 × 10 × sin 30° = 10, а сегмент между хордой и дугой ≈ 9,06."}}]}</script>
 </body>
 </html>

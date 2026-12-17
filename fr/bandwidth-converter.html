@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
   <h1>Convertisseur de débit (bande passante)</h1>
   <p>Les offres Internet sont vendues en mégabits par seconde (Mbit/s), mais les téléchargements affichent des mégaoctets par seconde (Mo/s) ou Mio/s. Ce convertisseur passe des bits aux octets et montre le volume maximal par heure, jour et mois.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="bwc">
@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La valeur est convertie en bits par seconde : 1 octet = 8 bits ; préfixes décimaux k, M, G, T = 10³, 10⁶, 10⁹, 10¹² ; préfixes binaires Ki, Mi, Gi = 2¹⁰, 2²⁰, 2³⁰. Données par heure = octets par seconde × 3 600 (en Go = 10⁹ octets) ; par jour × 86 400 ; sur 30 jours × 2 592 000 (en To = 10¹² octets). Résultats à six chiffres significatifs.</span></p>
 </div>
 
+<!--bwd-->
+<div class="calc" id="bwd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Données consommées à un débit donné (Mbit/s en Go)</h2></div>
+  <p class="desc">Combien de votre forfait consomme un streaming ou un téléchargement ? Indiquez le débit en Mbit/s, les heures par jour à ce débit et le nombre de jours.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bwdS">Débit (Mbit/s)</label><input id="bwdS" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="bwdH">Heures par jour à ce débit</label><input id="bwdH" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="bwdD">Jours</label><input id="bwdD" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Données totales</span><span class="big" id="bwdMo" dir="ltr">—</span></div>
+    <div class="rrow"><span>Par heure</span><b id="bwdHr" dir="ltr">—</b></div>
+    <div class="rrow"><span>Par jour</span><b id="bwdDay" dir="ltr">—</b></div>
+    <div class="rrow"><span>Par minute</span><b id="bwdMin" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bwdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Mégaoctets = mégabits ÷ 8. Par heure = Mbit/s × 3600 ÷ 8 Mo, et 1 Go = 1000 Mo (unités décimales, comme chez la plupart des opérateurs). Le résultat suppose que la connexion tourne à ce débit moyen tout le temps.</span></p>
+</div>
+<!--/bwd-->
+
 <article class="article"><div class="article-body">
   <h2>Mégabits et mégaoctets</h2>
   <p>Les débits réseau s’expriment en bits, les tailles de fichiers en octets, et un octet vaut 8 bits. Une offre à 100 Mbit/s transfère donc au plus 12,5 Mo par seconde, soit environ 11,92 Mio/s comme l’affichent de nombreux gestionnaires de téléchargement. Le tableau convertit des débits courants.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Débit de connexion</th><th>MB/s</th><th>MiB/s</th><th>Données par heure à plein débit</th></tr></thead><tbody><tr><td>10 Mbit/s</td><td dir="ltr">1,25</td><td dir="ltr">1,19</td><td dir="ltr">4,5</td></tr><tr><td>50 Mbit/s</td><td dir="ltr">6,25</td><td dir="ltr">5,96</td><td dir="ltr">22,5</td></tr><tr><td>100 Mbit/s</td><td dir="ltr">12,50</td><td dir="ltr">11,92</td><td dir="ltr">45,0</td></tr><tr><td>300 Mbit/s</td><td dir="ltr">37,50</td><td dir="ltr">35,76</td><td dir="ltr">135,0</td></tr><tr><td>500 Mbit/s</td><td dir="ltr">62,50</td><td dir="ltr">59,60</td><td dir="ltr">225,0</td></tr><tr><td>1 000 Mbit/s</td><td dir="ltr">125,00</td><td dir="ltr">119,21</td><td dir="ltr">450,0</td></tr></tbody></table></div>
@@ -150,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Combien de Mbit/s pour 1 Mo/s ?</div><div class="faq-a">8 Mbit/s.</div></div>
   <div class="faq-item"><div class="faq-q">Que signifie Mbit/s ?</div><div class="faq-a">Mégabits par seconde — un million de bits par seconde.</div></div>
   <div class="faq-item"><div class="faq-q">1 Gbit/s = 1000 Mbit/s ?</div><div class="faq-a">Oui. Les préfixes réseau sont décimaux : 1 Gbit/s = 1 000 Mbit/s.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien de données consomme une connexion à 25 Mbit/s par heure ?</div><div class="faq-a">25 × 3600 ÷ 8 = 11 250 Mo, soit environ 11,25 Go par heure à plein débit. Deux heures par jour pendant 30 jours font 675 Go. Un flux à 5 Mbit/s consomme environ 2,25 Go par heure.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -191,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de débit (bande passante)","item":"https://calcrely.com/fr/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Convertisseur de débit (bande passante)","url":"https://calcrely.com/fr/bandwidth-converter.html","description":"Convertisseur gratuit de bande passante et de débit : Mbit/s en Mo/s, Gbit/s, ko/s, Mio/s et plus, avec la quantité de données transférables par heure.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de Mo/s pour 100 Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "12,5 Mo/s (environ 11,92 Mio/s)."}}, {"@type": "Question", "name": "Combien de Mbit/s pour 1 Mo/s ?", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s."}}, {"@type": "Question", "name": "Que signifie Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "Mégabits par seconde — un million de bits par seconde."}}, {"@type": "Question", "name": "1 Gbit/s = 1000 Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les préfixes réseau sont décimaux : 1 Gbit/s = 1 000 Mbit/s."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur de débit (bande passante)","item":"https://calcrely.com/fr/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur de débit (bande passante)","url":"https://calcrely.com/fr/bandwidth-converter.html","description":"Convertisseur gratuit de bande passante et de débit : Mbit/s en Mo/s, Gbit/s, ko/s, Mio/s et plus, avec la quantité de données transférables par heure.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de Mo/s pour 100 Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "12,5 Mo/s (environ 11,92 Mio/s)."}}, {"@type": "Question", "name": "Combien de Mbit/s pour 1 Mo/s ?", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s."}}, {"@type": "Question", "name": "Que signifie Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "Mégabits par seconde — un million de bits par seconde."}}, {"@type": "Question", "name": "1 Gbit/s = 1000 Mbit/s ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les préfixes réseau sont décimaux : 1 Gbit/s = 1 000 Mbit/s."}}, {"@type": "Question", "name": "Combien de données consomme une connexion à 25 Mbit/s par heure ?", "acceptedAnswer": {"@type": "Answer", "text": "25 × 3600 ÷ 8 = 11 250 Mo, soit environ 11,25 Go par heure à plein débit. Deux heures par jour pendant 30 jours font 675 Go. Un flux à 5 Mbit/s consomme environ 2,25 Go par heure."}}]}</script>
 </body>
 </html>

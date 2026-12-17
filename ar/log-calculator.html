@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 19c2-8 5-12 15-13"/></svg></div>
   <h1>حاسبة اللوغاريتم (log وln وlog₂)</h1>
   <p>أدخل عددًا موجبًا وأساسًا، واكتب e للوغاريتم الطبيعي. ستحصل أيضًا على ln وlog₁₀ وlog₂ للعدد نفسه، ومعكوس اللوغاريتم (الأساس مرفوعًا للعدد).</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="lg">
@@ -121,6 +121,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>log_b x = ln x ÷ ln b (قاعدة تغيير الأساس)، بشرط x > 0 وb > 0 وb ≠ 1. والنتائج القريبة من عدد صحيح بأقل من 10⁻¹² تُعرض كعدد صحيح.</span></p>
 </div>
+
+<!--lgx-->
+<div class="calc" id="lgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حل معادلة أسية: الأساس مرفوعًا لأس مجهول</h2></div>
+  <p class="desc">اعرف الأس المجهول: 2 مرفوعًا لأي أس يعطي 1000؟ أدخل الأساس والناتج لتحصل على الأس، ومعه أصغر أس صحيح يبلغ الناتج.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lgxB">الأساس</label><input id="lgxB" type="number" step="any" min="0" value="2" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="lgxY">الناتج</label><input id="lgxY" type="number" step="any" min="0" value="1000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الأس المجهول</span><span class="big" id="lgxX" dir="ltr">—</span></div>
+    <div class="rrow"><span>أصغر أس صحيح يبلغ الناتج</span><b id="lgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>الأساس مرفوعًا لهذا الأس</span><b id="lgxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>خذ اللوغاريتم للطرفين: الأس = لوغاريتم الناتج ÷ لوغاريتم الأساس، وهي قاعدة تغيير الأساس. ويجب أن يكون الأساس موجبًا ومختلفًا عن 1، والناتج موجبًا. والأس الصحيح مفيد لأسئلة مثل: كم مرة يتضاعف العدد حتى يبلغ 1000؟</span></p>
+  <div hidden><span data-tr="lgxErr">يجب أن يكون الأساس موجبًا ولا يساوي 1، وأن يكون الناتج موجبًا.</span></div>
+</div>
+<!--/lgx-->
 
 <article class="article"><div class="article-body">
   <h2>ما معنى اللوغاريتم؟</h2>
@@ -144,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">ما الفرق بين log وln؟</div><div class="faq-a">log تعني عادة الأساس 10، وln تعني الأساس e (≈ 2.71828). والتحويل: ln x = log₁₀ x × ln 10 ≈ 2.302585 × log₁₀ x.</div></div>
   <div class="faq-item"><div class="faq-q">هل يوجد لوغاريتم لعدد سالب أو للصفر؟</div><div class="faq-a">ليس في الأعداد الحقيقية؛ اللوغاريتم معرَّف فقط عندما x > 0.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحسب اللوغاريتم للأساس 2 بدون زر log₂؟</div><div class="faq-a">بقاعدة تغيير الأساس: log₂ x = ln x ÷ ln 2، فمثلًا log₂ 1024 = 10.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحل المعادلة <span dir="ltr">2ˣ = 1000</span>؟</div><div class="faq-a">خذ اللوغاريتم للطرفين: الأس = لوغاريتم 1000 ÷ لوغاريتم 2 = 3 ÷ 0.30103 ≈ 9.9658. أي يجب رفع 2 للأس 9.97 تقريبًا لنصل إلى 1000، وأول أس صحيح يتجاوزه هو 10 لأن <span dir="ltr">2¹⁰ = 1024</span>. وبالطريقة نفسها نحل <span dir="ltr">1.05ˣ = 2</span> فنجد نحو 14.21، وهي سنوات تضاعف المبلغ بعائد 5٪.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة اللوغاريتم (log وln وlog₂)","item":"https://calcrely.com/ar/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة اللوغاريتم (log وln وlog₂)","url":"https://calcrely.com/ar/log-calculator.html","description":"حاسبة لوغاريتم مجانية: احسب اللوغاريتم للأساس 10 واللوغاريتم الطبيعي ln وللأساس 2 أو لأي أساس، مع معكوس اللوغاريتم وقاعدة تغيير الأساس وأمثلة محلولة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم لوغاريتم 1000 للأساس 10؟", "acceptedAnswer": {"@type": "Answer", "text": "3، لأن 10³ = 1000."}}, {"@type": "Question", "name": "ما الفرق بين log وln؟", "acceptedAnswer": {"@type": "Answer", "text": "log تعني عادة الأساس 10، وln تعني الأساس e (≈ 2.71828). والتحويل: ln x = log₁₀ x × ln 10 ≈ 2.302585 × log₁₀ x."}}, {"@type": "Question", "name": "هل يوجد لوغاريتم لعدد سالب أو للصفر؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس في الأعداد الحقيقية؛ اللوغاريتم معرَّف فقط عندما x > 0."}}, {"@type": "Question", "name": "كيف أحسب اللوغاريتم للأساس 2 بدون زر log₂؟", "acceptedAnswer": {"@type": "Answer", "text": "بقاعدة تغيير الأساس: log₂ x = ln x ÷ ln 2، فمثلًا log₂ 1024 = 10."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة اللوغاريتم (log وln وlog₂)","item":"https://calcrely.com/ar/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة اللوغاريتم (log وln وlog₂)","url":"https://calcrely.com/ar/log-calculator.html","description":"حاسبة لوغاريتم مجانية: احسب اللوغاريتم للأساس 10 واللوغاريتم الطبيعي ln وللأساس 2 أو لأي أساس، مع معكوس اللوغاريتم وقاعدة تغيير الأساس وأمثلة محلولة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم لوغاريتم 1000 للأساس 10؟", "acceptedAnswer": {"@type": "Answer", "text": "3، لأن 10³ = 1000."}}, {"@type": "Question", "name": "ما الفرق بين log وln؟", "acceptedAnswer": {"@type": "Answer", "text": "log تعني عادة الأساس 10، وln تعني الأساس e (≈ 2.71828). والتحويل: ln x = log₁₀ x × ln 10 ≈ 2.302585 × log₁₀ x."}}, {"@type": "Question", "name": "هل يوجد لوغاريتم لعدد سالب أو للصفر؟", "acceptedAnswer": {"@type": "Answer", "text": "ليس في الأعداد الحقيقية؛ اللوغاريتم معرَّف فقط عندما x > 0."}}, {"@type": "Question", "name": "كيف أحسب اللوغاريتم للأساس 2 بدون زر log₂؟", "acceptedAnswer": {"@type": "Answer", "text": "بقاعدة تغيير الأساس: log₂ x = ln x ÷ ln 2، فمثلًا log₂ 1024 = 10."}}, {"@type": "Question", "name": "كيف أحل المعادلة 2ˣ = 1000؟", "acceptedAnswer": {"@type": "Answer", "text": "خذ اللوغاريتم للطرفين: الأس = لوغاريتم 1000 ÷ لوغاريتم 2 = 3 ÷ 0.30103 ≈ 9.9658. أي يجب رفع 2 للأس 9.97 تقريبًا لنصل إلى 1000، وأول أس صحيح يتجاوزه هو 10 لأن 2¹⁰ = 1024. وبالطريقة نفسها نحل 1.05ˣ = 2 فنجد نحو 14.21، وهي سنوات تضاعف المبلغ بعائد 5٪."}}]}</script>
 </body>
 </html>

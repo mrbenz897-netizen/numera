@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div>
   <h1>HEX to RGB Converter</h1>
   <p>Web and design tools describe the same sRGB color in different notations. Paste a color in HEX, rgb() or hsl() form to get the equivalent codes, a preview swatch and its relative luminance.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="hxc">
@@ -119,6 +119,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>HEX is the three RGB channels (0–255) written in base 16. HSL is derived with the conversion in the W3C CSS Color Module Level 4: lightness = (max + min) ÷ 2, saturation and hue from the spread between the channels. Relative luminance follows WCAG 2.2. HSL values are rounded to whole numbers, so converting back can differ by one unit per channel.</span></p>
 </div>
+
+<!--hxk-->
+<div class="calc" id="hxk">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HEX to CMYK, Complementary and Grayscale Color</h2></div>
+  <p class="desc">Preparing a color for print or a palette? Enter a HEX code to get approximate CMYK percentages, the complementary color, the inverted color and a grayscale equivalent.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hxkC">HEX color (e.g. #1E90FF)</label><input id="hxkC" type="text" value="#1E90FF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CMYK (approximate)</span><span class="big" id="hxkCmyk" dir="ltr">—</span></div>
+    <div class="rrow"><span>Complementary color</span><b id="hxkComp" dir="ltr">—</b></div>
+    <div class="rrow"><span>Inverted color</span><b id="hxkInv" dir="ltr">—</b></div>
+    <div class="rrow"><span>Grayscale</span><b id="hxkGray" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hxkMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>K = 1 − max(R, G, B)/255, then C = (1 − R/255 − K) ÷ (1 − K), and likewise for M and Y. This is the simple device-independent formula; printers convert with ICC color profiles, so ask your print shop for exact values. The complementary color is rotated 180° on the color wheel; grayscale uses 0.299 R + 0.587 G + 0.114 B.</span></p>
+</div>
+<!--/hxk-->
 
 <article class="article"><div class="article-body">
   <h2>Three ways to write one color</h2>
@@ -142,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">What does #abc mean?</div><div class="faq-a">It is shorthand for #AABBCC — each digit is doubled.</div></div>
   <div class="faq-item"><div class="faq-q">What is HSL?</div><div class="faq-a">Hue (0–360°), saturation and lightness (in percent), an alternative way to write sRGB colors defined in CSS Color Module Level 4.</div></div>
   <div class="faq-item"><div class="faq-q">Is alpha (transparency) supported?</div><div class="faq-a">No. This converter handles opaque colors; an alpha value is not used.</div></div>
+  <div class="faq-item"><div class="faq-q">How do you convert HEX to CMYK?</div><div class="faq-a">Split the HEX into red, green and blue (0–255), find K = 1 − largest/255, then each of C, M, Y = (1 − value/255 − K) ÷ (1 − K). #1E90FF (30, 144, 255) becomes about C 88%, M 44%, Y 0%, K 0%. Its complementary color is #FF8D1E. Printed colors depend on the paper and profile, so treat this as a starting point.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -183,7 +203,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HEX to RGB Converter","item":"https://calcrely.com/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HEX to RGB Converter","url":"https://calcrely.com/hex-to-rgb-converter.html","description":"Free HEX to RGB converter: paste a HEX code, rgb() or hsl() value and get the other formats instantly, with a live color preview.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert HEX to RGB?", "acceptedAnswer": {"@type": "Answer", "text": "Split the code into pairs and convert each from base 16: #1E90FF → 1E = 30, 90 = 144, FF = 255, so rgb(30, 144, 255)."}}, {"@type": "Question", "name": "What does #abc mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is shorthand for #AABBCC — each digit is doubled."}}, {"@type": "Question", "name": "What is HSL?", "acceptedAnswer": {"@type": "Answer", "text": "Hue (0–360°), saturation and lightness (in percent), an alternative way to write sRGB colors defined in CSS Color Module Level 4."}}, {"@type": "Question", "name": "Is alpha (transparency) supported?", "acceptedAnswer": {"@type": "Answer", "text": "No. This converter handles opaque colors; an alpha value is not used."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"HEX to RGB Converter","item":"https://calcrely.com/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HEX to RGB Converter","url":"https://calcrely.com/hex-to-rgb-converter.html","description":"Free HEX to RGB converter: paste a HEX code, rgb() or hsl() value and get the other formats instantly, with a live color preview.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert HEX to RGB?", "acceptedAnswer": {"@type": "Answer", "text": "Split the code into pairs and convert each from base 16: #1E90FF → 1E = 30, 90 = 144, FF = 255, so rgb(30, 144, 255)."}}, {"@type": "Question", "name": "What does #abc mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is shorthand for #AABBCC — each digit is doubled."}}, {"@type": "Question", "name": "What is HSL?", "acceptedAnswer": {"@type": "Answer", "text": "Hue (0–360°), saturation and lightness (in percent), an alternative way to write sRGB colors defined in CSS Color Module Level 4."}}, {"@type": "Question", "name": "Is alpha (transparency) supported?", "acceptedAnswer": {"@type": "Answer", "text": "No. This converter handles opaque colors; an alpha value is not used."}}, {"@type": "Question", "name": "How do you convert HEX to CMYK?", "acceptedAnswer": {"@type": "Answer", "text": "Split the HEX into red, green and blue (0–255), find K = 1 − largest/255, then each of C, M, Y = (1 − value/255 − K) ÷ (1 − K). #1E90FF (30, 144, 255) becomes about C 88%, M 44%, Y 0%, K 0%. Its complementary color is #FF8D1E. Printed colors depend on the paper and profile, so treat this as a starting point."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>Vérificateur de contraste des couleurs</h1>
   <p>Un texte trop clair sur son fond est difficile à lire pour beaucoup de personnes, surtout malvoyantes. Cet outil calcule le rapport de contraste défini par les règles W3C pour l’accessibilité des contenus web (WCAG 2.2) et indique les niveaux atteints.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque couleur est convertie en luminance relative L = 0,2126 R + 0,7152 G + 0,0722 B, chaque canal sRGB linéarisé (c ≤ 0,04045 ? c/12,92 : ((c + 0,055)/1,055)^2,4). Rapport = (L1 + 0,05) ÷ (L2 + 0,05), clair sur foncé, de 1:1 à 21:1. Le rapport est tronqué, jamais arrondi au-dessus : 4,499 n’apparaît pas comme 4,50.</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Contraste insuffisant ? La couleur de texte conforme la plus proche</h2></div>
+  <p class="desc">Couleur non conforme WCAG ? Saisissez les couleurs du texte et du fond et le niveau visé : vous obtenez la couleur de texte la plus proche, de même teinte, qui passe.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">Couleur du texte (hex)</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfB">Couleur du fond (hex)</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfL">Objectif</label><select id="ccfL"><option value="3">3:1 – grand texte, UI (AA)</option><option value="4.5" selected>4,5:1 – texte normal (AA)</option><option value="7">7:1 – texte normal (AAA)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Couleur conforme la plus proche</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Son rapport de contraste</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Rapport de contraste actuel</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’outil garde la teinte et la saturation de votre couleur de texte et modifie sa luminosité pas à pas, plus sombre ou plus claire (à l’opposé du fond), jusqu’à atteindre le rapport de contraste WCAG visé. Le résultat est le plus petit changement conforme.</span></p>
+  <div hidden><span data-tr="ccfErr">Aucune nuance de cette teinte n’atteint l’objectif sur ce fond : changez le fond.</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>Niveaux de contraste WCAG</h2>
   <p>Le critère 1.4.3 (niveau AA) des WCAG 2.2 exige au moins 4,5:1 pour le texte normal et 3:1 pour le grand texte. Le critère 1.4.6 (AAA) porte ces valeurs à 7:1 et 4,5:1. Le critère 1.4.11 demande 3:1 pour les composants d’interface et les graphiques porteurs de sens. Grand texte : au moins 18 points, ou 14 points en gras.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Texte</th><th>Fond</th><th>Rapport de contraste</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21,00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3,03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8,59:1</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Et le niveau AAA ?</div><div class="faq-a">Au moins 7:1 pour le texte normal et 4,5:1 pour le grand texte (critère 1.4.6).</div></div>
   <div class="faq-item"><div class="faq-q">Comment se calcule le rapport ?</div><div class="faq-a">(L1 + 0,05) ÷ (L2 + 0,05), L1 et L2 étant les luminances relatives de la couleur claire et de la foncée.</div></div>
   <div class="faq-item"><div class="faq-q">#777777 sur blanc passe-t-il AA ?</div><div class="faq-a">Non, environ 4,47:1 ; #767676 à 4,54:1 est le gris neutre le plus clair qui passe.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel gris proche de #777777 passe le niveau AA sur fond blanc ?</div><div class="faq-a">#777777 sur blanc donne 4,47:1, juste sous les 4,5:1 exigés pour le texte normal. Un cran plus sombre, #767676, donne 4,54:1 et passe AA. Pour AAA (7:1) sur blanc, il faut environ #595959. Le grand texte (24 px, ou 18,66 px en gras) ne demande que 3:1.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -185,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Vérificateur de contraste des couleurs","item":"https://calcrely.com/fr/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Vérificateur de contraste des couleurs","url":"https://calcrely.com/fr/color-contrast-checker.html","description":"Vérificateur de contraste gratuit : saisissez les couleurs hex du texte et du fond pour obtenir le rapport de contraste WCAG 2.2.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel rapport exige le niveau AA ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins 4,5:1 pour le texte normal et 3:1 pour le grand texte (critère 1.4.3)."}}, {"@type": "Question", "name": "Et le niveau AAA ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins 7:1 pour le texte normal et 4,5:1 pour le grand texte (critère 1.4.6)."}}, {"@type": "Question", "name": "Comment se calcule le rapport ?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), L1 et L2 étant les luminances relatives de la couleur claire et de la foncée."}}, {"@type": "Question", "name": "#777777 sur blanc passe-t-il AA ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, environ 4,47:1 ; #767676 à 4,54:1 est le gris neutre le plus clair qui passe."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Vérificateur de contraste des couleurs","item":"https://calcrely.com/fr/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Vérificateur de contraste des couleurs","url":"https://calcrely.com/fr/color-contrast-checker.html","description":"Vérificateur de contraste gratuit : saisissez les couleurs hex du texte et du fond pour obtenir le rapport de contraste WCAG 2.2.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel rapport exige le niveau AA ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins 4,5:1 pour le texte normal et 3:1 pour le grand texte (critère 1.4.3)."}}, {"@type": "Question", "name": "Et le niveau AAA ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins 7:1 pour le texte normal et 4,5:1 pour le grand texte (critère 1.4.6)."}}, {"@type": "Question", "name": "Comment se calcule le rapport ?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), L1 et L2 étant les luminances relatives de la couleur claire et de la foncée."}}, {"@type": "Question", "name": "#777777 sur blanc passe-t-il AA ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, environ 4,47:1 ; #767676 à 4,54:1 est le gris neutre le plus clair qui passe."}}, {"@type": "Question", "name": "Quel gris proche de #777777 passe le niveau AA sur fond blanc ?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 sur blanc donne 4,47:1, juste sous les 4,5:1 exigés pour le texte normal. Un cran plus sombre, #767676, donne 4,54:1 et passe AA. Pour AAA (7:1) sur blanc, il faut environ #595959. Le grand texte (24 px, ou 18,66 px en gras) ne demande que 3:1."}}]}</script>
 </body>
 </html>

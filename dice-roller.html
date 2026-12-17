@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></div>
   <h1>Dice Roller & Dice Probability</h1>
   <p>Choose how many dice, which die (d4 to d100) and an optional modifier such as +2, then press Roll. Below the roll you get the exact odds of hitting a target total, the average and the most likely total.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Last updated: December 11, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="dice">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each die is rolled with crypto.getRandomValues and rejection sampling, so every face is equally likely. Probabilities are exact: the distribution of the total is built by combining the dice one by one (convolution). Average = dice × (sides + 1) ÷ 2 + modifier.</span></p>
 </div>
 
+<!--dcp-->
+<div class="calc" id="dcp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Chance of Rolling a Specific Number</h2></div>
+  <p class="desc">What are the odds of getting at least one six? Enter how many dice you roll, their sides, and how many times the chosen face must appear.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dcpN">Number of dice (or rolls)</label><input id="dcpN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dcpS">Sides per die</label><input id="dcpS" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="dcpK">At least this many matches</label><input id="dcpK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Chance of at least that many</span><span class="big" id="dcpP" dir="ltr">—</span></div>
+    <div class="rrow"><span>About 1 in</span><b id="dcpO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Expected matches</span><b id="dcpE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Chance of none</span><b id="dcpZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dcpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each die shows the chosen face with probability p = 1 ÷ sides. The chance of exactly k matches among n dice is C(n,k)·p^k·(1−p)^(n−k); this tool adds those from your k up to n. With k = 1 that is simply 1 − (1 − p)^n.</span></p>
+</div>
+<!--/dcp-->
+
 <article class="article"><div class="article-body">
   <h2>A fair roll in your browser</h2>
   <p>The roller uses the Web Crypto API (crypto.getRandomValues), the browser’s cryptographically strong random source, and discards values that would make some faces slightly more likely (rejection sampling). Nothing is sent to a server, and the roll is shown as the individual dice plus the modifier, for example 4 + 2 + 3 = 9.</p>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">What is the probability of rolling a 7 with two dice?</div><div class="faq-a">6 out of 36, or about 16.67 %. It is the most likely total with 2d6.</div></div>
   <div class="faq-item"><div class="faq-q">What is the average roll of 3d6?</div><div class="faq-a">3 × (6 + 1) ÷ 2 = 10.5.</div></div>
   <div class="faq-item"><div class="faq-q">What does 2d6+3 mean?</div><div class="faq-a">Roll two six-sided dice, add them and add 3. Set Number of dice = 2, Die type = d6 and Modifier = 3.</div></div>
+  <div class="faq-item"><div class="faq-q">What is the chance of rolling at least one 6 with 4 dice?</div><div class="faq-a">1 − (5/6)^4 = 1 − 625/1296 ≈ 51.77%, slightly better than a coin flip. With 2 dice it is 11/36 ≈ 30.56%, and on average you see 4 ÷ 6 ≈ 0.67 sixes per roll of 4 dice.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,7 +211,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Dice Roller & Dice Probability","item":"https://calcrely.com/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Dice Roller & Dice Probability","url":"https://calcrely.com/dice-roller.html","description":"Free online dice roller: roll up to 30 dice of 4 to 100 sides with a modifier, using a cryptographic random generator.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this dice roller really random?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the browser’s cryptographic random number generator (Web Crypto) with rejection sampling, so every face has the same chance on every roll."}}, {"@type": "Question", "name": "What is the probability of rolling a 7 with two dice?", "acceptedAnswer": {"@type": "Answer", "text": "6 out of 36, or about 16.67 %. It is the most likely total with 2d6."}}, {"@type": "Question", "name": "What is the average roll of 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5."}}, {"@type": "Question", "name": "What does 2d6+3 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Roll two six-sided dice, add them and add 3. Set Number of dice = 2, Die type = d6 and Modifier = 3."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Dice Roller & Dice Probability","item":"https://calcrely.com/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Dice Roller & Dice Probability","url":"https://calcrely.com/dice-roller.html","description":"Free online dice roller: roll up to 30 dice of 4 to 100 sides with a modifier, using a cryptographic random generator.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this dice roller really random?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the browser’s cryptographic random number generator (Web Crypto) with rejection sampling, so every face has the same chance on every roll."}}, {"@type": "Question", "name": "What is the probability of rolling a 7 with two dice?", "acceptedAnswer": {"@type": "Answer", "text": "6 out of 36, or about 16.67 %. It is the most likely total with 2d6."}}, {"@type": "Question", "name": "What is the average roll of 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5."}}, {"@type": "Question", "name": "What does 2d6+3 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Roll two six-sided dice, add them and add 3. Set Number of dice = 2, Die type = d6 and Modifier = 3."}}, {"@type": "Question", "name": "What is the chance of rolling at least one 6 with 4 dice?", "acceptedAnswer": {"@type": "Answer", "text": "1 − (5/6)^4 = 1 − 625/1296 ≈ 51.77%, slightly better than a coin flip. With 2 dice it is 11/36 ≈ 30.56%, and on average you see 4 ÷ 6 ≈ 0.67 sixes per roll of 4 dice."}}]}</script>
 </body>
 </html>

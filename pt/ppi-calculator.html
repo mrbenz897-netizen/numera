@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M6 14l12-8"/></svg></div>
   <h1>Calculadora de PPI (densidade de pixels)</h1>
   <p>Pixels por polegada (PPI) indicam a nitidez de uma tela: a mesma resolução num painel maior dá menos pixels por polegada. Informe resolução e diagonal para comparar monitores, notebooks, celulares e TVs.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="ppi">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Diagonal em pixels = √(largura² + altura²). PPI = diagonal em pixels ÷ diagonal em polegadas. Distância entre pixels = 25,4 mm ÷ PPI (1 pol = 25,4 mm exatos). Largura real = pixels horizontais ÷ PPI; idem para a altura. Pixels quadrados.</span></p>
 </div>
+
+<!--ppv-->
+<div class="calc" id="ppv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Distância Retina: dá para ver os pixels?</h2></div>
+  <p class="desc">326 ppi é “Retina” na sua distância? Digite a densidade de pixels e a distância até a tela: veja a partir de onde os pixels somem e qual densidade você precisa na sua distância.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppvP">Densidade de pixels (ppi)</label><input id="ppvP" type="number" step="any" min="0" value="326" inputmode="decimal"></div>
+    <div class="field"><label for="ppvD">Sua distância de visualização</label><input id="ppvD" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="ppvU">Unidade</label><select id="ppvU"><option value="cm" selected>centímetros</option><option value="in">polegadas</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Os pixels somem a partir de</span><span class="big" id="ppvR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Densidade necessária na sua distância</span><b id="ppvN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pixels por grau</span><b id="ppvPPD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Na sua distância</span><b id="ppvV">—</b></div>
+    <p class="b3-msg" id="ppvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>A visão normal (20/20) distingue cerca de 1 minuto de arco (1/60 de grau). Um pixel fica invisível quando parece menor que isso; distância em polegadas = 1 ÷ (ppi × tan 1′) ≈ 3438 ÷ ppi. Pixels por grau = ppi × distância × tan 1°; cerca de 60 equivale a 20/20. Quem enxerga melhor que 20/20 nota pixels um pouco mais longe.</span></p>
+  <div hidden><span data-tr="ppvYes">Pixels pequenos demais para ver</span><span data-tr="ppvNo">Uma visão aguçada vê os pixels</span></div>
+</div>
+<!--/ppv-->
 
 <article class="article"><div class="article-body">
   <h2>Densidades típicas</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Qual o PPI de um monitor 4K de 27 polegadas?</div><div class="faq-a">Cerca de 163 PPI (3840 × 2160 em 27 polegadas).</div></div>
   <div class="faq-item"><div class="faq-q">O que é pixel pitch?</div><div class="faq-a">A distância entre os centros de pixels vizinhos, em milímetros: 25,4 ÷ PPI.</div></div>
   <div class="faq-item"><div class="faq-q">Mais PPI é sempre melhor?</div><div class="faq-a">Parece mais nítido de perto, mas acima do que o olho distingue à sua distância o ganho é pequeno.</div></div>
+  <div class="faq-item"><div class="faq-q">A que distância uma tela parece “Retina”?</div><div class="faq-a">Divida 3438 pela densidade: um celular de 326 ppi parece sem pixels a partir de uns 26,8 cm, um notebook de 220 ppi a partir de 39,7 cm e uma TV 4K de 55 polegadas (cerca de 80 ppi) a partir de 1,1 m. A regra usa 1 minuto de arco, o detalhe que a visão 20/20 distingue.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de PPI (densidade de pixels)","item":"https://calcrely.com/pt/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de PPI (densidade de pixels)","url":"https://calcrely.com/pt/ppi-calculator.html","description":"Calculadora de PPI grátis: informe a resolução e a diagonal para obter pixels por polegada, a distância entre pixels em milímetros e a largura.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Ache a diagonal em pixels pelo teorema de Pitágoras e divida pela diagonal em polegadas."}}, {"@type": "Question", "name": "Qual o PPI de um monitor 4K de 27 polegadas?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 163 PPI (3840 × 2160 em 27 polegadas)."}}, {"@type": "Question", "name": "O que é pixel pitch?", "acceptedAnswer": {"@type": "Answer", "text": "A distância entre os centros de pixels vizinhos, em milímetros: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Mais PPI é sempre melhor?", "acceptedAnswer": {"@type": "Answer", "text": "Parece mais nítido de perto, mas acima do que o olho distingue à sua distância o ganho é pequeno."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de PPI (densidade de pixels)","item":"https://calcrely.com/pt/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de PPI (densidade de pixels)","url":"https://calcrely.com/pt/ppi-calculator.html","description":"Calculadora de PPI grátis: informe a resolução e a diagonal para obter pixels por polegada, a distância entre pixels em milímetros e a largura.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular o PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Ache a diagonal em pixels pelo teorema de Pitágoras e divida pela diagonal em polegadas."}}, {"@type": "Question", "name": "Qual o PPI de um monitor 4K de 27 polegadas?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 163 PPI (3840 × 2160 em 27 polegadas)."}}, {"@type": "Question", "name": "O que é pixel pitch?", "acceptedAnswer": {"@type": "Answer", "text": "A distância entre os centros de pixels vizinhos, em milímetros: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Mais PPI é sempre melhor?", "acceptedAnswer": {"@type": "Answer", "text": "Parece mais nítido de perto, mas acima do que o olho distingue à sua distância o ganho é pequeno."}}, {"@type": "Question", "name": "A que distância uma tela parece “Retina”?", "acceptedAnswer": {"@type": "Answer", "text": "Divida 3438 pela densidade: um celular de 326 ppi parece sem pixels a partir de uns 26,8 cm, um notebook de 220 ppi a partir de 39,7 cm e uma TV 4K de 55 polegadas (cerca de 80 ppi) a partir de 1,1 m. A regra usa 1 minuto de arco, o detalhe que a visão 20/20 distingue."}}]}</script>
 </body>
 </html>

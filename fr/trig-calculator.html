@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>Calculatrice trigonométrique</h1>
   <p>Obtenez les six fonctions trigonométriques d’un angle d’un coup, en degrés, radians ou grades, ainsi que les réciproques arcsin, arccos et arctan. Là où une fonction n’est pas définie, comme tan 90°, la calculatrice affiche « non défini » au lieu d’un nombre énorme.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>L’angle est converti en radians (degrés × π/180, grades × π/200). sin et cos viennent de Math.sin et Math.cos du navigateur ; tan = sin/cos, cosec = 1/sin, sec = 1/cos, cotan = cos/sin. Les angles en degrés entiers sont d’abord réduits modulo 360°, et les résultats inférieurs à 10⁻¹² valent 0 : sin 180° affiche 0 et tan 90° « non défini ». Les réciproques renvoient la valeur principale. Six décimales.</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Résoudre un triangle avec deux côtés et l’angle compris</h2></div>
+  <p class="desc">Vous connaissez deux côtés et l’angle entre eux ? Obtenez le troisième côté avec la loi des cosinus (Al-Kashi), les deux autres angles, l’aire et le périmètre.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">Côté a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">Côté b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">Angle C compris (degrés)</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Côté c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Angles A et B</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Aire</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>Périmètre</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Théorème d’Al-Kashi : c² = a² + b² − 2ab·cos C. Puis cos A = (b² + c² − a²) ÷ 2bc, B = 180° − A − C, et aire = ½·ab·sin C. Toute unité de longueur convient ; l’aire est dans cette unité au carré.</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>Les six fonctions trigonométriques</h2>
   <p>Dans un triangle rectangle, le sinus est le côté opposé sur l’hypoténuse, le cosinus le côté adjacent sur l’hypoténuse et la tangente l’opposé sur l’adjacent. Les trois autres sont des inverses : cosécante = 1/sin, sécante = 1/cos, cotangente = cos/sin. Le tableau donne les valeurs exactes des angles remarquables.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Angle</th><th>Radians</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">non défini</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Pourquoi tan 90° n’est-il pas défini ?</div><div class="faq-a">Parce que cos 90° = 0 et tan = sin/cos : ce serait une division par zéro.</div></div>
   <div class="faq-item"><div class="faq-q">Comment convertir des degrés en radians ?</div><div class="faq-a">Multiplier par π/180 : 180° = π rad ≈ 3,141593.</div></div>
   <div class="faq-item"><div class="faq-q">Que vaut arctan 1 ?</div><div class="faq-a">45°, soit π/4 ≈ 0,785398 rad.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment trouver le troisième côté d’un triangle avec deux côtés et l’angle compris ?</div><div class="faq-a">Avec le théorème d’Al-Kashi : c² = a² + b² − 2ab·cos C. Pour a = 5, b = 7 et C = 60° : c² = 25 + 49 − 70 × 0,5 = 39, donc c ≈ 6,245. Les autres angles valent A ≈ 43,90° et B ≈ 76,10°, et l’aire ½ × 5 × 7 × sin 60° ≈ 15,16. Pour C = 90°, on retrouve Pythagore.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculatrice trigonométrique","item":"https://calcrely.com/fr/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculatrice trigonométrique","url":"https://calcrely.com/fr/trig-calculator.html","description":"Calculatrice de trigonométrie gratuite : saisissez un angle en degrés, radians ou grades pour obtenir sinus, cosinus, tangente, cosécante.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que vaut sin 30° ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 1/2 = 0,5."}}, {"@type": "Question", "name": "Pourquoi tan 90° n’est-il pas défini ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que cos 90° = 0 et tan = sin/cos : ce serait une division par zéro."}}, {"@type": "Question", "name": "Comment convertir des degrés en radians ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplier par π/180 : 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Que vaut arctan 1 ?", "acceptedAnswer": {"@type": "Answer", "text": "45°, soit π/4 ≈ 0,785398 rad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculatrice trigonométrique","item":"https://calcrely.com/fr/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculatrice trigonométrique","url":"https://calcrely.com/fr/trig-calculator.html","description":"Calculatrice de trigonométrie gratuite : saisissez un angle en degrés, radians ou grades pour obtenir sinus, cosinus, tangente, cosécante.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que vaut sin 30° ?", "acceptedAnswer": {"@type": "Answer", "text": "Exactement 1/2 = 0,5."}}, {"@type": "Question", "name": "Pourquoi tan 90° n’est-il pas défini ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que cos 90° = 0 et tan = sin/cos : ce serait une division par zéro."}}, {"@type": "Question", "name": "Comment convertir des degrés en radians ?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplier par π/180 : 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Que vaut arctan 1 ?", "acceptedAnswer": {"@type": "Answer", "text": "45°, soit π/4 ≈ 0,785398 rad."}}, {"@type": "Question", "name": "Comment trouver le troisième côté d’un triangle avec deux côtés et l’angle compris ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec le théorème d’Al-Kashi : c² = a² + b² − 2ab·cos C. Pour a = 5, b = 7 et C = 60° : c² = 25 + 49 − 70 × 0,5 = 39, donc c ≈ 6,245. Les autres angles valent A ≈ 43,90° et B ≈ 76,10°, et l’aire ½ × 5 × 7 × sin 60° ≈ 15,16. Pour C = 90°, on retrouve Pythagore."}}]}</script>
 </body>
 </html>

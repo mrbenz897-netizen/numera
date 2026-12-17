@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/><path d="M10 4l2-2 2 2-2 2z"/></svg></div>
   <h1>Calculateur de budget de mariage</h1>
   <p>Organiser un mariage commence par deux chiffres : combien vous pouvez dépenser et combien de personnes vous invitez. Ce calculateur en tire un budget par invité, met de côté une réserve et répartit le reste entre les grands postes, pour savoir quoi viser en demandant des devis.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="wed">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Par invité = budget ÷ invités. Réserve = budget × % de réserve. À répartir = budget − réserve. Répartition suggérée : lieu et traiteur 50 %, photo et vidéo 13 %, fleurs et déco 11 %, tenues 9 %, musique 9 %, alliances, papeterie, cadeaux et divers 8 %. Cette répartition est un point de départ choisi par Calcrely, pas une étude de marché.</span></p>
 </div>
 
+<!--wgs-->
+<div class="calc" id="wgs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Plan d’épargne mariage : combien mettre de côté par mois</h2></div>
+  <p class="desc">Budget et date fixés ? Saisissez le total, ce que vous avez déjà épargné et les mois restants pour connaître l’épargne mensuelle et hebdomadaire nécessaire.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="wgsT">Budget total du mariage</label><input id="wgsT" type="number" step="any" min="0" value="20000" inputmode="decimal"></div>
+    <div class="field"><label for="wgsS">Déjà épargné</label><input id="wgsS" type="number" step="any" min="0" value="5000" inputmode="decimal"></div>
+    <div class="field"><label for="wgsM">Mois avant le mariage</label><input id="wgsM" type="number" step="1" min="0" value="12" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">À épargner par mois</span><span class="big" id="wgsMo" dir="ltr">—</span></div>
+    <div class="rrow"><span>À épargner par semaine</span><b id="wgsWk" dir="ltr">—</b></div>
+    <div class="rrow"><span>Par personne et par mois (à deux)</span><b id="wgsTwo" dir="ltr">—</b></div>
+    <div class="rrow"><span>Déjà épargné</span><b id="wgsPct" dir="ltr">—</b></div>
+    <p class="b3-msg" id="wgsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Épargne mensuelle = (budget − déjà épargné) ÷ mois restants. Par semaine = mois × 12 ÷ 52. Les acomptes pour la salle ou le photographe sont souvent dus des mois avant : prévoyez ces montants plus tôt.</span></p>
+</div>
+<!--/wgs-->
+
 <article class="article"><div class="article-body">
   <h2>Pourquoi le nombre d’invités compte le plus</h2>
   <p>Location, repas et boissons sont généralement facturés par personne : ils augmentent à chaque invitation. Avec 30 000 et 120 invités, il reste 250 par invité ; à 100 invités, 300. Le tableau donne le montant par invité pour des budgets courants.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Invités</th><th>Par invité — budget 20 000</th><th>Par invité — 30 000</th><th>Par invité — 50 000</th></tr></thead><tbody><tr><td>50</td><td dir="ltr">400</td><td dir="ltr">600</td><td dir="ltr">1 000</td></tr><tr><td>80</td><td dir="ltr">250</td><td dir="ltr">375</td><td dir="ltr">625</td></tr><tr><td>100</td><td dir="ltr">200</td><td dir="ltr">300</td><td dir="ltr">500</td></tr><tr><td>120</td><td dir="ltr">167</td><td dir="ltr">250</td><td dir="ltr">417</td></tr><tr><td>150</td><td dir="ltr">133</td><td dir="ltr">200</td><td dir="ltr">333</td></tr><tr><td>200</td><td dir="ltr">100</td><td dir="ltr">150</td><td dir="ltr">250</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">Quelle part pour le lieu et le traiteur ?</div><div class="faq-a">C’est en général le premier poste ; le calculateur propose 50 % du montant après réserve comme point de départ.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle réserve prévoir ?</div><div class="faq-a">Environ 10 % est une marge courante pour frais, taxes, pourboires et changements.</div></div>
   <div class="faq-item"><div class="faq-q">Fonctionne-t-il en euros ?</div><div class="faq-a">Oui. Les montants sont des nombres simples, toute devise convient.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien épargner par mois pour notre mariage ?</div><div class="faq-a">Retirez du budget ce que vous avez déjà épargné et divisez par les mois restants. Pour un mariage à 20 000 €, 5 000 € épargnés et 12 mois : 15 000 ÷ 12 = 1 250 € par mois, environ 288 € par semaine, ou 625 € chacun à deux.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de budget de mariage","item":"https://calcrely.com/fr/wedding-budget-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculateur de budget de mariage","url":"https://calcrely.com/fr/wedding-budget-calculator.html","description":"Calculateur de budget de mariage gratuit : saisissez le budget total et le nombre d’invités pour obtenir le coût par invité.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le coût par invité ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le budget total par le nombre d’invités : 30 000 ÷ 120 = 250 par invité."}}, {"@type": "Question", "name": "Quelle part pour le lieu et le traiteur ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est en général le premier poste ; le calculateur propose 50 % du montant après réserve comme point de départ."}}, {"@type": "Question", "name": "Quelle réserve prévoir ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 10 % est une marge courante pour frais, taxes, pourboires et changements."}}, {"@type": "Question", "name": "Fonctionne-t-il en euros ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les montants sont des nombres simples, toute devise convient."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de budget de mariage","item":"https://calcrely.com/fr/wedding-budget-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculateur de budget de mariage","url":"https://calcrely.com/fr/wedding-budget-calculator.html","description":"Calculateur de budget de mariage gratuit : saisissez le budget total et le nombre d’invités pour obtenir le coût par invité.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer le coût par invité ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le budget total par le nombre d’invités : 30 000 ÷ 120 = 250 par invité."}}, {"@type": "Question", "name": "Quelle part pour le lieu et le traiteur ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est en général le premier poste ; le calculateur propose 50 % du montant après réserve comme point de départ."}}, {"@type": "Question", "name": "Quelle réserve prévoir ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 10 % est une marge courante pour frais, taxes, pourboires et changements."}}, {"@type": "Question", "name": "Fonctionne-t-il en euros ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les montants sont des nombres simples, toute devise convient."}}, {"@type": "Question", "name": "Combien épargner par mois pour notre mariage ?", "acceptedAnswer": {"@type": "Answer", "text": "Retirez du budget ce que vous avez déjà épargné et divisez par les mois restants. Pour un mariage à 20 000 €, 5 000 € épargnés et 12 mois : 15 000 ÷ 12 = 1 250 € par mois, environ 288 € par semaine, ou 625 € chacun à deux."}}]}</script>
 </body>
 </html>

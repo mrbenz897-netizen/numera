@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>Trigonometrie-Rechner</h1>
   <p>Alle sechs Winkelfunktionen eines Winkels auf einmal – in Grad, Radiant oder Gon – sowie die Umkehrfunktionen arcsin, arccos und arctan. Wo eine Funktion nicht definiert ist, etwa tan 90°, steht „nicht definiert“ statt einer riesigen Zahl.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der Winkel wird in Radiant umgerechnet (Grad × π/180, Gon × π/200). sin und cos stammen aus Math.sin und Math.cos des Browsers; tan = sin/cos, csc = 1/sin, sec = 1/cos, cot = cos/sin. Ganzzahlige Gradwinkel werden zuerst modulo 360° reduziert, Ergebnisse kleiner als 10⁻¹² gelten als 0 – sin 180° ergibt 0, tan 90° „nicht definiert“. Umkehrfunktionen liefern den Hauptwert. Sechs Nachkommastellen.</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dreieck aus zwei Seiten und eingeschlossenem Winkel berechnen (SWS)</h2></div>
+  <p class="desc">Zwei Seiten und der Winkel dazwischen bekannt? Berechne die dritte Seite mit dem Kosinussatz, die beiden anderen Winkel, Fläche und Umfang.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">Seite a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">Seite b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">Eingeschlossener Winkel γ (Grad)</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Seite c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Winkel α und β</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Fläche</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>Umfang</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Kosinussatz: c² = a² + b² − 2ab·cos γ. Dann cos α = (b² + c² − a²) ÷ 2bc, β = 180° − α − γ und Fläche = ½·ab·sin γ. Beliebige Längeneinheit; die Fläche ist in dieser Einheit zum Quadrat.</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>Die sechs Winkelfunktionen</h2>
   <p>Im rechtwinkligen Dreieck ist der Sinus Gegenkathete durch Hypotenuse, der Kosinus Ankathete durch Hypotenuse und der Tangens Gegenkathete durch Ankathete. Die übrigen drei sind Kehrwerte: Kosekans = 1/sin, Sekans = 1/cos, Kotangens = cos/sin. Die Tabelle zeigt die exakten Werte besonderer Winkel.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Winkel</th><th>Radiant</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">nicht definiert</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Warum ist tan 90° nicht definiert?</div><div class="faq-a">Weil cos 90° = 0 und tan = sin/cos – man würde durch null teilen.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich Grad in Radiant um?</div><div class="faq-a">Mit π/180 multiplizieren: 180° = π rad ≈ 3,141593.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist arctan 1?</div><div class="faq-a">45° bzw. π/4 ≈ 0,785398 rad.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechnet man die dritte Seite aus zwei Seiten und dem eingeschlossenen Winkel?</div><div class="faq-a">Mit dem Kosinussatz: c² = a² + b² − 2ab·cos γ. Für a = 5, b = 7 und γ = 60°: c² = 25 + 49 − 70 · 0,5 = 39, also c ≈ 6,245. Die übrigen Winkel sind α ≈ 43,90° und β ≈ 76,10°, die Fläche ½ · 5 · 7 · sin 60° ≈ 15,16. Bei γ = 90° wird daraus der Satz des Pythagoras.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Trigonometrie-Rechner","item":"https://calcrely.com/de/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Trigonometrie-Rechner","url":"https://calcrely.com/de/trig-calculator.html","description":"Kostenloser Trigonometrie-Rechner: Winkel in Grad, Radiant oder Gon eingeben und Sinus, Kosinus, Tangens, Kosekans, Sekans und Kotangens erhalten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist sin 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Genau 1/2 = 0,5."}}, {"@type": "Question", "name": "Warum ist tan 90° nicht definiert?", "acceptedAnswer": {"@type": "Answer", "text": "Weil cos 90° = 0 und tan = sin/cos – man würde durch null teilen."}}, {"@type": "Question", "name": "Wie rechne ich Grad in Radiant um?", "acceptedAnswer": {"@type": "Answer", "text": "Mit π/180 multiplizieren: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Was ist arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45° bzw. π/4 ≈ 0,785398 rad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Trigonometrie-Rechner","item":"https://calcrely.com/de/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Trigonometrie-Rechner","url":"https://calcrely.com/de/trig-calculator.html","description":"Kostenloser Trigonometrie-Rechner: Winkel in Grad, Radiant oder Gon eingeben und Sinus, Kosinus, Tangens, Kosekans, Sekans und Kotangens erhalten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist sin 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Genau 1/2 = 0,5."}}, {"@type": "Question", "name": "Warum ist tan 90° nicht definiert?", "acceptedAnswer": {"@type": "Answer", "text": "Weil cos 90° = 0 und tan = sin/cos – man würde durch null teilen."}}, {"@type": "Question", "name": "Wie rechne ich Grad in Radiant um?", "acceptedAnswer": {"@type": "Answer", "text": "Mit π/180 multiplizieren: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Was ist arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45° bzw. π/4 ≈ 0,785398 rad."}}, {"@type": "Question", "name": "Wie berechnet man die dritte Seite aus zwei Seiten und dem eingeschlossenen Winkel?", "acceptedAnswer": {"@type": "Answer", "text": "Mit dem Kosinussatz: c² = a² + b² − 2ab·cos γ. Für a = 5, b = 7 und γ = 60°: c² = 25 + 49 − 70 · 0,5 = 39, also c ≈ 6,245. Die übrigen Winkel sind α ≈ 43,90° und β ≈ 76,10°, die Fläche ½ · 5 · 7 · sin 60° ≈ 15,16. Bei γ = 90° wird daraus der Satz des Pythagoras."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
   <h1>Калькулятор подсетей IP (IPv4 / CIDR)</h1>
   <p>Введите адрес IPv4 и длину префикса или вставьте его в записи CIDR, например 10.20.30.40/20. Калькулятор покажет сеть, маску, диапазон хостов, широковещательный адрес и тип адреса — частный или публичный.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="ip">
@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Маска = столько единиц, сколько префикс, затем нули. Сеть = адрес AND маска; broadcast = сеть OR инвертированная маска. Доступные хосты = 2^(32 − префикс) − 2; у /31 на каналах «точка-точка» 2 адреса (RFC 3021), /32 — один хост.</span></p>
 </div>
 
+<!--ipd-->
+<div class="calc" id="ipd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Размер подсети под нужное число хостов</h2></div>
+  <p class="desc">Планируете сеть? Укажите, сколько устройств должно поместиться в каждой подсети, и префикс делимого блока, например /24, — получите наименьшую подходящую подсеть.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ipdH">Нужно хостов в подсети</label><input id="ipdH" type="number" step="1" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="ipdP">Префикс исходного блока (/n)</label><input id="ipdP" type="number" step="1" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Наименьший префикс</span><span class="big" id="ipdC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Маска подсети</span><b id="ipdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Доступно хостов в подсети</span><b id="ipdU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Подсетей такого размера в блоке</span><b id="ipdN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ipdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Подсети нужно хосты + 2 адреса (адрес сети и широковещательный), с округлением вверх до степени двойки. Префикс = 32 − log₂(размер), доступно хостов = 2^(32 − префикс) − 2, а блок /n вмещает 2^(префикс − n) таких подсетей. Оставляйте запас на рост.</span></p>
+</div>
+<!--/ipd-->
+
 <article class="article"><div class="article-body">
   <h2>Шпаргалка по префиксам CIDR</h2>
   <p>Бесклассовая адресация CIDR (RFC 4632) записывает сеть как адрес и длину префикса — число старших битов, определяющих сеть. В /24, например 192.168.1.0/24, 24 бита сети и 8 битов хоста, то есть 256 адресов.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Префикс</th><th>Маска</th><th>Адресов</th><th>Доступных хостов</th></tr></thead><tbody><tr><td>/8</td><td dir="ltr">255.0.0.0</td><td>16,777,216</td><td>16,777,214</td></tr><tr><td>/16</td><td dir="ltr">255.255.0.0</td><td>65,536</td><td>65,534</td></tr><tr><td>/20</td><td dir="ltr">255.255.240.0</td><td>4,096</td><td>4,094</td></tr><tr><td>/22</td><td dir="ltr">255.255.252.0</td><td>1,024</td><td>1,022</td></tr><tr><td>/23</td><td dir="ltr">255.255.254.0</td><td>512</td><td>510</td></tr><tr><td>/24</td><td dir="ltr">255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td dir="ltr">255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td dir="ltr">255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td dir="ltr">255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td dir="ltr">255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td dir="ltr">255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td dir="ltr">255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td dir="ltr">255.255.255.254</td><td>2</td><td>2*</td></tr><tr><td>/32</td><td dir="ltr">255.255.255.255</td><td>1</td><td>1</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Какая маска у /26?</div><div class="faq-a">255.255.255.192: 64 адреса и 62 доступных хоста в подсети.</div></div>
   <div class="faq-item"><div class="faq-q">192.168.1.10 — публичный IP?</div><div class="faq-a">Нет. 192.168.0.0/16 — один из частных диапазонов RFC 1918.</div></div>
   <div class="faq-item"><div class="faq-q">Что такое обратная маска?</div><div class="faq-a">Инвертированная маска подсети (для /24 — 0.0.0.255); используется в списках доступа роутеров.</div></div>
+  <div class="faq-item"><div class="faq-q">Как выбрать размер подсети по числу хостов?</div><div class="faq-a">Прибавьте 2 к числу хостов и округлите вверх до степени двойки. 50 хостам нужно 52 адреса, то есть 64: это /26 с маской 255.255.255.192 и 62 доступными адресами; блок /24 делится на 4 такие подсети. Для 100 хостов нужна /25 (126 адресов).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -187,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор подсетей IP (IPv4 / CIDR)","item":"https://calcrely.com/ru/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор подсетей IP (IPv4 / CIDR)","url":"https://calcrely.com/ru/ip-subnet-calculator.html","description":"Бесплатный калькулятор подсетей IPv4: введите IP-адрес и префикс (например 192.168.1.10/24) и получите адрес сети, маску, обратную маску.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько хостов в /24?", "acceptedAnswer": {"@type": "Answer", "text": "256 адресов и 254 доступных хоста: первый (сеть) и последний (broadcast) зарезервированы."}}, {"@type": "Question", "name": "Какая маска у /26?", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192: 64 адреса и 62 доступных хоста в подсети."}}, {"@type": "Question", "name": "192.168.1.10 — публичный IP?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. 192.168.0.0/16 — один из частных диапазонов RFC 1918."}}, {"@type": "Question", "name": "Что такое обратная маска?", "acceptedAnswer": {"@type": "Answer", "text": "Инвертированная маска подсети (для /24 — 0.0.0.255); используется в списках доступа роутеров."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор подсетей IP (IPv4 / CIDR)","item":"https://calcrely.com/ru/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор подсетей IP (IPv4 / CIDR)","url":"https://calcrely.com/ru/ip-subnet-calculator.html","description":"Бесплатный калькулятор подсетей IPv4: введите IP-адрес и префикс (например 192.168.1.10/24) и получите адрес сети, маску, обратную маску.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько хостов в /24?", "acceptedAnswer": {"@type": "Answer", "text": "256 адресов и 254 доступных хоста: первый (сеть) и последний (broadcast) зарезервированы."}}, {"@type": "Question", "name": "Какая маска у /26?", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192: 64 адреса и 62 доступных хоста в подсети."}}, {"@type": "Question", "name": "192.168.1.10 — публичный IP?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. 192.168.0.0/16 — один из частных диапазонов RFC 1918."}}, {"@type": "Question", "name": "Что такое обратная маска?", "acceptedAnswer": {"@type": "Answer", "text": "Инвертированная маска подсети (для /24 — 0.0.0.255); используется в списках доступа роутеров."}}, {"@type": "Question", "name": "Как выбрать размер подсети по числу хостов?", "acceptedAnswer": {"@type": "Answer", "text": "Прибавьте 2 к числу хостов и округлите вверх до степени двойки. 50 хостам нужно 52 адреса, то есть 64: это /26 с маской 255.255.255.192 и 62 доступными адресами; блок /24 делится на 4 такие подсети. Для 100 хостов нужна /25 (126 адресов)."}}]}</script>
 </body>
 </html>

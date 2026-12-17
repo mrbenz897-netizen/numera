@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 19c2-8 5-12 15-13"/></svg></div>
   <h1>Калькулятор логарифмов (log, ln, log₂)</h1>
   <p>Введите положительное число и основание. Наберите e для натурального логарифма. Также вы увидите ln, log₁₀ и log₂ того же числа и антилогарифм (основание в степени числа).</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Последнее обновление: 11 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="lg">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>log_b x = ln x ÷ ln b (переход к новому основанию), при x > 0, b > 0 и b ≠ 1. Результаты, отличающиеся от целого числа меньше чем на 10⁻¹², показываются как это целое.</span></p>
 </div>
+
+<!--lgx-->
+<div class="calc" id="lgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Решение показательного уравнения bˣ = y</h2></div>
+  <p class="desc">Найдите показатель: в какую степень возвести 2, чтобы получить 1000? Введите основание и результат — получите x = log_b(y) и наименьшую целую степень, которая его достигает.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lgxB">Основание b</label><input id="lgxB" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="lgxY">Результат y</label><input id="lgxY" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">x = log_b(y)</span><span class="big" id="lgxX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Наименьшее целое n, где bⁿ ≥ y</span><b id="lgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>bⁿ при этом n</span><b id="lgxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Прологарифмируйте обе части: x = ln y ÷ ln b (переход к новому основанию). Основание должно быть положительным и не равным 1, y — положительным. Целый ответ полезен для вопросов вроде «сколько удвоений до 1000?».</span></p>
+  <div hidden><span data-tr="lgxErr">Основание должно быть положительным и не равным 1, y — положительным.</span></div>
+</div>
+<!--/lgx-->
 
 <article class="article"><div class="article-body">
   <h2>Что такое логарифм</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Чем lg отличается от ln?</div><div class="faq-a">lg (log₁₀) — по основанию 10, ln — по основанию e (≈ 2,71828). Перевод: ln x = lg x × ln 10 ≈ 2,302585 × lg x.</div></div>
   <div class="faq-item"><div class="faq-q">Есть ли логарифм нуля или отрицательного числа?</div><div class="faq-a">В действительных числах нет: логарифм определён только при x > 0.</div></div>
   <div class="faq-item"><div class="faq-q">Как посчитать log₂ без кнопки log₂?</div><div class="faq-a">По формуле перехода: log₂ x = ln x ÷ ln 2, например log₂ 1024 = 10.</div></div>
+  <div class="faq-item"><div class="faq-q">Как решить уравнение 2ˣ = 1000?</div><div class="faq-a">Прологарифмируйте обе части: x = lg 1000 ÷ lg 2 = 3 ÷ 0,30103 ≈ 9,9658. То есть 2 нужно возвести примерно в 9,97, чтобы получить 1000; первая целая степень, превышающая его, — 2¹⁰ = 1024. Так же решается 1,05ˣ = 2 (x ≈ 14,21 — лет до удвоения при 5 %).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор логарифмов (log, ln, log₂)","item":"https://calcrely.com/ru/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор логарифмов (log, ln, log₂)","url":"https://calcrely.com/ru/log-calculator.html","description":"Бесплатный калькулятор логарифмов: десятичный (lg), натуральный (ln), двоичный логарифм или логарифм по любому основанию, а также антилогарифм.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равен десятичный логарифм 1000?", "acceptedAnswer": {"@type": "Answer", "text": "3, потому что 10³ = 1000."}}, {"@type": "Question", "name": "Чем lg отличается от ln?", "acceptedAnswer": {"@type": "Answer", "text": "lg (log₁₀) — по основанию 10, ln — по основанию e (≈ 2,71828). Перевод: ln x = lg x × ln 10 ≈ 2,302585 × lg x."}}, {"@type": "Question", "name": "Есть ли логарифм нуля или отрицательного числа?", "acceptedAnswer": {"@type": "Answer", "text": "В действительных числах нет: логарифм определён только при x > 0."}}, {"@type": "Question", "name": "Как посчитать log₂ без кнопки log₂?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле перехода: log₂ x = ln x ÷ ln 2, например log₂ 1024 = 10."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор логарифмов (log, ln, log₂)","item":"https://calcrely.com/ru/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор логарифмов (log, ln, log₂)","url":"https://calcrely.com/ru/log-calculator.html","description":"Бесплатный калькулятор логарифмов: десятичный (lg), натуральный (ln), двоичный логарифм или логарифм по любому основанию, а также антилогарифм.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Чему равен десятичный логарифм 1000?", "acceptedAnswer": {"@type": "Answer", "text": "3, потому что 10³ = 1000."}}, {"@type": "Question", "name": "Чем lg отличается от ln?", "acceptedAnswer": {"@type": "Answer", "text": "lg (log₁₀) — по основанию 10, ln — по основанию e (≈ 2,71828). Перевод: ln x = lg x × ln 10 ≈ 2,302585 × lg x."}}, {"@type": "Question", "name": "Есть ли логарифм нуля или отрицательного числа?", "acceptedAnswer": {"@type": "Answer", "text": "В действительных числах нет: логарифм определён только при x > 0."}}, {"@type": "Question", "name": "Как посчитать log₂ без кнопки log₂?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле перехода: log₂ x = ln x ÷ ln 2, например log₂ 1024 = 10."}}, {"@type": "Question", "name": "Как решить уравнение 2ˣ = 1000?", "acceptedAnswer": {"@type": "Answer", "text": "Прологарифмируйте обе части: x = lg 1000 ÷ lg 2 = 3 ÷ 0,30103 ≈ 9,9658. То есть 2 нужно возвести примерно в 9,97, чтобы получить 1000; первая целая степень, превышающая его, — 2¹⁰ = 1024. Так же решается 1,05ˣ = 2 (x ≈ 14,21 — лет до удвоения при 5 %)."}}]}</script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Roof Pitch Calculator</h1>
   <p>Enter how much the roof rises over a given run to get the pitch in the usual X/12 form, the angle in degrees, the slope as a percentage and the multiplier that turns a flat measurement into the length along the slope.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Pitch = rise ÷ run × 12, shown as X/12. Angle = arctan(rise ÷ run). Slope % = rise ÷ run × 100. Multiplier = √(rise² + run²) ÷ run. Rafter length = horizontal run × multiplier; sloped area = footprint area × multiplier. Overhangs and ridge-board thickness are not included.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Roof Area from Floor Area and Pitch</h2></div>
+  <p class="desc">How much roofing do you need? Enter the footprint of the roof including overhangs, the pitch in degrees, rise per 12 or percent, and a waste allowance.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Footprint area (incl. overhangs)</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Pitch given as</label><select id="rpsU"><option value="deg" selected>Degrees</option><option value="x12">Rise per 12 (x/12)</option><option value="pct">Percent (%)</option></select></div>
+    <div class="field"><label for="rpsV">Pitch value</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Waste allowance (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Sloped roof area</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Area to order with waste</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pitch factor</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Extra area due to slope</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Sloped area = footprint × pitch factor, where the factor is 1 ÷ cos(angle) = √(1 + (rise ÷ run)²). It is the same for gable, hip and shed roofs of one pitch. The answer is in the unit of your footprint (ft², m²); in the US, divide square feet by 100 for roofing squares.</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Pitch, angle and percent</h2>
   <p>A 6/12 roof rises 6 units per 12 units of run: its angle is 26.57°, its slope 50 % and its multiplier 1.118. A 12/12 roof is 45° and 100 %. With 12 feet of horizontal rafter run, a 6/12 rafter is 13.42 feet long before overhang. The table lists pitches from 1/12 to 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pitch</th><th>Angle</th><th>Slope (grade)</th><th>Pitch multiplier</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4.76°</td><td dir="ltr">8.3 %</td><td dir="ltr">1.003</td></tr><tr><td>2/12</td><td dir="ltr">9.46°</td><td dir="ltr">16.7 %</td><td dir="ltr">1.014</td></tr><tr><td>3/12</td><td dir="ltr">14.04°</td><td dir="ltr">25.0 %</td><td dir="ltr">1.031</td></tr><tr><td>4/12</td><td dir="ltr">18.43°</td><td dir="ltr">33.3 %</td><td dir="ltr">1.054</td></tr><tr><td>5/12</td><td dir="ltr">22.62°</td><td dir="ltr">41.7 %</td><td dir="ltr">1.083</td></tr><tr><td>6/12</td><td dir="ltr">26.57°</td><td dir="ltr">50.0 %</td><td dir="ltr">1.118</td></tr><tr><td>7/12</td><td dir="ltr">30.26°</td><td dir="ltr">58.3 %</td><td dir="ltr">1.158</td></tr><tr><td>8/12</td><td dir="ltr">33.69°</td><td dir="ltr">66.7 %</td><td dir="ltr">1.202</td></tr><tr><td>9/12</td><td dir="ltr">36.87°</td><td dir="ltr">75.0 %</td><td dir="ltr">1.250</td></tr><tr><td>10/12</td><td dir="ltr">39.81°</td><td dir="ltr">83.3 %</td><td dir="ltr">1.302</td></tr><tr><td>11/12</td><td dir="ltr">42.51°</td><td dir="ltr">91.7 %</td><td dir="ltr">1.357</td></tr><tr><td>12/12</td><td dir="ltr">45.00°</td><td dir="ltr">100.0 %</td><td dir="ltr">1.414</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert pitch to degrees?</div><div class="faq-a">Angle = arctan(rise ÷ run); for X/12, arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">What is a pitch multiplier?</div><div class="faq-a">√(rise² + run²) ÷ run — 1.118 for 6/12. Multiply plan lengths or areas by it.</div></div>
   <div class="faq-item"><div class="faq-q">What pitch is 45 degrees?</div><div class="faq-a">12/12, a 100 % slope.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I calculate roof area from the floor area and pitch?</div><div class="faq-a">Multiply the footprint, including overhangs, by the pitch factor. At 30° the factor is 1 ÷ cos 30° ≈ 1.1547, so 120 m² of footprint means about 138.56 m² of roof, or 152.42 m² with 10% waste. A 6/12 pitch has a factor of about 1.118.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -187,7 +210,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Roof Pitch Calculator","item":"https://calcrely.com/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Roof Pitch Calculator","url":"https://calcrely.com/roof-pitch-calculator.html","description":"Free roof pitch calculator: convert rise and run to an X/12 pitch, angle in degrees and slope percentage, and get the pitch multiplier.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What angle is a 6/12 roof pitch?", "acceptedAnswer": {"@type": "Answer", "text": "About 26.57 degrees, a 50 % slope."}}, {"@type": "Question", "name": "How do I convert pitch to degrees?", "acceptedAnswer": {"@type": "Answer", "text": "Angle = arctan(rise ÷ run); for X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "What is a pitch multiplier?", "acceptedAnswer": {"@type": "Answer", "text": "√(rise² + run²) ÷ run — 1.118 for 6/12. Multiply plan lengths or areas by it."}}, {"@type": "Question", "name": "What pitch is 45 degrees?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, a 100 % slope."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Roof Pitch Calculator","item":"https://calcrely.com/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Roof Pitch Calculator","url":"https://calcrely.com/roof-pitch-calculator.html","description":"Free roof pitch calculator: convert rise and run to an X/12 pitch, angle in degrees and slope percentage, and get the pitch multiplier.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What angle is a 6/12 roof pitch?", "acceptedAnswer": {"@type": "Answer", "text": "About 26.57 degrees, a 50 % slope."}}, {"@type": "Question", "name": "How do I convert pitch to degrees?", "acceptedAnswer": {"@type": "Answer", "text": "Angle = arctan(rise ÷ run); for X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "What is a pitch multiplier?", "acceptedAnswer": {"@type": "Answer", "text": "√(rise² + run²) ÷ run — 1.118 for 6/12. Multiply plan lengths or areas by it."}}, {"@type": "Question", "name": "What pitch is 45 degrees?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, a 100 % slope."}}, {"@type": "Question", "name": "How do I calculate roof area from the floor area and pitch?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the footprint, including overhangs, by the pitch factor. At 30° the factor is 1 ÷ cos 30° ≈ 1.1547, so 120 m² of footprint means about 138.56 m² of roof, or 152.42 m² with 10% waste. A 6/12 pitch has a factor of about 1.118."}}]}</script>
 </body>
 </html>

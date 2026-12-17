@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-12M4 8l7 12"/><path d="M15 6.5a2 2 0 1 1 3.4 1.4L15 11h4"/></svg></div>
   <h1>Calculadora de expoentes (potências)</h1>
   <p>Calcule aⁿ para qualquer base e expoente — inteiro, negativo ou fracionário — em notação normal e científica, com os dígitos exatos de grandes potências inteiras como 2¹⁰⁰.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Última atualização: 12 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="exn">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>aⁿ multiplica a por si mesmo n vezes (2⁵ = 2 × 2 × 2 × 2 × 2 = 32). Expoente negativo: a⁻ⁿ = 1 ÷ aⁿ. Expoente fracionário: a^(1/n) é a raiz n-ésima, então 9^0,5 = 3. a⁰ = 1. A notação científica usa log₁₀|aⁿ| = n × log₁₀|a|, o que mantém cerca de 10 algarismos significativos em resultados muito grandes ou muito pequenos.</span></p>
 </div>
+
+<!--exh-->
+<div class="calc" id="exh">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Calcular o expoente (b^x = y)</h2></div>
+  <p class="desc">Sabe a base e o resultado, mas não a potência? Por exemplo, 2 elevado a quanto dá 1000? Informe os dois para encontrar x.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="exhB">Base b</label><input id="exhB" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="exhY">Resultado y</label><input id="exhY" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Expoente x</span><span class="big" id="exhX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Potência inteira logo abaixo</span><b id="exhLo" dir="ltr">—</b></div>
+    <div class="rrow"><span>Potência inteira logo acima</span><b id="exhHi" dir="ltr">—</b></div>
+    <div class="rrow"><span>log₁₀ do resultado</span><b id="exhL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="exhMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Aplicando logaritmo em b^x = y, temos x = log(y) ÷ log(b); qualquer base de logaritmo serve, desde que seja a mesma em cima e embaixo. A base deve ser positiva e diferente de 1, e o resultado positivo.</span></p>
+</div>
+<!--/exh-->
 
 <article class="article"><div class="article-body">
   <h2>Propriedades das potências</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">O que significa um expoente negativo?</div><div class="faq-a">O inverso: a⁻ⁿ = 1 ÷ aⁿ. Por exemplo, 2⁻³ = 1/8 = 0,125.</div></div>
   <div class="faq-item"><div class="faq-q">O que é um expoente fracionário?</div><div class="faq-a">Uma raiz: a^(1/2) = √a e a^(1/3) = ∛a. Assim, 16^0,5 = 4 e 8^(1/3) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Por que qualquer número elevado a 0 é 1?</div><div class="faq-a">Porque aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰, e qualquer número diferente de zero dividido por ele mesmo é 1.</div></div>
+  <div class="faq-item"><div class="faq-q">Como encontrar o expoente sabendo a base e o resultado?</div><div class="faq-a">Divida os logaritmos: x = log(y) ÷ log(b). Para 2^x = 1000, x = 3 ÷ 0,30103 ≈ 9,9658, entre 2^9 = 512 e 2^10 = 1024. Para 1,05^x = 2, x ≈ 14,21: um dinheiro que rende 5% ao ano dobra em pouco mais de 14 anos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de expoentes (potências)","item":"https://calcrely.com/pt/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Calculadora de expoentes (potências)","url":"https://calcrely.com/pt/exponent-calculator.html","description":"Calculadora de expoentes grátis: eleve qualquer base a qualquer potência, inclusive negativa ou fracionária. Mostra o resultado, a notação científica, o valor inteiro exato em potências inteiras (mesmo com centenas de dígitos) e log₁₀.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é 2 elevado a 10?", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1.024."}}, {"@type": "Question", "name": "O que significa um expoente negativo?", "acceptedAnswer": {"@type": "Answer", "text": "O inverso: a⁻ⁿ = 1 ÷ aⁿ. Por exemplo, 2⁻³ = 1/8 = 0,125."}}, {"@type": "Question", "name": "O que é um expoente fracionário?", "acceptedAnswer": {"@type": "Answer", "text": "Uma raiz: a^(1/2) = √a e a^(1/3) = ∛a. Assim, 16^0,5 = 4 e 8^(1/3) = 2."}}, {"@type": "Question", "name": "Por que qualquer número elevado a 0 é 1?", "acceptedAnswer": {"@type": "Answer", "text": "Porque aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰, e qualquer número diferente de zero dividido por ele mesmo é 1."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de expoentes (potências)","item":"https://calcrely.com/pt/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de expoentes (potências)","url":"https://calcrely.com/pt/exponent-calculator.html","description":"Calculadora de expoentes grátis: eleve qualquer base a qualquer potência, inclusive negativa ou fracionária. Mostra o resultado, a notação científica, o valor inteiro exato em potências inteiras (mesmo com centenas de dígitos) e log₁₀.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é 2 elevado a 10?", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1.024."}}, {"@type": "Question", "name": "O que significa um expoente negativo?", "acceptedAnswer": {"@type": "Answer", "text": "O inverso: a⁻ⁿ = 1 ÷ aⁿ. Por exemplo, 2⁻³ = 1/8 = 0,125."}}, {"@type": "Question", "name": "O que é um expoente fracionário?", "acceptedAnswer": {"@type": "Answer", "text": "Uma raiz: a^(1/2) = √a e a^(1/3) = ∛a. Assim, 16^0,5 = 4 e 8^(1/3) = 2."}}, {"@type": "Question", "name": "Por que qualquer número elevado a 0 é 1?", "acceptedAnswer": {"@type": "Answer", "text": "Porque aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰, e qualquer número diferente de zero dividido por ele mesmo é 1."}}, {"@type": "Question", "name": "Como encontrar o expoente sabendo a base e o resultado?", "acceptedAnswer": {"@type": "Answer", "text": "Divida os logaritmos: x = log(y) ÷ log(b). Para 2^x = 1000, x = 3 ÷ 0,30103 ≈ 9,9658, entre 2^9 = 512 e 2^10 = 1024. Para 1,05^x = 2, x ≈ 14,21: um dinheiro que rende 5% ao ano dobra em pouco mais de 14 anos."}}]}</script>
 </body>
 </html>

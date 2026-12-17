@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>حاسبة الدائرة</h1>
   <p>تعرف قياسًا واحدًا للدائرة وتحتاج البقية؟ أدخل نصف القطر أو القطر أو المحيط أو المساحة وتحسب الحاسبة القيم الثلاث الأخرى. قست طاولة مستديرة بشريط القياس، أو تعرف مساحة غرفة دائرية فقط؟ ابدأ مما لديك.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">آخر تحديث: 12 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -121,6 +121,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>كل شيء ينتج من نصف القطر r: القطر d = 2r، والمحيط C = 2πr = πd، والمساحة A = πr². وعكسيًا: r = d ÷ 2، وr = C ÷ (2π)، وr = √(A ÷ π). تُستخدم π ≈ 3.14159265 بدقتها الكاملة، ويُقرَّب الناتج للعرض فقط.</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>طول القوس ومساحة القطاع والوتر</h2></div>
+  <p class="desc">تتعامل مع جزء من دائرة، كشريحة بيتزا أو ممر منحني أو قوس باب؟ أدخل نصف القطر والزاوية المركزية بالدرجات.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">نصف القطر</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ciaA">الزاوية المركزية بالدرجات</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">طول القوس</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>مساحة القطاع</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>طول الوتر</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>مساحة القطعة الدائرية</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>بعد تحويل الزاوية إلى راديان بضربها في ط ÷ 180: طول القوس = نصف القطر × الزاوية، ومساحة القطاع = نصف × مربع نصف القطر × الزاوية، والوتر = 2 × نصف القطر × جيب نصف الزاوية، ومساحة القطعة = القطاع ناقص المثلث. والأطوال بوحدة نصف القطر والمساحات بمربعها.</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>قياسات الدائرة لأنصاف أقطار شائعة</h2>
@@ -144,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحسب نصف القطر من المحيط؟</div><div class="faq-a">اقسم المحيط على 2π. محيط 10 م يعطي r = 1.5915 م.</div></div>
   <div class="faq-item"><div class="faq-q">كيف أحسب القطر من المساحة؟</div><div class="faq-a">d = 2 × √(A ÷ π). مساحة 100 سم² تعطي قطرًا 11.284 سم.</div></div>
   <div class="faq-item"><div class="faq-q">ما محيط دائرة نصف قطرها 5؟</div><div class="faq-a">C = 2π × 5 = 31.416 بالوحدة نفسها.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب طول القوس ومساحة القطاع؟</div><div class="faq-a">حوّل الزاوية إلى راديان، ثم القوس = نصف القطر × الزاوية، والقطاع = نصف × مربع نصف القطر × الزاوية. مع نصف قطر 10 وزاوية 60 درجة تكون الزاوية نحو 1.0472 راديان، فطول القوس نحو 10.472 ومساحة القطاع نحو 52.36. والوتر = 2 × 10 × جيب 30 = 10، والقطعة بين الوتر والقوس نحو 9.06.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الدائرة","item":"https://calcrely.com/ar/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة الدائرة","url":"https://calcrely.com/ar/circle-calculator.html","description":"حاسبة الدائرة مجانًا: أدخل أيًّا من نصف القطر أو القطر أو المحيط أو المساحة واحصل على القيم الثلاث الأخرى فورًا بالملليمتر أو السنتيمتر أو المتر أو البوصة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب مساحة الدائرة من القطر؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم القطر على 2 لتحصل على نصف القطر، ثم استخدم A = πr². دائرة قطرها 10 سم: r = 5 سم وA = 78.54 سم²."}}, {"@type": "Question", "name": "كيف أحسب نصف القطر من المحيط؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم المحيط على 2π. محيط 10 م يعطي r = 1.5915 م."}}, {"@type": "Question", "name": "كيف أحسب القطر من المساحة؟", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). مساحة 100 سم² تعطي قطرًا 11.284 سم."}}, {"@type": "Question", "name": "ما محيط دائرة نصف قطرها 5؟", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416 بالوحدة نفسها."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الدائرة","item":"https://calcrely.com/ar/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الدائرة","url":"https://calcrely.com/ar/circle-calculator.html","description":"حاسبة الدائرة مجانًا: أدخل أيًّا من نصف القطر أو القطر أو المحيط أو المساحة واحصل على القيم الثلاث الأخرى فورًا بالملليمتر أو السنتيمتر أو المتر أو البوصة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب مساحة الدائرة من القطر؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم القطر على 2 لتحصل على نصف القطر، ثم استخدم A = πr². دائرة قطرها 10 سم: r = 5 سم وA = 78.54 سم²."}}, {"@type": "Question", "name": "كيف أحسب نصف القطر من المحيط؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم المحيط على 2π. محيط 10 م يعطي r = 1.5915 م."}}, {"@type": "Question", "name": "كيف أحسب القطر من المساحة؟", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(A ÷ π). مساحة 100 سم² تعطي قطرًا 11.284 سم."}}, {"@type": "Question", "name": "ما محيط دائرة نصف قطرها 5؟", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416 بالوحدة نفسها."}}, {"@type": "Question", "name": "كيف أحسب طول القوس ومساحة القطاع؟", "acceptedAnswer": {"@type": "Answer", "text": "حوّل الزاوية إلى راديان، ثم القوس = نصف القطر × الزاوية، والقطاع = نصف × مربع نصف القطر × الزاوية. مع نصف قطر 10 وزاوية 60 درجة تكون الزاوية نحو 1.0472 راديان، فطول القوس نحو 10.472 ومساحة القطاع نحو 52.36. والوتر = 2 × 10 × جيب 30 = 10، والقطعة بين الوتر والقوس نحو 9.06."}}]}</script>
 </body>
 </html>

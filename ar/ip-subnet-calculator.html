@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
   <h1>حاسبة الشبكات الفرعية IP Subnet (IPv4 / CIDR)</h1>
   <p>اكتب عنوان IPv4 وطول البادئة، أو الصقه بصيغة CIDR مثل 10.20.30.40/20. تعرض الحاسبة الشبكة والقناع ونطاق الأجهزة وعنوان البث، وهل العنوان خاص أم عام.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="ip">
@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>القناع = عدد من الآحاد بطول البادئة ثم أصفار. الشبكة = العنوان AND القناع، والبث = الشبكة OR عكس القناع. الأجهزة الصالحة = 2^(32 − البادئة) − 2، والشبكة /31 فيها عنوانان صالحان في روابط نقطة لنقطة (RFC 3021)، و/32 جهاز واحد.</span></p>
 </div>
 
+<!--ipd-->
+<div class="calc" id="ipd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>حجم الشبكة الفرعية لعدد الأجهزة</h2></div>
+  <p class="desc">تخطط لشبكة؟ أدخل عدد الأجهزة المطلوب في كل شبكة فرعية وبادئة النطاق الذي تقسمه مثل <span dir="ltr">/24</span> لتحصل على أصغر شبكة فرعية تكفي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ipdH">عدد الأجهزة في كل شبكة فرعية</label><input id="ipdH" type="number" step="1" min="0" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ipdP">بادئة النطاق الأصلي</label><input id="ipdP" type="number" step="1" min="0" value="24" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">أصغر بادئة مناسبة</span><span class="big" id="ipdC" dir="ltr">—</span></div>
+    <div class="rrow"><span>قناع الشبكة الفرعية</span><b id="ipdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>الأجهزة المتاحة في كل شبكة</span><b id="ipdU" dir="ltr">—</b></div>
+    <div class="rrow"><span>عدد الشبكات بهذا الحجم في النطاق</span><b id="ipdN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ipdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تحتاج الشبكة الفرعية إلى عدد الأجهزة مضافًا إليه عنوانان، عنوان الشبكة وعنوان البث، ثم يُقرَّب إلى أقرب قوة للعدد 2. والبادئة = 32 ناقص أُسّ هذا الحجم، والأجهزة المتاحة = الحجم ناقص 2، والنطاق الأصلي يتسع لعدد من هذه الشبكات يساوي 2 مرفوعًا إلى الفرق بين البادئتين. واترك مجالًا للتوسع.</span></p>
+</div>
+<!--/ipd-->
+
 <article class="article"><div class="article-body">
   <h2>جدول بادئات CIDR</h2>
   <p>نظام التوجيه غير الطبقي CIDR ‏(RFC 4632) يكتب الشبكة كعنوان مع طول بادئة، أي عدد البتات الأولى التي تحدد الشبكة. فالشبكة 192.168.1.0/24 فيها 24 بت للشبكة و8 بتات للأجهزة، أي 256 عنوانًا.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>البادئة</th><th>قناع الشبكة</th><th>العناوين</th><th>الأجهزة الصالحة</th></tr></thead><tbody><tr><td>/8</td><td dir="ltr">255.0.0.0</td><td>16,777,216</td><td>16,777,214</td></tr><tr><td>/16</td><td dir="ltr">255.255.0.0</td><td>65,536</td><td>65,534</td></tr><tr><td>/20</td><td dir="ltr">255.255.240.0</td><td>4,096</td><td>4,094</td></tr><tr><td>/22</td><td dir="ltr">255.255.252.0</td><td>1,024</td><td>1,022</td></tr><tr><td>/23</td><td dir="ltr">255.255.254.0</td><td>512</td><td>510</td></tr><tr><td>/24</td><td dir="ltr">255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td dir="ltr">255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td dir="ltr">255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td dir="ltr">255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td dir="ltr">255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td dir="ltr">255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td dir="ltr">255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td dir="ltr">255.255.255.254</td><td>2</td><td>2*</td></tr><tr><td>/32</td><td dir="ltr">255.255.255.255</td><td>1</td><td>1</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">ما قناع الشبكة لـ /26؟</div><div class="faq-a">255.255.255.192، ويعطي 64 عنوانًا و62 جهازًا صالحًا في كل شبكة فرعية.</div></div>
   <div class="faq-item"><div class="faq-q">هل 192.168.1.10 عنوان عام؟</div><div class="faq-a">لا. النطاق 192.168.0.0/16 من النطاقات الخاصة في RFC 1918 ويُستخدم داخل شبكات المنازل والمكاتب.</div></div>
   <div class="faq-item"><div class="faq-q">ما القناع العكسي Wildcard؟</div><div class="faq-a">هو عكس قناع الشبكة (لـ /24 يكون 0.0.0.255)، وتستخدمه الراوترات في قوائم التحكم بالوصول.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أختار حجم الشبكة الفرعية حسب عدد الأجهزة؟</div><div class="faq-a">أضف 2 إلى عدد الأجهزة ثم قرّب إلى قوة العدد 2 التالية. فـ50 جهازًا تحتاج 52 عنوانًا، أي 64، وهذه شبكة <span dir="ltr">/26</span> بقناع <span dir="ltr">255.255.255.192</span> وفيها 62 عنوانًا متاحًا، والنطاق <span dir="ltr">/24</span> ينقسم إلى 4 منها. و100 جهاز تحتاج <span dir="ltr">/25</span> بـ126 عنوانًا متاحًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -189,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الشبكات الفرعية IP Subnet (IPv4 / CIDR)","item":"https://calcrely.com/ar/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة الشبكات الفرعية IP Subnet (IPv4 / CIDR)","url":"https://calcrely.com/ar/ip-subnet-calculator.html","description":"حاسبة شبكات IPv4 مجانية: أدخل عنوان IP والبادئة (مثل 192.168.1.10/24) لتعرف عنوان الشبكة وقناع الشبكة والقناع العكسي وأول وآخر عنوان صالح وعنوان البث.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم جهازًا في شبكة /24؟", "acceptedAnswer": {"@type": "Answer", "text": "فيها 256 عنوانًا و254 جهازًا صالحًا؛ لأن الأول (الشبكة) والأخير (البث) محجوزان."}}, {"@type": "Question", "name": "ما قناع الشبكة لـ /26؟", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192، ويعطي 64 عنوانًا و62 جهازًا صالحًا في كل شبكة فرعية."}}, {"@type": "Question", "name": "هل 192.168.1.10 عنوان عام؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. النطاق 192.168.0.0/16 من النطاقات الخاصة في RFC 1918 ويُستخدم داخل شبكات المنازل والمكاتب."}}, {"@type": "Question", "name": "ما القناع العكسي Wildcard؟", "acceptedAnswer": {"@type": "Answer", "text": "هو عكس قناع الشبكة (لـ /24 يكون 0.0.0.255)، وتستخدمه الراوترات في قوائم التحكم بالوصول."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الشبكات الفرعية IP Subnet (IPv4 / CIDR)","item":"https://calcrely.com/ar/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة الشبكات الفرعية IP Subnet (IPv4 / CIDR)","url":"https://calcrely.com/ar/ip-subnet-calculator.html","description":"حاسبة شبكات IPv4 مجانية: أدخل عنوان IP والبادئة (مثل 192.168.1.10/24) لتعرف عنوان الشبكة وقناع الشبكة والقناع العكسي وأول وآخر عنوان صالح وعنوان البث.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم جهازًا في شبكة /24؟", "acceptedAnswer": {"@type": "Answer", "text": "فيها 256 عنوانًا و254 جهازًا صالحًا؛ لأن الأول (الشبكة) والأخير (البث) محجوزان."}}, {"@type": "Question", "name": "ما قناع الشبكة لـ /26؟", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192، ويعطي 64 عنوانًا و62 جهازًا صالحًا في كل شبكة فرعية."}}, {"@type": "Question", "name": "هل 192.168.1.10 عنوان عام؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. النطاق 192.168.0.0/16 من النطاقات الخاصة في RFC 1918 ويُستخدم داخل شبكات المنازل والمكاتب."}}, {"@type": "Question", "name": "ما القناع العكسي Wildcard؟", "acceptedAnswer": {"@type": "Answer", "text": "هو عكس قناع الشبكة (لـ /24 يكون 0.0.0.255)، وتستخدمه الراوترات في قوائم التحكم بالوصول."}}, {"@type": "Question", "name": "كيف أختار حجم الشبكة الفرعية حسب عدد الأجهزة؟", "acceptedAnswer": {"@type": "Answer", "text": "أضف 2 إلى عدد الأجهزة ثم قرّب إلى قوة العدد 2 التالية. فـ50 جهازًا تحتاج 52 عنوانًا، أي 64، وهذه شبكة /26 بقناع 255.255.255.192 وفيها 62 عنوانًا متاحًا، والنطاق /24 ينقسم إلى 4 منها. و100 جهاز تحتاج /25 بـ126 عنوانًا متاحًا."}}]}</script>
 </body>
 </html>

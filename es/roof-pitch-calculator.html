@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Calculadora de pendiente de techo</h1>
   <p>Indique cuánto sube el techo en una distancia horizontal para obtener la pendiente en formato X/12, el ángulo en grados, el porcentaje y el factor que convierte una medida en planta en la longitud a lo largo del faldón.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Pendiente = altura ÷ distancia × 12 (X/12). Ángulo = arctan(altura ÷ distancia). Porcentaje = altura ÷ distancia × 100. Factor = √(altura² + distancia²) ÷ distancia. Cabio = proyección horizontal × factor; superficie inclinada = superficie en planta × factor. No incluye aleros ni cumbrera.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Superficie del tejado según planta y pendiente</h2></div>
+  <p class="desc">¿Cuánto material de cubierta necesitas? Introduce la superficie en planta del tejado con aleros, la pendiente en grados, en x/12 o en porcentaje, y un margen de desperdicio.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Superficie en planta (con aleros)</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Pendiente expresada en</label><select id="rpsU"><option value="deg" selected>Grados</option><option value="x12">Subida por 12 (x/12)</option><option value="pct">Porcentaje (%)</option></select></div>
+    <div class="field"><label for="rpsV">Valor de la pendiente</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Desperdicio (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Superficie inclinada del tejado</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Superficie a pedir con desperdicio</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Factor de pendiente</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Superficie extra por la pendiente</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Superficie inclinada = planta × factor de pendiente, con factor = 1 ÷ cos(ángulo) = √(1 + (altura ÷ longitud)²). Es el mismo para tejados a dos aguas, a cuatro aguas o de una sola agua con igual pendiente. El resultado está en la unidad de la planta (m², ft²).</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Pendiente, grados y porcentaje</h2>
   <p>Un techo 6/12 sube 6 por cada 12: 26,57°, 50 % y factor 1,118. Un 12/12 son 45° y 100 %. Con 12 pies de proyección horizontal, un cabio 6/12 mide 13,42 pies sin alero. La tabla va de 1/12 a 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Pendiente</th><th>Ángulo</th><th>Pendiente en %</th><th>Factor de pendiente</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4,76°</td><td dir="ltr">8,3 %</td><td dir="ltr">1,003</td></tr><tr><td>2/12</td><td dir="ltr">9,46°</td><td dir="ltr">16,7 %</td><td dir="ltr">1,014</td></tr><tr><td>3/12</td><td dir="ltr">14,04°</td><td dir="ltr">25,0 %</td><td dir="ltr">1,031</td></tr><tr><td>4/12</td><td dir="ltr">18,43°</td><td dir="ltr">33,3 %</td><td dir="ltr">1,054</td></tr><tr><td>5/12</td><td dir="ltr">22,62°</td><td dir="ltr">41,7 %</td><td dir="ltr">1,083</td></tr><tr><td>6/12</td><td dir="ltr">26,57°</td><td dir="ltr">50,0 %</td><td dir="ltr">1,118</td></tr><tr><td>7/12</td><td dir="ltr">30,26°</td><td dir="ltr">58,3 %</td><td dir="ltr">1,158</td></tr><tr><td>8/12</td><td dir="ltr">33,69°</td><td dir="ltr">66,7 %</td><td dir="ltr">1,202</td></tr><tr><td>9/12</td><td dir="ltr">36,87°</td><td dir="ltr">75,0 %</td><td dir="ltr">1,250</td></tr><tr><td>10/12</td><td dir="ltr">39,81°</td><td dir="ltr">83,3 %</td><td dir="ltr">1,302</td></tr><tr><td>11/12</td><td dir="ltr">42,51°</td><td dir="ltr">91,7 %</td><td dir="ltr">1,357</td></tr><tr><td>12/12</td><td dir="ltr">45,00°</td><td dir="ltr">100,0 %</td><td dir="ltr">1,414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo convierto la pendiente a grados?</div><div class="faq-a">Ángulo = arctan(altura ÷ distancia); para X/12, arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es el factor de pendiente?</div><div class="faq-a">√(altura² + distancia²) ÷ distancia: 1,118 para 6/12.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué pendiente son 45 grados?</div><div class="faq-a">12/12, un 100 %.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo calculo la superficie del tejado a partir de la planta y la pendiente?</div><div class="faq-a">Multiplica la superficie en planta, aleros incluidos, por el factor de pendiente. A 30° es 1 ÷ cos 30° ≈ 1,1547: 120 m² en planta son unos 138,56 m² de tejado, o 152,42 m² con un 10 % de desperdicio. A 45° el factor es de unos 1,414.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de pendiente de techo","item":"https://calcrely.com/es/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de pendiente de techo","url":"https://calcrely.com/es/roof-pitch-calculator.html","description":"Calculadora de pendiente de techo gratuita: convierta altura y distancia en pendiente X/12, grados y porcentaje, con factor de pendiente.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué ángulo tiene una pendiente 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 26,57 grados, un 50 %."}}, {"@type": "Question", "name": "¿Cómo convierto la pendiente a grados?", "acceptedAnswer": {"@type": "Answer", "text": "Ángulo = arctan(altura ÷ distancia); para X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "¿Qué es el factor de pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "√(altura² + distancia²) ÷ distancia: 1,118 para 6/12."}}, {"@type": "Question", "name": "¿Qué pendiente son 45 grados?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, un 100 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de pendiente de techo","item":"https://calcrely.com/es/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de pendiente de techo","url":"https://calcrely.com/es/roof-pitch-calculator.html","description":"Calculadora de pendiente de techo gratuita: convierta altura y distancia en pendiente X/12, grados y porcentaje, con factor de pendiente.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué ángulo tiene una pendiente 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Unos 26,57 grados, un 50 %."}}, {"@type": "Question", "name": "¿Cómo convierto la pendiente a grados?", "acceptedAnswer": {"@type": "Answer", "text": "Ángulo = arctan(altura ÷ distancia); para X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "¿Qué es el factor de pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "√(altura² + distancia²) ÷ distancia: 1,118 para 6/12."}}, {"@type": "Question", "name": "¿Qué pendiente son 45 grados?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, un 100 %."}}, {"@type": "Question", "name": "¿Cómo calculo la superficie del tejado a partir de la planta y la pendiente?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplica la superficie en planta, aleros incluidos, por el factor de pendiente. A 30° es 1 ÷ cos 30° ≈ 1,1547: 120 m² en planta son unos 138,56 m² de tejado, o 152,42 m² con un 10 % de desperdicio. A 45° el factor es de unos 1,414."}}]}</script>
 </body>
 </html>

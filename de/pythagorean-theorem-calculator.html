@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l15 15z"/><path d="M4 16h4v4"/></svg></div>
   <h1>Satz-des-Pythagoras-Rechner</h1>
   <p>Lösen Sie jedes rechtwinklige Dreieck aus zwei Seiten: Hypotenuse oder fehlende Kathete mit a² + b² = c², dazu Fläche, Umfang, Winkel und Höhe auf die Hypotenuse.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="pyt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Im rechtwinkligen Dreieck mit Katheten a, b und Hypotenuse c gilt a² + b² = c², also c = √(a² + b²) und a = √(c² − b²). Fläche = a × b ÷ 2; α = arctan(a ÷ b), β = 90° − α; Höhe auf die Hypotenuse = a × b ÷ c.</span></p>
 </div>
 
+<!--pyd-->
+<div class="calc" id="pyd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Abstand zweier Punkte (und Mittelpunkt)</h2></div>
+  <p class="desc">Die Abstandsformel ist der Satz des Pythagoras im Koordinatensystem. Gib zwei Punkte (x₁, y₁) und (x₂, y₂) ein und erhalte Abstand, Mittelpunkt und Richtung.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pydX1">x₁</label><input id="pydX1" type="number" step="any" value="0" inputmode="decimal"></div>
+    <div class="field"><label for="pydY1">y₁</label><input id="pydY1" type="number" step="any" value="0" inputmode="decimal"></div>
+    <div class="field"><label for="pydX2">x₂</label><input id="pydX2" type="number" step="any" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="pydY2">y₂</label><input id="pydY2" type="number" step="any" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Abstand</span><span class="big" id="pydD" dir="ltr">—</span></div>
+    <div class="rrow"><span>Mittelpunkt</span><b id="pydM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Δx und Δy (Katheten)</span><b id="pydDel" dir="ltr">—</b></div>
+    <div class="rrow"><span>Winkel zur x-Achse</span><b id="pydAng" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pydMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>d = √((x₂ − x₁)² + (y₂ − y₁)²): Die waagerechte und senkrechte Differenz sind die Katheten eines rechtwinkligen Dreiecks, der Abstand ist die Hypotenuse. Mittelpunkt = ((x₁ + x₂)/2, (y₁ + y₂)/2).</span></p>
+</div>
+<!--/pyd-->
+
 <article class="article"><div class="article-body">
   <h2>Pythagoreische Tripel und weitere rechtwinklige Dreiecke</h2>
   <p>Ganzzahlige Tripel wie 3-4-5 haben eine exakt ganzzahlige Hypotenuse.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>a</th><th>b</th><th>c</th><th>α</th></tr></thead><tbody><tr><td dir="ltr">3</td><td dir="ltr">4</td><td dir="ltr">5,0000</td><td dir="ltr">36,87°</td></tr><tr><td dir="ltr">5</td><td dir="ltr">12</td><td dir="ltr">13,0000</td><td dir="ltr">22,62°</td></tr><tr><td dir="ltr">8</td><td dir="ltr">15</td><td dir="ltr">17,0000</td><td dir="ltr">28,07°</td></tr><tr><td dir="ltr">7</td><td dir="ltr">24</td><td dir="ltr">25,0000</td><td dir="ltr">16,26°</td></tr><tr><td dir="ltr">20</td><td dir="ltr">21</td><td dir="ltr">29,0000</td><td dir="ltr">43,60°</td></tr><tr><td dir="ltr">9</td><td dir="ltr">40</td><td dir="ltr">41,0000</td><td dir="ltr">12,68°</td></tr><tr><td dir="ltr">6</td><td dir="ltr">8</td><td dir="ltr">10,0000</td><td dir="ltr">36,87°</td></tr><tr><td dir="ltr">1</td><td dir="ltr">1</td><td dir="ltr">1,4142</td><td dir="ltr">45,00°</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Wie berechne ich die Hypotenuse?</div><div class="faq-a">Beide Katheten quadrieren, addieren und die Wurzel ziehen: bei 3 und 4 ist c = √(9 + 16) = √25 = 5.</div></div>
   <div class="faq-item"><div class="faq-q">Wie berechne ich eine fehlende Kathete?</div><div class="faq-a">Das Quadrat der bekannten Kathete vom Quadrat der Hypotenuse abziehen: bei c = 13 und b = 12 ist a = √(169 − 144) = 5.</div></div>
   <div class="faq-item"><div class="faq-q">Gilt der Satz für jedes Dreieck?</div><div class="faq-a">Nein, nur für rechtwinklige Dreiecke. Für andere Dreiecke verwenden Sie den Kosinussatz.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechnet man den Abstand zwischen zwei Punkten?</div><div class="faq-a">Koordinaten subtrahieren und Pythagoras anwenden: d = √((x₂ − x₁)² + (y₂ − y₁)²). Von (0, 0) nach (3, 4) sind die Katheten 3 und 4, also d = √(9 + 16) = 5, Mittelpunkt (1,5 | 2). Von (−2, 1) nach (4, 9): √(36 + 64) = 10.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Satz-des-Pythagoras-Rechner","item":"https://calcrely.com/de/pythagorean-theorem-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Satz-des-Pythagoras-Rechner","url":"https://calcrely.com/de/pythagorean-theorem-calculator.html","description":"Kostenloser Pythagoras-Rechner: Hypotenuse c oder fehlende Kathete a bzw. b eines rechtwinkligen Dreiecks aus a² + b² = c², dazu Fläche, Umfang.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was besagt der Satz des Pythagoras?", "acceptedAnswer": {"@type": "Answer", "text": "Im rechtwinkligen Dreieck gilt a² + b² = c²; c ist die Hypotenuse (gegenüber dem rechten Winkel), a und b sind die Katheten."}}, {"@type": "Question", "name": "Wie berechne ich die Hypotenuse?", "acceptedAnswer": {"@type": "Answer", "text": "Beide Katheten quadrieren, addieren und die Wurzel ziehen: bei 3 und 4 ist c = √(9 + 16) = √25 = 5."}}, {"@type": "Question", "name": "Wie berechne ich eine fehlende Kathete?", "acceptedAnswer": {"@type": "Answer", "text": "Das Quadrat der bekannten Kathete vom Quadrat der Hypotenuse abziehen: bei c = 13 und b = 12 ist a = √(169 − 144) = 5."}}, {"@type": "Question", "name": "Gilt der Satz für jedes Dreieck?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, nur für rechtwinklige Dreiecke. Für andere Dreiecke verwenden Sie den Kosinussatz."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Satz-des-Pythagoras-Rechner","item":"https://calcrely.com/de/pythagorean-theorem-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Satz-des-Pythagoras-Rechner","url":"https://calcrely.com/de/pythagorean-theorem-calculator.html","description":"Kostenloser Pythagoras-Rechner: Hypotenuse c oder fehlende Kathete a bzw. b eines rechtwinkligen Dreiecks aus a² + b² = c², dazu Fläche, Umfang.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was besagt der Satz des Pythagoras?", "acceptedAnswer": {"@type": "Answer", "text": "Im rechtwinkligen Dreieck gilt a² + b² = c²; c ist die Hypotenuse (gegenüber dem rechten Winkel), a und b sind die Katheten."}}, {"@type": "Question", "name": "Wie berechne ich die Hypotenuse?", "acceptedAnswer": {"@type": "Answer", "text": "Beide Katheten quadrieren, addieren und die Wurzel ziehen: bei 3 und 4 ist c = √(9 + 16) = √25 = 5."}}, {"@type": "Question", "name": "Wie berechne ich eine fehlende Kathete?", "acceptedAnswer": {"@type": "Answer", "text": "Das Quadrat der bekannten Kathete vom Quadrat der Hypotenuse abziehen: bei c = 13 und b = 12 ist a = √(169 − 144) = 5."}}, {"@type": "Question", "name": "Gilt der Satz für jedes Dreieck?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, nur für rechtwinklige Dreiecke. Für andere Dreiecke verwenden Sie den Kosinussatz."}}, {"@type": "Question", "name": "Wie berechnet man den Abstand zwischen zwei Punkten?", "acceptedAnswer": {"@type": "Answer", "text": "Koordinaten subtrahieren und Pythagoras anwenden: d = √((x₂ − x₁)² + (y₂ − y₁)²). Von (0, 0) nach (3, 4) sind die Katheten 3 und 4, also d = √(9 + 16) = 5, Mittelpunkt (1,5 | 2). Von (−2, 1) nach (4, 9): √(36 + 64) = 10."}}]}</script>
 </body>
 </html>

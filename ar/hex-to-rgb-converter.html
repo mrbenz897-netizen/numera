@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div>
   <h1>محول HEX إلى RGB</h1>
   <p>تصف أدوات الويب والتصميم لون sRGB نفسه بصيغ مختلفة. الصق لونًا بصيغة HEX أو rgb() أو hsl() لتحصل على الأكواد المكافئة ومعاينة اللون وإضاءته النسبية.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="hxc">
@@ -120,6 +120,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>HEX هو قنوات RGB الثلاث (0–255) مكتوبة بالنظام الست عشري. تُشتق HSL بطريقة التحويل في W3C CSS Color Module Level 4: الإضاءة = (الأكبر + الأصغر) ÷ 2، والتشبع وتدرج اللون من الفرق بين القنوات. تتبع الإضاءة النسبية WCAG 2.2. تُقرّب قيم HSL لأعداد صحيحة، لذا قد يختلف التحويل العكسي بوحدة واحدة لكل قناة.</span></p>
 </div>
+
+<!--hxk-->
+<div class="calc" id="hxk">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تحويل <span dir="ltr">HEX</span> إلى <span dir="ltr">CMYK</span> واللون المكمّل والرمادي</h2></div>
+  <p class="desc">تُجهّز لونًا للطباعة أو لوحة ألوان؟ أدخل رمز اللون لتحصل على نسب الطباعة التقريبية واللون المكمّل واللون المعكوس وما يقابله بالرمادي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hxkC">رمز اللون، مثل <span dir="ltr">#1E90FF</span></label><input id="hxkC" type="text" value="#1E90FF" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">نسب الطباعة التقريبية</span><span class="big" id="hxkCmyk" dir="ltr">—</span></div>
+    <div class="rrow"><span>اللون المكمّل</span><b id="hxkComp" dir="ltr">—</b></div>
+    <div class="rrow"><span>اللون المعكوس</span><b id="hxkInv" dir="ltr">—</b></div>
+    <div class="rrow"><span>بالرمادي</span><b id="hxkGray" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hxkMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الأسود يساوي 1 ناقص أكبر قيمة من الأحمر والأخضر والأزرق مقسومة على 255، ثم السماوي = واحد ناقص قيمة الأحمر ÷ 255 ناقص الأسود، والكل ÷ واحد ناقص الأسود، وبالمثل الأرجواني والأصفر. وهذه هي المعادلة البسيطة، أما المطابع فتحوّل الألوان بملفات تعريف خاصة، فاسأل المطبعة عن القيم الدقيقة. واللون المكمّل هو المقابل على عجلة الألوان.</span></p>
+</div>
+<!--/hxk-->
 
 <article class="article"><div class="article-body">
   <h2>ثلاث طرق لكتابة لون واحد</h2>
@@ -143,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">ماذا يعني #abc؟</div><div class="faq-a">اختصار لـ #AABBCC، إذ يتكرر كل رقم.</div></div>
   <div class="faq-item"><div class="faq-q">ما HSL؟</div><div class="faq-a">تدرج اللون (0–360°) والتشبع والإضاءة (بالنسبة المئوية)، وهي طريقة بديلة لكتابة ألوان sRGB معرّفة في CSS Color Module Level 4.</div></div>
   <div class="faq-item"><div class="faq-q">هل تدعم الشفافية (alpha)؟</div><div class="faq-a">لا، المحول للألوان المعتمة فقط ولا يستخدم قيمة الشفافية.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحوّل رمز <span dir="ltr">HEX</span> إلى <span dir="ltr">CMYK</span>؟</div><div class="faq-a">قسّم الرمز إلى أحمر وأخضر وأزرق من 0 إلى 255، واحسب الأسود = 1 ناقص أكبرها ÷ 255، ثم كل لون من الثلاثة بالمعادلة أعلاه. فاللون <span dir="ltr">#1E90FF</span> أي <span dir="ltr">30, 144, 255</span> يصبح تقريبًا سماوي 88٪ وأرجواني 44٪ وأصفر 0٪ وأسود 0٪، ولونه المكمّل <span dir="ltr">#FF8D1E</span>. والألوان المطبوعة تتأثر بالورق وملف التعريف، فاعتبرها نقطة بداية.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -184,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول HEX إلى RGB","item":"https://calcrely.com/ar/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"محول HEX إلى RGB","url":"https://calcrely.com/ar/hex-to-rgb-converter.html","description":"محول HEX إلى RGB مجانًا: الصق كود HEX أو قيمة rgb() أو hsl() واحصل على الصيغ الأخرى فورًا، مع معاينة مباشرة للون والإضاءة النسبية المستخدمة في فحص التباين.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحوّل HEX إلى RGB؟", "acceptedAnswer": {"@type": "Answer", "text": "قسّم الكود إلى أزواج وحوّل كل زوج من النظام الست عشري: ‎#1E90FF → 1E = 30 و90 = 144 وFF = 255، أي rgb(30, 144, 255)."}}, {"@type": "Question", "name": "ماذا يعني #abc؟", "acceptedAnswer": {"@type": "Answer", "text": "اختصار لـ #AABBCC، إذ يتكرر كل رقم."}}, {"@type": "Question", "name": "ما HSL؟", "acceptedAnswer": {"@type": "Answer", "text": "تدرج اللون (0–360°) والتشبع والإضاءة (بالنسبة المئوية)، وهي طريقة بديلة لكتابة ألوان sRGB معرّفة في CSS Color Module Level 4."}}, {"@type": "Question", "name": "هل تدعم الشفافية (alpha)؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، المحول للألوان المعتمة فقط ولا يستخدم قيمة الشفافية."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول HEX إلى RGB","item":"https://calcrely.com/ar/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"محول HEX إلى RGB","url":"https://calcrely.com/ar/hex-to-rgb-converter.html","description":"محول HEX إلى RGB مجانًا: الصق كود HEX أو قيمة rgb() أو hsl() واحصل على الصيغ الأخرى فورًا، مع معاينة مباشرة للون والإضاءة النسبية المستخدمة في فحص التباين.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحوّل HEX إلى RGB؟", "acceptedAnswer": {"@type": "Answer", "text": "قسّم الكود إلى أزواج وحوّل كل زوج من النظام الست عشري: ‎#1E90FF → 1E = 30 و90 = 144 وFF = 255، أي rgb(30, 144, 255)."}}, {"@type": "Question", "name": "ماذا يعني #abc؟", "acceptedAnswer": {"@type": "Answer", "text": "اختصار لـ #AABBCC، إذ يتكرر كل رقم."}}, {"@type": "Question", "name": "ما HSL؟", "acceptedAnswer": {"@type": "Answer", "text": "تدرج اللون (0–360°) والتشبع والإضاءة (بالنسبة المئوية)، وهي طريقة بديلة لكتابة ألوان sRGB معرّفة في CSS Color Module Level 4."}}, {"@type": "Question", "name": "هل تدعم الشفافية (alpha)؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، المحول للألوان المعتمة فقط ولا يستخدم قيمة الشفافية."}}, {"@type": "Question", "name": "كيف أحوّل رمز HEX إلى CMYK؟", "acceptedAnswer": {"@type": "Answer", "text": "قسّم الرمز إلى أحمر وأخضر وأزرق من 0 إلى 255، واحسب الأسود = 1 ناقص أكبرها ÷ 255، ثم كل لون من الثلاثة بالمعادلة أعلاه. فاللون #1E90FF أي 30, 144, 255 يصبح تقريبًا سماوي 88٪ وأرجواني 44٪ وأصفر 0٪ وأسود 0٪، ولونه المكمّل #FF8D1E. والألوان المطبوعة تتأثر بالورق وملف التعريف، فاعتبرها نقطة بداية."}}]}</script>
 </body>
 </html>

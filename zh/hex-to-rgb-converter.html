@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div>
   <h1>HEX 转 RGB 转换器</h1>
   <p>网页和设计工具会用不同写法表示同一个 sRGB 颜色。以 HEX、rgb() 或 hsl() 形式粘贴颜色，即可得到等价代码、色块预览和相对亮度。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="hxc">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>HEX 是把 RGB 三个通道（0–255）写成十六进制。HSL 按 W3C CSS Color Module Level 4 中的转换方法计算：亮度 =（最大值 + 最小值）÷ 2，饱和度和色相由通道差值得出。相对亮度按 WCAG 2.2 计算。HSL 取整，反向换算时每个通道可能相差 1。</span></p>
 </div>
+
+<!--hxk-->
+<div class="calc" id="hxk">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HEX 转 CMYK、互补色和灰度</h2></div>
+  <p class="desc">为印刷或配色做准备？输入 HEX 色值，即可得到近似 CMYK 百分比、互补色、反色和灰度值。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hxkC">HEX 颜色（如 #1E90FF）</label><input id="hxkC" type="text" value="#1E90FF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CMYK（近似）</span><span class="big" id="hxkCmyk" dir="ltr">—</span></div>
+    <div class="rrow"><span>互补色</span><b id="hxkComp" dir="ltr">—</b></div>
+    <div class="rrow"><span>反色</span><b id="hxkInv" dir="ltr">—</b></div>
+    <div class="rrow"><span>灰度</span><b id="hxkGray" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hxkMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>K = 1 − max(R, G, B)/255，然后 C = (1 − R/255 − K) ÷ (1 − K)，M、Y 同理。这是与设备无关的简单公式；印刷厂会用 ICC 色彩配置文件转换，精确数值请向印厂确认。互补色是色环上相差 180° 的颜色；灰度 = 0.299 R + 0.587 G + 0.114 B。</span></p>
+</div>
+<!--/hxk-->
 
 <article class="article"><div class="article-body">
   <h2>一种颜色的三种写法</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">#abc 是什么意思？</div><div class="faq-a">是 #AABBCC 的简写，每一位重复一次。</div></div>
   <div class="faq-item"><div class="faq-q">什么是 HSL？</div><div class="faq-a">色相（0–360°）、饱和度和亮度（百分比），是 CSS Color Module Level 4 定义的 sRGB 颜色的另一种写法。</div></div>
   <div class="faq-item"><div class="faq-q">支持透明度（alpha）吗？</div><div class="faq-a">不支持，本工具处理不透明颜色，不使用 alpha 值。</div></div>
+  <div class="faq-item"><div class="faq-q">HEX 怎么转换成 CMYK？</div><div class="faq-a">把 HEX 拆成红、绿、蓝（0–255），算出 K = 1 − 最大值/255，再按 C、M、Y = (1 − 值/255 − K) ÷ (1 − K) 计算。#1E90FF（30, 144, 255）约为 C 88%、M 44%、Y 0%、K 0%，其互补色是 #FF8D1E。印刷效果取决于纸张和配置文件，请把它当作起点。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"HEX 转 RGB 转换器","item":"https://calcrely.com/zh/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HEX 转 RGB 转换器","url":"https://calcrely.com/zh/hex-to-rgb-converter.html","description":"免费 HEX 转 RGB 转换器：粘贴 HEX 代码、rgb() 或 hsl() 值，立即得到其他格式，并显示实时颜色预览和用于对比度检查的相对亮度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何把 HEX 转成 RGB？", "acceptedAnswer": {"@type": "Answer", "text": "把代码两位一组，从十六进制换算：#1E90FF → 1E = 30、90 = 144、FF = 255，即 rgb(30, 144, 255)。"}}, {"@type": "Question", "name": "#abc 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "是 #AABBCC 的简写，每一位重复一次。"}}, {"@type": "Question", "name": "什么是 HSL？", "acceptedAnswer": {"@type": "Answer", "text": "色相（0–360°）、饱和度和亮度（百分比），是 CSS Color Module Level 4 定义的 sRGB 颜色的另一种写法。"}}, {"@type": "Question", "name": "支持透明度（alpha）吗？", "acceptedAnswer": {"@type": "Answer", "text": "不支持，本工具处理不透明颜色，不使用 alpha 值。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"HEX 转 RGB 转换器","item":"https://calcrely.com/zh/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HEX 转 RGB 转换器","url":"https://calcrely.com/zh/hex-to-rgb-converter.html","description":"免费 HEX 转 RGB 转换器：粘贴 HEX 代码、rgb() 或 hsl() 值，立即得到其他格式，并显示实时颜色预览和用于对比度检查的相对亮度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何把 HEX 转成 RGB？", "acceptedAnswer": {"@type": "Answer", "text": "把代码两位一组，从十六进制换算：#1E90FF → 1E = 30、90 = 144、FF = 255，即 rgb(30, 144, 255)。"}}, {"@type": "Question", "name": "#abc 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "是 #AABBCC 的简写，每一位重复一次。"}}, {"@type": "Question", "name": "什么是 HSL？", "acceptedAnswer": {"@type": "Answer", "text": "色相（0–360°）、饱和度和亮度（百分比），是 CSS Color Module Level 4 定义的 sRGB 颜色的另一种写法。"}}, {"@type": "Question", "name": "支持透明度（alpha）吗？", "acceptedAnswer": {"@type": "Answer", "text": "不支持，本工具处理不透明颜色，不使用 alpha 值。"}}, {"@type": "Question", "name": "HEX 怎么转换成 CMYK？", "acceptedAnswer": {"@type": "Answer", "text": "把 HEX 拆成红、绿、蓝（0–255），算出 K = 1 − 最大值/255，再按 C、M、Y = (1 − 值/255 − K) ÷ (1 − K) 计算。#1E90FF（30, 144, 255）约为 C 88%、M 44%、Y 0%、K 0%，其互补色是 #FF8D1E。印刷效果取决于纸张和配置文件，请把它当作起点。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>Farbkontrast-Checker</h1>
   <p>Zu heller Text auf seinem Hintergrund ist für viele schwer lesbar, besonders bei eingeschränktem Sehvermögen. Der Checker berechnet das in den W3C-Richtlinien für barrierefreie Webinhalte (WCAG 2.2) definierte Kontrastverhältnis und zeigt, welche Stufen Ihre Farben erreichen.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Jede Farbe wird in die relative Leuchtdichte L = 0,2126 R + 0,7152 G + 0,0722 B umgerechnet, jeder sRGB-Kanal linearisiert (c ≤ 0,04045 ? c/12,92 : ((c + 0,055)/1,055)^2,4). Kontrastverhältnis = (L1 + 0,05) ÷ (L2 + 0,05), hell über dunkel, von 1:1 bis 21:1. Angezeigt wird abgeschnitten, nie aufgerundet – 4,499 erscheint nicht als 4,50.</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Zu wenig Kontrast? Nächste Textfarbe, die besteht</h2></div>
+  <p class="desc">Farbe fällt bei WCAG durch? Gib Text- und Hintergrundfarbe sowie die nötige Stufe ein – du erhältst die nächstgelegene Textfarbe im selben Farbton, die besteht.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">Textfarbe (Hex)</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfB">Hintergrundfarbe (Hex)</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfL">Ziel</label><select id="ccfL"><option value="3">3:1 – große Schrift, UI (AA)</option><option value="4.5" selected>4,5:1 – normaler Text (AA)</option><option value="7">7:1 – normaler Text (AAA)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Nächste bestandene Textfarbe</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Deren Kontrastverhältnis</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Aktuelles Kontrastverhältnis</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Das Werkzeug behält Farbton und Sättigung deiner Textfarbe und verschiebt die Helligkeit schrittweise dunkler oder heller (weg vom Hintergrund), bis das WCAG-Kontrastverhältnis das Ziel erreicht. Ergebnis ist die kleinste Änderung, die besteht.</span></p>
+  <div hidden><span data-tr="ccfErr">Kein Ton dieses Farbtons erreicht das Ziel auf diesem Hintergrund – ändere den Hintergrund.</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>WCAG-Kontraststufen</h2>
   <p>Erfolgskriterium 1.4.3 (Stufe AA) der WCAG 2.2 verlangt mindestens 4,5:1 für normalen und 3:1 für großen Text. Kriterium 1.4.6 (AAA) hebt dies auf 7:1 und 4,5:1. Kriterium 1.4.11 fordert 3:1 für Bedienelemente und bedeutungstragende Grafiken. Groß heißt mindestens 18 Punkt oder 14 Punkt fett.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Text</th><th>Hintergrund</th><th>Kontrastverhältnis</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21,00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4,47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3,03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8,59:1</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Was verlangt AAA?</div><div class="faq-a">Mindestens 7:1 für normalen und 4,5:1 für großen Text (Kriterium 1.4.6).</div></div>
   <div class="faq-item"><div class="faq-q">Wie wird das Kontrastverhältnis berechnet?</div><div class="faq-a">(L1 + 0,05) ÷ (L2 + 0,05), mit L1 und L2 als relativer Leuchtdichte der helleren und dunkleren Farbe.</div></div>
   <div class="faq-item"><div class="faq-q">Besteht #777777 auf Weiß AA?</div><div class="faq-a">Nein, etwa 4,47:1; #767676 mit 4,54:1 ist das hellste neutrale Grau, das besteht.</div></div>
+  <div class="faq-item"><div class="faq-q">Welches Grau nahe #777777 besteht WCAG AA auf Weiß?</div><div class="faq-a">#777777 auf Weiß ergibt 4,47:1 – knapp unter den 4,5:1 für normalen Text. Eine Stufe dunkler, #767676, ergibt 4,54:1 und besteht AA. Für AAA (7:1) auf Weiß brauchst du etwa #595959. Große Schrift (24 px bzw. 18,66 px fett) braucht nur 3:1.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -185,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Farbkontrast-Checker","item":"https://calcrely.com/de/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Farbkontrast-Checker","url":"https://calcrely.com/de/color-contrast-checker.html","description":"Kostenloser Farbkontrast-Checker: Text- und Hintergrundfarbe als Hex eingeben, WCAG-2.2-Kontrastverhältnis erhalten und prüfen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welches Kontrastverhältnis verlangt WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens 4,5:1 für normalen und 3:1 für großen Text (Kriterium 1.4.3)."}}, {"@type": "Question", "name": "Was verlangt AAA?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens 7:1 für normalen und 4,5:1 für großen Text (Kriterium 1.4.6)."}}, {"@type": "Question", "name": "Wie wird das Kontrastverhältnis berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), mit L1 und L2 als relativer Leuchtdichte der helleren und dunkleren Farbe."}}, {"@type": "Question", "name": "Besteht #777777 auf Weiß AA?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, etwa 4,47:1; #767676 mit 4,54:1 ist das hellste neutrale Grau, das besteht."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Farbkontrast-Checker","item":"https://calcrely.com/de/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Farbkontrast-Checker","url":"https://calcrely.com/de/color-contrast-checker.html","description":"Kostenloser Farbkontrast-Checker: Text- und Hintergrundfarbe als Hex eingeben, WCAG-2.2-Kontrastverhältnis erhalten und prüfen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welches Kontrastverhältnis verlangt WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens 4,5:1 für normalen und 3:1 für großen Text (Kriterium 1.4.3)."}}, {"@type": "Question", "name": "Was verlangt AAA?", "acceptedAnswer": {"@type": "Answer", "text": "Mindestens 7:1 für normalen und 4,5:1 für großen Text (Kriterium 1.4.6)."}}, {"@type": "Question", "name": "Wie wird das Kontrastverhältnis berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0,05) ÷ (L2 + 0,05), mit L1 und L2 als relativer Leuchtdichte der helleren und dunkleren Farbe."}}, {"@type": "Question", "name": "Besteht #777777 auf Weiß AA?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, etwa 4,47:1; #767676 mit 4,54:1 ist das hellste neutrale Grau, das besteht."}}, {"@type": "Question", "name": "Welches Grau nahe #777777 besteht WCAG AA auf Weiß?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 auf Weiß ergibt 4,47:1 – knapp unter den 4,5:1 für normalen Text. Eine Stufe dunkler, #767676, ergibt 4,54:1 und besteht AA. Für AAA (7:1) auf Weiß brauchst du etwa #595959. Große Schrift (24 px bzw. 18,66 px fett) braucht nur 3:1."}}]}</script>
 </body>
 </html>

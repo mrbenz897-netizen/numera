@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></div>
   <h1>Lanzador de dados y probabilidades</h1>
   <p>Elige cuántos dados, el tipo (d4 a d100) y un modificador opcional como +2, y pulsa «Lanzar». Debajo verás la probabilidad exacta de alcanzar un total objetivo, la media y el total más probable.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Última actualización: 11 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="dice">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada dado se lanza con crypto.getRandomValues y muestreo por rechazo, así que todas las caras son igual de probables. Las probabilidades son exactas: la distribución del total se construye combinando los dados uno a uno (convolución). Media = dados × (caras + 1) ÷ 2 + modificador.</span></p>
 </div>
 
+<!--dcp-->
+<div class="calc" id="dcp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Probabilidad de sacar un número concreto</h2></div>
+  <p class="desc">¿Qué probabilidad hay de sacar al menos un seis? Introduce cuántos dados tiras, sus caras y cuántas veces debe salir la cara elegida.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dcpN">Número de dados (o tiradas)</label><input id="dcpN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dcpS">Caras por dado</label><input id="dcpS" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="dcpK">Al menos estas veces</label><input id="dcpK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Probabilidad de al menos esas veces</span><span class="big" id="dcpP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Aproximadamente 1 de cada</span><b id="dcpO" dir="ltr">—</b></div>
+    <div class="rrow"><span>Apariciones esperadas</span><b id="dcpE" dir="ltr">—</b></div>
+    <div class="rrow"><span>Probabilidad de ninguna</span><b id="dcpZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dcpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Cada dado muestra la cara elegida con p = 1 ÷ caras. La probabilidad de exactamente k aciertos en n dados es C(n,k)·p^k·(1−p)^(n−k); la herramienta suma desde tu k hasta n. Con k = 1 es simplemente 1 − (1 − p)^n.</span></p>
+</div>
+<!--/dcp-->
+
 <article class="article"><div class="article-body">
   <h2>Una tirada justa en tu navegador</h2>
   <p>El lanzador usa la API Web Crypto (crypto.getRandomValues), la fuente aleatoria criptográficamente segura del navegador, y descarta los valores que harían algo más probables algunas caras (muestreo por rechazo). No se envía nada a ningún servidor y la tirada se muestra dado a dado con el modificador, p. ej. 4 + 2 + 3 = 9.</p>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuál es la probabilidad de sacar 7 con dos dados?</div><div class="faq-a">6 de 36, alrededor del 16,67 %. Es el total más probable con 2d6.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuál es la media de 3d6?</div><div class="faq-a">3 × (6 + 1) ÷ 2 = 10,5.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué significa 2d6+3?</div><div class="faq-a">Lanza dos dados de seis caras, súmalos y añade 3: número = 2, tipo = d6, modificador = 3.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué probabilidad hay de sacar al menos un 6 con 4 dados?</div><div class="faq-a">1 − (5/6)^4 = 1 − 625/1296 ≈ 51,77 %, algo mejor que lanzar una moneda. Con 2 dados es 11/36 ≈ 30,56 %, y en una tirada de 4 dados salen de media 4 ÷ 6 ≈ 0,67 seises.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Lanzador de dados y probabilidades","item":"https://calcrely.com/es/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Lanzador de dados y probabilidades","url":"https://calcrely.com/es/dice-roller.html","description":"Lanzador de dados gratis: lanza hasta 30 dados de 4 a 100 caras con modificador, usando un generador aleatorio criptográfico.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Este lanzador de dados es realmente aleatorio?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el generador aleatorio criptográfico del navegador (Web Crypto) con muestreo por rechazo, por lo que cada cara tiene la misma probabilidad en cada tirada."}}, {"@type": "Question", "name": "¿Cuál es la probabilidad de sacar 7 con dos dados?", "acceptedAnswer": {"@type": "Answer", "text": "6 de 36, alrededor del 16,67 %. Es el total más probable con 2d6."}}, {"@type": "Question", "name": "¿Cuál es la media de 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10,5."}}, {"@type": "Question", "name": "¿Qué significa 2d6+3?", "acceptedAnswer": {"@type": "Answer", "text": "Lanza dos dados de seis caras, súmalos y añade 3: número = 2, tipo = d6, modificador = 3."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Lanzador de dados y probabilidades","item":"https://calcrely.com/es/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Lanzador de dados y probabilidades","url":"https://calcrely.com/es/dice-roller.html","description":"Lanzador de dados gratis: lanza hasta 30 dados de 4 a 100 caras con modificador, usando un generador aleatorio criptográfico.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Este lanzador de dados es realmente aleatorio?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el generador aleatorio criptográfico del navegador (Web Crypto) con muestreo por rechazo, por lo que cada cara tiene la misma probabilidad en cada tirada."}}, {"@type": "Question", "name": "¿Cuál es la probabilidad de sacar 7 con dos dados?", "acceptedAnswer": {"@type": "Answer", "text": "6 de 36, alrededor del 16,67 %. Es el total más probable con 2d6."}}, {"@type": "Question", "name": "¿Cuál es la media de 3d6?", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10,5."}}, {"@type": "Question", "name": "¿Qué significa 2d6+3?", "acceptedAnswer": {"@type": "Answer", "text": "Lanza dos dados de seis caras, súmalos y añade 3: número = 2, tipo = d6, modificador = 3."}}, {"@type": "Question", "name": "¿Qué probabilidad hay de sacar al menos un 6 con 4 dados?", "acceptedAnswer": {"@type": "Answer", "text": "1 − (5/6)^4 = 1 − 625/1296 ≈ 51,77 %, algo mejor que lanzar una moneda. Con 2 dados es 11/36 ≈ 30,56 %, y en una tirada de 4 dados salen de media 4 ÷ 6 ≈ 0,67 seises."}}]}</script>
 </body>
 </html>

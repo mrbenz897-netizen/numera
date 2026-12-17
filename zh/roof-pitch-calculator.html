@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>屋顶坡度计算器</h1>
   <p>输入屋顶在一定水平距离上升高多少，即可得到常用的 X/12 坡度、角度（度）、坡度百分比，以及把平面尺寸换算为沿坡面实际长度的系数。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>坡度 = 升高 ÷ 水平距离 × 12（X/12）。角度 = arctan(升高 ÷ 水平距离)。百分比 = 升高 ÷ 水平距离 × 100。系数 = √(升高² + 水平距离²) ÷ 水平距离。椽子长度 = 水平投影 × 系数；斜屋面面积 = 平面面积 × 系数。不含挑檐和脊板厚度。</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>根据投影面积和坡度计算屋面面积</h2></div>
+  <p class="desc">需要多少屋面材料？输入屋顶含挑檐的水平投影面积、坡度（度数、x/12 或百分比）以及损耗比例。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">水平投影面积（含挑檐）</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">坡度表示方式</label><select id="rpsU"><option value="deg" selected>度</option><option value="x12">每 12 升高（x/12）</option><option value="pct">百分比（%）</option></select></div>
+    <div class="field"><label for="rpsV">坡度数值</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">损耗比例（%）</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">斜屋面面积</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>含损耗的采购面积</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>坡度系数</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>因坡度增加的面积</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>斜屋面面积 = 投影面积 × 坡度系数，系数 = 1 ÷ cos(角度) = √(1 + (高 ÷ 水平长)²)。同一坡度的双坡、四坡和单坡屋顶系数相同。结果单位与投影面积相同（m²、ft²）。</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>坡度、角度与百分比</h2>
   <p>6/12 屋顶每水平 12 升高 6：角度 26.57°，坡度 50%，系数 1.118。12/12 为 45°、100%。椽子水平投影 12 英尺时，6/12 椽子长 13.42 英尺（不含挑檐）。下表列出 1/12 至 12/12。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>坡度</th><th>角度</th><th>坡度百分比</th><th>坡度系数</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4.76°</td><td dir="ltr">8.3 %</td><td dir="ltr">1.003</td></tr><tr><td>2/12</td><td dir="ltr">9.46°</td><td dir="ltr">16.7 %</td><td dir="ltr">1.014</td></tr><tr><td>3/12</td><td dir="ltr">14.04°</td><td dir="ltr">25.0 %</td><td dir="ltr">1.031</td></tr><tr><td>4/12</td><td dir="ltr">18.43°</td><td dir="ltr">33.3 %</td><td dir="ltr">1.054</td></tr><tr><td>5/12</td><td dir="ltr">22.62°</td><td dir="ltr">41.7 %</td><td dir="ltr">1.083</td></tr><tr><td>6/12</td><td dir="ltr">26.57°</td><td dir="ltr">50.0 %</td><td dir="ltr">1.118</td></tr><tr><td>7/12</td><td dir="ltr">30.26°</td><td dir="ltr">58.3 %</td><td dir="ltr">1.158</td></tr><tr><td>8/12</td><td dir="ltr">33.69°</td><td dir="ltr">66.7 %</td><td dir="ltr">1.202</td></tr><tr><td>9/12</td><td dir="ltr">36.87°</td><td dir="ltr">75.0 %</td><td dir="ltr">1.250</td></tr><tr><td>10/12</td><td dir="ltr">39.81°</td><td dir="ltr">83.3 %</td><td dir="ltr">1.302</td></tr><tr><td>11/12</td><td dir="ltr">42.51°</td><td dir="ltr">91.7 %</td><td dir="ltr">1.357</td></tr><tr><td>12/12</td><td dir="ltr">45.00°</td><td dir="ltr">100.0 %</td><td dir="ltr">1.414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">坡度怎么换算成角度？</div><div class="faq-a">角度 = arctan(升高 ÷ 水平距离)；X/12 时为 arctan(X ÷ 12)。</div></div>
   <div class="faq-item"><div class="faq-q">什么是坡度系数？</div><div class="faq-a">√(升高² + 水平距离²) ÷ 水平距离——6/12 为 1.118。</div></div>
   <div class="faq-item"><div class="faq-q">45 度是什么坡度？</div><div class="faq-a">12/12，即 100%。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样根据房屋面积和坡度计算屋面面积？</div><div class="faq-a">用含挑檐的投影面积乘以坡度系数。30° 时系数为 1 ÷ cos 30° ≈ 1.1547，120 m² 投影约为 138.56 m² 屋面，加 10% 损耗为 152.42 m²。45° 时系数约 1.414。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"屋顶坡度计算器","item":"https://calcrely.com/zh/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"屋顶坡度计算器","url":"https://calcrely.com/zh/roof-pitch-calculator.html","description":"免费屋顶坡度计算器：把升高和水平距离换算成 X/12 坡度、角度和百分比，并得出坡度系数、椽子长度和斜屋面面积——附 1/12 至 12/12 对照表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "6/12 坡度是多少度？", "acceptedAnswer": {"@type": "Answer", "text": "约 26.57 度，即 50% 坡度。"}}, {"@type": "Question", "name": "坡度怎么换算成角度？", "acceptedAnswer": {"@type": "Answer", "text": "角度 = arctan(升高 ÷ 水平距离)；X/12 时为 arctan(X ÷ 12)。"}}, {"@type": "Question", "name": "什么是坡度系数？", "acceptedAnswer": {"@type": "Answer", "text": "√(升高² + 水平距离²) ÷ 水平距离——6/12 为 1.118。"}}, {"@type": "Question", "name": "45 度是什么坡度？", "acceptedAnswer": {"@type": "Answer", "text": "12/12，即 100%。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"屋顶坡度计算器","item":"https://calcrely.com/zh/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"屋顶坡度计算器","url":"https://calcrely.com/zh/roof-pitch-calculator.html","description":"免费屋顶坡度计算器：把升高和水平距离换算成 X/12 坡度、角度和百分比，并得出坡度系数、椽子长度和斜屋面面积——附 1/12 至 12/12 对照表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "6/12 坡度是多少度？", "acceptedAnswer": {"@type": "Answer", "text": "约 26.57 度，即 50% 坡度。"}}, {"@type": "Question", "name": "坡度怎么换算成角度？", "acceptedAnswer": {"@type": "Answer", "text": "角度 = arctan(升高 ÷ 水平距离)；X/12 时为 arctan(X ÷ 12)。"}}, {"@type": "Question", "name": "什么是坡度系数？", "acceptedAnswer": {"@type": "Answer", "text": "√(升高² + 水平距离²) ÷ 水平距离——6/12 为 1.118。"}}, {"@type": "Question", "name": "45 度是什么坡度？", "acceptedAnswer": {"@type": "Answer", "text": "12/12，即 100%。"}}, {"@type": "Question", "name": "怎样根据房屋面积和坡度计算屋面面积？", "acceptedAnswer": {"@type": "Answer", "text": "用含挑檐的投影面积乘以坡度系数。30° 时系数为 1 ÷ cos 30° ≈ 1.1547，120 m² 投影约为 138.56 m² 屋面，加 10% 损耗为 152.42 m²。45° 时系数约 1.414。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>Calculadora trigonométrica</h1>
   <p>Obtenga las seis funciones trigonométricas de un ángulo a la vez, en grados, radianes o gradianes, y las inversas arcsen, arccos y arctan. Donde una función no está definida, como tan 90°, se muestra «indefinido» en lugar de un número enorme.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última actualización: 13 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última actualización: 17 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>El ángulo se convierte a radianes (grados × π/180, gradianes × π/200). sen y cos provienen de Math.sin y Math.cos del navegador; tan = sen/cos, csc = 1/sen, sec = 1/cos, cot = cos/sen. Los ángulos en grados enteros se reducen primero módulo 360° y los resultados menores que 10⁻¹² se tratan como 0, de modo que sen 180° da 0 y tan 90° indefinido. Las inversas devuelven el valor principal. Se muestran seis decimales.</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Resolver un triángulo con dos lados y el ángulo comprendido</h2></div>
+  <p class="desc">¿Conoces dos lados y el ángulo entre ellos? Obtén el tercer lado con el teorema del coseno, los otros dos ángulos, el área y el perímetro.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">Lado a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">Lado b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">Ángulo C comprendido (grados)</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Lado c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ángulos A y B</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Área</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>Perímetro</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Teorema del coseno: c² = a² + b² − 2ab·cos C. Después cos A = (b² + c² − a²) ÷ 2bc, B = 180° − A − C y área = ½·ab·sen C. Sirve cualquier unidad de longitud; el área queda en esa unidad al cuadrado.</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>Las seis funciones trigonométricas</h2>
   <p>En un triángulo rectángulo, el seno es el cateto opuesto entre la hipotenusa, el coseno el cateto adyacente entre la hipotenusa y la tangente el opuesto entre el adyacente. Las otras tres son recíprocas: cosecante = 1/sen, secante = 1/cos y cotangente = cos/sen. La tabla recoge los valores exactos de los ángulos notables.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ángulo</th><th>Radianes</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">indefinido</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">¿Por qué tan 90° no está definida?</div><div class="faq-a">Porque cos 90° = 0 y tan = sen/cos, lo que dividiría entre cero.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo paso de grados a radianes?</div><div class="faq-a">Multiplique por π/180: 180° = π rad ≈ 3,141593.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuánto es arctan 1?</div><div class="faq-a">45°, o π/4 ≈ 0,785398 rad.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se halla el tercer lado de un triángulo con dos lados y el ángulo comprendido?</div><div class="faq-a">Con el teorema del coseno: c² = a² + b² − 2ab·cos C. Para a = 5, b = 7 y C = 60°: c² = 25 + 49 − 70 × 0,5 = 39, así que c ≈ 6,245. Los otros ángulos son A ≈ 43,90° y B ≈ 76,10°, y el área ½ × 5 × 7 × sen 60° ≈ 15,16. Con C = 90° se convierte en el teorema de Pitágoras.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora trigonométrica","item":"https://calcrely.com/es/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora trigonométrica","url":"https://calcrely.com/es/trig-calculator.html","description":"Calculadora de trigonometría gratuita: introduzca un ángulo en grados, radianes o gradianes y obtenga seno, coseno, tangente, cosecante, secante y cotangente.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto es sen 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exactamente 1/2 = 0,5."}}, {"@type": "Question", "name": "¿Por qué tan 90° no está definida?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cos 90° = 0 y tan = sen/cos, lo que dividiría entre cero."}}, {"@type": "Question", "name": "¿Cómo paso de grados a radianes?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por π/180: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "¿Cuánto es arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, o π/4 ≈ 0,785398 rad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora trigonométrica","item":"https://calcrely.com/es/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora trigonométrica","url":"https://calcrely.com/es/trig-calculator.html","description":"Calculadora de trigonometría gratuita: introduzca un ángulo en grados, radianes o gradianes y obtenga seno, coseno, tangente, cosecante, secante y cotangente.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto es sen 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exactamente 1/2 = 0,5."}}, {"@type": "Question", "name": "¿Por qué tan 90° no está definida?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cos 90° = 0 y tan = sen/cos, lo que dividiría entre cero."}}, {"@type": "Question", "name": "¿Cómo paso de grados a radianes?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por π/180: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "¿Cuánto es arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, o π/4 ≈ 0,785398 rad."}}, {"@type": "Question", "name": "¿Cómo se halla el tercer lado de un triángulo con dos lados y el ángulo comprendido?", "acceptedAnswer": {"@type": "Answer", "text": "Con el teorema del coseno: c² = a² + b² − 2ab·cos C. Para a = 5, b = 7 y C = 60°: c² = 25 + 49 − 70 × 0,5 = 39, así que c ≈ 6,245. Los otros ángulos son A ≈ 43,90° y B ≈ 76,10°, y el área ½ × 5 × 7 × sen 60° ≈ 15,16. Con C = 90° se convierte en el teorema de Pitágoras."}}]}</script>
 </body>
 </html>

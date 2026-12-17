@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M6 14l12-8"/></svg></div>
   <h1>Калькулятор PPI (плотность пикселей)</h1>
   <p>Число пикселей на дюйм (PPI) показывает чёткость экрана: то же разрешение на большей диагонали даёт меньше пикселей на дюйм. Введите разрешение и диагональ, чтобы сравнить мониторы, ноутбуки, смартфоны и телевизоры.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="ppi">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Диагональ в пикселях = √(ширина² + высота²). PPI = диагональ в пикселях ÷ диагональ в дюймах. Шаг пикселя = 25,4 мм ÷ PPI (1 дюйм = ровно 25,4 мм). Ширина = пиксели по горизонтали ÷ PPI, высота аналогично. Пиксели считаются квадратными.</span></p>
 </div>
+
+<!--ppv-->
+<div class="calc" id="ppv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Ретина-расстояние: видны ли пиксели?</h2></div>
+  <p class="desc">Будет ли 326 ppi «ретиной» на вашем расстоянии? Введите плотность пикселей и расстояние до экрана — узнаете, откуда пиксели сливаются и какая плотность нужна на вашем расстоянии.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppvP">Плотность пикселей (ppi)</label><input id="ppvP" type="number" step="any" min="0" value="326" inputmode="decimal"></div>
+    <div class="field"><label for="ppvD">Ваше расстояние до экрана</label><input id="ppvD" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="ppvU">Единица</label><select id="ppvU"><option value="cm" selected>сантиметры</option><option value="in">дюймы</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Пиксели сливаются дальше</span><span class="big" id="ppvR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Нужная ppi на вашем расстоянии</span><b id="ppvN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Пикселей на градус</span><b id="ppvPPD" dir="ltr">—</b></div>
+    <div class="rrow"><span>На вашем расстоянии</span><b id="ppvV">—</b></div>
+    <p class="b3-msg" id="ppvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Нормальное зрение (1,0) различает около 1 угловой минуты (1/60 градуса). Пиксель незаметен, когда он виден под меньшим углом; расстояние в дюймах = 1 ÷ (ppi × tan 1′) ≈ 3438 ÷ ppi. Пикселей на градус = ppi × расстояние × tan 1°; около 60 соответствует зрению 1,0. При более остром зрении пиксели заметны чуть дальше.</span></p>
+  <div hidden><span data-tr="ppvYes">Пиксели слишком малы, чтобы их видеть</span><span data-tr="ppvNo">Острое зрение различит пиксели</span></div>
+</div>
+<!--/ppv-->
 
 <article class="article"><div class="article-body">
   <h2>Типичная плотность пикселей</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Сколько PPI у 27-дюймового 4K-монитора?</div><div class="faq-a">Около 163 PPI (3840 × 2160 на 27 дюймах).</div></div>
   <div class="faq-item"><div class="faq-q">Что такое шаг пикселя?</div><div class="faq-a">Расстояние между центрами соседних пикселей в миллиметрах: 25,4 ÷ PPI.</div></div>
   <div class="faq-item"><div class="faq-q">Всегда ли больше PPI — лучше?</div><div class="faq-a">Вблизи изображение чётче, но сверх того, что глаз различает на вашем расстоянии, выигрыш мал.</div></div>
+  <div class="faq-item"><div class="faq-q">С какого расстояния экран выглядит как «ретина»?</div><div class="faq-a">Разделите 3438 на плотность: телефон с 326 ppi выглядит без пикселей примерно с 26,8 см, ноутбук с 220 ppi — с 39,7 см, телевизор 4K 55 дюймов (около 80 ppi) — примерно с 1,1 м. Правило основано на 1 угловой минуте — детали, которую различает зрение 1,0.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор PPI (плотность пикселей)","item":"https://calcrely.com/ru/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор PPI (плотность пикселей)","url":"https://calcrely.com/ru/ppi-calculator.html","description":"Бесплатный калькулятор PPI: введите разрешение и диагональ, чтобы узнать число пикселей на дюйм, шаг пикселя в миллиметрах и реальные ширину.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите диагональ в пикселях по теореме Пифагора и разделите на диагональ в дюймах."}}, {"@type": "Question", "name": "Сколько PPI у 27-дюймового 4K-монитора?", "acceptedAnswer": {"@type": "Answer", "text": "Около 163 PPI (3840 × 2160 на 27 дюймах)."}}, {"@type": "Question", "name": "Что такое шаг пикселя?", "acceptedAnswer": {"@type": "Answer", "text": "Расстояние между центрами соседних пикселей в миллиметрах: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Всегда ли больше PPI — лучше?", "acceptedAnswer": {"@type": "Answer", "text": "Вблизи изображение чётче, но сверх того, что глаз различает на вашем расстоянии, выигрыш мал."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор PPI (плотность пикселей)","item":"https://calcrely.com/ru/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор PPI (плотность пикселей)","url":"https://calcrely.com/ru/ppi-calculator.html","description":"Бесплатный калькулятор PPI: введите разрешение и диагональ, чтобы узнать число пикселей на дюйм, шаг пикселя в миллиметрах и реальные ширину.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Найдите диагональ в пикселях по теореме Пифагора и разделите на диагональ в дюймах."}}, {"@type": "Question", "name": "Сколько PPI у 27-дюймового 4K-монитора?", "acceptedAnswer": {"@type": "Answer", "text": "Около 163 PPI (3840 × 2160 на 27 дюймах)."}}, {"@type": "Question", "name": "Что такое шаг пикселя?", "acceptedAnswer": {"@type": "Answer", "text": "Расстояние между центрами соседних пикселей в миллиметрах: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Всегда ли больше PPI — лучше?", "acceptedAnswer": {"@type": "Answer", "text": "Вблизи изображение чётче, но сверх того, что глаз различает на вашем расстоянии, выигрыш мал."}}, {"@type": "Question", "name": "С какого расстояния экран выглядит как «ретина»?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите 3438 на плотность: телефон с 326 ppi выглядит без пикселей примерно с 26,8 см, ноутбук с 220 ppi — с 39,7 см, телевизор 4K 55 дюймов (около 80 ppi) — примерно с 1,1 м. Правило основано на 1 угловой минуте — детали, которую различает зрение 1,0."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
   <h1>能量单位换算器</h1>
   <p>能量有很多单位：电费单上的千瓦时（度）、食品标签上的千卡或千焦、空调上的英热单位以及物理中的焦耳。输入一次，即可同时看到 11 种单位。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="enc">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先换算为焦耳，再换算为各单位：1 Wh = 3,600 J；1 kWh = 3.6 MJ；1 卡（热化学）= 4.184 J；1 千卡 = 4,184 J；1 Btu（IT）= 1,055.056 J；1 ft·lbf = 1.355818 J；1 eV = 1.602177 × 10^-19 J；1 撒姆（美制）= 1.054804 × 10^8 J。结果约保留六位有效数字。</span></p>
 </div>
 
+<!--enb-->
+<div class="calc" id="enb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>电器电费计算（瓦 → 度 → 元）</h2></div>
+  <p class="desc">电暖器、空调或游戏电脑开一天要多少电费？输入功率（瓦）、每天使用小时数和电费单上的每度电价格。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="enbW">功率（瓦）</label><input id="enbW" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="enbH">每天使用小时数</label><input id="enbH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="enbP">每度电价格（元/kWh）</label><input id="enbP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每月电费（30 天）</span><span class="big" id="enbM" dir="ltr">—</span></div>
+    <div class="rrow"><span>每天用电量</span><b id="enbK" dir="ltr">—</b></div>
+    <div class="rrow"><span>每天电费</span><b id="enbDay" dir="ltr">—</b></div>
+    <div class="rrow"><span>每年电费</span><b id="enbY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="enbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>用电量（度，kWh）= 瓦数 × 小时 ÷ 1000，电费 = 度数 × 电价。使用铭牌功率；带温控或压缩机的电器（电暖器、冰箱、空调）会间歇运行，实际平均功率通常更低。阶梯电价请用你所在档位的价格。</span></p>
+</div>
+<!--/enb-->
+
 <article class="article"><div class="article-body">
   <h2>千卡、千焦与千瓦时</h2>
   <p>食品标签上的“大卡”就是千卡，约 4.184 千焦；中国食品营养标签以千焦（kJ）标示能量。每天 2,000 千卡约为 8,368 千焦，接近 2.3 千瓦时。下表换算了常见的食物和用电数值。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>能量</th><th>kJ</th><th>Wh / kcal</th><th>Btu</th></tr></thead><tbody><tr><td>1 kcal</td><td dir="ltr">4.2 kJ</td><td dir="ltr">1.2 Wh</td><td dir="ltr">4.0 Btu</td></tr><tr><td>100 kcal</td><td dir="ltr">418.4 kJ</td><td dir="ltr">116.2 Wh</td><td dir="ltr">396.6 Btu</td></tr><tr><td>250 kcal</td><td dir="ltr">1,046.0 kJ</td><td dir="ltr">290.6 Wh</td><td dir="ltr">991.4 Btu</td></tr><tr><td>500 kcal</td><td dir="ltr">2,092.0 kJ</td><td dir="ltr">581.1 Wh</td><td dir="ltr">1,982.8 Btu</td></tr><tr><td>1,000 kcal</td><td dir="ltr">4,184.0 kJ</td><td dir="ltr">1,162.2 Wh</td><td dir="ltr">3,965.7 Btu</td></tr><tr><td>2,000 kcal</td><td dir="ltr">8,368.0 kJ</td><td dir="ltr">2,324.4 Wh</td><td dir="ltr">7,931.3 Btu</td></tr><tr><td>2,500 kcal</td><td dir="ltr">10,460.0 kJ</td><td dir="ltr">2,905.6 Wh</td><td dir="ltr">9,914.2 Btu</td></tr><tr><td>1 kWh</td><td dir="ltr">3,600 kJ</td><td dir="ltr">860 kcal</td><td dir="ltr">3,412 Btu</td></tr><tr><td>10 kWh</td><td dir="ltr">36,000 kJ</td><td dir="ltr">8,604 kcal</td><td dir="ltr">34,121 Btu</td></tr><tr><td>100 kWh</td><td dir="ltr">360,000 kJ</td><td dir="ltr">86,042 kcal</td><td dir="ltr">341,214 Btu</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">1 千卡等于多少千焦？</div><div class="faq-a">4.184 kJ。</div></div>
   <div class="faq-item"><div class="faq-q">1 千瓦时等于多少英热单位？</div><div class="faq-a">约 3,412 Btu。</div></div>
   <div class="faq-item"><div class="faq-q">食物“大卡”和“卡”一样吗？</div><div class="faq-a">不一样。食物大卡是千卡，等于 1,000 卡。</div></div>
+  <div class="faq-item"><div class="faq-q">1000 瓦的电器开一小时要多少电费？</div><div class="faq-a">1000 瓦开 1 小时用 1 度电。每天 3 小时就是每天 3 度；按每度 0.6 元算，每天 1.80 元、每月 54.00 元、每年 657.00 元。100 瓦的电视每天开 5 小时用 0.5 度，即每天 0.30 元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +211,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"能量单位换算器","item":"https://calcrely.com/zh/energy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"能量单位换算器","url":"https://calcrely.com/zh/energy-converter.html","description":"免费能量换算器：按 NIST 换算系数在焦耳、千焦、瓦时、千瓦时（度）、卡、千卡、英热单位、英尺·磅力、电子伏特和撒姆之间换算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 千瓦时等于多少焦耳？", "acceptedAnswer": {"@type": "Answer", "text": "3,600,000 J（3.6 MJ）。"}}, {"@type": "Question", "name": "1 千卡等于多少千焦？", "acceptedAnswer": {"@type": "Answer", "text": "4.184 kJ。"}}, {"@type": "Question", "name": "1 千瓦时等于多少英热单位？", "acceptedAnswer": {"@type": "Answer", "text": "约 3,412 Btu。"}}, {"@type": "Question", "name": "食物“大卡”和“卡”一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样。食物大卡是千卡，等于 1,000 卡。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"能量单位换算器","item":"https://calcrely.com/zh/energy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"能量单位换算器","url":"https://calcrely.com/zh/energy-converter.html","description":"免费能量换算器：按 NIST 换算系数在焦耳、千焦、瓦时、千瓦时（度）、卡、千卡、英热单位、英尺·磅力、电子伏特和撒姆之间换算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 千瓦时等于多少焦耳？", "acceptedAnswer": {"@type": "Answer", "text": "3,600,000 J（3.6 MJ）。"}}, {"@type": "Question", "name": "1 千卡等于多少千焦？", "acceptedAnswer": {"@type": "Answer", "text": "4.184 kJ。"}}, {"@type": "Question", "name": "1 千瓦时等于多少英热单位？", "acceptedAnswer": {"@type": "Answer", "text": "约 3,412 Btu。"}}, {"@type": "Question", "name": "食物“大卡”和“卡”一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一样。食物大卡是千卡，等于 1,000 卡。"}}, {"@type": "Question", "name": "1000 瓦的电器开一小时要多少电费？", "acceptedAnswer": {"@type": "Answer", "text": "1000 瓦开 1 小时用 1 度电。每天 3 小时就是每天 3 度；按每度 0.6 元算，每天 1.80 元、每月 54.00 元、每年 657.00 元。100 瓦的电视每天开 5 小时用 0.5 度，即每天 0.30 元。"}}]}</script>
 </body>
 </html>

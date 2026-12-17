@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12h9"/><circle cx="12" cy="12" r=".8"/></svg></div>
   <h1>圆计算器</h1>
   <p>只知道圆的一个量，需要其他几个？输入半径、直径、周长或面积，计算器会算出另外三个。用卷尺量了圆桌的一圈，或只知道圆形房间的面积？从已知的量开始即可。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="cir">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>一切都由半径 r 推出：d = 2r，C = 2πr = πd，S = πr²。反过来：r = d ÷ 2，r = C ÷ (2π)，r = √(S ÷ π)。π ≈ 3.14159265 按全精度计算，只在显示时取整。</span></p>
 </div>
+
+<!--cia-->
+<div class="calc" id="cia">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>弧长、扇形面积和弦长</h2></div>
+  <p class="desc">处理圆的一部分——一块披萨、一段弯路或拱门？输入半径和圆心角（度）。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ciaR">半径</label><input id="ciaR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="ciaA">圆心角（度）</label><input id="ciaA" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">弧长</span><span class="big" id="ciaL" dir="ltr">—</span></div>
+    <div class="rrow"><span>扇形面积</span><b id="ciaS" dir="ltr">—</b></div>
+    <div class="rrow"><span>弦长</span><b id="ciaC" dir="ltr">—</b></div>
+    <div class="rrow"><span>弓形面积</span><b id="ciaSeg" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ciaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>θ 用弧度表示（θ = 度数 × π ÷ 180）：弧长 = r·θ，扇形面积 = ½·r²·θ，弦长 = 2r·sin(θ/2)，弓形面积 = 扇形 − ½·r²·sin θ。长度单位同半径，面积为其平方。</span></p>
+</div>
+<!--/cia-->
 
 <article class="article"><div class="article-body">
   <h2>常见半径对应的圆的数据</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">已知周长怎么求半径？</div><div class="faq-a">周长除以 2π。周长 10 米，r = 1.5915 米。</div></div>
   <div class="faq-item"><div class="faq-q">已知面积怎么求直径？</div><div class="faq-a">d = 2 × √(S ÷ π)。面积 100 平方厘米，直径 11.284 厘米。</div></div>
   <div class="faq-item"><div class="faq-q">半径为 5 的圆周长是多少？</div><div class="faq-a">C = 2π × 5 = 31.416（同一单位）。</div></div>
+  <div class="faq-item"><div class="faq-q">弧长和扇形面积怎么算？</div><div class="faq-a">先把角度换成弧度，弧长 = r × θ，扇形面积 = ½ × r² × θ。r = 10、60° 时 θ = π/3 ≈ 1.0472，弧长约 10.472，扇形面积约 52.36。弦长 = 2 × 10 × sin 30° = 10，弦与弧之间的弓形面积约 9.06。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"圆计算器","item":"https://calcrely.com/zh/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"圆计算器","url":"https://calcrely.com/zh/circle-calculator.html","description":"免费圆计算器：输入半径、直径、周长或面积中的任意一个，立即得到其余三个值，支持毫米、厘米、米、英寸和英尺，附公式和参考表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "已知直径怎么求圆的面积？", "acceptedAnswer": {"@type": "Answer", "text": "直径除以 2 得半径，再用 S = πr²。直径 10 厘米的圆，r = 5 厘米，S = 78.54 平方厘米。"}}, {"@type": "Question", "name": "已知周长怎么求半径？", "acceptedAnswer": {"@type": "Answer", "text": "周长除以 2π。周长 10 米，r = 1.5915 米。"}}, {"@type": "Question", "name": "已知面积怎么求直径？", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(S ÷ π)。面积 100 平方厘米，直径 11.284 厘米。"}}, {"@type": "Question", "name": "半径为 5 的圆周长是多少？", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416（同一单位）。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"圆计算器","item":"https://calcrely.com/zh/circle-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"圆计算器","url":"https://calcrely.com/zh/circle-calculator.html","description":"免费圆计算器：输入半径、直径、周长或面积中的任意一个，立即得到其余三个值，支持毫米、厘米、米、英寸和英尺，附公式和参考表。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "已知直径怎么求圆的面积？", "acceptedAnswer": {"@type": "Answer", "text": "直径除以 2 得半径，再用 S = πr²。直径 10 厘米的圆，r = 5 厘米，S = 78.54 平方厘米。"}}, {"@type": "Question", "name": "已知周长怎么求半径？", "acceptedAnswer": {"@type": "Answer", "text": "周长除以 2π。周长 10 米，r = 1.5915 米。"}}, {"@type": "Question", "name": "已知面积怎么求直径？", "acceptedAnswer": {"@type": "Answer", "text": "d = 2 × √(S ÷ π)。面积 100 平方厘米，直径 11.284 厘米。"}}, {"@type": "Question", "name": "半径为 5 的圆周长是多少？", "acceptedAnswer": {"@type": "Answer", "text": "C = 2π × 5 = 31.416（同一单位）。"}}, {"@type": "Question", "name": "弧长和扇形面积怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "先把角度换成弧度，弧长 = r × θ，扇形面积 = ½ × r² × θ。r = 10、60° 时 θ = π/3 ≈ 1.0472，弧长约 10.472，扇形面积约 52.36。弦长 = 2 × 10 × sin 30° = 10，弦与弧之间的弓形面积约 9.06。"}}]}</script>
 </body>
 </html>

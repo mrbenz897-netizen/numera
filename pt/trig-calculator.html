@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>Calculadora trigonométrica</h1>
   <p>Obtenha as seis funções trigonométricas de um ângulo de uma vez, em graus, radianos ou grados, e as inversas arcsen, arccos e arctg. Onde uma função não é definida, como tg 90°, aparece “indefinido” em vez de um número enorme.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O ângulo é convertido para radianos (graus × π/180, grados × π/200). sen e cos vêm de Math.sin e Math.cos do navegador; tg = sen/cos, cossec = 1/sen, sec = 1/cos, cotg = cos/sen. Ângulos em graus inteiros são reduzidos módulo 360° antes, e resultados menores que 10⁻¹² contam como 0, então sen 180° mostra 0 e tg 90° indefinido. As inversas retornam o valor principal. Seis casas decimais.</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Resolver um triângulo com dois lados e o ângulo entre eles</h2></div>
+  <p class="desc">Conhece dois lados e o ângulo entre eles? Obtenha o terceiro lado pela lei dos cossenos, os outros dois ângulos, a área e o perímetro.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">Lado a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">Lado b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">Ângulo C entre eles (graus)</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Lado c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ângulos A e B</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Área</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>Perímetro</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Lei dos cossenos: c² = a² + b² − 2ab·cos C. Depois cos A = (b² + c² − a²) ÷ 2bc, B = 180° − A − C e área = ½·ab·sen C. Use qualquer unidade de comprimento; a área fica nessa unidade ao quadrado.</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>As seis funções trigonométricas</h2>
   <p>Num triângulo retângulo, o seno é o cateto oposto sobre a hipotenusa, o cosseno o cateto adjacente sobre a hipotenusa e a tangente o oposto sobre o adjacente. As outras três são inversas: cossecante = 1/sen, secante = 1/cos e cotangente = cos/sen. A tabela traz os valores exatos dos ângulos notáveis.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ângulo</th><th>Radianos</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">indefinido</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Por que tg 90° é indefinida?</div><div class="faq-a">Porque cos 90° = 0 e tg = sen/cos, o que seria divisão por zero.</div></div>
   <div class="faq-item"><div class="faq-q">Como converter graus em radianos?</div><div class="faq-a">Multiplique por π/180: 180° = π rad ≈ 3,141593.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto é arctg 1?</div><div class="faq-a">45°, ou π/4 ≈ 0,785398 rad.</div></div>
+  <div class="faq-item"><div class="faq-q">Como achar o terceiro lado de um triângulo com dois lados e o ângulo entre eles?</div><div class="faq-a">Pela lei dos cossenos: c² = a² + b² − 2ab·cos C. Com a = 5, b = 7 e C = 60°: c² = 25 + 49 − 70 × 0,5 = 39, então c ≈ 6,245. Os outros ângulos são A ≈ 43,90° e B ≈ 76,10°, e a área ½ × 5 × 7 × sen 60° ≈ 15,16. Com C = 90°, vira o teorema de Pitágoras.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora trigonométrica","item":"https://calcrely.com/pt/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora trigonométrica","url":"https://calcrely.com/pt/trig-calculator.html","description":"Calculadora de trigonometria gratuita: informe um ângulo em graus, radianos ou grados e obtenha seno, cosseno, tangente, cossecante, secante e cotangente.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é sen 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exatamente 1/2 = 0,5."}}, {"@type": "Question", "name": "Por que tg 90° é indefinida?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cos 90° = 0 e tg = sen/cos, o que seria divisão por zero."}}, {"@type": "Question", "name": "Como converter graus em radianos?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por π/180: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Quanto é arctg 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, ou π/4 ≈ 0,785398 rad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora trigonométrica","item":"https://calcrely.com/pt/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora trigonométrica","url":"https://calcrely.com/pt/trig-calculator.html","description":"Calculadora de trigonometria gratuita: informe um ângulo em graus, radianos ou grados e obtenha seno, cosseno, tangente, cossecante, secante e cotangente.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é sen 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exatamente 1/2 = 0,5."}}, {"@type": "Question", "name": "Por que tg 90° é indefinida?", "acceptedAnswer": {"@type": "Answer", "text": "Porque cos 90° = 0 e tg = sen/cos, o que seria divisão por zero."}}, {"@type": "Question", "name": "Como converter graus em radianos?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique por π/180: 180° = π rad ≈ 3,141593."}}, {"@type": "Question", "name": "Quanto é arctg 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, ou π/4 ≈ 0,785398 rad."}}, {"@type": "Question", "name": "Como achar o terceiro lado de um triângulo com dois lados e o ângulo entre eles?", "acceptedAnswer": {"@type": "Answer", "text": "Pela lei dos cossenos: c² = a² + b² − 2ab·cos C. Com a = 5, b = 7 e C = 60°: c² = 25 + 49 − 70 × 0,5 = 39, então c ≈ 6,245. Os outros ângulos são A ≈ 43,90° e B ≈ 76,10°, e a área ½ × 5 × 7 × sen 60° ≈ 15,16. Com C = 90°, vira o teorema de Pitágoras."}}]}</script>
 </body>
 </html>

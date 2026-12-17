@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>Color Contrast Checker</h1>
   <p>Text that is too light for its background is hard to read for many people, especially those with low vision. This checker computes the contrast ratio defined in the W3C Web Content Accessibility Guidelines (WCAG 2.2) and tells you which levels your colors meet.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -123,6 +123,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each color is converted to relative luminance L = 0.2126 R + 0.7152 G + 0.0722 B, with each sRGB channel linearized (c ≤ 0.04045 ? c/12.92 : ((c + 0.055)/1.055)^2.4). Contrast ratio = (L1 + 0.05) ÷ (L2 + 0.05), lighter over darker, from 1:1 to 21:1. The ratio is shown truncated, never rounded up, so 4.499 does not appear as 4.50.</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Fix a Failing Contrast: Nearest Passing Text Color</h2></div>
+  <p class="desc">Color fails WCAG? Enter the text and background colors and the level you need — get the closest text color with the same hue that passes.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">Text color (hex)</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfB">Background color (hex)</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfL">Target</label><select id="ccfL"><option value="3">3:1 — large text, UI (AA)</option><option value="4.5" selected>4.5:1 — normal text (AA)</option><option value="7">7:1 — normal text (AAA)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Nearest passing text color</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Its contrast ratio</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Current contrast ratio</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The tool keeps the hue and saturation of your text color and moves its lightness, step by step, darker or lighter (away from the background) until the WCAG contrast ratio reaches the target. The result is the smallest change that passes.</span></p>
+  <div hidden><span data-tr="ccfErr">No shade of this hue reaches the target on this background — change the background.</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>WCAG contrast levels</h2>
   <p>WCAG 2.2 success criterion 1.4.3 (level AA) requires a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text. Criterion 1.4.6 (AAA) raises this to 7:1 and 4.5:1. Criterion 1.4.11 asks for 3:1 for user-interface components and meaningful graphics. Large text means at least 18 point, or 14 point bold.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Text</th><th>Background</th><th>Contrast ratio</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21.00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3.03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8.59:1</td></tr></tbody></table></div>
@@ -145,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">What is the AAA requirement?</div><div class="faq-a">At least 7:1 for normal text and 4.5:1 for large text (success criterion 1.4.6).</div></div>
   <div class="faq-item"><div class="faq-q">How is the contrast ratio calculated?</div><div class="faq-a">(L1 + 0.05) ÷ (L2 + 0.05), where L1 and L2 are the relative luminances of the lighter and darker colors.</div></div>
   <div class="faq-item"><div class="faq-q">Does #777777 on white pass AA?</div><div class="faq-a">No. It is about 4.47:1; #767676 at 4.54:1 is the lightest neutral grey that passes.</div></div>
+  <div class="faq-item"><div class="faq-q">What is the closest gray to #777777 that passes WCAG AA on white?</div><div class="faq-a">#777777 on white is 4.47:1, just under the 4.5:1 needed for normal text. One step darker, #767676, gives 4.54:1 and passes AA. For AAA (7:1) on white you need about #595959. Large text (24 px, or 18.66 px bold) only needs 3:1.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -186,7 +208,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Color Contrast Checker","item":"https://calcrely.com/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Color Contrast Checker","url":"https://calcrely.com/color-contrast-checker.html","description":"Free color contrast checker: enter text and background hex colors to get the WCAG 2.2 contrast ratio and see whether they pass AA and AAA for normal text.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio does WCAG AA require?", "acceptedAnswer": {"@type": "Answer", "text": "At least 4.5:1 for normal text and 3:1 for large text (success criterion 1.4.3)."}}, {"@type": "Question", "name": "What is the AAA requirement?", "acceptedAnswer": {"@type": "Answer", "text": "At least 7:1 for normal text and 4.5:1 for large text (success criterion 1.4.6)."}}, {"@type": "Question", "name": "How is the contrast ratio calculated?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0.05) ÷ (L2 + 0.05), where L1 and L2 are the relative luminances of the lighter and darker colors."}}, {"@type": "Question", "name": "Does #777777 on white pass AA?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is about 4.47:1; #767676 at 4.54:1 is the lightest neutral grey that passes."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Color Contrast Checker","item":"https://calcrely.com/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Color Contrast Checker","url":"https://calcrely.com/color-contrast-checker.html","description":"Free color contrast checker: enter text and background hex colors to get the WCAG 2.2 contrast ratio and see whether they pass AA and AAA for normal text.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio does WCAG AA require?", "acceptedAnswer": {"@type": "Answer", "text": "At least 4.5:1 for normal text and 3:1 for large text (success criterion 1.4.3)."}}, {"@type": "Question", "name": "What is the AAA requirement?", "acceptedAnswer": {"@type": "Answer", "text": "At least 7:1 for normal text and 4.5:1 for large text (success criterion 1.4.6)."}}, {"@type": "Question", "name": "How is the contrast ratio calculated?", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0.05) ÷ (L2 + 0.05), where L1 and L2 are the relative luminances of the lighter and darker colors."}}, {"@type": "Question", "name": "Does #777777 on white pass AA?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is about 4.47:1; #767676 at 4.54:1 is the lightest neutral grey that passes."}}, {"@type": "Question", "name": "What is the closest gray to #777777 that passes WCAG AA on white?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 on white is 4.47:1, just under the 4.5:1 needed for normal text. One step darker, #767676, gives 4.54:1 and passes AA. For AAA (7:1) on white you need about #595959. Large text (24 px, or 18.66 px bold) only needs 3:1."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Калькулятор уклона крыши</h1>
   <p>Укажите, на сколько поднимается крыша на заданной горизонтальной длине, — получите уклон в формате X/12 (американская запись), угол в градусах, уклон в процентах и коэффициент, переводящий размер в плане в длину по скату.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Уклон = подъём ÷ длина × 12 (X/12). Угол = arctan(подъём ÷ длина). Проценты = подъём ÷ длина × 100. Коэффициент = √(подъём² + длина²) ÷ длина. Стропило = горизонтальная проекция × коэффициент; площадь скатов = площадь в плане × коэффициент. Свесы и коньковый брус не учтены.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Площадь кровли по площади основания и уклону</h2></div>
+  <p class="desc">Сколько кровельного материала нужно? Введите площадь кровли в плане со свесами, уклон в градусах, как x/12 или в процентах, и запас на подрезку.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Площадь в плане (со свесами)</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Уклон задан в</label><select id="rpsU"><option value="deg" selected>Градусах</option><option value="x12">Подъём на 12 (x/12)</option><option value="pct">Процентах (%)</option></select></div>
+    <div class="field"><label for="rpsV">Значение уклона</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Запас на подрезку (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Площадь скатов</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Площадь к закупке с запасом</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Коэффициент уклона</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Прибавка площади из-за уклона</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Площадь скатов = площадь в плане × коэффициент уклона, где коэффициент = 1 ÷ cos(угол) = √(1 + (высота ÷ заложение)²). Он одинаков для двускатной, вальмовой и односкатной кровли с одним уклоном. Результат — в единицах площади основания (м², ft²).</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Уклон, градусы и проценты</h2>
   <p>Крыша 6/12 поднимается на 6 единиц на каждые 12: 26,57°, 50 % и коэффициент 1,118. 12/12 — это 45° и 100 %. При горизонтальной проекции 12 футов стропило 6/12 имеет длину 13,42 фута без свеса. В таблице — уклоны от 1/12 до 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Уклон</th><th>Угол</th><th>Уклон в %</th><th>Коэффициент уклона</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4,76°</td><td dir="ltr">8,3 %</td><td dir="ltr">1,003</td></tr><tr><td>2/12</td><td dir="ltr">9,46°</td><td dir="ltr">16,7 %</td><td dir="ltr">1,014</td></tr><tr><td>3/12</td><td dir="ltr">14,04°</td><td dir="ltr">25,0 %</td><td dir="ltr">1,031</td></tr><tr><td>4/12</td><td dir="ltr">18,43°</td><td dir="ltr">33,3 %</td><td dir="ltr">1,054</td></tr><tr><td>5/12</td><td dir="ltr">22,62°</td><td dir="ltr">41,7 %</td><td dir="ltr">1,083</td></tr><tr><td>6/12</td><td dir="ltr">26,57°</td><td dir="ltr">50,0 %</td><td dir="ltr">1,118</td></tr><tr><td>7/12</td><td dir="ltr">30,26°</td><td dir="ltr">58,3 %</td><td dir="ltr">1,158</td></tr><tr><td>8/12</td><td dir="ltr">33,69°</td><td dir="ltr">66,7 %</td><td dir="ltr">1,202</td></tr><tr><td>9/12</td><td dir="ltr">36,87°</td><td dir="ltr">75,0 %</td><td dir="ltr">1,250</td></tr><tr><td>10/12</td><td dir="ltr">39,81°</td><td dir="ltr">83,3 %</td><td dir="ltr">1,302</td></tr><tr><td>11/12</td><td dir="ltr">42,51°</td><td dir="ltr">91,7 %</td><td dir="ltr">1,357</td></tr><tr><td>12/12</td><td dir="ltr">45,00°</td><td dir="ltr">100,0 %</td><td dir="ltr">1,414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести уклон в градусы?</div><div class="faq-a">Угол = arctan(подъём ÷ длина); для X/12 — arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">Что такое коэффициент уклона?</div><div class="faq-a">√(подъём² + длина²) ÷ длина — 1,118 для 6/12.</div></div>
   <div class="faq-item"><div class="faq-q">Какой уклон соответствует 45 градусам?</div><div class="faq-a">12/12, или 100 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать площадь кровли по площади дома и уклону?</div><div class="faq-a">Умножьте площадь в плане со свесами на коэффициент уклона. При 30° он равен 1 ÷ cos 30° ≈ 1,1547: 120 м² в плане дают около 138,56 м² кровли, а с запасом 10 % — 152,42 м². При 45° коэффициент около 1,414.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор уклона крыши","item":"https://calcrely.com/ru/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор уклона крыши","url":"https://calcrely.com/ru/roof-pitch-calculator.html","description":"Бесплатный калькулятор уклона крыши: переведите подъём и длину в уклон X/12, градусы и проценты, получите коэффициент уклона, длину стропила и площадь скатов.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой угол у уклона 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Около 26,57 градуса, или 50 %."}}, {"@type": "Question", "name": "Как перевести уклон в градусы?", "acceptedAnswer": {"@type": "Answer", "text": "Угол = arctan(подъём ÷ длина); для X/12 — arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Что такое коэффициент уклона?", "acceptedAnswer": {"@type": "Answer", "text": "√(подъём² + длина²) ÷ длина — 1,118 для 6/12."}}, {"@type": "Question", "name": "Какой уклон соответствует 45 градусам?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, или 100 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор уклона крыши","item":"https://calcrely.com/ru/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор уклона крыши","url":"https://calcrely.com/ru/roof-pitch-calculator.html","description":"Бесплатный калькулятор уклона крыши: переведите подъём и длину в уклон X/12, градусы и проценты, получите коэффициент уклона, длину стропила и площадь скатов.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой угол у уклона 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Около 26,57 градуса, или 50 %."}}, {"@type": "Question", "name": "Как перевести уклон в градусы?", "acceptedAnswer": {"@type": "Answer", "text": "Угол = arctan(подъём ÷ длина); для X/12 — arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Что такое коэффициент уклона?", "acceptedAnswer": {"@type": "Answer", "text": "√(подъём² + длина²) ÷ длина — 1,118 для 6/12."}}, {"@type": "Question", "name": "Какой уклон соответствует 45 градусам?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, или 100 %."}}, {"@type": "Question", "name": "Как рассчитать площадь кровли по площади дома и уклону?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте площадь в плане со свесами на коэффициент уклона. При 30° он равен 1 ÷ cos 30° ≈ 1,1547: 120 м² в плане дают около 138,56 м² кровли, а с запасом 10 % — 152,42 м². При 45° коэффициент около 1,414."}}]}</script>
 </body>
 </html>

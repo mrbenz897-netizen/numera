@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Dachneigung-Rechner</h1>
   <p>Geben Sie an, wie stark das Dach auf einer bestimmten horizontalen Länge ansteigt: Sie erhalten die Neigung als X/12 (US-Angabe), in Grad (in Deutschland üblich) und in Prozent sowie den Faktor, der eine Grundrissmaß in die Länge entlang der Dachschräge umrechnet.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Neigung = Höhe ÷ Länge × 12 (X/12). Winkel = arctan(Höhe ÷ Länge). Prozent = Höhe ÷ Länge × 100. Faktor = √(Höhe² + Länge²) ÷ Länge. Sparrenlänge = horizontale Länge × Faktor; geneigte Fläche = Grundfläche × Faktor. Überstände und Firstbrett nicht enthalten.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Dachfläche aus Grundfläche und Dachneigung</h2></div>
+  <p class="desc">Wie viel Dachfläche musst du eindecken? Gib die Grundfläche des Dachs inklusive Überstand, die Neigung in Grad, als x/12 oder in Prozent sowie einen Verschnittzuschlag ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Grundfläche inkl. Dachüberstand</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Neigung angegeben in</label><select id="rpsU"><option value="deg" selected>Grad</option><option value="x12">Steigung x/12</option><option value="pct">Prozent (%)</option></select></div>
+    <div class="field"><label for="rpsV">Neigungswert</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Verschnitt (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Geneigte Dachfläche</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Bestellmenge mit Verschnitt</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Neigungsfaktor</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Mehrfläche durch Neigung</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Dachfläche = Grundfläche × Neigungsfaktor; der Faktor ist 1 ÷ cos(Winkel) = √(1 + (Höhe ÷ Länge)²). Er gilt gleichermaßen für Sattel-, Walm- und Pultdach mit einheitlicher Neigung. Das Ergebnis hat die Einheit deiner Grundfläche (m², ft²).</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Neigung, Grad und Prozent</h2>
   <p>Ein 6/12-Dach steigt 6 Einheiten pro 12 horizontal: 26,57°, 50 % und Faktor 1,118. 12/12 entspricht 45° und 100 %. Bei 12 Fuß horizontaler Sparrenlänge ist ein 6/12-Sparren 13,42 Fuß lang (ohne Überstand). Die Tabelle zeigt 1/12 bis 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Neigung</th><th>Dachneigung in Grad</th><th>Neigung in Prozent</th><th>Neigungsfaktor</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4,76°</td><td dir="ltr">8,3 %</td><td dir="ltr">1,003</td></tr><tr><td>2/12</td><td dir="ltr">9,46°</td><td dir="ltr">16,7 %</td><td dir="ltr">1,014</td></tr><tr><td>3/12</td><td dir="ltr">14,04°</td><td dir="ltr">25,0 %</td><td dir="ltr">1,031</td></tr><tr><td>4/12</td><td dir="ltr">18,43°</td><td dir="ltr">33,3 %</td><td dir="ltr">1,054</td></tr><tr><td>5/12</td><td dir="ltr">22,62°</td><td dir="ltr">41,7 %</td><td dir="ltr">1,083</td></tr><tr><td>6/12</td><td dir="ltr">26,57°</td><td dir="ltr">50,0 %</td><td dir="ltr">1,118</td></tr><tr><td>7/12</td><td dir="ltr">30,26°</td><td dir="ltr">58,3 %</td><td dir="ltr">1,158</td></tr><tr><td>8/12</td><td dir="ltr">33,69°</td><td dir="ltr">66,7 %</td><td dir="ltr">1,202</td></tr><tr><td>9/12</td><td dir="ltr">36,87°</td><td dir="ltr">75,0 %</td><td dir="ltr">1,250</td></tr><tr><td>10/12</td><td dir="ltr">39,81°</td><td dir="ltr">83,3 %</td><td dir="ltr">1,302</td></tr><tr><td>11/12</td><td dir="ltr">42,51°</td><td dir="ltr">91,7 %</td><td dir="ltr">1,357</td></tr><tr><td>12/12</td><td dir="ltr">45,00°</td><td dir="ltr">100,0 %</td><td dir="ltr">1,414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechnet man Neigung in Grad um?</div><div class="faq-a">Winkel = arctan(Höhe ÷ Länge); bei X/12: arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Neigungsfaktor?</div><div class="faq-a">√(Höhe² + Länge²) ÷ Länge – 1,118 bei 6/12. Grundrissmaße damit multiplizieren.</div></div>
   <div class="faq-item"><div class="faq-q">Welche Neigung sind 45 Grad?</div><div class="faq-a">12/12, also 100 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich die Dachfläche aus Grundfläche und Dachneigung?</div><div class="faq-a">Multipliziere die Grundfläche inklusive Überstand mit dem Neigungsfaktor. Bei 30° ist er 1 ÷ cos 30° ≈ 1,1547: 120 m² Grundfläche ergeben etwa 138,56 m² Dachfläche, mit 10 % Verschnitt 152,42 m². Bei 45° beträgt der Faktor etwa 1,414.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Dachneigung-Rechner","item":"https://calcrely.com/de/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Dachneigung-Rechner","url":"https://calcrely.com/de/roof-pitch-calculator.html","description":"Kostenloser Dachneigung-Rechner: Höhe und Länge in X/12, Grad und Prozent umrechnen, dazu Neigungsfaktor, Sparrenlänge und geneigte Dachfläche.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Grad hat eine 6/12-Neigung?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 26,57 Grad, also 50 %."}}, {"@type": "Question", "name": "Wie rechnet man Neigung in Grad um?", "acceptedAnswer": {"@type": "Answer", "text": "Winkel = arctan(Höhe ÷ Länge); bei X/12: arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Was ist der Neigungsfaktor?", "acceptedAnswer": {"@type": "Answer", "text": "√(Höhe² + Länge²) ÷ Länge – 1,118 bei 6/12. Grundrissmaße damit multiplizieren."}}, {"@type": "Question", "name": "Welche Neigung sind 45 Grad?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, also 100 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Dachneigung-Rechner","item":"https://calcrely.com/de/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Dachneigung-Rechner","url":"https://calcrely.com/de/roof-pitch-calculator.html","description":"Kostenloser Dachneigung-Rechner: Höhe und Länge in X/12, Grad und Prozent umrechnen, dazu Neigungsfaktor, Sparrenlänge und geneigte Dachfläche.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel Grad hat eine 6/12-Neigung?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 26,57 Grad, also 50 %."}}, {"@type": "Question", "name": "Wie rechnet man Neigung in Grad um?", "acceptedAnswer": {"@type": "Answer", "text": "Winkel = arctan(Höhe ÷ Länge); bei X/12: arctan(X ÷ 12)."}}, {"@type": "Question", "name": "Was ist der Neigungsfaktor?", "acceptedAnswer": {"@type": "Answer", "text": "√(Höhe² + Länge²) ÷ Länge – 1,118 bei 6/12. Grundrissmaße damit multiplizieren."}}, {"@type": "Question", "name": "Welche Neigung sind 45 Grad?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, also 100 %."}}, {"@type": "Question", "name": "Wie berechne ich die Dachfläche aus Grundfläche und Dachneigung?", "acceptedAnswer": {"@type": "Answer", "text": "Multipliziere die Grundfläche inklusive Überstand mit dem Neigungsfaktor. Bei 30° ist er 1 ÷ cos 30° ≈ 1,1547: 120 m² Grundfläche ergeben etwa 138,56 m² Dachfläche, mit 10 % Verschnitt 152,42 m². Bei 45° beträgt der Faktor etwa 1,414."}}]}</script>
 </body>
 </html>

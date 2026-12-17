@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
   <h1>Bandbreiten-Umrechner (Datenrate)</h1>
   <p>Internettarife werden in Megabit pro Sekunde (Mbit/s) verkauft, Downloads zeigen aber Megabyte pro Sekunde (MB/s) oder MiB/s. Der Umrechner wechselt zwischen Bit- und Byte-Raten und zeigt das maximale Datenvolumen pro Stunde, Tag und Monat.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="bwc">
@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der Wert wird in Bit pro Sekunde umgerechnet: 1 Byte = 8 Bit; dezimale Präfixe k, M, G, T = 10³, 10⁶, 10⁹, 10¹²; binäre Präfixe Ki, Mi, Gi = 2¹⁰, 2²⁰, 2³⁰. Daten pro Stunde = Byte pro Sekunde × 3.600 (in GB = 10⁹ Byte); pro Tag × 86.400; in 30 Tagen × 2.592.000 (in TB = 10¹² Byte). Ergebnisse mit sechs signifikanten Stellen.</span></p>
 </div>
 
+<!--bwd-->
+<div class="calc" id="bwd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Datenverbrauch bei einer Geschwindigkeit (Mbit/s in GB)</h2></div>
+  <p class="desc">Wie viel Datenvolumen verbraucht Streaming oder ein Download? Gib die Geschwindigkeit in Mbit/s, die Stunden pro Tag mit dieser Rate und die Anzahl Tage ein.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bwdS">Geschwindigkeit (Mbit/s)</label><input id="bwdS" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="bwdH">Stunden pro Tag mit dieser Rate</label><input id="bwdH" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="bwdD">Tage</label><input id="bwdD" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Gesamtes Datenvolumen</span><span class="big" id="bwdMo" dir="ltr">—</span></div>
+    <div class="rrow"><span>Pro Stunde</span><b id="bwdHr" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pro Tag</span><b id="bwdDay" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pro Minute</span><b id="bwdMin" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bwdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Megabyte = Megabit ÷ 8. Pro Stunde = Mbit/s × 3600 ÷ 8 MB, und 1 GB = 1000 MB (Dezimaleinheiten, wie bei den meisten Anbietern). Das Ergebnis setzt voraus, dass die Verbindung die ganze Zeit mit dieser Durchschnittsrate läuft.</span></p>
+</div>
+<!--/bwd-->
+
 <article class="article"><div class="article-body">
   <h2>Megabit und Megabyte</h2>
   <p>Netzgeschwindigkeiten werden in Bit angegeben, Dateigrößen in Byte, und ein Byte hat 8 Bit. Ein 100-Mbit/s-Anschluss überträgt daher höchstens 12,5 MB pro Sekunde, etwa 11,92 MiB/s, wie viele Downloadprogramme anzeigen. Die Tabelle rechnet gängige Tarife um.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Anschluss</th><th>MB/s</th><th>MiB/s</th><th>Datenmenge pro Stunde bei voller Geschwindigkeit</th></tr></thead><tbody><tr><td>10 Mbit/s</td><td dir="ltr">1,25</td><td dir="ltr">1,19</td><td dir="ltr">4,5</td></tr><tr><td>50 Mbit/s</td><td dir="ltr">6,25</td><td dir="ltr">5,96</td><td dir="ltr">22,5</td></tr><tr><td>100 Mbit/s</td><td dir="ltr">12,50</td><td dir="ltr">11,92</td><td dir="ltr">45,0</td></tr><tr><td>300 Mbit/s</td><td dir="ltr">37,50</td><td dir="ltr">35,76</td><td dir="ltr">135,0</td></tr><tr><td>500 Mbit/s</td><td dir="ltr">62,50</td><td dir="ltr">59,60</td><td dir="ltr">225,0</td></tr><tr><td>1.000 Mbit/s</td><td dir="ltr">125,00</td><td dir="ltr">119,21</td><td dir="ltr">450,0</td></tr></tbody></table></div>
@@ -150,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Wie viel Mbit/s ist 1 MB/s?</div><div class="faq-a">8 Mbit/s.</div></div>
   <div class="faq-item"><div class="faq-q">Was bedeutet Mbit/s?</div><div class="faq-a">Megabit pro Sekunde – eine Million Bit pro Sekunde.</div></div>
   <div class="faq-item"><div class="faq-q">Ist 1 Gbit/s gleich 1000 Mbit/s?</div><div class="faq-a">Ja. Netzwerkpräfixe sind dezimal: 1 Gbit/s = 1.000 Mbit/s.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie viel Datenvolumen verbraucht eine 25-Mbit/s-Verbindung pro Stunde?</div><div class="faq-a">25 × 3600 ÷ 8 = 11.250 MB, also etwa 11,25 GB pro Stunde bei voller Geschwindigkeit. Zwei Stunden täglich über 30 Tage ergeben 675 GB. Ein Stream mit 5 Mbit/s braucht etwa 2,25 GB pro Stunde.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -191,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Bandbreiten-Umrechner (Datenrate)","item":"https://calcrely.com/de/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Bandbreiten-Umrechner (Datenrate)","url":"https://calcrely.com/de/bandwidth-converter.html","description":"Kostenloser Umrechner für Bandbreite und Datenrate: Mbit/s in MB/s, Gbit/s, kB/s, MiB/s und mehr umrechnen und sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel MB/s sind 100 Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "12,5 MB/s (etwa 11,92 MiB/s)."}}, {"@type": "Question", "name": "Wie viel Mbit/s ist 1 MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s."}}, {"@type": "Question", "name": "Was bedeutet Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "Megabit pro Sekunde – eine Million Bit pro Sekunde."}}, {"@type": "Question", "name": "Ist 1 Gbit/s gleich 1000 Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Netzwerkpräfixe sind dezimal: 1 Gbit/s = 1.000 Mbit/s."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Bandbreiten-Umrechner (Datenrate)","item":"https://calcrely.com/de/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Bandbreiten-Umrechner (Datenrate)","url":"https://calcrely.com/de/bandwidth-converter.html","description":"Kostenloser Umrechner für Bandbreite und Datenrate: Mbit/s in MB/s, Gbit/s, kB/s, MiB/s und mehr umrechnen und sehen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel MB/s sind 100 Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "12,5 MB/s (etwa 11,92 MiB/s)."}}, {"@type": "Question", "name": "Wie viel Mbit/s ist 1 MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s."}}, {"@type": "Question", "name": "Was bedeutet Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "Megabit pro Sekunde – eine Million Bit pro Sekunde."}}, {"@type": "Question", "name": "Ist 1 Gbit/s gleich 1000 Mbit/s?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Netzwerkpräfixe sind dezimal: 1 Gbit/s = 1.000 Mbit/s."}}, {"@type": "Question", "name": "Wie viel Datenvolumen verbraucht eine 25-Mbit/s-Verbindung pro Stunde?", "acceptedAnswer": {"@type": "Answer", "text": "25 × 3600 ÷ 8 = 11.250 MB, also etwa 11,25 GB pro Stunde bei voller Geschwindigkeit. Zwei Stunden täglich über 30 Tage ergeben 675 GB. Ein Stream mit 5 Mbit/s braucht etwa 2,25 GB pro Stunde."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></div>
   <h1>掷骰子与骰子概率</h1>
   <p>选择骰子数量、骰子类型（d4 到 d100）和可选修正值（如 +2），然后点击“掷骰”。结果下方显示达到目标总点数的精确概率、平均值和最可能的总点数。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="dice">
@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个骰子都通过 crypto.getRandomValues 并配合拒绝采样生成，因此每一面的机会均等。概率为精确值：总点数的分布通过逐个合并骰子（卷积）得到。平均值 = 骰子数 × (面数 + 1) ÷ 2 + 修正值。</span></p>
 </div>
 
+<!--dcp-->
+<div class="calc" id="dcp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>掷出指定点数的概率</h2></div>
+  <p class="desc">至少掷出一个 6 的概率有多大？输入骰子数量、面数，以及所选点数至少要出现几次。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dcpN">骰子数（或投掷次数）</label><input id="dcpN" type="number" step="1" min="0" value="4" inputmode="decimal"></div>
+    <div class="field"><label for="dcpS">每个骰子的面数</label><input id="dcpS" type="number" step="1" min="0" value="6" inputmode="decimal"></div>
+    <div class="field"><label for="dcpK">至少出现次数</label><input id="dcpK" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">至少出现该次数的概率</span><span class="big" id="dcpP" dir="ltr">—</span></div>
+    <div class="rrow"><span>约每几次出现一次</span><b id="dcpO" dir="ltr">—</b></div>
+    <div class="rrow"><span>期望出现次数</span><b id="dcpE" dir="ltr">—</b></div>
+    <div class="rrow"><span>一次都不出现的概率</span><b id="dcpZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dcpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每个骰子出现所选点数的概率 p = 1 ÷ 面数。n 个骰子恰好出现 k 次的概率为 C(n,k)·p^k·(1−p)^(n−k)，本工具把从你输入的 k 到 n 的概率相加。k = 1 时就是 1 − (1 − p)^n。</span></p>
+</div>
+<!--/dcp-->
+
 <article class="article"><div class="article-body">
   <h2>在浏览器中公平掷骰</h2>
   <p>本工具使用 Web Crypto API（crypto.getRandomValues），即浏览器中具有密码学强度的随机源，并舍弃会让某些面略微更容易出现的数值（拒绝采样）。不会向服务器发送任何数据；结果按每个骰子加修正值显示，例如 4 + 2 + 3 = 9。</p>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">两个骰子掷出 7 的概率是多少？</div><div class="faq-a">36 种中有 6 种，约 16.67 %，是 2d6 最可能的总点数。</div></div>
   <div class="faq-item"><div class="faq-q">3d6 的平均值是多少？</div><div class="faq-a">3 × (6 + 1) ÷ 2 = 10.5。</div></div>
   <div class="faq-item"><div class="faq-q">2d6+3 是什么意思？</div><div class="faq-a">掷两个六面骰，相加后再加 3：骰子数量 = 2，类型 = d6，修正值 = 3。</div></div>
+  <div class="faq-item"><div class="faq-q">4 个骰子至少掷出一个 6 的概率是多少？</div><div class="faq-a">1 − (5/6)^4 = 1 − 625/1296 ≈ 51.77%，比抛硬币略高。2 个骰子时为 11/36 ≈ 30.56%；掷 4 个骰子平均出现 4 ÷ 6 ≈ 0.67 个 6。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,7 +210,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"掷骰子与骰子概率","item":"https://calcrely.com/zh/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"掷骰子与骰子概率","url":"https://calcrely.com/zh/dice-roller.html","description":"免费在线掷骰子：使用加密随机数生成器，一次最多掷 30 个 4 到 100 面的骰子并可加修正值，同时查看任意总点数的精确概率、平均值和最可能的结果。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个掷骰子工具真的随机吗？", "acceptedAnswer": {"@type": "Answer", "text": "它使用浏览器的加密随机数生成器（Web Crypto）并配合拒绝采样，每次掷骰每一面的机会都相同。"}}, {"@type": "Question", "name": "两个骰子掷出 7 的概率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "36 种中有 6 种，约 16.67 %，是 2d6 最可能的总点数。"}}, {"@type": "Question", "name": "3d6 的平均值是多少？", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5。"}}, {"@type": "Question", "name": "2d6+3 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "掷两个六面骰，相加后再加 3：骰子数量 = 2，类型 = d6，修正值 = 3。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"掷骰子与骰子概率","item":"https://calcrely.com/zh/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"掷骰子与骰子概率","url":"https://calcrely.com/zh/dice-roller.html","description":"免费在线掷骰子：使用加密随机数生成器，一次最多掷 30 个 4 到 100 面的骰子并可加修正值，同时查看任意总点数的精确概率、平均值和最可能的结果。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "这个掷骰子工具真的随机吗？", "acceptedAnswer": {"@type": "Answer", "text": "它使用浏览器的加密随机数生成器（Web Crypto）并配合拒绝采样，每次掷骰每一面的机会都相同。"}}, {"@type": "Question", "name": "两个骰子掷出 7 的概率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "36 种中有 6 种，约 16.67 %，是 2d6 最可能的总点数。"}}, {"@type": "Question", "name": "3d6 的平均值是多少？", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5。"}}, {"@type": "Question", "name": "2d6+3 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "掷两个六面骰，相加后再加 3：骰子数量 = 2，类型 = d6，修正值 = 3。"}}, {"@type": "Question", "name": "4 个骰子至少掷出一个 6 的概率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "1 − (5/6)^4 = 1 − 625/1296 ≈ 51.77%，比抛硬币略高。2 个骰子时为 11/36 ≈ 30.56%；掷 4 个骰子平均出现 4 ÷ 6 ≈ 0.67 个 6。"}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>颜色对比度检查器</h1>
   <p>文字相对背景过浅时，许多人尤其是低视力人群会难以阅读。本工具按 W3C《Web 内容无障碍指南》（WCAG 2.2）定义计算对比度，并告诉您配色达到哪些级别。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -122,6 +122,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每种颜色先换算为相对亮度 L = 0.2126 R + 0.7152 G + 0.0722 B，各 sRGB 通道先线性化（c ≤ 0.04045 ? c/12.92 : ((c + 0.055)/1.055)^2.4）。对比度 =（L1 + 0.05）÷（L2 + 0.05），亮色比暗色，范围 1:1 到 21:1。结果截断显示、绝不向上取整，因此 4.499 不会显示为 4.50。</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>对比度不够？最接近的合格文字颜色</h2></div>
+  <p class="desc">颜色未通过 WCAG？输入文字颜色、背景颜色和所需等级，即可得到色相相同、最接近且合格的文字颜色。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">文字颜色（十六进制）</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfB">背景颜色（十六进制）</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+    <div class="field"><label for="ccfL">目标</label><select id="ccfL"><option value="3">3:1 — 大号文字、界面（AA）</option><option value="4.5" selected>4.5:1 — 正文（AA）</option><option value="7">7:1 — 正文（AAA）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">最接近的合格文字颜色</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>其对比度</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>当前对比度</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>工具保留文字颜色的色相和饱和度，逐步调整明度（朝远离背景的方向变深或变浅），直到 WCAG 对比度达到目标。结果是能通过的最小改动。</span></p>
+  <div hidden><span data-tr="ccfErr">在此背景上，该色相的任何明度都达不到目标，请更换背景。</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>WCAG 对比度级别</h2>
   <p>WCAG 2.2 成功标准 1.4.3（AA 级）要求普通文字对比度至少 4.5:1、大号文字至少 3:1；标准 1.4.6（AAA 级）提高到 7:1 和 4.5:1；标准 1.4.11 要求界面组件和有意义的图形至少 3:1。大号文字指至少 18 磅，或 14 磅粗体。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>文字</th><th>背景</th><th>对比度</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21.00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3.03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8.59:1</td></tr></tbody></table></div>
@@ -144,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">AAA 的要求是什么？</div><div class="faq-a">普通文字至少 7:1，大号文字至少 4.5:1（成功标准 1.4.6）。</div></div>
   <div class="faq-item"><div class="faq-q">对比度如何计算？</div><div class="faq-a">（L1 + 0.05）÷（L2 + 0.05），L1、L2 分别为较亮和较暗颜色的相对亮度。</div></div>
   <div class="faq-item"><div class="faq-q">白底上的 #777777 能通过 AA 吗？</div><div class="faq-a">不能，约为 4.47:1；#767676（4.54:1）是能通过的最浅中性灰。</div></div>
+  <div class="faq-item"><div class="faq-q">在白色背景上，最接近 #777777 且通过 AA 的灰色是什么？</div><div class="faq-a">#777777 在白底上的对比度是 4.47:1，略低于正文所需的 4.5:1。再深一级的 #767676 为 4.54:1，可通过 AA。若要 AAA（7:1），白底上约需 #595959。大号文字（24 px，或粗体 18.66 px）只需 3:1。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -185,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"颜色对比度检查器","item":"https://calcrely.com/zh/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"颜色对比度检查器","url":"https://calcrely.com/zh/color-contrast-checker.html","description":"免费颜色对比度检查器：输入文字和背景的十六进制颜色，得到 WCAG 2.2 对比度，并查看普通文字、大号文字和界面组件是否达到 AA 和 AAA，附实时预览。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WCAG AA 要求多少对比度？", "acceptedAnswer": {"@type": "Answer", "text": "普通文字至少 4.5:1，大号文字至少 3:1（成功标准 1.4.3）。"}}, {"@type": "Question", "name": "AAA 的要求是什么？", "acceptedAnswer": {"@type": "Answer", "text": "普通文字至少 7:1，大号文字至少 4.5:1（成功标准 1.4.6）。"}}, {"@type": "Question", "name": "对比度如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "（L1 + 0.05）÷（L2 + 0.05），L1、L2 分别为较亮和较暗颜色的相对亮度。"}}, {"@type": "Question", "name": "白底上的 #777777 能通过 AA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，约为 4.47:1；#767676（4.54:1）是能通过的最浅中性灰。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"颜色对比度检查器","item":"https://calcrely.com/zh/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"颜色对比度检查器","url":"https://calcrely.com/zh/color-contrast-checker.html","description":"免费颜色对比度检查器：输入文字和背景的十六进制颜色，得到 WCAG 2.2 对比度，并查看普通文字、大号文字和界面组件是否达到 AA 和 AAA，附实时预览。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WCAG AA 要求多少对比度？", "acceptedAnswer": {"@type": "Answer", "text": "普通文字至少 4.5:1，大号文字至少 3:1（成功标准 1.4.3）。"}}, {"@type": "Question", "name": "AAA 的要求是什么？", "acceptedAnswer": {"@type": "Answer", "text": "普通文字至少 7:1，大号文字至少 4.5:1（成功标准 1.4.6）。"}}, {"@type": "Question", "name": "对比度如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "（L1 + 0.05）÷（L2 + 0.05），L1、L2 分别为较亮和较暗颜色的相对亮度。"}}, {"@type": "Question", "name": "白底上的 #777777 能通过 AA 吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能，约为 4.47:1；#767676（4.54:1）是能通过的最浅中性灰。"}}, {"@type": "Question", "name": "在白色背景上，最接近 #777777 且通过 AA 的灰色是什么？", "acceptedAnswer": {"@type": "Answer", "text": "#777777 在白底上的对比度是 4.47:1，略低于正文所需的 4.5:1。再深一级的 #767676 为 4.54:1，可通过 AA。若要 AAA（7:1），白底上约需 #595959。大号文字（24 px，或粗体 18.66 px）只需 3:1。"}}]}</script>
 </body>
 </html>

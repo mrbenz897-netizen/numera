@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-12M4 8l7 12"/><path d="M15 6.5a2 2 0 1 1 3.4 1.4L15 11h4"/></svg></div>
   <h1>Potenzrechner (Exponenten)</h1>
   <p>Berechnen Sie aⁿ für jede Basis und jeden Exponenten – ganz, negativ oder gebrochen – in normaler und wissenschaftlicher Schreibweise, dazu die exakten Ziffern großer ganzzahliger Potenzen wie 2¹⁰⁰.</p>
-  <p class="t2-upd"><time datetime="2026-12-12">Zuletzt aktualisiert: 12. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="exn">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>aⁿ multipliziert a n-mal mit sich selbst (2⁵ = 2 × 2 × 2 × 2 × 2 = 32). Negativer Exponent: a⁻ⁿ = 1 ÷ aⁿ. Gebrochener Exponent: a^(1/n) ist die n-te Wurzel, also 9^0,5 = 3. a⁰ = 1. Die wissenschaftliche Schreibweise nutzt log₁₀|aⁿ| = n × log₁₀|a| und bleibt so auch bei sehr großen und kleinen Ergebnissen auf etwa 10 signifikante Stellen genau.</span></p>
 </div>
+
+<!--exh-->
+<div class="calc" id="exh">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Exponent berechnen (b^x = y)</h2></div>
+  <p class="desc">Basis und Ergebnis bekannt, aber nicht die Hochzahl? Zum Beispiel: 2 hoch wie viel ist 1000? Gib beides ein, um x zu finden.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="exhB">Basis b</label><input id="exhB" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="exhY">Ergebnis y</label><input id="exhY" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Exponent x</span><span class="big" id="exhX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nächste ganze Potenz darunter</span><b id="exhLo" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nächste ganze Potenz darüber</span><b id="exhHi" dir="ltr">—</b></div>
+    <div class="rrow"><span>log₁₀ des Ergebnisses</span><b id="exhL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="exhMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Logarithmieren von b^x = y ergibt x = log(y) ÷ log(b); jede Logarithmusbasis funktioniert, solange oben und unten dieselbe steht. Die Basis muss positiv und ungleich 1 sein, das Ergebnis positiv.</span></p>
+</div>
+<!--/exh-->
 
 <article class="article"><div class="article-body">
   <h2>Potenzgesetze</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet ein negativer Exponent?</div><div class="faq-a">Den Kehrwert: a⁻ⁿ = 1 ÷ aⁿ. Beispiel: 2⁻³ = 1/8 = 0,125.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist ein gebrochener Exponent?</div><div class="faq-a">Eine Wurzel: a^(1/2) = √a und a^(1/3) = ∛a. Also 16^0,5 = 4 und 8^(1/3) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Warum ist jede Zahl hoch 0 gleich 1?</div><div class="faq-a">Weil aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰ ist und jede von null verschiedene Zahl geteilt durch sich selbst 1 ergibt.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie berechne ich den Exponenten, wenn Basis und Ergebnis bekannt sind?</div><div class="faq-a">Teile die Logarithmen: x = log(y) ÷ log(b). Für 2^x = 1000 gilt x = 3 ÷ 0,30103 ≈ 9,9658, zwischen 2^9 = 512 und 2^10 = 1024. Für 1,05^x = 2 ist x ≈ 14,21 – Geld mit 5 % Zins verdoppelt sich in gut 14 Jahren.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Potenzrechner (Exponenten)","item":"https://calcrely.com/de/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"Potenzrechner (Exponenten)","url":"https://calcrely.com/de/exponent-calculator.html","description":"Kostenloser Potenzrechner: jede Basis mit jedem Exponenten potenzieren, auch negativ oder gebrochen. Zeigt Ergebnis, wissenschaftliche Schreibweise, den exakten ganzzahligen Wert bei ganzzahligen Potenzen (auch mit Hunderten Stellen) und log₁₀.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist 2 hoch 10?", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1.024."}}, {"@type": "Question", "name": "Was bedeutet ein negativer Exponent?", "acceptedAnswer": {"@type": "Answer", "text": "Den Kehrwert: a⁻ⁿ = 1 ÷ aⁿ. Beispiel: 2⁻³ = 1/8 = 0,125."}}, {"@type": "Question", "name": "Was ist ein gebrochener Exponent?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Wurzel: a^(1/2) = √a und a^(1/3) = ∛a. Also 16^0,5 = 4 und 8^(1/3) = 2."}}, {"@type": "Question", "name": "Warum ist jede Zahl hoch 0 gleich 1?", "acceptedAnswer": {"@type": "Answer", "text": "Weil aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰ ist und jede von null verschiedene Zahl geteilt durch sich selbst 1 ergibt."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Potenzrechner (Exponenten)","item":"https://calcrely.com/de/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Potenzrechner (Exponenten)","url":"https://calcrely.com/de/exponent-calculator.html","description":"Kostenloser Potenzrechner: jede Basis mit jedem Exponenten potenzieren, auch negativ oder gebrochen. Zeigt Ergebnis, wissenschaftliche Schreibweise, den exakten ganzzahligen Wert bei ganzzahligen Potenzen (auch mit Hunderten Stellen) und log₁₀.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist 2 hoch 10?", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1.024."}}, {"@type": "Question", "name": "Was bedeutet ein negativer Exponent?", "acceptedAnswer": {"@type": "Answer", "text": "Den Kehrwert: a⁻ⁿ = 1 ÷ aⁿ. Beispiel: 2⁻³ = 1/8 = 0,125."}}, {"@type": "Question", "name": "Was ist ein gebrochener Exponent?", "acceptedAnswer": {"@type": "Answer", "text": "Eine Wurzel: a^(1/2) = √a und a^(1/3) = ∛a. Also 16^0,5 = 4 und 8^(1/3) = 2."}}, {"@type": "Question", "name": "Warum ist jede Zahl hoch 0 gleich 1?", "acceptedAnswer": {"@type": "Answer", "text": "Weil aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰ ist und jede von null verschiedene Zahl geteilt durch sich selbst 1 ergibt."}}, {"@type": "Question", "name": "Wie berechne ich den Exponenten, wenn Basis und Ergebnis bekannt sind?", "acceptedAnswer": {"@type": "Answer", "text": "Teile die Logarithmen: x = log(y) ÷ log(b). Für 2^x = 1000 gilt x = 3 ÷ 0,30103 ≈ 9,9658, zwischen 2^9 = 512 und 2^10 = 1024. Für 1,05^x = 2 ist x ≈ 14,21 – Geld mit 5 % Zins verdoppelt sich in gut 14 Jahren."}}]}</script>
 </body>
 </html>

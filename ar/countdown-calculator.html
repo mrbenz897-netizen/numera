@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6M12 2v3"/></svg></div>
   <h1>حاسبة العد التنازلي</h1>
   <p>كم يومًا باقيًا على عيد ميلادك أو زفافك أو إجازتك أو امتحانك أو رأس السنة؟ اختر التاريخ لترى العد التنازلي بالأيام، وبالأسابيع والأيام، وبالأشهر والأيام، وبأيام العمل، مع ساعة مباشرة تعدّ حتى منتصف الليل في بداية يوم المناسبة.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="cdn">
@@ -121,6 +121,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الأيام = تاريخ المناسبة − اليوم (أيام تقويمية دون احتساب اليوم الحالي). الأسابيع = الأيام ÷ 7 والباقي أيام. الأشهر = الأشهر التقويمية الكاملة من اليوم ثم الأيام المتبقية (تواريخ نهاية الشهر تُضبط، مثل 31 يناير ← 28 فبراير). أيام العمل = أيام الاثنين إلى الجمعة بعد اليوم حتى يوم المناسبة شاملًا، دون حذف العطلات الرسمية.</span></p>
 </div>
+
+<!--cdb-->
+<div class="calc" id="cdb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>كم يومًا باقيًا على موعد سنوي: عيد ميلاد أو ذكرى أو مناسبة</h2></div>
+  <p class="desc">عُدّ تنازليًا لموعد يتكرر كل سنة، مثل عيد ميلاد أو ذكرى زواج أو مناسبة، دون كتابة السنة. وأضف سنة البداية لتعرف أي عيد ميلاد أو ذكرى قادمة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdbM">الشهر</label><select id="cdbM"><option value="1">يناير</option><option value="2">فبراير</option><option value="3">مارس</option><option value="4">أبريل</option><option value="5">مايو</option><option value="6">يونيو</option><option value="7">يوليو</option><option value="8">أغسطس</option><option value="9">سبتمبر</option><option value="10">أكتوبر</option><option value="11">نوفمبر</option><option value="12" selected>ديسمبر</option></select></div>
+    <div class="field"><label for="cdbD">اليوم</label><input id="cdbD" type="number" step="1" min="0" value="25" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cdbY">سنة البداية، اختياري</label><input id="cdbY" type="number" step="1" min="0" value="" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الأيام الباقية</span><span class="big" id="cdbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>الموعد القادم</span><b id="cdbDate">—</b></div>
+    <div class="rrow"><span>بالأسابيع والأيام</span><b id="cdbWk">—</b></div>
+    <div class="rrow"><span>عدد السنوات في ذلك اليوم</span><b id="cdbAge" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تأخذ الأداة تاريخ اليوم من جهازك، وتجد أقرب مرة يأتي فيها الشهر واليوم المختاران، هذه السنة إن لم يمر بعد وإلا في السنة القادمة، ثم تعدّ الأيام. وتاريخ 29 فبراير يُحسب حتى أقرب سنة كبيسة. والتواريخ هنا ميلادية.</span></p>
+  <div hidden><span data-tr="cdbToday">اليوم!</span><span data-tr="cdbW">أسبوع</span><span data-tr="cdbDd">يوم</span></div>
+</div>
+<!--/cdb-->
 
 <article class="article"><div class="article-body">
   <h2>عدّ الأيام حتى المناسبة</h2>
@@ -144,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">هل يشمل العد اليوم الحالي؟</div><div class="faq-a">لا. يعدّ الأيام التقويمية بعد اليوم حتى يوم المناسبة شاملًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل تُحذف العطلات من أيام العمل؟</div><div class="faq-a">لا. أيام العمل هي الاثنين إلى الجمعة فقط؛ اطرح العطلات الرسمية يدويًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكنني حساب الأيام منذ تاريخ ماضٍ؟</div><div class="faq-a">نعم. اختر تاريخًا ماضيًا وستظهر النتيجة كم يومًا مضى.</div></div>
+  <div class="faq-item"><div class="faq-q">كم يومًا باقيًا على عيد ميلادي القادم؟</div><div class="faq-a">اختر شهر ميلادك ويومه، فتجد الأداة أقرب مرة يأتي فيها هذا التاريخ وتعدّ الأيام من اليوم، دون الحاجة لكتابة السنة. وأضف سنة ميلادك لتعرف كم سيصبح عمرك. فمثلًا من 1 ديسمبر يبقى على 25 ديسمبر 24 يومًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -185,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العد التنازلي","item":"https://calcrely.com/ar/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"حاسبة العد التنازلي","url":"https://calcrely.com/ar/countdown-calculator.html","description":"حاسبة عد تنازلي مجانية: اختر تاريخًا لترى كم يومًا باقيًا على عيد الميلاد أو الزفاف أو العطلة أو الامتحان أو السفر.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يومًا باقيًا على رأس السنة؟", "acceptedAnswer": {"@type": "Answer", "text": "اترك التاريخ الافتراضي (1 يناير القادم) وستعرض الحاسبة الأيام والأسابيع والعداد المباشر من اليوم."}}, {"@type": "Question", "name": "هل يشمل العد اليوم الحالي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يعدّ الأيام التقويمية بعد اليوم حتى يوم المناسبة شاملًا."}}, {"@type": "Question", "name": "هل تُحذف العطلات من أيام العمل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أيام العمل هي الاثنين إلى الجمعة فقط؛ اطرح العطلات الرسمية يدويًا."}}, {"@type": "Question", "name": "هل يمكنني حساب الأيام منذ تاريخ ماضٍ؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. اختر تاريخًا ماضيًا وستظهر النتيجة كم يومًا مضى."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة العد التنازلي","item":"https://calcrely.com/ar/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة العد التنازلي","url":"https://calcrely.com/ar/countdown-calculator.html","description":"حاسبة عد تنازلي مجانية: اختر تاريخًا لترى كم يومًا باقيًا على عيد الميلاد أو الزفاف أو العطلة أو الامتحان أو السفر.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم يومًا باقيًا على رأس السنة؟", "acceptedAnswer": {"@type": "Answer", "text": "اترك التاريخ الافتراضي (1 يناير القادم) وستعرض الحاسبة الأيام والأسابيع والعداد المباشر من اليوم."}}, {"@type": "Question", "name": "هل يشمل العد اليوم الحالي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يعدّ الأيام التقويمية بعد اليوم حتى يوم المناسبة شاملًا."}}, {"@type": "Question", "name": "هل تُحذف العطلات من أيام العمل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أيام العمل هي الاثنين إلى الجمعة فقط؛ اطرح العطلات الرسمية يدويًا."}}, {"@type": "Question", "name": "هل يمكنني حساب الأيام منذ تاريخ ماضٍ؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. اختر تاريخًا ماضيًا وستظهر النتيجة كم يومًا مضى."}}, {"@type": "Question", "name": "كم يومًا باقيًا على عيد ميلادي القادم؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر شهر ميلادك ويومه، فتجد الأداة أقرب مرة يأتي فيها هذا التاريخ وتعدّ الأيام من اليوم، دون الحاجة لكتابة السنة. وأضف سنة ميلادك لتعرف كم سيصبح عمرك. فمثلًا من 1 ديسمبر يبقى على 25 ديسمبر 24 يومًا."}}]}</script>
 </body>
 </html>

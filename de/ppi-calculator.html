@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M6 14l12-8"/></svg></div>
   <h1>PPI-Rechner (Pixeldichte)</h1>
   <p>Pixel pro Zoll (PPI) zeigen, wie scharf ein Bildschirm wirkt: Dieselbe Auflösung auf einer größeren Fläche ergibt weniger Pixel pro Zoll. Geben Sie Auflösung und Diagonale ein, um Monitore, Laptops, Smartphones und TVs zu vergleichen.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="ppi">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Diagonale in Pixeln = √(Breite² + Höhe²). PPI = Diagonale in Pixeln ÷ Diagonale in Zoll. Pixelabstand = 25,4 mm ÷ PPI (1 Zoll = genau 25,4 mm). Breite = horizontale Pixel ÷ PPI, Höhe analog. Quadratische Pixel vorausgesetzt.</span></p>
 </div>
+
+<!--ppv-->
+<div class="calc" id="ppv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Retina-Abstand: Ab wann sieht man keine Pixel mehr?</h2></div>
+  <p class="desc">Ist 326 ppi bei deinem Sehabstand „Retina“? Gib Pixeldichte und Abstand zum Bildschirm ein – du siehst, ab welcher Entfernung die Pixel verschwimmen und welche ppi du bei deinem Abstand brauchst.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppvP">Pixeldichte (ppi)</label><input id="ppvP" type="number" step="any" min="0" value="326" inputmode="decimal"></div>
+    <div class="field"><label for="ppvD">Dein Sehabstand</label><input id="ppvD" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="ppvU">Einheit</label><select id="ppvU"><option value="cm" selected>Zentimeter</option><option value="in">Zoll</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Pixel verschwimmen ab</span><span class="big" id="ppvR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nötige ppi bei deinem Abstand</span><b id="ppvN" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pixel pro Grad</span><b id="ppvPPD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Bei deinem Abstand</span><b id="ppvV">—</b></div>
+    <p class="b3-msg" id="ppvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Normales Sehen (Visus 1,0) löst etwa 1 Bogenminute auf (1/60 Grad). Ein Pixel ist unsichtbar, wenn es kleiner erscheint; Abstand in Zoll = 1 ÷ (ppi · tan 1′) ≈ 3438 ÷ ppi. Pixel pro Grad = ppi · Abstand · tan 1°; etwa 60 entsprechen Visus 1,0. Wer schärfer sieht, erkennt Pixel auch etwas weiter weg.</span></p>
+  <div hidden><span data-tr="ppvYes">Pixel sind zu klein, um sie zu sehen</span><span data-tr="ppvNo">Scharfe Augen sehen die Pixel</span></div>
+</div>
+<!--/ppv-->
 
 <article class="article"><div class="article-body">
   <h2>Typische Pixeldichten</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">Wie viele PPI hat ein 27-Zoll-4K-Monitor?</div><div class="faq-a">Etwa 163 PPI (3840 × 2160 auf 27 Zoll).</div></div>
   <div class="faq-item"><div class="faq-q">Was ist der Pixelabstand?</div><div class="faq-a">Der Abstand zwischen den Mittelpunkten benachbarter Pixel, meist in Millimetern: 25,4 ÷ PPI.</div></div>
   <div class="faq-item"><div class="faq-q">Sind mehr PPI immer besser?</div><div class="faq-a">Höhere Dichte wirkt aus der Nähe schärfer; jenseits dessen, was das Auge beim Betrachtungsabstand auflöst, ist der Nutzen gering.</div></div>
+  <div class="faq-item"><div class="faq-q">Ab welchem Abstand wirkt ein Display „Retina“?</div><div class="faq-a">Teile 3438 durch die Pixeldichte: Ein Handy mit 326 ppi wirkt ab etwa 26,8 cm pixelfrei, ein Laptop mit 220 ppi ab etwa 39,7 cm, ein 55-Zoll-4K-Fernseher (rund 80 ppi) ab etwa 1,1 m. Die Regel nutzt 1 Bogenminute – das Detail, das Visus 1,0 auflöst.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"PPI-Rechner (Pixeldichte)","item":"https://calcrely.com/de/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"PPI-Rechner (Pixeldichte)","url":"https://calcrely.com/de/ppi-calculator.html","description":"Kostenloser PPI-Rechner: Auflösung und Bildschirmdiagonale eingeben und Pixel pro Zoll, Pixelabstand in Millimetern sowie Breite und Höhe von Monitor, Laptop.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Diagonale in Pixeln mit dem Satz des Pythagoras bestimmen und durch die Diagonale in Zoll teilen."}}, {"@type": "Question", "name": "Wie viele PPI hat ein 27-Zoll-4K-Monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 163 PPI (3840 × 2160 auf 27 Zoll)."}}, {"@type": "Question", "name": "Was ist der Pixelabstand?", "acceptedAnswer": {"@type": "Answer", "text": "Der Abstand zwischen den Mittelpunkten benachbarter Pixel, meist in Millimetern: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Sind mehr PPI immer besser?", "acceptedAnswer": {"@type": "Answer", "text": "Höhere Dichte wirkt aus der Nähe schärfer; jenseits dessen, was das Auge beim Betrachtungsabstand auflöst, ist der Nutzen gering."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"PPI-Rechner (Pixeldichte)","item":"https://calcrely.com/de/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"PPI-Rechner (Pixeldichte)","url":"https://calcrely.com/de/ppi-calculator.html","description":"Kostenloser PPI-Rechner: Auflösung und Bildschirmdiagonale eingeben und Pixel pro Zoll, Pixelabstand in Millimetern sowie Breite und Höhe von Monitor, Laptop.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich PPI?", "acceptedAnswer": {"@type": "Answer", "text": "Diagonale in Pixeln mit dem Satz des Pythagoras bestimmen und durch die Diagonale in Zoll teilen."}}, {"@type": "Question", "name": "Wie viele PPI hat ein 27-Zoll-4K-Monitor?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa 163 PPI (3840 × 2160 auf 27 Zoll)."}}, {"@type": "Question", "name": "Was ist der Pixelabstand?", "acceptedAnswer": {"@type": "Answer", "text": "Der Abstand zwischen den Mittelpunkten benachbarter Pixel, meist in Millimetern: 25,4 ÷ PPI."}}, {"@type": "Question", "name": "Sind mehr PPI immer besser?", "acceptedAnswer": {"@type": "Answer", "text": "Höhere Dichte wirkt aus der Nähe schärfer; jenseits dessen, was das Auge beim Betrachtungsabstand auflöst, ist der Nutzen gering."}}, {"@type": "Question", "name": "Ab welchem Abstand wirkt ein Display „Retina“?", "acceptedAnswer": {"@type": "Answer", "text": "Teile 3438 durch die Pixeldichte: Ein Handy mit 326 ppi wirkt ab etwa 26,8 cm pixelfrei, ein Laptop mit 220 ppi ab etwa 39,7 cm, ein 55-Zoll-4K-Fernseher (rund 80 ppi) ab etwa 1,1 m. Die Regel nutzt 1 Bogenminute – das Detail, das Visus 1,0 auflöst."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>三角函数计算器</h1>
   <p>一次得到一个角的全部六个三角函数（度、弧度或百分度），以及反三角函数 arcsin、arccos 和 arctan。函数无定义处（如 tan 90°）显示“无定义”，而不是一个巨大的数字。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>角度先换算为弧度（度 × π/180，百分度 × π/200）。sin 和 cos 来自浏览器的 Math.sin 与 Math.cos；tan = sin/cos，csc = 1/sin，sec = 1/cos，cot = cos/sin。整数度先按 360° 取模，小于 10⁻¹² 的结果视为 0，因此 sin 180° 显示 0，tan 90° 显示无定义。反函数返回主值。显示六位小数。</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>已知两边及夹角解三角形（SAS）</h2></div>
+  <p class="desc">已知两边和它们的夹角？用余弦定理求第三边，并得到另外两个角、面积和周长。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">边 a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">边 b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">夹角 C（度）</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">边 c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>角 A 和角 B</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>面积</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>周长</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>余弦定理：c² = a² + b² − 2ab·cos C。然后 cos A = (b² + c² − a²) ÷ 2bc，B = 180° − A − C，面积 = ½·ab·sin C。长度单位任意，面积为该单位的平方。</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>六个三角函数</h2>
   <p>在直角三角形中，正弦是对边比斜边，余弦是邻边比斜边，正切是对边比邻边。另外三个是倒数：余割 = 1/sin，正割 = 1/cos，余切 = cos/sin。下表列出特殊角的精确值。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>角度</th><th>弧度</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">无定义</td></tr></tbody></table></div>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">为什么 tan 90° 无定义？</div><div class="faq-a">因为 cos 90° = 0，而 tan = sin/cos，相当于除以零。</div></div>
   <div class="faq-item"><div class="faq-q">如何把度换算为弧度？</div><div class="faq-a">乘以 π/180：180° = π 弧度 ≈ 3.141593。</div></div>
   <div class="faq-item"><div class="faq-q">arctan 1 等于多少？</div><div class="faq-a">45°，即 π/4 ≈ 0.785398 弧度。</div></div>
+  <div class="faq-item"><div class="faq-q">已知两边及其夹角，怎样求第三边？</div><div class="faq-a">用余弦定理：c² = a² + b² − 2ab·cos C。a = 5、b = 7、C = 60° 时：c² = 25 + 49 − 70 × 0.5 = 39，所以 c ≈ 6.245。另外两个角为 A ≈ 43.90°、B ≈ 76.10°，面积 = ½ × 5 × 7 × sin 60° ≈ 15.16。当 C = 90° 时就是勾股定理。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"三角函数计算器","item":"https://calcrely.com/zh/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"三角函数计算器","url":"https://calcrely.com/zh/trig-calculator.html","description":"免费三角函数计算器：以度、弧度或百分度输入角度，得到正弦、余弦、正切、余割、正割和余切，并可计算任意数值的 arcsin、arccos 和 arctan（度与弧度）。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "sin 30° 等于多少？", "acceptedAnswer": {"@type": "Answer", "text": "恰好 1/2 = 0.5。"}}, {"@type": "Question", "name": "为什么 tan 90° 无定义？", "acceptedAnswer": {"@type": "Answer", "text": "因为 cos 90° = 0，而 tan = sin/cos，相当于除以零。"}}, {"@type": "Question", "name": "如何把度换算为弧度？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 π/180：180° = π 弧度 ≈ 3.141593。"}}, {"@type": "Question", "name": "arctan 1 等于多少？", "acceptedAnswer": {"@type": "Answer", "text": "45°，即 π/4 ≈ 0.785398 弧度。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"三角函数计算器","item":"https://calcrely.com/zh/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"三角函数计算器","url":"https://calcrely.com/zh/trig-calculator.html","description":"免费三角函数计算器：以度、弧度或百分度输入角度，得到正弦、余弦、正切、余割、正割和余切，并可计算任意数值的 arcsin、arccos 和 arctan（度与弧度）。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "sin 30° 等于多少？", "acceptedAnswer": {"@type": "Answer", "text": "恰好 1/2 = 0.5。"}}, {"@type": "Question", "name": "为什么 tan 90° 无定义？", "acceptedAnswer": {"@type": "Answer", "text": "因为 cos 90° = 0，而 tan = sin/cos，相当于除以零。"}}, {"@type": "Question", "name": "如何把度换算为弧度？", "acceptedAnswer": {"@type": "Answer", "text": "乘以 π/180：180° = π 弧度 ≈ 3.141593。"}}, {"@type": "Question", "name": "arctan 1 等于多少？", "acceptedAnswer": {"@type": "Answer", "text": "45°，即 π/4 ≈ 0.785398 弧度。"}}, {"@type": "Question", "name": "已知两边及其夹角，怎样求第三边？", "acceptedAnswer": {"@type": "Answer", "text": "用余弦定理：c² = a² + b² − 2ab·cos C。a = 5、b = 7、C = 60° 时：c² = 25 + 49 − 70 × 0.5 = 39，所以 c ≈ 6.245。另外两个角为 A ≈ 43.90°、B ≈ 76.10°，面积 = ½ × 5 × 7 × sin 60° ≈ 15.16。当 C = 90° 时就是勾股定理。"}}]}</script>
 </body>
 </html>

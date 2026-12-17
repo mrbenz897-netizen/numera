@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l7-12M4 8l7 12"/><path d="M15 6.5a2 2 0 1 1 3.4 1.4L15 11h4"/></svg></div>
   <h1>指数计算器（幂运算）</h1>
   <p>计算任意底数和指数（整数、负数或分数）的 aⁿ，以普通和科学计数法显示结果，并给出 2¹⁰⁰ 等大整数幂的全部精确数字。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="exn">
@@ -118,6 +118,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>aⁿ 表示 n 个 a 相乘（2⁵ = 2 × 2 × 2 × 2 × 2 = 32）。负指数：a⁻ⁿ = 1 ÷ aⁿ。分数指数：a^(1/n) 是 n 次方根，因此 9^0.5 = 3。a⁰ = 1。科学计数法利用 log₁₀|aⁿ| = n × log₁₀|a|，即使结果极大或极小也能保持约 10 位有效数字。</span></p>
 </div>
+
+<!--exh-->
+<div class="calc" id="exh">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>求指数（b^x = y）</h2></div>
+  <p class="desc">知道底数和结果，却不知道是几次方？例如 2 的几次方等于 1000？输入两者即可求出 x。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="exhB">底数 b</label><input id="exhB" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="exhY">结果 y</label><input id="exhY" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">指数 x</span><span class="big" id="exhX" dir="ltr">—</span></div>
+    <div class="rrow"><span>略小的整数次幂</span><b id="exhLo" dir="ltr">—</b></div>
+    <div class="rrow"><span>略大的整数次幂</span><b id="exhHi" dir="ltr">—</b></div>
+    <div class="rrow"><span>结果的常用对数 log₁₀</span><b id="exhL" dir="ltr">—</b></div>
+    <p class="b3-msg" id="exhMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>对 b^x = y 两边取对数得 x = log(y) ÷ log(b)；分子分母用同一种对数即可。底数必须为正且不等于 1，结果必须为正。</span></p>
+</div>
+<!--/exh-->
 
 <article class="article"><div class="article-body">
   <h2>指数运算法则</h2>
@@ -141,6 +161,7 @@
   <div class="faq-item"><div class="faq-q">负指数是什么意思？</div><div class="faq-a">表示倒数：a⁻ⁿ = 1 ÷ aⁿ。例如 2⁻³ = 1/8 = 0.125。</div></div>
   <div class="faq-item"><div class="faq-q">什么是分数指数？</div><div class="faq-a">表示开方：a^(1/2) = √a，a^(1/3) = ∛a。所以 16^0.5 = 4，8^(1/3) = 2。</div></div>
   <div class="faq-item"><div class="faq-q">为什么任何数的 0 次方都等于 1？</div><div class="faq-a">因为 aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰，而任何非零数除以自身都等于 1。</div></div>
+  <div class="faq-item"><div class="faq-q">已知底数和结果，怎么求指数？</div><div class="faq-a">用对数相除：x = log(y) ÷ log(b)。2^x = 1000 时，x = 3 ÷ 0.30103 ≈ 9.9658，介于 2^9 = 512 和 2^10 = 1024 之间。1.05^x = 2 时 x ≈ 14.21，即年增长 5% 的钱大约 14 年多翻一番。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -182,7 +203,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"指数计算器（幂运算）","item":"https://calcrely.com/zh/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"指数计算器（幂运算）","url":"https://calcrely.com/zh/exponent-calculator.html","description":"免费指数计算器：任意底数的任意次幂，包括负指数和分数指数。显示结果、科学计数法、整数次幂的精确整数值（即使有数百位）以及 log₁₀。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2 的 10 次方是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1,024。"}}, {"@type": "Question", "name": "负指数是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "表示倒数：a⁻ⁿ = 1 ÷ aⁿ。例如 2⁻³ = 1/8 = 0.125。"}}, {"@type": "Question", "name": "什么是分数指数？", "acceptedAnswer": {"@type": "Answer", "text": "表示开方：a^(1/2) = √a，a^(1/3) = ∛a。所以 16^0.5 = 4，8^(1/3) = 2。"}}, {"@type": "Question", "name": "为什么任何数的 0 次方都等于 1？", "acceptedAnswer": {"@type": "Answer", "text": "因为 aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰，而任何非零数除以自身都等于 1。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"指数计算器（幂运算）","item":"https://calcrely.com/zh/exponent-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"指数计算器（幂运算）","url":"https://calcrely.com/zh/exponent-calculator.html","description":"免费指数计算器：任意底数的任意次幂，包括负指数和分数指数。显示结果、科学计数法、整数次幂的精确整数值（即使有数百位）以及 log₁₀。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2 的 10 次方是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2¹⁰ = 1,024。"}}, {"@type": "Question", "name": "负指数是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "表示倒数：a⁻ⁿ = 1 ÷ aⁿ。例如 2⁻³ = 1/8 = 0.125。"}}, {"@type": "Question", "name": "什么是分数指数？", "acceptedAnswer": {"@type": "Answer", "text": "表示开方：a^(1/2) = √a，a^(1/3) = ∛a。所以 16^0.5 = 4，8^(1/3) = 2。"}}, {"@type": "Question", "name": "为什么任何数的 0 次方都等于 1？", "acceptedAnswer": {"@type": "Answer", "text": "因为 aⁿ ÷ aⁿ = aⁿ⁻ⁿ = a⁰，而任何非零数除以自身都等于 1。"}}, {"@type": "Question", "name": "已知底数和结果，怎么求指数？", "acceptedAnswer": {"@type": "Answer", "text": "用对数相除：x = log(y) ÷ log(b)。2^x = 1000 时，x = 3 ÷ 0.30103 ≈ 9.9658，介于 2^9 = 512 和 2^10 = 1024 之间。1.05^x = 2 时 x ≈ 14.21，即年增长 5% 的钱大约 14 年多翻一番。"}}]}</script>
 </body>
 </html>

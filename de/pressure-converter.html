@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4"/><path d="M9 3h6"/><path d="M8 17h8"/></svg></div>
   <h1>Druck-Umrechner</h1>
   <p>Druck wird in vielen Einheiten angegeben: psi für Reifen in den USA, bar und kPa in Europa, mmHg für den Blutdruck, inHg und hPa (Millibar) beim Wetter. Einmal eingeben, in elf Einheiten sehen.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="prs">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der Wert wird in Pascal (Pa) und dann in jede Einheit umgerechnet: 1 bar = 100.000 Pa; 1 atm = 101.325 Pa; 1 psi = 6.894,757 Pa; 1 mmHg (konventionell) = 133,3224 Pa; 1 inHg = 3.386,389 Pa; 1 Torr = 101.325 ÷ 760 Pa; 1 kp/cm² = 98.066,5 Pa. Ergebnisse mit sechs signifikanten Stellen.</span></p>
 </div>
 
+<!--prd-->
+<div class="calc" id="prd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Wasserdruck in der Tiefe (Tauchen und Pool)</h2></div>
+  <p class="desc">Wie hoch ist der Druck in 10 m Tiefe? Gib die Tiefe in Salz- oder Süßwasser ein und erhalte Wasserdruck und Absolutdruck in bar, atm und psi.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="prdH">Tiefe</label><input id="prdH" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="prdU">Einheit</label><select id="prdU"><option value="m" selected>Meter</option><option value="ft">Fuß</option></select></div>
+    <div class="field"><label for="prdW">Wasser</label><select id="prdW"><option value="sea" selected>Salzwasser (≈1025 kg/m³)</option><option value="fresh">Süßwasser (1000 kg/m³)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Absolutdruck</span><span class="big" id="prdA" dir="ltr">—</span></div>
+    <div class="rrow"><span>Wasserdruck (Überdruck)</span><b id="prdG" dir="ltr">—</b></div>
+    <div class="rrow"><span>Absolutdruck in atm</span><b id="prdAtm" dir="ltr">—</b></div>
+    <div class="rrow"><span>Absolutdruck in psi</span><b id="prdPsi" dir="ltr">—</b></div>
+    <p class="b3-msg" id="prdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Wasserdruck = Dichte · g · Tiefe, mit Normfallbeschleunigung g = 9,80665 m/s². Der Absolutdruck addiert die Luft darüber: 1 atm = 101.325 Pa = 1,01325 bar auf Meereshöhe. Für Meerwasser gelten etwa 1025 kg/m³; der echte Wert schwankt etwas mit Salzgehalt und Temperatur.</span></p>
+</div>
+<!--/prd-->
+
 <article class="article"><div class="article-body">
   <h2>Gängige Druckwerte</h2>
   <p>Das Pascal ist die SI-Einheit des Drucks: ein Newton pro Quadratmeter. Weil es klein ist, nutzt man im Alltag Kilopascal oder bar (1 bar = 100 kPa). Eine Standardatmosphäre sind 101,325 kPa, etwa 14,70 psi oder 760 mmHg. Die Tabelle rechnet typische Werte um.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Druck</th><th>kPa</th><th>bar</th><th>psi</th><th>atm</th></tr></thead><tbody><tr><td>1 bar</td><td dir="ltr">100,000</td><td dir="ltr">1,0000</td><td dir="ltr">14,504</td><td dir="ltr">0,9869</td></tr><tr><td>1 atm</td><td dir="ltr">101,325</td><td dir="ltr">1,0132</td><td dir="ltr">14,696</td><td dir="ltr">1,0000</td></tr><tr><td>1 psi</td><td dir="ltr">6,895</td><td dir="ltr">0,0689</td><td dir="ltr">1,000</td><td dir="ltr">0,0680</td></tr><tr><td>30 psi</td><td dir="ltr">206,843</td><td dir="ltr">2,0684</td><td dir="ltr">30,000</td><td dir="ltr">2,0414</td></tr><tr><td>2,5 bar</td><td dir="ltr">250,000</td><td dir="ltr">2,5000</td><td dir="ltr">36,259</td><td dir="ltr">2,4673</td></tr><tr><td>760 mmHg</td><td dir="ltr">101,325</td><td dir="ltr">1,0133</td><td dir="ltr">14,696</td><td dir="ltr">1,0000</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Wie viel kPa ist 1 psi?</div><div class="faq-a">1 psi ≈ 6,894757 kPa.</div></div>
   <div class="faq-item"><div class="faq-q">Wie viel mmHg ist 1 atm?</div><div class="faq-a">760 mmHg (und 760 Torr).</div></div>
   <div class="faq-item"><div class="faq-q">Ist ein Millibar ein Hektopascal?</div><div class="faq-a">Ja. 1 mbar = 1 hPa = 100 Pa.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie hoch ist der Druck in 10 Metern Wassertiefe?</div><div class="faq-a">Im Meer kommt durch das Wasser etwa 1,005 bar hinzu (1025 · 9,80665 · 10 = 100.518 Pa); der Absolutdruck beträgt also rund 2,02 bar bzw. 1,99 atm – etwa das Doppelte wie an der Oberfläche. Jede weiteren 10 m bringen rund 1 atm; im Süßwasser braucht es dafür etwa 10,3 m.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -189,7 +211,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Druck-Umrechner","item":"https://calcrely.com/de/pressure-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Druck-Umrechner","url":"https://calcrely.com/de/pressure-converter.html","description":"Kostenloser Druck-Umrechner: Pascal, Kilopascal, Megapascal, Bar, Millibar, psi, Atmosphären, mmHg, inHg, Torr und kp/cm² mit NIST-Faktoren umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel psi ist 1 bar?", "acceptedAnswer": {"@type": "Answer", "text": "1 bar ≈ 14,5038 psi."}}, {"@type": "Question", "name": "Wie viel kPa ist 1 psi?", "acceptedAnswer": {"@type": "Answer", "text": "1 psi ≈ 6,894757 kPa."}}, {"@type": "Question", "name": "Wie viel mmHg ist 1 atm?", "acceptedAnswer": {"@type": "Answer", "text": "760 mmHg (und 760 Torr)."}}, {"@type": "Question", "name": "Ist ein Millibar ein Hektopascal?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. 1 mbar = 1 hPa = 100 Pa."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Druck-Umrechner","item":"https://calcrely.com/de/pressure-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Druck-Umrechner","url":"https://calcrely.com/de/pressure-converter.html","description":"Kostenloser Druck-Umrechner: Pascal, Kilopascal, Megapascal, Bar, Millibar, psi, Atmosphären, mmHg, inHg, Torr und kp/cm² mit NIST-Faktoren umrechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viel psi ist 1 bar?", "acceptedAnswer": {"@type": "Answer", "text": "1 bar ≈ 14,5038 psi."}}, {"@type": "Question", "name": "Wie viel kPa ist 1 psi?", "acceptedAnswer": {"@type": "Answer", "text": "1 psi ≈ 6,894757 kPa."}}, {"@type": "Question", "name": "Wie viel mmHg ist 1 atm?", "acceptedAnswer": {"@type": "Answer", "text": "760 mmHg (und 760 Torr)."}}, {"@type": "Question", "name": "Ist ein Millibar ein Hektopascal?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. 1 mbar = 1 hPa = 100 Pa."}}, {"@type": "Question", "name": "Wie hoch ist der Druck in 10 Metern Wassertiefe?", "acceptedAnswer": {"@type": "Answer", "text": "Im Meer kommt durch das Wasser etwa 1,005 bar hinzu (1025 · 9,80665 · 10 = 100.518 Pa); der Absolutdruck beträgt also rund 2,02 bar bzw. 1,99 atm – etwa das Doppelte wie an der Oberfläche. Jede weiteren 10 m bringen rund 1 atm; im Süßwasser braucht es dafür etwa 10,3 m."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div>
   <h1>HEX-zu-RGB-Umrechner</h1>
   <p>Web- und Designwerkzeuge schreiben dieselbe sRGB-Farbe in verschiedenen Notationen. Fügen Sie eine Farbe als HEX, rgb() oder hsl() ein und erhalten Sie die übrigen Codes, eine Vorschau und die relative Leuchtdichte.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Zuletzt aktualisiert: 13. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="hxc">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>HEX sind die drei RGB-Kanäle (0–255) im Hexadezimalsystem. HSL wird nach der Umrechnung im W3C CSS Color Module Level 4 bestimmt: Helligkeit = (Max + Min) ÷ 2, Sättigung und Farbton aus der Spanne der Kanäle. Die relative Leuchtdichte folgt WCAG 2.2. HSL wird auf ganze Zahlen gerundet; die Rückrechnung kann um eine Einheit je Kanal abweichen.</span></p>
 </div>
+
+<!--hxk-->
+<div class="calc" id="hxk">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HEX in CMYK, Komplementärfarbe und Graustufe</h2></div>
+  <p class="desc">Farbe für den Druck oder eine Palette vorbereiten? Gib einen HEX-Code ein und erhalte ungefähre CMYK-Werte, die Komplementärfarbe, die invertierte Farbe und den Grauwert.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hxkC">HEX-Farbe (z. B. #1E90FF)</label><input id="hxkC" type="text" value="#1E90FF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CMYK (ungefähr)</span><span class="big" id="hxkCmyk" dir="ltr">—</span></div>
+    <div class="rrow"><span>Komplementärfarbe</span><b id="hxkComp" dir="ltr">—</b></div>
+    <div class="rrow"><span>Invertierte Farbe</span><b id="hxkInv" dir="ltr">—</b></div>
+    <div class="rrow"><span>Graustufe</span><b id="hxkGray" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hxkMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>K = 1 − max(R, G, B)/255, dann C = (1 − R/255 − K) ÷ (1 − K), M und Y entsprechend. Das ist die einfache, geräteunabhängige Formel; Druckereien rechnen mit ICC-Profilen (z. B. ISO Coated) – frag dort nach exakten Werten. Die Komplementärfarbe liegt 180° gegenüber im Farbkreis; Graustufe = 0,299 R + 0,587 G + 0,114 B.</span></p>
+</div>
+<!--/hxk-->
 
 <article class="article"><div class="article-body">
   <h2>Drei Schreibweisen einer Farbe</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet #abc?</div><div class="faq-a">Kurzform für #AABBCC – jede Ziffer wird verdoppelt.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist HSL?</div><div class="faq-a">Farbton (0–360°), Sättigung und Helligkeit (in Prozent) – eine alternative Schreibweise für sRGB-Farben aus CSS Color Module Level 4.</div></div>
   <div class="faq-item"><div class="faq-q">Wird Transparenz (Alpha) unterstützt?</div><div class="faq-a">Nein, der Umrechner verarbeitet deckende Farben; ein Alphawert wird nicht verwendet.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie rechnet man HEX in CMYK um?</div><div class="faq-a">Zerlege den HEX-Code in Rot, Grün und Blau (0–255), berechne K = 1 − größter Wert/255 und dann C, M, Y = (1 − Wert/255 − K) ÷ (1 − K). #1E90FF (30, 144, 255) ergibt etwa C 88 %, M 44 %, Y 0 %, K 0 %. Die Komplementärfarbe ist #FF8D1E. Gedruckte Farben hängen von Papier und Profil ab – nimm das als Ausgangswert.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"HEX-zu-RGB-Umrechner","item":"https://calcrely.com/de/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"HEX-zu-RGB-Umrechner","url":"https://calcrely.com/de/hex-to-rgb-converter.html","description":"Kostenloser HEX-zu-RGB-Umrechner: HEX-Code, rgb()- oder hsl()-Wert einfügen und sofort die anderen Formate erhalten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich HEX in RGB um?", "acceptedAnswer": {"@type": "Answer", "text": "Den Code in Paare teilen und jedes aus dem Hexadezimalsystem umrechnen: #1E90FF → 1E = 30, 90 = 144, FF = 255, also rgb(30, 144, 255)."}}, {"@type": "Question", "name": "Was bedeutet #abc?", "acceptedAnswer": {"@type": "Answer", "text": "Kurzform für #AABBCC – jede Ziffer wird verdoppelt."}}, {"@type": "Question", "name": "Was ist HSL?", "acceptedAnswer": {"@type": "Answer", "text": "Farbton (0–360°), Sättigung und Helligkeit (in Prozent) – eine alternative Schreibweise für sRGB-Farben aus CSS Color Module Level 4."}}, {"@type": "Question", "name": "Wird Transparenz (Alpha) unterstützt?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, der Umrechner verarbeitet deckende Farben; ein Alphawert wird nicht verwendet."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"HEX-zu-RGB-Umrechner","item":"https://calcrely.com/de/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"HEX-zu-RGB-Umrechner","url":"https://calcrely.com/de/hex-to-rgb-converter.html","description":"Kostenloser HEX-zu-RGB-Umrechner: HEX-Code, rgb()- oder hsl()-Wert einfügen und sofort die anderen Formate erhalten.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie rechne ich HEX in RGB um?", "acceptedAnswer": {"@type": "Answer", "text": "Den Code in Paare teilen und jedes aus dem Hexadezimalsystem umrechnen: #1E90FF → 1E = 30, 90 = 144, FF = 255, also rgb(30, 144, 255)."}}, {"@type": "Question", "name": "Was bedeutet #abc?", "acceptedAnswer": {"@type": "Answer", "text": "Kurzform für #AABBCC – jede Ziffer wird verdoppelt."}}, {"@type": "Question", "name": "Was ist HSL?", "acceptedAnswer": {"@type": "Answer", "text": "Farbton (0–360°), Sättigung und Helligkeit (in Prozent) – eine alternative Schreibweise für sRGB-Farben aus CSS Color Module Level 4."}}, {"@type": "Question", "name": "Wird Transparenz (Alpha) unterstützt?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, der Umrechner verarbeitet deckende Farben; ein Alphawert wird nicht verwendet."}}, {"@type": "Question", "name": "Wie rechnet man HEX in CMYK um?", "acceptedAnswer": {"@type": "Answer", "text": "Zerlege den HEX-Code in Rot, Grün und Blau (0–255), berechne K = 1 − größter Wert/255 und dann C, M, Y = (1 − Wert/255 − K) ÷ (1 − K). #1E90FF (30, 144, 255) ergibt etwa C 88 %, M 44 %, Y 0 %, K 0 %. Die Komplementärfarbe ist #FF8D1E. Gedruckte Farben hängen von Papier und Profil ab – nimm das als Ausgangswert."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M5 19c2-8 5-12 15-13"/></svg></div>
   <h1>Logarithmus-Rechner (log, ln, log₂)</h1>
   <p>Geben Sie eine positive Zahl und eine Basis ein. Tippen Sie e für den natürlichen Logarithmus. Zusätzlich sehen Sie ln, log₁₀ und log₂ derselben Zahl sowie die Umkehrung (Basis hoch Zahl).</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="lg">
@@ -119,6 +119,26 @@
   </div>
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>log_b x = ln x ÷ ln b (Basiswechsel), definiert für x > 0, b > 0 und b ≠ 1. Ergebnisse, die weniger als 10⁻¹² von einer ganzen Zahl abweichen, werden als diese ganze Zahl angezeigt.</span></p>
 </div>
+
+<!--lgx-->
+<div class="calc" id="lgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Exponentialgleichung lösen: bˣ = y</h2></div>
+  <p class="desc">Finde den Exponenten: Welche Potenz von 2 ergibt 1000? Gib Basis und Ergebnis ein und erhalte x = log_b(y) sowie die kleinste ganze Potenz, die es erreicht.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lgxB">Basis b</label><input id="lgxB" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="lgxY">Ergebnis y</label><input id="lgxY" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">x = log_b(y)</span><span class="big" id="lgxX" dir="ltr">—</span></div>
+    <div class="rrow"><span>Kleinstes ganzes n mit bⁿ ≥ y</span><b id="lgxN" dir="ltr">—</b></div>
+    <div class="rrow"><span>bⁿ für dieses n</span><b id="lgxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Beide Seiten logarithmieren: x = ln y ÷ ln b (Basiswechsel). Die Basis muss positiv und ungleich 1 sein, y positiv. Die ganzzahlige Antwort hilft bei Fragen wie „Wie viele Verdopplungen bis 1000?“.</span></p>
+  <div hidden><span data-tr="lgxErr">Die Basis muss positiv und ungleich 1 sein, y muss positiv sein.</span></div>
+</div>
+<!--/lgx-->
 
 <article class="article"><div class="article-body">
   <h2>Was ein Logarithmus bedeutet</h2>
@@ -142,6 +162,7 @@
   <div class="faq-item"><div class="faq-q">Was ist der Unterschied zwischen lg und ln?</div><div class="faq-a">lg (log₁₀) hat die Basis 10, ln die Basis e (≈ 2,71828). Umrechnung: ln x = lg x × ln 10 ≈ 2,302585 × lg x.</div></div>
   <div class="faq-item"><div class="faq-q">Gibt es den Logarithmus von 0 oder negativen Zahlen?</div><div class="faq-a">Nicht in den reellen Zahlen – der Logarithmus ist nur für x > 0 definiert.</div></div>
   <div class="faq-item"><div class="faq-q">Wie rechne ich log₂ ohne log₂-Taste?</div><div class="faq-a">Mit dem Basiswechsel: log₂ x = ln x ÷ ln 2, z. B. log₂ 1024 = 10.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie löst man 2ˣ = 1000 nach x auf?</div><div class="faq-a">Beide Seiten logarithmieren: x = lg 1000 ÷ lg 2 = 3 ÷ 0,30103 ≈ 9,9658. 2 muss also etwa hoch 9,97 genommen werden, um 1000 zu erreichen; die erste ganze Potenz darüber ist 2¹⁰ = 1024. Genauso löst man 1,05ˣ = 2 (x ≈ 14,21 – die Jahre bis zur Verdopplung bei 5 %).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -183,7 +204,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Logarithmus-Rechner (log, ln, log₂)","item":"https://calcrely.com/de/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Logarithmus-Rechner (log, ln, log₂)","url":"https://calcrely.com/de/log-calculator.html","description":"Kostenloser Logarithmusrechner: dekadischen Logarithmus (lg), natürlichen Logarithmus (ln), Zweierlogarithmus oder Logarithmus zu beliebiger Basis berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Zehnerlogarithmus von 1000?", "acceptedAnswer": {"@type": "Answer", "text": "3, denn 10³ = 1000."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen lg und ln?", "acceptedAnswer": {"@type": "Answer", "text": "lg (log₁₀) hat die Basis 10, ln die Basis e (≈ 2,71828). Umrechnung: ln x = lg x × ln 10 ≈ 2,302585 × lg x."}}, {"@type": "Question", "name": "Gibt es den Logarithmus von 0 oder negativen Zahlen?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht in den reellen Zahlen – der Logarithmus ist nur für x > 0 definiert."}}, {"@type": "Question", "name": "Wie rechne ich log₂ ohne log₂-Taste?", "acceptedAnswer": {"@type": "Answer", "text": "Mit dem Basiswechsel: log₂ x = ln x ÷ ln 2, z. B. log₂ 1024 = 10."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Logarithmus-Rechner (log, ln, log₂)","item":"https://calcrely.com/de/log-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Logarithmus-Rechner (log, ln, log₂)","url":"https://calcrely.com/de/log-calculator.html","description":"Kostenloser Logarithmusrechner: dekadischen Logarithmus (lg), natürlichen Logarithmus (ln), Zweierlogarithmus oder Logarithmus zu beliebiger Basis berechnen.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Zehnerlogarithmus von 1000?", "acceptedAnswer": {"@type": "Answer", "text": "3, denn 10³ = 1000."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen lg und ln?", "acceptedAnswer": {"@type": "Answer", "text": "lg (log₁₀) hat die Basis 10, ln die Basis e (≈ 2,71828). Umrechnung: ln x = lg x × ln 10 ≈ 2,302585 × lg x."}}, {"@type": "Question", "name": "Gibt es den Logarithmus von 0 oder negativen Zahlen?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht in den reellen Zahlen – der Logarithmus ist nur für x > 0 definiert."}}, {"@type": "Question", "name": "Wie rechne ich log₂ ohne log₂-Taste?", "acceptedAnswer": {"@type": "Answer", "text": "Mit dem Basiswechsel: log₂ x = ln x ÷ ln 2, z. B. log₂ 1024 = 10."}}, {"@type": "Question", "name": "Wie löst man 2ˣ = 1000 nach x auf?", "acceptedAnswer": {"@type": "Answer", "text": "Beide Seiten logarithmieren: x = lg 1000 ÷ lg 2 = 3 ÷ 0,30103 ≈ 9,9658. 2 muss also etwa hoch 9,97 genommen werden, um 1000 zu erreichen; die erste ganze Potenz darüber ist 2¹⁰ = 1024. Genauso löst man 1,05ˣ = 2 (x ≈ 14,21 – die Jahre bis zur Verdopplung bei 5 %)."}}]}</script>
 </body>
 </html>

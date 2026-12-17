@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M6 14l12-8"/></svg></div>
   <h1>PPI 计算器（像素密度）</h1>
   <p>每英寸像素数（PPI）反映屏幕的清晰度：相同分辨率放在更大的面板上，每英寸像素就更少。输入分辨率和对角线尺寸，比较显示器、笔记本、手机和电视。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="ppi">
@@ -120,6 +120,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>对角线像素 = √(宽² + 高²)。PPI = 对角线像素 ÷ 对角线英寸。像素间距 = 25.4 毫米 ÷ PPI（1 英寸 = 25.4 毫米，精确值）。实际宽度 = 水平像素 ÷ PPI，高度同理。假设像素为正方形。</span></p>
 </div>
+
+<!--ppv-->
+<div class="calc" id="ppv">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>视网膜观看距离：能看到像素吗？</h2></div>
+  <p class="desc">326 PPI 在你的观看距离下算“视网膜屏”吗？输入像素密度和眼睛到屏幕的距离，即可看到像素开始融合的距离，以及在你的距离下需要多少 PPI。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ppvP">像素密度（PPI）</label><input id="ppvP" type="number" step="any" min="0" value="326" inputmode="decimal"></div>
+    <div class="field"><label for="ppvD">你的观看距离</label><input id="ppvD" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="ppvU">距离单位</label><select id="ppvU"><option value="cm" selected>厘米</option><option value="in">英寸</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">超过此距离看不到像素</span><span class="big" id="ppvR" dir="ltr">—</span></div>
+    <div class="rrow"><span>你的距离所需 PPI</span><b id="ppvN" dir="ltr">—</b></div>
+    <div class="rrow"><span>每度像素数</span><b id="ppvPPD" dir="ltr">—</b></div>
+    <div class="rrow"><span>在你的距离</span><b id="ppvV">—</b></div>
+    <p class="b3-msg" id="ppvMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>正常视力（1.0）大约能分辨 1 角分（1/60 度）。像素对应的视角小于此值就看不见，因此距离（英寸）= 1 ÷ (PPI × tan 1′) ≈ 3438 ÷ PPI。每度像素数 = PPI × 距离 × tan 1°，约 60 对应视力 1.0。视力更好的人在稍远处仍能看到像素。</span></p>
+  <div hidden><span data-tr="ppvYes">像素小到看不见</span><span data-tr="ppvNo">视力好的人能看到像素</span></div>
+</div>
+<!--/ppv-->
 
 <article class="article"><div class="article-body">
   <h2>常见像素密度</h2>
@@ -143,6 +165,7 @@
   <div class="faq-item"><div class="faq-q">27 英寸 4K 显示器的 PPI 是多少？</div><div class="faq-a">约 163 PPI（27 英寸上 3840 × 2160）。</div></div>
   <div class="faq-item"><div class="faq-q">什么是像素间距？</div><div class="faq-a">相邻像素中心之间的距离，通常以毫米表示，等于 25.4 ÷ PPI。</div></div>
   <div class="faq-item"><div class="faq-q">PPI 越高越好吗？</div><div class="faq-a">近看更清晰，但超过人眼在当前观看距离下的分辨能力后，提升很小。</div></div>
+  <div class="faq-item"><div class="faq-q">屏幕在多远距离看起来是“视网膜屏”？</div><div class="faq-a">用 3438 除以像素密度：326 PPI 的手机约 26.8 厘米外看不到像素，220 PPI 的笔记本约 39.7 厘米外，55 英寸 4K 电视（约 80 PPI）约 1.1 米外。该规则基于 1 角分，即视力 1.0 能分辨的细节。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,7 +207,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"PPI 计算器（像素密度）","item":"https://calcrely.com/zh/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"PPI 计算器（像素密度）","url":"https://calcrely.com/zh/ppi-calculator.html","description":"免费 PPI 计算器：输入屏幕分辨率和对角线尺寸，得到每英寸像素数、以毫米计的像素间距，以及显示器、笔记本、手机或电视的实际宽度和高度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算 PPI？", "acceptedAnswer": {"@type": "Answer", "text": "用勾股定理求对角线像素数，再除以对角线英寸数。"}}, {"@type": "Question", "name": "27 英寸 4K 显示器的 PPI 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 163 PPI（27 英寸上 3840 × 2160）。"}}, {"@type": "Question", "name": "什么是像素间距？", "acceptedAnswer": {"@type": "Answer", "text": "相邻像素中心之间的距离，通常以毫米表示，等于 25.4 ÷ PPI。"}}, {"@type": "Question", "name": "PPI 越高越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "近看更清晰，但超过人眼在当前观看距离下的分辨能力后，提升很小。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"PPI 计算器（像素密度）","item":"https://calcrely.com/zh/ppi-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"PPI 计算器（像素密度）","url":"https://calcrely.com/zh/ppi-calculator.html","description":"免费 PPI 计算器：输入屏幕分辨率和对角线尺寸，得到每英寸像素数、以毫米计的像素间距，以及显示器、笔记本、手机或电视的实际宽度和高度。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "如何计算 PPI？", "acceptedAnswer": {"@type": "Answer", "text": "用勾股定理求对角线像素数，再除以对角线英寸数。"}}, {"@type": "Question", "name": "27 英寸 4K 显示器的 PPI 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "约 163 PPI（27 英寸上 3840 × 2160）。"}}, {"@type": "Question", "name": "什么是像素间距？", "acceptedAnswer": {"@type": "Answer", "text": "相邻像素中心之间的距离，通常以毫米表示，等于 25.4 ÷ PPI。"}}, {"@type": "Question", "name": "PPI 越高越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "近看更清晰，但超过人眼在当前观看距离下的分辨能力后，提升很小。"}}, {"@type": "Question", "name": "屏幕在多远距离看起来是“视网膜屏”？", "acceptedAnswer": {"@type": "Answer", "text": "用 3438 除以像素密度：326 PPI 的手机约 26.8 厘米外看不到像素，220 PPI 的笔记本约 39.7 厘米外，55 英寸 4K 电视（约 80 PPI）约 1.1 米外。该规则基于 1 角分，即视力 1.0 能分辨的细节。"}}]}</script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></svg></div>
   <h1>Unix Timestamp Converter</h1>
   <p>Computers often store time as a Unix timestamp — the number of seconds since midnight UTC on January 1, 1970 (the epoch). This converter translates timestamps into dates in both directions, right in your browser.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="unx">
@@ -126,6 +126,29 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Unix time counts seconds from 1970-01-01T00:00:00Z; JavaScript stores milliseconds from the same epoch. Auto-detect treats values of 100,000,000,000 or more as milliseconds. Date to timestamp uses Date.UTC, so the date and time you enter are read as UTC.</span></p>
 </div>
 
+<!--dtg-->
+<div class="calc" id="dtg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Discord Timestamp Generator</h2></div>
+  <p class="desc">Pick a date and time in your own time zone and copy a Discord timestamp code — everyone in the server sees it in their local time.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtgD">Date</label><input id="dtgD" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="dtgT">Time (your time zone)</label><input id="dtgT" type="time" step="60" value="20:00"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Unix timestamp (seconds)</span><span class="big" id="dtgU" dir="ltr">—</span></div>
+    <div class="rrow"><span>Full date and time</span><b id="dtgF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Date and time (default)</span><b id="dtgf" dir="ltr">—</b></div>
+    <div class="rrow"><span>Relative (“in 2 days”)</span><b id="dtgR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Short date</span><b id="dtgd" dir="ltr">—</b></div>
+    <div class="rrow"><span>Short time</span><b id="dtgt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Your time zone</span><b id="dtgZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Discord turns &lt;t:SECONDS:STYLE&gt; into a date shown in each reader’s own time zone and language. Styles: t short time, T time with seconds, d short date, D long date, f date and time (default), F with weekday, s and S short date with time, R relative.</span></p>
+</div>
+<!--/dtg-->
+
 <article class="article"><div class="article-body">
   <h2>What is a Unix timestamp?</h2>
   <p>A Unix timestamp is a single number that identifies an instant independent of time zones. 0 is midnight UTC on January 1, 1970; 1,700,000,000 is November 14, 2023 at 22:13:20 UTC. Negative values are dates before 1970. The table lists well-known timestamps.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Timestamp</th><th>UTC date and time</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">1970-01-01T00:00:00Z</td></tr><tr><td>1000000000</td><td dir="ltr">2001-09-09T01:46:40Z</td></tr><tr><td>1700000000</td><td dir="ltr">2023-11-14T22:13:20Z</td></tr><tr><td>1798761600</td><td dir="ltr">2027-01-01T00:00:00Z</td></tr><tr><td>2147483647</td><td dir="ltr">2038-01-19T03:14:07Z</td></tr></tbody></table></div>
@@ -138,7 +161,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Sources and review</h2>
   <p class="trust-date"><b>Last reviewed:</b> <time datetime="2026-12-13">13 December 2026</time> · by the Calcrely team · <a href="about.html#editorial">How we review</a></p>
-  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date: a JavaScript date is the number of milliseconds since the epoch, midnight at the beginning of January 1, 1970 UTC; the valid range is ±8.64 × 10^15 ms; local-time methods use the device’s time zone, checked 13 December 2026</a></li></ol>
+  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date: a JavaScript date is the number of milliseconds since the epoch, midnight at the beginning of January 1, 1970 UTC; the valid range is ±8.64 × 10^15 ms; local-time methods use the device’s time zone, checked 13 December 2026</a></li><li>Discord Developer Docs — <a href="https://docs.discord.com/developers/reference#message-formatting" rel="noopener">Message Formatting: timestamp styles</a></li></ol>
   <p class="trust-note">Rules and official amounts can change. If you notice an outdated value, please tell us through the <a href="contact.html">contact page</a> and we will correct it.</p>
 </section>
 
@@ -148,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert a timestamp to a date?</div><div class="faq-a">Paste it into the converter; it shows the UTC date, your local date and the ISO 8601 form.</div></div>
   <div class="faq-item"><div class="faq-q">Why does my timestamp have 13 digits?</div><div class="faq-a">It is in milliseconds. Divide by 1,000 for seconds, or leave the unit on auto-detect.</div></div>
   <div class="faq-item"><div class="faq-q">What happens in 2038?</div><div class="faq-a">Signed 32-bit timestamps overflow at 03:14:07 UTC on January 19, 2038; 64-bit systems are fine.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I make a Discord timestamp that shows in everyone’s time zone?</div><div class="faq-a">Convert your local date and time to a Unix timestamp in seconds and paste it as &lt;t:1798833600:F&gt;, replacing the number with yours. 1798833600 is 1 January 2027 at 20:00 UTC. Use :R for a live “in 3 hours” countdown or :t for just the time. Discord displays it in each reader’s local time.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,7 +213,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Unix Timestamp Converter","item":"https://calcrely.com/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Unix Timestamp Converter","url":"https://calcrely.com/unix-timestamp-converter.html","description":"Free Unix timestamp converter: turn epoch seconds or milliseconds into a readable UTC and local date (ISO 8601).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "The number of seconds elapsed since 00:00:00 UTC on January 1, 1970, ignoring leap seconds."}}, {"@type": "Question", "name": "How do I convert a timestamp to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Paste it into the converter; it shows the UTC date, your local date and the ISO 8601 form."}}, {"@type": "Question", "name": "Why does my timestamp have 13 digits?", "acceptedAnswer": {"@type": "Answer", "text": "It is in milliseconds. Divide by 1,000 for seconds, or leave the unit on auto-detect."}}, {"@type": "Question", "name": "What happens in 2038?", "acceptedAnswer": {"@type": "Answer", "text": "Signed 32-bit timestamps overflow at 03:14:07 UTC on January 19, 2038; 64-bit systems are fine."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Unix Timestamp Converter","item":"https://calcrely.com/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Unix Timestamp Converter","url":"https://calcrely.com/unix-timestamp-converter.html","description":"Free Unix timestamp converter: turn epoch seconds or milliseconds into a readable UTC and local date (ISO 8601).","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is epoch time?", "acceptedAnswer": {"@type": "Answer", "text": "The number of seconds elapsed since 00:00:00 UTC on January 1, 1970, ignoring leap seconds."}}, {"@type": "Question", "name": "How do I convert a timestamp to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Paste it into the converter; it shows the UTC date, your local date and the ISO 8601 form."}}, {"@type": "Question", "name": "Why does my timestamp have 13 digits?", "acceptedAnswer": {"@type": "Answer", "text": "It is in milliseconds. Divide by 1,000 for seconds, or leave the unit on auto-detect."}}, {"@type": "Question", "name": "What happens in 2038?", "acceptedAnswer": {"@type": "Answer", "text": "Signed 32-bit timestamps overflow at 03:14:07 UTC on January 19, 2038; 64-bit systems are fine."}}, {"@type": "Question", "name": "How do I make a Discord timestamp that shows in everyone’s time zone?", "acceptedAnswer": {"@type": "Answer", "text": "Convert your local date and time to a Unix timestamp in seconds and paste it as <t:1798833600:F>, replacing the number with yours. 1798833600 is 1 January 2027 at 20:00 UTC. Use :R for a live “in 3 hours” countdown or :t for just the time. Discord displays it in each reader’s local time."}}]}</script>
 </body>
 </html>

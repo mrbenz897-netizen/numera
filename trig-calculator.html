@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4z"/><path d="M3 15a5 5 0 0 1 5 5"/></svg></div>
   <h1>Trig Calculator</h1>
   <p>Get all six trigonometric functions of an angle at once, in degrees, radians or gradians, and the inverse functions arcsin, arccos and arctan. Values where a function is undefined, such as tan 90°, are shown as undefined instead of a huge number.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="trg">
@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The angle is converted to radians (degrees × π/180, gradians × π/200). sin and cos come from the browser’s Math.sin and Math.cos; tan = sin/cos, csc = 1/sin, sec = 1/cos, cot = cos/sin. Whole-degree angles are reduced modulo 360° first, and results smaller than 10⁻¹² are treated as 0, so sin 180° shows 0 and tan 90° shows undefined. Inverse functions return the principal value. Six decimals are shown.</span></p>
 </div>
 
+<!--trs-->
+<div class="calc" id="trs">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Solve a Triangle from Two Sides and the Angle Between (SAS)</h2></div>
+  <p class="desc">Know two sides and the angle between them? Get the third side with the law of cosines, the other two angles, the area and the perimeter.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="trsA">Side a</label><input id="trsA" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="trsB">Side b</label><input id="trsB" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+    <div class="field"><label for="trsC">Angle C between them (degrees)</label><input id="trsC" type="number" step="any" min="0" value="60" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Side c</span><span class="big" id="trsS" dir="ltr">—</span></div>
+    <div class="rrow"><span>Angles A and B</span><b id="trsAB" dir="ltr">—</b></div>
+    <div class="rrow"><span>Area</span><b id="trsArea" dir="ltr">—</b></div>
+    <div class="rrow"><span>Perimeter</span><b id="trsP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="trsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Law of cosines: c² = a² + b² − 2ab·cos C. Then cos A = (b² + c² − a²) ÷ 2bc, B = 180° − A − C, and area = ½·ab·sin C. Use any length unit; the area is in that unit squared.</span></p>
+</div>
+<!--/trs-->
+
 <article class="article"><div class="article-body">
   <h2>The six trigonometric functions</h2>
   <p>In a right triangle, sine is the opposite side over the hypotenuse, cosine the adjacent side over the hypotenuse and tangent opposite over adjacent. The other three are reciprocals: cosecant = 1/sin, secant = 1/cos and cotangent = cos/sin. The table lists the exact values of the special angles.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Angle</th><th>Radians</th><th>sin</th><th>cos</th><th>tan</th></tr></thead><tbody><tr><td>0°</td><td dir="ltr">0</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr><tr><td>30°</td><td dir="ltr">π/6</td><td dir="ltr">1/2</td><td dir="ltr">√3/2</td><td dir="ltr">√3/3</td></tr><tr><td>45°</td><td dir="ltr">π/4</td><td dir="ltr">√2/2</td><td dir="ltr">√2/2</td><td dir="ltr">1</td></tr><tr><td>60°</td><td dir="ltr">π/3</td><td dir="ltr">√3/2</td><td dir="ltr">1/2</td><td dir="ltr">√3</td></tr><tr><td>90°</td><td dir="ltr">π/2</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">undefined</td></tr></tbody></table></div>
@@ -150,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">Why is tan 90° undefined?</div><div class="faq-a">Because cos 90° = 0 and tan = sin/cos, which would divide by zero.</div></div>
   <div class="faq-item"><div class="faq-q">How do I convert degrees to radians?</div><div class="faq-a">Multiply by π/180: 180° = π rad ≈ 3.141593.</div></div>
   <div class="faq-item"><div class="faq-q">What is arctan 1?</div><div class="faq-a">45°, or π/4 ≈ 0.785398 rad.</div></div>
+  <div class="faq-item"><div class="faq-q">How do you find the third side of a triangle from two sides and the angle between them?</div><div class="faq-a">Use the law of cosines: c² = a² + b² − 2ab·cos C. With a = 5, b = 7 and C = 60°: c² = 25 + 49 − 70 × 0.5 = 39, so c ≈ 6.245. The other angles are A ≈ 43.90° and B ≈ 76.10°, and the area is ½ × 5 × 7 × sin 60° ≈ 15.16. When C = 90° this becomes the Pythagorean theorem.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -191,7 +213,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Trig Calculator","item":"https://calcrely.com/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Trig Calculator","url":"https://calcrely.com/trig-calculator.html","description":"Free trigonometry calculator: enter an angle in degrees, radians or gradians to get sine, cosine, tangent, cosecant, secant and cotangent, plus arcsin.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is sin 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1/2 = 0.5."}}, {"@type": "Question", "name": "Why is tan 90° undefined?", "acceptedAnswer": {"@type": "Answer", "text": "Because cos 90° = 0 and tan = sin/cos, which would divide by zero."}}, {"@type": "Question", "name": "How do I convert degrees to radians?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by π/180: 180° = π rad ≈ 3.141593."}}, {"@type": "Question", "name": "What is arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, or π/4 ≈ 0.785398 rad."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Trig Calculator","item":"https://calcrely.com/trig-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Trig Calculator","url":"https://calcrely.com/trig-calculator.html","description":"Free trigonometry calculator: enter an angle in degrees, radians or gradians to get sine, cosine, tangent, cosecant, secant and cotangent, plus arcsin.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is sin 30°?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 1/2 = 0.5."}}, {"@type": "Question", "name": "Why is tan 90° undefined?", "acceptedAnswer": {"@type": "Answer", "text": "Because cos 90° = 0 and tan = sin/cos, which would divide by zero."}}, {"@type": "Question", "name": "How do I convert degrees to radians?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply by π/180: 180° = π rad ≈ 3.141593."}}, {"@type": "Question", "name": "What is arctan 1?", "acceptedAnswer": {"@type": "Answer", "text": "45°, or π/4 ≈ 0.785398 rad."}}, {"@type": "Question", "name": "How do you find the third side of a triangle from two sides and the angle between them?", "acceptedAnswer": {"@type": "Answer", "text": "Use the law of cosines: c² = a² + b² − 2ab·cos C. With a = 5, b = 7 and C = 60°: c² = 25 + 49 − 70 × 0.5 = 39, so c ≈ 6.245. The other angles are A ≈ 43.90° and B ≈ 76.10°, and the area is ½ × 5 × 7 × sin 60° ≈ 15.16. When C = 90° this becomes the Pythagorean theorem."}}]}</script>
 </body>
 </html>

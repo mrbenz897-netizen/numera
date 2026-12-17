@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></div>
   <h1>فاحص تباين الألوان</h1>
   <p>النص الفاتح جدًا بالنسبة لخلفيته صعب القراءة على كثيرين، خاصةً ضعاف البصر. يحسب هذا الفاحص نسبة التباين المعرّفة في إرشادات W3C لإتاحة محتوى الويب (WCAG 2.2) ويخبرك بالمستويات التي تحققها ألوانك.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="ccr">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُحوَّل كل لون إلى إضاءة نسبية L = 0.2126 R + 0.7152 G + 0.0722 B بعد تحويل كل قناة sRGB خطيًا (c ≤ 0.04045 ? c/12.92 : ((c + 0.055)/1.055)^2.4). نسبة التباين = (L1 + 0.05) ÷ (L2 + 0.05)، الأفتح على الأغمق، من 1:1 إلى 21:1. تُعرض النسبة مقطوعة لا مقرّبة لأعلى، فلا تظهر 4.499 كأنها 4.50.</span></p>
 </div>
 
+<!--ccf-->
+<div class="calc" id="ccf">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>إصلاح التباين الضعيف: أقرب لون نص ناجح</h2></div>
+  <p class="desc">اللون لا يجتاز معيار <span dir="ltr">WCAG</span>؟ أدخل لون النص ولون الخلفية والمستوى المطلوب، لتحصل على أقرب لون نص بنفس الدرجة يجتاز المعيار.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ccfT">لون النص</label><input id="ccfT" type="text" value="#777777" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ccfB">لون الخلفية</label><input id="ccfB" type="text" value="#FFFFFF" autocomplete="off" spellcheck="false" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="ccfL">المستوى المطلوب</label><select id="ccfL"><option value="3">3 إلى 1، نص كبير وعناصر</option><option value="4.5" selected>4.5 إلى 1، نص عادي AA</option><option value="7">7 إلى 1، نص عادي AAA</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">أقرب لون نص ناجح</span><span class="big" id="ccfS" dir="ltr">—</span></div>
+    <div class="rrow"><span>نسبة تباينه</span><b id="ccfSR" dir="ltr">—</b></div>
+    <div class="rrow"><span>نسبة التباين الحالية</span><b id="ccfNow" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ccfMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>تحتفظ الأداة بدرجة اللون وتشبّعه، وتغيّر إضاءته خطوة بخطوة نحو الأغمق أو الأفتح بعيدًا عن الخلفية، حتى تبلغ نسبة التباين المستوى المطلوب. والنتيجة هي أصغر تغيير يجتاز المعيار.</span></p>
+  <div hidden><span data-tr="ccfErr">لا توجد درجة من هذا اللون تبلغ المستوى على هذه الخلفية، فغيّر الخلفية.</span></div>
+</div>
+<!--/ccf-->
+
 <article class="article"><div class="article-body">
   <h2>مستويات التباين في WCAG</h2>
   <p>يشترط معيار النجاح 1.4.3 (المستوى AA) في WCAG 2.2 نسبة تباين 4.5:1 على الأقل للنص العادي و3:1 للنص الكبير. ويرفعها المعيار 1.4.6 (AAA) إلى 7:1 و4.5:1. ويطلب المعيار 1.4.11 نسبة 3:1 لعناصر الواجهة والرسومات ذات المعنى. والنص الكبير 18 نقطة على الأقل أو 14 نقطة عريضًا.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>النص</th><th>الخلفية</th><th>نسبة التباين</th></tr></thead><tbody><tr><td>#000000</td><td dir="ltr">#FFFFFF</td><td dir="ltr">21.00:1</td></tr><tr><td>#767676</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.54:1</td></tr><tr><td>#777777</td><td dir="ltr">#FFFFFF</td><td dir="ltr">4.47:1</td></tr><tr><td>#949494</td><td dir="ltr">#FFFFFF</td><td dir="ltr">3.03:1</td></tr><tr><td>#FFFFFF</td><td dir="ltr">#0000FF</td><td dir="ltr">8.59:1</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">ما متطلب AAA؟</div><div class="faq-a">7:1 على الأقل للنص العادي و4.5:1 للنص الكبير (المعيار 1.4.6).</div></div>
   <div class="faq-item"><div class="faq-q">كيف تُحسب نسبة التباين؟</div><div class="faq-a">(L1 + 0.05) ÷ (L2 + 0.05)، حيث L1 وL2 الإضاءة النسبية للون الأفتح والأغمق.</div></div>
   <div class="faq-item"><div class="faq-q">هل ينجح #777777 على الأبيض في AA؟</div><div class="faq-a">لا، فنسبته نحو 4.47:1؛ و#767676 بنسبة 4.54:1 هو أفتح رمادي محايد ينجح.</div></div>
+  <div class="faq-item"><div class="faq-q">ما أقرب رمادي إلى <span dir="ltr">#777777</span> يجتاز المستوى <span dir="ltr">AA</span> على خلفية بيضاء؟</div><div class="faq-a">اللون <span dir="ltr">#777777</span> على الأبيض نسبة تباينه <span dir="ltr">4.47:1</span>، أي أقل قليلًا من <span dir="ltr">4.5:1</span> المطلوبة للنص العادي. ودرجة واحدة أغمق، <span dir="ltr">#767676</span>، تعطي <span dir="ltr">4.54:1</span> وتجتاز. وللمستوى <span dir="ltr">AAA</span> تحتاج نحو <span dir="ltr">#595959</span>. أما النص الكبير فيكفيه <span dir="ltr">3:1</span>.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -187,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"فاحص تباين الألوان","item":"https://calcrely.com/ar/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"فاحص تباين الألوان","url":"https://calcrely.com/ar/color-contrast-checker.html","description":"فاحص تباين ألوان مجاني: أدخل لون النص ولون الخلفية بصيغة hex لتعرف نسبة التباين وفق WCAG 2.2 وهل تنجح في AA وAAA للنص العادي والكبير وعناصر الواجهة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما نسبة التباين المطلوبة في WCAG AA؟", "acceptedAnswer": {"@type": "Answer", "text": "4.5:1 على الأقل للنص العادي و3:1 للنص الكبير (المعيار 1.4.3)."}}, {"@type": "Question", "name": "ما متطلب AAA؟", "acceptedAnswer": {"@type": "Answer", "text": "7:1 على الأقل للنص العادي و4.5:1 للنص الكبير (المعيار 1.4.6)."}}, {"@type": "Question", "name": "كيف تُحسب نسبة التباين؟", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0.05) ÷ (L2 + 0.05)، حيث L1 وL2 الإضاءة النسبية للون الأفتح والأغمق."}}, {"@type": "Question", "name": "هل ينجح #777777 على الأبيض في AA؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فنسبته نحو 4.47:1؛ و#767676 بنسبة 4.54:1 هو أفتح رمادي محايد ينجح."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"فاحص تباين الألوان","item":"https://calcrely.com/ar/color-contrast-checker.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"فاحص تباين الألوان","url":"https://calcrely.com/ar/color-contrast-checker.html","description":"فاحص تباين ألوان مجاني: أدخل لون النص ولون الخلفية بصيغة hex لتعرف نسبة التباين وفق WCAG 2.2 وهل تنجح في AA وAAA للنص العادي والكبير وعناصر الواجهة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما نسبة التباين المطلوبة في WCAG AA؟", "acceptedAnswer": {"@type": "Answer", "text": "4.5:1 على الأقل للنص العادي و3:1 للنص الكبير (المعيار 1.4.3)."}}, {"@type": "Question", "name": "ما متطلب AAA؟", "acceptedAnswer": {"@type": "Answer", "text": "7:1 على الأقل للنص العادي و4.5:1 للنص الكبير (المعيار 1.4.6)."}}, {"@type": "Question", "name": "كيف تُحسب نسبة التباين؟", "acceptedAnswer": {"@type": "Answer", "text": "(L1 + 0.05) ÷ (L2 + 0.05)، حيث L1 وL2 الإضاءة النسبية للون الأفتح والأغمق."}}, {"@type": "Question", "name": "هل ينجح #777777 على الأبيض في AA؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، فنسبته نحو 4.47:1؛ و#767676 بنسبة 4.54:1 هو أفتح رمادي محايد ينجح."}}, {"@type": "Question", "name": "ما أقرب رمادي إلى #777777 يجتاز المستوى AA على خلفية بيضاء؟", "acceptedAnswer": {"@type": "Answer", "text": "اللون #777777 على الأبيض نسبة تباينه 4.47:1، أي أقل قليلًا من 4.5:1 المطلوبة للنص العادي. ودرجة واحدة أغمق، #767676، تعطي 4.54:1 وتجتاز. وللمستوى AAA تحتاج نحو #595959. أما النص الكبير فيكفيه 3:1."}}]}</script>
 </body>
 </html>

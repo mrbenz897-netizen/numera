@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 20V9l8-5 8 5v11"/><path d="M4 14h16M12 4v16"/></svg></div>
   <h1>费丹换算器（费丹、基拉特、萨姆）</h1>
   <p>在埃及土地面积单位费丹、基拉特、萨姆与合同和地图中常用的公制及英制单位（平方米、公顷、英亩、平方英尺）之间双向换算。</p>
-  <p class="t2-upd"><time datetime="2026-12-12">最后更新：2026年12月12日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="fdn">
@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>1 费丹 = 24 基拉特 = 576 萨姆 = 4,200 m²；1 基拉特 = 175 m²；1 萨姆 = 4,200 ÷ 576 ≈ 7.2917 m²。面积（m²）= 费丹 × 4,200 + 基拉特 × 175 + 萨姆 × 7.2917。1 公顷 = 10,000 m²；1 英亩 = 43,560 ft² = 4,046.856 m²；1 ft² = 0.09290304 m²。</span></p>
 </div>
 
+<!--fdp-->
+<div class="calc" id="fdp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按费丹、基拉特和平方米计算地价</h2></div>
+  <p class="desc">在比较以不同单位报价的土地？输入地块面积、单位和总价，即可看到每平方米、每基拉特、每费丹和每萨姆的价格。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fdpA">地块面积</label><input id="fdpA" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="fdpU">单位</label><select id="fdpU"><option value="fed">费丹</option><option value="kir" selected>基拉特</option><option value="m2">平方米</option></select></div>
+    <div class="field"><label for="fdpP">总价</label><input id="fdpP" type="number" step="any" min="0" value="350000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">每平方米价格</span><span class="big" id="fdpM" dir="ltr">—</span></div>
+    <div class="rrow"><span>每基拉特价格</span><b id="fdpK" dir="ltr">—</b></div>
+    <div class="rrow"><span>每费丹价格</span><b id="fdpF" dir="ltr">—</b></div>
+    <div class="rrow"><span>每萨姆价格</span><b id="fdpS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fdpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先把面积换算成平方米（1 费丹 = 24 基拉特 = 4,200 m²，1 基拉特 = 24 萨姆 = 175 m²，1 萨姆 ≈ 7.29 m²）。每平方米价格 = 总价 ÷ 面积，其他单位价格 = 每平方米价格 × 该单位面积。</span></p>
+</div>
+<!--/fdp-->
+
 <article class="article"><div class="article-body">
   <h2>费丹、基拉特、萨姆的其他单位值</h2>
   <p>显示时已四舍五入。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>单位</th><th>平方米</th><th>费丹</th><th>英亩</th></tr></thead><tbody><tr><td>1 费丹</td><td dir="ltr">4,200.00</td><td dir="ltr">1.000000</td><td dir="ltr">1.037843</td></tr><tr><td>1 基拉特</td><td dir="ltr">175.00</td><td dir="ltr">0.041667</td><td dir="ltr">0.043243</td></tr><tr><td>1 萨姆</td><td dir="ltr">7.29</td><td dir="ltr">0.001736</td><td dir="ltr">0.001802</td></tr><tr><td>1 英亩</td><td dir="ltr">4,046.86</td><td dir="ltr">0.963537</td><td dir="ltr">1.000000</td></tr><tr><td>1 公顷</td><td dir="ltr">10,000.00</td><td dir="ltr">2.380952</td><td dir="ltr">2.471054</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">1 费丹有多少基拉特？</div><div class="faq-a">1 费丹有 24 基拉特，1 基拉特为 175 m²。每基拉特有 24 萨姆，所以 1 费丹为 576 萨姆。</div></div>
   <div class="faq-item"><div class="faq-q">1 费丹是多少英亩？</div><div class="faq-a">1 费丹约为 1.0378 英亩（4,200 ÷ 4,046.856），略大于 1 英亩。</div></div>
   <div class="faq-item"><div class="faq-q">平方米怎么换算成费丹？</div><div class="faq-a">除以 4,200。例如 10,000 m² ÷ 4,200 = 2.381 费丹，即 2 费丹 9 基拉特 3.43 萨姆。</div></div>
+  <div class="faq-item"><div class="faq-q">每基拉特的价格怎么换算成每平方米价格？</div><div class="faq-a">用基拉特价格除以 175，因为 1 基拉特 = 175 m²。2 基拉特（350 m²）总价 350,000 的地块，每平方米 1,000，相当于每基拉特 175,000、每费丹 4,200,000、每萨姆约 7,291.67。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -187,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"费丹换算器（费丹、基拉特、萨姆）","item":"https://calcrely.com/zh/feddan-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"费丹换算器（费丹、基拉特、萨姆）","url":"https://calcrely.com/zh/feddan-converter.html","description":"免费费丹换算器：把埃及的费丹、基拉特和萨姆换算成平方米、公顷、英亩和平方英尺，也可把任意面积换算回费丹、基拉特和萨姆。1 费丹 = 4,200 m² = 24 基拉特 = 576 萨姆。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 费丹是多少平方米？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹等于 4,200 平方米，即 0.42 公顷。"}}, {"@type": "Question", "name": "1 费丹有多少基拉特？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹有 24 基拉特，1 基拉特为 175 m²。每基拉特有 24 萨姆，所以 1 费丹为 576 萨姆。"}}, {"@type": "Question", "name": "1 费丹是多少英亩？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹约为 1.0378 英亩（4,200 ÷ 4,046.856），略大于 1 英亩。"}}, {"@type": "Question", "name": "平方米怎么换算成费丹？", "acceptedAnswer": {"@type": "Answer", "text": "除以 4,200。例如 10,000 m² ÷ 4,200 = 2.381 费丹，即 2 费丹 9 基拉特 3.43 萨姆。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"费丹换算器（费丹、基拉特、萨姆）","item":"https://calcrely.com/zh/feddan-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"费丹换算器（费丹、基拉特、萨姆）","url":"https://calcrely.com/zh/feddan-converter.html","description":"免费费丹换算器：把埃及的费丹、基拉特和萨姆换算成平方米、公顷、英亩和平方英尺，也可把任意面积换算回费丹、基拉特和萨姆。1 费丹 = 4,200 m² = 24 基拉特 = 576 萨姆。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1 费丹是多少平方米？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹等于 4,200 平方米，即 0.42 公顷。"}}, {"@type": "Question", "name": "1 费丹有多少基拉特？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹有 24 基拉特，1 基拉特为 175 m²。每基拉特有 24 萨姆，所以 1 费丹为 576 萨姆。"}}, {"@type": "Question", "name": "1 费丹是多少英亩？", "acceptedAnswer": {"@type": "Answer", "text": "1 费丹约为 1.0378 英亩（4,200 ÷ 4,046.856），略大于 1 英亩。"}}, {"@type": "Question", "name": "平方米怎么换算成费丹？", "acceptedAnswer": {"@type": "Answer", "text": "除以 4,200。例如 10,000 m² ÷ 4,200 = 2.381 费丹，即 2 费丹 9 基拉特 3.43 萨姆。"}}, {"@type": "Question", "name": "每基拉特的价格怎么换算成每平方米价格？", "acceptedAnswer": {"@type": "Answer", "text": "用基拉特价格除以 175，因为 1 基拉特 = 175 m²。2 基拉特（350 m²）总价 350,000 的地块，每平方米 1,000，相当于每基拉特 175,000、每费丹 4,200,000、每萨姆约 7,291.67。"}}]}</script>
 </body>
 </html>

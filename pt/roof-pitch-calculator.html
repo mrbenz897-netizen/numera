@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18 12 6l10 12"/><path d="M12 6v12M12 18h7"/><path d="M15 18a3 3 0 0 0-.8-2"/></svg></div>
   <h1>Calculadora de inclinação de telhado</h1>
   <p>Informe quanto o telhado sobe em uma distância horizontal para obter a inclinação no formato X/12, o ângulo em graus, a porcentagem (comum no Brasil) e o fator que transforma uma medida em planta no comprimento ao longo da água.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Última atualização: 13 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Última atualização: 17 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
 </div>
 
 <div class="calc" id="rpt">
@@ -123,6 +123,28 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Inclinação = altura ÷ distância × 12 (X/12). Ângulo = arctan(altura ÷ distância). Porcentagem = altura ÷ distância × 100. Fator = √(altura² + distância²) ÷ distância. Caibro = projeção horizontal × fator; área inclinada = área em planta × fator. Beirais e cumeeira não incluídos.</span></p>
 </div>
 
+<!--rps-->
+<div class="calc" id="rps">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Área do telhado pela área da planta e inclinação</h2></div>
+  <p class="desc">Quanto material de cobertura você precisa? Informe a área em planta do telhado com beirais, a inclinação em graus, em x/12 ou em porcentagem, e uma margem de perda.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rpsA">Área em planta (com beirais)</label><input id="rpsA" type="number" step="any" min="0" value="120" inputmode="decimal"></div>
+    <div class="field"><label for="rpsU">Inclinação informada em</label><select id="rpsU"><option value="deg" selected>Graus</option><option value="x12">Subida por 12 (x/12)</option><option value="pct">Porcentagem (%)</option></select></div>
+    <div class="field"><label for="rpsV">Valor da inclinação</label><input id="rpsV" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="rpsW">Margem de perda (%)</label><input id="rpsW" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Área inclinada do telhado</span><span class="big" id="rpsR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Área a comprar com perda</span><b id="rpsT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Fator de inclinação</span><b id="rpsF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Área extra pela inclinação</span><b id="rpsX" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rpsMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Área inclinada = área em planta × fator de inclinação, com fator = 1 ÷ cos(ângulo) = √(1 + (altura ÷ comprimento)²). Vale igualmente para telhado de duas águas, quatro águas ou uma água com a mesma inclinação. O resultado fica na unidade da planta (m², ft²).</span></p>
+</div>
+<!--/rps-->
+
 <article class="article"><div class="article-body">
   <h2>Inclinação, graus e porcentagem</h2>
   <p>Um telhado 6/12 sobe 6 a cada 12: 26,57°, 50 % e fator 1,118. Um 12/12 tem 45° e 100 %. Com 12 pés de projeção horizontal, um caibro 6/12 mede 13,42 pés sem beiral. A tabela vai de 1/12 a 12/12.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Inclinação</th><th>Ângulo</th><th>Inclinação em %</th><th>Fator de inclinação</th></tr></thead><tbody><tr><td>1/12</td><td dir="ltr">4,76°</td><td dir="ltr">8,3 %</td><td dir="ltr">1,003</td></tr><tr><td>2/12</td><td dir="ltr">9,46°</td><td dir="ltr">16,7 %</td><td dir="ltr">1,014</td></tr><tr><td>3/12</td><td dir="ltr">14,04°</td><td dir="ltr">25,0 %</td><td dir="ltr">1,031</td></tr><tr><td>4/12</td><td dir="ltr">18,43°</td><td dir="ltr">33,3 %</td><td dir="ltr">1,054</td></tr><tr><td>5/12</td><td dir="ltr">22,62°</td><td dir="ltr">41,7 %</td><td dir="ltr">1,083</td></tr><tr><td>6/12</td><td dir="ltr">26,57°</td><td dir="ltr">50,0 %</td><td dir="ltr">1,118</td></tr><tr><td>7/12</td><td dir="ltr">30,26°</td><td dir="ltr">58,3 %</td><td dir="ltr">1,158</td></tr><tr><td>8/12</td><td dir="ltr">33,69°</td><td dir="ltr">66,7 %</td><td dir="ltr">1,202</td></tr><tr><td>9/12</td><td dir="ltr">36,87°</td><td dir="ltr">75,0 %</td><td dir="ltr">1,250</td></tr><tr><td>10/12</td><td dir="ltr">39,81°</td><td dir="ltr">83,3 %</td><td dir="ltr">1,302</td></tr><tr><td>11/12</td><td dir="ltr">42,51°</td><td dir="ltr">91,7 %</td><td dir="ltr">1,357</td></tr><tr><td>12/12</td><td dir="ltr">45,00°</td><td dir="ltr">100,0 %</td><td dir="ltr">1,414</td></tr></tbody></table></div>
@@ -145,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Como converter inclinação em graus?</div><div class="faq-a">Ângulo = arctan(altura ÷ distância); para X/12, arctan(X ÷ 12).</div></div>
   <div class="faq-item"><div class="faq-q">O que é o fator de inclinação?</div><div class="faq-a">√(altura² + distância²) ÷ distância — 1,118 para 6/12.</div></div>
   <div class="faq-item"><div class="faq-q">Que inclinação tem 45 graus?</div><div class="faq-a">12/12, ou 100 %.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular a área do telhado pela área da planta e a inclinação?</div><div class="faq-a">Multiplique a área em planta, com beirais, pelo fator de inclinação. A 30° o fator é 1 ÷ cos 30° ≈ 1,1547: 120 m² em planta dão cerca de 138,56 m² de telhado, ou 152,42 m² com 10% de perda. Uma inclinação de 30% tem fator de cerca de 1,044.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -186,7 +209,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de inclinação de telhado","item":"https://calcrely.com/pt/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Calculadora de inclinação de telhado","url":"https://calcrely.com/pt/roof-pitch-calculator.html","description":"Calculadora de inclinação de telhado gratuita: converta altura e distância em inclinação X/12, graus e porcentagem, com fator de inclinação.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual o ângulo de uma inclinação 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 26,57 graus, ou 50 %."}}, {"@type": "Question", "name": "Como converter inclinação em graus?", "acceptedAnswer": {"@type": "Answer", "text": "Ângulo = arctan(altura ÷ distância); para X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "O que é o fator de inclinação?", "acceptedAnswer": {"@type": "Answer", "text": "√(altura² + distância²) ÷ distância — 1,118 para 6/12."}}, {"@type": "Question", "name": "Que inclinação tem 45 graus?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, ou 100 %."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de inclinação de telhado","item":"https://calcrely.com/pt/roof-pitch-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Calculadora de inclinação de telhado","url":"https://calcrely.com/pt/roof-pitch-calculator.html","description":"Calculadora de inclinação de telhado gratuita: converta altura e distância em inclinação X/12, graus e porcentagem, com fator de inclinação.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual o ângulo de uma inclinação 6/12?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de 26,57 graus, ou 50 %."}}, {"@type": "Question", "name": "Como converter inclinação em graus?", "acceptedAnswer": {"@type": "Answer", "text": "Ângulo = arctan(altura ÷ distância); para X/12, arctan(X ÷ 12)."}}, {"@type": "Question", "name": "O que é o fator de inclinação?", "acceptedAnswer": {"@type": "Answer", "text": "√(altura² + distância²) ÷ distância — 1,118 para 6/12."}}, {"@type": "Question", "name": "Que inclinação tem 45 graus?", "acceptedAnswer": {"@type": "Answer", "text": "12/12, ou 100 %."}}, {"@type": "Question", "name": "Como calcular a área do telhado pela área da planta e a inclinação?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique a área em planta, com beirais, pelo fator de inclinação. A 30° o fator é 1 ÷ cos 30° ≈ 1,1547: 120 m² em planta dão cerca de 138,56 m² de telhado, ou 152,42 m² com 10% de perda. Uma inclinação de 30% tem fator de cerca de 1,044."}}]}</script>
 </body>
 </html>

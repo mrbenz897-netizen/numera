@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></svg></div>
   <h1>Unix 时间戳转换器</h1>
   <p>计算机常以 Unix 时间戳存储时间，即自 1970 年 1 月 1 日 UTC 零点（Epoch）起经过的秒数。本转换器在浏览器中完成时间戳与日期的双向转换。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="unx">
@@ -125,6 +125,29 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Unix 时间从 1970-01-01T00:00:00Z 起计秒；JavaScript 以同一纪元存储毫秒。自动识别将 100,000,000,000 及以上的数值视为毫秒。日期转时间戳使用 Date.UTC，因此输入的日期时间按 UTC 解读。</span></p>
 </div>
 
+<!--dtg-->
+<div class="calc" id="dtg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Discord 时间戳生成器</h2></div>
+  <p class="desc">按你所在时区选择日期和时间，复制 Discord 时间戳代码——服务器里的每个人都会看到自己当地的时间。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtgD">日期</label><input id="dtgD" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="dtgT">时间（你的时区）</label><input id="dtgT" type="time" step="60" value="20:00"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Unix 时间戳（秒）</span><span class="big" id="dtgU" dir="ltr">—</span></div>
+    <div class="rrow"><span>完整日期和时间</span><b id="dtgF" dir="ltr">—</b></div>
+    <div class="rrow"><span>日期和时间（默认）</span><b id="dtgf" dir="ltr">—</b></div>
+    <div class="rrow"><span>相对时间（“2 天后”）</span><b id="dtgR" dir="ltr">—</b></div>
+    <div class="rrow"><span>短日期</span><b id="dtgd" dir="ltr">—</b></div>
+    <div class="rrow"><span>短时间</span><b id="dtgt" dir="ltr">—</b></div>
+    <div class="rrow"><span>你的时区</span><b id="dtgZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Discord 会把 &lt;t:秒数:样式&gt; 显示为每位读者所在时区和语言的日期。样式：t 短时间，T 带秒时间，d 短日期，D 长日期，f 日期和时间（默认），F 带星期，s 和 S 短日期加时间，R 相对时间。</span></p>
+</div>
+<!--/dtg-->
+
 <article class="article"><div class="article-body">
   <h2>什么是 Unix 时间戳？</h2>
   <p>Unix 时间戳是一个与时区无关、标识某一瞬间的数字。0 表示 1970 年 1 月 1 日 UTC 零点；1,700,000,000 表示 2023 年 11 月 14 日 22:13:20 UTC。负值表示 1970 年之前。上表列出一些知名时间戳。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>时间戳</th><th>UTC 日期和时间</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">1970-01-01T00:00:00Z</td></tr><tr><td>1000000000</td><td dir="ltr">2001-09-09T01:46:40Z</td></tr><tr><td>1700000000</td><td dir="ltr">2023-11-14T22:13:20Z</td></tr><tr><td>1798761600</td><td dir="ltr">2027-01-01T00:00:00Z</td></tr><tr><td>2147483647</td><td dir="ltr">2038-01-19T03:14:07Z</td></tr></tbody></table></div>
@@ -137,7 +160,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">资料来源与审核</h2>
   <p class="trust-date"><b>最近审核:</b> <time datetime="2026-12-13">2026年12月13日</time> · 由 Calcrely 团队审核 · <a href="about.html#editorial">我们的审核方式</a></p>
-  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs——Date：JavaScript 日期是自纪元（1970 年 1 月 1 日 UTC 零点）以来的毫秒数；有效范围为 ±8.64 × 10^15 毫秒；本地时间方法使用设备所在时区，2026年12月13日核对</a></li></ol>
+  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs——Date：JavaScript 日期是自纪元（1970 年 1 月 1 日 UTC 零点）以来的毫秒数；有效范围为 ±8.64 × 10^15 毫秒；本地时间方法使用设备所在时区，2026年12月13日核对</a></li><li>Discord Developer Docs — <a href="https://docs.discord.com/developers/reference#message-formatting" rel="noopener">Message Formatting: timestamp styles</a></li></ol>
   <p class="trust-note">规则和官方金额可能会变化。如发现过时的数值，请通过<a href="contact.html">联系页面</a>告诉我们，我们会及时更正。</p>
 </section>
 
@@ -147,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">如何把时间戳转换为日期？</div><div class="faq-a">粘贴到转换器即可，显示 UTC 日期、本地日期和 ISO 8601 格式。</div></div>
   <div class="faq-item"><div class="faq-q">为什么我的时间戳是 13 位？</div><div class="faq-a">它以毫秒为单位。除以 1,000 得到秒，或保持自动识别。</div></div>
   <div class="faq-item"><div class="faq-q">2038 年会发生什么？</div><div class="faq-a">有符号 32 位时间戳将在 2038 年 1 月 19 日 03:14:07 UTC 溢出；64 位系统不受影响。</div></div>
+  <div class="faq-item"><div class="faq-q">怎样发一个在每个人时区都正确显示的 Discord 时间？</div><div class="faq-a">把本地日期和时间换算成以秒为单位的 Unix 时间戳，然后以 &lt;t:1798833600:F&gt; 的格式粘贴，并换成你的数字。1798833600 是 2027 年 1 月 1 日 20:00 UTC（北京时间 2 日 04:00）。用 :R 显示“3 小时后”式倒计时，用 :t 只显示时间。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"Unix 时间戳转换器","item":"https://calcrely.com/zh/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Unix 时间戳转换器","url":"https://calcrely.com/zh/unix-timestamp-converter.html","description":"免费 Unix 时间戳转换器：把 Epoch 秒或毫秒转换为可读的 UTC 和本地日期（ISO 8601），把任意 UTC 日期时间转回时间戳，并实时显示当前 Unix 时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 Epoch 时间？", "acceptedAnswer": {"@type": "Answer", "text": "自 1970 年 1 月 1 日 00:00:00 UTC 起经过的秒数，不计闰秒。"}}, {"@type": "Question", "name": "如何把时间戳转换为日期？", "acceptedAnswer": {"@type": "Answer", "text": "粘贴到转换器即可，显示 UTC 日期、本地日期和 ISO 8601 格式。"}}, {"@type": "Question", "name": "为什么我的时间戳是 13 位？", "acceptedAnswer": {"@type": "Answer", "text": "它以毫秒为单位。除以 1,000 得到秒，或保持自动识别。"}}, {"@type": "Question", "name": "2038 年会发生什么？", "acceptedAnswer": {"@type": "Answer", "text": "有符号 32 位时间戳将在 2038 年 1 月 19 日 03:14:07 UTC 溢出；64 位系统不受影响。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"Unix 时间戳转换器","item":"https://calcrely.com/zh/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Unix 时间戳转换器","url":"https://calcrely.com/zh/unix-timestamp-converter.html","description":"免费 Unix 时间戳转换器：把 Epoch 秒或毫秒转换为可读的 UTC 和本地日期（ISO 8601），把任意 UTC 日期时间转回时间戳，并实时显示当前 Unix 时间。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 Epoch 时间？", "acceptedAnswer": {"@type": "Answer", "text": "自 1970 年 1 月 1 日 00:00:00 UTC 起经过的秒数，不计闰秒。"}}, {"@type": "Question", "name": "如何把时间戳转换为日期？", "acceptedAnswer": {"@type": "Answer", "text": "粘贴到转换器即可，显示 UTC 日期、本地日期和 ISO 8601 格式。"}}, {"@type": "Question", "name": "为什么我的时间戳是 13 位？", "acceptedAnswer": {"@type": "Answer", "text": "它以毫秒为单位。除以 1,000 得到秒，或保持自动识别。"}}, {"@type": "Question", "name": "2038 年会发生什么？", "acceptedAnswer": {"@type": "Answer", "text": "有符号 32 位时间戳将在 2038 年 1 月 19 日 03:14:07 UTC 溢出；64 位系统不受影响。"}}, {"@type": "Question", "name": "怎样发一个在每个人时区都正确显示的 Discord 时间？", "acceptedAnswer": {"@type": "Answer", "text": "把本地日期和时间换算成以秒为单位的 Unix 时间戳，然后以 <t:1798833600:F> 的格式粘贴，并换成你的数字。1798833600 是 2027 年 1 月 1 日 20:00 UTC（北京时间 2 日 04:00）。用 :R 显示“3 小时后”式倒计时，用 :t 只显示时间。"}}]}</script>
 </body>
 </html>

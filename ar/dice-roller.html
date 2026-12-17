@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><circle cx="16" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8" cy="16" r="1.2" fill="currentColor"/><circle cx="16" cy="16" r="1.2" fill="currentColor"/></svg></div>
   <h1>رمي النرد وحساب الاحتمالات</h1>
   <p>اختر عدد أحجار النرد ونوعها (من d4 إلى d100) وإضافة اختيارية مثل +2، ثم اضغط «ارمِ». وتحت النتيجة تجد الاحتمال الدقيق للوصول إلى مجموع مستهدف والمتوسط والمجموع الأكثر احتمالًا.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="dice">
@@ -127,6 +127,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُرمى كل نرد بواسطة crypto.getRandomValues مع أخذ عينات بالرفض، فتتساوى فرص كل الأوجه. والاحتمالات دقيقة: يُبنى توزيع المجموع بدمج أحجار النرد واحدًا تلو الآخر (الالتفاف). المتوسط = العدد × (الأوجه + 1) ÷ 2 + الإضافة.</span></p>
 </div>
 
+<!--dcp-->
+<div class="calc" id="dcp">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>احتمال ظهور رقم معيّن في رمي النرد</h2></div>
+  <p class="desc">ما فرصة ظهور ستة واحدة على الأقل؟ أدخل عدد أحجار النرد وعدد أوجه كل حجر وكم مرة يجب أن يظهر الوجه الذي تريده.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dcpN">عدد أحجار النرد أو الرميات</label><input id="dcpN" type="number" step="1" min="0" value="4" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="dcpS">عدد أوجه الحجر</label><input id="dcpS" type="number" step="1" min="0" value="6" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="dcpK">عدد مرات الظهور على الأقل</label><input id="dcpK" type="number" step="1" min="0" value="1" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">احتمال الظهور بهذا العدد أو أكثر</span><span class="big" id="dcpP" dir="ltr">—</span></div>
+    <div class="rrow"><span>تقريبًا مرة واحدة من كل</span><b id="dcpO" dir="ltr">—</b></div>
+    <div class="rrow"><span>متوسط عدد مرات الظهور</span><b id="dcpE" dir="ltr">—</b></div>
+    <div class="rrow"><span>احتمال عدم الظهور</span><b id="dcpZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dcpMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يظهر الوجه المطلوب على كل حجر باحتمال يساوي 1 ÷ عدد الأوجه. واحتمال ظهوره عددًا محددًا من المرات يُحسب بتوزيع ذي الحدين، وتجمع الحاسبة الاحتمالات من العدد الذي أدخلته حتى عدد الأحجار. وعند مرة واحدة على الأقل يكون الاحتمال = 1 ناقص احتمال عدم ظهوره على أي حجر.</span></p>
+</div>
+<!--/dcp-->
+
 <article class="article"><div class="article-body">
   <h2>رمية عادلة داخل متصفحك</h2>
   <p>تستخدم الأداة واجهة Web Crypto (crypto.getRandomValues)، وهي مصدر العشوائية القوي تشفيريًا في المتصفح، وتستبعد القيم التي قد تجعل بعض الأوجه أرجح قليلًا (أخذ العينات بالرفض). لا يُرسل أي شيء إلى خادم، وتظهر الرمية كأحجار منفردة مع الإضافة، مثل 4 + 2 + 3 = 9.</p>
@@ -149,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">ما احتمال الحصول على 7 بنردين؟</div><div class="faq-a">6 من 36، أي نحو 16.67 %، وهو المجموع الأكثر احتمالًا مع 2d6.</div></div>
   <div class="faq-item"><div class="faq-q">ما متوسط رمية 3d6؟</div><div class="faq-a">3 × (6 + 1) ÷ 2 = 10.5.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا تعني 2d6+3؟</div><div class="faq-a">ارمِ نردين سداسيين واجمعهما وأضف 3: عدد أحجار النرد = 2، النوع = d6، الإضافة = 3.</div></div>
+  <div class="faq-item"><div class="faq-q">ما احتمال ظهور الرقم 6 مرة واحدة على الأقل عند رمي 4 أحجار نرد؟</div><div class="faq-a">الاحتمال = 1 − <span dir="ltr">(5/6)^4</span> = 1 − <span dir="ltr">625/1296</span>، أي نحو <span dir="ltr">51.77%</span>، وهو أفضل قليلًا من رمي عملة. ومع حجرين يكون <span dir="ltr">11/36</span> أي نحو <span dir="ltr">30.56%</span>، ومتوسط عدد الستات في رمية 4 أحجار نحو <span dir="ltr">0.67</span>.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"رمي النرد وحساب الاحتمالات","item":"https://calcrely.com/ar/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"رمي النرد وحساب الاحتمالات","url":"https://calcrely.com/ar/dice-roller.html","description":"أداة رمي نرد مجانية: ارمِ حتى 30 نردًا من 4 إلى 100 وجه مع إضافة، بمولد عشوائي تشفيري، واعرف الاحتمال الدقيق لأي مجموع والمتوسط والمجموع الأكثر احتمالًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل رمي النرد هنا عشوائي فعلًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يستخدم مولد الأرقام العشوائية التشفيري في المتصفح (Web Crypto) مع أخذ عينات بالرفض، فلكل وجه الفرصة نفسها في كل رمية."}}, {"@type": "Question", "name": "ما احتمال الحصول على 7 بنردين؟", "acceptedAnswer": {"@type": "Answer", "text": "6 من 36، أي نحو 16.67 %، وهو المجموع الأكثر احتمالًا مع 2d6."}}, {"@type": "Question", "name": "ما متوسط رمية 3d6؟", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5."}}, {"@type": "Question", "name": "ماذا تعني 2d6+3؟", "acceptedAnswer": {"@type": "Answer", "text": "ارمِ نردين سداسيين واجمعهما وأضف 3: عدد أحجار النرد = 2، النوع = d6، الإضافة = 3."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"رمي النرد وحساب الاحتمالات","item":"https://calcrely.com/ar/dice-roller.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"رمي النرد وحساب الاحتمالات","url":"https://calcrely.com/ar/dice-roller.html","description":"أداة رمي نرد مجانية: ارمِ حتى 30 نردًا من 4 إلى 100 وجه مع إضافة، بمولد عشوائي تشفيري، واعرف الاحتمال الدقيق لأي مجموع والمتوسط والمجموع الأكثر احتمالًا.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل رمي النرد هنا عشوائي فعلًا؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يستخدم مولد الأرقام العشوائية التشفيري في المتصفح (Web Crypto) مع أخذ عينات بالرفض، فلكل وجه الفرصة نفسها في كل رمية."}}, {"@type": "Question", "name": "ما احتمال الحصول على 7 بنردين؟", "acceptedAnswer": {"@type": "Answer", "text": "6 من 36، أي نحو 16.67 %، وهو المجموع الأكثر احتمالًا مع 2d6."}}, {"@type": "Question", "name": "ما متوسط رمية 3d6؟", "acceptedAnswer": {"@type": "Answer", "text": "3 × (6 + 1) ÷ 2 = 10.5."}}, {"@type": "Question", "name": "ماذا تعني 2d6+3؟", "acceptedAnswer": {"@type": "Answer", "text": "ارمِ نردين سداسيين واجمعهما وأضف 3: عدد أحجار النرد = 2، النوع = d6، الإضافة = 3."}}, {"@type": "Question", "name": "ما احتمال ظهور الرقم 6 مرة واحدة على الأقل عند رمي 4 أحجار نرد؟", "acceptedAnswer": {"@type": "Answer", "text": "الاحتمال = 1 − (5/6)^4 = 1 − 625/1296، أي نحو 51.77%، وهو أفضل قليلًا من رمي عملة. ومع حجرين يكون 11/36 أي نحو 30.56%، ومتوسط عدد الستات في رمية 4 أحجار نحو 0.67."}}]}</script>
 </body>
 </html>

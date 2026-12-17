@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6M12 2v3"/></svg></div>
   <h1>Калькулятор обратного отсчёта дней</h1>
   <p>Сколько дней до дня рождения, свадьбы, отпуска, экзамена или Нового года? Выберите дату — и увидите отсчёт в днях, в неделях и днях, в месяцах и днях и в рабочих днях, а также часы, которые отсчитывают время до полуночи в начале дня события.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="cdn">
@@ -119,6 +119,28 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Дни = дата события − сегодня (календарные дни, сегодня не считается). Недели = дни ÷ 7, остаток в днях. Месяцы = полные календарные месяцы от сегодня плюс оставшиеся дни (концы месяцев корректируются, напр. 31 янв → 28 фев). Рабочие дни = понедельники–пятницы после сегодня по день события включительно; праздники не вычитаются.</span></p>
 </div>
+
+<!--cdb-->
+<div class="calc" id="cdb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сколько дней до ежегодной даты (день рождения, годовщина)</h2></div>
+  <p class="desc">Обратный отсчёт до даты, которая повторяется каждый год, — дня рождения, годовщины или Нового года — без ввода года. Добавьте год начала, чтобы увидеть, какой по счёту праздник впереди.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cdbM">Месяц</label><select id="cdbM"><option value="1">январь</option><option value="2">февраль</option><option value="3">март</option><option value="4">апрель</option><option value="5">май</option><option value="6">июнь</option><option value="7">июль</option><option value="8">август</option><option value="9">сентябрь</option><option value="10">октябрь</option><option value="11">ноябрь</option><option value="12" selected>декабрь</option></select></div>
+    <div class="field"><label for="cdbD">День</label><input id="cdbD" type="number" step="1" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="cdbY">Год начала (необязательно)</label><input id="cdbY" type="number" step="1" min="0" value="" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Осталось дней</span><span class="big" id="cdbN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Ближайшая дата</span><b id="cdbDate">—</b></div>
+    <div class="rrow"><span>В неделях и днях</span><b id="cdbWk">—</b></div>
+    <div class="rrow"><span>Исполнится лет в этот день</span><b id="cdbAge" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cdbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Инструмент берёт сегодняшнюю дату с вашего устройства, находит ближайшее наступление выбранных месяца и дня (в этом году, если дата ещё впереди, иначе в следующем) и считает дни. Дата 29 февраля считается до ближайшего високосного года.</span></p>
+  <div hidden><span data-tr="cdbToday">Сегодня!</span><span data-tr="cdbW">нед.</span><span data-tr="cdbDd">дн.</span></div>
+</div>
+<!--/cdb-->
 
 <article class="article"><div class="article-body">
   <h2>Как считаются дни до события</h2>
@@ -142,6 +164,7 @@
   <div class="faq-item"><div class="faq-q">Включается ли сегодняшний день?</div><div class="faq-a">Нет. Считаются календарные дни после сегодня по день события включительно.</div></div>
   <div class="faq-item"><div class="faq-q">Вычитаются ли праздники из рабочих дней?</div><div class="faq-a">Нет. Рабочие дни — только понедельник–пятница; праздники вычтите вручную.</div></div>
   <div class="faq-item"><div class="faq-q">Можно посчитать дни с прошедшей даты?</div><div class="faq-a">Да. Выберите прошедшую дату — результат покажет, сколько дней назад она была.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько дней осталось до моего дня рождения?</div><div class="faq-a">Выберите месяц и день рождения: инструмент найдёт ближайшее наступление этой даты и посчитает дни от сегодня, год вводить не нужно. Добавьте год рождения, чтобы увидеть, сколько вам исполнится. Например, с 1 декабря до 31 декабря остаётся 30 дней.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -183,7 +206,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор обратного отсчёта","item":"https://calcrely.com/ru/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Калькулятор обратного отсчёта","url":"https://calcrely.com/ru/countdown-calculator.html","description":"Бесплатный обратный отсчёт: выберите дату и узнайте, сколько дней осталось до дня рождения, свадьбы, отпуска, экзамена или Нового года.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько дней до Нового года?", "acceptedAnswer": {"@type": "Answer", "text": "Оставьте дату по умолчанию (ближайшее 1 января) — калькулятор покажет дни, недели и живой таймер от сегодня."}}, {"@type": "Question", "name": "Включается ли сегодняшний день?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Считаются календарные дни после сегодня по день события включительно."}}, {"@type": "Question", "name": "Вычитаются ли праздники из рабочих дней?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Рабочие дни — только понедельник–пятница; праздники вычтите вручную."}}, {"@type": "Question", "name": "Можно посчитать дни с прошедшей даты?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Выберите прошедшую дату — результат покажет, сколько дней назад она была."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор обратного отсчёта","item":"https://calcrely.com/ru/countdown-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Калькулятор обратного отсчёта","url":"https://calcrely.com/ru/countdown-calculator.html","description":"Бесплатный обратный отсчёт: выберите дату и узнайте, сколько дней осталось до дня рождения, свадьбы, отпуска, экзамена или Нового года.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько дней до Нового года?", "acceptedAnswer": {"@type": "Answer", "text": "Оставьте дату по умолчанию (ближайшее 1 января) — калькулятор покажет дни, недели и живой таймер от сегодня."}}, {"@type": "Question", "name": "Включается ли сегодняшний день?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Считаются календарные дни после сегодня по день события включительно."}}, {"@type": "Question", "name": "Вычитаются ли праздники из рабочих дней?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Рабочие дни — только понедельник–пятница; праздники вычтите вручную."}}, {"@type": "Question", "name": "Можно посчитать дни с прошедшей даты?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Выберите прошедшую дату — результат покажет, сколько дней назад она была."}}, {"@type": "Question", "name": "Сколько дней осталось до моего дня рождения?", "acceptedAnswer": {"@type": "Answer", "text": "Выберите месяц и день рождения: инструмент найдёт ближайшее наступление этой даты и посчитает дни от сегодня, год вводить не нужно. Добавьте год рождения, чтобы увидеть, сколько вам исполнится. Например, с 1 декабря до 31 декабря остаётся 30 дней."}}]}</script>
 </body>
 </html>

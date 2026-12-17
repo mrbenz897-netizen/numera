@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
   <h1>Convertisseur d’énergie</h1>
   <p>L’énergie s’exprime dans de nombreuses unités : kilowattheures sur la facture d’électricité, kilocalories sur les emballages, Btu sur les climatiseurs et joules en physique. Saisissez une valeur pour la voir en onze unités.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="enc">
@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La valeur est convertie en joules puis dans chaque unité : 1 Wh = 3 600 J ; 1 kWh = 3,6 MJ ; 1 cal (thermochimique) = 4,184 J ; 1 kcal = 4 184 J ; 1 Btu (IT) = 1 055,056 J ; 1 ft·lbf = 1,355818 J ; 1 eV = 1,602177 × 10^-19 J ; 1 therm (US) = 1,054804 × 10^8 J. Résultats à environ six chiffres significatifs.</span></p>
 </div>
 
+<!--enb-->
+<div class="calc" id="enb">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Coût d’électricité d’un appareil (watts → kWh → euros)</h2></div>
+  <p class="desc">Combien coûte un radiateur, une climatisation ou un PC de jeu ? Saisissez sa puissance en watts, ses heures d’utilisation par jour et votre prix du kWh indiqué sur la facture.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="enbW">Puissance (watts)</label><input id="enbW" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="enbH">Heures d’utilisation par jour</label><input id="enbH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="enbP">Prix du kWh</label><input id="enbP" type="number" step="any" min="0" value="0.3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Coût par mois (30 jours)</span><span class="big" id="enbM" dir="ltr">—</span></div>
+    <div class="rrow"><span>Consommation par jour</span><b id="enbK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Coût par jour</span><b id="enbDay" dir="ltr">—</b></div>
+    <div class="rrow"><span>Coût par an</span><b id="enbY" dir="ltr">—</b></div>
+    <p class="b3-msg" id="enbMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Consommation (kWh) = watts × heures ÷ 1000. Coût = kWh × prix du kWh. Prenez la puissance sur l’étiquette ; les appareils à thermostat ou compresseur (radiateur, réfrigérateur, clim) fonctionnent par cycles, leur moyenne réelle est souvent plus basse. L’abonnement n’est pas inclus.</span></p>
+</div>
+<!--/enb-->
+
 <article class="article"><div class="article-body">
   <h2>Calories, kilojoules et kilowattheures</h2>
   <p>La « Calorie » des étiquettes alimentaires est une kilocalorie, soit environ 4,184 kJ ; l’UE impose d’afficher aussi les kilojoules. Un régime de 2 000 kcal par jour représente environ 8 368 kJ, soit près de 2,3 kWh. Le tableau convertit des quantités courantes.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Énergie</th><th>kJ</th><th>Wh / kcal</th><th>Btu</th></tr></thead><tbody><tr><td>1 kcal</td><td dir="ltr">4,2 kJ</td><td dir="ltr">1,2 Wh</td><td dir="ltr">4,0 Btu</td></tr><tr><td>100 kcal</td><td dir="ltr">418,4 kJ</td><td dir="ltr">116,2 Wh</td><td dir="ltr">396,6 Btu</td></tr><tr><td>250 kcal</td><td dir="ltr">1 046,0 kJ</td><td dir="ltr">290,6 Wh</td><td dir="ltr">991,4 Btu</td></tr><tr><td>500 kcal</td><td dir="ltr">2 092,0 kJ</td><td dir="ltr">581,1 Wh</td><td dir="ltr">1 982,8 Btu</td></tr><tr><td>1 000 kcal</td><td dir="ltr">4 184,0 kJ</td><td dir="ltr">1 162,2 Wh</td><td dir="ltr">3 965,7 Btu</td></tr><tr><td>2 000 kcal</td><td dir="ltr">8 368,0 kJ</td><td dir="ltr">2 324,4 Wh</td><td dir="ltr">7 931,3 Btu</td></tr><tr><td>2 500 kcal</td><td dir="ltr">10 460,0 kJ</td><td dir="ltr">2 905,6 Wh</td><td dir="ltr">9 914,2 Btu</td></tr><tr><td>1 kWh</td><td dir="ltr">3 600 kJ</td><td dir="ltr">860 kcal</td><td dir="ltr">3 412 Btu</td></tr><tr><td>10 kWh</td><td dir="ltr">36 000 kJ</td><td dir="ltr">8 604 kcal</td><td dir="ltr">34 121 Btu</td></tr><tr><td>100 kWh</td><td dir="ltr">360 000 kJ</td><td dir="ltr">86 042 kcal</td><td dir="ltr">341 214 Btu</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">Combien de kJ pour 1 kcal ?</div><div class="faq-a">4,184 kJ.</div></div>
   <div class="faq-item"><div class="faq-q">Combien de Btu dans 1 kWh ?</div><div class="faq-a">Environ 3 412 Btu.</div></div>
   <div class="faq-item"><div class="faq-q">Une Calorie alimentaire est-elle une calorie ?</div><div class="faq-a">Non : c’est une kilocalorie, soit 1 000 calories.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien coûte un appareil de 1000 watts ?</div><div class="faq-a">1000 W pendant une heure consomment 1 kWh. À 3 heures par jour, cela fait 3 kWh par jour ; à 0,30 € le kWh, cela coûte 0,90 € par jour, 27,00 € par mois et 328,50 € par an. Une télé de 100 W allumée 5 heures par jour consomme 0,5 kWh, soit 0,15 € par jour.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -189,7 +211,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur d’énergie","item":"https://calcrely.com/fr/energy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Convertisseur d’énergie","url":"https://calcrely.com/fr/energy-converter.html","description":"Convertisseur d’énergie gratuit : joules, kilojoules, wattheures, kilowattheures, calories, kilocalories, Btu, pieds-livres, électronvolts et therms.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de joules dans un kWh ?", "acceptedAnswer": {"@type": "Answer", "text": "3 600 000 J (3,6 MJ)."}}, {"@type": "Question", "name": "Combien de kJ pour 1 kcal ?", "acceptedAnswer": {"@type": "Answer", "text": "4,184 kJ."}}, {"@type": "Question", "name": "Combien de Btu dans 1 kWh ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 3 412 Btu."}}, {"@type": "Question", "name": "Une Calorie alimentaire est-elle une calorie ?", "acceptedAnswer": {"@type": "Answer", "text": "Non : c’est une kilocalorie, soit 1 000 calories."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur d’énergie","item":"https://calcrely.com/fr/energy-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur d’énergie","url":"https://calcrely.com/fr/energy-converter.html","description":"Convertisseur d’énergie gratuit : joules, kilojoules, wattheures, kilowattheures, calories, kilocalories, Btu, pieds-livres, électronvolts et therms.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de joules dans un kWh ?", "acceptedAnswer": {"@type": "Answer", "text": "3 600 000 J (3,6 MJ)."}}, {"@type": "Question", "name": "Combien de kJ pour 1 kcal ?", "acceptedAnswer": {"@type": "Answer", "text": "4,184 kJ."}}, {"@type": "Question", "name": "Combien de Btu dans 1 kWh ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 3 412 Btu."}}, {"@type": "Question", "name": "Une Calorie alimentaire est-elle une calorie ?", "acceptedAnswer": {"@type": "Answer", "text": "Non : c’est une kilocalorie, soit 1 000 calories."}}, {"@type": "Question", "name": "Combien coûte un appareil de 1000 watts ?", "acceptedAnswer": {"@type": "Answer", "text": "1000 W pendant une heure consomment 1 kWh. À 3 heures par jour, cela fait 3 kWh par jour ; à 0,30 € le kWh, cela coûte 0,90 € par jour, 27,00 € par mois et 328,50 € par an. Une télé de 100 W allumée 5 heures par jour consomme 0,5 kWh, soit 0,15 € par jour."}}]}</script>
 </body>
 </html>

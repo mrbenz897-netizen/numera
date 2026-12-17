@@ -99,7 +99,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l4-4h14l-4 4z"/><path d="M3 9h14v10H3z"/><path d="M17 9l4-4v10l-4 4"/><path d="M6 13h8M6 16h5"/></svg></div>
   <h1>Board Foot Calculator</h1>
   <p>In the United States and Canada, lumber — especially hardwood — is often priced by the board foot, a unit of volume. Enter the board size and quantity to get the total board feet and cost.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Last updated: December 13, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Last updated: December 17, 2026</time> · <a href="how-we-verify.html">Tested with known answers</a></p>
 </div>
 
 <div class="calc" id="bft">
@@ -124,6 +124,28 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Board feet = thickness (in) × width (in) × length (ft) ÷ 12, because one board foot is 12 in × 12 in × 1 in = 144 cubic inches. Under the USDA definition (7 CFR 1217.4), softwood with a nominal thickness under 1 inch is counted as 1 inch. Volume uses 1 in³ = 1.6387064 × 10⁻⁵ m³ (NIST SP 811).</span></p>
 </div>
 
+<!--bfl-->
+<div class="calc" id="bfl">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cubic Meters to Board Feet (and Price per Board Foot)</h2></div>
+  <p class="desc">Comparing a metric lumber quote with US or Canadian prices? Convert between cubic meters, board feet and cubic feet, and turn a price per m³ into a price per board foot.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bflV">Volume</label><input id="bflV" type="number" step="any" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="bflU">Unit</label><select id="bflU"><option value="m3" selected>cubic meters (m³)</option><option value="bf">board feet (BF)</option><option value="ft3">cubic feet (ft³)</option></select></div>
+    <div class="field"><label for="bflP">Price for that volume unit (optional)</label><input id="bflP" type="number" step="any" min="0" value="500" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Board feet</span><span class="big" id="bflBF" dir="ltr">—</span></div>
+    <div class="rrow"><span>Cubic meters</span><b id="bflM3" dir="ltr">—</b></div>
+    <div class="rrow"><span>Cubic feet</span><b id="bflFt3" dir="ltr">—</b></div>
+    <div class="rrow"><span>Price per board foot</span><b id="bflPBF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Price per cubic meter</span><b id="bflPM3" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bflMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>One board foot is 144 cubic inches (1 in × 12 in × 12 in) = 0.002359737 m³, so 1 m³ ≈ 423.78 board feet and 1 cubic foot = 12 board feet. Board feet are normally counted on nominal sizes in North America, while metric quotes use actual sizes, so check which one a price uses.</span></p>
+</div>
+<!--/bfl-->
+
 <article class="article"><div class="article-body">
   <h2>What a board foot is</h2>
   <p>A board foot is the volume of a board 12 inches long, 12 inches wide and 1 inch thick — 144 cubic inches. A 2 × 6 that is 8 feet long contains 2 × 6 × 8 ÷ 12 = 8 board feet. The table lists common sizes.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Nominal size (in)</th><th>Length</th><th>Board feet</th></tr></thead><tbody><tr><td>1 × 4</td><td dir="ltr">8 ft</td><td dir="ltr">2.67</td></tr><tr><td>1 × 6</td><td dir="ltr">8 ft</td><td dir="ltr">4.00</td></tr><tr><td>2 × 4</td><td dir="ltr">8 ft</td><td dir="ltr">5.33</td></tr><tr><td>2 × 6</td><td dir="ltr">8 ft</td><td dir="ltr">8.00</td></tr><tr><td>2 × 10</td><td dir="ltr">12 ft</td><td dir="ltr">20.00</td></tr><tr><td>4 × 4</td><td dir="ltr">8 ft</td><td dir="ltr">10.67</td></tr></tbody></table></div>
@@ -146,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">How many board feet is a 2 × 4 × 8?</div><div class="faq-a">2 × 4 × 8 ÷ 12 ≈ 5.33 board feet.</div></div>
   <div class="faq-item"><div class="faq-q">How many cubic inches is a board foot?</div><div class="faq-a">144 cubic inches (12 × 12 × 1).</div></div>
   <div class="faq-item"><div class="faq-q">How many board feet are in a cubic meter?</div><div class="faq-a">About 423.8 board feet.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I convert a price per cubic meter to a price per board foot?</div><div class="faq-a">Divide the price per m³ by 423.78 (the board feet in one cubic meter). 500 per m³ is about 1.18 per board foot; going the other way, 3.00 per board foot × 423.78 ≈ 1,271 per m³. Make sure both quotes measure the same way: North American board feet usually use nominal sizes, metric quotes actual sizes.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -187,7 +210,7 @@
 <script defer src="search.js"></script>
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Board Foot Calculator","item":"https://calcrely.com/board-foot-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Board Foot Calculator","url":"https://calcrely.com/board-foot-calculator.html","description":"Free board foot calculator: enter thickness and width in inches, length in feet and the number of boards to get board feet per board, total board feet.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate board feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply thickness (in) × width (in) × length (ft) and divide by 12."}}, {"@type": "Question", "name": "How many board feet is a 2 × 4 × 8?", "acceptedAnswer": {"@type": "Answer", "text": "2 × 4 × 8 ÷ 12 ≈ 5.33 board feet."}}, {"@type": "Question", "name": "How many cubic inches is a board foot?", "acceptedAnswer": {"@type": "Answer", "text": "144 cubic inches (12 × 12 × 1)."}}, {"@type": "Question", "name": "How many board feet are in a cubic meter?", "acceptedAnswer": {"@type": "Answer", "text": "About 423.8 board feet."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Board Foot Calculator","item":"https://calcrely.com/board-foot-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Board Foot Calculator","url":"https://calcrely.com/board-foot-calculator.html","description":"Free board foot calculator: enter thickness and width in inches, length in feet and the number of boards to get board feet per board, total board feet.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate board feet?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply thickness (in) × width (in) × length (ft) and divide by 12."}}, {"@type": "Question", "name": "How many board feet is a 2 × 4 × 8?", "acceptedAnswer": {"@type": "Answer", "text": "2 × 4 × 8 ÷ 12 ≈ 5.33 board feet."}}, {"@type": "Question", "name": "How many cubic inches is a board foot?", "acceptedAnswer": {"@type": "Answer", "text": "144 cubic inches (12 × 12 × 1)."}}, {"@type": "Question", "name": "How many board feet are in a cubic meter?", "acceptedAnswer": {"@type": "Answer", "text": "About 423.8 board feet."}}, {"@type": "Question", "name": "How do I convert a price per cubic meter to a price per board foot?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the price per m³ by 423.78 (the board feet in one cubic meter). 500 per m³ is about 1.18 per board foot; going the other way, 3.00 per board foot × 423.78 ≈ 1,271 per m³. Make sure both quotes measure the same way: North American board feet usually use nominal sizes, metric quotes actual sizes."}}]}</script>
 </body>
 </html>

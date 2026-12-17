@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2 2 0 0 0 0-4"/></svg></div>
   <h1>Convertisseur HEX en RGB</h1>
   <p>Les outils web et de design notent la même couleur sRGB de plusieurs façons. Collez une couleur en HEX, rgb() ou hsl() pour obtenir les codes équivalents, un aperçu et sa luminance relative.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Dernière mise à jour : 13 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Dernière mise à jour : 17 décembre 2026</time> · <a href="how-we-verify.html">Testé avec des résultats connus</a></p>
 </div>
 
 <div class="calc" id="hxc">
@@ -118,6 +118,25 @@
   </div>
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le HEX représente les trois canaux RGB (0–255) en base 16. Le HSL est obtenu selon la conversion du W3C CSS Color Module Level 4 : luminosité = (max + min) ÷ 2, saturation et teinte d’après l’écart entre canaux. La luminance relative suit WCAG 2.2. Le HSL est arrondi à l’entier ; la conversion inverse peut différer d’une unité par canal.</span></p>
 </div>
+
+<!--hxk-->
+<div class="calc" id="hxk">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>HEX en CMJN, couleur complémentaire et niveaux de gris</h2></div>
+  <p class="desc">Vous préparez une couleur pour l’impression ou une palette ? Saisissez un code HEX pour obtenir les pourcentages CMJN approximatifs, la couleur complémentaire, la couleur inversée et l’équivalent en gris.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="hxkC">Couleur HEX (ex. #1E90FF)</label><input id="hxkC" type="text" value="#1E90FF" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CMJN (approximatif)</span><span class="big" id="hxkCmyk" dir="ltr">—</span></div>
+    <div class="rrow"><span>Couleur complémentaire</span><b id="hxkComp" dir="ltr">—</b></div>
+    <div class="rrow"><span>Couleur inversée</span><b id="hxkInv" dir="ltr">—</b></div>
+    <div class="rrow"><span>Niveau de gris</span><b id="hxkGray" dir="ltr">—</b></div>
+    <p class="b3-msg" id="hxkMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>N = 1 − max(R, V, B)/255, puis C = (1 − R/255 − N) ÷ (1 − N), et de même pour M et J. C’est la formule simple, indépendante du périphérique ; les imprimeurs convertissent avec des profils ICC (par ex. Fogra), demandez-leur les valeurs exactes. La complémentaire est à 180° sur le cercle chromatique ; gris = 0,299 R + 0,587 V + 0,114 B.</span></p>
+</div>
+<!--/hxk-->
 
 <article class="article"><div class="article-body">
   <h2>Trois écritures d’une même couleur</h2>
@@ -141,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">Que signifie #abc ?</div><div class="faq-a">C’est l’abréviation de #AABBCC : chaque chiffre est doublé.</div></div>
   <div class="faq-item"><div class="faq-q">Qu’est-ce que le HSL ?</div><div class="faq-a">Teinte (0–360°), saturation et luminosité (en %), une autre écriture des couleurs sRGB définie dans CSS Color Module Level 4.</div></div>
   <div class="faq-item"><div class="faq-q">La transparence (alpha) est-elle prise en charge ?</div><div class="faq-a">Non, l’outil traite les couleurs opaques ; une valeur alpha n’est pas utilisée.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment convertir un code HEX en CMJN ?</div><div class="faq-a">Séparez le code HEX en rouge, vert et bleu (0–255), calculez N = 1 − plus grande valeur/255, puis C, M, J = (1 − valeur/255 − N) ÷ (1 − N). #1E90FF (30, 144, 255) donne environ C 88 %, M 44 %, J 0 %, N 0 %. Sa complémentaire est #FF8D1E. Le rendu imprimé dépend du papier et du profil : c’est un point de départ.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -182,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur HEX en RGB","item":"https://calcrely.com/fr/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Convertisseur HEX en RGB","url":"https://calcrely.com/fr/hex-to-rgb-converter.html","description":"Convertisseur HEX en RGB gratuit : collez un code HEX, une valeur rgb() ou hsl() et obtenez les autres formats instantanément.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment convertir HEX en RGB ?", "acceptedAnswer": {"@type": "Answer", "text": "Découpez le code en paires et convertissez chacune depuis la base 16 : #1E90FF → 1E = 30, 90 = 144, FF = 255, soit rgb(30, 144, 255)."}}, {"@type": "Question", "name": "Que signifie #abc ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est l’abréviation de #AABBCC : chaque chiffre est doublé."}}, {"@type": "Question", "name": "Qu’est-ce que le HSL ?", "acceptedAnswer": {"@type": "Answer", "text": "Teinte (0–360°), saturation et luminosité (en %), une autre écriture des couleurs sRGB définie dans CSS Color Module Level 4."}}, {"@type": "Question", "name": "La transparence (alpha) est-elle prise en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, l’outil traite les couleurs opaques ; une valeur alpha n’est pas utilisée."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Convertisseur HEX en RGB","item":"https://calcrely.com/fr/hex-to-rgb-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Convertisseur HEX en RGB","url":"https://calcrely.com/fr/hex-to-rgb-converter.html","description":"Convertisseur HEX en RGB gratuit : collez un code HEX, une valeur rgb() ou hsl() et obtenez les autres formats instantanément.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment convertir HEX en RGB ?", "acceptedAnswer": {"@type": "Answer", "text": "Découpez le code en paires et convertissez chacune depuis la base 16 : #1E90FF → 1E = 30, 90 = 144, FF = 255, soit rgb(30, 144, 255)."}}, {"@type": "Question", "name": "Que signifie #abc ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est l’abréviation de #AABBCC : chaque chiffre est doublé."}}, {"@type": "Question", "name": "Qu’est-ce que le HSL ?", "acceptedAnswer": {"@type": "Answer", "text": "Teinte (0–360°), saturation et luminosité (en %), une autre écriture des couleurs sRGB définie dans CSS Color Module Level 4."}}, {"@type": "Question", "name": "La transparence (alpha) est-elle prise en charge ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, l’outil traite les couleurs opaques ; une valeur alpha n’est pas utilisée."}}, {"@type": "Question", "name": "Comment convertir un code HEX en CMJN ?", "acceptedAnswer": {"@type": "Answer", "text": "Séparez le code HEX en rouge, vert et bleu (0–255), calculez N = 1 − plus grande valeur/255, puis C, M, J = (1 − valeur/255 − N) ÷ (1 − N). #1E90FF (30, 144, 255) donne environ C 88 %, M 44 %, J 0 %, N 0 %. Sa complémentaire est #FF8D1E. Le rendu imprimé dépend du papier et du profil : c’est un point de départ."}}]}</script>
 </body>
 </html>

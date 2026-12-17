@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></svg></div>
   <h1>带宽换算器（数据传输速率）</h1>
   <p>宽带套餐以兆比特每秒（Mbit/s）计价，而下载软件显示的是兆字节每秒（MB/s）或 MiB/s。本换算器在比特与字节速率之间换算，并显示每小时、每天和每月的最大数据量。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 
 <div class="calc" id="bwc">
@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先换算为比特每秒：1 字节 = 8 比特；十进制前缀 k、M、G、T = 10³、10⁶、10⁹、10¹²；二进制前缀 Ki、Mi、Gi = 2¹⁰、2²⁰、2³⁰。每小时数据量 = 字节每秒 × 3,600（以 GB = 10⁹ 字节表示）；每天 × 86,400；30 天 × 2,592,000（以 TB = 10¹² 字节表示）。结果保留六位有效数字。</span></p>
 </div>
 
+<!--bwd-->
+<div class="calc" id="bwd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按网速计算流量消耗（Mbps 换算 GB）</h2></div>
+  <p class="desc">看视频或下载会用掉多少流量？输入网速（Mbps）、每天以该速度使用的小时数和天数。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bwdS">网速（Mbps）</label><input id="bwdS" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="bwdH">每天以该速度使用的小时数</label><input id="bwdH" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+    <div class="field"><label for="bwdD">天数</label><input id="bwdD" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">总流量</span><span class="big" id="bwdMo" dir="ltr">—</span></div>
+    <div class="rrow"><span>每小时流量</span><b id="bwdHr" dir="ltr">—</b></div>
+    <div class="rrow"><span>每天流量</span><b id="bwdDay" dir="ltr">—</b></div>
+    <div class="rrow"><span>每分钟流量</span><b id="bwdMin" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bwdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>兆字节 = 兆比特 ÷ 8。每小时流量 = Mbps × 3600 ÷ 8 MB，这里 1 GB = 1000 MB（十进制，多数运营商采用）。结果假设连接全程保持该平均速度。</span></p>
+</div>
+<!--/bwd-->
+
 <article class="article"><div class="article-body">
   <h2>兆比特与兆字节</h2>
   <p>网络速率用比特，文件大小用字节，1 字节 = 8 比特。因此 100 Mbit/s 的套餐每秒最多传输 12.5 MB，约 11.92 MiB/s（许多下载工具按此显示）。下表换算了常见套餐速率。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>网络速率</th><th>MB/s</th><th>MiB/s</th><th>满速每小时数据量</th></tr></thead><tbody><tr><td>10 Mbit/s</td><td dir="ltr">1.25</td><td dir="ltr">1.19</td><td dir="ltr">4.5</td></tr><tr><td>50 Mbit/s</td><td dir="ltr">6.25</td><td dir="ltr">5.96</td><td dir="ltr">22.5</td></tr><tr><td>100 Mbit/s</td><td dir="ltr">12.50</td><td dir="ltr">11.92</td><td dir="ltr">45.0</td></tr><tr><td>300 Mbit/s</td><td dir="ltr">37.50</td><td dir="ltr">35.76</td><td dir="ltr">135.0</td></tr><tr><td>500 Mbit/s</td><td dir="ltr">62.50</td><td dir="ltr">59.60</td><td dir="ltr">225.0</td></tr><tr><td>1,000 Mbit/s</td><td dir="ltr">125.00</td><td dir="ltr">119.21</td><td dir="ltr">450.0</td></tr></tbody></table></div>
@@ -150,6 +171,7 @@
   <div class="faq-item"><div class="faq-q">1 MB/s 是多少 Mbps？</div><div class="faq-a">8 Mbit/s。</div></div>
   <div class="faq-item"><div class="faq-q">Mbps 是什么意思？</div><div class="faq-a">兆比特每秒——每秒一百万比特。</div></div>
   <div class="faq-item"><div class="faq-q">1 Gbps 等于 1000 Mbps 吗？</div><div class="faq-a">是的。网络前缀为十进制：1 Gbit/s = 1,000 Mbit/s。</div></div>
+  <div class="faq-item"><div class="faq-q">25 Mbps 的网速一小时用多少流量？</div><div class="faq-a">25 × 3600 ÷ 8 = 11,250 MB，满速时约每小时 11.25 GB。每天 2 小时、连续 30 天共 675 GB。5 Mbps 的视频流每小时约 2.25 GB。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -191,7 +213,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"带宽换算器（数据传输速率）","item":"https://calcrely.com/zh/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"带宽换算器（数据传输速率）","url":"https://calcrely.com/zh/bandwidth-converter.html","description":"免费带宽与数据传输速率换算器：在 Mbit/s、MB/s、Gbit/s、kB/s、MiB/s 等单位之间换算，并查看网络满速时每小时、每天和每月可传输的数据量。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 Mbps 是多少 MB/s？", "acceptedAnswer": {"@type": "Answer", "text": "12.5 MB/s（约 11.92 MiB/s）。"}}, {"@type": "Question", "name": "1 MB/s 是多少 Mbps？", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s。"}}, {"@type": "Question", "name": "Mbps 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "兆比特每秒——每秒一百万比特。"}}, {"@type": "Question", "name": "1 Gbps 等于 1000 Mbps 吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。网络前缀为十进制：1 Gbit/s = 1,000 Mbit/s。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"带宽换算器（数据传输速率）","item":"https://calcrely.com/zh/bandwidth-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"带宽换算器（数据传输速率）","url":"https://calcrely.com/zh/bandwidth-converter.html","description":"免费带宽与数据传输速率换算器：在 Mbit/s、MB/s、Gbit/s、kB/s、MiB/s 等单位之间换算，并查看网络满速时每小时、每天和每月可传输的数据量。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 Mbps 是多少 MB/s？", "acceptedAnswer": {"@type": "Answer", "text": "12.5 MB/s（约 11.92 MiB/s）。"}}, {"@type": "Question", "name": "1 MB/s 是多少 Mbps？", "acceptedAnswer": {"@type": "Answer", "text": "8 Mbit/s。"}}, {"@type": "Question", "name": "Mbps 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "兆比特每秒——每秒一百万比特。"}}, {"@type": "Question", "name": "1 Gbps 等于 1000 Mbps 吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。网络前缀为十进制：1 Gbit/s = 1,000 Mbit/s。"}}, {"@type": "Question", "name": "25 Mbps 的网速一小时用多少流量？", "acceptedAnswer": {"@type": "Answer", "text": "25 × 3600 ÷ 8 = 11,250 MB，满速时约每小时 11.25 GB。每天 2 小时、连续 30 天共 675 GB。5 Mbps 的视频流每小时约 2.25 GB。"}}]}</script>
 </body>
 </html>

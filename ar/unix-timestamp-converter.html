@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></svg></div>
   <h1>محول الطابع الزمني يونكس</h1>
   <p>تخزّن الحواسيب الوقت غالبًا كطابع يونكس — عدد الثواني منذ منتصف ليل 1 يناير 1970 بتوقيت UTC (الحقبة Epoch). يحوّل هذا المحول بين الطوابع والتواريخ في الاتجاهين داخل متصفحك.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">آخر تحديث: 13 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 
 <div class="calc" id="unx">
@@ -127,6 +127,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يعدّ وقت يونكس الثواني منذ 1970-01-01T00:00:00Z، وتخزّن JavaScript الملي ثانية من الحقبة نفسها. يعتبر الاكتشاف التلقائي القيم من 100,000,000,000 فأكثر ملي ثانية. التحويل من تاريخ يستخدم Date.UTC، فيُقرأ التاريخ والوقت المُدخلان بتوقيت UTC.</span></p>
 </div>
 
+<!--dtg-->
+<div class="calc" id="dtg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>مولد الطابع الزمني في ديسكورد</h2></div>
+  <p class="desc">اختر تاريخًا ووقتًا بتوقيتك، وانسخ رمز الطابع الزمني لديسكورد، فيراه كل أعضاء السيرفر بتوقيتهم المحلي.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtgD">التاريخ</label><input id="dtgD" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="dtgT">الوقت بتوقيتك</label><input id="dtgT" type="time" step="60" value="20:00"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الطابع الزمني يونكس بالثواني</span><span class="big" id="dtgU" dir="ltr">—</span></div>
+    <div class="rrow"><span>التاريخ والوقت كاملين</span><b id="dtgF" dir="ltr">—</b></div>
+    <div class="rrow"><span>التاريخ والوقت، الافتراضي</span><b id="dtgf" dir="ltr">—</b></div>
+    <div class="rrow"><span>نسبي، مثل بعد يومين</span><b id="dtgR" dir="ltr">—</b></div>
+    <div class="rrow"><span>تاريخ مختصر</span><b id="dtgd" dir="ltr">—</b></div>
+    <div class="rrow"><span>وقت مختصر</span><b id="dtgt" dir="ltr">—</b></div>
+    <div class="rrow"><span>منطقتك الزمنية</span><b id="dtgZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يحوّل ديسكورد الرمز <span dir="ltr">&lt;t:SECONDS:STYLE&gt;</span> إلى تاريخ يظهر لكل قارئ بتوقيته ولغته. والأنماط هي: <span dir="ltr">t</span> للوقت المختصر، <span dir="ltr">T</span> للوقت بالثواني، <span dir="ltr">d</span> للتاريخ المختصر، <span dir="ltr">D</span> للتاريخ الطويل، <span dir="ltr">f</span> للتاريخ والوقت وهو الافتراضي، <span dir="ltr">F</span> للتاريخ مع اسم اليوم، <span dir="ltr">R</span> للوقت النسبي.</span></p>
+</div>
+<!--/dtg-->
+
 <article class="article"><div class="article-body">
   <h2>ما الطابع الزمني يونكس؟</h2>
   <p>الطابع رقم واحد يحدد لحظة بمعزل عن المناطق الزمنية. القيمة 0 هي منتصف ليل 1 يناير 1970 UTC، و1,700,000,000 هي 14 نوفمبر 2023 الساعة 22:13:20 UTC. والقيم السالبة تواريخ قبل 1970. يعرض الجدول طوابع معروفة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الطابع الزمني</th><th>التاريخ والوقت UTC</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">1970-01-01T00:00:00Z</td></tr><tr><td>1000000000</td><td dir="ltr">2001-09-09T01:46:40Z</td></tr><tr><td>1700000000</td><td dir="ltr">2023-11-14T22:13:20Z</td></tr><tr><td>1798761600</td><td dir="ltr">2027-01-01T00:00:00Z</td></tr><tr><td>2147483647</td><td dir="ltr">2038-01-19T03:14:07Z</td></tr></tbody></table></div>
@@ -139,7 +162,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">المصادر والمراجعة</h2>
   <p class="trust-date"><b>آخر مراجعة:</b> <time datetime="2026-12-13">13 ديسمبر 2026</time> · بواسطة فريق Calcrely · <a href="about.html#editorial">كيف نراجع المحتوى</a></p>
-  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — ‏Date: التاريخ في JavaScript هو عدد الملي ثانية منذ الحقبة، أي منتصف ليل بداية 1 يناير 1970 بتوقيت UTC؛ والنطاق الصالح ±8.64 × 10^15 ملي ثانية؛ وتستخدم دوال الوقت المحلي المنطقة الزمنية للجهاز، روجع في 13 ديسمبر 2026</a></li></ol>
+  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — ‏Date: التاريخ في JavaScript هو عدد الملي ثانية منذ الحقبة، أي منتصف ليل بداية 1 يناير 1970 بتوقيت UTC؛ والنطاق الصالح ±8.64 × 10^15 ملي ثانية؛ وتستخدم دوال الوقت المحلي المنطقة الزمنية للجهاز، روجع في 13 ديسمبر 2026</a></li><li>Discord Developer Docs — <a href="https://docs.discord.com/developers/reference#message-formatting" rel="noopener">Message Formatting: timestamp styles</a></li></ol>
   <p class="trust-note">قد تتغير الأنظمة والمبالغ الرسمية. إذا لاحظت قيمة غير محدّثة فأخبرنا عبر <a href="contact.html">صفحة اتصل بنا</a> وسنصححها.</p>
 </section>
 
@@ -149,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل طابعًا إلى تاريخ؟</div><div class="faq-a">الصقه في المحول فيعرض تاريخ UTC وتاريخك المحلي وصيغة ISO 8601.</div></div>
   <div class="faq-item"><div class="faq-q">لماذا يتكون طابعي من 13 رقمًا؟</div><div class="faq-a">لأنه بالملي ثانية. اقسمه على 1,000 للثواني أو اترك الوحدة على الاكتشاف التلقائي.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا يحدث في 2038؟</div><div class="faq-a">تفيض طوابع 32 بت الموقّعة الساعة 03:14:07 UTC يوم 19 يناير 2038، أما أنظمة 64 بت فلا تتأثر.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أكتب وقتًا في ديسكورد يظهر لكل شخص بتوقيته؟</div><div class="faq-a">حوّل التاريخ والوقت إلى طابع زمني يونكس بالثواني، ثم الصقه بهذه الصيغة <span dir="ltr">&lt;t:1798833600:F&gt;</span> مع وضع رقمك مكان الرقم. والرقم 1798833600 يعني 1 يناير 2027 الساعة 20:00 بالتوقيت العالمي. واستخدم <span dir="ltr">:R</span> لعدّ تنازلي مثل بعد 3 ساعات، أو <span dir="ltr">:t</span> للوقت فقط.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,7 +214,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول الطابع الزمني يونكس","item":"https://calcrely.com/ar/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"محول الطابع الزمني يونكس","url":"https://calcrely.com/ar/unix-timestamp-converter.html","description":"محول طابع يونكس الزمني مجانًا: حوّل ثواني أو ملي ثانية Epoch إلى تاريخ مقروء بتوقيت UTC والتوقيت المحلي (ISO 8601)، وحوّل أي تاريخ ووقت UTC إلى طابع زمني.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما وقت Epoch؟", "acceptedAnswer": {"@type": "Answer", "text": "عدد الثواني المنقضية منذ 00:00:00 UTC في 1 يناير 1970، دون احتساب الثواني الكبيسة."}}, {"@type": "Question", "name": "كيف أحوّل طابعًا إلى تاريخ؟", "acceptedAnswer": {"@type": "Answer", "text": "الصقه في المحول فيعرض تاريخ UTC وتاريخك المحلي وصيغة ISO 8601."}}, {"@type": "Question", "name": "لماذا يتكون طابعي من 13 رقمًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأنه بالملي ثانية. اقسمه على 1,000 للثواني أو اترك الوحدة على الاكتشاف التلقائي."}}, {"@type": "Question", "name": "ماذا يحدث في 2038؟", "acceptedAnswer": {"@type": "Answer", "text": "تفيض طوابع 32 بت الموقّعة الساعة 03:14:07 UTC يوم 19 يناير 2038، أما أنظمة 64 بت فلا تتأثر."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"محول الطابع الزمني يونكس","item":"https://calcrely.com/ar/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"محول الطابع الزمني يونكس","url":"https://calcrely.com/ar/unix-timestamp-converter.html","description":"محول طابع يونكس الزمني مجانًا: حوّل ثواني أو ملي ثانية Epoch إلى تاريخ مقروء بتوقيت UTC والتوقيت المحلي (ISO 8601)، وحوّل أي تاريخ ووقت UTC إلى طابع زمني.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما وقت Epoch؟", "acceptedAnswer": {"@type": "Answer", "text": "عدد الثواني المنقضية منذ 00:00:00 UTC في 1 يناير 1970، دون احتساب الثواني الكبيسة."}}, {"@type": "Question", "name": "كيف أحوّل طابعًا إلى تاريخ؟", "acceptedAnswer": {"@type": "Answer", "text": "الصقه في المحول فيعرض تاريخ UTC وتاريخك المحلي وصيغة ISO 8601."}}, {"@type": "Question", "name": "لماذا يتكون طابعي من 13 رقمًا؟", "acceptedAnswer": {"@type": "Answer", "text": "لأنه بالملي ثانية. اقسمه على 1,000 للثواني أو اترك الوحدة على الاكتشاف التلقائي."}}, {"@type": "Question", "name": "ماذا يحدث في 2038؟", "acceptedAnswer": {"@type": "Answer", "text": "تفيض طوابع 32 بت الموقّعة الساعة 03:14:07 UTC يوم 19 يناير 2038، أما أنظمة 64 بت فلا تتأثر."}}, {"@type": "Question", "name": "كيف أكتب وقتًا في ديسكورد يظهر لكل شخص بتوقيته؟", "acceptedAnswer": {"@type": "Answer", "text": "حوّل التاريخ والوقت إلى طابع زمني يونكس بالثواني، ثم الصقه بهذه الصيغة <t:1798833600:F> مع وضع رقمك مكان الرقم. والرقم 1798833600 يعني 1 يناير 2027 الساعة 20:00 بالتوقيت العالمي. واستخدم :R لعدّ تنازلي مثل بعد 3 ساعات، أو :t للوقت فقط."}}]}</script>
 </body>
 </html>

@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg></div>
   <h1>IP-Subnetzrechner (IPv4 / CIDR)</h1>
   <p>Geben Sie eine IPv4-Adresse und eine Präfixlänge ein oder fügen Sie sie in CIDR-Schreibweise ein, etwa 10.20.30.40/20. Der Rechner zeigt Netz, Maske, Hostbereich, Broadcast und ob die Adresse privat oder öffentlich ist.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">Zuletzt aktualisiert: 11. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Zuletzt aktualisiert: 17. Dezember 2026</time> · <a href="how-we-verify.html">Mit bekannten Ergebnissen getestet</a></p>
 </div>
 
 <div class="calc" id="ip">
@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Maske = Präfix-viele Einsen, dann Nullen. Netz = Adresse AND Maske; Broadcast = Netz OR invertierte Maske. Nutzbare Hosts = 2^(32 − Präfix) − 2; ein /31 hat auf Punkt-zu-Punkt-Verbindungen 2 nutzbare Adressen (RFC 3021), ein /32 ist ein einzelner Host.</span></p>
 </div>
 
+<!--ipd-->
+<div class="calc" id="ipd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Subnetzgröße für eine Anzahl Hosts</h2></div>
+  <p class="desc">Netz planen? Gib ein, wie viele Geräte jedes Subnetz aufnehmen muss und das Präfix des aufzuteilenden Blocks, etwa /24 – du erhältst das kleinste passende Subnetz.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ipdH">Benötigte Hosts pro Subnetz</label><input id="ipdH" type="number" step="1" min="0" value="50" inputmode="decimal"></div>
+    <div class="field"><label for="ipdP">Präfix des Gesamtblocks (/n)</label><input id="ipdP" type="number" step="1" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Kleinstes Präfix</span><span class="big" id="ipdC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Subnetzmaske</span><b id="ipdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nutzbare Hosts pro Subnetz</span><b id="ipdU" dir="ltr">—</b></div>
+    <div class="rrow"><span>Subnetze dieser Größe im Block</span><b id="ipdN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ipdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Ein Subnetz braucht Hosts + 2 Adressen (Netz- und Broadcast-Adresse), aufgerundet auf eine Zweierpotenz. Präfix = 32 − log₂(Größe), nutzbare Hosts = 2^(32 − Präfix) − 2, und ein Block /n enthält 2^(Präfix − n) solcher Subnetze. Plane Reserve für Wachstum ein.</span></p>
+</div>
+<!--/ipd-->
+
 <article class="article"><div class="article-body">
   <h2>CIDR-Präfix-Übersicht</h2>
   <p>Classless Inter-Domain Routing (CIDR, RFC 4632) schreibt ein Netz als Adresse plus Präfixlänge – die Anzahl der führenden Bits, die das Netz bestimmen. Ein /24 wie 192.168.1.0/24 hat 24 Netz- und 8 Hostbits, also 256 Adressen.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Präfix</th><th>Subnetzmaske</th><th>Adressen</th><th>Nutzbare Hosts</th></tr></thead><tbody><tr><td>/8</td><td dir="ltr">255.0.0.0</td><td>16,777,216</td><td>16,777,214</td></tr><tr><td>/16</td><td dir="ltr">255.255.0.0</td><td>65,536</td><td>65,534</td></tr><tr><td>/20</td><td dir="ltr">255.255.240.0</td><td>4,096</td><td>4,094</td></tr><tr><td>/22</td><td dir="ltr">255.255.252.0</td><td>1,024</td><td>1,022</td></tr><tr><td>/23</td><td dir="ltr">255.255.254.0</td><td>512</td><td>510</td></tr><tr><td>/24</td><td dir="ltr">255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td dir="ltr">255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td dir="ltr">255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td dir="ltr">255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td dir="ltr">255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td dir="ltr">255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td dir="ltr">255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td dir="ltr">255.255.255.254</td><td>2</td><td>2*</td></tr><tr><td>/32</td><td dir="ltr">255.255.255.255</td><td>1</td><td>1</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Welche Subnetzmaske hat /26?</div><div class="faq-a">255.255.255.192 – 64 Adressen und 62 nutzbare Hosts pro Subnetz.</div></div>
   <div class="faq-item"><div class="faq-q">Ist 192.168.1.10 eine öffentliche IP?</div><div class="faq-a">Nein. 192.168.0.0/16 ist einer der privaten Bereiche nach RFC 1918.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist eine Wildcard-Maske?</div><div class="faq-a">Die invertierte Subnetzmaske (bei /24: 0.0.0.255), genutzt in Router-Zugriffslisten.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie wähle ich die Subnetzgröße für eine bestimmte Anzahl Hosts?</div><div class="faq-a">Hosts + 2 rechnen und auf die nächste Zweierpotenz aufrunden. 50 Hosts brauchen 52 Adressen, also 64: ein /26 mit Maske 255.255.255.192 und 62 nutzbaren Hosts; ein /24 teilt sich in 4 davon. 100 Hosts brauchen ein /25 (126 nutzbar).</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -187,7 +208,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"IP-Subnetzrechner (IPv4 / CIDR)","item":"https://calcrely.com/de/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"IP-Subnetzrechner (IPv4 / CIDR)","url":"https://calcrely.com/de/ip-subnet-calculator.html","description":"Kostenloser IPv4-Subnetzrechner: IP-Adresse und Präfix (z. B. 192.168.1.10/24) eingeben und Netzadresse, Subnetzmaske, Wildcard.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Hosts hat ein /24?", "acceptedAnswer": {"@type": "Answer", "text": "256 Adressen und 254 nutzbare Hosts – die erste (Netz) und die letzte (Broadcast) sind reserviert."}}, {"@type": "Question", "name": "Welche Subnetzmaske hat /26?", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192 – 64 Adressen und 62 nutzbare Hosts pro Subnetz."}}, {"@type": "Question", "name": "Ist 192.168.1.10 eine öffentliche IP?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. 192.168.0.0/16 ist einer der privaten Bereiche nach RFC 1918."}}, {"@type": "Question", "name": "Was ist eine Wildcard-Maske?", "acceptedAnswer": {"@type": "Answer", "text": "Die invertierte Subnetzmaske (bei /24: 0.0.0.255), genutzt in Router-Zugriffslisten."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"IP-Subnetzrechner (IPv4 / CIDR)","item":"https://calcrely.com/de/ip-subnet-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"IP-Subnetzrechner (IPv4 / CIDR)","url":"https://calcrely.com/de/ip-subnet-calculator.html","description":"Kostenloser IPv4-Subnetzrechner: IP-Adresse und Präfix (z. B. 192.168.1.10/24) eingeben und Netzadresse, Subnetzmaske, Wildcard.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie viele Hosts hat ein /24?", "acceptedAnswer": {"@type": "Answer", "text": "256 Adressen und 254 nutzbare Hosts – die erste (Netz) und die letzte (Broadcast) sind reserviert."}}, {"@type": "Question", "name": "Welche Subnetzmaske hat /26?", "acceptedAnswer": {"@type": "Answer", "text": "255.255.255.192 – 64 Adressen und 62 nutzbare Hosts pro Subnetz."}}, {"@type": "Question", "name": "Ist 192.168.1.10 eine öffentliche IP?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. 192.168.0.0/16 ist einer der privaten Bereiche nach RFC 1918."}}, {"@type": "Question", "name": "Was ist eine Wildcard-Maske?", "acceptedAnswer": {"@type": "Answer", "text": "Die invertierte Subnetzmaske (bei /24: 0.0.0.255), genutzt in Router-Zugriffslisten."}}, {"@type": "Question", "name": "Wie wähle ich die Subnetzgröße für eine bestimmte Anzahl Hosts?", "acceptedAnswer": {"@type": "Answer", "text": "Hosts + 2 rechnen und auf die nächste Zweierpotenz aufrunden. 50 Hosts brauchen 52 Adressen, also 64: ein /26 mit Maske 255.255.255.192 und 62 nutzbaren Hosts; ein /24 teilt sich in 4 davon. 100 Hosts brauchen ein /25 (126 nutzbar)."}}]}</script>
 </body>
 </html>

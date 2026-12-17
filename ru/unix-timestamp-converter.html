@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h6"/></svg></div>
   <h1>Конвертер Unix timestamp</h1>
   <p>Компьютеры часто хранят время как метку Unix — число секунд с полуночи UTC 1 января 1970 года (epoch). Этот конвертер переводит в обе стороны прямо в браузере.</p>
-  <p class="t2-upd"><time datetime="2026-12-13">Последнее обновление: 13 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">Последнее обновление: 17 декабря 2026 г.</time> · <a href="how-we-verify.html">Проверено на известных ответах</a></p>
 </div>
 
 <div class="calc" id="unx">
@@ -125,6 +125,29 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Время Unix считает секунды с 1970-01-01T00:00:00Z; JavaScript хранит миллисекунды от той же эпохи. Автоопределение считает значения от 100 000 000 000 миллисекундами. Обратный перевод использует Date.UTC, поэтому введённые дата и время читаются как UTC.</span></p>
 </div>
 
+<!--dtg-->
+<div class="calc" id="dtg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Генератор таймстампов Discord</h2></div>
+  <p class="desc">Выберите дату и время в своём часовом поясе и скопируйте код метки времени Discord — каждый участник сервера увидит её по своему местному времени.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="dtgD">Дата</label><input id="dtgD" type="date" value="2027-01-01"></div>
+    <div class="field"><label for="dtgT">Время (ваш часовой пояс)</label><input id="dtgT" type="time" step="60" value="20:00"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Unix-время (секунды)</span><span class="big" id="dtgU" dir="ltr">—</span></div>
+    <div class="rrow"><span>Полная дата и время</span><b id="dtgF" dir="ltr">—</b></div>
+    <div class="rrow"><span>Дата и время (по умолчанию)</span><b id="dtgf" dir="ltr">—</b></div>
+    <div class="rrow"><span>Относительно («через 2 дня»)</span><b id="dtgR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Короткая дата</span><b id="dtgd" dir="ltr">—</b></div>
+    <div class="rrow"><span>Короткое время</span><b id="dtgt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ваш часовой пояс</span><b id="dtgZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="dtgMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Discord превращает &lt;t:СЕКУНДЫ:СТИЛЬ&gt; в дату, которую каждый читатель видит в своём часовом поясе и на своём языке. Стили: t короткое время, T с секундами, d короткая дата, D длинная дата, f дата и время (по умолчанию), F с днём недели, s и S короткая дата со временем, R относительное.</span></p>
+</div>
+<!--/dtg-->
+
 <article class="article"><div class="article-body">
   <h2>Что такое метка времени Unix?</h2>
   <p>Это одно число, обозначающее момент независимо от часовых поясов. 0 — полночь UTC 1 января 1970 года; 1 700 000 000 — 14 ноября 2023 года, 22:13:20 UTC. Отрицательные значения — даты до 1970 года. В таблице — известные метки.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Метка времени</th><th>Дата и время UTC</th></tr></thead><tbody><tr><td>0</td><td dir="ltr">1970-01-01T00:00:00Z</td></tr><tr><td>1000000000</td><td dir="ltr">2001-09-09T01:46:40Z</td></tr><tr><td>1700000000</td><td dir="ltr">2023-11-14T22:13:20Z</td></tr><tr><td>1798761600</td><td dir="ltr">2027-01-01T00:00:00Z</td></tr><tr><td>2147483647</td><td dir="ltr">2038-01-19T03:14:07Z</td></tr></tbody></table></div>
@@ -137,7 +160,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">Источники и проверка</h2>
   <p class="trust-date"><b>Последняя проверка:</b> <time datetime="2026-12-13">13 декабря 2026 г.</time> · командой Calcrely · <a href="about.html#editorial">Как мы проверяем</a></p>
-  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date: дата JavaScript — число миллисекунд с эпохи, полуночи 1 января 1970 года UTC; допустимый диапазон ±8,64 × 10^15 мс; методы местного времени используют часовой пояс устройства, проверено 13 декабря 2026 г.</a></li></ol>
+  <ol class="trust-src"><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN Web Docs — Date: дата JavaScript — число миллисекунд с эпохи, полуночи 1 января 1970 года UTC; допустимый диапазон ±8,64 × 10^15 мс; методы местного времени используют часовой пояс устройства, проверено 13 декабря 2026 г.</a></li><li>Discord Developer Docs — <a href="https://docs.discord.com/developers/reference#message-formatting" rel="noopener">Message Formatting: timestamp styles</a></li></ol>
   <p class="trust-note">Правила и официальные суммы могут меняться. Если вы заметили устаревшее значение, сообщите нам через <a href="contact.html">страницу контактов</a>, и мы его исправим.</p>
 </section>
 
@@ -147,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести метку в дату?</div><div class="faq-a">Вставьте её в конвертер: он покажет дату UTC, местную дату и формат ISO 8601.</div></div>
   <div class="faq-item"><div class="faq-q">Почему в метке 13 цифр?</div><div class="faq-a">Она в миллисекундах. Разделите на 1 000 или оставьте автоопределение.</div></div>
   <div class="faq-item"><div class="faq-q">Что случится в 2038 году?</div><div class="faq-a">Знаковые 32-битные метки переполнятся 19 января 2038 года в 03:14:07 UTC; 64-битные системы — нет.</div></div>
+  <div class="faq-item"><div class="faq-q">Как сделать метку времени Discord, которая показывается в часовом поясе каждого?</div><div class="faq-a">Переведите дату и время в Unix-время в секундах и вставьте как &lt;t:1798833600:F&gt;, подставив своё число. 1798833600 — это 1 января 2027 года, 20:00 UTC (23:00 по Москве). Используйте :R для обратного отсчёта («через 3 часа») или :t только для времени.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,7 +212,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер Unix timestamp","item":"https://calcrely.com/ru/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"Конвертер Unix timestamp","url":"https://calcrely.com/ru/unix-timestamp-converter.html","description":"Бесплатный конвертер меток времени Unix: переведите секунды или миллисекунды epoch в читаемую дату UTC и местную (ISO 8601).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое время epoch?", "acceptedAnswer": {"@type": "Answer", "text": "Число секунд, прошедших с 00:00:00 UTC 1 января 1970 года, без учёта високосных секунд."}}, {"@type": "Question", "name": "Как перевести метку в дату?", "acceptedAnswer": {"@type": "Answer", "text": "Вставьте её в конвертер: он покажет дату UTC, местную дату и формат ISO 8601."}}, {"@type": "Question", "name": "Почему в метке 13 цифр?", "acceptedAnswer": {"@type": "Answer", "text": "Она в миллисекундах. Разделите на 1 000 или оставьте автоопределение."}}, {"@type": "Question", "name": "Что случится в 2038 году?", "acceptedAnswer": {"@type": "Answer", "text": "Знаковые 32-битные метки переполнятся 19 января 2038 года в 03:14:07 UTC; 64-битные системы — нет."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Конвертер Unix timestamp","item":"https://calcrely.com/ru/unix-timestamp-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"Конвертер Unix timestamp","url":"https://calcrely.com/ru/unix-timestamp-converter.html","description":"Бесплатный конвертер меток времени Unix: переведите секунды или миллисекунды epoch в читаемую дату UTC и местную (ISO 8601).","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Что такое время epoch?", "acceptedAnswer": {"@type": "Answer", "text": "Число секунд, прошедших с 00:00:00 UTC 1 января 1970 года, без учёта високосных секунд."}}, {"@type": "Question", "name": "Как перевести метку в дату?", "acceptedAnswer": {"@type": "Answer", "text": "Вставьте её в конвертер: он покажет дату UTC, местную дату и формат ISO 8601."}}, {"@type": "Question", "name": "Почему в метке 13 цифр?", "acceptedAnswer": {"@type": "Answer", "text": "Она в миллисекундах. Разделите на 1 000 или оставьте автоопределение."}}, {"@type": "Question", "name": "Что случится в 2038 году?", "acceptedAnswer": {"@type": "Answer", "text": "Знаковые 32-битные метки переполнятся 19 января 2038 года в 03:14:07 UTC; 64-битные системы — нет."}}, {"@type": "Question", "name": "Как сделать метку времени Discord, которая показывается в часовом поясе каждого?", "acceptedAnswer": {"@type": "Answer", "text": "Переведите дату и время в Unix-время в секундах и вставьте как <t:1798833600:F>, подставив своё число. 1798833600 — это 1 января 2027 года, 20:00 UTC (23:00 по Москве). Используйте :R для обратного отсчёта («через 3 часа») или :t только для времени."}}]}</script>
 </body>
 </html>
