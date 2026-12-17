@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg></div>
   <h1>个人贷款计算器</h1>
   <p>很多个人贷款宣传的利率很低，却从放款中扣除一笔发放费。本计算器显示月供和含费用的 APR，让您在同一基础上比较不同报价。</p>
-  <p class="t2-upd"><time datetime="2026-12-13">最后更新：2026年12月13日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -123,6 +123,12 @@
     <div class="rrow"><span>借款总成本（利息 + 费用）</span><b id="plnCost" dir="ltr">—</b></div>
     <p class="b3-msg" id="plnMsg" aria-live="polite" data-v="请输入不少于 100 的金额、0–100% 的利率、1–600 的整数月数以及 0–50% 的费用。"></p>
   </div>
+  <!--plnup-s-->
+  <div class="result pln-sched" id="plnSchedBox">
+    <div class="rtitle">逐年还款计划</div>
+    <div class="table-wrap" style="overflow-x:auto"><table class="pln-tab" style="width:100%;border-collapse:collapse;font-size:.85rem;text-align:center"><thead><tr><th style="padding:4px">年份</th><th style="padding:4px">本金</th><th style="padding:4px">利息</th><th style="padding:4px">剩余本金</th></tr></thead><tbody id="plnSched"></tbody></table></div>
+  </div>
+  <!--/plnup-s-->
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月供 = P × r ÷ (1 − (1 + r)^−n)，其中 r = 年利率 ÷ 12，n = 月数。若费用被扣除，P 为申请金额，到手 P − 费用；若计入本金，P = 金额 + 费用。APR 是使各期还款现值恰好等于到手金额的年利率（迭代求解后 × 12）。</span></p>
 </div>
 
@@ -148,6 +154,7 @@
   <div class="faq-item"><div class="faq-q">为什么 APR 高于利率？</div><div class="faq-a">因为 APR 把发放费等费用分摊到整个期限。5% 费用下，11.5%、36 个月贷款的 APR 约为 15.09%。</div></div>
   <div class="faq-item"><div class="faq-q">怎样拿到所需的全额？</div><div class="faq-a">用金额除以 (1 − 费率)。想在 5% 费用下到手 10,000，需申请约 10,526。</div></div>
   <div class="faq-item"><div class="faq-q">期限越长越划算吗？</div><div class="faq-a">不是。期限长会降低月供，但会增加总利息和借款成本。</div></div>
+  <div class="faq-item"><div class="faq-q">个人贷款每期还款中有多少是利息？</div><div class="faq-a">前期还款大部分是利息，后期大部分是本金。每月利息 = 剩余本金 × 年利率 ÷ 12，固定月供中剩下的部分用于偿还本金。例如：10,000 元、年利率 11.5%、36 期，月供 329.76；第一期利息 95.83、本金 233.93。第 1 年共付利息 997.21、本金 2,959.91；第 3 年利息仅 235.86。计算器下方的逐年还款计划会显示您自己贷款的拆分。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -189,7 +196,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"个人贷款计算器","item":"https://calcrely.com/zh/personal-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-13","name":"个人贷款计算器","url":"https://calcrely.com/zh/personal-loan-calculator.html","description":"免费个人贷款计算器：输入金额、利率、期限和贷款发放费，即可看到月供、实际到手金额、总利息以及含费用的年化综合费率 APR。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是贷款发放费？", "acceptedAnswer": {"@type": "Answer", "text": "贷款方一次性收取的费用，通常为贷款额的一定百分比，从放款中扣除或计入本金。"}}, {"@type": "Question", "name": "为什么 APR 高于利率？", "acceptedAnswer": {"@type": "Answer", "text": "因为 APR 把发放费等费用分摊到整个期限。5% 费用下，11.5%、36 个月贷款的 APR 约为 15.09%。"}}, {"@type": "Question", "name": "怎样拿到所需的全额？", "acceptedAnswer": {"@type": "Answer", "text": "用金额除以 (1 − 费率)。想在 5% 费用下到手 10,000，需申请约 10,526。"}}, {"@type": "Question", "name": "期限越长越划算吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。期限长会降低月供，但会增加总利息和借款成本。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"个人贷款计算器","item":"https://calcrely.com/zh/personal-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"个人贷款计算器","url":"https://calcrely.com/zh/personal-loan-calculator.html","description":"免费个人贷款计算器：输入金额、利率、期限和贷款发放费，即可看到月供、实际到手金额、总利息以及含费用的年化综合费率 APR。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是贷款发放费？", "acceptedAnswer": {"@type": "Answer", "text": "贷款方一次性收取的费用，通常为贷款额的一定百分比，从放款中扣除或计入本金。"}}, {"@type": "Question", "name": "为什么 APR 高于利率？", "acceptedAnswer": {"@type": "Answer", "text": "因为 APR 把发放费等费用分摊到整个期限。5% 费用下，11.5%、36 个月贷款的 APR 约为 15.09%。"}}, {"@type": "Question", "name": "怎样拿到所需的全额？", "acceptedAnswer": {"@type": "Answer", "text": "用金额除以 (1 − 费率)。想在 5% 费用下到手 10,000，需申请约 10,526。"}}, {"@type": "Question", "name": "期限越长越划算吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。期限长会降低月供，但会增加总利息和借款成本。"}}, {"@type": "Question", "name": "个人贷款每期还款中有多少是利息？", "acceptedAnswer": {"@type": "Answer", "text": "前期还款大部分是利息，后期大部分是本金。每月利息 = 剩余本金 × 年利率 ÷ 12，固定月供中剩下的部分用于偿还本金。例如：10,000 元、年利率 11.5%、36 期，月供 329.76；第一期利息 95.83、本金 233.93。第 1 年共付利息 997.21、本金 2,959.91；第 3 年利息仅 235.86。计算器下方的逐年还款计划会显示您自己贷款的拆分。"}}]}</script>
 </body>
 </html>

@@ -4089,19 +4089,44 @@ function alApr(P, M, n, B){
 }
 function alCalc(){
   if(!$('alPrice')) return;
-  const price = get('alPrice'), down = get('alDown'), B = get('alBalloon'), rate = get('alRate'), yrs = get('alYears'), flat = $('alType').value === 'flat';
-  const ids = ['alMonthly', 'alFinanced', 'alInterest', 'alTotal', 'alApr'], msg = $('alMsg');
-  const P = price - down, n = Math.round(yrs * 12);
-  if(!(price > 0) || down < 0 || B < 0 || !(P > 0) || B >= P || rate < 0 || rate > 50 || !(n >= 1 && n <= 120)){
-    ids.forEach(i => setT(i, '—')); if(msg) msg.textContent = msg.dataset.err || ''; return;
+  /* upgraded 17 Dec 2026: trade-in, amount still owed on it, financed fees, (en) sales tax with full/after-trade-in basis,
+     (ru) differentiated payments, yearly schedule. Every new field defaults to 0, so the original results are unchanged. */
+  const price = get('alPrice'), down = get('alDown'), B = get('alBalloon'), rate = get('alRate'), yrs = get('alYears'), type = $('alType').value;
+  const flat = type === 'flat', diff = type === 'diff', opt = id => $(id) && $(id).value !== '' ? get(id) : 0;
+  const trade = opt('alTrade'), owed = opt('alOwed'), fees = opt('alFees'), taxR = opt('alTax'), after = $('alTaxBase') && $('alTaxBase').value === 'after';
+  const ids = ['alMonthly', 'alFinanced', 'alInterest', 'alTotal', 'alApr', 'alTaxAmt'], msg = $('alMsg'), tb = $('alSched');
+  const tax = taxR > 0 ? Math.max(0, after ? price - trade : price) * taxR / 100 : 0;
+  const P = price - down - (trade - owed) + fees + tax, n = Math.round(yrs * 12), r = rate / 1200;
+  if(!(price > 0) || down < 0 || B < 0 || trade < 0 || owed < 0 || fees < 0 || taxR < 0 || taxR > 30 || !(P > 0) || B >= P || rate < 0 || rate > 50 || !(n >= 1 && n <= 120)){
+    ids.forEach(i => setT(i, '—')); if(tb) tb.innerHTML = ''; if(msg) msg.textContent = msg.dataset.err || ''; return;
   }
   if(msg) msg.textContent = '';
-  let M, interest;
+  let M, interest, first, last;
+  const pp = (P - B) / n;
   if(flat){ interest = P * rate / 100 * (n / 12); M = (P + interest - B) / n; }
-  else { M = alPay(P, rate / 1200, n, B); interest = M * n + B - P; }
-  setT('alMonthly', money(M)); setT('alFinanced', money(P)); setT('alInterest', money(interest));
-  setT('alTotal', money(down + M * n + B));
+  else if(diff){ interest = 0; for(let k = 0; k < n; k++) interest += (P - k * pp) * r; first = pp + P * r; last = pp + (P - (n - 1) * pp) * r; M = (P - B + interest) / n; }
+  else { M = alPay(P, r, n, B); interest = M * n + B - P; }
+  setT('alMonthly', diff ? money(first) + ' → ' + money(last) : money(M)); setT('alFinanced', money(P)); setT('alInterest', money(interest));
+  setT('alTotal', money(price + tax + fees + interest));
   setT('alApr', num(flat ? alApr(P, M, n, B) : rate, 2) + ' %');
+  if($('alTaxAmt')) setT('alTaxAmt', money(tax));
+  if(!tb) return;
+  let bal = P, rows = '', yp = 0, yi = 0;
+  for(let k = 1; k <= n; k++){
+    let i, p;
+    if(flat){ i = interest / n; p = pp; }
+    else if(diff){ i = bal * r; p = pp; }
+    else { i = bal * r; p = M - i; }
+    if(k === n) p += B;
+    bal -= p; yp += p; yi += i;
+    if(k % 12 === 0 || k === n){
+      const b = Math.abs(bal) < 0.005 ? 0 : bal;
+      const w = v => num(Math.round(v), 0);
+      rows += '<tr><td style="padding:3px 4px">' + Math.ceil(k / 12) + '</td><td>' + w(yp) + '</td><td>' + w(yi) + '</td><td>' + w(b) + '</td></tr>';
+      yp = 0; yi = 0;
+    }
+  }
+  tb.innerHTML = rows;
 }
 
 /* IPv4 subnet (RFC 4632 CIDR; RFC 1918 private ranges; RFC 3021 /31 point-to-point links). */
@@ -6182,6 +6207,7 @@ const b17pv = (pay, r, n) => r === 0 ? pay * n : pay * (1 - Math.pow(1 + r, -n))
 function plnCalc(){
   if(!$('pln')) return;
   const ids = ['plnPay', 'plnInt', 'plnFeeAmt', 'plnRecv', 'plnTotal', 'plnCost', 'plnApr'], msg = $('plnMsg');
+  if($('plnSched')) $('plnSched').innerHTML = '';
   const amt = fnV('plnAmt'), rate = fnV('plnRate'), n = fnV('plnTerm'), fee = b16z(fnV('plnFee')), add = $('plnFeeMode').value === 'add';
   if(!fnOk(amt, 100, 1e9) || !fnOk(rate, 0, 100) || !(Number.isInteger(n) && n >= 1 && n <= 600) || !fnOk(fee, 0, 50)) return b4Fail(ids, msg, 'v');
   b4Ok(msg);
@@ -6191,6 +6217,14 @@ function plnCalc(){
   const apr = fee === 0 ? rate : (lo + hi) / 2 * 1200;
   setT('plnPay', fnM(pay)); setT('plnInt', fnM(tot - P)); setT('plnFeeAmt', fnM(fa)); setT('plnRecv', fnM(recv));
   setT('plnTotal', fnM(tot)); setT('plnCost', fnM(tot - recv)); setT('plnApr', fnP(apr, 2));
+
+  const tb = $('plnSched'); if(!tb) return;   /* yearly schedule (17 Dec 2026), whole currency units */
+  const r = rate / 1200, w = v => num(Math.round(v), 0); let bal = P, yp = 0, yi = 0, rows = '';
+  for(let k = 1; k <= n; k++){
+    const i = bal * r, p = pay - i; bal -= p; yp += p; yi += i;
+    if(k % 12 === 0 || k === n){ rows += '<tr><td style="padding:3px 4px">' + Math.ceil(k / 12) + '</td><td>' + w(yp) + '</td><td>' + w(yi) + '</td><td>' + w(Math.abs(bal) < 0.005 ? 0 : bal) + '</td></tr>'; yp = 0; yi = 0; }
+  }
+  tb.innerHTML = rows;
 }
 function hlcCalc(){
   if(!$('hlc')) return;

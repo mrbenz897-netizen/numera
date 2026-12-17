@@ -98,7 +98,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 17v-4l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M3 13h18"/></svg></div>
   <h1>汽车贷款计算器：月供和总成本</h1>
   <p>输入车价、首付、利率和年数。选择利率是固定费率（按全额计息）还是按剩余本金计息，如方案含尾款（气球贷）也可填入。</p>
-  <p class="t2-upd"><time datetime="2026-12-11">最后更新：2026年12月11日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">最后更新：2026年12月17日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">结果仅为一般参考的估算，不构成财务、税务或投资建议。利率、价格和费用因情况而异，做决定前请向银行或合格顾问核实重要数字。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
 
@@ -113,6 +113,11 @@
     <div class="field"><label for="alYears">期限（年）</label><input id="alYears" type="number" value="5" min="1" max="10" step="1"></div>
     <div class="field"><label for="alType">利率类型</label><select id="alType"><option value="reducing" selected>按剩余本金（实际年利率）</option><option value="flat">固定费率（flat）</option></select></div>
     <div class="field"><label for="alBalloon">尾款（气球贷）</label><input id="alBalloon" type="number" value="0" min="0" step="100"></div>
+    <!--alup-f-->
+    <div class="field"><label for="alTrade">旧车置换价值</label><input id="alTrade" type="number" value="0" min="0" step="100"></div>
+    <div class="field"><label for="alOwed">旧车剩余贷款</label><input id="alOwed" type="number" value="0" min="0" step="100"></div>
+    <div class="field"><label for="alFees">计入贷款的费用</label><input id="alFees" type="number" value="0" min="0" step="10"></div>
+    <!--/alup-f-->
   </div>
   <div class="result">
     <div class="rrow"><span>月供</span><b id="alMonthly">—</b></div>
@@ -122,6 +127,12 @@
     <div class="rrow"><span>等效实际年利率</span><b id="alApr">—</b></div>
     <p class="b3-msg" id="alMsg" aria-live="polite" data-err="请检查：首付和尾款须小于车价，利率 0–50%，期限 1–10 年。"></p>
   </div>
+  <!--alup-s-->
+  <div class="result al-sched" id="alSchedBox">
+    <div class="rtitle">逐年还款计划</div>
+    <div class="table-wrap" style="overflow-x:auto"><table class="al-tab" style="width:100%;border-collapse:collapse;font-size:.85rem;text-align:center"><thead><tr><th style="padding:4px">年份</th><th style="padding:4px">本金</th><th style="padding:4px">利息</th><th style="padding:4px">剩余本金</th></tr></thead><tbody id="alSched"></tbody></table></div>
+  </div>
+  <!--/alup-s-->
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>贷款金额 = 车价 − 首付。按剩余本金：月供 = (P − B ÷ (1 + r)ⁿ) × r ÷ (1 − (1 + r)⁻ⁿ)，r = 年利率 ÷ 12。固定费率：利息 = P × 费率 × 年数；月供 = (P + 利息 − B) ÷ 期数。固定费率方案的实际年利率就是得到相同月供的 r。</span></p>
 </div>
 
@@ -147,6 +158,7 @@
   <div class="faq-item"><div class="faq-q">如何把固定费率换算成实际年利率？</div><div class="faq-a">选择“固定费率”输入报价，最后一行即显示等效实际年利率，例如 5 年期 5% 固定费率 ≈ 9.15%。</div></div>
   <div class="faq-item"><div class="faq-q">首付越多越好吗？</div><div class="faq-a">首付越多，贷款金额越少，月供和总利息都会下降。</div></div>
   <div class="faq-item"><div class="faq-q">结果包含保险和手续费吗？</div><div class="faq-a">不包含。请把报价中的保险、上牌和手续费加上。</div></div>
+  <div class="faq-item"><div class="faq-q">旧车置换和手续费会怎样影响车贷月供？</div><div class="faq-a">贷款金额 = 车价 − 首付 − (旧车置换价值 − 旧车剩余贷款) + 计入贷款的费用。例如：车价 100,000，首付 20,000，旧车值 10,000 但还欠 4,000，费用 1,000，则需贷款 75,000；年利率 5%、5 年期，月供 1,415.34，总利息 9,920.55。如果旧车欠款高于其价值，差额会加到新贷款中。逐年还款计划显示每年还了多少本金和利息：本例第 1 年本金 13,541.64，利息 3,442.47。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,7 +200,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"汽车贷款计算器：月供和总成本","item":"https://calcrely.com/zh/car-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"汽车贷款计算器：月供和总成本","url":"https://calcrely.com/zh/car-loan-calculator.html","description":"免费车贷计算器：输入车价、首付、利率和期限，得到月供、总利息和总成本；比较固定费率（flat）与等额本息（按剩余本金计息），并可加入尾款。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是固定费率（flat rate）？", "acceptedAnswer": {"@type": "Answer", "text": "按初始贷款金额在整个期限内计息：利息 = 金额 × 费率 × 年数。利息不会随还款减少，因此实际年利率接近名义费率的两倍。"}}, {"@type": "Question", "name": "如何把固定费率换算成实际年利率？", "acceptedAnswer": {"@type": "Answer", "text": "选择“固定费率”输入报价，最后一行即显示等效实际年利率，例如 5 年期 5% 固定费率 ≈ 9.15%。"}}, {"@type": "Question", "name": "首付越多越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "首付越多，贷款金额越少，月供和总利息都会下降。"}}, {"@type": "Question", "name": "结果包含保险和手续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。请把报价中的保险、上牌和手续费加上。"}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"汽车贷款计算器：月供和总成本","item":"https://calcrely.com/zh/car-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"汽车贷款计算器：月供和总成本","url":"https://calcrely.com/zh/car-loan-calculator.html","description":"免费车贷计算器：输入车价、首付、利率和期限，得到月供、总利息和总成本；比较固定费率（flat）与等额本息（按剩余本金计息），并可加入尾款。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是固定费率（flat rate）？", "acceptedAnswer": {"@type": "Answer", "text": "按初始贷款金额在整个期限内计息：利息 = 金额 × 费率 × 年数。利息不会随还款减少，因此实际年利率接近名义费率的两倍。"}}, {"@type": "Question", "name": "如何把固定费率换算成实际年利率？", "acceptedAnswer": {"@type": "Answer", "text": "选择“固定费率”输入报价，最后一行即显示等效实际年利率，例如 5 年期 5% 固定费率 ≈ 9.15%。"}}, {"@type": "Question", "name": "首付越多越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "首付越多，贷款金额越少，月供和总利息都会下降。"}}, {"@type": "Question", "name": "结果包含保险和手续费吗？", "acceptedAnswer": {"@type": "Answer", "text": "不包含。请把报价中的保险、上牌和手续费加上。"}}, {"@type": "Question", "name": "旧车置换和手续费会怎样影响车贷月供？", "acceptedAnswer": {"@type": "Answer", "text": "贷款金额 = 车价 − 首付 − (旧车置换价值 − 旧车剩余贷款) + 计入贷款的费用。例如：车价 100,000，首付 20,000，旧车值 10,000 但还欠 4,000，费用 1,000，则需贷款 75,000；年利率 5%、5 年期，月供 1,415.34，总利息 9,920.55。如果旧车欠款高于其价值，差额会加到新贷款中。逐年还款计划显示每年还了多少本金和利息：本例第 1 年本金 13,541.64，利息 3,442.47。"}}]}</script>
 </body>
 </html>

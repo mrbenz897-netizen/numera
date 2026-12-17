@@ -100,7 +100,7 @@
   <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 17v-4l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M3 13h18"/></svg></div>
   <h1>حاسبة تمويل السيارات: القسط الشهري والتكلفة الكاملة</h1>
   <p>أدخل سعر السيارة والدفعة الأولى ونسبة الربح وعدد السنوات، واختر هل النسبة ثابتة أم متناقصة، وأضف الدفعة الأخيرة إن كان عرض التمويل فيه دفعة أخيرة.</p>
-  <p class="t2-upd"><time datetime="2026-12-11">آخر تحديث: 11 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
+  <p class="t2-upd"><time datetime="2026-12-17">آخر تحديث: 17 ديسمبر 2026</time> · <a href="how-we-verify.html">مُختبرة بإجابات معروفة</a></p>
 </div>
 <p class="ymyl"><span data-i18n="ymylFin">النتائج تقديرية للمعلومات العامة فقط، وليست نصيحة مالية أو ضريبية أو استثمارية. الأسعار ونسب الفائدة والرسوم تختلف، فتأكد من الأرقام المهمة مع البنك أو مستشار مؤهل قبل اتخاذ أي قرار.</span> <a href="disclaimer.html" data-i18n="ymylMore">اقرأ إخلاء المسؤولية كاملًا</a></p>
 
@@ -115,6 +115,11 @@
     <div class="field"><label for="alYears">المدة (سنوات)</label><input id="alYears" type="number" value="5" min="1" max="10" step="1"></div>
     <div class="field"><label for="alType">نوع النسبة</label><select id="alType"><option value="reducing">متناقصة (APR)</option><option value="flat" selected>ثابتة (Flat)</option></select></div>
     <div class="field"><label for="alBalloon">الدفعة الأخيرة</label><input id="alBalloon" type="number" value="0" min="0" step="100"></div>
+    <!--alup-f-->
+    <div class="field"><label for="alTrade">قيمة سيارتك القديمة (استبدال)</label><input id="alTrade" type="number" value="0" min="0" step="100"></div>
+    <div class="field"><label for="alOwed">المتبقي عليها من قرض</label><input id="alOwed" type="number" value="0" min="0" step="100"></div>
+    <div class="field"><label for="alFees">رسوم تُضاف على التمويل</label><input id="alFees" type="number" value="0" min="0" step="10"></div>
+    <!--/alup-f-->
   </div>
   <div class="result">
     <div class="rrow"><span>القسط الشهري</span><b id="alMonthly">—</b></div>
@@ -124,6 +129,12 @@
     <div class="rrow"><span>النسبة السنوية الفعلية (APR)</span><b id="alApr">—</b></div>
     <p class="b3-msg" id="alMsg" aria-live="polite" data-err="راجع الأرقام: الدفعة الأولى والدفعة الأخيرة أقل من السعر، والنسبة من 0 إلى 50%، والمدة من 1 إلى 10 سنوات."></p>
   </div>
+  <!--alup-s-->
+  <div class="result al-sched" id="alSchedBox">
+    <div class="rtitle">جدول السداد سنة بسنة</div>
+    <div class="table-wrap" style="overflow-x:auto"><table class="al-tab" style="width:100%;border-collapse:collapse;font-size:.85rem;text-align:center"><thead><tr><th style="padding:4px">السنة</th><th style="padding:4px">الأصل</th><th style="padding:4px">الفائدة</th><th style="padding:4px">المتبقي</th></tr></thead><tbody id="alSched"></tbody></table></div>
+  </div>
+  <!--/alup-s-->
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>مبلغ التمويل = السعر − الدفعة الأولى. النسبة المتناقصة: القسط = (P − B ÷ (1 + r)ⁿ) × r ÷ (1 − (1 + r)⁻ⁿ) حيث r = النسبة ÷ 12. النسبة الثابتة: الأرباح = P × النسبة × السنوات، والقسط = (P + الأرباح − B) ÷ عدد الأشهر. والنسبة الفعلية لعرض النسبة الثابتة هي r التي تعطي الأقساط نفسها.</span></p>
 </div>
 
@@ -149,6 +160,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل النسبة الثابتة إلى نسبة فعلية؟</div><div class="faq-a">أدخل العرض واختر «ثابتة»، وسيظهر في آخر سطر ما يعادلها من النسبة الفعلية؛ مثلًا 5% ثابتة لمدة 5 سنوات ≈ 9.15% فعلية.</div></div>
   <div class="faq-item"><div class="faq-q">هل الدفعة الأولى الأكبر أفضل؟</div><div class="faq-a">الدفعة الأولى الأكبر تقلل مبلغ التمويل، فيقل القسط الشهري وإجمالي الأرباح معًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل تشمل النتيجة التأمين والرسوم؟</div><div class="faq-a">لا. أضف التأمين ورسوم التسجيل والرسوم الإدارية من عرضك لتعرف التكلفة الكاملة.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف يؤثر استبدال سيارتي القديمة والرسوم على القسط الشهري؟</div><div class="faq-a">مبلغ التمويل = سعر السيارة − الدفعة الأولى − (قيمة سيارتك القديمة − المتبقي عليها من قرض) + الرسوم المضافة على التمويل. مثال: سيارة بسعر 100,000 ودفعة أولى 20,000 وسيارة قديمة قيمتها 10,000 وعليها 4,000 ورسوم 1,000، فيكون التمويل 75,000؛ وبنسبة 5% متناقصة لمدة 5 سنوات يكون القسط 1,415.34 شهريًا والفائدة 9,920.55. وإذا كان المتبقي على سيارتك القديمة أكبر من قيمتها يُضاف الفرق إلى التمويل الجديد. ويبيّن جدول السداد كم يذهب كل سنة لأصل المبلغ وكم للفائدة: في السنة الأولى من المثال 13,541.64 للأصل و3,442.47 للفائدة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,7 +202,7 @@
 <script defer src="/search.js"></script>
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
-<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة تمويل السيارات: القسط الشهري والتكلفة الكاملة","item":"https://calcrely.com/ar/car-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حاسبة تمويل السيارات: القسط الشهري والتكلفة الكاملة","url":"https://calcrely.com/ar/car-loan-calculator.html","description":"حاسبة تمويل سيارة مجانية: أدخل سعر السيارة والدفعة الأولى والنسبة والمدة لتعرف القسط الشهري وإجمالي الأرباح والتكلفة الكاملة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما النسبة الثابتة في تمويل السيارات؟", "acceptedAnswer": {"@type": "Answer", "text": "النسبة الثابتة تحسب الربح على أصل المبلغ طوال المدة: الربح = المبلغ × النسبة × السنوات، ولا يقل مع السداد، لذلك تكون نسبتها السنوية الفعلية قرابة ضعف الرقم المعلن."}}, {"@type": "Question", "name": "كيف أحوّل النسبة الثابتة إلى نسبة فعلية؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل العرض واختر «ثابتة»، وسيظهر في آخر سطر ما يعادلها من النسبة الفعلية؛ مثلًا 5% ثابتة لمدة 5 سنوات ≈ 9.15% فعلية."}}, {"@type": "Question", "name": "هل الدفعة الأولى الأكبر أفضل؟", "acceptedAnswer": {"@type": "Answer", "text": "الدفعة الأولى الأكبر تقلل مبلغ التمويل، فيقل القسط الشهري وإجمالي الأرباح معًا."}}, {"@type": "Question", "name": "هل تشمل النتيجة التأمين والرسوم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أضف التأمين ورسوم التسجيل والرسوم الإدارية من عرضك لتعرف التكلفة الكاملة."}}]}</script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة تمويل السيارات: القسط الشهري والتكلفة الكاملة","item":"https://calcrely.com/ar/car-loan-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-17","name":"حاسبة تمويل السيارات: القسط الشهري والتكلفة الكاملة","url":"https://calcrely.com/ar/car-loan-calculator.html","description":"حاسبة تمويل سيارة مجانية: أدخل سعر السيارة والدفعة الأولى والنسبة والمدة لتعرف القسط الشهري وإجمالي الأرباح والتكلفة الكاملة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما النسبة الثابتة في تمويل السيارات؟", "acceptedAnswer": {"@type": "Answer", "text": "النسبة الثابتة تحسب الربح على أصل المبلغ طوال المدة: الربح = المبلغ × النسبة × السنوات، ولا يقل مع السداد، لذلك تكون نسبتها السنوية الفعلية قرابة ضعف الرقم المعلن."}}, {"@type": "Question", "name": "كيف أحوّل النسبة الثابتة إلى نسبة فعلية؟", "acceptedAnswer": {"@type": "Answer", "text": "أدخل العرض واختر «ثابتة»، وسيظهر في آخر سطر ما يعادلها من النسبة الفعلية؛ مثلًا 5% ثابتة لمدة 5 سنوات ≈ 9.15% فعلية."}}, {"@type": "Question", "name": "هل الدفعة الأولى الأكبر أفضل؟", "acceptedAnswer": {"@type": "Answer", "text": "الدفعة الأولى الأكبر تقلل مبلغ التمويل، فيقل القسط الشهري وإجمالي الأرباح معًا."}}, {"@type": "Question", "name": "هل تشمل النتيجة التأمين والرسوم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أضف التأمين ورسوم التسجيل والرسوم الإدارية من عرضك لتعرف التكلفة الكاملة."}}, {"@type": "Question", "name": "كيف يؤثر استبدال سيارتي القديمة والرسوم على القسط الشهري؟", "acceptedAnswer": {"@type": "Answer", "text": "مبلغ التمويل = سعر السيارة − الدفعة الأولى − (قيمة سيارتك القديمة − المتبقي عليها من قرض) + الرسوم المضافة على التمويل. مثال: سيارة بسعر 100,000 ودفعة أولى 20,000 وسيارة قديمة قيمتها 10,000 وعليها 4,000 ورسوم 1,000، فيكون التمويل 75,000؛ وبنسبة 5% متناقصة لمدة 5 سنوات يكون القسط 1,415.34 شهريًا والفائدة 9,920.55. وإذا كان المتبقي على سيارتك القديمة أكبر من قيمتها يُضاف الفرق إلى التمويل الجديد. ويبيّن جدول السداد كم يذهب كل سنة لأصل المبلغ وكم للفائدة: في السنة الأولى من المثال 13,541.64 للأصل و3,442.47 للفائدة."}}]}</script>
 </body>
 </html>

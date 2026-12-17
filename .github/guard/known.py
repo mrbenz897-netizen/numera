@@ -206,6 +206,11 @@ V = [
  ('car-loan-calculator.html', {'alType': 'flat'}, {'alMonthly': (80000 + 80000 * 0.05 * 5) / 60, 'alInterest': 20000, 'alApr': 9.15}),
  ('car-loan-calculator.html', {'alType': 'reducing', 'alBalloon': 20000},
   {'alMonthly': (80000 - 20000 / (1 + 5 / 1200) ** 60) * (5 / 1200) / (1 - (1 + 5 / 1200) ** -60)}),
+ # car loan upgrade (17 Dec): trade-in 10,000 with 4,000 owed + 1,000 fees -> 75,000 financed; en sales tax 7 % after trade-in -> 6,300
+ ('car-loan-calculator.html', {'alBalloon': 0, 'alTrade': 10000, 'alOwed': 4000, 'alFees': 1000},
+  {'alFinanced': 75000, 'alMonthly': A(1415.34, 0.02), 'alInterest': A(9920.55, 0.05), 'alTotal': A(110920.55, 0.05)}),
+ ('car-loan-calculator.html', {'alTax': 7, 'alTaxBase': 'after'}, {'alTaxAmt': 6300, 'alFinanced': 81300, 'alMonthly': A(1534.23, 0.02)}),
+ ('personal-loan-calculator.html', {'plnAmt': 10000, 'plnRate': 11.5, 'plnTerm': 36, 'plnFee': 0, 'plnFeeMode': 'deduct'}, {'plnPay': A(329.76, 0.01), 'plnInt': A(329.76 * 36 - 10000, 0.3)}),
  ('ip-subnet-calculator.html', {'ipAddr': '192.168.1.10', 'ipCidr': 24}, {'ipNet': T('192.168.1.0/24'), 'ipBcast': T('192.168.1.255'), 'ipMask': T('255.255.255.0'), 'ipHosts': 254}),
  ('ip-subnet-calculator.html', {'ipAddr': '10.20.30.40/20'}, {'ipNet': T('10.20.16.0/20'), 'ipBcast': T('10.20.31.255'), 'ipMask': T('255.255.240.0'), 'ipHosts': 4094}),
  ('time-zone-converter.html', {'tzFrom': 'Asia/Riyadh', 'tzTo': 'Europe/Berlin', 'tzDate': '2026-12-11T12:00'}, {'tzRes': T('10:00'), 'tzFromOff': T('UTC+3'), 'tzToOff': T('UTC+1')}),
