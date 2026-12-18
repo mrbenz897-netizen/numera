@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Вы платите 12% от зарплаты для PF (полный оклад или не более 25 000 ₹, если работодатель ограничивает) плюс VPF. Работодатель тоже платит 12%, из них 8,33% оклада до 25 000 ₹ идут в EPS, пока вы участник и вам меньше 58; остальное — на ваш EPF. Каждый месяц начисляется годовая ставка ÷ 12 на остаток на начало месяца, проценты зачисляются раз в год. Зарплата растёт каждые 12 месяцев.</span></p>
 </div>
 
+<!--epx-->
+<div class="calc" id="epx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Оценка пенсии EPS</h2></div>
+  <p class="desc">Оцените ежемесячную пенсию по Employees’ Pension Scheme (EPS), куда идут 8,33 % из доли работодателя.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="epxS">Средний оклад + DA за 60 месяцев (₹)</label><input id="epxS" type="number" step="any" min="0" value="25000" inputmode="decimal"></div>
+    <div class="field"><label for="epxY">Пенсионный стаж (лет)</label><input id="epxY" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="epxH">Учитываемая зарплата</label><select id="epxH"><option value="c" selected>С потолком ₹15 000 (стандарт)</option><option value="a">Фактическая (вариант повышенной пенсии)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Пенсия в месяц с 58 лет (₹)</span><span class="big" id="epxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Учтённая зарплата (₹ в месяц)</span><b id="epxW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Учтённый стаж (лет)</span><b id="epxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="epxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Пенсия = учитываемая зарплата × стаж ÷ 70. Потолок зарплаты ₹15 000, если не выбран вариант повышенной пенсии. При стаже от 20 лет добавляются 2 года. Нужно минимум 10 лет стажа; минимальная пенсия ₹1 000.</span></p>
+</div>
+<!--/epx-->
+
 <article class="article"><div class="article-body">
   <h2>Остаток EPF к 58 годам по окладу</h2>
   <p>При значениях по умолчанию (начало в 30 лет, повышение 5%, 8,25%, PF от полного оклада, участник EPS):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Оклад в месяц (₹)</th><th>Ваш взнос в месяц (₹)</th><th>Работодатель в EPF (₹)</th><th>Работодатель в EPS (₹)</th><th>EPF к 58 годам (₹)</th></tr></thead><tbody><tr><td>15 000</td><td dir="ltr">1 800</td><td dir="ltr">550</td><td dir="ltr">1 250</td><td dir="ltr">5 138 183</td></tr><tr><td>20 000</td><td dir="ltr">2 400</td><td dir="ltr">734</td><td dir="ltr">1 666</td><td dir="ltr">7 255 532</td></tr><tr><td>25 000</td><td dir="ltr">3 000</td><td dir="ltr">917</td><td dir="ltr">2 083</td><td dir="ltr">9 569 213</td></tr><tr><td>30 000</td><td dir="ltr">3 600</td><td dir="ltr">1 517</td><td dir="ltr">2 083</td><td dir="ltr">11 998 636</td></tr><tr><td>40 000</td><td dir="ltr">4 800</td><td dir="ltr">2 717</td><td dir="ltr">2 083</td><td dir="ltr">16 858 177</td></tr><tr><td>50 000</td><td dir="ltr">6 000</td><td dir="ltr">3 917</td><td dir="ltr">2 083</td><td dir="ltr">21 717 926</td></tr><tr><td>75 000</td><td dir="ltr">9 000</td><td dir="ltr">6 917</td><td dir="ltr">2 083</td><td dir="ltr">33 866 651</td></tr><tr><td>100 000</td><td dir="ltr">12 000</td><td dir="ltr">9 917</td><td dir="ltr">2 083</td><td dir="ltr">46 014 797</td></tr></tbody></table></div><p>Пример, оклад 30 000 ₹: вы платите 3 600 ₹ в месяц; доля работодателя (3 600 ₹) делится на 2 083 ₹ в EPS и 1 517 ₹ на ваш EPF. За 28 лет вы вносите 2 522 964 ₹, работодатель 1 823 076 ₹, проценты дают 7 652 596 ₹: около 11 998 636 ₹ к 58 годам. С остатком 500 000 ₹ — около 16 600 687 ₹.</p>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Как считается EPF?</div><div class="faq-a">Вы платите 12% от оклада + DA. Работодатель тоже 12%, из них 8,33% оклада до 25 000 ₹ (не более 2 083 ₹) идут в EPS, остальное — на ваш EPF.</div></div>
   <div class="faq-item"><div class="faq-q">Какая ставка EPF?</div><div class="faq-a">8,25% годовых за 2025-26, рекомендована советом EPFO 2 марта 2026 года, как и за 2024-25.</div></div>
   <div class="faq-item"><div class="faq-q">Вся доля работодателя идёт на мой PF?</div><div class="faq-a">Нет, если вы участник EPS: 8,33% оклада до 25 000 ₹ идут в пенсию.</div></div>
+  <div class="faq-item"><div class="faq-q">Какая пенсия EPS после 25 лет стажа?</div><div class="faq-a">С потолком ₹15 000: 25 + 2 бонусных года = 27; 15 000 × 27 ÷ 70 ≈ ₹5 786 в месяц с 58 лет.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор EPF (Индия, Provident Fund)","item":"https://calcrely.com/ru/epf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор EPF (Индия, Provident Fund)","url":"https://calcrely.com/ru/epf-calculator.html","description":"Калькулятор EPF для Индии: остаток Provident Fund к пенсии по окладу, текущему остатку, ежегодному повышению и VPF под 8,25%, с долей EPS до потолка 25 000 ₹.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как считается EPF?", "acceptedAnswer": {"@type": "Answer", "text": "Вы платите 12% от оклада + DA. Работодатель тоже 12%, из них 8,33% оклада до 25 000 ₹ (не более 2 083 ₹) идут в EPS, остальное — на ваш EPF."}}, {"@type": "Question", "name": "Какая ставка EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25% годовых за 2025-26, рекомендована советом EPFO 2 марта 2026 года, как и за 2024-25."}}, {"@type": "Question", "name": "Вся доля работодателя идёт на мой PF?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, если вы участник EPS: 8,33% оклада до 25 000 ₹ идут в пенсию."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как считается EPF?", "acceptedAnswer": {"@type": "Answer", "text": "Вы платите 12% от оклада + DA. Работодатель тоже 12%, из них 8,33% оклада до 25 000 ₹ (не более 2 083 ₹) идут в EPS, остальное — на ваш EPF."}}, {"@type": "Question", "name": "Какая ставка EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25% годовых за 2025-26, рекомендована советом EPFO 2 марта 2026 года, как и за 2024-25."}}, {"@type": "Question", "name": "Вся доля работодателя идёт на мой PF?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, если вы участник EPS: 8,33% оклада до 25 000 ₹ идут в пенсию."}}, {"@type": "Question", "name": "Какая пенсия EPS после 25 лет стажа?", "acceptedAnswer": {"@type": "Answer", "text": "С потолком ₹15 000: 25 + 2 бонусных года = 27; 15 000 × 27 ÷ 70 ≈ ₹5 786 в месяц с 58 лет."}}]}</script>
 </body>
 </html>

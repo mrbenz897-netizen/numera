@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Todo mês o capital cresce a rentabilidade anual ÷ 12 e depois sai a retirada (ou antes, no início do mês). Com aumento, a retirada sobe a cada 12 meses. Duração = número de retiradas mensais completas. Retirada sem mexer no capital = rendimento mensal do capital inicial. Sem impostos; rentabilidade não garantida.</span></p>
 </div>
 
+<!--swx-->
+<div class="calc" id="swx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Capital necessário para um saque mensal (SWP)</h2></div>
+  <p class="desc">Planeje ao contrário: de quanto capital você precisa para sacar um valor fixo todo mês pelos anos escolhidos?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="swxW">Saque mensal desejado (₹)</label><input id="swxW" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="swxY">Por quantos anos</label><input id="swxY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="swxR">Retorno esperado (% ao ano)</label><input id="swxR" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="swxG">Aumento anual do saque (%)</label><input id="swxG" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Capital necessário (₹)</span><span class="big" id="swxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Capital que nunca acaba, sem aumento (₹)</span><b id="swxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total sacado (₹)</span><b id="swxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="swxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Capital = valor presente de todos os saques à taxa mensal (retorno ÷ 12), com saques no fim do mês e reajuste uma vez por ano. Um capital igual a saque ÷ taxa mensal paga esse valor para sempre. Retornos não são garantidos.</span></p>
+</div>
+<!--/swx-->
+
 <article class="article"><div class="article-body">
   <h2>Quanto tempo dura 1 milhão?</h2>
   <p>A 8% ao ano, retirada no fim do mês:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Retirada mensal</th><th>1 milhão dura</th><th>Resta após 10 anos</th></tr></thead><tbody><tr><td>5.000</td><td dir="ltr">nunca</td><td dir="ltr">1.304.910</td></tr><tr><td>6.000</td><td dir="ltr">nunca</td><td dir="ltr">1.121.964</td></tr><tr><td>7.500</td><td dir="ltr">27 ano(s) 6 mês(es)</td><td dir="ltr">847.545</td></tr><tr><td>10.000</td><td dir="ltr">13 ano(s) 9 mês(es)</td><td dir="ltr">390.180</td></tr><tr><td>12.500</td><td dir="ltr">9 ano(s) 6 mês(es)</td><td dir="ltr">0</td></tr><tr><td>15.000</td><td dir="ltr">7 ano(s) 4 mês(es)</td><td dir="ltr">0</td></tr><tr><td>20.000</td><td dir="ltr">5 ano(s) 1 mês(es)</td><td dir="ltr">0</td></tr></tbody></table></div><p>Exemplo: 1.000.000 com 10.000 por mês dura 13 anos e 9 meses; restam 390.180 após 10 anos. Para 10 anos exatos: 12.133 por mês; 6.667 por mês sem mexer no capital.</p>
@@ -148,6 +169,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Quanto tempo dura 1 milhão retirando 10.000 por mês?</div><div class="faq-a">A 8% ao ano, cerca de 13 anos e 9 meses.</div></div>
   <div class="faq-item"><div class="faq-q">Quanto retirar sem mexer no capital?</div><div class="faq-a">O rendimento mensal: a 8% ao ano, 6.667 por mês de 1.000.000.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto capital preciso para ₹30.000 por mês por 20 anos?</div><div class="faq-a">A 8 % ao ano, cerca de ₹35,9 lakh acabam exatamente em 20 anos; ₹45 lakh pagariam ₹30.000 por mês para sempre. Com aumento anual de 5 %, são cerca de ₹52,2 lakh.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de retirada mensal","item":"https://calcrely.com/pt/swp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de retirada mensal","url":"https://calcrely.com/pt/swp-calculator.html","description":"Calculadora de retirada mensal: capital, retirada e rentabilidade — capital restante, total retirado, quanto tempo o dinheiro dura e retirada para o prazo, com inflação.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto tempo dura 1 milhão retirando 10.000 por mês?", "acceptedAnswer": {"@type": "Answer", "text": "A 8% ao ano, cerca de 13 anos e 9 meses."}}, {"@type": "Question", "name": "Quanto retirar sem mexer no capital?", "acceptedAnswer": {"@type": "Answer", "text": "O rendimento mensal: a 8% ao ano, 6.667 por mês de 1.000.000."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto tempo dura 1 milhão retirando 10.000 por mês?", "acceptedAnswer": {"@type": "Answer", "text": "A 8% ao ano, cerca de 13 anos e 9 meses."}}, {"@type": "Question", "name": "Quanto retirar sem mexer no capital?", "acceptedAnswer": {"@type": "Answer", "text": "O rendimento mensal: a 8% ao ano, 6.667 por mês de 1.000.000."}}, {"@type": "Question", "name": "Quanto capital preciso para ₹30.000 por mês por 20 anos?", "acceptedAnswer": {"@type": "Answer", "text": "A 8 % ao ano, cerca de ₹35,9 lakh acabam exatamente em 20 anos; ₹45 lakh pagariam ₹30.000 por mês para sempre. Com aumento anual de 5 %, são cerca de ₹52,2 lakh."}}]}</script>
 </body>
 </html>

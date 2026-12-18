@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>个人缴存 PF 工资的 12%（全部基本工资，或雇主设上限时最多 25,000 ₹），另加 VPF。雇主也缴 12%，其中最高 25,000 ₹ 基本工资的 8.33% 在您参加 EPS 且未满 58 岁时进入 EPS，其余进入 EPF。每月按年利率 ÷ 12 对月初余额计息，利息每年入账一次。工资每 12 个月按所填比例上涨。</span></p>
 </div>
 
+<!--epx-->
+<div class="calc" id="epx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>EPS 养老金估算</h2></div>
+  <p class="desc">估算雇员养老金计划（EPS）每月可领的养老金，雇主缴费中的 8.33% 计入该计划。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="epxS">最近 60 个月平均基本工资 + DA（卢比）</label><input id="epxS" type="number" step="any" min="0" value="25000" inputmode="decimal"></div>
+    <div class="field"><label for="epxY">计入养老金的工龄（年）</label><input id="epxY" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="epxH">计算工资</label><select id="epxH"><option value="c" selected>上限 ₹15,000（标准）</option><option value="a">实际工资（高额养老金选项）</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">58 岁起每月养老金（卢比）</span><span class="big" id="epxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>计算用工资（卢比/月）</span><b id="epxW" dir="ltr">—</b></div>
+    <div class="rrow"><span>计入工龄（年）</span><b id="epxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="epxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>养老金 = 计算工资 × 工龄 ÷ 70。工资上限 ₹15,000，选择高额养老金者除外。工龄满 20 年加计 2 年。至少需 10 年工龄；最低养老金 ₹1,000。</span></p>
+</div>
+<!--/epx-->
+
 <article class="article"><div class="article-body">
   <h2>按基本工资计算的 58 岁 EPF 余额</h2>
   <p>默认设置（30 岁开始、每年加薪 5%、8.25%、按全部基本工资缴存、参加 EPS）：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每月基本工资（₹）</th><th>个人每月缴存（₹）</th><th>雇主缴入 EPF（₹）</th><th>雇主缴入 EPS（₹）</th><th>58 岁时 EPF（₹）</th></tr></thead><tbody><tr><td>15,000</td><td dir="ltr">1,800</td><td dir="ltr">550</td><td dir="ltr">1,250</td><td dir="ltr">5,138,183</td></tr><tr><td>20,000</td><td dir="ltr">2,400</td><td dir="ltr">734</td><td dir="ltr">1,666</td><td dir="ltr">7,255,532</td></tr><tr><td>25,000</td><td dir="ltr">3,000</td><td dir="ltr">917</td><td dir="ltr">2,083</td><td dir="ltr">9,569,213</td></tr><tr><td>30,000</td><td dir="ltr">3,600</td><td dir="ltr">1,517</td><td dir="ltr">2,083</td><td dir="ltr">11,998,636</td></tr><tr><td>40,000</td><td dir="ltr">4,800</td><td dir="ltr">2,717</td><td dir="ltr">2,083</td><td dir="ltr">16,858,177</td></tr><tr><td>50,000</td><td dir="ltr">6,000</td><td dir="ltr">3,917</td><td dir="ltr">2,083</td><td dir="ltr">21,717,926</td></tr><tr><td>75,000</td><td dir="ltr">9,000</td><td dir="ltr">6,917</td><td dir="ltr">2,083</td><td dir="ltr">33,866,651</td></tr><tr><td>100,000</td><td dir="ltr">12,000</td><td dir="ltr">9,917</td><td dir="ltr">2,083</td><td dir="ltr">46,014,797</td></tr></tbody></table></div><p>示例：基本工资 30,000 ₹，个人每月缴 3,600 ₹；雇主的 3,600 ₹ 中 2,083 ₹ 进入 EPS，1,517 ₹ 进入 EPF。28 年间个人缴存 2,522,964 ₹，雇主 1,823,076 ₹，利息 7,652,596 ₹，58 岁时约 11,998,636 ₹。若已有 500,000 ₹ 余额，约 16,600,687 ₹。</p>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">EPF 如何计算？</div><div class="faq-a">个人缴基本工资 + DA 的 12%。雇主也缴 12%，其中最高 25,000 ₹ 基本工资的 8.33%（每月最多 2,083 ₹）进入 EPS，其余进入 EPF。</div></div>
   <div class="faq-item"><div class="faq-q">EPF 利率是多少？</div><div class="faq-a">2025-26 年度为 8.25%，由 EPFO 理事会于 2026 年 3 月 2 日建议，与 2024-25 年度相同。</div></div>
   <div class="faq-item"><div class="faq-q">雇主的 12% 是否全部进入我的 PF？</div><div class="faq-a">如参加 EPS 则不是：最高 25,000 ₹ 基本工资的 8.33% 进入养老金。</div></div>
+  <div class="faq-item"><div class="faq-q">工作 25 年 EPS 养老金有多少？</div><div class="faq-a">按 ₹15,000 上限：25 年 + 2 年加计 = 27，15,000 × 27 ÷ 70 ≈ 每月 ₹5,786，58 岁起领取。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度公积金（EPF）计算器","item":"https://calcrely.com/zh/epf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度公积金（EPF）计算器","url":"https://calcrely.com/zh/epf-calculator.html","description":"印度公积金（EPF）计算器：按基本工资、现有余额、每年加薪和 VPF，以 8.25% 利率计算退休时余额，并按 25,000 ₹ 新上限拆分 EPS 养老金部分。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "EPF 如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "个人缴基本工资 + DA 的 12%。雇主也缴 12%，其中最高 25,000 ₹ 基本工资的 8.33%（每月最多 2,083 ₹）进入 EPS，其余进入 EPF。"}}, {"@type": "Question", "name": "EPF 利率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2025-26 年度为 8.25%，由 EPFO 理事会于 2026 年 3 月 2 日建议，与 2024-25 年度相同。"}}, {"@type": "Question", "name": "雇主的 12% 是否全部进入我的 PF？", "acceptedAnswer": {"@type": "Answer", "text": "如参加 EPS 则不是：最高 25,000 ₹ 基本工资的 8.33% 进入养老金。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "EPF 如何计算？", "acceptedAnswer": {"@type": "Answer", "text": "个人缴基本工资 + DA 的 12%。雇主也缴 12%，其中最高 25,000 ₹ 基本工资的 8.33%（每月最多 2,083 ₹）进入 EPS，其余进入 EPF。"}}, {"@type": "Question", "name": "EPF 利率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "2025-26 年度为 8.25%，由 EPFO 理事会于 2026 年 3 月 2 日建议，与 2024-25 年度相同。"}}, {"@type": "Question", "name": "雇主的 12% 是否全部进入我的 PF？", "acceptedAnswer": {"@type": "Answer", "text": "如参加 EPS 则不是：最高 25,000 ₹ 基本工资的 8.33% 进入养老金。"}}, {"@type": "Question", "name": "工作 25 年 EPS 养老金有多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 ₹15,000 上限：25 年 + 2 年加计 = 27，15,000 × 27 ÷ 70 ≈ 每月 ₹5,786，58 岁起领取。"}}]}</script>
 </body>
 </html>

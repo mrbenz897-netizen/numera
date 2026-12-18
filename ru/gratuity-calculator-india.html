@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Заработок = оклад + DA + max(0, надбавки − 50 % общего вознаграждения). Засчитанные годы = полные годы плюс один, если дополнительных месяцев больше шести. Gratuity = заработок ÷ 26 × 15 × засчитанные годы, не более 2 000 000 ₹. Постоянному работнику нужно 5 лет непрерывного стажа, по срочному договору — 1 год; при смерти или инвалидности минимума нет.</span></p>
 </div>
 
+<!--gyx-->
+<div class="calc" id="gyx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Gratuity, если работодатель не подпадает под закон</h2></div>
+  <p class="desc">Не каждый работодатель подпадает под Payment of Gratuity Act. Сравните обычную формулу вне закона с формулой закона.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gyxS">Средний оклад + DA за 10 месяцев (₹)</label><input id="gyxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="gyxY">Полных лет стажа</label><input id="gyxY" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="gyxM">Дополнительные месяцы (0–11)</label><input id="gyxM" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Gratuity вне закона (₹)</span><span class="big" id="gyxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gratuity по закону (₹)</span><b id="gyxC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Разница (₹)</span><b id="gyxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gyxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Вне закона необлагаемая формула: ½ среднемесячной зарплаты × полные годы (15/30, лишние месяцы не учитываются). По закону: 15/26 × последняя зарплата × годы, 6 и более месяцев считаются полным годом. Здесь обе ограничены ₹20 лакхами.</span></p>
+</div>
+<!--/gyx-->
+
 <article class="article"><div class="article-body">
   <h2>Формула 15/26</h2>
   <p>Закон устанавливает 15 дней заработка за полный год; при помесячной оплате это месячный заработок, делённый на 26 (рабочих дней) и умноженный на 15. При последнем заработке 50 000 ₹ и 10 годах: 50 000 ÷ 26 × 15 × 10 = 288 462 ₹. 5 лет и 7 месяцев засчитываются как 6 лет, 5 лет и 6 месяцев — как 5.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Месячный заработок (₹)</th><th>5 лет (₹)</th><th>10 лет (₹)</th><th>20 лет (₹)</th><th>30 лет (₹)</th></tr></thead><tbody><tr><td>20 000</td><td dir="ltr">57 692</td><td dir="ltr">115 385</td><td dir="ltr">230 769</td><td dir="ltr">346 154</td></tr><tr><td>30 000</td><td dir="ltr">86 538</td><td dir="ltr">173 077</td><td dir="ltr">346 154</td><td dir="ltr">519 231</td></tr><tr><td>50 000</td><td dir="ltr">144 231</td><td dir="ltr">288 462</td><td dir="ltr">576 923</td><td dir="ltr">865 385</td></tr><tr><td>75 000</td><td dir="ltr">216 346</td><td dir="ltr">432 692</td><td dir="ltr">865 385</td><td dir="ltr">1 298 077</td></tr><tr><td>100 000</td><td dir="ltr">288 462</td><td dir="ltr">576 923</td><td dir="ltr">1 153 846</td><td dir="ltr">1 730 769</td></tr></tbody></table></div>
@@ -144,6 +164,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Как рассчитывается gratuity в Индии?</div><div class="faq-a">Gratuity = последний месячный заработок (оклад + DA) ÷ 26 × 15 × годы стажа; остаток больше шести месяцев — полный год, потолок 20 лакхов ₹.</div></div>
   <div class="faq-item"><div class="faq-q">Кто получает её уже через год?</div><div class="faq-a">Работники по срочному договору после года работы по нему. Постоянным по-прежнему нужно 5 лет, кроме случаев смерти или инвалидности.</div></div>
+  <div class="faq-item"><div class="faq-q">Как считается gratuity, если работодатель не подпадает под закон?</div><div class="faq-a">Обычно половина среднемесячной зарплаты за каждый полный год: ₹50 000 × 15/30 × 10 = ₹2,5 лакха, против примерно ₹3,17 лакха по закону за 10 лет 7 месяцев.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -186,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор gratuity Индия","item":"https://calcrely.com/ru/gratuity-calculator-india.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор gratuity Индия","url":"https://calcrely.com/ru/gratuity-calculator-india.html","description":"Калькулятор gratuity в Индии по Code on Social Security 2020: последний заработок ÷ 26 × 15 × годы, правило 50 %, 1 год для срочных договоров, потолок 20 лакхов ₹.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается gratuity в Индии?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = последний месячный заработок (оклад + DA) ÷ 26 × 15 × годы стажа; остаток больше шести месяцев — полный год, потолок 20 лакхов ₹."}}, {"@type": "Question", "name": "Кто получает её уже через год?", "acceptedAnswer": {"@type": "Answer", "text": "Работники по срочному договору после года работы по нему. Постоянным по-прежнему нужно 5 лет, кроме случаев смерти или инвалидности."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитывается gratuity в Индии?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = последний месячный заработок (оклад + DA) ÷ 26 × 15 × годы стажа; остаток больше шести месяцев — полный год, потолок 20 лакхов ₹."}}, {"@type": "Question", "name": "Кто получает её уже через год?", "acceptedAnswer": {"@type": "Answer", "text": "Работники по срочному договору после года работы по нему. Постоянным по-прежнему нужно 5 лет, кроме случаев смерти или инвалидности."}}, {"@type": "Question", "name": "Как считается gratuity, если работодатель не подпадает под закон?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно половина среднемесячной зарплаты за каждый полный год: ₹50 000 × 15/30 × 10 = ₹2,5 лакха, против примерно ₹3,17 лакха по закону за 10 лет 7 месяцев."}}]}</script>
 </body>
 </html>

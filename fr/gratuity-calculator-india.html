@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Salaire = base + DA + max(0, indemnités − 50 % de la rémunération totale). Années retenues = années complètes, plus une si les mois supplémentaires dépassent six. Gratuity = salaire ÷ 26 × 15 × années retenues, plafonnée à 2 000 000 ₹. Un salarié permanent doit avoir 5 ans de service continu, un salarié en CDD 1 an au titre du contrat ; aucune durée minimale en cas de décès ou d’invalidité.</span></p>
 </div>
 
+<!--gyx-->
+<div class="calc" id="gyx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Gratuity si l’employeur n’est pas couvert par la loi</h2></div>
+  <p class="desc">Tous les employeurs ne relèvent pas du Payment of Gratuity Act. Comparez la formule habituelle hors loi et la formule légale.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gyxS">Salaire de base + DA moyen, 10 derniers mois (₹)</label><input id="gyxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="gyxY">Années de service complètes</label><input id="gyxY" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="gyxM">Mois supplémentaires (0–11)</label><input id="gyxM" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Gratuity hors loi (₹)</span><span class="big" id="gyxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gratuity selon la loi (₹)</span><b id="gyxC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Différence (₹)</span><b id="gyxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gyxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Hors loi, la formule exonérée est ½ mois de salaire moyen × années complètes (15/30, mois restants ignorés). Selon la loi : 15/26 × dernier salaire × années, 6 mois restants ou plus comptant pour une année. Les deux sont limités ici à ₹20 lakh.</span></p>
+</div>
+<!--/gyx-->
+
 <article class="article"><div class="article-body">
   <h2>La formule 15/26</h2>
   <p>La loi prévoit 15 jours de salaire par année complète ; pour un salarié mensualisé, ces 15 jours valent le salaire mensuel divisé par 26 (jours ouvrés) multiplié par 15. Avec un dernier salaire de 50 000 ₹ et 10 ans : 50 000 ÷ 26 × 15 × 10 = 288 462 ₹. 5 ans et 7 mois comptent pour 6 ans, 5 ans et 6 mois pour 5.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salaire mensuel (₹)</th><th>5 ans (₹)</th><th>10 ans (₹)</th><th>20 ans (₹)</th><th>30 ans (₹)</th></tr></thead><tbody><tr><td>20 000</td><td dir="ltr">57 692</td><td dir="ltr">115 385</td><td dir="ltr">230 769</td><td dir="ltr">346 154</td></tr><tr><td>30 000</td><td dir="ltr">86 538</td><td dir="ltr">173 077</td><td dir="ltr">346 154</td><td dir="ltr">519 231</td></tr><tr><td>50 000</td><td dir="ltr">144 231</td><td dir="ltr">288 462</td><td dir="ltr">576 923</td><td dir="ltr">865 385</td></tr><tr><td>75 000</td><td dir="ltr">216 346</td><td dir="ltr">432 692</td><td dir="ltr">865 385</td><td dir="ltr">1 298 077</td></tr><tr><td>100 000</td><td dir="ltr">288 462</td><td dir="ltr">576 923</td><td dir="ltr">1 153 846</td><td dir="ltr">1 730 769</td></tr></tbody></table></div>
@@ -144,6 +164,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Comment calculer la gratuity en Inde ?</div><div class="faq-a">Gratuity = dernier salaire mensuel (base + DA) ÷ 26 × 15 × années de service ; une fraction de plus de six mois compte pour une année, plafond 20 lakh ₹.</div></div>
   <div class="faq-item"><div class="faq-q">Qui y a droit après un an ?</div><div class="faq-a">Les salariés en contrat à durée déterminée, après un an au titre du contrat. Les permanents doivent toujours avoir 5 ans, sauf décès ou invalidité.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment calculer la gratuity si l’employeur n’est pas couvert par la loi ?</div><div class="faq-a">En général un demi-mois de salaire moyen par année complète : ₹50 000 × 15/30 × 10 = ₹2,5 lakh, contre environ ₹3,17 lakh selon la loi pour 10 ans et 7 mois.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -186,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul gratuity Inde","item":"https://calcrely.com/fr/gratuity-calculator-india.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calcul gratuity Inde","url":"https://calcrely.com/fr/gratuity-calculator-india.html","description":"Calcul de la gratuity en Inde selon le Code on Social Security 2020 : dernier salaire ÷ 26 × 15 × années, règle des 50 %, 1 an pour les CDD, plafond de 20 lakh ₹.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la gratuity en Inde ?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = dernier salaire mensuel (base + DA) ÷ 26 × 15 × années de service ; une fraction de plus de six mois compte pour une année, plafond 20 lakh ₹."}}, {"@type": "Question", "name": "Qui y a droit après un an ?", "acceptedAnswer": {"@type": "Answer", "text": "Les salariés en contrat à durée déterminée, après un an au titre du contrat. Les permanents doivent toujours avoir 5 ans, sauf décès ou invalidité."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer la gratuity en Inde ?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = dernier salaire mensuel (base + DA) ÷ 26 × 15 × années de service ; une fraction de plus de six mois compte pour une année, plafond 20 lakh ₹."}}, {"@type": "Question", "name": "Qui y a droit après un an ?", "acceptedAnswer": {"@type": "Answer", "text": "Les salariés en contrat à durée déterminée, après un an au titre du contrat. Les permanents doivent toujours avoir 5 ans, sauf décès ou invalidité."}}, {"@type": "Question", "name": "Comment calculer la gratuity si l’employeur n’est pas couvert par la loi ?", "acceptedAnswer": {"@type": "Answer", "text": "En général un demi-mois de salaire moyen par année complète : ₹50 000 × 15/30 × 10 = ₹2,5 lakh, contre environ ₹3,17 lakh selon la loi pour 10 ans et 7 mois."}}]}</script>
 </body>
 </html>

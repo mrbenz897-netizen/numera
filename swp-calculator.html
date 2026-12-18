@@ -129,6 +129,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Each month the value grows by the yearly return ÷ 12, then the withdrawal is taken (or first, if you choose the start of the month). With a yearly increase, the withdrawal rises by that percentage every 12 months. Money lasts = the number of full monthly withdrawals before the value runs out. The withdrawal that never touches the capital is the monthly return on the starting value. Returns are not guaranteed: the real value moves with the market.</span></p>
 </div>
 
+<!--swx-->
+<div class="calc" id="swx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Corpus Needed for a Monthly SWP</h2></div>
+  <p class="desc">Plan backwards: how big must your investment be to withdraw a set amount every month for a chosen number of years?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="swxW">Monthly withdrawal you want (₹)</label><input id="swxW" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="swxY">For how many years</label><input id="swxY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="swxR">Expected return (% a year)</label><input id="swxR" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="swxG">Yearly increase in withdrawal (%)</label><input id="swxG" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Corpus needed (₹)</span><span class="big" id="swxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Corpus that never runs out, no yearly increase (₹)</span><b id="swxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total you will withdraw (₹)</span><b id="swxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="swxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Corpus = present value of all withdrawals at the monthly rate (return ÷ 12), with withdrawals at month end and raised once a year. A corpus of withdrawal ÷ monthly rate pays the same amount for ever. Returns are not guaranteed, so keep a margin.</span></p>
+</div>
+<!--/swx-->
+
 <article class="article"><div class="article-body">
   <h2>How long does ₹10 lakh last?</h2>
   <p>At 8% a year, withdrawing at the end of each month:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Monthly withdrawal (₹)</th><th>₹10 lakh lasts</th><th>Value left after 10 years (₹)</th></tr></thead><tbody><tr><td>5,000</td><td dir="ltr">never</td><td dir="ltr">13,04,910</td></tr><tr><td>6,000</td><td dir="ltr">never</td><td dir="ltr">11,21,964</td></tr><tr><td>7,500</td><td dir="ltr">27 yr 6 mo</td><td dir="ltr">8,47,545</td></tr><tr><td>10,000</td><td dir="ltr">13 yr 9 mo</td><td dir="ltr">3,90,180</td></tr><tr><td>12,500</td><td dir="ltr">9 yr 6 mo</td><td dir="ltr">0</td></tr><tr><td>15,000</td><td dir="ltr">7 yr 4 mo</td><td dir="ltr">0</td></tr><tr><td>20,000</td><td dir="ltr">5 yr 1 mo</td><td dir="ltr">0</td></tr></tbody></table></div><p>Example: ₹10,00,000 with ₹10,000 a month lasts 13 years 9 months, and ₹3,90,180 is left after 10 years. To make ₹10,00,000 last exactly 10 years you can take ₹12,133 a month; ₹6,667 a month never touches the capital.</p>
@@ -151,6 +172,7 @@
   <div class="faq-item"><div class="faq-q">How much SWP can I take from ₹10 lakh for 10 years?</div><div class="faq-a">At 8% a year, about ₹12,133 a month, ending at zero after 10 years.</div></div>
   <div class="faq-item"><div class="faq-q">What SWP never touches the capital?</div><div class="faq-a">A withdrawal equal to the monthly return: at 8% a year, ₹6,667 a month from ₹10,00,000.</div></div>
   <div class="faq-item"><div class="faq-q">Is SWP income guaranteed?</div><div class="faq-a">No. Units are sold at market value, so the result changes with the fund’s returns.</div></div>
+  <div class="faq-item"><div class="faq-q">How much corpus do I need for ₹30,000 a month for 20 years?</div><div class="faq-a">At 8 % a year, about ₹35.9 lakh runs out exactly after 20 years; ₹45 lakh would pay ₹30,000 a month for ever. With a 5 % yearly increase you need about ₹52.2 lakh.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -193,6 +215,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"SWP Calculator (Systematic Withdrawal Plan)","item":"https://calcrely.com/swp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"SWP Calculator (Systematic Withdrawal Plan)","url":"https://calcrely.com/swp-calculator.html","description":"SWP calculator for mutual funds: monthly withdrawal, expected return and years — value left, total withdrawn, how long the money lasts and a year-wise table.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long will ₹10 lakh last with ₹10,000 SWP?", "acceptedAnswer": {"@type": "Answer", "text": "At 8% a year, about 13 years 9 months; at 6% it runs out sooner."}}, {"@type": "Question", "name": "How much SWP can I take from ₹10 lakh for 10 years?", "acceptedAnswer": {"@type": "Answer", "text": "At 8% a year, about ₹12,133 a month, ending at zero after 10 years."}}, {"@type": "Question", "name": "What SWP never touches the capital?", "acceptedAnswer": {"@type": "Answer", "text": "A withdrawal equal to the monthly return: at 8% a year, ₹6,667 a month from ₹10,00,000."}}, {"@type": "Question", "name": "Is SWP income guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Units are sold at market value, so the result changes with the fund’s returns."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long will ₹10 lakh last with ₹10,000 SWP?", "acceptedAnswer": {"@type": "Answer", "text": "At 8% a year, about 13 years 9 months; at 6% it runs out sooner."}}, {"@type": "Question", "name": "How much SWP can I take from ₹10 lakh for 10 years?", "acceptedAnswer": {"@type": "Answer", "text": "At 8% a year, about ₹12,133 a month, ending at zero after 10 years."}}, {"@type": "Question", "name": "What SWP never touches the capital?", "acceptedAnswer": {"@type": "Answer", "text": "A withdrawal equal to the monthly return: at 8% a year, ₹6,667 a month from ₹10,00,000."}}, {"@type": "Question", "name": "Is SWP income guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Units are sold at market value, so the result changes with the fund’s returns."}}, {"@type": "Question", "name": "How much corpus do I need for ₹30,000 a month for 20 years?", "acceptedAnswer": {"@type": "Answer", "text": "At 8 % a year, about ₹35.9 lakh runs out exactly after 20 years; ₹45 lakh would pay ₹30,000 a month for ever. With a 5 % yearly increase you need about ₹52.2 lakh."}}]}</script>
 </body>
 </html>

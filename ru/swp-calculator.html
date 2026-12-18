@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Каждый месяц капитал растёт на годовую доходность ÷ 12, затем снимается сумма (или до роста, в начале месяца). С увеличением снятие растёт каждые 12 месяцев. Срок = число полных ежемесячных снятий. Снятие без трат капитала = месячный доход на начальный капитал. Налоги не учтены; доходность не гарантирована.</span></p>
 </div>
 
+<!--swx-->
+<div class="calc" id="swx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Капитал для ежемесячного вывода (SWP)</h2></div>
+  <p class="desc">Обратный расчёт: какой капитал нужен, чтобы выводить фиксированную сумму каждый месяц выбранное число лет?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="swxW">Желаемый вывод в месяц (₹)</label><input id="swxW" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="swxY">Сколько лет</label><input id="swxY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="swxR">Ожидаемая доходность (% годовых)</label><input id="swxR" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="swxG">Ежегодное увеличение вывода (%)</label><input id="swxG" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужный капитал (₹)</span><span class="big" id="swxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Неисчерпаемый капитал, без увеличения (₹)</span><b id="swxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Всего будет выведено (₹)</span><b id="swxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="swxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Капитал = приведённая стоимость всех выводов по месячной ставке (доходность ÷ 12), вывод в конце месяца, увеличение раз в год. Капитал = вывод ÷ месячная ставка платит эту сумму бесконечно. Доходность не гарантирована.</span></p>
+</div>
+<!--/swx-->
+
 <article class="article"><div class="article-body">
   <h2>На сколько хватит 1 млн?</h2>
   <p>При 8 % годовых, снятие в конце месяца:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Ежемесячное снятие</th><th>1 млн хватит на</th><th>Остаток через 10 лет</th></tr></thead><tbody><tr><td>5 000</td><td dir="ltr">никогда</td><td dir="ltr">1 304 910</td></tr><tr><td>6 000</td><td dir="ltr">никогда</td><td dir="ltr">1 121 964</td></tr><tr><td>7 500</td><td dir="ltr">27 г. 6 мес.</td><td dir="ltr">847 545</td></tr><tr><td>10 000</td><td dir="ltr">13 г. 9 мес.</td><td dir="ltr">390 180</td></tr><tr><td>12 500</td><td dir="ltr">9 г. 6 мес.</td><td dir="ltr">0</td></tr><tr><td>15 000</td><td dir="ltr">7 г. 4 мес.</td><td dir="ltr">0</td></tr><tr><td>20 000</td><td dir="ltr">5 г. 1 мес.</td><td dir="ltr">0</td></tr></tbody></table></div><p>Пример: 1 000 000 при снятии 10 000 в месяц хватит на 13 лет 9 месяцев; через 10 лет останется 390 180. Ровно на 10 лет: 12 133 в месяц; 6 667 в месяц не трогает капитал.</p>
@@ -148,6 +169,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">На сколько хватит 1 млн при снятии 10 000 в месяц?</div><div class="faq-a">При 8 % годовых примерно на 13 лет 9 месяцев.</div></div>
   <div class="faq-item"><div class="faq-q">Сколько снимать, не трогая капитал?</div><div class="faq-a">Месячный доход: при 8 % годовых 6 667 в месяц с 1 000 000.</div></div>
+  <div class="faq-item"><div class="faq-q">Какой капитал нужен для ₹30 000 в месяц на 20 лет?</div><div class="faq-a">При 8 % годовых около ₹35,9 лакха закончатся ровно через 20 лет; ₹45 лакхов платили бы ₹30 000 в месяц бесконечно. С ежегодным ростом на 5 % нужно около ₹52,2 лакха.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор SWP (план систематического снятия)","item":"https://calcrely.com/ru/swp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор SWP (план систематического снятия)","url":"https://calcrely.com/ru/swp-calculator.html","description":"Калькулятор SWP: ежемесячное снятие с капитала при заданной доходности — остаток, всего снято, на сколько хватит денег и снятие ровно на нужный срок, с инфляцией.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "На сколько хватит 1 млн при снятии 10 000 в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "При 8 % годовых примерно на 13 лет 9 месяцев."}}, {"@type": "Question", "name": "Сколько снимать, не трогая капитал?", "acceptedAnswer": {"@type": "Answer", "text": "Месячный доход: при 8 % годовых 6 667 в месяц с 1 000 000."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "На сколько хватит 1 млн при снятии 10 000 в месяц?", "acceptedAnswer": {"@type": "Answer", "text": "При 8 % годовых примерно на 13 лет 9 месяцев."}}, {"@type": "Question", "name": "Сколько снимать, не трогая капитал?", "acceptedAnswer": {"@type": "Answer", "text": "Месячный доход: при 8 % годовых 6 667 в месяц с 1 000 000."}}, {"@type": "Question", "name": "Какой капитал нужен для ₹30 000 в месяц на 20 лет?", "acceptedAnswer": {"@type": "Answer", "text": "При 8 % годовых около ₹35,9 лакха закончатся ровно через 20 лет; ₹45 лакхов платили бы ₹30 000 в месяц бесконечно. С ежегодным ростом на 5 % нужно около ₹52,2 лакха."}}]}</script>
 </body>
 </html>

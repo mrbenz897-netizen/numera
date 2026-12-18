@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Você contribui com 12% do salário PF (base integral, ou no máximo ₹ 25.000 se o empregador limitar) mais o VPF. O empregador também paga 12%, dos quais 8,33% da base até ₹ 25.000 vão para o EPS enquanto você for filiado e tiver menos de 58 anos; o resto vai para o seu EPF. Cada mês rende os juros anuais ÷ 12 sobre o saldo no início do mês, creditados uma vez por ano. O salário sobe a cada 12 meses.</span></p>
 </div>
 
+<!--epx-->
+<div class="calc" id="epx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Estimativa da pensão EPS</h2></div>
+  <p class="desc">Estime a pensão mensal do Employees’ Pension Scheme (EPS), que recebe 8,33 % da parte do empregador.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="epxS">Salário-base + DA médio, últimos 60 meses (₹)</label><input id="epxS" type="number" step="any" min="0" value="25000" inputmode="decimal"></div>
+    <div class="field"><label for="epxY">Anos de serviço computáveis</label><input id="epxY" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="epxH">Salário considerado</label><select id="epxH"><option value="c" selected>Com teto de ₹15.000 (padrão)</option><option value="a">Salário real (opção de pensão maior)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Pensão mensal a partir dos 58 (₹)</span><span class="big" id="epxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Salário considerado (₹ por mês)</span><b id="epxW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Anos computados</span><b id="epxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="epxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Pensão = salário computável × anos de serviço ÷ 70. Teto de ₹15.000, salvo opção de pensão maior. Com 20 anos ou mais somam-se 2 anos de bônus. São necessários ao menos 10 anos; pensão mínima ₹1.000.</span></p>
+</div>
+<!--/epx-->
+
 <article class="article"><div class="article-body">
   <h2>Saldo do EPF aos 58 pelo salário base</h2>
   <p>Com os valores padrão (início aos 30, aumento de 5%, 8,25%, PF sobre a base integral, filiado ao EPS):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Base por mês (₹)</th><th>Você paga por mês (₹)</th><th>Empregador ao EPF (₹)</th><th>Empregador ao EPS (₹)</th><th>EPF aos 58 (₹)</th></tr></thead><tbody><tr><td>15.000</td><td dir="ltr">1.800</td><td dir="ltr">550</td><td dir="ltr">1.250</td><td dir="ltr">5.138.183</td></tr><tr><td>20.000</td><td dir="ltr">2.400</td><td dir="ltr">734</td><td dir="ltr">1.666</td><td dir="ltr">7.255.532</td></tr><tr><td>25.000</td><td dir="ltr">3.000</td><td dir="ltr">917</td><td dir="ltr">2.083</td><td dir="ltr">9.569.213</td></tr><tr><td>30.000</td><td dir="ltr">3.600</td><td dir="ltr">1.517</td><td dir="ltr">2.083</td><td dir="ltr">11.998.636</td></tr><tr><td>40.000</td><td dir="ltr">4.800</td><td dir="ltr">2.717</td><td dir="ltr">2.083</td><td dir="ltr">16.858.177</td></tr><tr><td>50.000</td><td dir="ltr">6.000</td><td dir="ltr">3.917</td><td dir="ltr">2.083</td><td dir="ltr">21.717.926</td></tr><tr><td>75.000</td><td dir="ltr">9.000</td><td dir="ltr">6.917</td><td dir="ltr">2.083</td><td dir="ltr">33.866.651</td></tr><tr><td>100.000</td><td dir="ltr">12.000</td><td dir="ltr">9.917</td><td dir="ltr">2.083</td><td dir="ltr">46.014.797</td></tr></tbody></table></div><p>Exemplo, base de ₹ 30.000: você paga ₹ 3.600 por mês; a parte do empregador (₹ 3.600) se divide em ₹ 2.083 para o EPS e ₹ 1.517 para o seu EPF. Em 28 anos você contribui com ₹ 2.522.964, o empregador com ₹ 1.823.076 e os juros somam ₹ 7.652.596: cerca de ₹ 11.998.636 aos 58. Com ₹ 500.000 já na conta: cerca de ₹ 16.600.687.</p>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">Como o EPF é calculado?</div><div class="faq-a">Você paga 12% da base + DA. O empregador também paga 12%, dos quais 8,33% da base até ₹ 25.000 (no máximo ₹ 2.083) vão para o EPS e o resto para o seu EPF.</div></div>
   <div class="faq-item"><div class="faq-q">Qual é a taxa do EPF?</div><div class="faq-a">8,25% ao ano para 2025-26, recomendada pelo conselho da EPFO em 2 de março de 2026, igual a 2024-25.</div></div>
   <div class="faq-item"><div class="faq-q">Toda a parte do empregador vai para o meu PF?</div><div class="faq-a">Não, se você for filiado ao EPS: 8,33% da base até ₹ 25.000 vão para a pensão.</div></div>
+  <div class="faq-item"><div class="faq-q">Qual a pensão EPS após 25 anos?</div><div class="faq-a">Com teto de ₹15.000: 25 + 2 anos de bônus = 27; 15.000 × 27 ÷ 70 = cerca de ₹5.786 por mês a partir dos 58.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora EPF Índia (Provident Fund)","item":"https://calcrely.com/pt/epf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora EPF Índia (Provident Fund)","url":"https://calcrely.com/pt/epf-calculator.html","description":"Calculadora EPF Índia: saldo do Provident Fund na aposentadoria pelo salário base, saldo atual, aumento anual e VPF a 8,25%, com a parte do EPS até o teto de ₹ 25.000.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como o EPF é calculado?", "acceptedAnswer": {"@type": "Answer", "text": "Você paga 12% da base + DA. O empregador também paga 12%, dos quais 8,33% da base até ₹ 25.000 (no máximo ₹ 2.083) vão para o EPS e o resto para o seu EPF."}}, {"@type": "Question", "name": "Qual é a taxa do EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25% ao ano para 2025-26, recomendada pelo conselho da EPFO em 2 de março de 2026, igual a 2024-25."}}, {"@type": "Question", "name": "Toda a parte do empregador vai para o meu PF?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se você for filiado ao EPS: 8,33% da base até ₹ 25.000 vão para a pensão."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como o EPF é calculado?", "acceptedAnswer": {"@type": "Answer", "text": "Você paga 12% da base + DA. O empregador também paga 12%, dos quais 8,33% da base até ₹ 25.000 (no máximo ₹ 2.083) vão para o EPS e o resto para o seu EPF."}}, {"@type": "Question", "name": "Qual é a taxa do EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25% ao ano para 2025-26, recomendada pelo conselho da EPFO em 2 de março de 2026, igual a 2024-25."}}, {"@type": "Question", "name": "Toda a parte do empregador vai para o meu PF?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se você for filiado ao EPS: 8,33% da base até ₹ 25.000 vão para a pensão."}}, {"@type": "Question", "name": "Qual a pensão EPS após 25 anos?", "acceptedAnswer": {"@type": "Answer", "text": "Com teto de ₹15.000: 25 + 2 anos de bônus = 27; 15.000 × 27 ÷ 70 = cerca de ₹5.786 por mês a partir dos 58."}}]}</script>
 </body>
 </html>

@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Salário = base + DA + máx(0, adicionais − 50% da remuneração total). Anos considerados = anos completos, mais um se os meses extras passarem de seis. Gratuity = salário ÷ 26 × 15 × anos considerados, até 2.000.000 ₹. O efetivo precisa de 5 anos de serviço contínuo; o contratado por prazo determinado, de 1 ano; não há mínimo em caso de morte ou invalidez.</span></p>
 </div>
 
+<!--gyx-->
+<div class="calc" id="gyx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Gratuity se o empregador não for coberto pela lei</h2></div>
+  <p class="desc">Nem todo empregador está sujeito à Payment of Gratuity Act. Compare a fórmula usual fora da lei com a fórmula legal.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gyxS">Salário-base + DA médio, últimos 10 meses (₹)</label><input id="gyxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="gyxY">Anos completos de serviço</label><input id="gyxY" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="gyxM">Meses extras (0–11)</label><input id="gyxM" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Gratuity fora da lei (₹)</span><span class="big" id="gyxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gratuity pela lei (₹)</span><b id="gyxC" dir="ltr">—</b></div>
+    <div class="rrow"><span>Diferença (₹)</span><b id="gyxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gyxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Fora da lei, a fórmula isenta é ½ mês de salário médio × anos completos (15/30, sem meses avulsos). Pela lei: 15/26 × último salário × anos, e 6 meses ou mais contam como um ano. Ambas limitadas aqui a ₹20 lakh.</span></p>
+</div>
+<!--/gyx-->
+
 <article class="article"><div class="article-body">
   <h2>A fórmula 15/26</h2>
   <p>A lei prevê 15 dias de salário por ano completo; para quem recebe por mês, isso é o salário mensal dividido por 26 (dias úteis) vezes 15. Com último salário de 50.000 ₹ e 10 anos: 50.000 ÷ 26 × 15 × 10 = 288.462 ₹. 5 anos e 7 meses contam como 6; 5 anos e 6 meses, como 5.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salário mensal (₹)</th><th>5 anos (₹)</th><th>10 anos (₹)</th><th>20 anos (₹)</th><th>30 anos (₹)</th></tr></thead><tbody><tr><td>20.000</td><td dir="ltr">57.692</td><td dir="ltr">115.385</td><td dir="ltr">230.769</td><td dir="ltr">346.154</td></tr><tr><td>30.000</td><td dir="ltr">86.538</td><td dir="ltr">173.077</td><td dir="ltr">346.154</td><td dir="ltr">519.231</td></tr><tr><td>50.000</td><td dir="ltr">144.231</td><td dir="ltr">288.462</td><td dir="ltr">576.923</td><td dir="ltr">865.385</td></tr><tr><td>75.000</td><td dir="ltr">216.346</td><td dir="ltr">432.692</td><td dir="ltr">865.385</td><td dir="ltr">1.298.077</td></tr><tr><td>100.000</td><td dir="ltr">288.462</td><td dir="ltr">576.923</td><td dir="ltr">1.153.846</td><td dir="ltr">1.730.769</td></tr></tbody></table></div>
@@ -144,6 +164,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Como calcular a gratuity na Índia?</div><div class="faq-a">Gratuity = último salário mensal (base + DA) ÷ 26 × 15 × anos de serviço; fração acima de seis meses conta como ano, com teto de 20 lakh ₹.</div></div>
   <div class="faq-item"><div class="faq-q">Quem recebe após um ano?</div><div class="faq-a">Empregados com contrato por prazo determinado, após um ano de contrato. Os efetivos continuam precisando de 5 anos, salvo morte ou invalidez.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular a gratuity se o empregador não é coberto pela lei?</div><div class="faq-a">Em geral meio mês de salário médio por ano completo: ₹50.000 × 15/30 × 10 = ₹2,5 lakh, contra cerca de ₹3,17 lakh pela lei com 10 anos e 7 meses.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -186,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora gratuity Índia","item":"https://calcrely.com/pt/gratuity-calculator-india.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora gratuity Índia","url":"https://calcrely.com/pt/gratuity-calculator-india.html","description":"Calculadora de gratuity na Índia pelo Code on Social Security 2020: último salário ÷ 26 × 15 × anos, regra dos 50%, 1 ano para contrato por prazo, teto de 20 lakh ₹.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a gratuity na Índia?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = último salário mensal (base + DA) ÷ 26 × 15 × anos de serviço; fração acima de seis meses conta como ano, com teto de 20 lakh ₹."}}, {"@type": "Question", "name": "Quem recebe após um ano?", "acceptedAnswer": {"@type": "Answer", "text": "Empregados com contrato por prazo determinado, após um ano de contrato. Os efetivos continuam precisando de 5 anos, salvo morte ou invalidez."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calcular a gratuity na Índia?", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = último salário mensal (base + DA) ÷ 26 × 15 × anos de serviço; fração acima de seis meses conta como ano, com teto de 20 lakh ₹."}}, {"@type": "Question", "name": "Quem recebe após um ano?", "acceptedAnswer": {"@type": "Answer", "text": "Empregados com contrato por prazo determinado, após um ano de contrato. Os efetivos continuam precisando de 5 anos, salvo morte ou invalidez."}}, {"@type": "Question", "name": "Como calcular a gratuity se o empregador não é coberto pela lei?", "acceptedAnswer": {"@type": "Answer", "text": "Em geral meio mês de salário médio por ano completo: ₹50.000 × 15/30 × 10 = ₹2,5 lakh, contra cerca de ₹3,17 lakh pela lei com 10 anos e 7 meses."}}]}</script>
 </body>
 </html>

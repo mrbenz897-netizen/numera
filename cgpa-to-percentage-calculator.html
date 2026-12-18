@@ -130,6 +130,31 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Indicative percentage = 9.5 × CGPA; percentage to CGPA = percentage ÷ 9.5. CGPA from grades = average of the grade points (A1 = 10 … D = 4) of the main subjects. German grade = 1 + 3 × (max − CGPA) ÷ (max − lowest pass), cut to one decimal without rounding.</span></p>
 </div>
 
+<!--sga-->
+<div class="calc" id="sga">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>CGPA from Semester SGPAs and Credits</h2></div>
+  <p class="desc">Combine your semester SGPAs into a CGPA, weighted by credits, and see the indicative percentage. Leave unused semesters empty.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sgaS1">Semester 1 SGPA</label><input id="sgaS1" type="number" step="any" min="0" value="8.2" inputmode="decimal"></div>
+    <div class="field"><label for="sgaW1">Semester 1 credits</label><input id="sgaW1" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+    <div class="field"><label for="sgaS2">Semester 2 SGPA</label><input id="sgaS2" type="number" step="any" min="0" value="7.6" inputmode="decimal"></div>
+    <div class="field"><label for="sgaW2">Semester 2 credits</label><input id="sgaW2" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+    <div class="field"><label for="sgaS3">Semester 3 SGPA</label><input id="sgaS3" type="number" step="any" min="0" value="8.8" inputmode="decimal"></div>
+    <div class="field"><label for="sgaW3">Semester 3 credits</label><input id="sgaW3" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="sgaS4">Semester 4 SGPA</label><input id="sgaS4" type="number" step="any" min="0" value="9" inputmode="decimal"></div>
+    <div class="field"><label for="sgaW4">Semester 4 credits</label><input id="sgaW4" type="number" step="any" min="0" value="22" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">CGPA</span><span class="big" id="sgaC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Indicative percentage (× 9.5)</span><b id="sgaP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total credits</span><b id="sgaK" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sgaMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>CGPA = Σ (SGPA × credits) ÷ Σ credits, so heavier semesters count more. Percentage = CGPA × 9.5 (the CBSE-style rule many universities use); some universities use their own formula, so check your transcript rules.</span></p>
+</div>
+<!--/sga-->
+
 <article class="article"><div class="article-body">
   <h2>CBSE grades, grade points and percentage</h2>
   <p>The CBSE grade table for classes IX and X with the indicative percentage of each grade point:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Grade</th><th>Marks range</th><th>Grade point</th><th>Indicative % (9.5 × GP)</th></tr></thead><tbody><tr><td>A1</td><td dir="ltr">91–100</td><td dir="ltr">10.0</td><td dir="ltr">95.0</td></tr><tr><td>A2</td><td dir="ltr">81–90</td><td dir="ltr">9.0</td><td dir="ltr">85.5</td></tr><tr><td>B1</td><td dir="ltr">71–80</td><td dir="ltr">8.0</td><td dir="ltr">76.0</td></tr><tr><td>B2</td><td dir="ltr">61–70</td><td dir="ltr">7.0</td><td dir="ltr">66.5</td></tr><tr><td>C1</td><td dir="ltr">51–60</td><td dir="ltr">6.0</td><td dir="ltr">57.0</td></tr><tr><td>C2</td><td dir="ltr">41–50</td><td dir="ltr">5.0</td><td dir="ltr">47.5</td></tr><tr><td>D</td><td dir="ltr">33–40</td><td dir="ltr">4.0</td><td dir="ltr">38.0</td></tr><tr><td>E1</td><td dir="ltr">21–32</td><td dir="ltr">—</td><td dir="ltr">—</td></tr><tr><td>E2</td><td dir="ltr">0–20</td><td dir="ltr">—</td><td dir="ltr">—</td></tr></tbody></table></div><p>E1 and E2 carry no grade point. CBSE called the 9.5 conversion an <em>indicative</em> equivalence; the grades on the statement remain the official record.</p>
@@ -152,6 +177,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert percentage to CGPA?</div><div class="faq-a">Divide by 9.5: 75% ÷ 9.5 = 7.89.</div></div>
   <div class="faq-item"><div class="faq-q">Is CGPA × 9.5 official?</div><div class="faq-a">CBSE called it an indicative equivalence; your university may use its own rule.</div></div>
   <div class="faq-item"><div class="faq-q">What is CGPA 9 in German grade?</div><div class="faq-a">On a 10-point scale with pass grade 4: 1 + 3 × 1 ÷ 6 = 1.5.</div></div>
+  <div class="faq-item"><div class="faq-q">How is CGPA calculated from SGPA?</div><div class="faq-a">Weight each SGPA by the semester’s credits. SGPAs 8.2 (22 credits), 7.6 (24), 8.8 (20) and 9.0 (22) give 736.8 ÷ 88 = 8.37 CGPA, about 79.5 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -194,6 +220,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"CGPA to Percentage Calculator (CBSE × 9.5)","item":"https://calcrely.com/cgpa-to-percentage-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"CGPA to Percentage Calculator (CBSE × 9.5)","url":"https://calcrely.com/cgpa-to-percentage-calculator.html","description":"CGPA to percentage calculator: CBSE formula 9.5 × CGPA, percentage to CGPA, CGPA from subject grades, and the German grade by the Bavarian formula.","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "For CBSE, multiply by 9.5: CGPA 8.6 × 9.5 = 81.7%."}}, {"@type": "Question", "name": "How do I convert percentage to CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 9.5: 75% ÷ 9.5 = 7.89."}}, {"@type": "Question", "name": "Is CGPA × 9.5 official?", "acceptedAnswer": {"@type": "Answer", "text": "CBSE called it an indicative equivalence; your university may use its own rule."}}, {"@type": "Question", "name": "What is CGPA 9 in German grade?", "acceptedAnswer": {"@type": "Answer", "text": "On a 10-point scale with pass grade 4: 1 + 3 × 1 ÷ 6 = 1.5."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert CGPA to percentage?", "acceptedAnswer": {"@type": "Answer", "text": "For CBSE, multiply by 9.5: CGPA 8.6 × 9.5 = 81.7%."}}, {"@type": "Question", "name": "How do I convert percentage to CGPA?", "acceptedAnswer": {"@type": "Answer", "text": "Divide by 9.5: 75% ÷ 9.5 = 7.89."}}, {"@type": "Question", "name": "Is CGPA × 9.5 official?", "acceptedAnswer": {"@type": "Answer", "text": "CBSE called it an indicative equivalence; your university may use its own rule."}}, {"@type": "Question", "name": "What is CGPA 9 in German grade?", "acceptedAnswer": {"@type": "Answer", "text": "On a 10-point scale with pass grade 4: 1 + 3 × 1 ÷ 6 = 1.5."}}, {"@type": "Question", "name": "How is CGPA calculated from SGPA?", "acceptedAnswer": {"@type": "Answer", "text": "Weight each SGPA by the semester’s credits. SGPAs 8.2 (22 credits), 7.6 (24), 8.8 (20) and 9.0 (22) give 736.8 ÷ 88 = 8.37 CGPA, about 79.5 %."}}]}</script>
 </body>
 </html>

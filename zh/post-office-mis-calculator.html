@@ -122,6 +122,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月利息 = 存款 × 年利率 ÷ 12，5 年内每月支付（共 60 次），不复利；到期返还本金。每次支付四舍五入到卢比。</span></p>
 </div>
 
+<!--mrd-->
+<div class="calc" id="mrd">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>MIS + RD：每月利息再投资</h2></div>
+  <p class="desc">常见邮政储蓄做法：把 MIS 每月利息存入 5 年期 RD。看看 5 年后共有多少。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="mrdA">MIS 存款（卢比）</label><input id="mrdA" type="number" step="any" min="0" value="900000" inputmode="decimal"></div>
+    <div class="field"><label for="mrdR">MIS 年利率（%）</label><input id="mrdR" type="number" step="any" min="0" value="7.4" inputmode="decimal"></div>
+    <div class="field"><label for="mrdQ">RD 年利率（%）</label><input id="mrdQ" type="number" step="any" min="0" value="6.7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">5 年后合计（卢比）</span><span class="big" id="mrdT" dir="ltr">—</span></div>
+    <div class="rrow"><span>每月 MIS 利息 = RD 月存额（卢比）</span><b id="mrdM" dir="ltr">—</b></div>
+    <div class="rrow"><span>RD 到期金额（卢比）</span><b id="mrdD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="mrdMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>月利息 = 存款 × MIS 利率 ÷ 12，存入 RD，并按印度邮政的季度复利计算。合计 = 返还的 MIS 本金 + RD 到期金额。两者利息均需纳税。</span></p>
+</div>
+<!--/mrd-->
+
 <article class="article"><div class="article-body">
   <h2>按金额计算的 MIS 月利息</h2>
   <p>按 7.4% 年利率：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>存款（₹）</th><th>每月（₹）</th><th>每年（₹）</th><th>5 年（₹）</th></tr></thead><tbody><tr><td>100,000</td><td dir="ltr">617</td><td dir="ltr">7,404</td><td dir="ltr">37,020</td></tr><tr><td>200,000</td><td dir="ltr">1,233</td><td dir="ltr">14,796</td><td dir="ltr">73,980</td></tr><tr><td>300,000</td><td dir="ltr">1,850</td><td dir="ltr">22,200</td><td dir="ltr">111,000</td></tr><tr><td>500,000</td><td dir="ltr">3,083</td><td dir="ltr">36,996</td><td dir="ltr">184,980</td></tr><tr><td>900,000</td><td dir="ltr">5,550</td><td dir="ltr">66,600</td><td dir="ltr">333,000</td></tr><tr><td>1,500,000</td><td dir="ltr">9,250</td><td dir="ltr">111,000</td><td dir="ltr">555,000</td></tr></tbody></table></div><p>示例：500,000 卢比每月得到 3,083 卢比，5 年共 184,980 卢比，之后返还 500,000 卢比。个人账户上限 900,000 卢比每月得到 5,550 卢比。</p>
@@ -142,6 +162,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">5 lakh 卢比每月利息多少？</div><div class="faq-a">按 7.4%，每月约 3,083 卢比，5 年共 184,980 卢比。</div></div>
   <div class="faq-item"><div class="faq-q">最多能存多少？</div><div class="faq-a">个人账户 9 lakh 卢比，联名账户 15 lakh 卢比。</div></div>
+  <div class="faq-item"><div class="faq-q">把 MIS 利息存入 RD 会怎样？</div><div class="faq-a">₹9 lakh 按 7.4%，每月利息 ₹5,550 存入 6.7% 的 RD，5 年后约 ₹3,96,088，合计约 ₹12.96 lakh。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -184,6 +205,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度邮政 MIS 计算器（每月收入计划）","item":"https://calcrely.com/zh/post-office-mis-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度邮政 MIS 计算器（每月收入计划）","url":"https://calcrely.com/zh/post-office-mis-calculator.html","description":"印度邮政 MIS 计算器：按 7.4% 年利率计算每月收入计划的月利息、年度和 5 年合计，个人账户最多 9 lakh 卢比，联名最多 15 lakh。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "5 lakh 卢比每月利息多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 7.4%，每月约 3,083 卢比，5 年共 184,980 卢比。"}}, {"@type": "Question", "name": "最多能存多少？", "acceptedAnswer": {"@type": "Answer", "text": "个人账户 9 lakh 卢比，联名账户 15 lakh 卢比。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "5 lakh 卢比每月利息多少？", "acceptedAnswer": {"@type": "Answer", "text": "按 7.4%，每月约 3,083 卢比，5 年共 184,980 卢比。"}}, {"@type": "Question", "name": "最多能存多少？", "acceptedAnswer": {"@type": "Answer", "text": "个人账户 9 lakh 卢比，联名账户 15 lakh 卢比。"}}, {"@type": "Question", "name": "把 MIS 利息存入 RD 会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "₹9 lakh 按 7.4%，每月利息 ₹5,550 存入 6.7% 的 RD，5 年后约 ₹3,96,088，合计约 ₹12.96 lakh。"}}]}</script>
 </body>
 </html>

@@ -120,6 +120,25 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Сумма к погашению = 2 × вложение. Дата погашения = дата вложения + 115 месяцев; если месяц короче, берётся последний день месяца.</span></p>
 </div>
 
+<!--kvx-->
+<div class="calc" id="kvx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>KVP или банковский депозит за те же 115 месяцев</h2></div>
+  <p class="desc">KVP удваивает деньги за 115 месяцев. Сравните с депозитом по вашей ставке за тот же срок.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="kvxA">Сумма (₹)</label><input id="kvxA" type="number" step="any" min="0" value="100000" inputmode="decimal"></div>
+    <div class="field"><label for="kvxR">Ставка депозита (% годовых, ежеквартальная капитализация)</label><input id="kvxR" type="number" step="any" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Преимущество KVP (₹, минус = депозит выгоднее)</span><span class="big" id="kvxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>KVP при погашении (₹)</span><b id="kvxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Депозит через 115 месяцев (₹)</span><b id="kvxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="kvxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>KVP выплачивает 2 × сумму через 115 месяцев (около 7,5 % годовых). Депозит = сумма × (1 + ставка ÷ 4)^(115 ÷ 3). Проценты по обоим облагаются налогом; депозит от ~7,3 % выгоднее KVP.</span></p>
+</div>
+<!--/kvx-->
+
 <article class="article"><div class="article-body">
   <h2>Сумма KVP к погашению</h2>
   <p>В рупиях:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Вложение (₹)</th><th>К погашению (₹)</th><th>Проценты (₹)</th></tr></thead><tbody><tr><td>10 000</td><td dir="ltr">20 000</td><td dir="ltr">10 000</td></tr><tr><td>50 000</td><td dir="ltr">100 000</td><td dir="ltr">50 000</td></tr><tr><td>100 000</td><td dir="ltr">200 000</td><td dir="ltr">100 000</td></tr><tr><td>500 000</td><td dir="ltr">1 000 000</td><td dir="ltr">500 000</td></tr><tr><td>1 000 000</td><td dir="ltr">2 000 000</td><td dir="ltr">1 000 000</td></tr></tbody></table></div><p>100 000 → 200 000; 500 000 → 1 000 000.</p>
@@ -140,6 +159,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">За сколько месяцев удваивается KVP?</div><div class="faq-a">За 115 месяцев (9 лет 7 месяцев).</div></div>
   <div class="faq-item"><div class="faq-q">Можно закрыть досрочно?</div><div class="faq-a">Да, через 2 года 6 месяцев.</div></div>
+  <div class="faq-item"><div class="faq-q">KVP выгоднее банковского депозита?</div><div class="faq-a">Только если ставка депозита ниже ~7,3 %. За 115 месяцев ₹1 лакх превращается в ₹2 00 000 в KVP и около ₹1 94 455 на депозите под 7 % — KVP выгоднее примерно на ₹5 545.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -182,6 +202,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор KVP (Kisan Vikas Patra, Индия)","item":"https://calcrely.com/ru/kvp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор KVP (Kisan Vikas Patra, Индия)","url":"https://calcrely.com/ru/kvp-calculator.html","description":"Калькулятор KVP для Kisan Vikas Patra почты Индии: деньги удваиваются за 115 месяцев под 7,5 % с ежегодной капитализацией. С датой погашения.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "За сколько месяцев удваивается KVP?", "acceptedAnswer": {"@type": "Answer", "text": "За 115 месяцев (9 лет 7 месяцев)."}}, {"@type": "Question", "name": "Можно закрыть досрочно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, через 2 года 6 месяцев."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "За сколько месяцев удваивается KVP?", "acceptedAnswer": {"@type": "Answer", "text": "За 115 месяцев (9 лет 7 месяцев)."}}, {"@type": "Question", "name": "Можно закрыть досрочно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, через 2 года 6 месяцев."}}, {"@type": "Question", "name": "KVP выгоднее банковского депозита?", "acceptedAnswer": {"@type": "Answer", "text": "Только если ставка депозита ниже ~7,3 %. За 115 месяцев ₹1 лакх превращается в ₹2 00 000 в KVP и около ₹1 94 455 на депозите под 7 % — KVP выгоднее примерно на ₹5 545."}}]}</script>
 </body>
 </html>

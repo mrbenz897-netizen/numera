@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Chaque mois le capital croît du rendement annuel ÷ 12, puis le retrait est déduit (ou avant, en début de mois). Avec une hausse, le retrait augmente tous les 12 mois. Durée = nombre de retraits mensuels complets. Retrait sans entamer le capital = gain mensuel du capital de départ. Fiscalité non incluse ; rendements non garantis.</span></p>
 </div>
 
+<!--swx-->
+<div class="calc" id="swx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Capital nécessaire pour un retrait mensuel programmé</h2></div>
+  <p class="desc">Planifiez à rebours : quel capital faut-il pour retirer un montant fixe chaque mois pendant le nombre d’années choisi ?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="swxW">Retrait mensuel souhaité (₹)</label><input id="swxW" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="swxY">Pendant combien d’années</label><input id="swxY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="swxR">Rendement attendu (% par an)</label><input id="swxR" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="swxG">Hausse annuelle du retrait (%)</label><input id="swxG" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Capital nécessaire (₹)</span><span class="big" id="swxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Capital inépuisable, sans hausse (₹)</span><b id="swxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total retiré (₹)</span><b id="swxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="swxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Capital = valeur actuelle de tous les retraits au taux mensuel (rendement ÷ 12), retraits en fin de mois et relevés une fois par an. Un capital égal au retrait ÷ taux mensuel paie ce montant indéfiniment. Les rendements ne sont pas garantis.</span></p>
+</div>
+<!--/swx-->
+
 <article class="article"><div class="article-body">
   <h2>Combien de temps dure 1 million ?</h2>
   <p>À 8 % par an, retrait en fin de mois :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Retrait mensuel</th><th>1 million dure</th><th>Reste après 10 ans</th></tr></thead><tbody><tr><td>5 000</td><td dir="ltr">jamais</td><td dir="ltr">1 304 910</td></tr><tr><td>6 000</td><td dir="ltr">jamais</td><td dir="ltr">1 121 964</td></tr><tr><td>7 500</td><td dir="ltr">27 an(s) 6 mois</td><td dir="ltr">847 545</td></tr><tr><td>10 000</td><td dir="ltr">13 an(s) 9 mois</td><td dir="ltr">390 180</td></tr><tr><td>12 500</td><td dir="ltr">9 an(s) 6 mois</td><td dir="ltr">0</td></tr><tr><td>15 000</td><td dir="ltr">7 an(s) 4 mois</td><td dir="ltr">0</td></tr><tr><td>20 000</td><td dir="ltr">5 an(s) 1 mois</td><td dir="ltr">0</td></tr></tbody></table></div><p>Exemple : 1 000 000 avec 10 000 par mois dure 13 ans et 9 mois ; il reste 390 180 après 10 ans. Pour durer 10 ans : 12 133 par mois ; 6 667 par mois sans entamer le capital.</p>
@@ -148,6 +169,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Combien de temps dure 1 million avec 10 000 par mois ?</div><div class="faq-a">À 8 % par an, environ 13 ans et 9 mois.</div></div>
   <div class="faq-item"><div class="faq-q">Quel retrait sans toucher au capital ?</div><div class="faq-a">Le gain mensuel : à 8 % par an, 6 667 par mois pour 1 000 000.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel capital pour ₹30 000 par mois pendant 20 ans ?</div><div class="faq-a">À 8 % par an, environ ₹35,9 lakh s’épuisent exactement en 20 ans ; ₹45 lakh paieraient ₹30 000 par mois indéfiniment. Avec 5 % de hausse annuelle, il faut environ ₹52,2 lakh.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Simulateur de rachat partiel programmé (retrait mensuel)","item":"https://calcrely.com/fr/swp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Simulateur de rachat partiel programmé (retrait mensuel)","url":"https://calcrely.com/fr/swp-calculator.html","description":"Simulateur de rachat partiel programmé : retrait mensuel, rendement et durée — capital restant, total retiré, combien de temps dure le capital, avec inflation.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de temps dure 1 million avec 10 000 par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "À 8 % par an, environ 13 ans et 9 mois."}}, {"@type": "Question", "name": "Quel retrait sans toucher au capital ?", "acceptedAnswer": {"@type": "Answer", "text": "Le gain mensuel : à 8 % par an, 6 667 par mois pour 1 000 000."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de temps dure 1 million avec 10 000 par mois ?", "acceptedAnswer": {"@type": "Answer", "text": "À 8 % par an, environ 13 ans et 9 mois."}}, {"@type": "Question", "name": "Quel retrait sans toucher au capital ?", "acceptedAnswer": {"@type": "Answer", "text": "Le gain mensuel : à 8 % par an, 6 667 par mois pour 1 000 000."}}, {"@type": "Question", "name": "Quel capital pour ₹30 000 par mois pendant 20 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "À 8 % par an, environ ₹35,9 lakh s’épuisent exactement en 20 ans ; ₹45 lakh paieraient ₹30 000 par mois indéfiniment. Avec 5 % de hausse annuelle, il faut environ ₹52,2 lakh."}}]}</script>
 </body>
 </html>

@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>工资 = 基本工资 + DA + max(0, 津贴 − 总报酬 × 50%)。计算年数 = 满年数，额外月数超过六个月再加一年。Gratuity = 工资 ÷ 26 × 15 × 计算年数，最高 2,000,000 卢比。长期雇员需连续服务 5 年，固定期限合同雇员需 1 年；死亡或伤残不设最低年限。</span></p>
 </div>
 
+<!--gyx-->
+<div class="calc" id="gyx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>雇主不受《酬金法》约束时的离职酬金</h2></div>
+  <p class="desc">并非所有雇主都受印度《酬金支付法》约束。比较法外常用公式与法定公式。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gyxS">最近 10 个月平均基本工资 + DA（卢比）</label><input id="gyxS" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="gyxY">完整服务年数</label><input id="gyxY" type="number" step="1" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="gyxM">额外月数（0–11）</label><input id="gyxM" type="number" step="1" min="0" value="7" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">法外离职酬金（卢比）</span><span class="big" id="gyxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>法定离职酬金（卢比）</span><b id="gyxC" dir="ltr">—</b></div>
+    <div class="rrow"><span>差额（卢比）</span><b id="gyxD" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gyxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>法外免税公式：半个月平均工资 × 完整年数（15/30，零头月份不计）。法定公式：15/26 × 最后工资 × 年数，零头满 6 个月按一年计。此处两者上限均为 ₹20 lakh。</span></p>
+</div>
+<!--/gyx-->
+
 <article class="article"><div class="article-body">
   <h2>15/26 公式</h2>
   <p>法典规定每满一年支付 15 天工资；月薪雇员的 15 天工资 = 月工资 ÷ 26（工作日）× 15。最后工资 50,000 卢比、服务 10 年：50,000 ÷ 26 × 15 × 10 = 288,462 卢比。5 年 7 个月按 6 年计，5 年 6 个月按 5 年计。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>月工资（卢比）</th><th>5 年（卢比）</th><th>10 年（卢比）</th><th>20 年（卢比）</th><th>30 年（卢比）</th></tr></thead><tbody><tr><td>20,000</td><td dir="ltr">57,692</td><td dir="ltr">115,385</td><td dir="ltr">230,769</td><td dir="ltr">346,154</td></tr><tr><td>30,000</td><td dir="ltr">86,538</td><td dir="ltr">173,077</td><td dir="ltr">346,154</td><td dir="ltr">519,231</td></tr><tr><td>50,000</td><td dir="ltr">144,231</td><td dir="ltr">288,462</td><td dir="ltr">576,923</td><td dir="ltr">865,385</td></tr><tr><td>75,000</td><td dir="ltr">216,346</td><td dir="ltr">432,692</td><td dir="ltr">865,385</td><td dir="ltr">1,298,077</td></tr><tr><td>100,000</td><td dir="ltr">288,462</td><td dir="ltr">576,923</td><td dir="ltr">1,153,846</td><td dir="ltr">1,730,769</td></tr></tbody></table></div>
@@ -144,6 +164,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">印度 Gratuity 怎么计算？</div><div class="faq-a">Gratuity = 最后月工资（基本工资 + DA）÷ 26 × 15 × 服务年数；超过六个月按一年计，上限 200 万卢比。</div></div>
   <div class="faq-item"><div class="faq-q">谁工作一年就能领取？</div><div class="faq-a">固定期限合同雇员按合同服务满一年即可。长期雇员仍需 5 年，死亡或伤残除外。</div></div>
+  <div class="faq-item"><div class="faq-q">雇主不受《酬金法》约束时，离职酬金怎么算？</div><div class="faq-a">通常每满一年计半个月平均工资：₹50,000 × 15/30 × 10 = ₹2,50,000；而 10 年 7 个月按法定公式约 ₹3,17,308。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -186,6 +207,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度 Gratuity 计算器","item":"https://calcrely.com/zh/gratuity-calculator-india.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度 Gratuity 计算器","url":"https://calcrely.com/zh/gratuity-calculator-india.html","description":"按 2020 年《社会保障法典》计算印度 Gratuity 离职补偿金：最后工资 ÷ 26 × 15 × 服务年数，50% 工资规则，固定期限合同 1 年，上限 200 万卢比。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "印度 Gratuity 怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = 最后月工资（基本工资 + DA）÷ 26 × 15 × 服务年数；超过六个月按一年计，上限 200 万卢比。"}}, {"@type": "Question", "name": "谁工作一年就能领取？", "acceptedAnswer": {"@type": "Answer", "text": "固定期限合同雇员按合同服务满一年即可。长期雇员仍需 5 年，死亡或伤残除外。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "印度 Gratuity 怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "Gratuity = 最后月工资（基本工资 + DA）÷ 26 × 15 × 服务年数；超过六个月按一年计，上限 200 万卢比。"}}, {"@type": "Question", "name": "谁工作一年就能领取？", "acceptedAnswer": {"@type": "Answer", "text": "固定期限合同雇员按合同服务满一年即可。长期雇员仍需 5 年，死亡或伤残除外。"}}, {"@type": "Question", "name": "雇主不受《酬金法》约束时，离职酬金怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "通常每满一年计半个月平均工资：₹50,000 × 15/30 × 10 = ₹2,50,000；而 10 年 7 个月按法定公式约 ₹3,17,308。"}}]}</script>
 </body>
 </html>

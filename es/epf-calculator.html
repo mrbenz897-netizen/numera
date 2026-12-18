@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Usted aporta el 12 % del salario PF (base completa, o 25.000 ₹ como máximo si el empleador lo limita) más el VPF. El empleador aporta también el 12 %, del que el 8,33 % de la base hasta 25.000 ₹ va al EPS mientras sea afiliado y menor de 58; el resto, a su EPF. Cada mes genera el interés anual ÷ 12 sobre el saldo al inicio del mes, y los intereses se abonan una vez al año. El sueldo sube cada 12 meses.</span></p>
 </div>
 
+<!--epx-->
+<div class="calc" id="epx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Estimación de la pensión EPS</h2></div>
+  <p class="desc">Estima la pensión mensual del Employees’ Pension Scheme (EPS), al que va el 8,33 % de la parte del empleador.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="epxS">Sueldo base + DA medio, últimos 60 meses (₹)</label><input id="epxS" type="number" step="any" min="0" value="25000" inputmode="decimal"></div>
+    <div class="field"><label for="epxY">Años de servicio computables</label><input id="epxY" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+    <div class="field"><label for="epxH">Sueldo considerado</label><select id="epxH"><option value="c" selected>Con tope de ₹15.000 (estándar)</option><option value="a">Sueldo real (opción de pensión mayor)</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Pensión mensual desde los 58 (₹)</span><span class="big" id="epxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Sueldo considerado (₹ al mes)</span><b id="epxW" dir="ltr">—</b></div>
+    <div class="rrow"><span>Años computados</span><b id="epxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="epxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Pensión = sueldo computable × años de servicio ÷ 70. Tope de ₹15.000 salvo la opción de pensión mayor. Con 20 años o más se suman 2 años de bonificación. Se necesitan al menos 10 años; pensión mínima ₹1.000.</span></p>
+</div>
+<!--/epx-->
+
 <article class="article"><div class="article-body">
   <h2>Saldo EPF a los 58 según el sueldo base</h2>
   <p>Con los valores por defecto (inicio a los 30, subida del 5 %, 8,25 %, PF sobre la base completa, afiliado al EPS):</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Base al mes (₹)</th><th>Su aporte al mes (₹)</th><th>Empleador al EPF (₹)</th><th>Empleador al EPS (₹)</th><th>EPF a los 58 (₹)</th></tr></thead><tbody><tr><td>15.000</td><td dir="ltr">1.800</td><td dir="ltr">550</td><td dir="ltr">1.250</td><td dir="ltr">5.138.183</td></tr><tr><td>20.000</td><td dir="ltr">2.400</td><td dir="ltr">734</td><td dir="ltr">1.666</td><td dir="ltr">7.255.532</td></tr><tr><td>25.000</td><td dir="ltr">3.000</td><td dir="ltr">917</td><td dir="ltr">2.083</td><td dir="ltr">9.569.213</td></tr><tr><td>30.000</td><td dir="ltr">3.600</td><td dir="ltr">1.517</td><td dir="ltr">2.083</td><td dir="ltr">11.998.636</td></tr><tr><td>40.000</td><td dir="ltr">4.800</td><td dir="ltr">2.717</td><td dir="ltr">2.083</td><td dir="ltr">16.858.177</td></tr><tr><td>50.000</td><td dir="ltr">6.000</td><td dir="ltr">3.917</td><td dir="ltr">2.083</td><td dir="ltr">21.717.926</td></tr><tr><td>75.000</td><td dir="ltr">9.000</td><td dir="ltr">6.917</td><td dir="ltr">2.083</td><td dir="ltr">33.866.651</td></tr><tr><td>100.000</td><td dir="ltr">12.000</td><td dir="ltr">9.917</td><td dir="ltr">2.083</td><td dir="ltr">46.014.797</td></tr></tbody></table></div><p>Ejemplo, base de 30.000 ₹: aporta 3.600 ₹ al mes; la parte del empleador (3.600 ₹) se divide en 2.083 ₹ para el EPS y 1.517 ₹ para su EPF. En 28 años aporta 2.522.964 ₹, el empleador 1.823.076 ₹ y los intereses 7.652.596 ₹: unos 11.998.636 ₹ a los 58. Con 500.000 ₹ ya en la cuenta: unos 16.600.687 ₹.</p>
@@ -153,6 +173,7 @@
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula el EPF?</div><div class="faq-a">Usted aporta el 12 % de la base + DA. El empleador también, y de ello el 8,33 % de la base hasta 25.000 ₹ (2.083 ₹ como máximo) va al EPS y el resto a su EPF.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cuál es el interés del EPF?</div><div class="faq-a">8,25 % anual para 2025-26, recomendado por la junta de la EPFO el 2 de marzo de 2026, igual que en 2024-25.</div></div>
   <div class="faq-item"><div class="faq-q">¿Todo el aporte del empleador va a mi PF?</div><div class="faq-a">No, si está afiliado al EPS: el 8,33 % de la base hasta 25.000 ₹ va a la pensión.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué pensión EPS tendré tras 25 años?</div><div class="faq-a">Con el tope de ₹15.000: 25 + 2 años de bonificación = 27; 15.000 × 27 ÷ 70 = unos ₹5.786 al mes desde los 58.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -195,6 +216,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora EPF India (Provident Fund)","item":"https://calcrely.com/es/epf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora EPF India (Provident Fund)","url":"https://calcrely.com/es/epf-calculator.html","description":"Calculadora EPF India: saldo del Provident Fund al jubilarse según sueldo base, saldo actual, subida anual y VPF al 8,25 %, con la parte del EPS hasta 25.000 ₹.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el EPF?", "acceptedAnswer": {"@type": "Answer", "text": "Usted aporta el 12 % de la base + DA. El empleador también, y de ello el 8,33 % de la base hasta 25.000 ₹ (2.083 ₹ como máximo) va al EPS y el resto a su EPF."}}, {"@type": "Question", "name": "¿Cuál es el interés del EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25 % anual para 2025-26, recomendado por la junta de la EPFO el 2 de marzo de 2026, igual que en 2024-25."}}, {"@type": "Question", "name": "¿Todo el aporte del empleador va a mi PF?", "acceptedAnswer": {"@type": "Answer", "text": "No, si está afiliado al EPS: el 8,33 % de la base hasta 25.000 ₹ va a la pensión."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el EPF?", "acceptedAnswer": {"@type": "Answer", "text": "Usted aporta el 12 % de la base + DA. El empleador también, y de ello el 8,33 % de la base hasta 25.000 ₹ (2.083 ₹ como máximo) va al EPS y el resto a su EPF."}}, {"@type": "Question", "name": "¿Cuál es el interés del EPF?", "acceptedAnswer": {"@type": "Answer", "text": "8,25 % anual para 2025-26, recomendado por la junta de la EPFO el 2 de marzo de 2026, igual que en 2024-25."}}, {"@type": "Question", "name": "¿Todo el aporte del empleador va a mi PF?", "acceptedAnswer": {"@type": "Answer", "text": "No, si está afiliado al EPS: el 8,33 % de la base hasta 25.000 ₹ va a la pensión."}}, {"@type": "Question", "name": "¿Qué pensión EPS tendré tras 25 años?", "acceptedAnswer": {"@type": "Answer", "text": "Con el tope de ₹15.000: 25 + 2 años de bonificación = 27; 15.000 × 27 ÷ 70 = unos ₹5.786 al mes desde los 58."}}]}</script>
 </body>
 </html>

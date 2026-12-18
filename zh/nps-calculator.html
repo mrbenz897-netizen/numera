@@ -135,6 +135,25 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月缴费 = 基本工资 + DA ×（您的 % + 雇主 %）+ 额外金额，每 12 个月按年增长率提高一次。缴费在每月初存入，按年收益率 ÷ 12 每月增长；现有余额同样增长。退出时一次性领取您选择的比例，其余购买年金，每月养老金 = 年金金额 × 年金利率 ÷ 12。NPS 收益随市场波动，年金利率由保险公司在购买时确定，二者都是假设。</span></p>
 </div>
 
+<!--npx-->
+<div class="calc" id="npx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>NPS 额外 ₹50,000 扣除：能省多少税</h2></div>
+  <p class="desc">第 80CCD(1B) 条允许个人 NPS 缴款在 80C 之外再扣除最多 ₹50,000。看看能省多少税。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="npxC">今年个人 NPS 缴款（卢比）</label><input id="npxC" type="number" step="any" min="0" value="50000" inputmode="decimal"></div>
+    <div class="field"><label for="npxT">您的税率档（旧税制）</label><select id="npxT"><option value="5">5 %</option><option value="20">20 %</option><option value="30" selected>30 %</option></select></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">节省税款，含 4% cess（卢比）</span><span class="big" id="npxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>80CCD(1B) 可扣除金额（卢比）</span><b id="npxE" dir="ltr">—</b></div>
+    <div class="rrow"><span>缴款净成本（卢比）</span><b id="npxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="npxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>节税 = min（缴款，₹50,000）× 税率 × 1.04。仅适用旧税制；新税制下只有雇主按 80CCD(2) 的缴款可扣除，上限为基本工资 + DA 的 14%。</span></p>
+</div>
+<!--/npx-->
+
 <article class="article"><div class="article-body">
   <h2>按工资计算的 NPS 总额和养老金</h2>
   <p>中央政府雇员，缴纳基本工资 + DA 的 10% + 14%，30 岁开始，每年增长 5%，预期收益 10%，60 岁退出，一次性领取 60%，年金利率 6%：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>月基本工资（₹）</th><th>每月 24%（₹）</th><th>60 岁总额（₹）</th><th>60% 一次性（₹）</th><th>每月养老金（₹）</th></tr></thead><tbody><tr><td>20,000</td><td dir="ltr">4,800</td><td dir="ltr">17,246,501</td><td dir="ltr">10,347,901</td><td dir="ltr">34,493</td></tr><tr><td>30,000</td><td dir="ltr">7,200</td><td dir="ltr">25,869,751</td><td dir="ltr">15,521,851</td><td dir="ltr">51,740</td></tr><tr><td>50,000</td><td dir="ltr">12,000</td><td dir="ltr">43,116,252</td><td dir="ltr">25,869,751</td><td dir="ltr">86,233</td></tr><tr><td>75,000</td><td dir="ltr">18,000</td><td dir="ltr">64,674,379</td><td dir="ltr">38,804,627</td><td dir="ltr">129,349</td></tr><tr><td>100,000</td><td dir="ltr">24,000</td><td dir="ltr">86,232,505</td><td dir="ltr">51,739,503</td><td dir="ltr">172,465</td></tr><tr><td>150,000</td><td dir="ltr">36,000</td><td dir="ltr">129,348,757</td><td dir="ltr">77,609,254</td><td dir="ltr">258,698</td></tr></tbody></table></div><p>示例：基本工资 50,000 卢比，起初每月缴入 12,000 卢比。30 年缴费合计 9,567,194 卢比，收益 33,549,058 卢比，60 岁时总额约 43,116,252 卢比：一次性领取 25,869,751 卢比，17,246,501 卢比购买年金，每月约 86,233 卢比。</p><p>私营示例，每月自缴 5,000 卢比：60 岁时约 17,965,105 卢比；一次性领取 80% 即 14,372,084 卢比，3,593,021 卢比购买年金，每月约 17,965 卢比。</p>
@@ -156,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">NPS 每月能领多少养老金？</div><div class="faq-a">每月养老金 = 年金金额 × 年金利率 ÷ 12。示例中（50,000 卢比，10% + 14%，30 年，10%）总额约 43,116,252 卢比，40% 按 6% 计每月约 86,233 卢比。</div></div>
   <div class="faq-item"><div class="faq-q">60 岁时可以领取多少？</div><div class="faq-a">政府部门最多 60%，私营及全体公民最多 80%（PFRDA，2025 年 12 月 19 日）。不超过 8 lakh 卢比可全部领取。</div></div>
   <div class="faq-item"><div class="faq-q">中央政府雇员的缴费比例是多少？</div><div class="faq-a">雇员缴基本工资 + DA 的 10%，政府缴 14%，共 24%，存入 Tier I 账户。</div></div>
+  <div class="faq-item"><div class="faq-q">NPS 额外 ₹50,000 扣除能省多少税？</div><div class="faq-a">30% 档省 ₹15,600（含 cess），20% 档省 ₹10,400，仅限旧税制。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -198,6 +218,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"印度 NPS 养老金计算器（国家养老金体系）","item":"https://calcrely.com/zh/nps-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"印度 NPS 养老金计算器（国家养老金体系）","url":"https://calcrely.com/zh/nps-calculator.html","description":"印度国家养老金体系（NPS）计算器：60 岁时总额、一次性领取和每月养老金，按基本工资 10% + 14% 缴费及 2025 年新的 80/20 退出规则计算。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NPS 每月能领多少养老金？", "acceptedAnswer": {"@type": "Answer", "text": "每月养老金 = 年金金额 × 年金利率 ÷ 12。示例中（50,000 卢比，10% + 14%，30 年，10%）总额约 43,116,252 卢比，40% 按 6% 计每月约 86,233 卢比。"}}, {"@type": "Question", "name": "60 岁时可以领取多少？", "acceptedAnswer": {"@type": "Answer", "text": "政府部门最多 60%，私营及全体公民最多 80%（PFRDA，2025 年 12 月 19 日）。不超过 8 lakh 卢比可全部领取。"}}, {"@type": "Question", "name": "中央政府雇员的缴费比例是多少？", "acceptedAnswer": {"@type": "Answer", "text": "雇员缴基本工资 + DA 的 10%，政府缴 14%，共 24%，存入 Tier I 账户。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "NPS 每月能领多少养老金？", "acceptedAnswer": {"@type": "Answer", "text": "每月养老金 = 年金金额 × 年金利率 ÷ 12。示例中（50,000 卢比，10% + 14%，30 年，10%）总额约 43,116,252 卢比，40% 按 6% 计每月约 86,233 卢比。"}}, {"@type": "Question", "name": "60 岁时可以领取多少？", "acceptedAnswer": {"@type": "Answer", "text": "政府部门最多 60%，私营及全体公民最多 80%（PFRDA，2025 年 12 月 19 日）。不超过 8 lakh 卢比可全部领取。"}}, {"@type": "Question", "name": "中央政府雇员的缴费比例是多少？", "acceptedAnswer": {"@type": "Answer", "text": "雇员缴基本工资 + DA 的 10%，政府缴 14%，共 24%，存入 Tier I 账户。"}}, {"@type": "Question", "name": "NPS 额外 ₹50,000 扣除能省多少税？", "acceptedAnswer": {"@type": "Answer", "text": "30% 档省 ₹15,600（含 cess），20% 档省 ₹10,400，仅限旧税制。"}}]}</script>
 </body>
 </html>

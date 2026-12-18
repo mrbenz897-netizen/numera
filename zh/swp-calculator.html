@@ -128,6 +128,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>每月余额按年化收益 ÷ 12 增长，然后扣除提取额（选择月初则先扣）。设置年增幅时，每 12 个月提取额按该比例增加。可用时长 = 余额耗尽前的完整月提取次数。不动本金的提取额 = 初始本金的月收益。未计税；收益不保证。</span></p>
 </div>
 
+<!--swx-->
+<div class="calc" id="swx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>每月 SWP 所需本金</h2></div>
+  <p class="desc">反向规划：想在选定年数内每月取出固定金额，需要多大的投资本金？</p>
+  <div class="calc-grid">
+    <div class="field"><label for="swxW">每月想取出（卢比）</label><input id="swxW" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="swxY">持续年数</label><input id="swxY" type="number" step="1" min="0" value="20" inputmode="decimal"></div>
+    <div class="field"><label for="swxR">预期年回报（%）</label><input id="swxR" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="swxG">每年提取增加（%）</label><input id="swxG" type="number" step="any" min="0" value="0" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">所需本金（卢比）</span><span class="big" id="swxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>永不耗尽的本金，不增加提取（卢比）</span><b id="swxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>总提取额（卢比）</span><b id="swxT" dir="ltr">—</b></div>
+    <p class="b3-msg" id="swxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>本金 = 按月利率（回报 ÷ 12）折现的全部提取额现值，月末提取，每年调增一次。本金 = 每月提取 ÷ 月利率时，可永久按此金额提取。回报不保证，请留有余地。</span></p>
+</div>
+<!--/swx-->
+
 <article class="article"><div class="article-body">
   <h2>100 万能用多久？</h2>
   <p>年化 8%，月末提取：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>每月提取</th><th>100 万可用</th><th>10 年后剩余</th></tr></thead><tbody><tr><td>5,000</td><td dir="ltr">永不耗尽</td><td dir="ltr">1,304,910</td></tr><tr><td>6,000</td><td dir="ltr">永不耗尽</td><td dir="ltr">1,121,964</td></tr><tr><td>7,500</td><td dir="ltr">27 年 6 个月</td><td dir="ltr">847,545</td></tr><tr><td>10,000</td><td dir="ltr">13 年 9 个月</td><td dir="ltr">390,180</td></tr><tr><td>12,500</td><td dir="ltr">9 年 6 个月</td><td dir="ltr">0</td></tr><tr><td>15,000</td><td dir="ltr">7 年 4 个月</td><td dir="ltr">0</td></tr><tr><td>20,000</td><td dir="ltr">5 年 1 个月</td><td dir="ltr">0</td></tr></tbody></table></div><p>示例：1,000,000 每月提取 10,000 可用 13 年 9 个月，10 年后剩余 390,180。恰好用 10 年：每月 12,133；每月 6,667 不动本金。</p>
@@ -148,6 +169,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">100 万每月提取 1 万能用多久？</div><div class="faq-a">年化 8% 时约 13 年 9 个月。</div></div>
   <div class="faq-item"><div class="faq-q">不动本金每月能取多少？</div><div class="faq-a">等于月收益：年化 8% 时 1,000,000 每月 6,667。</div></div>
+  <div class="faq-item"><div class="faq-q">20 年每月取 ₹30,000 需要多少本金？</div><div class="faq-a">按年回报 8%，约 ₹35.9 lakh 恰好用满 20 年；₹45 lakh 可永久每月取 ₹30,000。若每年增加 5%，约需 ₹52.2 lakh。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"SWP 计算器（系统性提款计划）","item":"https://calcrely.com/zh/swp-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"SWP 计算器（系统性提款计划）","url":"https://calcrely.com/zh/swp-calculator.html","description":"SWP 计算器：按每月提取额、预期收益和年限，计算剩余金额、累计提取、资金能用多久，以及恰好用满年限的月提取额，支持通胀调整。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 万每月提取 1 万能用多久？", "acceptedAnswer": {"@type": "Answer", "text": "年化 8% 时约 13 年 9 个月。"}}, {"@type": "Question", "name": "不动本金每月能取多少？", "acceptedAnswer": {"@type": "Answer", "text": "等于月收益：年化 8% 时 1,000,000 每月 6,667。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 万每月提取 1 万能用多久？", "acceptedAnswer": {"@type": "Answer", "text": "年化 8% 时约 13 年 9 个月。"}}, {"@type": "Question", "name": "不动本金每月能取多少？", "acceptedAnswer": {"@type": "Answer", "text": "等于月收益：年化 8% 时 1,000,000 每月 6,667。"}}, {"@type": "Question", "name": "20 年每月取 ₹30,000 需要多少本金？", "acceptedAnswer": {"@type": "Answer", "text": "按年回报 8%，约 ₹35.9 lakh 恰好用满 20 年；₹45 lakh 可永久每月取 ₹30,000。若每年增加 5%，约需 ₹52.2 lakh。"}}]}</script>
 </body>
 </html>
