@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>参考工资 = 最近 12 个月平均与最近 3 个月平均中较高者（第 R1234-4 条）。工龄 = 年数 + 完整月数 ÷ 12（第 R1234-1 条）。遣散费 = 工资 × (1/4 × 10 年以内年数 + 1/3 × 超过 10 年的年数)（第 R1234-2 条）。</span></p>
 </div>
 
+<!--fnx-->
+<div class="calc" id="fnx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>法国通知期工资与带薪假补偿</h2></div>
+  <p class="desc">除解雇补偿金外，被解雇员工还应获得通知期（或代通知金）和未休带薪假补偿。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnxS">月税前工资（欧元）</label><input id="fnxS" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="fnxY">工龄（年，如 1.5）</label><input id="fnxY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="fnxE">6 月 1 日以来税前收入（参考期，欧元）</label><input id="fnxE" type="number" step="any" min="0" value="18000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">免除通知期时的代通知金（欧元）</span><span class="big" id="fnxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>法定通知期（月）</span><b id="fnxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>带薪假补偿（十分之一规则，欧元）</span><b id="fnxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>《劳动法典》L1234-1：工龄满 6 个月通知期 1 个月，满 2 年为 2 个月（不足 6 个月按集体协议）。雇主免除通知期须全额支付。未休假按参考期收入十分之一与保持工资两者中较有利者补偿。</span></p>
+</div>
+<!--/fnx-->
+
 <article class="article"><div class="article-body">
   <h2>示例</h2>
   <p>12 个月平均 2,800 €、3 个月平均 3,000 €：采用 3,000 €。工龄 12 年 6 个月：10 × 1/4 × 3,000 € = 7,500 €，2.5 × 1/3 × 3,000 € = 2,500 €，合计税前 10,000 €，相当于 3.33 个月工资。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>工龄（年）</th><th>遣散费（参考工资 3,000 €）</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">750.00 €</td></tr><tr><td>5</td><td dir="ltr">3,750.00 €</td></tr><tr><td>10</td><td dir="ltr">7,500.00 €</td></tr><tr><td>12.5</td><td dir="ltr">10,000.00 €</td></tr><tr><td>20</td><td dir="ltr">17,500.00 €</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">需要多长工龄？</div><div class="faq-a">在同一雇主处以无固定期限合同连续工作至少 8 个月（第 L1234-9 条）。</div></div>
   <div class="faq-item"><div class="faq-q">采用哪个工资？</div><div class="faq-a">最近 12 个月月均与最近 3 个月总额三分之一中对员工更有利者（第 R1234-4 条）。</div></div>
   <div class="faq-item"><div class="faq-q">严重过错还有遣散费吗？</div><div class="faq-a">没有，严重过错（faute grave）时不支付法定遣散费（第 L1234-9 条）。</div></div>
+  <div class="faq-item"><div class="faq-q">法国解雇通知期多长？</div><div class="faq-a">法定工龄满 6 个月为 1 个月，满 2 年为 2 个月，集体协议可更长。工龄 3 年、月薪 3,000 欧元时代通知金 6,000 欧元。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"法国遣散费计算器","item":"https://calcrely.com/zh/france-severance-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"法国遣散费计算器","url":"https://calcrely.com/zh/france-severance-pay-calculator.html","description":"计算法国法定解雇补偿：10 年以内每年 1/4 个月工资，超过部分每年 1/3 个月，按更有利的 12 个月或 3 个月平均工资，工龄满 8 个月起适用。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "法国遣散费怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "参考工资 × 10 年以内每年 1/4，再 × 超过部分每年 1/3。工资 3,000 €、工龄 12 年 6 个月：7,500 € + 2,500 € = 10,000 € 税前。"}}, {"@type": "Question", "name": "需要多长工龄？", "acceptedAnswer": {"@type": "Answer", "text": "在同一雇主处以无固定期限合同连续工作至少 8 个月（第 L1234-9 条）。"}}, {"@type": "Question", "name": "采用哪个工资？", "acceptedAnswer": {"@type": "Answer", "text": "最近 12 个月月均与最近 3 个月总额三分之一中对员工更有利者（第 R1234-4 条）。"}}, {"@type": "Question", "name": "严重过错还有遣散费吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有，严重过错（faute grave）时不支付法定遣散费（第 L1234-9 条）。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "法国遣散费怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "参考工资 × 10 年以内每年 1/4，再 × 超过部分每年 1/3。工资 3,000 €、工龄 12 年 6 个月：7,500 € + 2,500 € = 10,000 € 税前。"}}, {"@type": "Question", "name": "需要多长工龄？", "acceptedAnswer": {"@type": "Answer", "text": "在同一雇主处以无固定期限合同连续工作至少 8 个月（第 L1234-9 条）。"}}, {"@type": "Question", "name": "采用哪个工资？", "acceptedAnswer": {"@type": "Answer", "text": "最近 12 个月月均与最近 3 个月总额三分之一中对员工更有利者（第 R1234-4 条）。"}}, {"@type": "Question", "name": "严重过错还有遣散费吗？", "acceptedAnswer": {"@type": "Answer", "text": "没有，严重过错（faute grave）时不支付法定遣散费（第 L1234-9 条）。"}}, {"@type": "Question", "name": "法国解雇通知期多长？", "acceptedAnswer": {"@type": "Answer", "text": "法定工龄满 6 个月为 1 个月，满 2 年为 2 个月，集体协议可更长。工龄 3 年、月薪 3,000 欧元时代通知金 6,000 欧元。"}}]}</script>
 </body>
 </html>

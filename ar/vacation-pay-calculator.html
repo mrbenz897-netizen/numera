@@ -126,6 +126,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>متوسط الأجر اليومي = أجر الفترة ÷ (الأشهر الكاملة × 29.3 + مجموع 29.3 ÷ أيام الشهر × أيام العمل). أجر الإجازة = المتوسط اليومي × أيام الإجازة. وعند اكتمال الأشهر الاثني عشر يكون المقسوم عليه 12 × 29.3 = 351.6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تعويض الإجازة غير المستخدمة عند ترك العمل</h2></div>
+  <p class="desc">عند ترك العمل في روسيا تُصرف الإجازة السنوية غير المستخدمة. قدّر الأيام والمبلغ.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">متوسط الأجر اليومي (روبل، من النتيجة أعلاه)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rkxM">الأشهر المعمولة في سنة العمل الحالية</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rkxT">أيام الإجازة المأخوذة في تلك السنة</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="rkxY">الإجازة السنوية المستحقة (أيام، 28 كحد أدنى)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">التعويض قبل الضريبة</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>أيام الإجازة غير المستخدمة</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>بعد ضريبة الدخل 13 بالمئة</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المادة 127 من قانون العمل الروسي: تُعوَّض الإجازة غير المستخدمة عند الفصل. كل شهر من سنة العمل يكسب 28 ÷ 12 = 2.33 يوم، والشهر الذي فيه 15 يومًا أو أكثر يُحسب كاملًا. المبلغ = الأيام × متوسط الأجر اليومي (أجر 12 شهرًا ÷ 12 ÷ 29.3)، وتُقتطع ضريبة الدخل.</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>مثال</h2>
   <p>أجر 720,000 روبل خلال 12 شهرًا كاملة: ‏720,000 ÷ 12 ÷ 29.3 = 2,047.78 روبل يوميًا. إجازة 14 يومًا = 28,668.94 روبل، و28 يومًا = 57,337.88 روبل قبل الضريبة.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>أجر 12 شهرًا (روبل)</th><th>المتوسط اليومي (روبل)</th><th>14 يومًا (روبل)</th><th>28 يومًا (روبل)</th></tr></thead><tbody><tr><td>360,000</td><td dir="ltr">1,023.89</td><td dir="ltr">14,334.47</td><td dir="ltr">28,668.94</td></tr><tr><td>600,000</td><td dir="ltr">1,706.48</td><td dir="ltr">23,890.78</td><td dir="ltr">47,781.57</td></tr><tr><td>720,000</td><td dir="ltr">2,047.78</td><td dir="ltr">28,668.94</td><td dir="ltr">57,337.88</td></tr><tr><td>1,200,000</td><td dir="ltr">3,412.97</td><td dir="ltr">47,781.57</td><td dir="ltr">95,563.14</td></tr><tr><td>2,400,000</td><td dir="ltr">6,825.94</td><td dir="ltr">95,563.14</td><td dir="ltr">191,126.28</td></tr></tbody></table></div>
@@ -148,6 +169,7 @@
   <div class="faq-item"><div class="faq-q">ما معنى 29.3؟</div><div class="faq-a">هو متوسط عدد الأيام التقويمية في الشهر الذي تعتمده المادة 139 من قانون العمل الروسي.</div></div>
   <div class="faq-item"><div class="faq-q">كيف تُحسب أيام المرض؟</div><div class="faq-a">تُستبعد أيام المرض وبدلها، ويُحسب الشهر بقاعدة 29.3 ÷ أيام الشهر × أيام العمل.</div></div>
   <div class="faq-item"><div class="faq-q">هل يخضع أجر الإجازة للضريبة؟</div><div class="faq-a">نعم، والحاسبة تعرض المبلغ قبل الضريبة.</div></div>
+  <div class="faq-item"><div class="faq-q">كم تعويض الإجازة غير المستخدمة عند ترك العمل؟</div><div class="faq-a">بعد 8 أشهر مع 5 أيام مأخوذة: 28 ÷ 12 × 8 − 5 = 13.67 يوم، وبأجر 2,000 روبل يوميًا = 27,333 روبل، ونحو 23,780 بعد الضريبة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,6 +212,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة أجر الإجازة في روسيا","item":"https://calcrely.com/ar/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حاسبة أجر الإجازة في روسيا","url":"https://calcrely.com/ar/vacation-pay-calculator.html","description":"احسب أجر الإجازة السنوية في روسيا: متوسط الأجر اليومي = أجر 12 شهرًا ÷ 12 ÷ 29.3، مع الأشهر غير المكتملة بسبب المرض أو الإجازة، وفق المادة 139 من قانون العمل الروسي.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب أجر الإجازة في روسيا؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم أجر 12 شهرًا على 12 ثم على 29.3 واضرب في أيام الإجازة: ‏720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 روبل."}}, {"@type": "Question", "name": "ما معنى 29.3؟", "acceptedAnswer": {"@type": "Answer", "text": "هو متوسط عدد الأيام التقويمية في الشهر الذي تعتمده المادة 139 من قانون العمل الروسي."}}, {"@type": "Question", "name": "كيف تُحسب أيام المرض؟", "acceptedAnswer": {"@type": "Answer", "text": "تُستبعد أيام المرض وبدلها، ويُحسب الشهر بقاعدة 29.3 ÷ أيام الشهر × أيام العمل."}}, {"@type": "Question", "name": "هل يخضع أجر الإجازة للضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، والحاسبة تعرض المبلغ قبل الضريبة."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب أجر الإجازة في روسيا؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم أجر 12 شهرًا على 12 ثم على 29.3 واضرب في أيام الإجازة: ‏720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 روبل."}}, {"@type": "Question", "name": "ما معنى 29.3؟", "acceptedAnswer": {"@type": "Answer", "text": "هو متوسط عدد الأيام التقويمية في الشهر الذي تعتمده المادة 139 من قانون العمل الروسي."}}, {"@type": "Question", "name": "كيف تُحسب أيام المرض؟", "acceptedAnswer": {"@type": "Answer", "text": "تُستبعد أيام المرض وبدلها، ويُحسب الشهر بقاعدة 29.3 ÷ أيام الشهر × أيام العمل."}}, {"@type": "Question", "name": "هل يخضع أجر الإجازة للضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، والحاسبة تعرض المبلغ قبل الضريبة."}}, {"@type": "Question", "name": "كم تعويض الإجازة غير المستخدمة عند ترك العمل؟", "acceptedAnswer": {"@type": "Answer", "text": "بعد 8 أشهر مع 5 أيام مأخوذة: 28 ÷ 12 × 8 − 5 = 13.67 يوم، وبأجر 2,000 روبل يوميًا = 27,333 روبل، ونحو 23,780 بعد الضريبة."}}]}</script>
 </body>
 </html>

@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Средний дневной заработок = зарплата за расчётный период ÷ (полные месяцы × 29,3 + Σ 29,3 ÷ дней в месяце × отработанные дни). Отпускные = средний дневной заработок × дни отпуска. Если все 12 месяцев отработаны полностью, делитель равен 12 × 29,3 = 351,6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Компенсация за неиспользованный отпуск при увольнении</h2></div>
+  <p class="desc">При увольнении неиспользованный отпуск выплачивается деньгами. Оцените дни и сумму.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Средний дневной заработок (₽, из результата выше)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Отработано месяцев в текущем рабочем году</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">Уже использовано дней отпуска в этом году</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Ежегодный отпуск (дней, не менее 28)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Компенсация до НДФЛ (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Неиспользованных дней</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>После НДФЛ 13 % (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Ст. 127 ТК РФ: при увольнении выплачивается компенсация за все неиспользованные отпуска. За каждый месяц рабочего года — 28 ÷ 12 = 2,33 дня; месяц с 15 и более днями округляется до полного. Сумма = дни × средний дневной заработок (заработок за 12 месяцев ÷ 12 ÷ 29,3). Удерживается НДФЛ (13 % до 2,4 млн ₽ в год).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример</h2>
   <p>За 12 месяцев начислено 720 000 ₽, все месяцы отработаны полностью: 720 000 ÷ 12 ÷ 29,3 = 2 047,78 ₽ в день. Отпуск 14 дней — 28 668,94 ₽, 28 дней — 57 337,88 ₽ до удержания НДФЛ.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Зарплата за 12 мес., ₽</th><th>Средний дневной, ₽</th><th>14 дней, ₽</th><th>28 дней, ₽</th></tr></thead><tbody><tr><td>360 000</td><td dir="ltr">1 023,89</td><td dir="ltr">14 334,47</td><td dir="ltr">28 668,94</td></tr><tr><td>600 000</td><td dir="ltr">1 706,48</td><td dir="ltr">23 890,78</td><td dir="ltr">47 781,57</td></tr><tr><td>720 000</td><td dir="ltr">2 047,78</td><td dir="ltr">28 668,94</td><td dir="ltr">57 337,88</td></tr><tr><td>1 200 000</td><td dir="ltr">3 412,97</td><td dir="ltr">47 781,57</td><td dir="ltr">95 563,14</td></tr><tr><td>2 400 000</td><td dir="ltr">6 825,94</td><td dir="ltr">95 563,14</td><td dir="ltr">191 126,28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Что такое 29,3?</div><div class="faq-a">Среднемесячное число календарных дней, установленное статьёй 139 ТК РФ для расчёта отпускных.</div></div>
   <div class="faq-item"><div class="faq-q">Как учитывать больничный?</div><div class="faq-a">Дни болезни и пособие исключаются: в таком месяце дни считаются как 29,3 ÷ дней в месяце × отработанные дни.</div></div>
   <div class="faq-item"><div class="faq-q">Отпускные облагаются НДФЛ?</div><div class="faq-a">Да, калькулятор показывает сумму до удержания налога.</div></div>
+  <div class="faq-item"><div class="faq-q">Как рассчитать компенсацию за неиспользованный отпуск при увольнении?</div><div class="faq-a">За 8 месяцев при 5 использованных днях: 28 ÷ 12 × 8 − 5 = 13,67 дня; при 2 000 ₽ в день — 27 333 ₽, около 23 780 ₽ после НДФЛ.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор отпускных","item":"https://calcrely.com/ru/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор отпускных","url":"https://calcrely.com/ru/vacation-pay-calculator.html","description":"Рассчитайте отпускные онлайн: средний дневной заработок = зарплата за 12 месяцев ÷ 12 ÷ 29,3, с учётом не полностью отработанных месяцев (больничный, отпуск) — по ст. 139 ТК РФ.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать отпускные?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите зарплату за 12 месяцев на 12 и на 29,3 и умножьте на число дней отпуска: 720 000 ÷ 12 ÷ 29,3 × 14 = 28 668,94 ₽."}}, {"@type": "Question", "name": "Что такое 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "Среднемесячное число календарных дней, установленное статьёй 139 ТК РФ для расчёта отпускных."}}, {"@type": "Question", "name": "Как учитывать больничный?", "acceptedAnswer": {"@type": "Answer", "text": "Дни болезни и пособие исключаются: в таком месяце дни считаются как 29,3 ÷ дней в месяце × отработанные дни."}}, {"@type": "Question", "name": "Отпускные облагаются НДФЛ?", "acceptedAnswer": {"@type": "Answer", "text": "Да, калькулятор показывает сумму до удержания налога."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать отпускные?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите зарплату за 12 месяцев на 12 и на 29,3 и умножьте на число дней отпуска: 720 000 ÷ 12 ÷ 29,3 × 14 = 28 668,94 ₽."}}, {"@type": "Question", "name": "Что такое 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "Среднемесячное число календарных дней, установленное статьёй 139 ТК РФ для расчёта отпускных."}}, {"@type": "Question", "name": "Как учитывать больничный?", "acceptedAnswer": {"@type": "Answer", "text": "Дни болезни и пособие исключаются: в таком месяце дни считаются как 29,3 ÷ дней в месяце × отработанные дни."}}, {"@type": "Question", "name": "Отпускные облагаются НДФЛ?", "acceptedAnswer": {"@type": "Answer", "text": "Да, калькулятор показывает сумму до удержания налога."}}, {"@type": "Question", "name": "Как рассчитать компенсацию за неиспользованный отпуск при увольнении?", "acceptedAnswer": {"@type": "Answer", "text": "За 8 месяцев при 5 использованных днях: 28 ÷ 12 × 8 − 5 = 13,67 дня; при 2 000 ₽ в день — 27 333 ₽, около 23 780 ₽ после НДФЛ."}}]}</script>
 </body>
 </html>

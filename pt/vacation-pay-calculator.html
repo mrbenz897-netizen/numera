@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Média diária = salário do período ÷ (meses inteiros × 29,3 + Σ 29,3 ÷ dias do mês × dias trabalhados). Férias = média diária × dias de férias. Com 12 meses inteiros o divisor é 12 × 29,3 = 351,6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Compensação por férias não gozadas na demissão</h2></div>
+  <p class="desc">Ao sair de um emprego na Rússia, as férias anuais não gozadas são pagas. Estime os dias e o valor.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Salário diário médio (₽, do resultado acima)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Meses trabalhados no ano de trabalho atual</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">Dias de férias já gozados nesse ano</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Direito anual (dias, mínimo 28)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Compensação antes do imposto (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dias não gozados</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Após 13 % de imposto de renda (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Código do Trabalho, art. 127: férias não gozadas são pagas na saída. Cada mês do ano de trabalho dá 28 ÷ 12 = 2,33 dias; um mês com 15 dias ou mais conta inteiro. Valor = dias × salário diário médio (salário de 12 meses ÷ 12 ÷ 29,3).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo</h2>
   <p>720.000 ₽ em 12 meses inteiros: 720.000 ÷ 12 ÷ 29,3 = 2.047,78 ₽ por dia. 14 dias rendem 28.668,94 ₽ e 28 dias 57.337,88 ₽ antes do imposto.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salário 12 meses, ₽</th><th>Média diária, ₽</th><th>14 dias, ₽</th><th>28 dias, ₽</th></tr></thead><tbody><tr><td>360.000</td><td dir="ltr">1.023,89</td><td dir="ltr">14.334,47</td><td dir="ltr">28.668,94</td></tr><tr><td>600.000</td><td dir="ltr">1.706,48</td><td dir="ltr">23.890,78</td><td dir="ltr">47.781,57</td></tr><tr><td>720.000</td><td dir="ltr">2.047,78</td><td dir="ltr">28.668,94</td><td dir="ltr">57.337,88</td></tr><tr><td>1.200.000</td><td dir="ltr">3.412,97</td><td dir="ltr">47.781,57</td><td dir="ltr">95.563,14</td></tr><tr><td>2.400.000</td><td dir="ltr">6.825,94</td><td dir="ltr">95.563,14</td><td dir="ltr">191.126,28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">O que é 29,3?</div><div class="faq-a">O número médio de dias corridos por mês fixado pelo artigo 139 do Código do Trabalho russo.</div></div>
   <div class="faq-item"><div class="faq-q">Como conta a licença médica?</div><div class="faq-a">Os dias e o auxílio são excluídos; o mês conta 29,3 ÷ dias do mês × dias trabalhados.</div></div>
   <div class="faq-item"><div class="faq-q">As férias pagam imposto?</div><div class="faq-a">Sim; a calculadora mostra o valor antes do imposto.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto é a compensação por férias não gozadas?</div><div class="faq-a">Após 8 meses com 5 dias gozados: 28 ÷ 12 × 8 − 5 = 13,67 dias; a 2.000 ₽ por dia, 27.333 ₽, cerca de 23.780 ₽ após o imposto.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de férias na Rússia","item":"https://calcrely.com/pt/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de férias na Rússia","url":"https://calcrely.com/pt/vacation-pay-calculator.html","description":"Calcule o pagamento de férias na Rússia: média diária = salário de 12 meses ÷ 12 ÷ 29,3, com meses incompletos por licença médica ou férias, segundo o artigo 139 do Código do Trabalho.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como se calculam as férias na Rússia?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o salário de 12 meses por 12 e por 29,3 e multiplique pelos dias: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "O que é 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "O número médio de dias corridos por mês fixado pelo artigo 139 do Código do Trabalho russo."}}, {"@type": "Question", "name": "Como conta a licença médica?", "acceptedAnswer": {"@type": "Answer", "text": "Os dias e o auxílio são excluídos; o mês conta 29,3 ÷ dias do mês × dias trabalhados."}}, {"@type": "Question", "name": "As férias pagam imposto?", "acceptedAnswer": {"@type": "Answer", "text": "Sim; a calculadora mostra o valor antes do imposto."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como se calculam as férias na Rússia?", "acceptedAnswer": {"@type": "Answer", "text": "Divida o salário de 12 meses por 12 e por 29,3 e multiplique pelos dias: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "O que é 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "O número médio de dias corridos por mês fixado pelo artigo 139 do Código do Trabalho russo."}}, {"@type": "Question", "name": "Como conta a licença médica?", "acceptedAnswer": {"@type": "Answer", "text": "Os dias e o auxílio são excluídos; o mês conta 29,3 ÷ dias do mês × dias trabalhados."}}, {"@type": "Question", "name": "As férias pagam imposto?", "acceptedAnswer": {"@type": "Answer", "text": "Sim; a calculadora mostra o valor antes do imposto."}}, {"@type": "Question", "name": "Quanto é a compensação por férias não gozadas?", "acceptedAnswer": {"@type": "Answer", "text": "Após 8 meses com 5 dias gozados: 28 ÷ 12 × 8 − 5 = 13,67 dias; a 2.000 ₽ por dia, 27.333 ₽, cerca de 23.780 ₽ após o imposto."}}]}</script>
 </body>
 </html>

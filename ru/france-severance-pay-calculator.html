@@ -124,6 +124,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Расчётная зарплата = большая из средней за 12 месяцев и средней за 3 месяца (ст. R1234-4). Стаж = годы + полные месяцы ÷ 12 (ст. R1234-1). Пособие = зарплата × (1/4 × годы до 10 + 1/3 × годы свыше 10) (ст. R1234-2).</span></p>
 </div>
 
+<!--fnx-->
+<div class="calc" id="fnx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Предупреждение и компенсация отпуска (Франция)</h2></div>
+  <p class="desc">Кроме выходного пособия уволенному положен срок предупреждения (или его оплата) и неиспользованный отпуск.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fnxS">Зарплата брутто в месяц (€)</label><input id="fnxS" type="number" step="any" min="0" value="3000" inputmode="decimal"></div>
+    <div class="field"><label for="fnxY">Стаж (лет, напр. 1,5)</label><input id="fnxY" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="fnxE">Заработок брутто с 1 июня (расчётный период, €)</label><input id="fnxE" type="number" step="any" min="0" value="18000" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Оплата предупреждения при освобождении (€)</span><span class="big" id="fnxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Законный срок предупреждения (мес.)</span><b id="fnxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>Компенсация отпуска по правилу 1/10 (€)</span><b id="fnxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fnxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Трудовой кодекс Франции L1234-1: 1 месяц при стаже от 6 месяцев и 2 месяца от 2 лет (меньше 6 месяцев — по коллективному договору). Если работодатель освобождает от отработки, он оплачивает срок полностью. Отпуск — по более выгодному из правил: 1/10 заработка или сохранение зарплаты.</span></p>
+</div>
+<!--/fnx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример</h2>
   <p>Средняя 2 800 € за 12 месяцев и 3 000 € за 3 месяца: берётся 3 000 €. Стаж 12 лет и 6 месяцев: 10 × 1/4 × 3 000 € = 7 500 € и 2,5 × 1/3 × 3 000 € = 2 500 €, всего 10 000 € брутто, или 3,33 месячной зарплаты.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Стаж (лет)</th><th>Пособие (расчётная зарплата 3 000 €)</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">750,00 €</td></tr><tr><td>5</td><td dir="ltr">3 750,00 €</td></tr><tr><td>10</td><td dir="ltr">7 500,00 €</td></tr><tr><td>12,5</td><td dir="ltr">10 000,00 €</td></tr><tr><td>20</td><td dir="ltr">17 500,00 €</td></tr></tbody></table></div>
@@ -146,6 +166,7 @@
   <div class="faq-item"><div class="faq-q">Какой нужен стаж?</div><div class="faq-a">Не менее 8 месяцев непрерывной работы у одного работодателя по бессрочному договору (ст. L1234-9).</div></div>
   <div class="faq-item"><div class="faq-q">Какая зарплата берётся?</div><div class="faq-a">Более выгодная из средней месячной за 12 месяцев и трети суммы за последние 3 месяца (ст. R1234-4).</div></div>
   <div class="faq-item"><div class="faq-q">Платят ли пособие при грубом проступке?</div><div class="faq-a">Нет, при faute grave законное выходное пособие не положено (ст. L1234-9).</div></div>
+  <div class="faq-item"><div class="faq-q">Какой срок предупреждения во Франции?</div><div class="faq-a">По закону 1 месяц при стаже от 6 месяцев и 2 месяца от 2 лет, если договор не даёт больше. При стаже 3 года и 3 000 € в месяц — 6 000 €.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -188,6 +209,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор выходного пособия во Франции","item":"https://calcrely.com/ru/france-severance-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Калькулятор выходного пособия во Франции","url":"https://calcrely.com/ru/france-severance-pay-calculator.html","description":"Рассчитайте законное выходное пособие при увольнении во Франции: 1/4 месячной зарплаты за год до 10 лет и 1/3 сверх, по более выгодной зарплате (12 или 3 месяца), от 8 месяцев стажа.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать выходное пособие во Франции?", "acceptedAnswer": {"@type": "Answer", "text": "Расчётная зарплата × 1/4 за каждый год до 10 лет и × 1/3 за каждый год сверх. При 3 000 € и стаже 12 лет 6 месяцев: 7 500 € + 2 500 € = 10 000 € брутто."}}, {"@type": "Question", "name": "Какой нужен стаж?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 8 месяцев непрерывной работы у одного работодателя по бессрочному договору (ст. L1234-9)."}}, {"@type": "Question", "name": "Какая зарплата берётся?", "acceptedAnswer": {"@type": "Answer", "text": "Более выгодная из средней месячной за 12 месяцев и трети суммы за последние 3 месяца (ст. R1234-4)."}}, {"@type": "Question", "name": "Платят ли пособие при грубом проступке?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, при faute grave законное выходное пособие не положено (ст. L1234-9)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать выходное пособие во Франции?", "acceptedAnswer": {"@type": "Answer", "text": "Расчётная зарплата × 1/4 за каждый год до 10 лет и × 1/3 за каждый год сверх. При 3 000 € и стаже 12 лет 6 месяцев: 7 500 € + 2 500 € = 10 000 € брутто."}}, {"@type": "Question", "name": "Какой нужен стаж?", "acceptedAnswer": {"@type": "Answer", "text": "Не менее 8 месяцев непрерывной работы у одного работодателя по бессрочному договору (ст. L1234-9)."}}, {"@type": "Question", "name": "Какая зарплата берётся?", "acceptedAnswer": {"@type": "Answer", "text": "Более выгодная из средней месячной за 12 месяцев и трети суммы за последние 3 месяца (ст. R1234-4)."}}, {"@type": "Question", "name": "Платят ли пособие при грубом проступке?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, при faute grave законное выходное пособие не положено (ст. L1234-9)."}}, {"@type": "Question", "name": "Какой срок предупреждения во Франции?", "acceptedAnswer": {"@type": "Answer", "text": "По закону 1 месяц при стаже от 6 месяцев и 2 месяца от 2 лет, если договор не даёт больше. При стаже 3 года и 3 000 € в месяц — 6 000 €."}}]}</script>
 </body>
 </html>

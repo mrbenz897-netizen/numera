@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Salaire journalier = salaire de la période ÷ (mois complets × 29,3 + Σ 29,3 ÷ jours du mois × jours travaillés). Indemnité = salaire journalier × jours de congé. Pour 12 mois complets, le diviseur vaut 12 × 29,3 = 351,6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Indemnité pour congés non pris au départ</h2></div>
+  <p class="desc">En Russie, les congés annuels non pris sont payés au départ. Estimez les jours et le montant.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Salaire journalier moyen (₽, voir ci-dessus)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Mois travaillés dans l’année de travail en cours</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">Jours de congé déjà pris cette année</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Droit annuel (jours, 28 minimum)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Indemnité avant impôt (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Jours de congé non pris</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Après impôt sur le revenu de 13 % (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Code du travail, art. 127 : les congés non pris sont payés au départ. Chaque mois de l’année de travail donne 28 ÷ 12 = 2,33 jours ; un mois de 15 jours ou plus compte entier. Montant = jours × salaire journalier moyen (salaire de 12 mois ÷ 12 ÷ 29,3).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple</h2>
   <p>720 000 ₽ sur 12 mois complets : 720 000 ÷ 12 ÷ 29,3 = 2 047,78 ₽ par jour. 14 jours donnent 28 668,94 ₽ et 28 jours 57 337,88 ₽ avant impôt.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salaire 12 mois, ₽</th><th>Moyenne / jour, ₽</th><th>14 jours, ₽</th><th>28 jours, ₽</th></tr></thead><tbody><tr><td>360 000</td><td dir="ltr">1 023,89</td><td dir="ltr">14 334,47</td><td dir="ltr">28 668,94</td></tr><tr><td>600 000</td><td dir="ltr">1 706,48</td><td dir="ltr">23 890,78</td><td dir="ltr">47 781,57</td></tr><tr><td>720 000</td><td dir="ltr">2 047,78</td><td dir="ltr">28 668,94</td><td dir="ltr">57 337,88</td></tr><tr><td>1 200 000</td><td dir="ltr">3 412,97</td><td dir="ltr">47 781,57</td><td dir="ltr">95 563,14</td></tr><tr><td>2 400 000</td><td dir="ltr">6 825,94</td><td dir="ltr">95 563,14</td><td dir="ltr">191 126,28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Que signifie 29,3 ?</div><div class="faq-a">Le nombre moyen de jours calendaires par mois retenu par l’article 139 du Code du travail russe.</div></div>
   <div class="faq-item"><div class="faq-q">Et la maladie ?</div><div class="faq-a">Les jours et indemnités de maladie sont exclus ; le mois compte pour 29,3 ÷ jours du mois × jours travaillés.</div></div>
   <div class="faq-item"><div class="faq-q">L’indemnité est-elle imposable ?</div><div class="faq-a">Oui ; le calcul affiche le montant avant impôt.</div></div>
+  <div class="faq-item"><div class="faq-q">Combien vaut l’indemnité de congés non pris au départ ?</div><div class="faq-a">Après 8 mois et 5 jours pris : 28 ÷ 12 × 8 − 5 = 13,67 jours ; à 2 000 ₽ par jour, 27 333 ₽, soit environ 23 780 ₽ après impôt.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul des congés payés en Russie","item":"https://calcrely.com/fr/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calcul des congés payés en Russie","url":"https://calcrely.com/fr/vacation-pay-calculator.html","description":"Calculez l’indemnité de congés payés en Russie : salaire journalier = salaire des 12 mois ÷ 12 ÷ 29,3, avec les mois incomplets (maladie, congés) selon l’article 139 du Code du travail.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on les congés payés en Russie ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le salaire des 12 mois par 12 puis par 29,3 et multipliez par les jours de congé : 720 000 ÷ 12 ÷ 29,3 × 14 = 28 668,94 ₽."}}, {"@type": "Question", "name": "Que signifie 29,3 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nombre moyen de jours calendaires par mois retenu par l’article 139 du Code du travail russe."}}, {"@type": "Question", "name": "Et la maladie ?", "acceptedAnswer": {"@type": "Answer", "text": "Les jours et indemnités de maladie sont exclus ; le mois compte pour 29,3 ÷ jours du mois × jours travaillés."}}, {"@type": "Question", "name": "L’indemnité est-elle imposable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui ; le calcul affiche le montant avant impôt."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calcule-t-on les congés payés en Russie ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le salaire des 12 mois par 12 puis par 29,3 et multipliez par les jours de congé : 720 000 ÷ 12 ÷ 29,3 × 14 = 28 668,94 ₽."}}, {"@type": "Question", "name": "Que signifie 29,3 ?", "acceptedAnswer": {"@type": "Answer", "text": "Le nombre moyen de jours calendaires par mois retenu par l’article 139 du Code du travail russe."}}, {"@type": "Question", "name": "Et la maladie ?", "acceptedAnswer": {"@type": "Answer", "text": "Les jours et indemnités de maladie sont exclus ; le mois compte pour 29,3 ÷ jours du mois × jours travaillés."}}, {"@type": "Question", "name": "L’indemnité est-elle imposable ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui ; le calcul affiche le montant avant impôt."}}, {"@type": "Question", "name": "Combien vaut l’indemnité de congés non pris au départ ?", "acceptedAnswer": {"@type": "Answer", "text": "Après 8 mois et 5 jours pris : 28 ÷ 12 × 8 − 5 = 13,67 jours ; à 2 000 ₽ par jour, 27 333 ₽, soit environ 23 780 ₽ après impôt."}}]}</script>
 </body>
 </html>

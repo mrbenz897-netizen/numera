@@ -126,6 +126,28 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الأيام = 30 أو 24 أو 18 أو 12 حسب الغياب (المادة 130)، × الأشهر ÷ 12 في الإجازة النسبية. أجر اليوم = (الراتب + متوسط البدلات) ÷ 30. أجر الإجازة = أجر اليوم × أيام الراحة، والثلث = أجر الإجازة ÷ 3. البدل = أجر اليوم × ثلث الأيام، مع الثلث أو بدونه حسب اختيارك.</span></p>
 </div>
 
+<!--bvx-->
+<div class="calc" id="bvx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>تقسيم الإجازة على ثلاث فترات</h2></div>
+  <p class="desc">يمكن تقسيم الإجازة على ثلاث فترات كحد أقصى. اعرف الأجر الإجمالي لكل فترة مع علاوة الثلث.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bvxS">الراتب الشهري (ريال برازيلي)</label><input id="bvxS" type="number" step="any" min="0" value="3000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="bvxDA">الفترة 1 (أيام، 14 على الأقل)</label><input id="bvxDA" type="number" step="1" min="0" value="14" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="bvxDB">الفترة 2 (أيام، 5 على الأقل)</label><input id="bvxDB" type="number" step="1" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="bvxDC">الفترة 3 (أيام، 5 على الأقل)</label><input id="bvxDC" type="number" step="1" min="0" value="6" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">إجمالي كل الفترات</span><span class="big" id="bvxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>أجر الفترة 1</span><b id="bvxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>أجر الفترة 2</span><b id="bvxB" dir="ltr">—</b></div>
+    <div class="rrow"><span>أجر الفترة 3</span><b id="bvxC" dir="ltr">—</b></div>
+    <p class="b3-msg" id="bvxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>منذ إصلاح العمل 2017 (المادة 134 من قانون العمل البرازيلي) يجوز تقسيم الإجازة إلى ثلاث فترات بموافقة العامل: واحدة 14 يومًا على الأقل والأخريان 5 أيام على الأقل. تُدفع كل فترة بالراتب ÷ 30 × الأيام مع علاوة الثلث الدستورية قبل بدايتها بيومين على الأقل.</span></p>
+</div>
+<!--/bvx-->
+
 <article class="article"><div class="article-body">
   <h2>مثال</h2>
   <p>راتب 3,000 ريال برازيلي، بلا غياب، 12 شهرًا: 30 يومًا، أجر 3,000 + ثلث 1,000 = 4,000. وعند بيع 10 أيام: 20 يوم راحة (2,000 + 666.67) وبدل 1,000 (+ 333.33 إن دفعت الشركة الثلث عليه أيضًا). ومع 10 أيام غياب ينخفض الحق إلى 24 يومًا: 2,400 + 800.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>الغياب بدون عذر</th><th>أيام الإجازة</th><th>أجر الإجازة (راتب 3,000 R$)</th><th>مع الثلث</th></tr></thead><tbody><tr><td>0–5</td><td dir="ltr">30</td><td dir="ltr">R$ 3,000.00</td><td dir="ltr">R$ 4,000.00</td></tr><tr><td>6–14</td><td dir="ltr">24</td><td dir="ltr">R$ 2,400.00</td><td dir="ltr">R$ 3,200.00</td></tr><tr><td>15–23</td><td dir="ltr">18</td><td dir="ltr">R$ 1,800.00</td><td dir="ltr">R$ 2,400.00</td></tr><tr><td>24–32</td><td dir="ltr">12</td><td dir="ltr">R$ 1,200.00</td><td dir="ltr">R$ 1,600.00</td></tr><tr><td>33+</td><td dir="ltr">0</td><td dir="ltr">—</td><td dir="ltr">—</td></tr></tbody></table></div>
@@ -148,6 +170,7 @@
   <div class="faq-item"><div class="faq-q">كم يوم إجازة أستحق؟</div><div class="faq-a">30 يومًا مع غياب حتى 5 أيام بدون عذر، و24 مع 6–14، و18 مع 15–23، و12 مع 24–32 (المادة 130).</div></div>
   <div class="faq-item"><div class="faq-q">ماذا لو بعت 10 أيام؟</div><div class="faq-a">براتب 3,000: ‏2,000 + 666.67 عن 20 يوم راحة، وبدل 1,000 عن 10 أيام مباعة، و333.33 إضافية إن دُفع الثلث على البدل أيضًا.</div></div>
   <div class="faq-item"><div class="faq-q">متى تُدفع الإجازة؟</div><div class="faq-a">قبل بدء الإجازة بيومين على الأقل (المادة 145).</div></div>
+  <div class="faq-item"><div class="faq-q">هل يمكن تقسيم الإجازة إلى ثلاثة أجزاء في البرازيل؟</div><div class="faq-a">نعم بموافقتك، مثل 14 + 10 + 6 أيام. براتب 3,000 يكون الأجر 1,866.67 و1,333.33 و800، أي 4,000 إجمالًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -190,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة الإجازة السنوية في البرازيل (férias)","item":"https://calcrely.com/ar/brazil-vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حاسبة الإجازة السنوية في البرازيل (férias)","url":"https://calcrely.com/ar/brazil-vacation-pay-calculator.html","description":"احسب أجر الإجازة السنوية في البرازيل: الأيام حسب الغياب (المادة 130 من CLT)، والأجر مع الثلث الدستوري، والإجازة النسبية، وبيع ثلث الأيام (abono pecuniário).","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب أجر الإجازة في البرازيل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الراتب (مع متوسط البدلات) على 30 واضربه في أيام الإجازة ثم أضف الثلث: ‏3,000 + 1,000 = 4,000 ريال برازيلي."}}, {"@type": "Question", "name": "كم يوم إجازة أستحق؟", "acceptedAnswer": {"@type": "Answer", "text": "30 يومًا مع غياب حتى 5 أيام بدون عذر، و24 مع 6–14، و18 مع 15–23، و12 مع 24–32 (المادة 130)."}}, {"@type": "Question", "name": "ماذا لو بعت 10 أيام؟", "acceptedAnswer": {"@type": "Answer", "text": "براتب 3,000: ‏2,000 + 666.67 عن 20 يوم راحة، وبدل 1,000 عن 10 أيام مباعة، و333.33 إضافية إن دُفع الثلث على البدل أيضًا."}}, {"@type": "Question", "name": "متى تُدفع الإجازة؟", "acceptedAnswer": {"@type": "Answer", "text": "قبل بدء الإجازة بيومين على الأقل (المادة 145)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف يُحسب أجر الإجازة في البرازيل؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الراتب (مع متوسط البدلات) على 30 واضربه في أيام الإجازة ثم أضف الثلث: ‏3,000 + 1,000 = 4,000 ريال برازيلي."}}, {"@type": "Question", "name": "كم يوم إجازة أستحق؟", "acceptedAnswer": {"@type": "Answer", "text": "30 يومًا مع غياب حتى 5 أيام بدون عذر، و24 مع 6–14، و18 مع 15–23، و12 مع 24–32 (المادة 130)."}}, {"@type": "Question", "name": "ماذا لو بعت 10 أيام؟", "acceptedAnswer": {"@type": "Answer", "text": "براتب 3,000: ‏2,000 + 666.67 عن 20 يوم راحة، وبدل 1,000 عن 10 أيام مباعة، و333.33 إضافية إن دُفع الثلث على البدل أيضًا."}}, {"@type": "Question", "name": "متى تُدفع الإجازة؟", "acceptedAnswer": {"@type": "Answer", "text": "قبل بدء الإجازة بيومين على الأقل (المادة 145)."}}, {"@type": "Question", "name": "هل يمكن تقسيم الإجازة إلى ثلاثة أجزاء في البرازيل؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم بموافقتك، مثل 14 + 10 + 6 أيام. براتب 3,000 يكون الأجر 1,866.67 و1,333.33 و800، أي 4,000 إجمالًا."}}]}</script>
 </body>
 </html>

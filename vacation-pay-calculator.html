@@ -125,6 +125,27 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Average daily earnings = pay for the period ÷ (full months × 29.3 + Σ 29.3 ÷ days in month × days worked). Vacation pay = average daily earnings × vacation days. With all 12 months fully worked the divisor is 12 × 29.3 = 351.6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Compensation for Unused Leave on Dismissal</h2></div>
+  <p class="desc">When you leave a job in Russia, unused annual leave is paid out. Estimate the days and the amount.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Average daily earnings (₽, from the result above)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Months worked in the current working year</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">Leave days already taken in that year</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Annual leave entitlement (days, 28 minimum)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Compensation before tax (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Unused leave days</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>After 13 % personal income tax (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Labour Code art. 127: unused leave is paid on dismissal. Each month of the working year earns 28 ÷ 12 = 2.33 days; a month with 15 days or more counts as a full month. The amount = days × average daily earnings (12-month pay ÷ 12 ÷ 29.3). Personal income tax is withheld (13 % up to ₽2.4 million a year).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Example</h2>
   <p>720,000 ₽ accrued over 12 fully worked months: 720,000 ÷ 12 ÷ 29.3 = 2,047.78 ₽ a day. 14 days of leave pay 28,668.94 ₽ and 28 days pay 57,337.88 ₽ before income tax.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>12-month pay, ₽</th><th>Average daily, ₽</th><th>14 days, ₽</th><th>28 days, ₽</th></tr></thead><tbody><tr><td>360,000</td><td dir="ltr">1,023.89</td><td dir="ltr">14,334.47</td><td dir="ltr">28,668.94</td></tr><tr><td>600,000</td><td dir="ltr">1,706.48</td><td dir="ltr">23,890.78</td><td dir="ltr">47,781.57</td></tr><tr><td>720,000</td><td dir="ltr">2,047.78</td><td dir="ltr">28,668.94</td><td dir="ltr">57,337.88</td></tr><tr><td>1,200,000</td><td dir="ltr">3,412.97</td><td dir="ltr">47,781.57</td><td dir="ltr">95,563.14</td></tr><tr><td>2,400,000</td><td dir="ltr">6,825.94</td><td dir="ltr">95,563.14</td><td dir="ltr">191,126.28</td></tr></tbody></table></div>
@@ -147,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">What is 29.3?</div><div class="faq-a">The average number of calendar days in a month that Article 139 of the Labour Code uses for vacation pay.</div></div>
   <div class="faq-item"><div class="faq-q">How is sick leave handled?</div><div class="faq-a">Sick days and sick pay are excluded; that month counts as 29.3 ÷ days in month × days worked.</div></div>
   <div class="faq-item"><div class="faq-q">Is vacation pay taxed?</div><div class="faq-a">Yes; the calculator shows the amount before income tax.</div></div>
+  <div class="faq-item"><div class="faq-q">How much is compensation for unused vacation on dismissal?</div><div class="faq-a">After 8 months with 5 days taken: 28 ÷ 12 × 8 − 5 = 13.67 days; at ₽2,000 a day that is ₽27,333, or about ₽23,780 after tax.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -189,6 +211,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Russian Vacation Pay Calculator","item":"https://calcrely.com/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Russian Vacation Pay Calculator","url":"https://calcrely.com/vacation-pay-calculator.html","description":"Calculate vacation pay in Russia: average daily earnings = 12-month pay ÷ 12 ÷ 29.3, with partly worked months for sick leave or earlier leave, per Article 139 of the Labour Code.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is vacation pay calculated in Russia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 12-month pay by 12 and by 29.3, then multiply by the vacation days: 720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 ₽."}}, {"@type": "Question", "name": "What is 29.3?", "acceptedAnswer": {"@type": "Answer", "text": "The average number of calendar days in a month that Article 139 of the Labour Code uses for vacation pay."}}, {"@type": "Question", "name": "How is sick leave handled?", "acceptedAnswer": {"@type": "Answer", "text": "Sick days and sick pay are excluded; that month counts as 29.3 ÷ days in month × days worked."}}, {"@type": "Question", "name": "Is vacation pay taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; the calculator shows the amount before income tax."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is vacation pay calculated in Russia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide 12-month pay by 12 and by 29.3, then multiply by the vacation days: 720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 ₽."}}, {"@type": "Question", "name": "What is 29.3?", "acceptedAnswer": {"@type": "Answer", "text": "The average number of calendar days in a month that Article 139 of the Labour Code uses for vacation pay."}}, {"@type": "Question", "name": "How is sick leave handled?", "acceptedAnswer": {"@type": "Answer", "text": "Sick days and sick pay are excluded; that month counts as 29.3 ÷ days in month × days worked."}}, {"@type": "Question", "name": "Is vacation pay taxed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; the calculator shows the amount before income tax."}}, {"@type": "Question", "name": "How much is compensation for unused vacation on dismissal?", "acceptedAnswer": {"@type": "Answer", "text": "After 8 months with 5 days taken: 28 ÷ 12 × 8 − 5 = 13.67 days; at ₽2,000 a day that is ₽27,333, or about ₽23,780 after tax."}}]}</script>
 </body>
 </html>

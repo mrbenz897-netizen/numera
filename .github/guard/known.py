@@ -314,6 +314,17 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 18 Dec 2026 upgrades batch 22 (#fgb..#rsx)
+ ('brazil-termination-pay-calculator.html', {'fgbS': 3000, 'fgbM': 24}, {'fgbF': A(2304, 0.005), 'fgbD': A(240, 0.005), 'fgbT': A(5760, 0.005)}),
+ ('brazil-vacation-pay-calculator.html', {'bvxS': 3000, 'bvxDA': 14, 'bvxDB': 10, 'bvxDC': 6}, {'bvxT': A(4000, 0.005), 'bvxA': A(1866.67, 0.005), 'bvxC': A(800, 0.005)}),
+ ('thirteenth-salary-calculator.html', {'thxG': 3000, 'thxI': 250, 'thxR': 100}, {'thxN': A(2650, 0.005), 'thxA': A(1500, 0.005), 'thxB': A(1150, 0.005)}),
+ ('vacation-pay-calculator.html', {'rkxA': 2000, 'rkxM': 8, 'rkxT': 5, 'rkxY': 28}, {'rkxC': A(27333.33, 0.01), 'rkxD': A(13.67, 0.005)}),
+ ('france-severance-pay-calculator.html', {'fnxS': 3000, 'fnxY': 3, 'fnxE': 18000}, {'fnxP': A(6000, 0.005), 'fnxM': A(2, 0), 'fnxC': A(1800, 0.005)}),
+ ('spain-severance-pay-calculator.html', {'sfnA': 30000, 'sfnW': 200, 'sfnT': 5, 'sfnY': 30}, {'sfnV': A(940.14, 0.01), 'sfnD': A(11.44, 0.005), 'sfnS': A(82.19, 0.005)}),
+ ('spain-unemployment-benefit-calculator.html', {'spuP0': 1200, 'spuH': 50, 'spuW': 800}, {'spuP': A(600, 0.005), 'spuT': A(1400, 0.005)}),
+ ('germany-holiday-entitlement-calculator.html', {'guhF': 30, 'guhK': 5, 'guhN': 3, 'guhH0': 8}, {'guhD': A(18, 0.05), 'guhH': A(144, 0.05)}),
+ ('germany-maternity-leave-calculator.html', {'mgxN': 2400, 'mgxD': 98}, {'mgxT': A(7840, 0.005), 'mgxY': A(80, 0.005), 'mgxK': A(1274, 0.005), 'mgxE': A(6566, 0.005)}),
+ ('russia-sick-pay-calculator.html', {'rsxA': 2000, 'rsxD': 10}, {'rsxN': A(17400, 0.005), 'rsxE': A(6000, 0.005), 'rsxF': A(14000, 0.005)}),
     # 18 Dec 2026 upgrades batch 21 (#szx..#sdx)
  ('shoe-size-converter.html', {'szxL': 26.5, 'szxA': 1.5}, {'szxE': A(42, 0), 'szxI': A(28, 0.05), 'szxM': A(265, 0)}),
  ('egypt-income-tax-calculator.html', {'egxS': 10000, 'egxP': 15, 'egxI': 12}, {'egxR': A(2.68, 0.005), 'egxN': A(11500, 0.005), 'egxV': A(10267.86, 0.005)}),

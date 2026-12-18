@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>日平均工资 = 计算期工资 ÷（完整月数 × 29.3 + Σ 29.3 ÷ 当月天数 × 工作天数）。休假工资 = 日平均工资 × 休假天数。12 个月全部完整时除数为 12 × 29.3 = 351.6。</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>离职时未休年假补偿（俄罗斯）</h2></div>
+  <p class="desc">在俄罗斯离职时，未休的年假折算成钱发放。估算天数和金额。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">日均工资（卢布，见上方结果）</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">本工作年度已工作月数</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">该年度已休天数</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">年假天数（至少 28）</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">税前补偿（卢布）</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>未休天数</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>扣 13% 个税后（卢布）</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>《劳动法典》第 127 条：离职时须补偿未休年假。工作年度每月折合 28 ÷ 12 = 2.33 天；满 15 天按整月计。金额 = 天数 × 日均工资（12 个月工资 ÷ 12 ÷ 29.3），并代扣个税。</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>示例</h2>
   <p>12 个完整月共 720,000 卢布：720,000 ÷ 12 ÷ 29.3 = 每天 2,047.78 卢布。休 14 天为 28,668.94 卢布，28 天为 57,337.88 卢布（税前）。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>12 个月工资（卢布）</th><th>日平均（卢布）</th><th>14 天（卢布）</th><th>28 天（卢布）</th></tr></thead><tbody><tr><td>360,000</td><td dir="ltr">1,023.89</td><td dir="ltr">14,334.47</td><td dir="ltr">28,668.94</td></tr><tr><td>600,000</td><td dir="ltr">1,706.48</td><td dir="ltr">23,890.78</td><td dir="ltr">47,781.57</td></tr><tr><td>720,000</td><td dir="ltr">2,047.78</td><td dir="ltr">28,668.94</td><td dir="ltr">57,337.88</td></tr><tr><td>1,200,000</td><td dir="ltr">3,412.97</td><td dir="ltr">47,781.57</td><td dir="ltr">95,563.14</td></tr><tr><td>2,400,000</td><td dir="ltr">6,825.94</td><td dir="ltr">95,563.14</td><td dir="ltr">191,126.28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">29.3 是什么？</div><div class="faq-a">俄罗斯劳动法第 139 条规定的每月平均日历天数。</div></div>
   <div class="faq-item"><div class="faq-q">病假怎么处理？</div><div class="faq-a">病假天数和津贴不计入，该月按 29.3 ÷ 当月天数 × 工作天数计算。</div></div>
   <div class="faq-item"><div class="faq-q">休假工资要交税吗？</div><div class="faq-a">要，计算器显示的是税前金额。</div></div>
+  <div class="faq-item"><div class="faq-q">离职时未休年假补偿怎么算？</div><div class="faq-a">工作 8 个月、已休 5 天：28 ÷ 12 × 8 − 5 = 13.67 天；日均 2,000 卢布即 27,333 卢布，税后约 23,780。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"俄罗斯休假工资计算器","item":"https://calcrely.com/zh/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"俄罗斯休假工资计算器","url":"https://calcrely.com/zh/vacation-pay-calculator.html","description":"计算俄罗斯带薪休假工资：日平均工资 = 12 个月工资 ÷ 12 ÷ 29.3，可处理病假或休假导致的不完整月份，依据俄罗斯劳动法第 139 条。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "俄罗斯休假工资怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "12 个月工资 ÷ 12 ÷ 29.3 × 休假天数：720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 卢布。"}}, {"@type": "Question", "name": "29.3 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "俄罗斯劳动法第 139 条规定的每月平均日历天数。"}}, {"@type": "Question", "name": "病假怎么处理？", "acceptedAnswer": {"@type": "Answer", "text": "病假天数和津贴不计入，该月按 29.3 ÷ 当月天数 × 工作天数计算。"}}, {"@type": "Question", "name": "休假工资要交税吗？", "acceptedAnswer": {"@type": "Answer", "text": "要，计算器显示的是税前金额。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "俄罗斯休假工资怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "12 个月工资 ÷ 12 ÷ 29.3 × 休假天数：720,000 ÷ 12 ÷ 29.3 × 14 = 28,668.94 卢布。"}}, {"@type": "Question", "name": "29.3 是什么？", "acceptedAnswer": {"@type": "Answer", "text": "俄罗斯劳动法第 139 条规定的每月平均日历天数。"}}, {"@type": "Question", "name": "病假怎么处理？", "acceptedAnswer": {"@type": "Answer", "text": "病假天数和津贴不计入，该月按 29.3 ÷ 当月天数 × 工作天数计算。"}}, {"@type": "Question", "name": "休假工资要交税吗？", "acceptedAnswer": {"@type": "Answer", "text": "要，计算器显示的是税前金额。"}}, {"@type": "Question", "name": "离职时未休年假补偿怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "工作 8 个月、已休 5 天：28 ÷ 12 × 8 − 5 = 13.67 天；日均 2,000 卢布即 27,333 卢布，税后约 23,780。"}}]}</script>
 </body>
 </html>

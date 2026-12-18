@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Tagesverdienst = Lohn im Zeitraum ÷ (volle Monate × 29,3 + Σ 29,3 ÷ Tage im Monat × gearbeitete Tage). Urlaubsentgelt = Tagesverdienst × Urlaubstage. Bei 12 vollen Monaten ist der Teiler 12 × 29,3 = 351,6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Abgeltung für nicht genommenen Urlaub</h2></div>
+  <p class="desc">Beim Ausscheiden in Russland wird nicht genommener Jahresurlaub ausgezahlt. Tage und Betrag schätzen.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Durchschnittlicher Tagesverdienst (₽, aus dem Ergebnis oben)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Gearbeitete Monate im laufenden Arbeitsjahr</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">In diesem Jahr genommene Urlaubstage</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Jahresurlaubsanspruch (Tage, mind. 28)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Abgeltung vor Steuer (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Offene Urlaubstage</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nach 13 % Einkommensteuer (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Art. 127 Arbeitsgesetzbuch: Bei Kündigung wird Resturlaub abgegolten. Pro Monat des Arbeitsjahres 28 ÷ 12 = 2,33 Tage; ab 15 Tagen zählt ein Monat voll. Betrag = Tage × Tagesverdienst (12-Monats-Lohn ÷ 12 ÷ 29,3).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Beispiel</h2>
   <p>720.000 ₽ in 12 voll gearbeiteten Monaten: 720.000 ÷ 12 ÷ 29,3 = 2.047,78 ₽ pro Tag. 14 Urlaubstage ergeben 28.668,94 ₽, 28 Tage 57.337,88 ₽ vor Steuer.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Lohn 12 Monate, ₽</th><th>Tagesdurchschnitt, ₽</th><th>14 Tage, ₽</th><th>28 Tage, ₽</th></tr></thead><tbody><tr><td>360.000</td><td dir="ltr">1.023,89</td><td dir="ltr">14.334,47</td><td dir="ltr">28.668,94</td></tr><tr><td>600.000</td><td dir="ltr">1.706,48</td><td dir="ltr">23.890,78</td><td dir="ltr">47.781,57</td></tr><tr><td>720.000</td><td dir="ltr">2.047,78</td><td dir="ltr">28.668,94</td><td dir="ltr">57.337,88</td></tr><tr><td>1.200.000</td><td dir="ltr">3.412,97</td><td dir="ltr">47.781,57</td><td dir="ltr">95.563,14</td></tr><tr><td>2.400.000</td><td dir="ltr">6.825,94</td><td dir="ltr">95.563,14</td><td dir="ltr">191.126,28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">Was bedeutet 29,3?</div><div class="faq-a">Die durchschnittliche Zahl der Kalendertage im Monat nach Art. 139 des russischen Arbeitsgesetzbuchs.</div></div>
   <div class="faq-item"><div class="faq-q">Wie zählt Krankheit?</div><div class="faq-a">Krankheitstage und Krankengeld fallen heraus; der Monat zählt mit 29,3 ÷ Tage im Monat × gearbeitete Tage.</div></div>
   <div class="faq-item"><div class="faq-q">Ist das Urlaubsentgelt steuerpflichtig?</div><div class="faq-a">Ja; der Rechner zeigt den Betrag vor Steuer.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie hoch ist die Urlaubsabgeltung bei Kündigung?</div><div class="faq-a">Nach 8 Monaten mit 5 genommenen Tagen: 28 ÷ 12 × 8 − 5 = 13,67 Tage; bei 2.000 ₽ pro Tag 27.333 ₽, nach Steuer etwa 23.780 ₽.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Urlaubsentgelt Russland berechnen","item":"https://calcrely.com/de/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Urlaubsentgelt Russland berechnen","url":"https://calcrely.com/de/vacation-pay-calculator.html","description":"Urlaubsentgelt in Russland berechnen: Tagesverdienst = Lohn der 12 Monate ÷ 12 ÷ 29,3, mit teilweise gearbeiteten Monaten (Krankheit, Urlaub) nach Art. 139 des Arbeitsgesetzbuchs.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird das Urlaubsentgelt in Russland berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Lohn der 12 Monate durch 12 und 29,3 teilen und mit den Urlaubstagen multiplizieren: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "Was bedeutet 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "Die durchschnittliche Zahl der Kalendertage im Monat nach Art. 139 des russischen Arbeitsgesetzbuchs."}}, {"@type": "Question", "name": "Wie zählt Krankheit?", "acceptedAnswer": {"@type": "Answer", "text": "Krankheitstage und Krankengeld fallen heraus; der Monat zählt mit 29,3 ÷ Tage im Monat × gearbeitete Tage."}}, {"@type": "Question", "name": "Ist das Urlaubsentgelt steuerpflichtig?", "acceptedAnswer": {"@type": "Answer", "text": "Ja; der Rechner zeigt den Betrag vor Steuer."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie wird das Urlaubsentgelt in Russland berechnet?", "acceptedAnswer": {"@type": "Answer", "text": "Lohn der 12 Monate durch 12 und 29,3 teilen und mit den Urlaubstagen multiplizieren: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "Was bedeutet 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "Die durchschnittliche Zahl der Kalendertage im Monat nach Art. 139 des russischen Arbeitsgesetzbuchs."}}, {"@type": "Question", "name": "Wie zählt Krankheit?", "acceptedAnswer": {"@type": "Answer", "text": "Krankheitstage und Krankengeld fallen heraus; der Monat zählt mit 29,3 ÷ Tage im Monat × gearbeitete Tage."}}, {"@type": "Question", "name": "Ist das Urlaubsentgelt steuerpflichtig?", "acceptedAnswer": {"@type": "Answer", "text": "Ja; der Rechner zeigt den Betrag vor Steuer."}}, {"@type": "Question", "name": "Wie hoch ist die Urlaubsabgeltung bei Kündigung?", "acceptedAnswer": {"@type": "Answer", "text": "Nach 8 Monaten mit 5 genommenen Tagen: 28 ÷ 12 × 8 − 5 = 13,67 Tage; bei 2.000 ₽ pro Tag 27.333 ₽, nach Steuer etwa 23.780 ₽."}}]}</script>
 </body>
 </html>

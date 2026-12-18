@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Salário diário = salário anual ÷ 365. Tempo de serviço em meses, contando o mês iniciado como completo (a favor do trabalhador). Improcedente: 33 dias por ano, no máximo 720 dias (24 meses); para contratos anteriores a 12/02/2012, 45 dias por ano até essa data e 33 depois, teto de 720 dias salvo se o primeiro período já passar disso (nunca mais de 42 meses). Objetiva: 20 dias por ano, no máximo 12 meses. Temporário: 12 dias por ano.</span></p>
 </div>
 
+<!--sfn-->
+<div class="calc" id="sfn">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Férias não gozadas na rescisão (Espanha)</h2></div>
+  <p class="desc">O finiquito deve incluir as férias geradas neste ano e não gozadas. Estime os dias e o valor.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfnA">Salário bruto anual com pagamentos extras (€)</label><input id="sfnA" type="number" step="any" min="0" value="30000" inputmode="decimal"></div>
+    <div class="field"><label for="sfnW">Dias trabalhados neste ano</label><input id="sfnW" type="number" step="1" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="sfnT">Dias de férias já gozados (corridos)</label><input id="sfnT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="sfnY">Férias anuais (dias corridos, 30 por lei)</label><input id="sfnY" type="number" step="1" min="0" value="30" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Valor das férias não gozadas (€)</span><span class="big" id="sfnV" dir="ltr">—</span></div>
+    <div class="rrow"><span>Dias de férias pendentes</span><b id="sfnD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Salário diário (€)</span><b id="sfnS" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfnMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O art. 38 do Estatuto dos Trabalhadores garante pelo menos 30 dias corridos de férias por ano, adquiridos proporcionalmente. Dias pendentes = 30 × dias trabalhados ÷ 365 − dias gozados; valor = dias × salário anual ÷ 365.</span></p>
+</div>
+<!--/sfn-->
+
 <article class="article"><div class="article-body">
   <h2>Exemplo</h2>
   <p>Salário de 30.000 € por ano (82,19 € por dia), de 01/03/2015 a 15/12/2026: 142 meses. Improcedente: 33 × 142 ÷ 12 = 390,5 dias = 32.095,89 €. Objetiva: 20 × 142 ÷ 12 = 236,67 dias = 19.452,05 €. Fim de contrato temporário: 142 dias = 11.671,23 €.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Tipo de extinção</th><th>Dias por ano</th><th>Teto em dias (meses)</th><th>Exemplo: 30.000 €/ano, 11 anos e 10 meses</th></tr></thead><tbody><tr><td>Demissão improcedente</td><td dir="ltr">33 / 45</td><td dir="ltr">720 (24)</td><td dir="ltr">32.095,89 €</td></tr><tr><td>Demissão por causas objetivas ou coletiva</td><td dir="ltr">20</td><td dir="ltr">360 (12)</td><td dir="ltr">19.452,05 €</td></tr><tr><td>Fim de contrato temporário</td><td dir="ltr">12</td><td dir="ltr">—</td><td dir="ltr">11.671,23 €</td></tr><tr><td>Demissão disciplinar procedente</td><td dir="ltr">0</td><td dir="ltr">—</td><td dir="ltr">0,00 €</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">E na demissão por causas objetivas?</div><div class="faq-a">20 dias por ano, até 12 salários mensais (art. 53.1 do Estatuto dos Trabalhadores): 19.452,05 € no mesmo exemplo.</div></div>
   <div class="faq-item"><div class="faq-q">E se comecei antes de 2012?</div><div class="faq-a">O período até 11/02/2012 conta a 45 dias por ano e o resto a 33, com teto de 720 dias salvo se o primeiro período já passar disso (máximo de 42 salários mensais).</div></div>
   <div class="faq-item"><div class="faq-q">Quanto recebo no fim de um contrato temporário?</div><div class="faq-a">12 dias de salário por ano de serviço, exceto em contratos formativos e de substituição (art. 49.1.c).</div></div>
+  <div class="faq-item"><div class="faq-q">Como são pagas as férias não gozadas no finiquito?</div><div class="faq-a">Após 200 dias trabalhados e 5 gozados: 30 × 200 ÷ 365 − 5 = 11,44 dias; com 30.000 € por ano (82,19 € por dia), cerca de 940 €.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de indenização por demissão na Espanha","item":"https://calcrely.com/pt/spain-severance-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de indenização por demissão na Espanha","url":"https://calcrely.com/pt/spain-severance-pay-calculator.html","description":"Calcule a indenização por demissão na Espanha pelo Estatuto dos Trabalhadores: 33 dias por ano (45 antes de 2012) se improcedente, 20 por causas objetivas e 12 no fim de contrato temporário.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é a indenização por demissão improcedente na Espanha?", "acceptedAnswer": {"@type": "Answer", "text": "33 dias de salário por ano trabalhado, até 24 salários mensais. Com 30.000 € por ano e 11 anos e 10 meses: 390,5 dias, cerca de 32.095,89 € brutos."}}, {"@type": "Question", "name": "E na demissão por causas objetivas?", "acceptedAnswer": {"@type": "Answer", "text": "20 dias por ano, até 12 salários mensais (art. 53.1 do Estatuto dos Trabalhadores): 19.452,05 € no mesmo exemplo."}}, {"@type": "Question", "name": "E se comecei antes de 2012?", "acceptedAnswer": {"@type": "Answer", "text": "O período até 11/02/2012 conta a 45 dias por ano e o resto a 33, com teto de 720 dias salvo se o primeiro período já passar disso (máximo de 42 salários mensais)."}}, {"@type": "Question", "name": "Quanto recebo no fim de um contrato temporário?", "acceptedAnswer": {"@type": "Answer", "text": "12 dias de salário por ano de serviço, exceto em contratos formativos e de substituição (art. 49.1.c)."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto é a indenização por demissão improcedente na Espanha?", "acceptedAnswer": {"@type": "Answer", "text": "33 dias de salário por ano trabalhado, até 24 salários mensais. Com 30.000 € por ano e 11 anos e 10 meses: 390,5 dias, cerca de 32.095,89 € brutos."}}, {"@type": "Question", "name": "E na demissão por causas objetivas?", "acceptedAnswer": {"@type": "Answer", "text": "20 dias por ano, até 12 salários mensais (art. 53.1 do Estatuto dos Trabalhadores): 19.452,05 € no mesmo exemplo."}}, {"@type": "Question", "name": "E se comecei antes de 2012?", "acceptedAnswer": {"@type": "Answer", "text": "O período até 11/02/2012 conta a 45 dias por ano e o resto a 33, com teto de 720 dias salvo se o primeiro período já passar disso (máximo de 42 salários mensais)."}}, {"@type": "Question", "name": "Quanto recebo no fim de um contrato temporário?", "acceptedAnswer": {"@type": "Answer", "text": "12 dias de salário por ano de serviço, exceto em contratos formativos e de substituição (art. 49.1.c)."}}, {"@type": "Question", "name": "Como são pagas as férias não gozadas no finiquito?", "acceptedAnswer": {"@type": "Answer", "text": "Após 200 dias trabalhados e 5 gozados: 30 × 200 ÷ 365 − 5 = 11,44 dias; com 30.000 € por ano (82,19 € por dia), cerca de 940 €."}}]}</script>
 </body>
 </html>

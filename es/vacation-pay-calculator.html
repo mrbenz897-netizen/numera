@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Salario diario = salario del periodo ÷ (meses completos × 29,3 + Σ 29,3 ÷ días del mes × días trabajados). Pago = salario diario × días de vacaciones. Con 12 meses completos el divisor es 12 × 29,3 = 351,6.</span></p>
 </div>
 
+<!--rkx-->
+<div class="calc" id="rkx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Compensación por vacaciones no disfrutadas</h2></div>
+  <p class="desc">Al dejar un trabajo en Rusia se pagan las vacaciones anuales no disfrutadas. Calcula los días y el importe.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="rkxA">Salario diario medio (₽, del resultado de arriba)</label><input id="rkxA" type="number" step="any" min="0" value="2000" inputmode="decimal"></div>
+    <div class="field"><label for="rkxM">Meses trabajados en el año laboral actual</label><input id="rkxM" type="number" step="any" min="0" value="8" inputmode="decimal"></div>
+    <div class="field"><label for="rkxT">Días de vacaciones ya disfrutados ese año</label><input id="rkxT" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="rkxY">Derecho anual (días, mínimo 28)</label><input id="rkxY" type="number" step="1" min="0" value="28" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Compensación antes de impuestos (₽)</span><span class="big" id="rkxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>Días no disfrutados</span><b id="rkxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>Tras el 13 % de impuesto sobre la renta (₽)</span><b id="rkxN" dir="ltr">—</b></div>
+    <p class="b3-msg" id="rkxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Código del Trabajo, art. 127: las vacaciones no disfrutadas se pagan al cesar. Cada mes del año laboral genera 28 ÷ 12 = 2,33 días; un mes con 15 días o más cuenta entero. Importe = días × salario diario medio (salario de 12 meses ÷ 12 ÷ 29,3).</span></p>
+</div>
+<!--/rkx-->
+
 <article class="article"><div class="article-body">
   <h2>Ejemplo</h2>
   <p>720.000 ₽ en 12 meses completos: 720.000 ÷ 12 ÷ 29,3 = 2.047,78 ₽ al día. 14 días suponen 28.668,94 ₽ y 28 días 57.337,88 ₽ antes del impuesto.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salario 12 meses, ₽</th><th>Media diaria, ₽</th><th>14 días, ₽</th><th>28 días, ₽</th></tr></thead><tbody><tr><td>360.000</td><td dir="ltr">1.023,89</td><td dir="ltr">14.334,47</td><td dir="ltr">28.668,94</td></tr><tr><td>600.000</td><td dir="ltr">1.706,48</td><td dir="ltr">23.890,78</td><td dir="ltr">47.781,57</td></tr><tr><td>720.000</td><td dir="ltr">2.047,78</td><td dir="ltr">28.668,94</td><td dir="ltr">57.337,88</td></tr><tr><td>1.200.000</td><td dir="ltr">3.412,97</td><td dir="ltr">47.781,57</td><td dir="ltr">95.563,14</td></tr><tr><td>2.400.000</td><td dir="ltr">6.825,94</td><td dir="ltr">95.563,14</td><td dir="ltr">191.126,28</td></tr></tbody></table></div>
@@ -146,6 +167,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué es 29,3?</div><div class="faq-a">El número medio de días naturales por mes que fija el artículo 139 del Código del Trabajo ruso.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo cuenta una baja?</div><div class="faq-a">Los días y la prestación de baja se excluyen; ese mes cuenta 29,3 ÷ días del mes × días trabajados.</div></div>
   <div class="faq-item"><div class="faq-q">¿Tributa el pago de vacaciones?</div><div class="faq-a">Sí; la calculadora muestra el importe antes del impuesto.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto es la compensación por vacaciones no disfrutadas?</div><div class="faq-a">Tras 8 meses y 5 días disfrutados: 28 ÷ 12 × 8 − 5 = 13,67 días; a 2.000 ₽ al día, 27.333 ₽, unos 23.780 ₽ tras impuestos.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -188,6 +210,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de vacaciones pagadas en Rusia","item":"https://calcrely.com/es/vacation-pay-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Calculadora de vacaciones pagadas en Rusia","url":"https://calcrely.com/es/vacation-pay-calculator.html","description":"Calcula el pago de vacaciones en Rusia: salario diario = salario de 12 meses ÷ 12 ÷ 29,3, con meses incompletos por baja o vacaciones, según el artículo 139 del Código del Trabajo.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el pago de vacaciones en Rusia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el salario de 12 meses entre 12 y entre 29,3 y multiplica por los días: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "¿Qué es 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "El número medio de días naturales por mes que fija el artículo 139 del Código del Trabajo ruso."}}, {"@type": "Question", "name": "¿Cómo cuenta una baja?", "acceptedAnswer": {"@type": "Answer", "text": "Los días y la prestación de baja se excluyen; ese mes cuenta 29,3 ÷ días del mes × días trabajados."}}, {"@type": "Question", "name": "¿Tributa el pago de vacaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí; la calculadora muestra el importe antes del impuesto."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el pago de vacaciones en Rusia?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el salario de 12 meses entre 12 y entre 29,3 y multiplica por los días: 720.000 ÷ 12 ÷ 29,3 × 14 = 28.668,94 ₽."}}, {"@type": "Question", "name": "¿Qué es 29,3?", "acceptedAnswer": {"@type": "Answer", "text": "El número medio de días naturales por mes que fija el artículo 139 del Código del Trabajo ruso."}}, {"@type": "Question", "name": "¿Cómo cuenta una baja?", "acceptedAnswer": {"@type": "Answer", "text": "Los días y la prestación de baja se excluyen; ese mes cuenta 29,3 ÷ días del mes × días trabajados."}}, {"@type": "Question", "name": "¿Tributa el pago de vacaciones?", "acceptedAnswer": {"@type": "Answer", "text": "Sí; la calculadora muestra el importe antes del impuesto."}}, {"@type": "Question", "name": "¿Cuánto es la compensación por vacaciones no disfrutadas?", "acceptedAnswer": {"@type": "Answer", "text": "Tras 8 meses y 5 días disfrutados: 28 ÷ 12 × 8 − 5 = 13,67 días; a 2.000 ₽ al día, 27.333 ₽, unos 23.780 ₽ tras impuestos."}}]}</script>
 </body>
 </html>
