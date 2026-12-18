@@ -10440,3 +10440,50 @@ function gjxCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^gjx[A-Z0-9]/.test(e.target.id || '')) gjxCalc(); }));
 document.addEventListener('numera:languagechange', () => { try { gjxCalc(); } catch(e){} }); document.addEventListener('DOMContentLoaded', () => { try { gjxCalc(); } catch(e){} });
+
+/* ===== 18 Dec 2026: live gold price on the gold calculator (#glLive). Same source and rules as the zakat live button:
+   gold-api.com spot (no key) + open.er-api.com USD rate for other currencies (attribution link shown), hidden inside embeds. ===== */
+const GL_T = {
+ en: {ok: 'Fetched {now}: gold {au} USD per troy ounce (gold-api.com, source updated {d}). In {c}: 1 g of 24K = {g}, 1 oz = {o}. Shops add a premium and making charge.'},
+ ar: {ok: 'تم الجلب {now}: أونصة الذهب {au} دولار (gold-api.com، آخر تحديث من المصدر {d}). بعملة {c}: جرام عيار 24 = {g}، والأونصة = {o}، والمحلات تضيف هامشًا والمصنعية.'},
+ de: {ok: 'Abgerufen {now}: Gold {au} USD je Feinunze (gold-api.com, Stand {d}). In {c}: 1 g 24 K = {g}, 1 oz = {o}. Händler schlagen Aufpreis und Arbeitslohn auf.'},
+ fr: {ok: 'Obtenu {now} : or {au} USD l’once (gold-api.com, mise à jour {d}). En {c} : 1 g 24 carats = {g}, 1 oz = {o}. Les bijoutiers ajoutent une marge et la façon.'},
+ es: {ok: 'Obtenido {now}: oro {au} USD por onza troy (gold-api.com, actualizado {d}). En {c}: 1 g de 24 k = {g}, 1 oz = {o}. Las tiendas añaden margen y hechura.'},
+ pt: {ok: 'Obtido {now}: ouro {au} USD por onça troy (gold-api.com, atualizado {d}). Em {c}: 1 g 24k = {g}, 1 oz = {o}. As lojas somam margem e feitio.'},
+ ru: {ok: 'Получено {now}: золото {au} USD за тройскую унцию (gold-api.com, обновлено {d}). В {c}: 1 г 24 карата = {g}, 1 унция = {o}. Магазины добавляют наценку и работу.'},
+ zh: {ok: '获取时间 {now}：黄金 {au} 美元/金衡盎司（gold-api.com，来源更新 {d}）。按 {c}：24K 每克 = {g}，每盎司 = {o}。金店另加溢价和加工费。'}
+};
+function glMsg(vars){ let s = (GL_T[zkLang()] || GL_T.en).ok; Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); }); return s; }
+async function goldLivePrice(){
+  const btn = $('glLive'), note = $('glLiveNote');
+  if(!btn || !note || btn.disabled || fxEmbedded()) return;
+  const cur = zkCur();
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true'); note.textContent = zkMsg('liveLoad');
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  let timedOut = false, raceTimer = null;
+  const timer = setTimeout(() => { timedOut = true; if(ctrl) ctrl.abort(); }, ZK_LIVE_TIMEOUT_MS);
+  const timeout = new Promise((_, rej) => { raceTimer = setTimeout(() => rej(zkErr('timeout')), ZK_LIVE_TIMEOUT_MS + 50); });
+  const j = u => fetch(u, {cache: 'no-store', signal: ctrl ? ctrl.signal : undefined}).then(r => { if(!r.ok) throw zkErr('http'); return r.json().catch(() => { throw zkErr('data'); }); });
+  try {
+    if(typeof navigator !== 'undefined' && navigator.onLine === false) throw zkErr('offline');
+    const [au, ag, fx] = await Promise.race([Promise.all([j('https://api.gold-api.com/price/XAU'), j('https://api.gold-api.com/price/XAG'),
+      cur === 'USD' ? Promise.resolve(null) : j('https://open.er-api.com/v6/latest/USD')]), timeout]);
+    if(zkCur() !== cur) throw zkErr('curChanged');
+    const p = zkLiveParse(au, ag, fx, cur), perG = +p.gold, perOz = p.auP * p.rate;
+    const set = (id, v) => { const el = $(id); if(!el) return; el.value = v.toFixed(2); el.dataset.liveVal = el.value; delete el.dataset.typed; };
+    const basis = $('gvBasis') ? $('gvBasis').value : 'oz', pur = $('gvPurity') ? parseFloat($('gvPurity').value) / 100 : 1;
+    set('gvPrice', basis === 'g24' ? perG : (basis === 'gk' ? perG * pur : perOz)); set('guPrice', perOz); set('gjxR', perG);
+    const lines = [glMsg({now: zkDate(new Date()), au: num(p.auP, 2), d: zkDate(p.auTime), c: cur, g: money(perG), o: money(perOz)})];
+    if(p.stale) lines.push(zkMsg('liveStale'));
+    note.textContent = lines.join(' ');
+    if(cur !== 'USD'){ const a = document.createElement('a'); a.href = 'https://www.exchangerate-api.com'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Rates By Exchange Rate API'; note.append(' ', a); }
+    [typeof goldValue === 'function' && goldValue, typeof goldUnits === 'function' && goldUnits, typeof gjxCalc === 'function' && gjxCalc].forEach(f => { try { if(f) f(); } catch(_) {} });
+    try { if(typeof window.gtag === 'function') window.gtag('event', 'live_price', {calculator_id: 'gold', currency: cur}); } catch(_) {}
+  } catch(e) {
+    const code = (e && e.zk) || (timedOut || (e && e.name === 'AbortError') ? 'timeout' : (e instanceof TypeError ? 'net' : 'data'));
+    note.textContent = zkMsg('liveErr_' + (timedOut && code !== 'curChanged' ? 'timeout' : code)) + ' ' + zkMsg('liveManual');
+  } finally { clearTimeout(timer); clearTimeout(raceTimer); btn.disabled = false; btn.removeAttribute('aria-busy'); }
+}
+document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#glLive')) goldLivePrice(); });
+function glLiveEmbedHide(){ const b = $('glLive'); if(b && fxEmbedded()){ const box = b.closest('.zk-live') || b; box.style.display = 'none'; } }
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glLiveEmbedHide); else glLiveEmbedHide();
