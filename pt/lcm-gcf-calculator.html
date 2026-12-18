@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Calculadora MMC e MDC com passo a passo (2 a 10 números)</title>
+<meta name="description" content="Calculadora MMC e MDC: mínimo múltiplo comum e máximo divisor comum de 2 a 10 números, com fatoração em primos e passos do algoritmo de Euclides.">
+<link rel="canonical" href="https://calcrely.com/pt/lcm-gcf-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="Calculadora MMC e MDC com passo a passo (2 a 10 números)">
+<meta property="og:description" content="Calculadora MMC e MDC: mínimo múltiplo comum e máximo divisor comum de 2 a 10 números, com fatoração em primos e passos do algoritmo de Euclides.">
+<meta property="og:url" content="https://calcrely.com/pt/lcm-gcf-calculator.html">
+<meta property="og:image" content="https://calcrely.com/og/pt/lcm-gcf-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://calcrely.com/og/pt/lcm-gcf-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/lcm-gcf-calculator.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Início da Calcrely" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Navegação principal" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">Início</a>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabalho</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanças</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">Mais</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Lucros e prejuízos</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Ouro</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construção</a>
+          <a href="converters.html" data-i18n="navConverters">Conversores</a>
+          <a href="date-calculators.html" data-i18n="navDate">Data e hora</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Saúde</a>
+          <a href="math-calculators.html" data-i18n="navMath">Matemática</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energia</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Viagens</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Estatística</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Hipoteca</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Criptomoedas</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Educação</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tecnologia</a>
+          <a href="guides.html" data-i18n="navArticles">Guias</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">Sobre</a>
+      <a href="contact.html" data-i18n="navContact">Contato</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Abrir o menu" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Pesquisar calculadoras…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Pesquisar calculadoras" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Português</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh">中文</button><button data-lang="pt" class="active">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-math">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+  <h1>Calculadora MMC e MDC</h1>
+  <p>Digite dois ou mais números inteiros para obter o máximo divisor comum (MDC) e o mínimo múltiplo comum (MMC), com a fatoração em primos de cada número e o passo a passo.</p>
+  <p class="t2-upd"><time datetime="2026-12-18">Última atualização: 18 de dezembro de 2026</time> · <a href="how-we-verify.html">Testada com resultados conhecidos</a></p>
+</div>
+
+<div class="calc" id="lcg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+  <h2>Calcular MMC e MDC</h2></div>
+  <p class="desc">O exemplo: 12 e 18. Até 10 números, por exemplo 8, 12, 20.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcgIn">Números inteiros (de 2 a 10, separados por vírgulas ou espaços)</label><input id="lcgIn" type="text" value="12, 18" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Máximo divisor comum (MDC)</span><b id="lcgG">—</b></div>
+    <div class="rrow"><span>Mínimo múltiplo comum (MMC)</span><b id="lcgL">—</b></div>
+    <div class="rrow"><span>Fatoração em números primos</span><b id="lcgPf" dir="ltr">—</b></div>
+    <div class="rrow"><span>Passos do MDC (Euclides)</span><b id="lcgSt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Passos do MMC</span><b id="lcgSl" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcgMsg" aria-live="polite" data-x="Digite de 2 a 10 números inteiros de 1 a 1.000.000.000.000, separados por vírgulas ou espaços." data-g="MDC" data-l="MMC"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>O MDC vem do algoritmo de Euclides: divide-se o número maior pelo menor e repete-se com o resto até ele ser 0; o último resto diferente de 0 é o MDC. MMC = a × b ÷ MDC. Com três ou mais números o cálculo é feito em pares: MDC(a, b, c) = MDC(MDC(a, b), c), e o mesmo para o MMC.</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>MDC e MMC de pares comuns</h2>
+  <p>Para dois números, MDC × MMC é sempre igual ao produto dos números:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Números</th><th>MDC</th><th>MMC</th><th>a × b (= MDC × MMC)</th></tr></thead><tbody><tr><td>2, 3</td><td dir="ltr">1</td><td dir="ltr">6</td><td dir="ltr">6</td></tr><tr><td>4, 6</td><td dir="ltr">2</td><td dir="ltr">12</td><td dir="ltr">24</td></tr><tr><td>6, 8</td><td dir="ltr">2</td><td dir="ltr">24</td><td dir="ltr">48</td></tr><tr><td>6, 9</td><td dir="ltr">3</td><td dir="ltr">18</td><td dir="ltr">54</td></tr><tr><td>8, 12</td><td dir="ltr">4</td><td dir="ltr">24</td><td dir="ltr">96</td></tr><tr><td>9, 12</td><td dir="ltr">3</td><td dir="ltr">36</td><td dir="ltr">108</td></tr><tr><td>10, 15</td><td dir="ltr">5</td><td dir="ltr">30</td><td dir="ltr">150</td></tr><tr><td>12, 16</td><td dir="ltr">4</td><td dir="ltr">48</td><td dir="ltr">192</td></tr><tr><td>12, 18</td><td dir="ltr">6</td><td dir="ltr">36</td><td dir="ltr">216</td></tr><tr><td>15, 20</td><td dir="ltr">5</td><td dir="ltr">60</td><td dir="ltr">300</td></tr><tr><td>18, 24</td><td dir="ltr">6</td><td dir="ltr">72</td><td dir="ltr">432</td></tr><tr><td>24, 36</td><td dir="ltr">12</td><td dir="ltr">72</td><td dir="ltr">864</td></tr></tbody></table></div>
+  <h2>Dois métodos: fatores primos e Euclides</h2>
+  <p>Com fatores primos: 12 = 2² × 3 e 18 = 2 × 3². O MDC pega os fatores comuns com o menor expoente: 2 × 3 = 6. O MMC pega todos os fatores com o maior expoente: 2² × 3² = 36.</p><p>Com o algoritmo de Euclides: 18 = 1 × 12 + 6, depois 12 = 2 × 6 + 0, então o MDC é 6. Euclides é muito mais rápido com números grandes, porque não precisa fatorá-los.</p>
+  <h2>Para que servem o MMC e o MDC?</h2>
+  <p>Frações: para somar 1/12 + 1/18, usa-se o MMC 36 como denominador comum: 3/36 + 2/36 = 5/36. Para simplificar 12/18, divide-se pelo MDC 6: 2/3. Horários: ônibus a cada 12 e a cada 18 minutos saem juntos de novo após 36 minutos. Pisos: o maior ladrilho quadrado que cobre exatamente uma área de 12 × 18 mede 6 × 6.</p><p>Relacionadas: <a href="prime-factorization-calculator.html">Calculadora de fatoração em primos</a>, <a href="fraction-calculator.html">Calculadora de frações</a>, <a href="square-root-calculator.html">Calculadora de raiz quadrada</a>, <a href="math-calculators.html">Todas as calculadoras de matemática</a>.</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Fontes e revisão</h2>
+  <p class="trust-date"><b>Última revisão:</b> <time datetime="2026-12-18">18 de dezembro de 2026</time> · pela equipe Calcrely · <a href="about.html#editorial">Como revisamos</a></p>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, 2.5 Prime Factorization and the Least Common Multiple: todo número composto é um produto único de primos; o MMC é o menor múltiplo dos dois números, ex.: 12 = 2·2·3 e 18 = 2·3·3 dão MMC 36, consultado em 18 de dezembro de 2026</a></li></ol>
+  <p class="trust-note">As regras e os valores oficiais podem mudar. Se notar um valor desatualizado, avise-nos pela <a href="contact.html">página de contato</a> e vamos corrigi-lo.</p>
+</section>
+
+<h2 class="section">Perguntas frequentes sobre MMC e MDC</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">Qual é o MMC e o MDC de 12 e 18?</div><div class="faq-a">O MDC é 6 e o MMC é 36. Conferindo: 6 × 36 = 216 = 12 × 18.</div></div>
+  <div class="faq-item"><div class="faq-q">Como calcular o MMC de três números?</div><div class="faq-a">Em pares: MMC(8, 12) = 24, depois MMC(24, 20) = 120. O MMC de 8, 12 e 20 é 120, e o MDC é 4.</div></div>
+  <div class="faq-item"><div class="faq-q">O que significam MMC e MDC?</div><div class="faq-a">MMC é mínimo múltiplo comum e MDC é máximo divisor comum.</div></div>
+  <div class="faq-item"><div class="faq-q">E se o MDC for 1?</div><div class="faq-a">Os números são primos entre si: não têm fator primo em comum, e para dois números o MMC é o próprio produto, por exemplo 7 e 13 têm MMC 91.</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
+</main>
+
+<section class="related-section" data-static="1"><h2 class="section rel-title">Calculadoras relacionadas</h2><p class="lead rel-sub">Explore mais ferramentas desta categoria e além.</p><div class="grid cards4 rel-grid"><a class="card cat-rel" href="prime-factorization-calculator.html#pf"><h3 class="rel-name">Calculadora de fatoração em primos</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="fraction-calculator.html#frc"><h3 class="rel-name">Calculadora de frações</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="math-calculators.html#gcl"><h3 class="rel-name">Calculadora de MDC e MMC</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="square-root-calculator.html#sqr"><h3 class="rel-name">Calculadora de raiz quadrada</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="accounting-calculator.html#accounting"><h3 class="rel-name">Calculadora contábil com fita</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="compound-interest-calculator.html#ci"><h3 class="rel-name">Juros compostos com aportes mensais</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="calorie-calculator.html#calories"><h3 class="rel-name">Calculadora de calorias</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="bmi-calculator.html#bmi"><h3 class="rel-name">Calculadora de IMC</h3><span class="more">Abrir calculadora →</span></a></div></section>
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">Calculadoras online gratuitas para finanças, saúde, matemática, trabalho, construção, educação e o dia a dia. Rápidas, privadas e precisas.</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">Calculadoras</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabalho</a>
+      <a href="profit-loss.html" data-i18n="navPL">Lucros e prejuízos</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Ouro</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanças</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construção</a>
+      <a href="converters.html" data-i18n="navConverters">Conversores</a>
+      <a href="date-calculators.html" data-i18n="navDate">Data e hora</a>
+    </div>
+    <div><h3 data-i18n="footerSite">Site</h3>
+      <a href="about.html" data-i18n="footerAbout">Sobre</a>
+      <a href="contact.html" data-i18n="footerContact">Contato</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">Widgets grátis para o seu site (EN)</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Política de privacidade</a>
+      <a href="terms.html" data-i18n="footerTerms">Termos de serviço</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">Aviso legal</a>
+      <a href="how-we-verify.html" class="t2-ft">Como verificamos</a>
+      <a href="faq.html" data-i18n="footerFAQ">Perguntas frequentes</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely. Todos os direitos reservados. Os resultados dos cálculos são estimativas e devem ser verificados para decisões importantes.</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora MMC e MDC","item":"https://calcrely.com/pt/lcm-gcf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-18","name":"Calculadora MMC e MDC","url":"https://calcrely.com/pt/lcm-gcf-calculator.html","description":"Calculadora MMC e MDC: mínimo múltiplo comum e máximo divisor comum de 2 a 10 números, com fatoração em primos e passos do algoritmo de Euclides.","inLanguage":"pt","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qual é o MMC e o MDC de 12 e 18?", "acceptedAnswer": {"@type": "Answer", "text": "O MDC é 6 e o MMC é 36. Conferindo: 6 × 36 = 216 = 12 × 18."}}, {"@type": "Question", "name": "Como calcular o MMC de três números?", "acceptedAnswer": {"@type": "Answer", "text": "Em pares: MMC(8, 12) = 24, depois MMC(24, 20) = 120. O MMC de 8, 12 e 20 é 120, e o MDC é 4."}}, {"@type": "Question", "name": "O que significam MMC e MDC?", "acceptedAnswer": {"@type": "Answer", "text": "MMC é mínimo múltiplo comum e MDC é máximo divisor comum."}}, {"@type": "Question", "name": "E se o MDC for 1?", "acceptedAnswer": {"@type": "Answer", "text": "Os números são primos entre si: não têm fator primo em comum, e para dois números o MMC é o próprio produto, por exemplo 7 e 13 têm MMC 91."}}]}</script>
+</body>
+</html>

@@ -1297,6 +1297,25 @@ V += [
     ('egypt-fuel-price-calculator.html', {'efpF': '92', 'efpK': 1000, 'efpC': 8, 'efpA': 500}, {'efpP': A(24.50, 0.005), 'efpQ': A(80, 0.005), 'efpN': A(1960, 0.005), 'efpO': A(1780, 0.005), 'efpD': A(180, 0.005), 'efpKm': A(1.96, 0.005), 'efpL': A(20.41, 0.006)}),   # default: 92, 1,000 km at 8 L/100 km (prices from 10 Dec 2026)
     ('egypt-fuel-price-calculator.html', {'efpF': 'd', 'efpK': 250, 'efpC': 10, 'efpA': 1000}, {'efpP': A(22.50, 0.005), 'efpN': A(562.50, 0.005), 'efpO': A(512.50, 0.005), 'efpD': A(50, 0.005), 'efpL': A(44.44, 0.006)}),   # diesel 22.50 (was 20.50)
     ('egypt-fuel-price-calculator.html', {'efpF': '95', 'efpK': 400, 'efpC': 7, 'efpA': 300}, {'efpP': A(26.50, 0.005), 'efpQ': A(28, 0.005), 'efpN': A(742, 0.005), 'efpO': A(672, 0.005), 'efpD': A(70, 0.005), 'efpL': A(11.32, 0.006)}),   # 95: 26.50 (was 24)
+    ('ideal-weight-calculator.html', {'iwcU': 'm', 'iwcS': 'm', 'iwcH': 178, 'iwcW': 80}, {'iwcD': A(73.2, 0.06), 'iwcR': A(71.1, 0.06), 'iwcM': A(70.4, 0.06), 'iwcHw': A(75.2, 0.06), 'iwcA': A(72.5, 0.06), 'iwcB': A(25.2, 0.06)}),   # default: man 178 cm 80 kg (Devine 50+2.3/in over 60 in)
+    ('ideal-weight-calculator.html', {'iwcU': 'm', 'iwcS': 'f', 'iwcH': 165, 'iwcW': 60}, {'iwcD': A(56.9, 0.06), 'iwcR': A(57.4, 0.06), 'iwcM': A(59.8, 0.06), 'iwcHw': A(56.4, 0.06), 'iwcB': A(22.0, 0.06)}),   # woman 165 cm (matches youcalc worked example)
+    ('ideal-weight-calculator.html', {'iwcU': 'us', 'iwcS': 'm', 'iwcH': 70, 'iwcW': 180}, {'iwcD': A(160.9, 0.06), 'iwcR': A(156.5, 0.06), 'iwcM': A(155.0, 0.06), 'iwcHw': A(165.3, 0.06), 'iwcB': A(25.8, 0.06)}),   # US 5 ft 10 in, lb
+    ('simple-interest-calculator.html', {'sicF': 'i', 'sicP': 5000, 'sicR': 6, 'sicT': 270, 'sicU': 'd', 'sicB': '365'}, {'sicI': A(221.92, 0.006), 'sicTot': A(5221.92, 0.006), 'sicDd': A(0.82, 0.006)}),   # default: 5,000 at 6 % for 270 days actual/365
+    ('simple-interest-calculator.html', {'sicF': 'i', 'sicP': 50000, 'sicR': 9, 'sicT': 181, 'sicU': 'd', 'sicB': '360'}, {'sicI': A(2262.5, 0.006)}),   # banker's year actual/360
+    ('simple-interest-calculator.html', {'sicF': 'i', 'sicP': 50000, 'sicR': 9, 'sicT': 6, 'sicU': 'm', 'sicB': '365'}, {'sicI': A(2250.0, 0.006)}),   # 6 months = half a year (30/360)
+    ('simple-interest-calculator.html', {'sicF': 'r', 'sicP': 2000, 'sicT': 3, 'sicU': 'y', 'sicI0': 360}, {'sicRr': A(6.0, 0.0006)}),   # solve rate: 2,000 earns 360 in 3 years
+    ('simple-interest-calculator.html', {'sicF': 't', 'sicP': 2000, 'sicR': 4, 'sicU': 'm', 'sicI0': 100}, {'sicN': A(15.0, 0.06)}),   # solve time: 15 months
+    ('lcm-gcf-calculator.html', {'lcgIn': '12, 18'}, {'lcgG': A(6, 0.01), 'lcgL': A(36, 0.01)}),   # default: GCF 6, LCM 36 (OpenStax Prealgebra 2e 2.5)
+    ('lcm-gcf-calculator.html', {'lcgIn': '8, 12, 20'}, {'lcgG': A(4, 0.01), 'lcgL': A(120, 0.01)}),   # three numbers, pairwise
+    ('lcm-gcf-calculator.html', {'lcgIn': '12 15 75'}, {'lcgG': A(3, 0.01), 'lcgL': A(300, 0.01)}),   # space separated
+    ('lcm-gcf-calculator.html', {'lcgIn': '7, 13'}, {'lcgG': A(1, 0.01), 'lcgL': A(91, 0.01)}),   # coprime: LCM = product
+    ('bmr-calculator.html', {'bmxU': 'm', 'bmxS': 'm', 'bmxA': 30, 'bmxH': 180, 'bmxW': 80, 'bmxF': 15}, {'bmxM': A(1780, 0.6), 'bmxHb': A(1854, 0.6), 'bmxK': A(1839, 0.6), 'bmxSe': A(2136, 0.6)}),   # default man 30 y 180 cm 80 kg 15 % (Mifflin 1990)
+    ('bmr-calculator.html', {'bmxU': 'm', 'bmxS': 'f', 'bmxA': 30, 'bmxH': 165, 'bmxW': 60, 'bmxF': 25}, {'bmxM': A(1320, 0.6), 'bmxHb': A(1384, 0.6), 'bmxK': A(1342, 0.6)}),   # woman 30 y 165 cm 60 kg; Katch 370 + 21.6 × 45
+    ('bmr-calculator.html', {'bmxU': 'us', 'bmxS': 'm', 'bmxA': 50, 'bmxH': 70, 'bmxW': 200, 'bmxF': 20}, {'bmxM': A(1773, 0.6)}),   # US units: 70 in = 177.8 cm, 200 lb = 90.72 kg → 1773
+    ('uae-gratuity-calculator.html', {'uagB': 10000, 'uagS': '2021-01-01', 'uagE': '2027-12-31', 'uagA': 0}, {'uagG': A(55027.40, 0.006), 'uagF5': A(35000, 0.006), 'uagCap': A(240000, 0.006)}),   # default: 2556 days = 7.0027 y (Art. 51)
+    ('uae-gratuity-calculator.html', {'uagB': 12000, 'uagS': '2024-01-01', 'uagE': '2027-12-31', 'uagA': 30}, {'uagG': A(32932.60, 0.006)}),   # 1461 − 30 unpaid days, basic only
+    ('uae-gratuity-calculator.html', {'uagB': 8000, 'uagS': '2027-01-01', 'uagE': '2027-09-30', 'uagA': 0}, {'uagG': A(0, 0.006)}),   # under 1 year: no gratuity
+    ('uae-gratuity-calculator.html', {'uagB': 10000, 'uagS': '1995-01-01', 'uagE': '2027-12-31', 'uagA': 0}, {'uagG': A(240000, 0.006)}),   # capped at 2 years' wage
 ]
 
 

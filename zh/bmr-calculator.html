@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>基础代谢率计算器：3 种公式计算每日基础代谢</title>
+<meta name="description" content="基础代谢率计算器：用 Mifflin-St Jeor、修订版 Harris-Benedict 和 Katch-McArdle 公式估算每天静息消耗的千卡数。">
+<link rel="canonical" href="https://calcrely.com/zh/bmr-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="基础代谢率计算器：3 种公式计算每日基础代谢">
+<meta property="og:description" content="基础代谢率计算器：用 Mifflin-St Jeor、修订版 Harris-Benedict 和 Katch-McArdle 公式估算每天静息消耗的千卡数。">
+<meta property="og:url" content="https://calcrely.com/zh/bmr-calculator.html">
+<meta property="og:image" content="https://calcrely.com/og/zh/bmr-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://calcrely.com/og/zh/bmr-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/bmr-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/bmr-calculator.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/bmr-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/bmr-calculator.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/bmr-calculator.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/bmr-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/bmr-calculator.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/bmr-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/bmr-calculator.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Calcrely 首页" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="主导航" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">首页</a>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">更多</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+          <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+          <a href="converters.html" data-i18n="navConverters">换算器</a>
+          <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+          <a href="health-calculators.html" data-i18n="navHealth">健康</a>
+          <a href="math-calculators.html" data-i18n="navMath">数学</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">能源</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">旅行</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">统计</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">房贷</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">营销</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">加密货币</a>
+          <a href="education-calculators.html" data-i18n="navEducation">教育</a>
+          <a href="tech-calculators.html" data-i18n="navTech">科技</a>
+          <a href="guides.html" data-i18n="navArticles">指南</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">关于</a>
+      <a href="contact.html" data-i18n="navContact">联系</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="打开导航" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="搜索计算器…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="搜索计算器" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">中文</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es">Español</button><button data-lang="zh" class="active">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-health">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/><path d="M6 15a6 6 0 0 0 12 0"/></svg></div>
+  <h1>基础代谢率计算器</h1>
+  <p>基础代谢率（BMR）是身体在完全静息状态下维持呼吸、血液循环和体温所消耗的能量。输入年龄、性别、身高和体重，用三种公式进行估算。</p>
+  <p class="t2-upd"><time datetime="2026-12-18">最后更新：2026年12月18日</time> · <a href="how-we-verify.html">已用已知答案测试</a></p>
+</div>
+<p class="ymyl"><span data-i18n="ymylMed">这些工具为健康成年人提供一般性估算，不构成医疗建议、诊断或治疗。请就个人情况咨询医生或合格的医疗专业人员。</span> <a href="disclaimer.html" data-i18n="ymylMore">阅读完整免责声明</a></p>
+
+<div class="calc" id="bmx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/><path d="M6 15a6 6 0 0 0 12 0"/></svg></div>
+  <h2>计算基础代谢率</h2></div>
+  <p class="desc">示例：30 岁男性，身高 180 厘米，体重 80 千克，体脂率 15 %。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="bmxU">单位</label><select id="bmxU"><option value="m" selected>公制（厘米、千克）</option><option value="us">英制（英寸、磅）</option></select></div>
+    <div class="field"><label for="bmxS">性别</label><select id="bmxS"><option value="m" selected>男</option><option value="f">女</option></select></div>
+    <div class="field"><label for="bmxA">年龄（岁）</label><input id="bmxA" type="number" step="1" min="15" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="bmxH">身高（厘米；英制为英寸）</label><input id="bmxH" type="number" step="any" min="0" value="180" inputmode="decimal"></div>
+    <div class="field"><label for="bmxW">体重（千克；英制为磅）</label><input id="bmxW" type="number" step="any" min="0" value="80" inputmode="decimal"></div>
+    <div class="field"><label for="bmxF">体脂率 %，可选（用于 Katch-McArdle 公式）</label><input id="bmxF" type="number" step="any" min="0" value="15" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>基础代谢率，Mifflin-St Jeor（千卡/天）</span><b id="bmxM">—</b></div>
+    <div class="rrow"><span>基础代谢率，修订版 Harris-Benedict（千卡/天）</span><b id="bmxHb">—</b></div>
+    <div class="rrow"><span>基础代谢率，Katch-McArdle（千卡/天）</span><b id="bmxK">—</b></div>
+    <div class="rrow"><span>去脂体重</span><b id="bmxLbm">—</b></div>
+    <div class="rrow"><span>静息时每小时消耗热量（千卡）</span><b id="bmxHr">—</b></div>
+    <div class="rrow"><span>久坐时每日热量（基础代谢 × 1.2）</span><b id="bmxSe">—</b></div>
+    <p class="b3-msg" id="bmxMsg" aria-live="polite" data-x="请输入 15 至 100 岁的年龄、120 至 230 厘米的身高、30 至 300 千克的体重，以及（可选）3 至 60 % 的体脂率。"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>Mifflin-St Jeor：10 × 体重（千克）+ 6.25 × 身高（厘米）− 5 × 年龄，男性 +5，女性 −161。修订版 Harris-Benedict（1984）：男性 88.362 + 13.397 × 千克 + 4.799 × 厘米 − 5.677 × 年龄；女性 447.593 + 9.247 × 千克 + 3.098 × 厘米 − 4.330 × 年龄。Katch-McArdle：370 + 21.6 × 去脂体重（千克）。</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>不同年龄的基础代谢率</h2>
+  <p>Mifflin-St Jeor 公式每增加一岁减去 5 千卡，因此在身高体重不变时，基础代谢每十年每天减少 50 千卡：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年龄</th><th>男 180 厘米 80 千克（Mifflin）</th><th>女 165 厘米 60 千克（Mifflin）</th><th>男 180 厘米 80 千克（Harris-Benedict）</th></tr></thead><tbody><tr><td>20</td><td dir="ltr">1,830</td><td dir="ltr">1,370</td><td dir="ltr">1,910</td></tr><tr><td>25</td><td dir="ltr">1,805</td><td dir="ltr">1,345</td><td dir="ltr">1,882</td></tr><tr><td>30</td><td dir="ltr">1,780</td><td dir="ltr">1,320</td><td dir="ltr">1,854</td></tr><tr><td>35</td><td dir="ltr">1,755</td><td dir="ltr">1,295</td><td dir="ltr">1,825</td></tr><tr><td>40</td><td dir="ltr">1,730</td><td dir="ltr">1,270</td><td dir="ltr">1,797</td></tr><tr><td>45</td><td dir="ltr">1,705</td><td dir="ltr">1,245</td><td dir="ltr">1,768</td></tr><tr><td>50</td><td dir="ltr">1,680</td><td dir="ltr">1,220</td><td dir="ltr">1,740</td></tr><tr><td>55</td><td dir="ltr">1,655</td><td dir="ltr">1,195</td><td dir="ltr">1,712</td></tr><tr><td>60</td><td dir="ltr">1,630</td><td dir="ltr">1,170</td><td dir="ltr">1,683</td></tr><tr><td>65</td><td dir="ltr">1,605</td><td dir="ltr">1,145</td><td dir="ltr">1,655</td></tr><tr><td>70</td><td dir="ltr">1,580</td><td dir="ltr">1,120</td><td dir="ltr">1,627</td></tr></tbody></table></div>
+  <h2>基础代谢率不等于每日热量目标</h2>
+  <p>基础代谢是整天静卧不动时的消耗。实际每日需要还包括消化和所有活动，即基础代谢 × 活动系数：久坐约 1.2，非常繁重的体力劳动约 1.9。示例男性久坐时每日约需 2,136 千卡，而不是 1,780 千卡。请用卡路里计算器按活动量和目标计算；进行极低热量节食前请咨询医生或营养师。</p>
+  <h2>该用哪个公式？</h2>
+  <p>Mifflin-St Jeor 公式于 1990 年根据 498 名 19 至 78 岁健康成人的实测数据建立；在该研究中，1919 年的原版 Harris-Benedict 公式约高估 5 %。1984 年的修订版仍被广泛使用。Katch-McArdle 用去脂体重代替年龄和性别，适合知道自己体脂率的肌肉型人群。三者都是估算值，实测值可能有明显差异。</p><p>相关计算器：<a href="calorie-calculator.html">卡路里计算器</a>, <a href="ideal-weight-calculator.html">标准体重计算器</a>, <a href="lean-body-mass-calculator.html">去脂体重计算器</a>, <a href="bmi-calculator.html">BMI 计算器</a>.</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">资料来源与审核</h2>
+  <p class="trust-date"><b>最近审核:</b> <time datetime="2026-12-18">2026年12月18日</time> · 由 Calcrely 团队审核 · <a href="about.html#editorial">我们的审核方式</a></p>
+  <ol class="trust-src"><li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin MD、St Jeor ST 等，《健康人静息能量消耗的新预测公式》，Am J Clin Nutr 1990;51(2):241-7：498 名 19 至 78 岁健康成人；男性 = 10 × 千克 + 6.25 × 厘米 − 5 × 年龄 + 5，女性 = … − 161；1919 年 Harris-Benedict 公式比实测值高估 5 %，2026年12月18日核对</a></li></ol>
+  <p class="trust-note">规则和官方金额可能会变化。如发现过时的数值，请通过<a href="contact.html">联系页面</a>告诉我们，我们会及时更正。</p>
+</section>
+
+<h2 class="section">基础代谢率常见问题</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">正常的基础代谢率是多少？</div><div class="faq-a">取决于体型、性别和年龄。30 岁、180 厘米、80 千克的男性约为每天 1,780 千卡（Mifflin-St Jeor）；30 岁、165 厘米、60 千克的女性约为 1,320 千卡。</div></div>
+  <div class="faq-item"><div class="faq-q">基础代谢率和每日总消耗有什么区别？</div><div class="faq-a">每日总消耗（TDEE）= 基础代谢 + 活动消耗。按久坐系数 1.2 计算，基础代谢 1,780 千卡对应每日约 2,136 千卡。</div></div>
+  <div class="faq-item"><div class="faq-q">哪个公式最准确？</div><div class="faq-a">在 1990 年提出该公式的研究中，Mifflin-St Jeor 比原版 Harris-Benedict 公式更接近实测值，后者约高估 5 %。如果知道体脂率，可用 Katch-McArdle 对照。</div></div>
+  <div class="faq-item"><div class="faq-q">基础代谢会随年龄下降吗？</div><div class="faq-a">会。Mifflin-St Jeor 公式每年每天减去 5 千卡，主要因为肌肉量随年龄减少。力量训练有助于保持肌肉。</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
+</main>
+
+<section class="related-section" data-static="1"><h2 class="section rel-title">相关计算器</h2><p class="lead rel-sub">浏览本分类及更多的工具。</p><div class="grid cards4 rel-grid"><a class="card cat-rel" href="calorie-calculator.html#calories"><h3 class="rel-name">卡路里计算器</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="ideal-weight-calculator.html#iwc"><h3 class="rel-name">标准体重计算器</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="lean-body-mass-calculator.html#lbm"><h3 class="rel-name">瘦体重计算器</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="health-calculators.html#bmr"><h3 class="rel-name">基础代谢率计算器</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="accounting-calculator.html#accounting"><h3 class="rel-name">会计计算器（带纸带）</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="compound-interest-calculator.html#ci"><h3 class="rel-name">复利计算器（含每月定投）</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="bmi-calculator.html#bmi"><h3 class="rel-name">BMI 计算器</h3><span class="more">打开计算器 →</span></a><a class="card cat-rel" href="percentage-calculator.html#pct"><h3 class="rel-name">百分比计算器</h3><span class="more">打开计算器 →</span></a></div></section>
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">免费在线计算器，涵盖理财、健康、数学、工作、建筑、教育和日常生活。快速、私密、准确。</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">计算器</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">AI 计算器</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">劳务</a>
+      <a href="profit-loss.html" data-i18n="navPL">利润与亏损</a>
+      <a href="gold-calculator.html" data-i18n="navGold">黄金</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">财务</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">日常</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">建筑</a>
+      <a href="converters.html" data-i18n="navConverters">换算器</a>
+      <a href="date-calculators.html" data-i18n="navDate">日期与时间</a>
+    </div>
+    <div><h3 data-i18n="footerSite">网站</h3>
+      <a href="about.html" data-i18n="footerAbout">关于</a>
+      <a href="contact.html" data-i18n="footerContact">联系</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">免费网站计算器小工具（英文）</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">隐私政策</a>
+      <a href="terms.html" data-i18n="footerTerms">服务条款</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">免责声明</a>
+      <a href="how-we-verify.html" class="t2-ft">我们如何检验</a>
+      <a href="faq.html" data-i18n="footerFAQ">常见问题</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely。保留所有权利。计算结果为估算值，重要决策应予核实。</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"基础代谢率计算器","item":"https://calcrely.com/zh/bmr-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-18","name":"基础代谢率计算器","url":"https://calcrely.com/zh/bmr-calculator.html","description":"基础代谢率计算器：用 Mifflin-St Jeor、修订版 Harris-Benedict 和 Katch-McArdle 公式估算每天静息消耗的千卡数。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "正常的基础代谢率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "取决于体型、性别和年龄。30 岁、180 厘米、80 千克的男性约为每天 1,780 千卡（Mifflin-St Jeor）；30 岁、165 厘米、60 千克的女性约为 1,320 千卡。"}}, {"@type": "Question", "name": "基础代谢率和每日总消耗有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "每日总消耗（TDEE）= 基础代谢 + 活动消耗。按久坐系数 1.2 计算，基础代谢 1,780 千卡对应每日约 2,136 千卡。"}}, {"@type": "Question", "name": "哪个公式最准确？", "acceptedAnswer": {"@type": "Answer", "text": "在 1990 年提出该公式的研究中，Mifflin-St Jeor 比原版 Harris-Benedict 公式更接近实测值，后者约高估 5 %。如果知道体脂率，可用 Katch-McArdle 对照。"}}, {"@type": "Question", "name": "基础代谢会随年龄下降吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。Mifflin-St Jeor 公式每年每天减去 5 千卡，主要因为肌肉量随年龄减少。力量训练有助于保持肌肉。"}}]}</script>
+</body>
+</html>

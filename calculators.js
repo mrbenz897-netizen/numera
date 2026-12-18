@@ -10487,3 +10487,161 @@ async function goldLivePrice(){
 document.addEventListener('click', e => { if(e.target && e.target.closest && e.target.closest('#glLive')) goldLivePrice(); });
 function glLiveEmbedHide(){ const b = $('glLive'); if(b && fxEmbedded()){ const box = b.closest('.zk-live') || b; box.style.display = 'none'; } }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glLiveEmbedHide); else glLiveEmbedHide();
+
+/* ===== Batch 75 (18 Dec 2026): Ideal weight calculator (prefix iwc) — Devine 1974, Robinson 1983, Miller 1983, Hamwi 1964
+   (base + increment per inch over 5 ft) + healthy weight range from BMI 18.5–24.9 (WHO / CDC adult categories). ===== */
+const IWC_F = {m: [[50, 2.3], [52, 1.9], [56.2, 1.41], [48, 2.7]], f: [[45.5, 2.3], [49, 1.7], [53.1, 1.36], [45.5, 2.2]]};
+const IWC_LB = 2.20462262185;
+function iwcCalc(){
+  if(!$('iwcH')) return;
+  const ids = ['iwcD', 'iwcR', 'iwcM', 'iwcHw', 'iwcA', 'iwcRg', 'iwcB', 'iwcDf'], msg = $('iwcMsg');
+  const us = $('iwcU') && $('iwcU').value === 'us', sex = $('iwcS') && $('iwcS').value === 'f' ? 'f' : 'm';
+  const H = b4In('iwcH'), Wraw = $('iwcW') && String($('iwcW').value).trim() !== '' ? b4In('iwcW') : null;
+  const cm = us ? H * 2.54 : H;
+  if(!(cm >= 120 && cm <= 230) || (Wraw !== null && !(Wraw > 0 && (us ? Wraw / IWC_LB : Wraw) <= 400))) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const inch = cm / 2.54 - 60, m = cm / 100, out = v => b4Fix(us ? v * IWC_LB : v, 1);
+  const r = IWC_F[sex].map(([b, k]) => b + k * inch);
+  ['iwcD', 'iwcR', 'iwcM', 'iwcHw'].forEach((id, i) => setT(id, out(r[i])));
+  setT('iwcA', out(r.reduce((a, b) => a + b, 0) / 4));
+  const lo = 18.5 * m * m, hi = 24.9 * m * m;
+  setT('iwcRg', out(lo) + ' – ' + out(hi));
+  if(Wraw === null){ setT('iwcB', '—'); setT('iwcDf', '—'); return; }
+  const kg = us ? Wraw / IWC_LB : Wraw, bmi = kg / (m * m);
+  setT('iwcB', b4Fix(bmi, 1));
+  const d = kg < lo ? kg - lo : (kg > hi ? kg - hi : 0);
+  setT('iwcDf', d === 0 ? '0' : (d > 0 ? '+' : '−') + out(Math.abs(d)));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^iwc[A-Z]/.test(e.target.id || '')) iwcCalc(); }));
+document.addEventListener('numera:languagechange', iwcCalc); document.addEventListener('DOMContentLoaded', iwcCalc);
+
+/* ===== Batch 76 (18 Dec 2026): Simple interest calculator (prefix sic) — I = P × r × t; solve for I, P, r or t;
+   time in days (actual/365 or actual/360 "banker's year"), months (n/12, i.e. 30/360) or years. ===== */
+function sicCalc(){
+  if(!$('sicP')) return;
+  const ids = ['sicI', 'sicTot', 'sicPp', 'sicRr', 'sicN', 'sicY', 'sicDd'], msg = $('sicMsg');
+  const find = ($('sicF') && $('sicF').value) || 'i', unit = ($('sicU') && $('sicU').value) || 'd', base = $('sicB') && $('sicB').value === '360' ? 360 : 365;
+  let P = b4In('sicP'), r = b4In('sicR'), t = b4In('sicT'), I = b4In('sicI0');
+  const per = unit === 'd' ? base : (unit === 'm' ? 12 : 1);
+  const ok = x => isFinite(x) && x > 0;
+  if((find !== 'p' && !ok(P)) || (find !== 'r' && !ok(r)) || (find !== 't' && !ok(t)) || (find !== 'i' && !ok(I)) || (find !== 'r' && r > 1000)) return b4Fail(ids, msg, 'x');
+  let y = t / per;
+  if(find === 'i') I = P * r / 100 * y;
+  else if(find === 'p') P = I / (r / 100 * y);
+  else if(find === 'r') r = I / (P * y) * 100;
+  else { y = I / (P * r / 100); t = y * per; }
+  if(!isFinite(I + P + r + t) || P > 1e15) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  setT('sicI', b4Fix(I, 2)); setT('sicTot', b4Fix(P + I, 2)); setT('sicPp', b4Fix(P, 2));
+  setT('sicRr', b4Fix(r, find === 'r' ? 3 : 2) + '\u00a0%'); setT('sicN', b4Fix(t, find === 't' ? 1 : (Number.isInteger(t) ? 0 : 2)));
+  setT('sicY', b4Fix(y, 4)); setT('sicDd', b4Fix(P * r / 100 / (unit === 'd' ? base : 365), 2));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^sic[A-Z]/.test(e.target.id || '')) sicCalc(); }));
+document.addEventListener('numera:languagechange', sicCalc); document.addEventListener('DOMContentLoaded', sicCalc);
+
+/* ===== Batch 77 (18 Dec 2026): LCM and GCF calculator (prefix lcg) — 2 to 10 whole numbers; GCF by Euclid's algorithm,
+   LCM = a × b ÷ GCF(a, b) chained pairwise; prime factorization by trial division (numbers up to 10^12). BigInt throughout. ===== */
+function lcgGcd(a, b){ while(b){ [a, b] = [b, a % b]; } return a; }
+function lcgFac(n){
+  const f = []; let p = 2n;
+  while(p * p <= n){ let e = 0; while(n % p === 0n){ n /= p; e++; } if(e) f.push([p, e]); p += p === 2n ? 1n : 2n; }
+  if(n > 1n) f.push([n, 1]); return f;
+}
+function lcgNum(x){ return b4Fix(x, 0); }
+function lcgCalc(){
+  if(!$('lcgIn')) return;
+  const ids = ['lcgG', 'lcgL', 'lcgPf', 'lcgSt', 'lcgSl'], msg = $('lcgMsg'), ds = (msg && msg.dataset) || {};
+  const G = ds.g || 'GCF', L = ds.l || 'LCM';
+  const raw = String($('lcgIn').value || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).trim();
+  const parts = raw === '' ? [] : raw.split(/[\s,;،、，；]+/).filter(Boolean);
+  if(parts.length < 2 || parts.length > 10 || parts.some(s => !/^\d{1,13}$/.test(s))) return b4Fail(ids, msg, 'x');
+  const n = parts.map(s => BigInt(s));
+  if(n.some(v => v < 1n || v > 1000000000000n)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  let g = n[0], l = n[0]; const sg = [], sl = [];
+  for(let i = 1; i < n.length; i++){
+    const g2 = lcgGcd(g, n[i]), l2 = l / lcgGcd(l, n[i]) * n[i];
+    sg.push(G + '\u200e(' + lcgNum(g) + ', ' + lcgNum(n[i]) + ') = ' + lcgNum(g2)); sl.push(L + '\u200e(' + lcgNum(l) + ', ' + lcgNum(n[i]) + ') = ' + lcgNum(l2));
+    g = g2; l = l2;
+  }
+  if(n.length === 2){
+    let a = n[0] > n[1] ? n[0] : n[1], b = n[0] > n[1] ? n[1] : n[0]; sg.length = 0;
+    while(b && sg.length < 40){ const q = a / b, r = a % b; sg.push(lcgNum(a) + ' = ' + lcgNum(q) + ' × ' + lcgNum(b) + ' + ' + lcgNum(r)); [a, b] = [b, r]; }
+    sl.length = 0; sl.push(lcgNum(n[0]) + ' × ' + lcgNum(n[1]) + ' ÷ ' + lcgNum(g) + ' = ' + lcgNum(l));
+  }
+  setT('lcgG', lcgNum(g)); setT('lcgL', lcgNum(l));
+  setT('lcgPf', n.map(v => lcgNum(v) + ' = ' + (v === 1n ? '1' : lcgFac(v).map(([p, e]) => lcgNum(p) + (e > 1 ? B4SUP(e) : '')).join(' × '))).join(' · '));
+  setT('lcgSt', sg.join(' · ')); setT('lcgSl', sl.join(' · '));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^lcg[A-Z]/.test(e.target.id || '')) lcgCalc(); }));
+document.addEventListener('numera:languagechange', lcgCalc); document.addEventListener('DOMContentLoaded', lcgCalc);
+
+/* ===== Batch 78 (18 Dec 2026): BMR calculator (prefix bmx) — Mifflin-St Jeor 1990 (10·kg + 6.25·cm − 5·age + 5 men / −161 women),
+   Harris-Benedict revised by Roza & Shizgal 1984, Katch-McArdle 370 + 21.6·lean mass (needs body fat %). kcal/day. ===== */
+const BMX_LB = 2.20462262185;
+function bmxCalc(){
+  if(!$('bmxW')) return;
+  const ids = ['bmxM', 'bmxHb', 'bmxK', 'bmxLbm', 'bmxHr', 'bmxSe'], msg = $('bmxMsg');
+  const us = $('bmxU') && $('bmxU').value === 'us', f = $('bmxS') && $('bmxS').value === 'f';
+  const age = b4In('bmxA'), H = b4In('bmxH'), W = b4In('bmxW');
+  const bfRaw = $('bmxF') && String($('bmxF').value).trim() !== '' ? b4In('bmxF') : null;
+  const cm = us ? H * 2.54 : H, kg = us ? W / BMX_LB : W;
+  if(!(age >= 15 && age <= 100) || !(cm >= 120 && cm <= 230) || !(kg >= 30 && kg <= 300) || (bfRaw !== null && !(bfRaw >= 3 && bfRaw <= 60))) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const mif = 10 * kg + 6.25 * cm - 5 * age + (f ? -161 : 5);
+  const hb = f ? 447.593 + 9.247 * kg + 3.098 * cm - 4.330 * age : 88.362 + 13.397 * kg + 4.799 * cm - 5.677 * age;
+  setT('bmxM', b4Fix(mif, 0)); setT('bmxHb', b4Fix(hb, 0)); setT('bmxHr', b4Fix(mif / 24, 1)); setT('bmxSe', b4Fix(mif * 1.2, 0));
+  if(bfRaw === null){ setT('bmxK', '—'); setT('bmxLbm', '—'); return; }
+  const lbm = kg * (1 - bfRaw / 100);
+  setT('bmxK', b4Fix(370 + 21.6 * lbm, 0)); setT('bmxLbm', b4Fix(us ? lbm * BMX_LB : lbm, 1));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^bmx[A-Z]/.test(e.target.id || '')) bmxCalc(); }));
+document.addEventListener('numera:languagechange', bmxCalc); document.addEventListener('DOMContentLoaded', bmxCalc);
+
+/* ===== Batch 79 (18 Dec 2026): Body fat calculator (prefix bfc) — US Navy tape method (Hodgdon & Beckett 1984; DoDI 1308.3 of 2002):
+   men 86.010·log10(abdomen − neck) − 70.041·log10(height) + 36.76; women 163.205·log10(waist + hip − neck) − 97.684·log10(height) − 78.387 (inches).
+   Categories: American Council on Exercise (ACE) ranges. ===== */
+const BFC_LB = 2.20462262185;
+function bfcCalc(){
+  if(!$('bfcH')) return;
+  const ids = ['bfcP', 'bfcC', 'bfcFm', 'bfcLm', 'bfcBm'], msg = $('bfcMsg'), ds = (msg && msg.dataset) || {};
+  const us = $('bfcU') && $('bfcU').value === 'us', f = $('bfcS') && $('bfcS').value === 'f';
+  const k = us ? 1 : 1 / 2.54, h = b4In('bfcH') * k, n = b4In('bfcN') * k, w = b4In('bfcW') * k, hp = b4In('bfcHp') * k;
+  const Wraw = $('bfcKg') && String($('bfcKg').value).trim() !== '' ? b4In('bfcKg') : null;
+  const kg = Wraw === null ? null : (us ? Wraw / BFC_LB : Wraw);
+  const sum = f ? w + hp - n : w - n;
+  if(!(h >= 47 && h <= 91) || !(n > 0) || !(w > 0) || (f && !(hp > 0)) || !(sum > 0) || (kg !== null && !(kg >= 25 && kg <= 300))) return b4Fail(ids, msg, 'x');
+  const p = f ? 163.205 * Math.log10(sum) - 97.684 * Math.log10(h) - 78.387 : 86.010 * Math.log10(sum) - 70.041 * Math.log10(h) + 36.76;
+  if(!(p >= 1 && p <= 70)) return b4Fail(ids, msg, 'r');
+  b4Ok(msg);
+  const lim = f ? [10, 14, 21, 25, 32] : [2, 6, 14, 18, 25];
+  let c = 0; while(c < 5 && p >= lim[c]) c++;
+  setT('bfcP', b4Fix(p, 1) + '\u00a0%'); setT('bfcC', ds['c' + c] || String(c));
+  if(kg === null){ setT('bfcFm', '—'); setT('bfcLm', '—'); setT('bfcBm', '—'); return; }
+  const fm = kg * p / 100, out = v => b4Fix(us ? v * BFC_LB : v, 1);
+  setT('bfcFm', out(fm)); setT('bfcLm', out(kg - fm)); setT('bfcBm', b4Fix(kg / Math.pow(h * 0.0254, 2), 1));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^bfc[A-Z]/.test(e.target.id || '')) bfcCalc(); }));
+document.addEventListener('numera:languagechange', bfcCalc); document.addEventListener('DOMContentLoaded', bfcCalc);
+
+/* ===== Batch 80 (18 Dec 2026): UAE end-of-service gratuity calculator (prefix uag) — Federal Decree-Law 33/2021 Art. 51:
+   no gratuity under 1 year of continuous service; 21 days' basic wage per year for the first 5 years, 30 days per year after;
+   fractions of a year pro rata; unpaid absence excluded; total capped at 2 years' wage. Daily wage = basic ÷ 30; years = days ÷ 365. ===== */
+function uagDate(id){ const v = $(id) && $(id).value; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
+function uagCalc(){
+  if(!$('uagB')) return;
+  const ids = ['uagG', 'uagSt', 'uagY', 'uagDw', 'uagF5', 'uagR5', 'uagCap'], msg = $('uagMsg'), ds = (msg && msg.dataset) || {};
+  const B = b4In('uagB'), s = uagDate('uagS'), e = uagDate('uagE');
+  const A = $('uagA') && String($('uagA').value).trim() !== '' ? b4In('uagA') : 0;
+  const days = Math.round((e - s) / 864e5) + 1 - A;
+  if(!(B > 0 && B <= 1e7) || !isFinite(s) || !isFinite(e) || !(e >= s) || !(A >= 0) || !(days > 0)) return b4Fail(ids, msg, 'x');
+  b4Ok(msg);
+  const y = days / 365, dw = B / 30, cap = B * 24;
+  const f5 = Math.min(y, 5) * 21 * dw, r5 = Math.max(y - 5, 0) * 30 * dw;
+  let g = f5 + r5, st = 'q1';
+  if(y < 1){ g = 0; st = 'q0'; } else if(g >= cap){ g = cap; st = 'q2'; }
+  setT('uagG', b4Fix(g, 2)); setT('uagSt', ds[st] || st); setT('uagY', b4Fix(y, 2)); setT('uagDw', b4Fix(dw, 2));
+  setT('uagF5', b4Fix(y < 1 ? 0 : f5, 2)); setT('uagR5', b4Fix(y < 1 ? 0 : r5, 2)); setT('uagCap', b4Fix(cap, 2));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^uag[A-Z]/.test(e.target.id || '')) uagCalc(); }));
+document.addEventListener('numera:languagechange', uagCalc); document.addEventListener('DOMContentLoaded', uagCalc);

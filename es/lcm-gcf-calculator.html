@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+<script id="themeInit">(function(){var d=document.documentElement,t;try{t=localStorage.getItem("calcrely-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(/[?&]embed=/.test(location.search))t="light";d.setAttribute("data-theme",t)})()</script>
+<script>window.I18N=window.I18N||{};</script>
+
+<meta charset="UTF-8">
+<meta name="calcrely-langs" content="en,ar,de,fr,es,zh,pt,ru">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="color-scheme" content="light">
+
+<title>Calculadora MCM y MCD con pasos (de 2 a 10 números)</title>
+<meta name="description" content="Calculadora MCM y MCD: mínimo común múltiplo y máximo común divisor de 2 a 10 números, con descomposición en factores primos y pasos de Euclides.">
+<link rel="canonical" href="https://calcrely.com/es/lcm-gcf-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calcrely">
+<meta property="og:title" content="Calculadora MCM y MCD con pasos (de 2 a 10 números)">
+<meta property="og:description" content="Calculadora MCM y MCD: mínimo común múltiplo y máximo común divisor de 2 a 10 números, con descomposición en factores primos y pasos de Euclides.">
+<meta property="og:url" content="https://calcrely.com/es/lcm-gcf-calculator.html">
+<meta property="og:image" content="https://calcrely.com/og/es/lcm-gcf-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://calcrely.com/og/es/lcm-gcf-calculator.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/styles.css" as="style">
+<link rel="stylesheet" href="/styles.css">
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://calcrely.com/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://calcrely.com/ar/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="de" href="https://calcrely.com/de/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://calcrely.com/fr/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="es" href="https://calcrely.com/es/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="zh" href="https://calcrely.com/zh/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://calcrely.com/pt/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="ru" href="https://calcrely.com/ru/lcm-gcf-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://calcrely.com/lcm-gcf-calculator.html">
+<!--/hreflang-->
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="./" dir="ltr" aria-label="Inicio de Calcrely" data-i18n-aria="hdrHomeAria"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 7.5h8M8.5 12h.1m3.9 0h.1m3.9 0h.1M8.5 16h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>calcrely<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" id="siteNav" aria-label="Navegación principal" data-i18n-aria="hdrNavAria">
+      <a href="./" data-i18n="navHome">Inicio</a>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabajo</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanzas</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <div class="nav-more">
+        <button class="nav-dd-btn" type="button"><span data-i18n="navMore">Más</span> ▾</button>
+        <div class="nav-dd-menu">
+          <a href="profit-loss.html" data-i18n="navPL">Beneficios y pérdidas</a>
+          <a href="gold-calculator.html" data-i18n="navGold">Oro</a>
+          <a href="construction-calculators.html" data-i18n="navConstruction">Construcción</a>
+          <a href="converters.html" data-i18n="navConverters">Conversores</a>
+          <a href="date-calculators.html" data-i18n="navDate">Fecha y hora</a>
+          <a href="health-calculators.html" data-i18n="navHealth">Salud</a>
+          <a href="math-calculators.html" data-i18n="navMath">Matemáticas</a>
+          <a href="energy-calculators.html" data-i18n="navEnergy">Energía</a>
+          <a href="travel-calculators.html" data-i18n="navTravel">Viajes</a>
+          <a href="statistics-calculators.html" data-i18n="navStats">Estadística</a>
+          <a href="mortgage-calculators.html" data-i18n="navMortgage">Hipoteca</a>
+          <a href="marketing-calculators.html" data-i18n="navMarketing">Marketing</a>
+          <a href="crypto-calculators.html" data-i18n="navCrypto">Criptomonedas</a>
+          <a href="education-calculators.html" data-i18n="navEducation">Educación</a>
+          <a href="tech-calculators.html" data-i18n="navTech">Tecnología</a>
+          <a href="guides.html" data-i18n="navArticles">Guías</a>
+        </div>
+      </div>
+      <a href="about.html" data-i18n="navAbout">Acerca de</a>
+      <a href="contact.html" data-i18n="navContact">Contacto</a>
+    </nav>
+    <button class="mobile-nav-toggle" type="button" aria-label="Abrir el menú" data-i18n-aria="hdrMenuAria" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search-wrap">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="siteSearch" type="search" placeholder="Buscar calculadoras…" data-i18n-ph="hdrSearchPh" autocomplete="off" aria-label="Buscar calculadoras" data-i18n-aria="hdrSearchAria"></div>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.3 2.3 3.4 5.3 3.4 9s-1.1 6.7-3.4 9c-2.3-2.3-3.4-5.3-3.4-9S9.7 5.3 12 3Z"/></svg> <span id="langCurrent">Español</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button data-lang="en">English</button>
+        <button data-lang="ar">العربية</button>
+        <button data-lang="de">Deutsch</button>
+        <button data-lang="fr">Français</button><button data-lang="es" class="active">Español</button><button data-lang="zh">中文</button><button data-lang="pt">Português</button><button data-lang="ru">Русский</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap tool-page">
+<!--content-->
+<div class="page-head cat-math">
+  <div class="page-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+  <h1>Calculadora MCM y MCD</h1>
+  <p>Escribe dos o más números enteros para obtener su máximo común divisor (MCD) y su mínimo común múltiplo (mcm), con la descomposición en factores primos de cada número y los pasos.</p>
+  <p class="t2-upd"><time datetime="2026-12-18">Última actualización: 18 de diciembre de 2026</time> · <a href="how-we-verify.html">Probada con resultados conocidos</a></p>
+</div>
+
+<div class="calc" id="lcg">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+  <h2>Calcular el MCM y el MCD</h2></div>
+  <p class="desc">El ejemplo: 12 y 18. Hasta 10 números, por ejemplo 8, 12, 20.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="lcgIn">Números enteros (de 2 a 10, separados por comas o espacios)</label><input id="lcgIn" type="text" value="12, 18" autocomplete="off" spellcheck="false" dir="ltr"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span>Máximo común divisor (MCD)</span><b id="lcgG">—</b></div>
+    <div class="rrow"><span>Mínimo común múltiplo (mcm)</span><b id="lcgL">—</b></div>
+    <div class="rrow"><span>Descomposición en factores primos</span><b id="lcgPf" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pasos del MCD (Euclides)</span><b id="lcgSt" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pasos del mcm</span><b id="lcgSl" dir="ltr">—</b></div>
+    <p class="b3-msg" id="lcgMsg" aria-live="polite" data-x="Ingresa de 2 a 10 números enteros entre 1 y 1 000 000 000 000, separados por comas o espacios." data-g="MCD" data-l="mcm"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>El MCD sale del algoritmo de Euclides: se divide el número mayor entre el menor y se repite con el resto hasta que sea 0; el último resto distinto de 0 es el MCD. mcm = a × b ÷ MCD. Con tres o más números se calcula por pares: MCD(a, b, c) = MCD(MCD(a, b), c), y lo mismo para el mcm.</span></p>
+</div>
+
+<article class="article"><div class="article-body">
+  <h2>MCD y mcm de pares frecuentes</h2>
+  <p>Para dos números, MCD × mcm siempre es igual al producto de los números:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Números</th><th>MCD</th><th>mcm</th><th>a × b (= MCD × mcm)</th></tr></thead><tbody><tr><td>2, 3</td><td dir="ltr">1</td><td dir="ltr">6</td><td dir="ltr">6</td></tr><tr><td>4, 6</td><td dir="ltr">2</td><td dir="ltr">12</td><td dir="ltr">24</td></tr><tr><td>6, 8</td><td dir="ltr">2</td><td dir="ltr">24</td><td dir="ltr">48</td></tr><tr><td>6, 9</td><td dir="ltr">3</td><td dir="ltr">18</td><td dir="ltr">54</td></tr><tr><td>8, 12</td><td dir="ltr">4</td><td dir="ltr">24</td><td dir="ltr">96</td></tr><tr><td>9, 12</td><td dir="ltr">3</td><td dir="ltr">36</td><td dir="ltr">108</td></tr><tr><td>10, 15</td><td dir="ltr">5</td><td dir="ltr">30</td><td dir="ltr">150</td></tr><tr><td>12, 16</td><td dir="ltr">4</td><td dir="ltr">48</td><td dir="ltr">192</td></tr><tr><td>12, 18</td><td dir="ltr">6</td><td dir="ltr">36</td><td dir="ltr">216</td></tr><tr><td>15, 20</td><td dir="ltr">5</td><td dir="ltr">60</td><td dir="ltr">300</td></tr><tr><td>18, 24</td><td dir="ltr">6</td><td dir="ltr">72</td><td dir="ltr">432</td></tr><tr><td>24, 36</td><td dir="ltr">12</td><td dir="ltr">72</td><td dir="ltr">864</td></tr></tbody></table></div>
+  <h2>Dos métodos: factores primos y Euclides</h2>
+  <p>Con factores primos: 12 = 2² × 3 y 18 = 2 × 3². El MCD toma los factores comunes con el menor exponente: 2 × 3 = 6. El mcm toma todos los factores con el mayor exponente: 2² × 3² = 36.</p><p>Con el algoritmo de Euclides: 18 = 1 × 12 + 6, luego 12 = 2 × 6 + 0, así que el MCD es 6. Euclides es mucho más rápido con números grandes, porque no necesita descomponerlos.</p>
+  <h2>¿Para qué sirven el MCM y el MCD?</h2>
+  <p>Fracciones: para sumar 1/12 + 1/18 se usa el mcm 36 como denominador común: 3/36 + 2/36 = 5/36. Para simplificar 12/18 se divide entre el MCD 6: 2/3. Horarios: autobuses cada 12 y cada 18 minutos vuelven a salir juntos a los 36 minutos. Baldosas: la mayor baldosa cuadrada que cubre exactamente un área de 12 × 18 mide 6 × 6.</p><p>Relacionadas: <a href="prime-factorization-calculator.html">Calculadora de factorización prima</a>, <a href="fraction-calculator.html">Calculadora de fracciones</a>, <a href="square-root-calculator.html">Calculadora de raíz cuadrada</a>, <a href="math-calculators.html">Todas las calculadoras de matemáticas</a>.</p>
+</div></article>
+
+<section class="trust-box" id="sources" aria-labelledby="sourcesH">
+  <h2 id="sourcesH">Fuentes y revisión</h2>
+  <p class="trust-date"><b>Última revisión:</b> <time datetime="2026-12-18">18 de diciembre de 2026</time> · por el equipo de Calcrely · <a href="about.html#editorial">Cómo revisamos</a></p>
+  <ol class="trust-src"><li><a href="https://openstax.org/books/prealgebra-2e/pages/2-5-prime-factorization-and-the-least-common-multiple" target="_blank" rel="noopener">OpenStax, Prealgebra 2e, 2.5 Prime Factorization and the Least Common Multiple: todo número compuesto es un producto único de primos; el mcm es el menor múltiplo de ambos números, p. ej. 12 = 2·2·3 y 18 = 2·3·3 dan mcm 36, consultado el 18 de diciembre de 2026</a></li></ol>
+  <p class="trust-note">Las normas y los importes oficiales pueden cambiar. Si ves un valor desactualizado, avísanos desde la <a href="contact.html">página de contacto</a> y lo corregiremos.</p>
+</section>
+
+<h2 class="section">Preguntas frecuentes sobre el MCM y el MCD</h2>
+<div class="faq">
+  <div class="faq-item"><div class="faq-q">¿Cuál es el MCM y el MCD de 12 y 18?</div><div class="faq-a">El MCD es 6 y el mcm es 36. Comprobación: 6 × 36 = 216 = 12 × 18.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo se calcula el MCM de tres números?</div><div class="faq-a">Por pares: mcm(8, 12) = 24 y luego mcm(24, 20) = 120. El mcm de 8, 12 y 20 es 120 y su MCD es 4.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué significan MCD y MCM?</div><div class="faq-a">MCD es máximo común divisor y MCM (o mcm) es mínimo común múltiplo.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Qué pasa si el MCD es 1?</div><div class="faq-a">Los números son coprimos (primos entre sí): no comparten ningún factor primo, y para dos números el mcm es su producto, por ejemplo 7 y 13 dan un mcm de 91.</div></div>
+</div>
+<!--/content-->
+<p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
+</main>
+
+<section class="related-section" data-static="1"><h2 class="section rel-title">Calculadoras relacionadas</h2><p class="lead rel-sub">Explora más herramientas de esta categoría y más.</p><div class="grid cards4 rel-grid"><a class="card cat-rel" href="prime-factorization-calculator.html#pf"><h3 class="rel-name">Calculadora de factorización prima</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="fraction-calculator.html#frc"><h3 class="rel-name">Calculadora de fracciones</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="math-calculators.html#gcl"><h3 class="rel-name">Calculadora de MCD y MCM</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="square-root-calculator.html#sqr"><h3 class="rel-name">Calculadora de raíz cuadrada</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="accounting-calculator.html#accounting"><h3 class="rel-name">Calculadora contable con rollo</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="compound-interest-calculator.html#ci"><h3 class="rel-name">Interés compuesto con aportaciones mensuales</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="calorie-calculator.html#calories"><h3 class="rel-name">Calculadora de calorías</h3><span class="more">Abrir calculadora →</span></a><a class="card cat-rel" href="bmi-calculator.html#bmi"><h3 class="rel-name">Calculadora de IMC</h3><span class="more">Abrir calculadora →</span></a></div></section>
+<footer>
+  <div class="ft">
+    <div><h3>Calcrely</h3><p data-i18n="footerDesc">Calculadoras en línea gratuitas para finanzas, salud, matemáticas, trabajo, construcción, educación y la vida diaria. Rápidas, privadas y precisas.</p>
+      <p class="t2-social"><a href="https://www.youtube.com/@calcrely_en" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>YouTube</a><a href="https://www.pinterest.com/calcrely/" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-1.9-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .4 2 .9 2.6.1.1.1.2.1.3l-.3 1.3c0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.6 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.2-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.2-1.4 3A10 10 0 1 0 12 2z"/></svg>Pinterest</a></p></div>
+    <div><h3 data-i18n="footerCalcs">Calculadoras</h3>
+      <a href="ai-calculators.html" data-i18n="navAI">Calculadoras de IA</a>
+      <a href="labor-calculators.html" data-i18n="navLabor">Trabajo</a>
+      <a href="profit-loss.html" data-i18n="navPL">Beneficios y pérdidas</a>
+      <a href="gold-calculator.html" data-i18n="navGold">Oro</a>
+      <a href="finance-calculators.html" data-i18n="navFinance">Finanzas</a>
+      <a href="everyday-calculators.html" data-i18n="navEveryday">Cotidiano</a>
+      <a href="construction-calculators.html" data-i18n="navConstruction">Construcción</a>
+      <a href="converters.html" data-i18n="navConverters">Conversores</a>
+      <a href="date-calculators.html" data-i18n="navDate">Fecha y hora</a>
+    </div>
+    <div><h3 data-i18n="footerSite">Sitio</h3>
+      <a href="about.html" data-i18n="footerAbout">Acerca de</a>
+      <a href="contact.html" data-i18n="footerContact">Contacto</a>
+      <a href="/widgets.html" hreflang="en" class="t2-fw">Widgets gratis para tu web (EN)</a>
+      <a href="privacy.html" data-i18n="footerPrivacy">Política de privacidad</a>
+      <a href="terms.html" data-i18n="footerTerms">Términos de servicio</a>
+      <a href="disclaimer.html" data-i18n="footerDisclaimer">Aviso legal</a>
+      <a href="how-we-verify.html" class="t2-ft">Cómo comprobamos</a>
+      <a href="faq.html" data-i18n="footerFAQ">Preguntas frecuentes</a>
+    </div>
+  </div>
+  <div class="copy" data-i18n="footerCopy">© 2026 Calcrely. Todos los derechos reservados. Los resultados de los cálculos son estimaciones y deben verificarse para decisiones importantes.</div>
+</footer>
+
+<script defer src="/calculators.js"></script>
+<script defer src="/i18n.js"></script>
+<script defer src="/search-data.js"></script>
+<script defer src="/search.js"></script>
+<script defer src="/related.js"></script>
+<script defer src="/analytics.js"></script>
+<script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora MCM y MCD","item":"https://calcrely.com/es/lcm-gcf-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-18","name":"Calculadora MCM y MCD","url":"https://calcrely.com/es/lcm-gcf-calculator.html","description":"Calculadora MCM y MCD: mínimo común múltiplo y máximo común divisor de 2 a 10 números, con descomposición en factores primos y pasos de Euclides.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el MCM y el MCD de 12 y 18?", "acceptedAnswer": {"@type": "Answer", "text": "El MCD es 6 y el mcm es 36. Comprobación: 6 × 36 = 216 = 12 × 18."}}, {"@type": "Question", "name": "¿Cómo se calcula el MCM de tres números?", "acceptedAnswer": {"@type": "Answer", "text": "Por pares: mcm(8, 12) = 24 y luego mcm(24, 20) = 120. El mcm de 8, 12 y 20 es 120 y su MCD es 4."}}, {"@type": "Question", "name": "¿Qué significan MCD y MCM?", "acceptedAnswer": {"@type": "Answer", "text": "MCD es máximo común divisor y MCM (o mcm) es mínimo común múltiplo."}}, {"@type": "Question", "name": "¿Qué pasa si el MCD es 1?", "acceptedAnswer": {"@type": "Answer", "text": "Los números son coprimos (primos entre sí): no comparten ningún factor primo, y para dos números el mcm es su producto, por ejemplo 7 y 13 dan un mcm de 91."}}]}</script>
+</body>
+</html>
