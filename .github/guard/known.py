@@ -314,6 +314,9 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 18 Dec 2026 upgrades batch 23 (#gjx)
+ ('gold-calculator.html', {'gjxW': 10, 'gjxR': 400, 'gjxK': '21', 'gjxM0': 25, 'gjxX': 15}, {'gjxT': A(4312.5, 0.005), 'gjxG': A(3500, 0.005), 'gjxM': A(250, 0.005), 'gjxV': A(562.5, 0.005), 'gjxP': A(431.25, 0.005)}),
+ ('gold-calculator.html', {'gjxW': 10, 'gjxR': 400, 'gjxK': '18', 'gjxM0': 25, 'gjxX': 0}, {'gjxT': A(3250, 0.005)}),
     # 18 Dec 2026 upgrades batch 22 (#fgb..#rsx)
  ('brazil-termination-pay-calculator.html', {'fgbS': 3000, 'fgbM': 24}, {'fgbF': A(2304, 0.005), 'fgbD': A(240, 0.005), 'fgbT': A(5760, 0.005)}),
  ('brazil-vacation-pay-calculator.html', {'bvxS': 3000, 'bvxDA': 14, 'bvxDB': 10, 'bvxDC': 6}, {'bvxT': A(4000, 0.005), 'bvxA': A(1866.67, 0.005), 'bvxC': A(800, 0.005)}),

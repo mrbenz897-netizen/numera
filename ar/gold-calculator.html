@@ -156,6 +156,30 @@
       <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span data-i18n="how_gol_units">يحوّل سعر الأونصة بأوزان ثابتة: الأونصة = 31.1035 جرام، والكيلو = 1,000 جرام، والتولة = 11.6638 جرام، والبنّيويت (dwt) = 1.5552 جرام. مثال: بسعر 3,745.80 للأونصة يكون الجرام 120.43، والتولة 1,404.67، والبنّيويت 187.29.</span></p>
     </div>
 
+<!--gjx-->
+<div class="calc" id="gjx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>سعر المشغولات الذهبية مع المصنعية والضريبة</h2></div>
+  <p class="desc">راجع سعر المحل قبل الشراء: قيمة الذهب حسب العيار مع المصنعية وضريبة القيمة المضافة.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="gjxW">الوزن (جرام)</label><input id="gjxW" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gjxR">سعر جرام عيار 24 اليوم (بعملتك)</label><input id="gjxR" type="number" step="any" min="0" value="400" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gjxK">العيار</label><select id="gjxK"><option value="24">عيار 24</option><option value="22">عيار 22</option><option value="21" selected>عيار 21</option><option value="18">عيار 18</option><option value="14">عيار 14</option></select></div>
+    <div class="field"><label for="gjxM0">المصنعية للجرام (بعملتك)</label><input id="gjxM0" type="number" step="any" min="0" value="25" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="gjxX">ضريبة القيمة المضافة (بالمئة)</label><input id="gjxX" type="number" step="any" min="0" value="15" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">السعر الإجمالي</span><span class="big" id="gjxT" dir="ltr">—</span></div>
+    <div class="rrow"><span>قيمة الذهب</span><b id="gjxG" dir="ltr">—</b></div>
+    <div class="rrow"><span>المصنعية</span><b id="gjxM" dir="ltr">—</b></div>
+    <div class="rrow"><span>الضريبة</span><b id="gjxV" dir="ltr">—</b></div>
+    <div class="rrow"><span>السعر النهائي للجرام</span><b id="gjxP" dir="ltr">—</b></div>
+    <p class="b3-msg" id="gjxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>قيمة الذهب = الوزن × سعر عيار 24 × العيار ÷ 24 (عيار 21 فيه 87.5 بالمئة ذهب، وعيار 18 فيه 75 بالمئة). أضف المصنعية ثم الضريبة: 15 بالمئة في السعودية و5 بالمئة في الإمارات على المشغولات (السبائك الاستثمارية بنقاء 99 بالمئة غالبًا معفاة). بعض الدول تفرض الضريبة على المصنعية فقط فعدّل النسبة. اطلب المصنعية للجرام لتقارن بين المحلات.</span></p>
+</div>
+<!--/gjx-->
+
 <article class="article"><div class="article-body">
 <!--ans:gold-->
   <h2>كيف تحسب قيمة الذهب؟ (المعادلة وجدول العيارات)</h2>
@@ -178,6 +202,7 @@
     <div class="faq-item"><div class="faq-q" data-i18n="goldFaq1q">هل حاسبة الذهب مجانية؟</div><div class="faq-a" data-i18n="goldFaq1a">نعم — مجانية بالكامل، بدون تسجيل وبحسابات غير محدودة.</div></div>
     <div class="faq-item"><div class="faq-q" data-i18n="goldFaq2q">ما الفرق بين الأونصة تروي والأونصة العادية؟</div><div class="faq-a" data-i18n="goldFaq2a">يتعامل الذهب بالأونصة التروي (31.1035 غرام). الأونصة العادية تزن 28.35 غرام — تستخدم الحاسبة الأونصة التروي دائماً.</div></div>
     <div class="faq-item"><div class="faq-q" data-i18n="goldFaq3q">لماذا تتغير قيمة الذهب؟</div><div class="faq-a" data-i18n="goldFaq3a">تتغير القيمة تبعاً للسعر الفوري (spot) الذي تُدخله. أسعار الذهب تتحرك باستمرار — أدخل دائماً سعر السوق الحالي لنتيجة أدق.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف يُحسب سعر الذهب المشغول؟</div><div class="faq-a">قيمة الذهب + المصنعية + الضريبة. 10 جرامات عيار 21 وسعر جرام 24 بـ 400 = 3,500، ومع مصنعية 25 للجرام (250) وضريبة 15 بالمئة يصبح الإجمالي 4,312.50.</div></div>
     </div>
 
     <h2 class="section" data-i18n="goldGuideTitle">دليل حاسبة الذهب</h2>

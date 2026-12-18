@@ -10430,3 +10430,13 @@ const U22_CALCS = {fgb: fgbCalc, bvx: bvxCalc, thx: thxCalc, rkx: rkxCalc, fnx: 
 function u22All(){ Object.values(U22_CALCS).forEach(f => { try { f(); } catch(e){} }); }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { const m = e.target && /^(fgb|bvx|thx|rkx|fnx|sfn|spu|guh|mgx|rsx)[A-Z0-9]/.exec(e.target.id || ''); if(m) U22_CALCS[m[1]](); }));
 document.addEventListener('numera:languagechange', u22All); document.addEventListener('DOMContentLoaded', u22All);
+
+/* ===== 18 Dec 2026 upgrades batch 23 (#gjx). Uses uxV/uxDash (batch 1), u2F (batch 2). ===== */
+function gjxCalc(){
+  if(!$('gjx')) return; const ids = ['gjxT', 'gjxG', 'gjxM', 'gjxV', 'gjxP'], W = uxV('gjxW'), P = uxV('gjxR'), K = +$('gjxK').value, M = uxV('gjxM0'), V = uxV('gjxX');
+  if(!(W > 0 && W < 1e6 && P > 0 && P < 1e7 && K > 0 && K <= 24 && M >= 0 && M < 1e6 && V >= 0 && V <= 50)) return uxDash(ids);
+  const g = W * P * K / 24, m = W * M, v = (g + m) * V / 100, t = g + m + v;
+  setT('gjxG', u2F(g, 2)); setT('gjxM', u2F(m, 2)); setT('gjxV', u2F(v, 2)); setT('gjxT', u2F(t, 2)); setT('gjxP', u2F(t / W, 2));
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^gjx[A-Z0-9]/.test(e.target.id || '')) gjxCalc(); }));
+document.addEventListener('numera:languagechange', () => { try { gjxCalc(); } catch(e){} }); document.addEventListener('DOMContentLoaded', () => { try { gjxCalc(); } catch(e){} });
