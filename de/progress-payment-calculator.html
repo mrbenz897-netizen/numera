@@ -129,6 +129,27 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Dieser Zeitraum = Leistung bis heute + Material × vergüteter Anteil − bereits abgerechnet. Einbehalt, Vorauszahlung und sonstige Abzüge sind Prozente davon; die Umsatzsteuer wird darauf aufgeschlagen. Auszahlung = Zeitraum − Einbehalt − Vorauszahlung − Abzüge + Umsatzsteuer.</span></p>
 </div>
 
+<!--ppr-->
+<div class="calc" id="ppr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Sicherheitseinbehalt und Freigabe</h2></div>
+  <p class="desc">Der Einbehalt wird von jeder Abschlagszahlung abgezogen, bis eine Obergrenze erreicht ist, und dann in zwei Hälften ausgezahlt.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pprC">Auftragssumme</label><input id="pprC" type="number" step="any" min="0" value="1000000" inputmode="decimal"></div>
+    <div class="field"><label for="pprR">Einbehalt je Zahlung (%)</label><input id="pprR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="pprL">Obergrenze (% der Auftragssumme)</label><input id="pprL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pprH">Freigabe bei Abnahme (% des Einbehalts)</label><input id="pprH" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Einbehalt gesamt</span><span class="big" id="pprT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Freigabe bei Abnahme</span><b id="pprA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Freigabe nach Gewährleistungsfrist</span><b id="pprB" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Einbehalt endet bei Erreichen der Obergrenze: Einbehalt = Auftragssumme × kleinerer Wert aus Satz und Grenze. In FIDIC-Verträgen (Klausel 14.9) wird meist die Hälfte bei Abnahme und der Rest nach der Mängelfrist freigegeben.</span></p>
+</div>
+<!--/ppr-->
+
 <article class="article"><div class="article-body">
   <h2>So entsteht der Abschlag</h2>
   <p>Abschlagsrechnungen sind kumuliert: Jede listet die gesamte Leistung seit Beginn, gezahlt wird nur die Differenz. Mit 5 % Einbehalt und 10 % Vorauszahlungsrückführung:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Rechnung</th><th>Leistung bis heute</th><th>Bereits abgerechnet</th><th>Dieser Zeitraum</th><th>Einbehalt 5 %</th><th>Vorauszahlung 10 %</th><th>Auszahlung</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">400.000</td><td dir="ltr">0</td><td dir="ltr">400.000</td><td dir="ltr">20.000</td><td dir="ltr">40.000</td><td dir="ltr">340.000</td></tr><tr><td>2</td><td dir="ltr">1.000.000</td><td dir="ltr">400.000</td><td dir="ltr">600.000</td><td dir="ltr">30.000</td><td dir="ltr">60.000</td><td dir="ltr">510.000</td></tr><tr><td>3</td><td dir="ltr">1.800.000</td><td dir="ltr">1.000.000</td><td dir="ltr">800.000</td><td dir="ltr">40.000</td><td dir="ltr">80.000</td><td dir="ltr">680.000</td></tr></tbody></table></div><p>Beispiel: 1.000.000 Leistung, 400.000 bereits abgerechnet ergibt 600.000; abzüglich 30.000 Einbehalt und 60.000 Vorauszahlung werden 510.000 ausgezahlt.</p>
@@ -149,6 +170,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Wie berechne ich eine Abschlagsrechnung?</div><div class="faq-a">Leistung bis heute minus bereits abgerechnet, dann Einbehalt und Vorauszahlung abziehen und Umsatzsteuer aufschlagen.</div></div>
   <div class="faq-item"><div class="faq-q">Was ist ein Sicherheitseinbehalt?</div><div class="faq-a">Ein Prozentsatz, der von jeder Zahlung als Sicherheit für Mängel einbehalten wird.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie hoch ist der Einbehalt bei 1.000.000 Auftragssumme?</div><div class="faq-a">Bei 10 % je Zahlung und 5 % Grenze 50.000: 25.000 bei Abnahme, 25.000 nach der Mängelfrist.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -191,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Abschlagsrechnung-Rechner (Bau)","item":"https://calcrely.com/de/progress-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Abschlagsrechnung-Rechner (Bau)","url":"https://calcrely.com/de/progress-payment-calculator.html","description":"Abschlagsrechnung berechnen: Leistung bis heute minus bereits abgerechnet, Sicherheitseinbehalt, Rückführung der Vorauszahlung und Umsatzsteuer – mit Auszahlungsbetrag.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich eine Abschlagsrechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Leistung bis heute minus bereits abgerechnet, dann Einbehalt und Vorauszahlung abziehen und Umsatzsteuer aufschlagen."}}, {"@type": "Question", "name": "Was ist ein Sicherheitseinbehalt?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Prozentsatz, der von jeder Zahlung als Sicherheit für Mängel einbehalten wird."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich eine Abschlagsrechnung?", "acceptedAnswer": {"@type": "Answer", "text": "Leistung bis heute minus bereits abgerechnet, dann Einbehalt und Vorauszahlung abziehen und Umsatzsteuer aufschlagen."}}, {"@type": "Question", "name": "Was ist ein Sicherheitseinbehalt?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Prozentsatz, der von jeder Zahlung als Sicherheit für Mängel einbehalten wird."}}, {"@type": "Question", "name": "Wie hoch ist der Einbehalt bei 1.000.000 Auftragssumme?", "acceptedAnswer": {"@type": "Answer", "text": "Bei 10 % je Zahlung und 5 % Grenze 50.000: 25.000 bei Abnahme, 25.000 nach der Mängelfrist."}}]}</script>
 </body>
 </html>

@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>工资总额 = 基本工资 − 养老金/GOSI 缴费 + 固定津贴。扣款上限 = 工资总额的 33.33 %（退休 25 %）减去已扣分期。月总收入 = 工资 + 其他收入的一半。收入低于 25,000 里亚尔时：非房贷债务 ≤ 45 %，总债务在 15,000 及以下 ≤ 55 %（住房受益人 65 %），15,000 以上 ≤ 65 %。最高月供 = 最小余额。融资额 ≈ 月供 × 月数 ÷（1 + 利润率 × 年数）。</span></p>
 </div>
 
+<!--sdx-->
+<div class="calc" id="sdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>按最高月供反推贷款额</h2></div>
+  <p class="desc">用银行的固定利润率，把上方的最高月供换算成可获得的个人融资金额。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdxI">月供（里亚尔）</label><input id="sdxI" type="number" step="any" min="0" value="3500" inputmode="decimal"></div>
+    <div class="field"><label for="sdxM">期限（月，个人融资最长 60）</label><input id="sdxM" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="sdxR">年固定利润率（%）</label><input id="sdxR" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">可获融资额（里亚尔）</span><span class="big" id="sdxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>还款总额（里亚尔）</span><b id="sdxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>利润总额（里亚尔）</span><b id="sdxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>沙特个人融资通常按固定（平息）利率报价：利润 = 本金 × 利率 × 年数。因此本金 = 月供 × 月数 ÷（1 + 利率 × 年数）。实际年化利率约为平息利率的 1.8–1.9 倍。</span></p>
+</div>
+<!--/sdx-->
+
 <article class="article"><div class="article-body">
   <h2>示例</h2>
   <p>基本工资 8,000、津贴 2,500、无养老金扣除：工资总额 10,500，三分之一上限 33.33 % = 3,499.65 里亚尔。现有月供 1,000，剩余 2,499.65。由于收入低于 15,000，还要检查 45 %（4,725 − 1,000 = 3,725）和 55 %（5,775 − 1,000 = 4,775），三分之一规则最严格。按 5 % 固定利润率、60 个月，约可融资 119,983 里亚尔。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>工资总额（里亚尔）</th><th>员工上限 33.33 %</th><th>退休上限 25 %</th></tr></thead><tbody><tr><td>5,000</td><td dir="ltr">1,666.50</td><td dir="ltr">1,250.00</td></tr><tr><td>8,000</td><td dir="ltr">2,666.40</td><td dir="ltr">2,000.00</td></tr><tr><td>10,000</td><td dir="ltr">3,333.00</td><td dir="ltr">2,500.00</td></tr><tr><td>15,000</td><td dir="ltr">4,999.50</td><td dir="ltr">3,750.00</td></tr><tr><td>20,000</td><td dir="ltr">6,666.00</td><td dir="ltr">5,000.00</td></tr><tr><td>30,000</td><td dir="ltr">9,999.00</td><td dir="ltr">7,500.00</td></tr></tbody></table></div>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">三分之一按基本工资还是工资总额？</div><div class="faq-a">按 SAMA 定义的工资总额：扣除养老金/GOSI 缴费后的基本工资加固定月津贴。</div></div>
   <div class="faq-item"><div class="faq-q">工资 10,500 最高月供多少？</div><div class="faq-a">10,500 × 33.33 % = 3,499.65 里亚尔，再减去已扣分期。</div></div>
   <div class="faq-item"><div class="faq-q">个人融资最长期限？</div><div class="faq-a">60 个月（5 年），房贷和信用卡除外。</div></div>
+  <div class="faq-item"><div class="faq-q">月供 3,500 能贷多少个人融资？</div><div class="faq-a">60 个月、平息 4%：3,500 × 60 ÷ 1.2 = 175,000 里亚尔，共还 210,000。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -196,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"沙特工资扣款上限计算器","item":"https://calcrely.com/zh/salary-deduction-limit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"沙特工资扣款上限计算器","url":"https://calcrely.com/zh/salary-deduction-limit-calculator.html","description":"按沙特中央银行（SAMA）负责任贷款原则计算银行可从工资中扣除的最高月供：员工 33.33 %、退休人员 25 %，以及 45/55/65 % 限额。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "沙特工资扣款上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根据 SAMA 负责任贷款原则，员工为工资总额的 33.33 %，退休人员为 25 %。"}}, {"@type": "Question", "name": "三分之一按基本工资还是工资总额？", "acceptedAnswer": {"@type": "Answer", "text": "按 SAMA 定义的工资总额：扣除养老金/GOSI 缴费后的基本工资加固定月津贴。"}}, {"@type": "Question", "name": "工资 10,500 最高月供多少？", "acceptedAnswer": {"@type": "Answer", "text": "10,500 × 33.33 % = 3,499.65 里亚尔，再减去已扣分期。"}}, {"@type": "Question", "name": "个人融资最长期限？", "acceptedAnswer": {"@type": "Answer", "text": "60 个月（5 年），房贷和信用卡除外。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "沙特工资扣款上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "根据 SAMA 负责任贷款原则，员工为工资总额的 33.33 %，退休人员为 25 %。"}}, {"@type": "Question", "name": "三分之一按基本工资还是工资总额？", "acceptedAnswer": {"@type": "Answer", "text": "按 SAMA 定义的工资总额：扣除养老金/GOSI 缴费后的基本工资加固定月津贴。"}}, {"@type": "Question", "name": "工资 10,500 最高月供多少？", "acceptedAnswer": {"@type": "Answer", "text": "10,500 × 33.33 % = 3,499.65 里亚尔，再减去已扣分期。"}}, {"@type": "Question", "name": "个人融资最长期限？", "acceptedAnswer": {"@type": "Answer", "text": "60 个月（5 年），房贷和信用卡除外。"}}, {"@type": "Question", "name": "月供 3,500 能贷多少个人融资？", "acceptedAnswer": {"@type": "Answer", "text": "60 个月、平息 4%：3,500 × 60 ÷ 1.2 = 175,000 里亚尔，共还 210,000。"}}]}</script>
 </body>
 </html>

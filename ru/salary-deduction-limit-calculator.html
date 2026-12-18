@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Валовая зарплата = оклад − пенсионный взнос/GOSI + фиксированные надбавки. Лимит = 33,33 % валовой зарплаты (25 % для пенсионера) минус уже удерживаемые платежи. Общий доход = зарплата + половина иного дохода. При доходе до 25 000 SAR: неипотечные обязательства ≤ 45 %, все ≤ 55 % (65 % для получателей жилищной поддержки) до 15 000 SAR или ≤ 65 % выше. Максимальный платёж = наименьший запас. Сумма ≈ платёж × месяцы ÷ (1 + ставка × годы).</span></p>
 </div>
 
+<!--sdx-->
+<div class="calc" id="sdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Сумма кредита по максимальному платежу</h2></div>
+  <p class="desc">Переведите максимальный платёж выше в сумму потребительского финансирования по фиксированной ставке банка.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdxI">Ежемесячный платёж (SAR)</label><input id="sdxI" type="number" step="any" min="0" value="3500" inputmode="decimal"></div>
+    <div class="field"><label for="sdxM">Срок (мес., до 60 для потребфинансирования)</label><input id="sdxM" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="sdxR">Фиксированная ставка в год (%)</label><input id="sdxR" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Доступная сумма (SAR)</span><span class="big" id="sdxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Всего выплатите (SAR)</span><b id="sdxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Наценка всего (SAR)</span><b id="sdxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>В Саудовской Аравии потребфинансирование обычно считают по плоской ставке: наценка = сумма × ставка × годы. Значит, сумма = платёж × месяцы ÷ (1 + ставка × годы). Эффективная ставка примерно в 1,8–1,9 раза выше.</span></p>
+</div>
+<!--/sdx-->
+
 <article class="article"><div class="article-body">
   <h2>Пример</h2>
   <p>Оклад 8000 и надбавки 2500 без пенсионного удержания: валовая зарплата 10 500, лимит трети 33,33 % = 3499,65 SAR. При текущем платеже 1000 остаётся 2499,65 SAR. Доход ниже 15 000, поэтому проверяются и 45 % (4725 − 1000 = 3725), и 55 % (5775 − 1000 = 4775); самым жёстким остаётся правило трети. При фиксированной ставке 5 % на 60 месяцев это около 119 983 SAR.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Валовая зарплата (SAR)</th><th>Лимит работника 33,33 %</th><th>Лимит пенсионера 25 %</th></tr></thead><tbody><tr><td>5 000</td><td dir="ltr">1 666,50</td><td dir="ltr">1 250,00</td></tr><tr><td>8 000</td><td dir="ltr">2 666,40</td><td dir="ltr">2 000,00</td></tr><tr><td>10 000</td><td dir="ltr">3 333,00</td><td dir="ltr">2 500,00</td></tr><tr><td>15 000</td><td dir="ltr">4 999,50</td><td dir="ltr">3 750,00</td></tr><tr><td>20 000</td><td dir="ltr">6 666,00</td><td dir="ltr">5 000,00</td></tr><tr><td>30 000</td><td dir="ltr">9 999,00</td><td dir="ltr">7 500,00</td></tr></tbody></table></div>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Треть от оклада или от валовой зарплаты?</div><div class="faq-a">От валовой по определению SAMA: оклад после пенсионного взноса/GOSI плюс фиксированные ежемесячные надбавки.</div></div>
   <div class="faq-item"><div class="faq-q">Максимальный платёж при 10 500 SAR?</div><div class="faq-a">10 500 × 33,33 % = 3499,65 SAR минус уже удерживаемые платежи.</div></div>
   <div class="faq-item"><div class="faq-q">Максимальный срок потребкредита?</div><div class="faq-a">60 месяцев (5 лет); ипотека и кредитные карты — исключение.</div></div>
+  <div class="faq-item"><div class="faq-q">Какую сумму дадут при платеже 3 500?</div><div class="faq-a">На 60 месяцев под 4 % плоских: 3 500 × 60 ÷ 1,2 = 175 000 SAR, всего выплатите 210 000.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -196,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Лимит удержаний из зарплаты (Саудовская Аравия)","item":"https://calcrely.com/ru/salary-deduction-limit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Лимит удержаний из зарплаты (Саудовская Аравия)","url":"https://calcrely.com/ru/salary-deduction-limit-calculator.html","description":"Рассчитайте максимальный платёж, который саудовский банк может удерживать из зарплаты по принципам SAMA: 33,33 % для работников, 25 % для пенсионеров, а также лимиты 45/55/65 %.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой лимит удержаний из зарплаты в Саудовской Аравии?", "acceptedAnswer": {"@type": "Answer", "text": "33,33 % валовой зарплаты для работников и 25 % для пенсионеров по принципам SAMA."}}, {"@type": "Question", "name": "Треть от оклада или от валовой зарплаты?", "acceptedAnswer": {"@type": "Answer", "text": "От валовой по определению SAMA: оклад после пенсионного взноса/GOSI плюс фиксированные ежемесячные надбавки."}}, {"@type": "Question", "name": "Максимальный платёж при 10 500 SAR?", "acceptedAnswer": {"@type": "Answer", "text": "10 500 × 33,33 % = 3499,65 SAR минус уже удерживаемые платежи."}}, {"@type": "Question", "name": "Максимальный срок потребкредита?", "acceptedAnswer": {"@type": "Answer", "text": "60 месяцев (5 лет); ипотека и кредитные карты — исключение."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой лимит удержаний из зарплаты в Саудовской Аравии?", "acceptedAnswer": {"@type": "Answer", "text": "33,33 % валовой зарплаты для работников и 25 % для пенсионеров по принципам SAMA."}}, {"@type": "Question", "name": "Треть от оклада или от валовой зарплаты?", "acceptedAnswer": {"@type": "Answer", "text": "От валовой по определению SAMA: оклад после пенсионного взноса/GOSI плюс фиксированные ежемесячные надбавки."}}, {"@type": "Question", "name": "Максимальный платёж при 10 500 SAR?", "acceptedAnswer": {"@type": "Answer", "text": "10 500 × 33,33 % = 3499,65 SAR минус уже удерживаемые платежи."}}, {"@type": "Question", "name": "Максимальный срок потребкредита?", "acceptedAnswer": {"@type": "Answer", "text": "60 месяцев (5 лет); ипотека и кредитные карты — исключение."}}, {"@type": "Question", "name": "Какую сумму дадут при платеже 3 500?", "acceptedAnswer": {"@type": "Answer", "text": "На 60 месяцев под 4 % плоских: 3 500 × 60 ÷ 1,2 = 175 000 SAR, всего выплатите 210 000."}}]}</script>
 </body>
 </html>

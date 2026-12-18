@@ -134,6 +134,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>إجمالي الراتب = الأساسي − المستقطع للتقاعد أو التأمينات + البدلات الثابتة. حد الاستقطاع = 33.33٪ من إجمالي الراتب للموظف أو 25٪ للمتقاعد، ناقص الأقساط المستقطعة حاليًا. إجمالي الدخل = الراتب + نصف الدخل الآخر. لدخل أقل من 25,000: لا تتجاوز الالتزامات غير العقارية 45٪، ولا الإجمالية 55٪ (65٪ لمستفيدي الإسكان) لدخل 15,000 فأقل، و65٪ لما فوق 15,000. أقصى قسط = أصغر هذه الحدود. المبلغ التقريبي = القسط × الأشهر ÷ (1 + نسبة الربح × السنوات).</span></p>
 </div>
 
+<!--sdx-->
+<div class="calc" id="sdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>مبلغ التمويل من القسط الأقصى</h2></div>
+  <p class="desc">حوّل القسط الأقصى أعلاه إلى مبلغ التمويل الشخصي الذي يمكنك الحصول عليه بنسبة الربح الثابتة للبنك.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdxI">القسط الشهري (ريال)</label><input id="sdxI" type="number" step="any" min="0" value="3500" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="sdxM">المدة (أشهر، حتى 60 للتمويل الشخصي)</label><input id="sdxM" type="number" step="1" min="0" value="60" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="sdxR">نسبة الربح الثابتة سنويًا (بالمئة)</label><input id="sdxR" type="number" step="any" min="0" value="4" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">مبلغ التمويل الممكن (ريال)</span><span class="big" id="sdxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>إجمالي ما تسدده (ريال)</span><b id="sdxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>إجمالي الربح (ريال)</span><b id="sdxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يُعرض التمويل الشخصي في السعودية غالبًا بنسبة ربح ثابتة: الربح = المبلغ × النسبة × السنوات. إذن المبلغ = القسط × الأشهر ÷ (1 + النسبة × السنوات). معدل النسبة السنوي APR يقارب 1.8 إلى 1.9 ضعف النسبة الثابتة، فقارن العروض به.</span></p>
+</div>
+<!--/sdx-->
+
 <article class="article"><div class="article-body">
   <h2>مثال</h2>
   <p>راتب أساسي 8,000 وبدلات 2,500 بدون استقطاع تقاعد: إجمالي الراتب 10,500، وحد الثلث 33.33٪ = 3,499.65 ريال. مع قسط حالي 1,000 يبقى 2,499.65 ريال لقسط جديد. ولأن الدخل أقل من 15,000 نتأكد أيضًا من حد 45٪ (4,725 − 1,000 = 3,725) وحد 55٪ (5,775 − 1,000 = 4,775)، فيبقى الثلث هو الأضيق. بنسبة ربح ثابتة 5٪ لمدة 60 شهرًا يقابل هذا القسط تمويلًا بنحو 119,983 ريال.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>إجمالي الراتب (ريال)</th><th>حد الموظف 33.33٪</th><th>حد المتقاعد 25٪</th></tr></thead><tbody><tr><td>5,000</td><td dir="ltr">1,666.50</td><td dir="ltr">1,250.00</td></tr><tr><td>8,000</td><td dir="ltr">2,666.40</td><td dir="ltr">2,000.00</td></tr><tr><td>10,000</td><td dir="ltr">3,333.00</td><td dir="ltr">2,500.00</td></tr><tr><td>15,000</td><td dir="ltr">4,999.50</td><td dir="ltr">3,750.00</td></tr><tr><td>20,000</td><td dir="ltr">6,666.00</td><td dir="ltr">5,000.00</td></tr><tr><td>30,000</td><td dir="ltr">9,999.00</td><td dir="ltr">7,500.00</td></tr></tbody></table></div>
@@ -156,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">هل الثلث من الراتب الأساسي أو الإجمالي؟</div><div class="faq-a">من إجمالي الراتب كما تعرّفه ساما: الراتب الأساسي بعد خصم اشتراك التقاعد أو التأمينات، مضافًا إليه البدلات الثابتة الشهرية.</div></div>
   <div class="faq-item"><div class="faq-q">كم أقصى قسط لراتب 10,500؟</div><div class="faq-a">‏10,500 × 33.33٪ = 3,499.65 ريال، ناقص أي أقساط مستقطعة حاليًا.</div></div>
   <div class="faq-item"><div class="faq-q">ما أقصى مدة للتمويل الشخصي؟</div><div class="faq-a">60 شهرًا (5 سنوات) من تاريخ المنح، ويُستثنى التمويل العقاري والبطاقات الائتمانية.</div></div>
+  <div class="faq-item"><div class="faq-q">كم تمويلًا شخصيًا أحصل عليه بقسط 3,500؟</div><div class="faq-a">على 60 شهرًا بنسبة ثابتة 4 بالمئة: 3,500 × 60 ÷ 1.2 = 175,000 ريال، وتسدد 210,000 إجمالًا.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -198,6 +219,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة ثلث الراتب ونسبة الاستقطاع","item":"https://calcrely.com/ar/salary-deduction-limit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"حاسبة ثلث الراتب ونسبة الاستقطاع","url":"https://calcrely.com/ar/salary-deduction-limit-calculator.html","description":"احسب ثلث راتبك وأقصى قسط تمويل مسموح في السعودية حسب مبادئ التمويل المسؤول من البنك المركزي السعودي: 33.33٪ للموظف و25٪ للمتقاعد، مع حدود 45٪ و55٪ و65٪.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم نسبة الاستقطاع من الراتب في السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "33.33٪ من إجمالي الراتب للموظف و25٪ للمتقاعد، حسب مبادئ التمويل المسؤول للأفراد من البنك المركزي السعودي."}}, {"@type": "Question", "name": "هل الثلث من الراتب الأساسي أو الإجمالي؟", "acceptedAnswer": {"@type": "Answer", "text": "من إجمالي الراتب كما تعرّفه ساما: الراتب الأساسي بعد خصم اشتراك التقاعد أو التأمينات، مضافًا إليه البدلات الثابتة الشهرية."}}, {"@type": "Question", "name": "كم أقصى قسط لراتب 10,500؟", "acceptedAnswer": {"@type": "Answer", "text": "‏10,500 × 33.33٪ = 3,499.65 ريال، ناقص أي أقساط مستقطعة حاليًا."}}, {"@type": "Question", "name": "ما أقصى مدة للتمويل الشخصي؟", "acceptedAnswer": {"@type": "Answer", "text": "60 شهرًا (5 سنوات) من تاريخ المنح، ويُستثنى التمويل العقاري والبطاقات الائتمانية."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم نسبة الاستقطاع من الراتب في السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "33.33٪ من إجمالي الراتب للموظف و25٪ للمتقاعد، حسب مبادئ التمويل المسؤول للأفراد من البنك المركزي السعودي."}}, {"@type": "Question", "name": "هل الثلث من الراتب الأساسي أو الإجمالي؟", "acceptedAnswer": {"@type": "Answer", "text": "من إجمالي الراتب كما تعرّفه ساما: الراتب الأساسي بعد خصم اشتراك التقاعد أو التأمينات، مضافًا إليه البدلات الثابتة الشهرية."}}, {"@type": "Question", "name": "كم أقصى قسط لراتب 10,500؟", "acceptedAnswer": {"@type": "Answer", "text": "‏10,500 × 33.33٪ = 3,499.65 ريال، ناقص أي أقساط مستقطعة حاليًا."}}, {"@type": "Question", "name": "ما أقصى مدة للتمويل الشخصي؟", "acceptedAnswer": {"@type": "Answer", "text": "60 شهرًا (5 سنوات) من تاريخ المنح، ويُستثنى التمويل العقاري والبطاقات الائتمانية."}}, {"@type": "Question", "name": "كم تمويلًا شخصيًا أحصل عليه بقسط 3,500؟", "acceptedAnswer": {"@type": "Answer", "text": "على 60 شهرًا بنسبة ثابتة 4 بالمئة: 3,500 × 60 ÷ 1.2 = 175,000 ريال، وتسدد 210,000 إجمالًا."}}]}</script>
 </body>
 </html>

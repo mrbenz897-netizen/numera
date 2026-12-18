@@ -129,6 +129,27 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Période = travaux à date + approvisionnements × part payée − déjà facturé. Retenue, avance et autres retenues sont des pourcentages de la période ; la TVA s’y ajoute. Net = période − retenue − avance − autres + TVA.</span></p>
 </div>
 
+<!--ppr-->
+<div class="calc" id="ppr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Retenue de garantie et sa libération</h2></div>
+  <p class="desc">La retenue est prélevée sur chaque situation jusqu’à un plafond, puis restituée en deux moitiés.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pprC">Montant du marché</label><input id="pprC" type="number" step="any" min="0" value="1000000" inputmode="decimal"></div>
+    <div class="field"><label for="pprR">Taux de retenue par situation (%)</label><input id="pprR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="pprL">Plafond (% du marché)</label><input id="pprL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pprH">Libéré à la réception (% de la retenue)</label><input id="pprH" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Retenue totale</span><span class="big" id="pprT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Libérée à la réception</span><b id="pprA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Libérée après la période de garantie</span><b id="pprB" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La retenue cesse au plafond : retenue = marché × le plus petit du taux et du plafond. Dans les contrats type FIDIC (clause 14.9), la moitié est souvent libérée à la réception et le reste après la période de notification des défauts. En France, la retenue légale est de 5 % au plus.</span></p>
+</div>
+<!--/ppr-->
+
 <article class="article"><div class="article-body">
   <h2>Comment se calcule une situation</h2>
   <p>Les situations sont cumulées : chacune reprend tous les travaux depuis le début et seule la différence est payée. Avec 5 % de retenue et 10 % d’avance :</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Situation</th><th>Travaux à date</th><th>Déjà facturé</th><th>Période</th><th>Retenue 5 %</th><th>Avance 10 %</th><th>Net</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">400 000</td><td dir="ltr">0</td><td dir="ltr">400 000</td><td dir="ltr">20 000</td><td dir="ltr">40 000</td><td dir="ltr">340 000</td></tr><tr><td>2</td><td dir="ltr">1 000 000</td><td dir="ltr">400 000</td><td dir="ltr">600 000</td><td dir="ltr">30 000</td><td dir="ltr">60 000</td><td dir="ltr">510 000</td></tr><tr><td>3</td><td dir="ltr">1 800 000</td><td dir="ltr">1 000 000</td><td dir="ltr">800 000</td><td dir="ltr">40 000</td><td dir="ltr">80 000</td><td dir="ltr">680 000</td></tr></tbody></table></div><p>Exemple : 1 000 000 de travaux et 400 000 déjà facturés donnent 600 000 ; après 30 000 de retenue et 60 000 d’avance, le net est de 510 000.</p>
@@ -149,6 +170,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">Quel est le taux maximum de la retenue de garantie ?</div><div class="faq-a">5 % de chaque acompte pour les marchés privés de travaux (loi 71-584).</div></div>
   <div class="faq-item"><div class="faq-q">Quand la retenue est-elle libérée ?</div><div class="faq-a">Un an après la réception, sauf opposition motivée notifiée.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle retenue sur un marché de 1 000 000 ?</div><div class="faq-a">À 10 % par situation avec un plafond de 5 % : 50 000, dont 25 000 libérés à la réception et 25 000 après la garantie.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -191,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculateur de situation de travaux et de retenue de garantie","item":"https://calcrely.com/fr/progress-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculateur de situation de travaux et de retenue de garantie","url":"https://calcrely.com/fr/progress-payment-calculator.html","description":"Calcul retenue de garantie sur situation de travaux : travaux à date moins déjà facturé, retenue de 5 % maximum, remboursement de l’avance et TVA, avec le net à payer.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le taux maximum de la retenue de garantie ?", "acceptedAnswer": {"@type": "Answer", "text": "5 % de chaque acompte pour les marchés privés de travaux (loi 71-584)."}}, {"@type": "Question", "name": "Quand la retenue est-elle libérée ?", "acceptedAnswer": {"@type": "Answer", "text": "Un an après la réception, sauf opposition motivée notifiée."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le taux maximum de la retenue de garantie ?", "acceptedAnswer": {"@type": "Answer", "text": "5 % de chaque acompte pour les marchés privés de travaux (loi 71-584)."}}, {"@type": "Question", "name": "Quand la retenue est-elle libérée ?", "acceptedAnswer": {"@type": "Answer", "text": "Un an après la réception, sauf opposition motivée notifiée."}}, {"@type": "Question", "name": "Quelle retenue sur un marché de 1 000 000 ?", "acceptedAnswer": {"@type": "Answer", "text": "À 10 % par situation avec un plafond de 5 % : 50 000, dont 25 000 libérés à la réception et 25 000 après la garantie."}}]}</script>
 </body>
 </html>

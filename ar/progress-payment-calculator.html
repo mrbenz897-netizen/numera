@@ -131,6 +131,27 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الحالي = الأعمال حتى تاريخه + التشوينات × نسبة صرفها − ما سبق صرفه. الضمان والدفعة المقدمة والخصومات الأخرى نسب من الحالي، وتُضاف ضريبة القيمة المضافة على الحالي. الصافي = الحالي − الضمان − الدفعة المقدمة − الخصومات الأخرى + الضريبة. إجمالي الضمان المحتجز = (الأعمال + التشوينات المصروفة) × نسبة الضمان.</span></p>
 </div>
 
+<!--ppr-->
+<div class="calc" id="ppr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>محتجزات الضمان ومتى تُصرف</h2></div>
+  <p class="desc">تُخصم المحتجزات من كل مستخلص حتى تبلغ حدًا معينًا، ثم تُرد على دفعتين.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pprC">قيمة العقد</label><input id="pprC" type="number" step="any" min="0" value="1000000" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pprR">نسبة الاحتجاز من كل مستخلص (بالمئة)</label><input id="pprR" type="number" step="any" min="0" value="10" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pprL">حد المحتجزات (بالمئة من قيمة العقد)</label><input id="pprL" type="number" step="any" min="0" value="5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="pprH">المصروف عند الاستلام (بالمئة من المحتجزات)</label><input id="pprH" type="number" step="any" min="0" value="50" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">إجمالي المحتجزات</span><span class="big" id="pprT" dir="ltr">—</span></div>
+    <div class="rrow"><span>المصروف عند الاستلام الابتدائي</span><b id="pprA" dir="ltr">—</b></div>
+    <div class="rrow"><span>المصروف بعد فترة الضمان</span><b id="pprB" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>يتوقف الاحتجاز عند بلوغ الحد: المحتجز = قيمة العقد × الأقل من النسبة والحد. في العقود على نمط فيديك (البند 14.9) يُصرف النصف غالبًا عند الاستلام الابتدائي والباقي بعد انتهاء فترة الإخطار بالعيوب. راجع النسب في الشروط الخاصة لعقدك.</span></p>
+</div>
+<!--/ppr-->
+
 <article class="article"><div class="article-body">
   <h2>كيف يُحسب المستخلص الجاري</h2>
   <p>المستخلصات تراكمية: كل مستخلص يذكر كل الأعمال من بداية المشروع، ويُصرف الفرق عن المستخلص السابق فقط. بضمان 5٪ واسترداد دفعة مقدمة 10٪:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>المستخلص</th><th>الأعمال حتى تاريخه</th><th>ما سبق صرفه</th><th>الحالي</th><th>ضمان 5٪</th><th>دفعة مقدمة 10٪</th><th>الصافي</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">400,000</td><td dir="ltr">0</td><td dir="ltr">400,000</td><td dir="ltr">20,000</td><td dir="ltr">40,000</td><td dir="ltr">340,000</td></tr><tr><td>2</td><td dir="ltr">1,000,000</td><td dir="ltr">400,000</td><td dir="ltr">600,000</td><td dir="ltr">30,000</td><td dir="ltr">60,000</td><td dir="ltr">510,000</td></tr><tr><td>3</td><td dir="ltr">1,800,000</td><td dir="ltr">1,000,000</td><td dir="ltr">800,000</td><td dir="ltr">40,000</td><td dir="ltr">80,000</td><td dir="ltr">680,000</td></tr></tbody></table></div><p>مثال: أعمال حتى تاريخه 1,000,000 وما سبق صرفه 400,000 يعطي مستخلصًا حاليًا 600,000؛ بعد خصم ضمان 30,000 ودفعة مقدمة 60,000 يكون الصافي 510,000. والضمان المحتجز حتى الآن 50,000.</p>
@@ -153,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">ما الفرق بين المستخلص الجاري والختامي؟</div><div class="faq-a">الجاري يُقدم دوريًا أثناء التنفيذ بكميات تراكمية، والختامي بعد انتهاء الأعمال لتسوية الحساب النهائي.</div></div>
   <div class="faq-item"><div class="faq-q">كم مدة صرف المستخلص في الجهات الحكومية بمصر؟</div><div class="faq-a">خلال ستين يومًا من تقديم المستخلص معززًا بالمستندات، وفق المادة 45 من القانون 182 لسنة 2018.</div></div>
   <div class="faq-item"><div class="faq-q">هل تصلح الحاسبة لمستخلص مقاول الباطن؟</div><div class="faq-a">نعم، أدخل نسب الخصم المتفق عليها في عقد الباطن.</div></div>
+  <div class="faq-item"><div class="faq-q">كم المحتجزات على عقد قيمته 1,000,000؟</div><div class="faq-a">بنسبة 10 بالمئة من كل مستخلص وحد 5 بالمئة تُحتجز 50,000: يُصرف 25,000 عند الاستلام و25,000 بعد فترة الضمان.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -195,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة مستخلص المقاولات (المستخلص الجاري)","item":"https://calcrely.com/ar/progress-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حاسبة مستخلص المقاولات (المستخلص الجاري)","url":"https://calcrely.com/ar/progress-payment-calculator.html","description":"حساب مستخلص مقاولات جاري أو مستخلص مقاول باطن: الأعمال حتى تاريخه ناقص ما سبق صرفه، ثم ضمان الأعمال والدفعة المقدمة والخصم والإضافة وضريبة القيمة المضافة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب صافي المستخلص الجاري؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح ما سبق صرفه من إجمالي الأعمال حتى تاريخه، ثم اخصم ضمان الأعمال واسترداد الدفعة المقدمة والخصم والإضافة، وأضف ضريبة القيمة المضافة."}}, {"@type": "Question", "name": "ما الفرق بين المستخلص الجاري والختامي؟", "acceptedAnswer": {"@type": "Answer", "text": "الجاري يُقدم دوريًا أثناء التنفيذ بكميات تراكمية، والختامي بعد انتهاء الأعمال لتسوية الحساب النهائي."}}, {"@type": "Question", "name": "كم مدة صرف المستخلص في الجهات الحكومية بمصر؟", "acceptedAnswer": {"@type": "Answer", "text": "خلال ستين يومًا من تقديم المستخلص معززًا بالمستندات، وفق المادة 45 من القانون 182 لسنة 2018."}}, {"@type": "Question", "name": "هل تصلح الحاسبة لمستخلص مقاول الباطن؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، أدخل نسب الخصم المتفق عليها في عقد الباطن."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب صافي المستخلص الجاري؟", "acceptedAnswer": {"@type": "Answer", "text": "اطرح ما سبق صرفه من إجمالي الأعمال حتى تاريخه، ثم اخصم ضمان الأعمال واسترداد الدفعة المقدمة والخصم والإضافة، وأضف ضريبة القيمة المضافة."}}, {"@type": "Question", "name": "ما الفرق بين المستخلص الجاري والختامي؟", "acceptedAnswer": {"@type": "Answer", "text": "الجاري يُقدم دوريًا أثناء التنفيذ بكميات تراكمية، والختامي بعد انتهاء الأعمال لتسوية الحساب النهائي."}}, {"@type": "Question", "name": "كم مدة صرف المستخلص في الجهات الحكومية بمصر؟", "acceptedAnswer": {"@type": "Answer", "text": "خلال ستين يومًا من تقديم المستخلص معززًا بالمستندات، وفق المادة 45 من القانون 182 لسنة 2018."}}, {"@type": "Question", "name": "هل تصلح الحاسبة لمستخلص مقاول الباطن؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، أدخل نسب الخصم المتفق عليها في عقد الباطن."}}, {"@type": "Question", "name": "كم المحتجزات على عقد قيمته 1,000,000؟", "acceptedAnswer": {"@type": "Answer", "text": "بنسبة 10 بالمئة من كل مستخلص وحد 5 بالمئة تُحتجز 50,000: يُصرف 25,000 عند الاستلام و25,000 بعد فترة الضمان."}}]}</script>
 </body>
 </html>

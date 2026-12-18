@@ -314,6 +314,18 @@ V = [
  ('circle-calculator.html', {'cirKnown': 'r', 'cirVal': 5, 'cirUnit': 'cm'}, {'cirC': A(31.4159, 0.0001), 'cirA': A(78.5398, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ab', 'ucvVal': 30}, {'ucvOut': A(11.811, 0.0001)}),
  ('cm-to-inches-converter.html', {'ucvDir': 'ba', 'ucvVal': 12}, {'ucvOut': A(30.48, 0.0001)}),
+    # 18 Dec 2026 upgrades batch 21 (#szx..#sdx)
+ ('shoe-size-converter.html', {'szxL': 26.5, 'szxA': 1.5}, {'szxE': A(42, 0), 'szxI': A(28, 0.05), 'szxM': A(265, 0)}),
+ ('egypt-income-tax-calculator.html', {'egxS': 10000, 'egxP': 15, 'egxI': 12}, {'egxR': A(2.68, 0.005), 'egxN': A(11500, 0.005), 'egxV': A(10267.86, 0.005)}),
+ ('egypt-fuel-price-calculator.html', {'efxD': 120, 'efxC': 8, 'efxR': 24.5, 'efxN': 4}, {'efxP': A(58.8, 0.005), 'efxT': A(235.2, 0.005), 'efxL': A(9.6, 0.05)}),
+ ('jordan-income-tax-calculator.html', {'joxW': 1000}, {'joxE': A(75, 0.005), 'joxR': A(142.5, 0.005), 'joxN': A(925, 0.005), 'joxC': A(1142.5, 0.005)}),
+ ('jordan-income-tax-calculator.html', {'joxW': 5000}, {'joxR': A(531.95, 0.01)}),
+ ('morocco-income-tax-calculator.html', {'moxG': 10000}, {'moxT': A(494.8, 0.005), 'moxC': A(268.8, 0.005), 'moxA': A(226, 0.005), 'moxE': A(1749.8, 0.005)}),
+ ('saudi-electricity-bill-calculator.html', {'sexW': 1500, 'sexH': 8, 'sexD': 30, 'sexP': 0.18, 'sexQ': 0.21}, {'sexC': A(64.8, 0.005), 'sexK': A(360, 0.05), 'sexN': A(75.6, 0.005)}),
+ ('net-salary-calculator.html', {'nsgN': 10000, 'nsgP': 10}, {'nsgG': A(11111.11, 0.005), 'nsgD': A(1111.11, 0.005)}),
+ ('inheritance-calculator.html', {'ihxE': 240000, 'ihxA': 1, 'ihxB': 8}, {'ihxS': A(30000, 0.005), 'ihxP': A(12.5, 0.005), 'ihxR': A(210000, 0.005)}),
+ ('progress-payment-calculator.html', {'pprC': 1000000, 'pprR': 10, 'pprL': 5, 'pprH': 50}, {'pprT': A(50000, 0.005), 'pprA': A(25000, 0.005), 'pprB': A(25000, 0.005)}),
+ ('salary-deduction-limit-calculator.html', {'sdxI': 3500, 'sdxM': 60, 'sdxR': 4}, {'sdxP': A(175000, 0.005), 'sdxT': A(210000, 0.005), 'sdxF': A(35000, 0.005)}),
     # 18 Dec 2026 upgrades batch 20 (#dmx..#rfx)
  ('drywall-calculator.html', {'dmxA': 1000, 'dmxU': 'f'}, {'dmxT': A(370, 0), 'dmxC': A(138, 0), 'dmxR': A(2, 0)}),
  ('drywall-calculator.html', {'dmxA': 100, 'dmxU': 'm'}, {'dmxT': A(121, 0), 'dmxC': A(67, 0)}),

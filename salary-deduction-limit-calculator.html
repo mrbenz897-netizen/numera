@@ -133,6 +133,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Gross salary = basic − pension/GOSI contribution + fixed allowances. Deduction cap = 33.33 % of gross salary (25 % if retired) minus installments already deducted. Total income = salary + half of other income. For income under SAR 25,000: non-mortgage obligations ≤ 45 %, and all obligations ≤ 55 % (65 % for housing beneficiaries) up to SAR 15,000 or ≤ 65 % above it. Max installment = the smallest room. Approximate amount = installment × months ÷ (1 + flat rate × years).</span></p>
 </div>
 
+<!--sdx-->
+<div class="calc" id="sdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Loan Amount from Your Maximum Installment</h2></div>
+  <p class="desc">Turn the maximum installment above into the personal finance amount you can get, using the bank’s flat profit rate.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdxI">Monthly installment (SAR)</label><input id="sdxI" type="number" step="any" min="0" value="3500" inputmode="decimal"></div>
+    <div class="field"><label for="sdxM">Term (months, up to 60 for personal finance)</label><input id="sdxM" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="sdxR">Flat profit rate per year (%)</label><input id="sdxR" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Finance amount you can get (SAR)</span><span class="big" id="sdxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total you repay (SAR)</span><b id="sdxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Total profit (SAR)</span><b id="sdxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Saudi personal finance is usually quoted at a flat rate: total profit = amount × rate × years. So amount = installment × months ÷ (1 + rate × years). The APR is roughly 1.8–1.9 times the flat rate, so compare offers by APR, which banks must disclose.</span></p>
+</div>
+<!--/sdx-->
+
 <article class="article"><div class="article-body">
   <h2>Example</h2>
   <p>Basic salary 8,000 and allowances 2,500 with no pension deduction: gross salary 10,500 and a one-third cap of 33.33 % = SAR 3,499.65. With a current 1,000 installment, SAR 2,499.65 is left for a new one. Because income is under 15,000 we also check the 45 % limit (4,725 − 1,000 = 3,725) and the 55 % limit (5,775 − 1,000 = 4,775); the one-third rule is the tightest. At a 5 % flat rate over 60 months that installment supports about SAR 119,983 of finance.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Gross salary (SAR)</th><th>Employee cap 33.33 %</th><th>Retiree cap 25 %</th></tr></thead><tbody><tr><td>5,000</td><td dir="ltr">1,666.50</td><td dir="ltr">1,250.00</td></tr><tr><td>8,000</td><td dir="ltr">2,666.40</td><td dir="ltr">2,000.00</td></tr><tr><td>10,000</td><td dir="ltr">3,333.00</td><td dir="ltr">2,500.00</td></tr><tr><td>15,000</td><td dir="ltr">4,999.50</td><td dir="ltr">3,750.00</td></tr><tr><td>20,000</td><td dir="ltr">6,666.00</td><td dir="ltr">5,000.00</td></tr><tr><td>30,000</td><td dir="ltr">9,999.00</td><td dir="ltr">7,500.00</td></tr></tbody></table></div>
@@ -155,6 +175,7 @@
   <div class="faq-item"><div class="faq-q">Is the third of basic or gross salary?</div><div class="faq-a">Of gross salary as SAMA defines it: basic salary after the pension/GOSI contribution, plus fixed monthly allowances.</div></div>
   <div class="faq-item"><div class="faq-q">What is the max installment on a 10,500 salary?</div><div class="faq-a">10,500 × 33.33 % = SAR 3,499.65, minus any installments already deducted.</div></div>
   <div class="faq-item"><div class="faq-q">What is the longest personal finance term?</div><div class="faq-a">60 months (5 years) from disbursement; mortgages and credit cards are excluded.</div></div>
+  <div class="faq-item"><div class="faq-q">How much personal finance can I get with a 3,500 installment?</div><div class="faq-a">Over 60 months at a 4 % flat rate: 3,500 × 60 ÷ 1.2 = SAR 175,000, repaying 210,000 in total.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -197,6 +218,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Saudi Salary Deduction Limit Calculator","item":"https://calcrely.com/salary-deduction-limit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Saudi Salary Deduction Limit Calculator","url":"https://calcrely.com/salary-deduction-limit-calculator.html","description":"Calculate the maximum loan installment a Saudi bank may deduct from your salary under SAMA’s Responsible Lending Principles: 33.33 % for employees, 25 % for retirees, plus the 45/55/65 % limits.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the salary deduction limit in Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "33.33 % of gross salary for employees and 25 % for retirees, under SAMA’s Responsible Lending Principles for Individual Customers."}}, {"@type": "Question", "name": "Is the third of basic or gross salary?", "acceptedAnswer": {"@type": "Answer", "text": "Of gross salary as SAMA defines it: basic salary after the pension/GOSI contribution, plus fixed monthly allowances."}}, {"@type": "Question", "name": "What is the max installment on a 10,500 salary?", "acceptedAnswer": {"@type": "Answer", "text": "10,500 × 33.33 % = SAR 3,499.65, minus any installments already deducted."}}, {"@type": "Question", "name": "What is the longest personal finance term?", "acceptedAnswer": {"@type": "Answer", "text": "60 months (5 years) from disbursement; mortgages and credit cards are excluded."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the salary deduction limit in Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "33.33 % of gross salary for employees and 25 % for retirees, under SAMA’s Responsible Lending Principles for Individual Customers."}}, {"@type": "Question", "name": "Is the third of basic or gross salary?", "acceptedAnswer": {"@type": "Answer", "text": "Of gross salary as SAMA defines it: basic salary after the pension/GOSI contribution, plus fixed monthly allowances."}}, {"@type": "Question", "name": "What is the max installment on a 10,500 salary?", "acceptedAnswer": {"@type": "Answer", "text": "10,500 × 33.33 % = SAR 3,499.65, minus any installments already deducted."}}, {"@type": "Question", "name": "What is the longest personal finance term?", "acceptedAnswer": {"@type": "Answer", "text": "60 months (5 years) from disbursement; mortgages and credit cards are excluded."}}, {"@type": "Question", "name": "How much personal finance can I get with a 3,500 installment?", "acceptedAnswer": {"@type": "Answer", "text": "Over 60 months at a 4 % flat rate: 3,500 × 60 ÷ 1.2 = SAR 175,000, repaying 210,000 in total."}}]}</script>
 </body>
 </html>

@@ -132,6 +132,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Salaire brut = base − cotisation retraite/GOSI + indemnités fixes. Plafond = 33,33 % du salaire brut (25 % retraité) moins les mensualités déjà prélevées. Revenu total = salaire + moitié des autres revenus. Sous 25 000 SAR : engagements hors immobilier ≤ 45 %, total ≤ 55 % (65 % pour les bénéficiaires du logement) jusqu’à 15 000 SAR ou ≤ 65 % au-delà. Mensualité max. = la plus petite marge. Montant ≈ mensualité × mois ÷ (1 + taux × années).</span></p>
 </div>
 
+<!--sdx-->
+<div class="calc" id="sdx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Montant du financement selon la mensualité maximale</h2></div>
+  <p class="desc">Transformez la mensualité maximale ci-dessus en montant de financement personnel, avec le taux de profit fixe de la banque.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sdxI">Mensualité (SAR)</label><input id="sdxI" type="number" step="any" min="0" value="3500" inputmode="decimal"></div>
+    <div class="field"><label for="sdxM">Durée (mois, jusqu’à 60 en financement personnel)</label><input id="sdxM" type="number" step="1" min="0" value="60" inputmode="decimal"></div>
+    <div class="field"><label for="sdxR">Taux de profit fixe annuel (%)</label><input id="sdxR" type="number" step="any" min="0" value="4" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Montant finançable (SAR)</span><span class="big" id="sdxP" dir="ltr">—</span></div>
+    <div class="rrow"><span>Total remboursé (SAR)</span><b id="sdxT" dir="ltr">—</b></div>
+    <div class="rrow"><span>Profit total (SAR)</span><b id="sdxF" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sdxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Le financement personnel saoudien est souvent exprimé en taux fixe (flat) : profit = montant × taux × années. Donc montant = mensualité × mois ÷ (1 + taux × années). Le TAEG vaut environ 1,8 à 1,9 fois le taux fixe.</span></p>
+</div>
+<!--/sdx-->
+
 <article class="article"><div class="article-body">
   <h2>Exemple</h2>
   <p>Base 8 000 et indemnités 2 500 sans retenue retraite : salaire brut 10 500, plafond du tiers 33,33 % = 3 499,65 SAR. Avec une mensualité actuelle de 1 000, il reste 2 499,65 SAR. Le revenu étant inférieur à 15 000, on vérifie aussi 45 % (4 725 − 1 000 = 3 725) et 55 % (5 775 − 1 000 = 4 775) : le tiers est le plus serré. À 5 % fixe sur 60 mois, cela représente environ 119 983 SAR.</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Salaire brut (SAR)</th><th>Plafond salarié 33,33 %</th><th>Plafond retraité 25 %</th></tr></thead><tbody><tr><td>5 000</td><td dir="ltr">1 666,50</td><td dir="ltr">1 250,00</td></tr><tr><td>8 000</td><td dir="ltr">2 666,40</td><td dir="ltr">2 000,00</td></tr><tr><td>10 000</td><td dir="ltr">3 333,00</td><td dir="ltr">2 500,00</td></tr><tr><td>15 000</td><td dir="ltr">4 999,50</td><td dir="ltr">3 750,00</td></tr><tr><td>20 000</td><td dir="ltr">6 666,00</td><td dir="ltr">5 000,00</td></tr><tr><td>30 000</td><td dir="ltr">9 999,00</td><td dir="ltr">7 500,00</td></tr></tbody></table></div>
@@ -154,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">Le tiers du salaire de base ou brut ?</div><div class="faq-a">Du salaire brut au sens de la SAMA : base après cotisation retraite/GOSI, plus indemnités mensuelles fixes.</div></div>
   <div class="faq-item"><div class="faq-q">Mensualité max. pour 10 500 SAR ?</div><div class="faq-a">10 500 × 33,33 % = 3 499,65 SAR, moins les mensualités déjà prélevées.</div></div>
   <div class="faq-item"><div class="faq-q">Durée maximale d’un prêt personnel ?</div><div class="faq-a">60 mois (5 ans) ; immobilier et cartes de crédit exclus.</div></div>
+  <div class="faq-item"><div class="faq-q">Quel financement avec une mensualité de 3 500 ?</div><div class="faq-a">Sur 60 mois à 4 % fixe : 3 500 × 60 ÷ 1,2 = 175 000 SAR, pour 210 000 remboursés.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -196,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Plafond de prélèvement sur salaire (Arabie saoudite)","item":"https://calcrely.com/fr/salary-deduction-limit-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"Plafond de prélèvement sur salaire (Arabie saoudite)","url":"https://calcrely.com/fr/salary-deduction-limit-calculator.html","description":"Calculez la mensualité maximale qu’une banque saoudienne peut prélever sur votre salaire selon les principes de la SAMA : 33,33 % pour les salariés, 25 % pour les retraités, et plafonds 45/55/65 %.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond de prélèvement en Arabie saoudite ?", "acceptedAnswer": {"@type": "Answer", "text": "33,33 % du salaire brut pour les salariés et 25 % pour les retraités, selon les principes de la SAMA."}}, {"@type": "Question", "name": "Le tiers du salaire de base ou brut ?", "acceptedAnswer": {"@type": "Answer", "text": "Du salaire brut au sens de la SAMA : base après cotisation retraite/GOSI, plus indemnités mensuelles fixes."}}, {"@type": "Question", "name": "Mensualité max. pour 10 500 SAR ?", "acceptedAnswer": {"@type": "Answer", "text": "10 500 × 33,33 % = 3 499,65 SAR, moins les mensualités déjà prélevées."}}, {"@type": "Question", "name": "Durée maximale d’un prêt personnel ?", "acceptedAnswer": {"@type": "Answer", "text": "60 mois (5 ans) ; immobilier et cartes de crédit exclus."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quel est le plafond de prélèvement en Arabie saoudite ?", "acceptedAnswer": {"@type": "Answer", "text": "33,33 % du salaire brut pour les salariés et 25 % pour les retraités, selon les principes de la SAMA."}}, {"@type": "Question", "name": "Le tiers du salaire de base ou brut ?", "acceptedAnswer": {"@type": "Answer", "text": "Du salaire brut au sens de la SAMA : base après cotisation retraite/GOSI, plus indemnités mensuelles fixes."}}, {"@type": "Question", "name": "Mensualité max. pour 10 500 SAR ?", "acceptedAnswer": {"@type": "Answer", "text": "10 500 × 33,33 % = 3 499,65 SAR, moins les mensualités déjà prélevées."}}, {"@type": "Question", "name": "Durée maximale d’un prêt personnel ?", "acceptedAnswer": {"@type": "Answer", "text": "60 mois (5 ans) ; immobilier et cartes de crédit exclus."}}, {"@type": "Question", "name": "Quel financement avec une mensualité de 3 500 ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur 60 mois à 4 % fixe : 3 500 × 60 ÷ 1,2 = 175 000 SAR, pour 210 000 remboursés."}}]}</script>
 </body>
 </html>

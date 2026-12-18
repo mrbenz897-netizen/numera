@@ -147,6 +147,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>先分配法定份额（1/2、1/4、1/8、2/3、1/3、1/6），余额归最近的男性父系亲属，同一类别中男性得女性的两倍。若法定份额之和超过整体，全部按比例缩减（减额）；若有剩余且无余额继承人，则返还给血亲继承人（返还）。分数精确计算。</span></p>
 </div>
 
+<!--ihx-->
+<div class="calc" id="ihx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>把份额（1/8、2/3）换算成金额</h2></div>
+  <p class="desc">已知继承人的固定份额？把分数换算成金额和净遗产百分比。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="ihxE">净遗产（扣除丧葬费、债务和遗嘱后）</label><input id="ihxE" type="number" step="any" min="0" value="240000" inputmode="decimal"></div>
+    <div class="field"><label for="ihxA">分子（如 1/8 中的 1）</label><input id="ihxA" type="number" step="1" min="0" value="1" inputmode="decimal"></div>
+    <div class="field"><label for="ihxB">分母（如 1/8 中的 8）</label><input id="ihxB" type="number" step="1" min="0" value="8" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">该份额金额</span><span class="big" id="ihxS" dir="ltr">—</span></div>
+    <div class="rrow"><span>百分比</span><b id="ihxP" dir="ltr">—</b></div>
+    <div class="rrow"><span>剩余遗产</span><b id="ihxR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="ihxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>金额 = 净遗产 × 分子 ÷ 分母。《古兰经》规定的固定份额为 1/2、1/4、1/8、2/3、1/3、1/6。多名继承人共享一个份额（如两个及以上女儿共 2/3）时平均分配。</span></p>
+</div>
+<!--/ihx-->
+
 <article class="article"><div class="article-body">
   <h2>《古兰经》规定的法定份额</h2>
   <p>妇女章 4:11、4:12 和 4:176 规定了六种法定份额。埃及第 77/1943 号法律（第 8–14 条）规定了获得这些份额的人：</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>继承人</th><th>份额</th><th>条件</th></tr></thead><tbody><tr><td>丈夫</td><td dir="ltr">1/2 · 1/4</td><td>无子女及儿子的子女 · 有</td></tr><tr><td>妻子（最多四人共享）</td><td dir="ltr">1/4 · 1/8</td><td>无子女 · 有子女</td></tr><tr><td>女儿</td><td dir="ltr">1/2 · 2/3</td><td>一人 · 两人以上且无儿子</td></tr><tr><td>儿子的女儿</td><td dir="ltr">1/2 · 2/3 · 1/6</td><td>无女儿 · 两人以上 · 与一个女儿并存</td></tr><tr><td>父亲</td><td dir="ltr">1/6（+ 余额）</td><td>有子女时（只有女儿时另得余额）</td></tr><tr><td>母亲</td><td dir="ltr">1/3 · 1/6</td><td>无子女且兄弟姐妹少于两人 · 其他情况</td></tr><tr><td>祖母/外祖母</td><td dir="ltr">1/6</td><td>共享；母亲在世则被排除</td></tr><tr><td>同父同母姐妹</td><td dir="ltr">1/2 · 2/3</td><td>一人 · 两人以上，无兄弟、子女和父亲</td></tr><tr><td>同父异母姐妹</td><td dir="ltr">1/2 · 2/3 · 1/6</td><td>无同父同母姐妹 · 两人以上 · 与一位同父同母姐妹并存</td></tr><tr><td>同母兄弟姐妹</td><td dir="ltr">1/6 · 1/3</td><td>一人 · 两人以上，男女平分</td></tr></tbody></table></div>
@@ -170,6 +190,7 @@
   <div class="faq-item"><div class="faq-q">妻子继承多少？</div><div class="faq-a">死者没有子女或儿子的子女时为四分之一，否则为八分之一（4:12；第 11 条）。多位妻子平分这四分之一或八分之一。</div></div>
   <div class="faq-item"><div class="faq-q">什么是减额（‘awl）和返还（radd）？</div><div class="faq-a">当法定份额之和超过遗产时适用减额：所有份额按比例缩减（第 15 条）。当有剩余且没有余额继承人时适用返还：剩余部分按比例返还给血亲继承人，而不是配偶（第 30 条）。</div></div>
   <div class="faq-item"><div class="faq-q">可以向继承人遗赠吗？</div><div class="faq-a">根据埃及第 71/1946 号遗赠法第 37 条，三分之一以内的遗赠无论受赠人是否为继承人，无需同意即有效；超出部分须在死者去世后经继承人同意。其他国家可能有不同规定。</div></div>
+  <div class="faq-item"><div class="faq-q">24 万遗产的 1/8 是多少？</div><div class="faq-a">240,000 × 1/8 = 30,000，占净遗产 12.5%，剩余 210,000 归其他继承人。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -212,6 +233,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"伊斯兰遗产继承计算器","item":"https://calcrely.com/zh/inheritance-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"伊斯兰遗产继承计算器","url":"https://calcrely.com/zh/inheritance-calculator.html","description":"免费伊斯兰遗产计算器：输入遗产和在世亲属，得到每位继承人的法定份额或余额（精确分数和金额），包括减额（‘awl）、返还（radd）、排除规则，依据埃及 1943 年第 77 号继承法。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遗产按什么顺序支付？", "acceptedAnswer": {"@type": "Answer", "text": "先支付丧葬费用，然后偿还债务，再执行三分之一以内的遗赠，最后才按份额分给继承人（埃及第 77/1943 号法律第 4 条）。"}}, {"@type": "Question", "name": "为什么儿子得到的是女儿的两倍？", "acceptedAnswer": {"@type": "Answer", "text": "妇女章 4:11 规定，儿子和女儿共同继承时，男子得两个女子的份额；同样的 2:1 规则适用于孙子与孙女、兄弟与姐妹（第 19 条）。"}}, {"@type": "Question", "name": "妻子继承多少？", "acceptedAnswer": {"@type": "Answer", "text": "死者没有子女或儿子的子女时为四分之一，否则为八分之一（4:12；第 11 条）。多位妻子平分这四分之一或八分之一。"}}, {"@type": "Question", "name": "什么是减额（‘awl）和返还（radd）？", "acceptedAnswer": {"@type": "Answer", "text": "当法定份额之和超过遗产时适用减额：所有份额按比例缩减（第 15 条）。当有剩余且没有余额继承人时适用返还：剩余部分按比例返还给血亲继承人，而不是配偶（第 30 条）。"}}, {"@type": "Question", "name": "可以向继承人遗赠吗？", "acceptedAnswer": {"@type": "Answer", "text": "根据埃及第 71/1946 号遗赠法第 37 条，三分之一以内的遗赠无论受赠人是否为继承人，无需同意即有效；超出部分须在死者去世后经继承人同意。其他国家可能有不同规定。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "遗产按什么顺序支付？", "acceptedAnswer": {"@type": "Answer", "text": "先支付丧葬费用，然后偿还债务，再执行三分之一以内的遗赠，最后才按份额分给继承人（埃及第 77/1943 号法律第 4 条）。"}}, {"@type": "Question", "name": "为什么儿子得到的是女儿的两倍？", "acceptedAnswer": {"@type": "Answer", "text": "妇女章 4:11 规定，儿子和女儿共同继承时，男子得两个女子的份额；同样的 2:1 规则适用于孙子与孙女、兄弟与姐妹（第 19 条）。"}}, {"@type": "Question", "name": "妻子继承多少？", "acceptedAnswer": {"@type": "Answer", "text": "死者没有子女或儿子的子女时为四分之一，否则为八分之一（4:12；第 11 条）。多位妻子平分这四分之一或八分之一。"}}, {"@type": "Question", "name": "什么是减额（‘awl）和返还（radd）？", "acceptedAnswer": {"@type": "Answer", "text": "当法定份额之和超过遗产时适用减额：所有份额按比例缩减（第 15 条）。当有剩余且没有余额继承人时适用返还：剩余部分按比例返还给血亲继承人，而不是配偶（第 30 条）。"}}, {"@type": "Question", "name": "可以向继承人遗赠吗？", "acceptedAnswer": {"@type": "Answer", "text": "根据埃及第 71/1946 号遗赠法第 37 条，三分之一以内的遗赠无论受赠人是否为继承人，无需同意即有效；超出部分须在死者去世后经继承人同意。其他国家可能有不同规定。"}}, {"@type": "Question", "name": "24 万遗产的 1/8 是多少？", "acceptedAnswer": {"@type": "Answer", "text": "240,000 × 1/8 = 30,000，占净遗产 12.5%，剩余 210,000 归其他继承人。"}}]}</script>
 </body>
 </html>

@@ -129,6 +129,27 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Periodo = obra a origen + acopios × parte pagada − certificado antes. Retención, anticipo y otras son porcentajes del periodo; el IVA se suma. Líquido = periodo − retención − anticipo − otras + IVA.</span></p>
 </div>
 
+<!--ppr-->
+<div class="calc" id="ppr">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Retención de garantía y su devolución</h2></div>
+  <p class="desc">La retención se descuenta de cada certificación hasta un límite y se devuelve en dos mitades.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="pprC">Importe del contrato</label><input id="pprC" type="number" step="any" min="0" value="1000000" inputmode="decimal"></div>
+    <div class="field"><label for="pprR">Retención por certificación (%)</label><input id="pprR" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+    <div class="field"><label for="pprL">Límite (% del contrato)</label><input id="pprL" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="pprH">Devuelto en la recepción (% de la retención)</label><input id="pprH" type="number" step="any" min="0" value="50" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Retención total</span><span class="big" id="pprT" dir="ltr">—</span></div>
+    <div class="rrow"><span>Devuelta en la recepción</span><b id="pprA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Devuelta tras el periodo de garantía</span><b id="pprB" dir="ltr">—</b></div>
+    <p class="b3-msg" id="pprMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La retención se detiene al alcanzar el límite: retenido = contrato × el menor de tasa y límite. En contratos tipo FIDIC (cláusula 14.9) suele devolverse la mitad en la recepción y el resto tras el periodo de notificación de defectos.</span></p>
+</div>
+<!--/ppr-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo se calcula una certificación</h2>
   <p>Las certificaciones son a origen: cada una incluye toda la obra desde el inicio y se paga la diferencia. Con 5 % de retención y 10 % de anticipo:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>Certificación</th><th>Obra a origen</th><th>Anterior</th><th>Este periodo</th><th>Retención 5 %</th><th>Anticipo 10 %</th><th>Líquido</th></tr></thead><tbody><tr><td>1</td><td dir="ltr">400.000</td><td dir="ltr">0</td><td dir="ltr">400.000</td><td dir="ltr">20.000</td><td dir="ltr">40.000</td><td dir="ltr">340.000</td></tr><tr><td>2</td><td dir="ltr">1.000.000</td><td dir="ltr">400.000</td><td dir="ltr">600.000</td><td dir="ltr">30.000</td><td dir="ltr">60.000</td><td dir="ltr">510.000</td></tr><tr><td>3</td><td dir="ltr">1.800.000</td><td dir="ltr">1.000.000</td><td dir="ltr">800.000</td><td dir="ltr">40.000</td><td dir="ltr">80.000</td><td dir="ltr">680.000</td></tr></tbody></table></div><p>Ejemplo: 1.000.000 a origen y 400.000 certificados dan 600.000; menos 30.000 de retención y 60.000 de anticipo, el líquido es 510.000.</p>
@@ -149,6 +170,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">¿Cómo se calcula la retención de garantía?</div><div class="faq-a">Aplicando el porcentaje del contrato al importe de cada certificación.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué es una certificación a origen?</div><div class="faq-a">La que incluye toda la obra desde el inicio; se paga la diferencia con la anterior.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánta retención hay en un contrato de 1.000.000?</div><div class="faq-a">Con un 10 % por certificación y un límite del 5 %: 50.000, con 25.000 devueltos en la recepción y 25.000 tras la garantía.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -191,6 +213,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de certificación de obra y retención de garantía","item":"https://calcrely.com/es/progress-payment-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de certificación de obra y retención de garantía","url":"https://calcrely.com/es/progress-payment-calculator.html","description":"Calcule la retención de garantía de obra en cada certificación: obra a origen menos lo certificado, retención, anticipo e IVA, con el líquido a pagar.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la retención de garantía?", "acceptedAnswer": {"@type": "Answer", "text": "Aplicando el porcentaje del contrato al importe de cada certificación."}}, {"@type": "Question", "name": "¿Qué es una certificación a origen?", "acceptedAnswer": {"@type": "Answer", "text": "La que incluye toda la obra desde el inicio; se paga la diferencia con la anterior."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula la retención de garantía?", "acceptedAnswer": {"@type": "Answer", "text": "Aplicando el porcentaje del contrato al importe de cada certificación."}}, {"@type": "Question", "name": "¿Qué es una certificación a origen?", "acceptedAnswer": {"@type": "Answer", "text": "La que incluye toda la obra desde el inicio; se paga la diferencia con la anterior."}}, {"@type": "Question", "name": "¿Cuánta retención hay en un contrato de 1.000.000?", "acceptedAnswer": {"@type": "Answer", "text": "Con un 10 % por certificación y un límite del 5 %: 50.000, con 25.000 devueltos en la recepción y 25.000 tras la garantía."}}]}</script>
 </body>
 </html>
