@@ -177,6 +177,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المعدل الفصلي المطلوب = (الهدف × (الساعات المجتازة + ساعات الفصل) − المعدل الحالي × الساعات المجتازة) ÷ ساعات الفصل. مثال: 3.80 بعد 60 ساعة، و15 ساعة هذا الفصل، والهدف 4.00 ← تحتاج 4.80 من 5.</span></p>
 </div>
 
+<!--fgx-->
+<div class="calc" id="fgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>الدرجة المطلوبة في الامتحان النهائي</h2></div>
+  <p class="desc">كم تحتاج في الامتحان النهائي لتصل إلى الدرجة المستهدفة في المقرر؟</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fgxC">درجتك الحالية قبل النهائي (بالمئة)</label><input id="fgxC" type="number" step="any" min="0" value="82" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fgxW">وزن الامتحان النهائي (بالمئة)</label><input id="fgxW" type="number" step="any" min="0" value="30" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="fgxT">الدرجة المستهدفة للمقرر (بالمئة)</label><input id="fgxT" type="number" step="any" min="0" value="85" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الدرجة المطلوبة في النهائي</span><span class="big" id="fgxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>درجة المقرر إذا حصلت على 100 بالمئة</span><b id="fgxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>درجة المقرر إذا حصلت على صفر</span><b id="fgxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>المطلوب = (المستهدف − الحالية × (1 − الوزن)) ÷ الوزن. نتيجة فوق 100 بالمئة تعني أن الهدف غير ممكن بالنهائي وحده، وتحت الصفر تعني أنك ضمنته.</span></p>
+</div>
+<!--/fgx-->
+
   <div hidden><span data-tr="ugHu">ساعة</span><span data-tr="ugR1">ممتاز</span><span data-tr="ugR2">جيد جدًا</span><span data-tr="ugR3">جيد</span><span data-tr="ugR4">مقبول</span><span data-tr="ugR0">أقل من مقبول</span><span data-tr="ugRNA">حسب لائحة كليتك</span><span data-tr="ugNAp">ممتاز مرتفع</span><span data-tr="ugNA">ممتاز</span><span data-tr="ugNBp">جيد جدًا مرتفع</span><span data-tr="ugNB">جيد جدًا</span><span data-tr="ugNCp">جيد مرتفع</span><span data-tr="ugNC">جيد</span><span data-tr="ugNDp">مقبول مرتفع</span><span data-tr="ugND">مقبول</span><span data-tr="ugNF">راسب</span><span data-tr="utOk">ممكن هذا الفصل ✓</span><span data-tr="utNo">غير ممكن هذا الفصل — حتى الدرجة الكاملة لا تكفي</span><span data-tr="utSure">مضمون — حتى أقل التقديرات تُبقيك عند هدفك</span></div>
 <article class="article"><div class="article-body">
   <h2>طريقة حساب المعدل الجامعي</h2>
@@ -217,6 +237,7 @@
   <div class="faq-item"><div class="faq-q">كيف أحوّل المعدل من 5 إلى 4؟</div><div class="faq-a"><span>في الجداول السعودية كل تقدير يقل نقطة واحدة بالضبط من 4 عنه من 5، لذلك المعدل من 4 = المعدل من 5 ناقص 1 (مثلًا 4.02 ← 3.02).</span></div></div>
   <div class="faq-item"><div class="faq-q">هل المادة الراسب فيها تدخل في المعدل؟</div><div class="faq-a"><span>نعم، تُحسب بساعاتها: نقطة واحدة من 5 أو صفر من 4 في النظام السعودي، وصفر في النظام المصري، فتخفض المعدل.</span></div></div>
   <div class="faq-item"><div class="faq-q">هل هذا هو المعدل الرسمي لجامعتي؟</div><div class="faq-a"><span>الحاسبة تستخدم الجداول المنشورة، لكن نظام جامعتك هو المرجع الرسمي، وقواعد إعادة المواد وحدود الدرجات قد تختلف بين الجامعات.</span></div></div>
+  <div class="faq-item"><div class="faq-q">كم أحتاج في النهائي لأحصل على 85؟</div><div class="faq-a">بدرجة حالية 82 ونهائي وزنه 30 بالمئة: (85 − 82 × 0.7) ÷ 0.3 = 92 بالمئة. والدرجة الكاملة تعطي 87.4.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -259,6 +280,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حساب المعدل التراكمي للجامعات (من 5 ومن 4)","item":"https://calcrely.com/ar/gpa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"حساب المعدل التراكمي للجامعات (من 5 ومن 4)","url":"https://calcrely.com/ar/gpa-calculator.html","description":"معادلة المعدل: مجموع (نقاط التقدير × الساعات) ÷ مجموع الساعات. احسب المعدل الفصلي والتراكمي مع جدول النقاط للجامعات السعودية من 5 ومن 4 ومصر.","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب معدلي التراكمي؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب نقاط تقدير كل مادة في عدد ساعاتها، واجمع النتائج لكل الفصول، ثم اقسم المجموع على مجموع الساعات."}}, {"@type": "Question", "name": "ما الفرق بين المعدل الفصلي والتراكمي؟", "acceptedAnswer": {"@type": "Answer", "text": "المعدل الفصلي لفصل واحد فقط، والمعدل التراكمي لكل المواد التي درستها منذ التحاقك بالجامعة."}}, {"@type": "Question", "name": "كيف أحوّل المعدل من 5 إلى 4؟", "acceptedAnswer": {"@type": "Answer", "text": "في الجداول السعودية كل تقدير يقل نقطة واحدة بالضبط من 4 عنه من 5، لذلك المعدل من 4 = المعدل من 5 ناقص 1 (مثلًا 4.02 ← 3.02)."}}, {"@type": "Question", "name": "هل المادة الراسب فيها تدخل في المعدل؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، تُحسب بساعاتها: نقطة واحدة من 5 أو صفر من 4 في النظام السعودي، وصفر في النظام المصري، فتخفض المعدل."}}, {"@type": "Question", "name": "هل هذا هو المعدل الرسمي لجامعتي؟", "acceptedAnswer": {"@type": "Answer", "text": "الحاسبة تستخدم الجداول المنشورة، لكن نظام جامعتك هو المرجع الرسمي، وقواعد إعادة المواد وحدود الدرجات قد تختلف بين الجامعات."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب معدلي التراكمي؟", "acceptedAnswer": {"@type": "Answer", "text": "اضرب نقاط تقدير كل مادة في عدد ساعاتها، واجمع النتائج لكل الفصول، ثم اقسم المجموع على مجموع الساعات."}}, {"@type": "Question", "name": "ما الفرق بين المعدل الفصلي والتراكمي؟", "acceptedAnswer": {"@type": "Answer", "text": "المعدل الفصلي لفصل واحد فقط، والمعدل التراكمي لكل المواد التي درستها منذ التحاقك بالجامعة."}}, {"@type": "Question", "name": "كيف أحوّل المعدل من 5 إلى 4؟", "acceptedAnswer": {"@type": "Answer", "text": "في الجداول السعودية كل تقدير يقل نقطة واحدة بالضبط من 4 عنه من 5، لذلك المعدل من 4 = المعدل من 5 ناقص 1 (مثلًا 4.02 ← 3.02)."}}, {"@type": "Question", "name": "هل المادة الراسب فيها تدخل في المعدل؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، تُحسب بساعاتها: نقطة واحدة من 5 أو صفر من 4 في النظام السعودي، وصفر في النظام المصري، فتخفض المعدل."}}, {"@type": "Question", "name": "هل هذا هو المعدل الرسمي لجامعتي؟", "acceptedAnswer": {"@type": "Answer", "text": "الحاسبة تستخدم الجداول المنشورة، لكن نظام جامعتك هو المرجع الرسمي، وقواعد إعادة المواد وحدود الدرجات قد تختلف بين الجامعات."}}, {"@type": "Question", "name": "كم أحتاج في النهائي لأحصل على 85؟", "acceptedAnswer": {"@type": "Answer", "text": "بدرجة حالية 82 ونهائي وزنه 30 بالمئة: (85 − 82 × 0.7) ÷ 0.3 = 92 بالمئة. والدرجة الكاملة تعطي 87.4."}}]}</script>
 </body>
 </html>

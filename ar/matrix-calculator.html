@@ -130,6 +130,29 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الجمع والطرح والضرب في عدد تتم عنصرًا بعنصر، والضرب يأخذ الصف i من A في العمود j من B. أما المعكوس والمحدد والرتبة وصيغة الصف المختزلة فتأتي من حذف غاوس–جوردان بكسور دقيقة: المحدد هو حاصل ضرب المحاور مع تغيير الإشارة عند كل تبديل صفين، والمعكوس هو ما يظهر يمينًا عند تحويل <span dir="ltr">[A | I]</span> إلى <span dir="ltr">[I | A⁻¹]</span>.</span></p>
 </div>
 
+<!--vcx-->
+<div class="calc" id="vcx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>المتجهات الثلاثية: الضرب النقطي والاتجاهي</h2></div>
+  <p class="desc">أدخل متجهين a وb واحصل على الضرب الاتجاهي والضرب النقطي والزاوية بينهما.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="vcxA1">a1</label><input id="vcxA1" type="number" step="any" value="1" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vcxA2">a2</label><input id="vcxA2" type="number" step="any" value="2" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vcxA3">a3</label><input id="vcxA3" type="number" step="any" value="3" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vcxB1">b1</label><input id="vcxB1" type="number" step="any" value="4" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vcxB2">b2</label><input id="vcxB2" type="number" step="any" value="5" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="vcxB3">b3</label><input id="vcxB3" type="number" step="any" value="6" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الضرب الاتجاهي a × b</span><span class="big" id="vcxC" dir="ltr">—</span></div>
+    <div class="rrow"><span>الضرب النقطي a · b</span><b id="vcxD" dir="ltr">—</b></div>
+    <div class="rrow"><span>الزاوية بين a وb</span><b id="vcxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="vcxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الضرب النقطي = a₁b₁ + a₂b₂ + a₃b₃. والضرب الاتجاهي = (a₂b₃ − a₃b₂؛ a₃b₁ − a₁b₃؛ a₁b₂ − a₂b₁) وهو عمودي على المتجهين. الزاوية = جيب التمام العكسي لـ (a · b ÷ (|a| |b|)).</span></p>
+</div>
+<!--/vcx-->
+
 <article class="article"><div class="article-body">
   <h2>ماذا تفعل كل عملية</h2>
   <p>تدعم الحاسبة ثماني عمليات، وشروط الأبعاد هي القواعد المعتادة في الجبر الخطي:</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>العملية</th><th>الصيغة</th><th>الشرط</th></tr></thead><tbody><tr><td>الجمع والطرح</td><td dir="ltr">A + B, A − B</td><td>الأبعاد نفسها</td></tr><tr><td>الضرب</td><td dir="ltr">A × B</td><td>أعمدة A = صفوف B</td></tr><tr><td>الضرب في عدد</td><td dir="ltr">k · A</td><td>أي أبعاد</td></tr><tr><td>المنقول</td><td dir="ltr">Aᵀ</td><td>أي أبعاد؛ m×n تصبح n×m</td></tr><tr><td>المحدد</td><td dir="ltr">det(A)</td><td>مربعة</td></tr><tr><td>المعكوس</td><td dir="ltr">A⁻¹</td><td>مربعة ومحددها ≠ 0</td></tr><tr><td>الأس</td><td dir="ltr">Aⁿ</td><td>مربعة؛ الأس السالب يحتاج محددًا ≠ 0</td></tr><tr><td>صيغة الصف المدرجة المختزلة</td><td dir="ltr">RREF(A)</td><td>أي أبعاد</td></tr></tbody></table></div>
@@ -153,6 +176,7 @@
   <div class="faq-item"><div class="faq-q">ما رتبة المصفوفة؟</div><div class="faq-a">الرتبة هي عدد الصفوف غير الصفرية (المحاور) بعد الاختزال الصفي. والمصفوفة المربعة n×n قابلة للعكس إذا وفقط إذا كانت رتبتها n، وهو ما يعادل أن محددها لا يساوي صفرًا.</div></div>
   <div class="faq-item"><div class="faq-q">هل يمكن إدخال كسور وأعداد عشرية؟</div><div class="faq-a">نعم، اكتب 2/3 أو −1/4 أو 0.75. كل الحسابات بكسور دقيقة، فلا تُقرَّب نتائج مثل 1/3. ويمكنك اختيار عرض النتائج أعدادًا عشرية.</div></div>
   <div class="faq-item"><div class="faq-q">ماذا تعني صيغة الصف المختزلة RREF؟</div><div class="faq-a">هي الصيغة التي يكون فيها كل محور 1 وهو العنصر الوحيد غير الصفري في عموده، وتنتقل المحاور يمينًا صفًا بعد صف. تكشف الرتبة وتُستخدم لحل أنظمة المعادلات الخطية.</div></div>
+  <div class="faq-item"><div class="faq-q">كيف أحسب الضرب الاتجاهي لمتجهين؟</div><div class="faq-a">للمتجهين (1، 2، 3) و(4، 5، 6): الناتج (−3؛ 6؛ −3)، والضرب النقطي 32، والزاوية نحو 12.93 درجة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -195,6 +219,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حاسبة المصفوفات","item":"https://calcrely.com/ar/matrix-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-12","name":"حاسبة المصفوفات","url":"https://calcrely.com/ar/matrix-calculator.html","description":"حاسبة مصفوفات مجانية حتى 5×5: المعكوس والمحدد والرتبة والأثر والضرب والجمع والمنقول والأس وصيغة الصف المدرجة المختزلة، بكسور دقيقة بلا تقريب.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجد معكوس مصفوفة؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «المعكوس A⁻¹» واجعل A مربعة ثم أدخل العناصر. تحوّل الحاسبة ⁦[A | I]⁩ إلى ⁦[I | A⁻¹]⁩ بكسور دقيقة. وإذا كان المحدد صفرًا فالمصفوفة منفردة ولا معكوس لها."}}, {"@type": "Question", "name": "هل يمكن ضرب مصفوفة 2×3 في مصفوفة 3×2؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يشترط الضرب A × B أن تساوي أعمدة A صفوف B، فحاصل ضرب 2×3 في 3×2 مصفوفة 2×2. اختر «الضرب A × B» وحدد أعمدة B، وتتبع صفوفها A تلقائيًا."}}, {"@type": "Question", "name": "ما رتبة المصفوفة؟", "acceptedAnswer": {"@type": "Answer", "text": "الرتبة هي عدد الصفوف غير الصفرية (المحاور) بعد الاختزال الصفي. والمصفوفة المربعة n×n قابلة للعكس إذا وفقط إذا كانت رتبتها n، وهو ما يعادل أن محددها لا يساوي صفرًا."}}, {"@type": "Question", "name": "هل يمكن إدخال كسور وأعداد عشرية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، اكتب 2/3 أو −1/4 أو 0.75. كل الحسابات بكسور دقيقة، فلا تُقرَّب نتائج مثل 1/3. ويمكنك اختيار عرض النتائج أعدادًا عشرية."}}, {"@type": "Question", "name": "ماذا تعني صيغة الصف المختزلة RREF؟", "acceptedAnswer": {"@type": "Answer", "text": "هي الصيغة التي يكون فيها كل محور 1 وهو العنصر الوحيد غير الصفري في عموده، وتنتقل المحاور يمينًا صفًا بعد صف. تكشف الرتبة وتُستخدم لحل أنظمة المعادلات الخطية."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أجد معكوس مصفوفة؟", "acceptedAnswer": {"@type": "Answer", "text": "اختر «المعكوس A⁻¹» واجعل A مربعة ثم أدخل العناصر. تحوّل الحاسبة ⁦[A | I]⁩ إلى ⁦[I | A⁻¹]⁩ بكسور دقيقة. وإذا كان المحدد صفرًا فالمصفوفة منفردة ولا معكوس لها."}}, {"@type": "Question", "name": "هل يمكن ضرب مصفوفة 2×3 في مصفوفة 3×2؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. يشترط الضرب A × B أن تساوي أعمدة A صفوف B، فحاصل ضرب 2×3 في 3×2 مصفوفة 2×2. اختر «الضرب A × B» وحدد أعمدة B، وتتبع صفوفها A تلقائيًا."}}, {"@type": "Question", "name": "ما رتبة المصفوفة؟", "acceptedAnswer": {"@type": "Answer", "text": "الرتبة هي عدد الصفوف غير الصفرية (المحاور) بعد الاختزال الصفي. والمصفوفة المربعة n×n قابلة للعكس إذا وفقط إذا كانت رتبتها n، وهو ما يعادل أن محددها لا يساوي صفرًا."}}, {"@type": "Question", "name": "هل يمكن إدخال كسور وأعداد عشرية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، اكتب 2/3 أو −1/4 أو 0.75. كل الحسابات بكسور دقيقة، فلا تُقرَّب نتائج مثل 1/3. ويمكنك اختيار عرض النتائج أعدادًا عشرية."}}, {"@type": "Question", "name": "ماذا تعني صيغة الصف المختزلة RREF؟", "acceptedAnswer": {"@type": "Answer", "text": "هي الصيغة التي يكون فيها كل محور 1 وهو العنصر الوحيد غير الصفري في عموده، وتنتقل المحاور يمينًا صفًا بعد صف. تكشف الرتبة وتُستخدم لحل أنظمة المعادلات الخطية."}}, {"@type": "Question", "name": "كيف أحسب الضرب الاتجاهي لمتجهين؟", "acceptedAnswer": {"@type": "Answer", "text": "للمتجهين (1، 2، 3) و(4، 5، 6): الناتج (−3؛ 6؛ −3)، والضرب النقطي 32، والزاوية نحو 12.93 درجة."}}]}</script>
 </body>
 </html>

@@ -182,6 +182,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Prismoidal formula: V = depth ÷ 6 × (bottom area + 4 × middle area + top area). Example: bottom 12 × 10 m, depth 3 m, slope 0.5 : 1 → top 15 × 13 m, volume 468 m³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Batter Slope: Run, Length and Angle</h2></div>
+  <p class="desc">For an embankment or cut slope of 1 vertical to n horizontal, get the horizontal run, the slope length, the angle and the grade.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">Height of the slope (m)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">Slope ratio n (1 V : n H)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Horizontal run (m)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Slope length (m)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Angle from horizontal</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Grade</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Run = height × n; slope length = height × √(1 + n²); angle = arctan(1 ÷ n); grade = 100 ÷ n %. A 1:1.5 slope is about 33.7°; flatter slopes (1:2, 1:3) are used for loose soils and mowed banks.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">loads</span><span data-tr="cfSurplus">Surplus to haul away:</span><span data-tr="cfShort">Shortage to import:</span><span data-tr="cfEven">Balanced (no import or export)</span><span data-tr="cfPts">points</span></div>
 <article class="article"><div class="article-body">
   <h2>How the Cut and Fill Calculation Works</h2>
@@ -216,6 +236,7 @@
   <div class="faq-item"><div class="faq-q">How many truck loads do I need?</div><div class="faq-a">Divide the loose volume (after swell) by the truck capacity and round up. 262.5 m³ loose in 10 m³ trucks = 27 loads.</div></div>
   <div class="faq-item"><div class="faq-q">How do I calculate a trench with sloped sides?</div><div class="faq-a">Volume = length × (bottom width + slope × depth) × depth, where slope is horizontal distance per 1 m of depth on each side.</div></div>
   <div class="faq-item"><div class="faq-q">Which formula is used for an excavation pit?</div><div class="faq-a">The prismoidal formula V = d/6 × (A1 + 4 Am + A2), which is exact for a pit with straight sloped sides.</div></div>
+  <div class="faq-item"><div class="faq-q">How far does a 1:1.5 slope extend for a 3 m height?</div><div class="faq-a">4.5 m horizontally, with a slope length of about 5.41 m and an angle of 33.7°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -258,6 +279,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Cut & Fill and Excavation Calculator (Earthwork)","item":"https://calcrely.com/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Cut & Fill and Excavation Calculator (Earthwork)","url":"https://calcrely.com/cut-fill-calculator.html","description":"Free earthwork calculator: cut and fill volumes from spot levels and a design level, trench and sloped excavation pit volumes, swell and compaction.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate cut and fill?", "acceptedAnswer": {"@type": "Answer", "text": "Compare each existing level with the design level, add the positive differences (cut) and the negative differences (fill) separately, and multiply each sum by the area each point represents."}}, {"@type": "Question", "name": "What is the swell factor of soil?", "acceptedAnswer": {"@type": "Answer", "text": "The increase in volume when soil is dug out: about 10–15% for sand, 20–30% for common earth, 30–40% for clay and 50–80% for rock."}}, {"@type": "Question", "name": "How many truck loads do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the loose volume (after swell) by the truck capacity and round up. 262.5 m³ loose in 10 m³ trucks = 27 loads."}}, {"@type": "Question", "name": "How do I calculate a trench with sloped sides?", "acceptedAnswer": {"@type": "Answer", "text": "Volume = length × (bottom width + slope × depth) × depth, where slope is horizontal distance per 1 m of depth on each side."}}, {"@type": "Question", "name": "Which formula is used for an excavation pit?", "acceptedAnswer": {"@type": "Answer", "text": "The prismoidal formula V = d/6 × (A1 + 4 Am + A2), which is exact for a pit with straight sloped sides."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you calculate cut and fill?", "acceptedAnswer": {"@type": "Answer", "text": "Compare each existing level with the design level, add the positive differences (cut) and the negative differences (fill) separately, and multiply each sum by the area each point represents."}}, {"@type": "Question", "name": "What is the swell factor of soil?", "acceptedAnswer": {"@type": "Answer", "text": "The increase in volume when soil is dug out: about 10–15% for sand, 20–30% for common earth, 30–40% for clay and 50–80% for rock."}}, {"@type": "Question", "name": "How many truck loads do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the loose volume (after swell) by the truck capacity and round up. 262.5 m³ loose in 10 m³ trucks = 27 loads."}}, {"@type": "Question", "name": "How do I calculate a trench with sloped sides?", "acceptedAnswer": {"@type": "Answer", "text": "Volume = length × (bottom width + slope × depth) × depth, where slope is horizontal distance per 1 m of depth on each side."}}, {"@type": "Question", "name": "Which formula is used for an excavation pit?", "acceptedAnswer": {"@type": "Answer", "text": "The prismoidal formula V = d/6 × (A1 + 4 Am + A2), which is exact for a pit with straight sloped sides."}}, {"@type": "Question", "name": "How far does a 1:1.5 slope extend for a 3 m height?", "acceptedAnswer": {"@type": "Answer", "text": "4.5 m horizontally, with a slope length of about 5.41 m and an angle of 33.7°."}}]}</script>
 </body>
 </html>

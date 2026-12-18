@@ -120,6 +120,25 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>La calculadora sigue la jerarquía de operaciones: primero paréntesis, luego funciones y potencias (^), después multiplicaciones y divisiones y, por último, sumas y restas. 2 + 3 × 4 = 14, pero (2 + 3) × 4 = 20. La tangente de 90° no está definida y muestra Error.</span></p>
 </div>
 
+<!--sfx-->
+<div class="calc" id="sfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Cifras significativas y notación científica</h2></div>
+  <p class="desc">Redondea un número a las cifras significativas que quieras y escríbelo en notación científica.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfxX">Número</label><input id="sfxX" type="number" step="any" value="12345.678"></div>
+    <div class="field"><label for="sfxS">Cifras significativas (1–15)</label><input id="sfxS" type="number" step="1" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Notación científica</span><span class="big" id="sfxE" dir="ltr">—</span></div>
+    <div class="rrow"><span>Número redondeado</span><b id="sfxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Orden de magnitud (potencia de 10)</span><b id="sfxO" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Las cifras significativas se cuentan desde el primer dígito distinto de cero. El número se redondea a esas cifras y se escribe como m × 10ⁿ con 1 ≤ |m| < 10.</span></p>
+</div>
+<!--/sfx-->
+
 <article class="article"><div class="article-body">
   <h2>Cómo usar la calculadora científica</h2>
   <p>Escribe la expresión completa y pulsa <b>=</b>. Las teclas de función como <b>sin</b>, <b>log</b> o <b>√</b> insertan la función con un paréntesis abierto: escribe el número y cierra el paréntesis, por ejemplo <code>sin(30)</code> o <code>√(2)</code>. Puedes omitir el último paréntesis de cierre y el signo × delante de paréntesis y constantes: <code>2π</code> y <code>3(4+1)</code> funcionan. <b>Ans</b> reutiliza el último resultado, <b>⌫</b> borra un carácter y <b>AC</b> lo borra todo. En el ordenador, escribe con el teclado y pulsa Intro. La coma también se acepta como separador decimal.</p>
@@ -172,6 +191,7 @@
   <div class="faq-item"><div class="faq-q">¿Qué diferencia hay entre log y ln?</div><div class="faq-a">log es el logaritmo decimal (base 10) y ln el logaritmo natural (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo calculo una raíz enésima?</div><div class="faq-a">Usa una potencia fraccionaria: la raíz cuarta de 81 es 81^(1/4) = 3 y la raíz quinta de 32 es 32^(1/5) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">¿Por qué aparece Error?</div><div class="faq-a">La expresión no está definida o está incompleta: división entre cero, tan(90°), raíz cuadrada de un número negativo o logaritmo de cero.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cómo redondeo 12.345,678 a 3 cifras significativas?</div><div class="faq-a">Conserva las tres primeras cifras y redondea: 12.300, o 1,23 × 10⁴ en notación científica.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -214,6 +234,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora científica","item":"https://calcrely.com/es/scientific-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora científica","url":"https://calcrely.com/es/scientific-calculator.html","description":"Calculadora científica online gratis: trigonometría en grados o radianes, logaritmos, potencias, raíces, factorial, π y e.","inLanguage":"es","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Esta calculadora científica es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona por completo en tu navegador, sin descargas ni registro, en móvil, tableta y ordenador."}}, {"@type": "Question", "name": "¿Por qué sin(30) no da 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Revisa la unidad de ángulo. En radianes, sin(30) significa 30 rad y da unos −0,988. Cambia a grados (DEG) para obtener 0,5."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre log y ln?", "acceptedAnswer": {"@type": "Answer", "text": "log es el logaritmo decimal (base 10) y ln el logaritmo natural (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "¿Cómo calculo una raíz enésima?", "acceptedAnswer": {"@type": "Answer", "text": "Usa una potencia fraccionaria: la raíz cuarta de 81 es 81^(1/4) = 3 y la raíz quinta de 32 es 32^(1/5) = 2."}}, {"@type": "Question", "name": "¿Por qué aparece Error?", "acceptedAnswer": {"@type": "Answer", "text": "La expresión no está definida o está incompleta: división entre cero, tan(90°), raíz cuadrada de un número negativo o logaritmo de cero."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Esta calculadora científica es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Funciona por completo en tu navegador, sin descargas ni registro, en móvil, tableta y ordenador."}}, {"@type": "Question", "name": "¿Por qué sin(30) no da 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Revisa la unidad de ángulo. En radianes, sin(30) significa 30 rad y da unos −0,988. Cambia a grados (DEG) para obtener 0,5."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre log y ln?", "acceptedAnswer": {"@type": "Answer", "text": "log es el logaritmo decimal (base 10) y ln el logaritmo natural (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "¿Cómo calculo una raíz enésima?", "acceptedAnswer": {"@type": "Answer", "text": "Usa una potencia fraccionaria: la raíz cuarta de 81 es 81^(1/4) = 3 y la raíz quinta de 32 es 32^(1/5) = 2."}}, {"@type": "Question", "name": "¿Por qué aparece Error?", "acceptedAnswer": {"@type": "Answer", "text": "La expresión no está definida o está incompleta: división entre cero, tan(90°), raíz cuadrada de un número negativo o logaritmo de cero."}}, {"@type": "Question", "name": "¿Cómo redondeo 12.345,678 a 3 cifras significativas?", "acceptedAnswer": {"@type": "Answer", "text": "Conserva las tres primeras cifras y redondea: 12.300, o 1,23 × 10⁴ en notación científica."}}]}</script>
 </body>
 </html>

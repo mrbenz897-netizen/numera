@@ -124,6 +124,27 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span data-i18n="howFx">每种货币先换算成美元，再换算成目标货币：结果 = 金额 ×（目标货币/美元 ÷ 原货币/美元）。例如：100 美元 = 375 沙特里亚尔，因为里亚尔固定为每美元 3.75。</span></p>
 </div>
 
+<!--fxm-->
+<div class="calc" id="fxm">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>汇率里的隐藏成本</h2></div>
+  <p class="desc">银行和兑换点常在汇率中加价。把对方报价与市场中间价比较。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fxmA">兑换金额</label><input id="fxmA" type="number" step="any" min="0" value="1000" inputmode="decimal"></div>
+    <div class="field"><label for="fxmM">市场中间价（来自上方换算器）</label><input id="fxmM" type="number" step="any" min="0" value="3.75" inputmode="decimal"></div>
+    <div class="field"><label for="fxmO">对方报价汇率</label><input id="fxmO" type="number" step="any" min="0" value="3.65" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">隐藏成本（以目标货币计）</span><span class="big" id="fxmC" dir="ltr">—</span></div>
+    <div class="rrow"><span>汇率加价幅度</span><b id="fxmP" dir="ltr">—</b></div>
+    <div class="rrow"><span>按中间价可得</span><b id="fxmF" dir="ltr">—</b></div>
+    <div class="rrow"><span>实际到手</span><b id="fxmR" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fxmMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>隐藏成本 = 金额 ×（中间价 − 报价）。加价 =（中间价 − 报价）÷ 中间价。另加固定手续费。银行卡组织通常低于 1%，机场兑换点可达 5–10%。</span></p>
+</div>
+<!--/fxm-->
+
 <article class="article"><div class="article-body">
   <h2>汇率来自哪里</h2>
   <ul><li><b>欧洲央行（ECB）：</b>欧元对 29 种货币的参考汇率，于工作日欧洲中部时间 16:00 左右发布。Calcrely 每天自动同步 — <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" rel="noopener">来源：欧洲中央银行</a>。</li><li><b>固定汇率：</b>沙特里亚尔、阿联酋迪拉姆、卡塔尔里亚尔、巴林第纳尔、阿曼里亚尔和约旦第纳尔由各自央行维持对美元的固定汇率（见下表）。</li><li><b>更多货币：</b>只有在您点击按钮后，浏览器才会从 ExchangeRate-API 载入约 130 种其他货币 — <a href="https://www.exchangerate-api.com">Rates By Exchange Rate API</a>。</li></ul>
@@ -153,6 +174,7 @@
   <div class="faq-item"><div class="faq-q">为什么主列表中没有埃及镑和科威特第纳尔？</div><div class="faq-a">欧洲央行不发布这些货币的汇率。请点击“更多货币”从 ExchangeRate-API 载入。</div></div>
   <div class="faq-item"><div class="faq-q">可以用这些汇率进行转账或付款吗？</div><div class="faq-a">不可以。这些仅为参考汇率。请向银行或兑换点询问您实际能得到的汇率。</div></div>
   <div class="faq-item"><div class="faq-q">我的数据会被发送吗？</div><div class="faq-a">您输入的金额不会离开浏览器。主列表仅从 calcrely.com 载入；“更多货币”只有在您点击时才会连接 ExchangeRate-API — 详见<a href="privacy.html">隐私政策</a>。</div></div>
+  <div class="faq-item"><div class="faq-q">怎么知道汇率让我多花了多少？</div><div class="faq-a">与中间价比较。1,000 美元按 7.10 而不是 7.20 兑换人民币，少拿 100 元，加价 1.39%。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -195,6 +217,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"货币换算器","item":"https://calcrely.com/zh/currency-converter.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"货币换算器","url":"https://calcrely.com/zh/currency-converter.html","description":"免费货币换算器：采用欧洲央行参考汇率，以及沙特里亚尔、阿联酋迪拉姆、卡塔尔里亚尔、巴林第纳尔、阿曼里亚尔和约旦第纳尔的固定汇率。含示例、汇率表及 130 多种其他货币。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 美元等于多少沙特里亚尔？", "acceptedAnswer": {"@type": "Answer", "text": "正好 375 里亚尔。沙特央行将里亚尔固定在每美元 3.75，因此每天都不变。"}}, {"@type": "Question", "name": "1,000 里亚尔等于多少美元？", "acceptedAnswer": {"@type": "Answer", "text": "按固定汇率 1,000 ÷ 3.75 = 266.67 美元。由于买入价和手续费，银行实际支付会略少。"}}, {"@type": "Question", "name": "汇率多久更新一次？", "acceptedAnswer": {"@type": "Answer", "text": "欧洲央行汇率在每个工作日发布后（欧洲中部时间 16:00 左右）自动同步。每个汇率的日期显示在结果下方。"}}, {"@type": "Question", "name": "为什么主列表中没有埃及镑和科威特第纳尔？", "acceptedAnswer": {"@type": "Answer", "text": "欧洲央行不发布这些货币的汇率。请点击“更多货币”从 ExchangeRate-API 载入。"}}, {"@type": "Question", "name": "可以用这些汇率进行转账或付款吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。这些仅为参考汇率。请向银行或兑换点询问您实际能得到的汇率。"}}, {"@type": "Question", "name": "我的数据会被发送吗？", "acceptedAnswer": {"@type": "Answer", "text": "您输入的金额不会离开浏览器。主列表仅从 calcrely.com 载入；“更多货币”只有在您点击时才会连接 ExchangeRate-API — 详见隐私政策。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "100 美元等于多少沙特里亚尔？", "acceptedAnswer": {"@type": "Answer", "text": "正好 375 里亚尔。沙特央行将里亚尔固定在每美元 3.75，因此每天都不变。"}}, {"@type": "Question", "name": "1,000 里亚尔等于多少美元？", "acceptedAnswer": {"@type": "Answer", "text": "按固定汇率 1,000 ÷ 3.75 = 266.67 美元。由于买入价和手续费，银行实际支付会略少。"}}, {"@type": "Question", "name": "汇率多久更新一次？", "acceptedAnswer": {"@type": "Answer", "text": "欧洲央行汇率在每个工作日发布后（欧洲中部时间 16:00 左右）自动同步。每个汇率的日期显示在结果下方。"}}, {"@type": "Question", "name": "为什么主列表中没有埃及镑和科威特第纳尔？", "acceptedAnswer": {"@type": "Answer", "text": "欧洲央行不发布这些货币的汇率。请点击“更多货币”从 ExchangeRate-API 载入。"}}, {"@type": "Question", "name": "可以用这些汇率进行转账或付款吗？", "acceptedAnswer": {"@type": "Answer", "text": "不可以。这些仅为参考汇率。请向银行或兑换点询问您实际能得到的汇率。"}}, {"@type": "Question", "name": "我的数据会被发送吗？", "acceptedAnswer": {"@type": "Answer", "text": "您输入的金额不会离开浏览器。主列表仅从 calcrely.com 载入；“更多货币”只有在您点击时才会连接 ExchangeRate-API — 详见隐私政策。"}}, {"@type": "Question", "name": "怎么知道汇率让我多花了多少？", "acceptedAnswer": {"@type": "Answer", "text": "与中间价比较。1,000 美元按 7.10 而不是 7.20 兑换人民币，少拿 100 元，加价 1.39%。"}}]}</script>
 </body>
 </html>

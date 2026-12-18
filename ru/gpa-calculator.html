@@ -175,6 +175,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Нужный GPA за семестр = (цель × (пройденные + новые часы) − текущий GPA × пройденные часы) ÷ новые часы. Пример: 3,80 после 60 ч, 15 ч в этом семестре, цель 4,00 → нужно 4,80 из 5.</span></p>
 </div>
 
+<!--fgx-->
+<div class="calc" id="fgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Нужный балл на итоговом экзамене</h2></div>
+  <p class="desc">Сколько нужно набрать на экзамене, чтобы получить целевую оценку по курсу?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fgxC">Текущий результат до экзамена (%)</label><input id="fgxC" type="number" step="any" min="0" value="82" inputmode="decimal"></div>
+    <div class="field"><label for="fgxW">Вес итогового экзамена (%)</label><input id="fgxW" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fgxT">Цель по курсу (%)</label><input id="fgxT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Нужно на экзамене</span><span class="big" id="fgxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Итог по курсу при 100 % на экзамене</span><b id="fgxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Итог по курсу при 0 % на экзамене</span><b id="fgxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Нужно = (цель − текущий × (1 − вес)) ÷ вес. Больше 100 % — цель недостижима одним экзаменом; меньше 0 % — уже обеспечена.</span></p>
+</div>
+<!--/fgx-->
+
   <div hidden><span data-tr="ugHu">ч</span><span data-tr="ugR1">Отлично</span><span data-tr="ugR2">Очень хорошо</span><span data-tr="ugR3">Хорошо</span><span data-tr="ugR4">Удовлетворительно</span><span data-tr="ugR0">Ниже удовлетворительного</span><span data-tr="ugRNA">Зависит от положения вашего факультета</span><span data-tr="ugNAp">Исключительно</span><span data-tr="ugNA">Отлично</span><span data-tr="ugNBp">Очень хорошо+</span><span data-tr="ugNB">Очень хорошо</span><span data-tr="ugNCp">Хорошо+</span><span data-tr="ugNC">Хорошо</span><span data-tr="ugNDp">Удовлетворительно+</span><span data-tr="ugND">Удовлетворительно</span><span data-tr="ugNF">Неудовлетворительно</span><span data-tr="utOk">Возможно в этом семестре ✓</span><span data-tr="utNo">Невозможно в этом семестре — даже максимума не хватит</span><span data-tr="utSure">Уже гарантировано — даже самые низкие оценки сохранят цель</span></div>
 <article class="article"><div class="article-body">
   <h2>Как считается GPA</h2>
@@ -216,6 +236,7 @@
   <div class="faq-item"><div class="faq-q">Как перевести GPA из 5 в 4?</div><div class="faq-a">В саудовских таблицах каждая оценка из 4 ровно на 1 балл меньше, чем из 5, поэтому GPA из 4 = GPA из 5 минус 1 (например, 4,02 → 3,02).</div></div>
   <div class="faq-item"><div class="faq-q">Учитывается ли несданный курс в GPA?</div><div class="faq-a">Да. F учитывается со своими часами: 1 балл из 5 или 0 из 4 в Саудовской Аравии и 0 в Египте, что снижает средний балл.</div></div>
   <div class="faq-item"><div class="faq-q">Это официальный GPA моего вуза?</div><div class="faq-a">Калькулятор использует опубликованные таблицы, но официальным остаётся учёт вашего вуза. Правила пересдачи и границы могут различаться.</div></div>
+  <div class="faq-item"><div class="faq-q">Сколько нужно на экзамене, чтобы получить 85 %?</div><div class="faq-a">При текущих 82 % и весе экзамена 30 %: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Идеальный экзамен дал бы 87,4 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -258,6 +279,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор GPA для вузов (шкалы 4,0 и 5,0)","item":"https://calcrely.com/ru/gpa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Калькулятор GPA для вузов (шкалы 4,0 и 5,0)","url":"https://calcrely.com/ru/gpa-calculator.html","description":"Формула GPA: Σ (баллы × кредиты) ÷ Σ кредитов. GPA за семестр и накопительный с таблицей баллов по оценкам (Саудовская Аравия 5/4, Египет 4).","inLanguage":"ru","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать накопительный GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте баллы каждого курса на его кредитные часы, сложите результаты всех семестров и разделите на общее число часов."}}, {"@type": "Question", "name": "Чем GPA за семестр отличается от накопительного?", "acceptedAnswer": {"@type": "Answer", "text": "GPA за семестр — только за один семестр; накопительный включает все курсы с начала обучения."}}, {"@type": "Question", "name": "Как перевести GPA из 5 в 4?", "acceptedAnswer": {"@type": "Answer", "text": "В саудовских таблицах каждая оценка из 4 ровно на 1 балл меньше, чем из 5, поэтому GPA из 4 = GPA из 5 минус 1 (например, 4,02 → 3,02)."}}, {"@type": "Question", "name": "Учитывается ли несданный курс в GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Да. F учитывается со своими часами: 1 балл из 5 или 0 из 4 в Саудовской Аравии и 0 в Египте, что снижает средний балл."}}, {"@type": "Question", "name": "Это официальный GPA моего вуза?", "acceptedAnswer": {"@type": "Answer", "text": "Калькулятор использует опубликованные таблицы, но официальным остаётся учёт вашего вуза. Правила пересдачи и границы могут различаться."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать накопительный GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Умножьте баллы каждого курса на его кредитные часы, сложите результаты всех семестров и разделите на общее число часов."}}, {"@type": "Question", "name": "Чем GPA за семестр отличается от накопительного?", "acceptedAnswer": {"@type": "Answer", "text": "GPA за семестр — только за один семестр; накопительный включает все курсы с начала обучения."}}, {"@type": "Question", "name": "Как перевести GPA из 5 в 4?", "acceptedAnswer": {"@type": "Answer", "text": "В саудовских таблицах каждая оценка из 4 ровно на 1 балл меньше, чем из 5, поэтому GPA из 4 = GPA из 5 минус 1 (например, 4,02 → 3,02)."}}, {"@type": "Question", "name": "Учитывается ли несданный курс в GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Да. F учитывается со своими часами: 1 балл из 5 или 0 из 4 в Саудовской Аравии и 0 в Египте, что снижает средний балл."}}, {"@type": "Question", "name": "Это официальный GPA моего вуза?", "acceptedAnswer": {"@type": "Answer", "text": "Калькулятор использует опубликованные таблицы, но официальным остаётся учёт вашего вуза. Правила пересдачи и границы могут различаться."}}, {"@type": "Question", "name": "Сколько нужно на экзамене, чтобы получить 85 %?", "acceptedAnswer": {"@type": "Answer", "text": "При текущих 82 % и весе экзамена 30 %: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Идеальный экзамен дал бы 87,4 %."}}]}</script>
 </body>
 </html>

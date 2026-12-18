@@ -181,6 +181,26 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Формула призматоида: V = глубина ÷ 6 × (площадь дна + 4 × площадь среднего сечения + площадь верха). Пример: дно 12 × 10 м, глубина 3 м, откос 1 : 0,5 → верх 15 × 13 м, объём 468 м³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Откос: заложение, длина и угол</h2></div>
+  <p class="desc">Для откоса 1 : n (высота : заложение) — горизонтальное заложение, длина откоса, угол и уклон.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">Высота откоса (м)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">Коэффициент откоса n (1 : n)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Заложение (м)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Длина откоса (м)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Угол к горизонту</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Уклон</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Заложение = высота × n; длина = высота × √(1 + n²); угол = arctg(1 ÷ n); уклон = 100 ÷ n %. Откос 1 : 1,5 — около 33,7°; для рыхлых грунтов берут 1 : 2 или 1 : 3.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">рейсов</span><span data-tr="cfSurplus">Излишек на вывоз:</span><span data-tr="cfShort">Недостаток, завезти:</span><span data-tr="cfEven">Баланс (без завоза и вывоза)</span><span data-tr="cfPts">точек</span></div>
 <article class="article"><div class="article-body">
   <h2>Как считаются выемка и насыпь</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">Сколько нужно рейсов самосвала?</div><div class="faq-a">Разделите разрыхлённый объём на объём кузова и округлите вверх. 262,5 м³ самосвалами по 10 м³ = 27 рейсов.</div></div>
   <div class="faq-item"><div class="faq-q">Как рассчитать траншею с откосами?</div><div class="faq-a">Объём = длина × (ширина по дну + m × глубина) × глубина, где m — заложение откоса на 1 м глубины с каждой стороны.</div></div>
   <div class="faq-item"><div class="faq-q">По какой формуле считают котлован?</div><div class="faq-a">По формуле призматоида V = h/6 × (F1 + 4 Fср + F2), точной для котлована с плоскими откосами.</div></div>
+  <div class="faq-item"><div class="faq-q">Какое заложение у откоса 1 : 1,5 высотой 3 м?</div><div class="faq-a">4,5 м по горизонтали, длина откоса около 5,41 м, угол 33,7°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор земляных работ: выемка, насыпь, котлован","item":"https://calcrely.com/ru/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Калькулятор земляных работ: выемка, насыпь, котлован","url":"https://calcrely.com/ru/cut-fill-calculator.html","description":"Бесплатный калькулятор земляных работ: объёмы выемки и насыпи по отметкам и проектной отметке, объём траншеи и котлована с откосами, разрыхление.","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать объёмы выемки и насыпи?", "acceptedAnswer": {"@type": "Answer", "text": "Сравните каждую отметку с проектной, отдельно сложите положительные разности (выемка) и отрицательные (насыпь) и умножьте на площадь, приходящуюся на точку."}}, {"@type": "Question", "name": "Что такое коэффициент разрыхления?", "acceptedAnswer": {"@type": "Answer", "text": "Увеличение объёма грунта при разработке: около 10–15 % для песка, 20–30 % для суглинка, 30–40 % для глины и 50–80 % для скалы."}}, {"@type": "Question", "name": "Сколько нужно рейсов самосвала?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите разрыхлённый объём на объём кузова и округлите вверх. 262,5 м³ самосвалами по 10 м³ = 27 рейсов."}}, {"@type": "Question", "name": "Как рассчитать траншею с откосами?", "acceptedAnswer": {"@type": "Answer", "text": "Объём = длина × (ширина по дну + m × глубина) × глубина, где m — заложение откоса на 1 м глубины с каждой стороны."}}, {"@type": "Question", "name": "По какой формуле считают котлован?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле призматоида V = h/6 × (F1 + 4 Fср + F2), точной для котлована с плоскими откосами."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как рассчитать объёмы выемки и насыпи?", "acceptedAnswer": {"@type": "Answer", "text": "Сравните каждую отметку с проектной, отдельно сложите положительные разности (выемка) и отрицательные (насыпь) и умножьте на площадь, приходящуюся на точку."}}, {"@type": "Question", "name": "Что такое коэффициент разрыхления?", "acceptedAnswer": {"@type": "Answer", "text": "Увеличение объёма грунта при разработке: около 10–15 % для песка, 20–30 % для суглинка, 30–40 % для глины и 50–80 % для скалы."}}, {"@type": "Question", "name": "Сколько нужно рейсов самосвала?", "acceptedAnswer": {"@type": "Answer", "text": "Разделите разрыхлённый объём на объём кузова и округлите вверх. 262,5 м³ самосвалами по 10 м³ = 27 рейсов."}}, {"@type": "Question", "name": "Как рассчитать траншею с откосами?", "acceptedAnswer": {"@type": "Answer", "text": "Объём = длина × (ширина по дну + m × глубина) × глубина, где m — заложение откоса на 1 м глубины с каждой стороны."}}, {"@type": "Question", "name": "По какой формуле считают котлован?", "acceptedAnswer": {"@type": "Answer", "text": "По формуле призматоида V = h/6 × (F1 + 4 Fср + F2), точной для котлована с плоскими откосами."}}, {"@type": "Question", "name": "Какое заложение у откоса 1 : 1,5 высотой 3 м?", "acceptedAnswer": {"@type": "Answer", "text": "4,5 м по горизонтали, длина откоса около 5,41 м, угол 33,7°."}}]}</script>
 </body>
 </html>

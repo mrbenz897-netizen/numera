@@ -183,6 +183,26 @@
   <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>معادلة المنشور: الحجم = العمق ÷ 6 × (مساحة القاع + 4 × مساحة المنتصف + مساحة السطح). مثال: قاع <bdi dir="ltr">12 × 10</bdi> م وعمق 3 م وميل <bdi dir="ltr">0.5 : 1</bdi> ← السطح <bdi dir="ltr">15 × 13</bdi> م والحجم 468 م³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>ميل الجسر: الامتداد والطول والزاوية</h2></div>
+  <p class="desc">لميل جسر أو حفر بنسبة 1 رأسي إلى n أفقي، احسب الامتداد الأفقي وطول الميل والزاوية ونسبة الميل.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">ارتفاع الميل (م)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+    <div class="field"><label for="cfxN">نسبة الميل n (1 رأسي : n أفقي)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal" dir="ltr" style="text-align:right"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">الامتداد الأفقي (م)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>طول الميل (م)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>الزاوية مع الأفق</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>نسبة الميل</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">طريقة الحساب:</b> <span>الامتداد = الارتفاع × n، وطول الميل = الارتفاع × الجذر التربيعي لـ (1 + n²)، والزاوية = ظل الزاوية العكسي لـ (1 ÷ n)، ونسبة الميل = 100 ÷ n. ميل 1:1.5 يساوي نحو 33.7 درجة.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">نقلة</span><span data-tr="cfSurplus">فائض للنقل خارج الموقع:</span><span data-tr="cfShort">عجز يُورَّد:</span><span data-tr="cfEven">متوازن (لا توريد ولا نقل)</span><span data-tr="cfPts">نقاط</span></div>
 <article class="article"><div class="article-body">
   <h2>طريقة حساب الحفر والردم</h2>
@@ -217,6 +237,7 @@
   <div class="faq-item"><div class="faq-q">كم نقلة أحتاج؟</div><div class="faq-a"><span>اقسم الحجم المفكك (بعد الانتفاش) على حمولة العربية وقرّب لأعلى. 262.5 م³ مفككة بعربيات 10 م³ = 27 نقلة.</span></div></div>
   <div class="faq-item"><div class="faq-q">كيف أحسب حفر خندق بميول؟</div><div class="faq-a"><span>الحجم = الطول × (عرض القاع + الميل × العمق) × العمق، والميل هو المسافة الأفقية لكل 1 م عمق من كل جانب.</span></div></div>
   <div class="faq-item"><div class="faq-q">ما المعادلة المستخدمة لحفرة البدروم؟</div><div class="faq-a"><span>معادلة المنشور: الحجم = العمق ÷ 6 × (مساحة القاع + 4 × مساحة المنتصف + مساحة السطح)، وهي دقيقة لحفرة ذات جوانب مائلة مستقيمة.</span></div></div>
+  <div class="faq-item"><div class="faq-q">كم يمتد ميل 1:1.5 لارتفاع 3 أمتار؟</div><div class="faq-a">4.5 م أفقيًا، بطول ميل نحو 5.41 م وزاوية 33.7 درجة.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">هل تظن أن نتيجة غير صحيحة؟ <a href="contact.html">أبلغنا</a>، نراجع كل بلاغ. · <a href="how-we-verify.html">كيف نختبر حاسباتنا</a></p>
@@ -259,6 +280,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://calcrely.com/ar/"},{"@type":"ListItem","position":2,"name":"حساب الحفر والردم (الأعمال الترابية)","item":"https://calcrely.com/ar/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"حساب الحفر والردم (الأعمال الترابية)","url":"https://calcrely.com/ar/cut-fill-calculator.html","description":"حاسبة الأعمال الترابية: كميات الحفر والردم من المناسيب ومنسوب التصميم، وحجم حفر الخنادق والحفر بميول، مع الانتفاش والدمك وفائض أو عجز التربة.","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب كميات الحفر والردم؟", "acceptedAnswer": {"@type": "Answer", "text": "قارن كل منسوب طبيعي بمنسوب التصميم، واجمع الفروق الموجبة (حفر) والسالبة (ردم) كلًّا على حدة، واضرب كل مجموع في المساحة التي تمثلها النقطة."}}, {"@type": "Question", "name": "ما معامل انتفاش التربة؟", "acceptedAnswer": {"@type": "Answer", "text": "زيادة حجم التربة بعد حفرها: نحو 10 إلى 15% للرمل، و20 إلى 30% للتربة العادية، و30 إلى 40% للطين، و50 إلى 80% للصخر."}}, {"@type": "Question", "name": "كم نقلة أحتاج؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الحجم المفكك (بعد الانتفاش) على حمولة العربية وقرّب لأعلى. 262.5 م³ مفككة بعربيات 10 م³ = 27 نقلة."}}, {"@type": "Question", "name": "كيف أحسب حفر خندق بميول؟", "acceptedAnswer": {"@type": "Answer", "text": "الحجم = الطول × (عرض القاع + الميل × العمق) × العمق، والميل هو المسافة الأفقية لكل 1 م عمق من كل جانب."}}, {"@type": "Question", "name": "ما المعادلة المستخدمة لحفرة البدروم؟", "acceptedAnswer": {"@type": "Answer", "text": "معادلة المنشور: الحجم = العمق ÷ 6 × (مساحة القاع + 4 × مساحة المنتصف + مساحة السطح)، وهي دقيقة لحفرة ذات جوانب مائلة مستقيمة."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كيف أحسب كميات الحفر والردم؟", "acceptedAnswer": {"@type": "Answer", "text": "قارن كل منسوب طبيعي بمنسوب التصميم، واجمع الفروق الموجبة (حفر) والسالبة (ردم) كلًّا على حدة، واضرب كل مجموع في المساحة التي تمثلها النقطة."}}, {"@type": "Question", "name": "ما معامل انتفاش التربة؟", "acceptedAnswer": {"@type": "Answer", "text": "زيادة حجم التربة بعد حفرها: نحو 10 إلى 15% للرمل، و20 إلى 30% للتربة العادية، و30 إلى 40% للطين، و50 إلى 80% للصخر."}}, {"@type": "Question", "name": "كم نقلة أحتاج؟", "acceptedAnswer": {"@type": "Answer", "text": "اقسم الحجم المفكك (بعد الانتفاش) على حمولة العربية وقرّب لأعلى. 262.5 م³ مفككة بعربيات 10 م³ = 27 نقلة."}}, {"@type": "Question", "name": "كيف أحسب حفر خندق بميول؟", "acceptedAnswer": {"@type": "Answer", "text": "الحجم = الطول × (عرض القاع + الميل × العمق) × العمق، والميل هو المسافة الأفقية لكل 1 م عمق من كل جانب."}}, {"@type": "Question", "name": "ما المعادلة المستخدمة لحفرة البدروم؟", "acceptedAnswer": {"@type": "Answer", "text": "معادلة المنشور: الحجم = العمق ÷ 6 × (مساحة القاع + 4 × مساحة المنتصف + مساحة السطح)، وهي دقيقة لحفرة ذات جوانب مائلة مستقيمة."}}, {"@type": "Question", "name": "كم يمتد ميل 1:1.5 لارتفاع 3 أمتار؟", "acceptedAnswer": {"@type": "Answer", "text": "4.5 م أفقيًا، بطول ميل نحو 5.41 م وزاوية 33.7 درجة."}}]}</script>
 </body>
 </html>

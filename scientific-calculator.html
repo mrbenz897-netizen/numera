@@ -121,6 +121,25 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>The calculator follows the standard order of operations: brackets first, then functions, powers (^), multiplication and division, and finally addition and subtraction. 2 + 3 × 4 = 14, while (2 + 3) × 4 = 20. Tan of 90° is undefined and shows Error.</span></p>
 </div>
 
+<!--sfx-->
+<div class="calc" id="sfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Significant Figures and Scientific Notation</h2></div>
+  <p class="desc">Round a number to a chosen number of significant figures and write it in scientific notation.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfxX">Number</label><input id="sfxX" type="number" step="any" value="12345.678"></div>
+    <div class="field"><label for="sfxS">Significant figures (1–15)</label><input id="sfxS" type="number" step="1" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Scientific notation</span><span class="big" id="sfxE" dir="ltr">—</span></div>
+    <div class="rrow"><span>Rounded number</span><b id="sfxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Order of magnitude (power of 10)</span><b id="sfxO" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Significant figures count from the first non-zero digit. The number is rounded half away from zero to that many digits, then written as m × 10ⁿ with 1 ≤ |m| < 10. In results, keep as many significant figures as your least precise measurement.</span></p>
+</div>
+<!--/sfx-->
+
 <article class="article"><div class="article-body">
   <h2>How to Use the Scientific Calculator</h2>
   <p>Type a whole expression and press <b>=</b>. Function keys such as <b>sin</b>, <b>log</b> or <b>√</b> insert the function with an opening bracket — type the number and close the bracket, for example <code>sin(30)</code> or <code>√(2)</code>. You can leave out a final closing bracket and the multiplication sign before brackets and constants: <code>2π</code> and <code>3(4+1)</code> both work. <b>Ans</b> reuses your last result, <b>⌫</b> deletes one character and <b>AC</b> clears everything. On a computer, simply type on your keyboard and press Enter.</p>
@@ -173,6 +192,7 @@
   <div class="faq-item"><div class="faq-q">What is the difference between log and ln?</div><div class="faq-a">log is the common logarithm with base 10, ln is the natural logarithm with base e ≈ 2.71828. log(100) = 2, ln(100) ≈ 4.605.</div></div>
   <div class="faq-item"><div class="faq-q">How do I calculate a root other than square or cube?</div><div class="faq-a">Use a fractional power. The 4th root of 81 is 81^(1/4) = 3, and the 5th root of 32 is 32^(1/5) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Why do I get Error?</div><div class="faq-a">The expression is undefined or incomplete — for example division by zero, tan(90°), the square root of a negative number or the log of zero.</div></div>
+  <div class="faq-item"><div class="faq-q">How do I round 12,345.678 to 3 significant figures?</div><div class="faq-a">Keep the first three digits from the left and round: 12,300, or 1.23 × 10⁴ in scientific notation.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -215,6 +235,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"Scientific Calculator","item":"https://calcrely.com/scientific-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Scientific Calculator","url":"https://calcrely.com/scientific-calculator.html","description":"Free online scientific calculator: trigonometry in degrees or radians, logarithms, powers, roots, factorials, π and e, with brackets and calculation history.","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this scientific calculator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs completely in your browser, needs no download or sign-up and works on phones, tablets and computers."}}, {"@type": "Question", "name": "Why does sin(30) not give 0.5?", "acceptedAnswer": {"@type": "Answer", "text": "Check the angle unit. In radian mode, sin(30) means 30 radians and gives about −0.988. Switch to Degrees (DEG) to get 0.5."}}, {"@type": "Question", "name": "What is the difference between log and ln?", "acceptedAnswer": {"@type": "Answer", "text": "log is the common logarithm with base 10, ln is the natural logarithm with base e ≈ 2.71828. log(100) = 2, ln(100) ≈ 4.605."}}, {"@type": "Question", "name": "How do I calculate a root other than square or cube?", "acceptedAnswer": {"@type": "Answer", "text": "Use a fractional power. The 4th root of 81 is 81^(1/4) = 3, and the 5th root of 32 is 32^(1/5) = 2."}}, {"@type": "Question", "name": "Why do I get Error?", "acceptedAnswer": {"@type": "Answer", "text": "The expression is undefined or incomplete — for example division by zero, tan(90°), the square root of a negative number or the log of zero."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this scientific calculator free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs completely in your browser, needs no download or sign-up and works on phones, tablets and computers."}}, {"@type": "Question", "name": "Why does sin(30) not give 0.5?", "acceptedAnswer": {"@type": "Answer", "text": "Check the angle unit. In radian mode, sin(30) means 30 radians and gives about −0.988. Switch to Degrees (DEG) to get 0.5."}}, {"@type": "Question", "name": "What is the difference between log and ln?", "acceptedAnswer": {"@type": "Answer", "text": "log is the common logarithm with base 10, ln is the natural logarithm with base e ≈ 2.71828. log(100) = 2, ln(100) ≈ 4.605."}}, {"@type": "Question", "name": "How do I calculate a root other than square or cube?", "acceptedAnswer": {"@type": "Answer", "text": "Use a fractional power. The 4th root of 81 is 81^(1/4) = 3, and the 5th root of 32 is 32^(1/5) = 2."}}, {"@type": "Question", "name": "Why do I get Error?", "acceptedAnswer": {"@type": "Answer", "text": "The expression is undefined or incomplete — for example division by zero, tan(90°), the square root of a negative number or the log of zero."}}, {"@type": "Question", "name": "How do I round 12,345.678 to 3 significant figures?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the first three digits from the left and round: 12,300, or 1.23 × 10⁴ in scientific notation."}}]}</script>
 </body>
 </html>

@@ -181,6 +181,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Prismatoidformel: V = Tiefe ÷ 6 × (Sohlfläche + 4 × Mittelfläche + Oberfläche). Beispiel: Sohle 12 × 10 m, Tiefe 3 m, Böschung 0,5 : 1 → oben 15 × 13 m, Volumen 468 m³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Böschung: Ausladung, Länge und Winkel</h2></div>
+  <p class="desc">Für eine Böschung 1 : n (vertikal : horizontal) Ausladung, Böschungslänge, Winkel und Neigung in Prozent.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">Böschungshöhe (m)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">Neigungsverhältnis n (1 : n)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Horizontale Ausladung (m)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Böschungslänge (m)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Winkel zur Horizontalen</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Neigung</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Ausladung = Höhe × n; Länge = Höhe × √(1 + n²); Winkel = arctan(1 ÷ n); Neigung = 100 ÷ n %. 1 : 1,5 sind etwa 33,7°; flachere Böschungen (1 : 2, 1 : 3) für lockere Böden.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">Ladungen</span><span data-tr="cfSurplus">Überschuss abfahren:</span><span data-tr="cfShort">Fehlmenge anliefern:</span><span data-tr="cfEven">Ausgeglichen (kein An- oder Abtransport)</span><span data-tr="cfPts">Punkte</span></div>
 <article class="article"><div class="article-body">
   <h2>So funktioniert die Abtrags- und Auftragsberechnung</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">Wie viele Lkw-Ladungen brauche ich?</div><div class="faq-a">Gelockertes Volumen durch das Ladevolumen teilen und aufrunden. 262,5 m³ lose mit 10-m³-Lkw = 27 Ladungen.</div></div>
   <div class="faq-item"><div class="faq-q">Wie berechne ich einen geböschten Graben?</div><div class="faq-a">Volumen = Länge × (Sohlbreite + Böschung × Tiefe) × Tiefe; die Böschung ist der horizontale Abstand je 1 m Tiefe auf jeder Seite.</div></div>
   <div class="faq-item"><div class="faq-q">Welche Formel gilt für die Baugrube?</div><div class="faq-a">Die Prismatoidformel V = h/6 × (A1 + 4 Am + A2), die für eine Grube mit geraden Böschungen exakt ist.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie weit lädt eine Böschung 1 : 1,5 bei 3 m Höhe aus?</div><div class="faq-a">4,5 m horizontal, Böschungslänge etwa 5,41 m, Winkel 33,7°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Erdmassenrechner: Abtrag, Auftrag und Aushub","item":"https://calcrely.com/de/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Erdmassenrechner: Abtrag, Auftrag und Aushub","url":"https://calcrely.com/de/cut-fill-calculator.html","description":"Kostenloser Erdmassenrechner: Abtrag und Auftrag aus Höhenpunkten und Planungshöhe, Aushub für Gräben und geböschte Baugruben, Auflockerung, Verdichtung.","inLanguage":"de","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man Abtrag und Auftrag?", "acceptedAnswer": {"@type": "Answer", "text": "Jede Geländehöhe mit der Planungshöhe vergleichen, positive Differenzen (Abtrag) und negative (Auftrag) getrennt addieren und mit dem Flächenanteil je Punkt multiplizieren."}}, {"@type": "Question", "name": "Was ist der Auflockerungsfaktor?", "acceptedAnswer": {"@type": "Answer", "text": "Die Volumenzunahme beim Lösen des Bodens: etwa 10–15 % bei Sand, 20–30 % bei bindigem Boden, 30–40 % bei Ton und 50–80 % bei Fels."}}, {"@type": "Question", "name": "Wie viele Lkw-Ladungen brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Gelockertes Volumen durch das Ladevolumen teilen und aufrunden. 262,5 m³ lose mit 10-m³-Lkw = 27 Ladungen."}}, {"@type": "Question", "name": "Wie berechne ich einen geböschten Graben?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen = Länge × (Sohlbreite + Böschung × Tiefe) × Tiefe; die Böschung ist der horizontale Abstand je 1 m Tiefe auf jeder Seite."}}, {"@type": "Question", "name": "Welche Formel gilt für die Baugrube?", "acceptedAnswer": {"@type": "Answer", "text": "Die Prismatoidformel V = h/6 × (A1 + 4 Am + A2), die für eine Grube mit geraden Böschungen exakt ist."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechnet man Abtrag und Auftrag?", "acceptedAnswer": {"@type": "Answer", "text": "Jede Geländehöhe mit der Planungshöhe vergleichen, positive Differenzen (Abtrag) und negative (Auftrag) getrennt addieren und mit dem Flächenanteil je Punkt multiplizieren."}}, {"@type": "Question", "name": "Was ist der Auflockerungsfaktor?", "acceptedAnswer": {"@type": "Answer", "text": "Die Volumenzunahme beim Lösen des Bodens: etwa 10–15 % bei Sand, 20–30 % bei bindigem Boden, 30–40 % bei Ton und 50–80 % bei Fels."}}, {"@type": "Question", "name": "Wie viele Lkw-Ladungen brauche ich?", "acceptedAnswer": {"@type": "Answer", "text": "Gelockertes Volumen durch das Ladevolumen teilen und aufrunden. 262,5 m³ lose mit 10-m³-Lkw = 27 Ladungen."}}, {"@type": "Question", "name": "Wie berechne ich einen geböschten Graben?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen = Länge × (Sohlbreite + Böschung × Tiefe) × Tiefe; die Böschung ist der horizontale Abstand je 1 m Tiefe auf jeder Seite."}}, {"@type": "Question", "name": "Welche Formel gilt für die Baugrube?", "acceptedAnswer": {"@type": "Answer", "text": "Die Prismatoidformel V = h/6 × (A1 + 4 Am + A2), die für eine Grube mit geraden Böschungen exakt ist."}}, {"@type": "Question", "name": "Wie weit lädt eine Böschung 1 : 1,5 bei 3 m Höhe aus?", "acceptedAnswer": {"@type": "Answer", "text": "4,5 m horizontal, Böschungslänge etwa 5,41 m, Winkel 33,7°."}}]}</script>
 </body>
 </html>

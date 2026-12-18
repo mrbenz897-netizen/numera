@@ -181,6 +181,26 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Formule des trois niveaux : V = profondeur ÷ 6 × (surface du fond + 4 × surface à mi-hauteur + surface en tête). Exemple : fond 12 × 10 m, profondeur 3 m, talus 0,5 : 1 → tête 15 × 13 m, volume 468 m³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Talus : emprise, longueur et angle</h2></div>
+  <p class="desc">Pour un talus de pente 1 vertical pour n horizontal : emprise horizontale, longueur du talus, angle et pente en %.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">Hauteur du talus (m)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">Rapport de pente n (1 V : n H)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Emprise horizontale (m)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Longueur du talus (m)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Angle avec l’horizontale</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pente</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Emprise = hauteur × n ; longueur = hauteur × √(1 + n²) ; angle = arctan(1 ÷ n) ; pente = 100 ÷ n %. Un talus à 1/1,5 fait environ 33,7° ; on adoucit (1/2, 1/3) pour les sols meubles.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">camions</span><span data-tr="cfSurplus">Excédent à évacuer :</span><span data-tr="cfShort">Manque à apporter :</span><span data-tr="cfEven">Équilibré (ni apport ni évacuation)</span><span data-tr="cfPts">points</span></div>
 <article class="article"><div class="article-body">
   <h2>Principe du calcul des déblais et remblais</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">Combien de camions faut-il ?</div><div class="faq-a">Divisez le volume foisonné par la capacité du camion et arrondissez au-dessus. 262,5 m³ avec des camions de 10 m³ = 27 rotations.</div></div>
   <div class="faq-item"><div class="faq-q">Comment calculer une tranchée talutée ?</div><div class="faq-a">Volume = longueur × (largeur en fond + talus × profondeur) × profondeur, le talus étant la distance horizontale pour 1 m de profondeur de chaque côté.</div></div>
   <div class="faq-item"><div class="faq-q">Quelle formule pour une fouille ?</div><div class="faq-a">La formule des trois niveaux V = h/6 × (S1 + 4 Sm + S2), exacte pour une fouille à talus plans.</div></div>
+  <div class="faq-item"><div class="faq-q">Quelle emprise pour un talus à 1/1,5 de 3 m de haut ?</div><div class="faq-a">4,5 m à l’horizontale, pour une longueur d’environ 5,41 m et un angle de 33,7°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calcul de déblais, remblais et fouilles (terrassement)","item":"https://calcrely.com/fr/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calcul de déblais, remblais et fouilles (terrassement)","url":"https://calcrely.com/fr/cut-fill-calculator.html","description":"Calculateur gratuit de terrassement : déblais et remblais à partir de points d’altitude et d’une cote projet, volume de tranchées et de fouilles talutées.","inLanguage":"fr","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les déblais et remblais ?", "acceptedAnswer": {"@type": "Answer", "text": "Comparez chaque altitude à la cote projet, additionnez séparément les écarts positifs (déblai) et négatifs (remblai), puis multipliez par la surface représentée par chaque point."}}, {"@type": "Question", "name": "Qu’est-ce que le coefficient de foisonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "L’augmentation de volume des terres extraites : environ 10 à 15 % pour le sable, 20 à 30 % pour la terre ordinaire, 30 à 40 % pour l’argile et 50 à 80 % pour la roche."}}, {"@type": "Question", "name": "Combien de camions faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le volume foisonné par la capacité du camion et arrondissez au-dessus. 262,5 m³ avec des camions de 10 m³ = 27 rotations."}}, {"@type": "Question", "name": "Comment calculer une tranchée talutée ?", "acceptedAnswer": {"@type": "Answer", "text": "Volume = longueur × (largeur en fond + talus × profondeur) × profondeur, le talus étant la distance horizontale pour 1 m de profondeur de chaque côté."}}, {"@type": "Question", "name": "Quelle formule pour une fouille ?", "acceptedAnswer": {"@type": "Answer", "text": "La formule des trois niveaux V = h/6 × (S1 + 4 Sm + S2), exacte pour une fouille à talus plans."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer les déblais et remblais ?", "acceptedAnswer": {"@type": "Answer", "text": "Comparez chaque altitude à la cote projet, additionnez séparément les écarts positifs (déblai) et négatifs (remblai), puis multipliez par la surface représentée par chaque point."}}, {"@type": "Question", "name": "Qu’est-ce que le coefficient de foisonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "L’augmentation de volume des terres extraites : environ 10 à 15 % pour le sable, 20 à 30 % pour la terre ordinaire, 30 à 40 % pour l’argile et 50 à 80 % pour la roche."}}, {"@type": "Question", "name": "Combien de camions faut-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Divisez le volume foisonné par la capacité du camion et arrondissez au-dessus. 262,5 m³ avec des camions de 10 m³ = 27 rotations."}}, {"@type": "Question", "name": "Comment calculer une tranchée talutée ?", "acceptedAnswer": {"@type": "Answer", "text": "Volume = longueur × (largeur en fond + talus × profondeur) × profondeur, le talus étant la distance horizontale pour 1 m de profondeur de chaque côté."}}, {"@type": "Question", "name": "Quelle formule pour une fouille ?", "acceptedAnswer": {"@type": "Answer", "text": "La formule des trois niveaux V = h/6 × (S1 + 4 Sm + S2), exacte pour une fouille à talus plans."}}, {"@type": "Question", "name": "Quelle emprise pour un talus à 1/1,5 de 3 m de haut ?", "acceptedAnswer": {"@type": "Answer", "text": "4,5 m à l’horizontale, pour une longueur d’environ 5,41 m et un angle de 33,7°."}}]}</script>
 </body>
 </html>

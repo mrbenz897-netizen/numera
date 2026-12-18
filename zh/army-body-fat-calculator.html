@@ -126,6 +126,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>自 2023 年指令起，美国陆军对所有人只在肚脐处进行一次腰围测量。男性：体脂率 % = −26.97 − 0.12 × 体重（lb）+ 1.99 × 腹围（in）。女性：体脂率 % = −9.15 − 0.015 × 体重（lb）+ 1.27 × 腹围（in）。结果四舍五入到整数百分比，并与 AR 600-9 上限比较：男性 20、22、24、26 %，女性 30、32、34、36 %，分别对应 17–20、21–27、28–39 岁及 40 岁以上。</span></p>
 </div>
 
+<!--abx-->
+<div class="calc" id="abx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>达到目标体脂率的体重</h2></div>
+  <p class="desc">保持瘦体重不变时，体重降到多少才能达标？输入测量结果和标准上限。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="abxW">当前体重（磅或千克）</label><input id="abxW" type="number" step="any" min="0" value="200" inputmode="decimal"></div>
+    <div class="field"><label for="abxF">当前体脂率（%）</label><input id="abxF" type="number" step="any" min="0" value="28" inputmode="decimal"></div>
+    <div class="field"><label for="abxT">目标体脂率（%）</label><input id="abxT" type="number" step="any" min="0" value="24" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">目标体重（同单位）</span><span class="big" id="abxG" dir="ltr">—</span></div>
+    <div class="rrow"><span>需减脂肪</span><b id="abxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>瘦体重</span><b id="abxM" dir="ltr">—</b></div>
+    <p class="b3-msg" id="abxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>瘦体重 = 体重 ×（1 − 体脂率）。目标体重 = 瘦体重 ÷（1 − 目标）。假设减掉的全是脂肪。</span></p>
+</div>
+<!--/abx-->
+
 <article class="article"><div class="article-body">
   <h2>计算示例</h2>
   <p>女性体重 165 lb、腹围 30 in：−9.15 − 2.475 + 38.10 = 26.475，取整为 26 %。21–27 岁上限 32 %，因此达标；该体重下腹围不超过 34.5 in 即可达标。男性体重 210 lb、腹围 35 in：−26.97 − 25.20 + 69.65 = 17.48，取整为 17 %，在所有年龄组均达标。</p><div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>年龄组</th><th>男性上限</th><th>女性上限</th></tr></thead><tbody><tr><td>17–20</td><td dir="ltr">20 %</td><td dir="ltr">30 %</td></tr><tr><td>21–27</td><td dir="ltr">22 %</td><td dir="ltr">32 %</td></tr><tr><td>28–39</td><td dir="ltr">24 %</td><td dir="ltr">34 %</td></tr><tr><td>40+</td><td dir="ltr">26 %</td><td dir="ltr">36 %</td></tr></tbody></table></div>
@@ -148,6 +168,7 @@
   <div class="faq-item"><div class="faq-q">美国陆军体脂率上限是多少？</div><div class="faq-a">男性 20 %（17–20 岁）、22 %（21–27）、24 %（28–39）、26 %（40 岁以上）。女性同组依次为 30、32、34、36 %。</div></div>
   <div class="faq-item"><div class="faq-q">谁可以免于腰围测量？</div><div class="faq-a">AFT 总分 465 分以上且五个项目每项至少 80 分的士兵。仍需记录身高体重，豁免有效期至下一次记录测试。</div></div>
   <div class="faq-item"><div class="faq-q">腰围测量不达标会怎样？</div><div class="faq-a">可以申请补充体脂评估。通过则解除标记，否则适用 AR 600-9 的身体成分计划。</div></div>
+  <div class="faq-item"><div class="faq-q">体脂从 28% 降到 24% 要减多少？</div><div class="faq-a">90 千克时瘦体重 64.8 千克，目标 64.8 ÷ 0.76 ≈ 85.3 千克，约减 4.7 千克脂肪。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -190,6 +211,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"美国陆军体脂率计算器（单点腰围）","item":"https://calcrely.com/zh/army-body-fat-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-14","name":"美国陆军体脂率计算器（单点腰围）","url":"https://calcrely.com/zh/army-body-fat-calculator.html","description":"美国陆军体脂率计算器（肚脐处单点腰围法）：输入体重和腹围，得出体脂率、AR 600-9 年龄上限及是否达标。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美国陆军现在如何计算体脂率？", "acceptedAnswer": {"@type": "Answer", "text": "用肚脐处一次腰围测量加体重。男性：−26.97 − 0.12 × 体重 + 1.99 × 腹围；女性：−9.15 − 0.015 × 体重 + 1.27 × 腹围，单位为磅和英寸，结果取整。"}}, {"@type": "Question", "name": "美国陆军体脂率上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "男性 20 %（17–20 岁）、22 %（21–27）、24 %（28–39）、26 %（40 岁以上）。女性同组依次为 30、32、34、36 %。"}}, {"@type": "Question", "name": "谁可以免于腰围测量？", "acceptedAnswer": {"@type": "Answer", "text": "AFT 总分 465 分以上且五个项目每项至少 80 分的士兵。仍需记录身高体重，豁免有效期至下一次记录测试。"}}, {"@type": "Question", "name": "腰围测量不达标会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "可以申请补充体脂评估。通过则解除标记，否则适用 AR 600-9 的身体成分计划。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "美国陆军现在如何计算体脂率？", "acceptedAnswer": {"@type": "Answer", "text": "用肚脐处一次腰围测量加体重。男性：−26.97 − 0.12 × 体重 + 1.99 × 腹围；女性：−9.15 − 0.015 × 体重 + 1.27 × 腹围，单位为磅和英寸，结果取整。"}}, {"@type": "Question", "name": "美国陆军体脂率上限是多少？", "acceptedAnswer": {"@type": "Answer", "text": "男性 20 %（17–20 岁）、22 %（21–27）、24 %（28–39）、26 %（40 岁以上）。女性同组依次为 30、32、34、36 %。"}}, {"@type": "Question", "name": "谁可以免于腰围测量？", "acceptedAnswer": {"@type": "Answer", "text": "AFT 总分 465 分以上且五个项目每项至少 80 分的士兵。仍需记录身高体重，豁免有效期至下一次记录测试。"}}, {"@type": "Question", "name": "腰围测量不达标会怎样？", "acceptedAnswer": {"@type": "Answer", "text": "可以申请补充体脂评估。通过则解除标记，否则适用 AR 600-9 的身体成分计划。"}}, {"@type": "Question", "name": "体脂从 28% 降到 24% 要减多少？", "acceptedAnswer": {"@type": "Answer", "text": "90 千克时瘦体重 64.8 千克，目标 64.8 ÷ 0.76 ≈ 85.3 千克，约减 4.7 千克脂肪。"}}]}</script>
 </body>
 </html>

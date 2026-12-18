@@ -120,6 +120,25 @@
   <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Калькулятор соблюдает стандартный порядок действий: сначала скобки, затем функции и степени (^), потом умножение и деление и в конце сложение и вычитание. 2 + 3 × 4 = 14, а (2 + 3) × 4 = 20. Тангенс 90° не определён, поэтому выводится «Ошибка».</span></p>
 </div>
 
+<!--sfx-->
+<div class="calc" id="sfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Значащие цифры и научная запись</h2></div>
+  <p class="desc">Округлите число до нужного количества значащих цифр и запишите его в научной форме.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfxX">Число</label><input id="sfxX" type="number" step="any" value="12345.678"></div>
+    <div class="field"><label for="sfxS">Значащих цифр (1–15)</label><input id="sfxS" type="number" step="1" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Научная запись</span><span class="big" id="sfxE" dir="ltr">—</span></div>
+    <div class="rrow"><span>Округлённое число</span><b id="sfxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Порядок (степень 10)</span><b id="sfxO" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Как считается:</b> <span>Значащие цифры считаются с первой ненулевой. Число округляется до этого количества цифр и записывается как m × 10ⁿ, где 1 ≤ |m| < 10.</span></p>
+</div>
+<!--/sfx-->
+
 <article class="article"><div class="article-body">
   <h2>Как пользоваться калькулятором</h2>
   <p>Введите всё выражение и нажмите <b>=</b>. Кнопки функций — <b>sin</b>, <b>log</b>, <b>√</b> и другие — вставляют функцию с открывающей скобкой: введите число и закройте скобку, например <code>sin(30)</code> или <code>√(2)</code>. Последнюю закрывающую скобку и знак умножения перед скобками и константами можно не писать: <code>2π</code> и <code>3(4+1)</code> работают. <b>Ans</b> подставляет последний результат, <b>⌫</b> удаляет один символ, <b>AC</b> очищает всё. На компьютере просто печатайте на клавиатуре и нажимайте Enter. Запятая тоже принимается как десятичный разделитель.</p>
@@ -172,6 +191,7 @@
   <div class="faq-item"><div class="faq-q">Чем log отличается от ln?</div><div class="faq-a">log — десятичный логарифм (основание 10), ln — натуральный (основание e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605.</div></div>
   <div class="faq-item"><div class="faq-q">Как вычислить корень n-й степени?</div><div class="faq-a">Используйте дробную степень: корень 4-й степени из 81 — это 81^(1/4) = 3, корень 5-й степени из 32 — 32^(1/5) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Почему появляется «Ошибка»?</div><div class="faq-a">Выражение не определено или не завершено: деление на ноль, tan(90°), квадратный корень из отрицательного числа или логарифм нуля.</div></div>
+  <div class="faq-item"><div class="faq-q">Как округлить 12 345,678 до 3 значащих цифр?</div><div class="faq-a">Оставьте первые три цифры и округлите: 12 300, в научной записи 1,23 × 10⁴.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Считаете, что результат неверный? <a href="contact.html">Сообщите нам</a> — мы проверяем каждое сообщение. · <a href="how-we-verify.html">Как мы тестируем калькуляторы</a></p>
@@ -214,6 +234,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://calcrely.com/ru/"},{"@type":"ListItem","position":2,"name":"Инженерный калькулятор онлайн","item":"https://calcrely.com/ru/scientific-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Инженерный калькулятор онлайн","url":"https://calcrely.com/ru/scientific-calculator.html","description":"Бесплатный инженерный (научный) калькулятор онлайн: синус, косинус и тангенс в градусах или радианах, логарифмы, степени, корни, факториал, π и e.","inLanguage":"ru","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Этот калькулятор бесплатный?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Он полностью работает в браузере, без скачивания и регистрации — на телефоне, планшете и компьютере."}}, {"@type": "Question", "name": "Почему sin(30) не равен 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте единицу угла. В радианах sin(30) означает 30 рад и даёт около −0,988. Переключитесь на градусы (DEG), чтобы получить 0,5."}}, {"@type": "Question", "name": "Чем log отличается от ln?", "acceptedAnswer": {"@type": "Answer", "text": "log — десятичный логарифм (основание 10), ln — натуральный (основание e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Как вычислить корень n-й степени?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте дробную степень: корень 4-й степени из 81 — это 81^(1/4) = 3, корень 5-й степени из 32 — 32^(1/5) = 2."}}, {"@type": "Question", "name": "Почему появляется «Ошибка»?", "acceptedAnswer": {"@type": "Answer", "text": "Выражение не определено или не завершено: деление на ноль, tan(90°), квадратный корень из отрицательного числа или логарифм нуля."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Этот калькулятор бесплатный?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Он полностью работает в браузере, без скачивания и регистрации — на телефоне, планшете и компьютере."}}, {"@type": "Question", "name": "Почему sin(30) не равен 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Проверьте единицу угла. В радианах sin(30) означает 30 рад и даёт около −0,988. Переключитесь на градусы (DEG), чтобы получить 0,5."}}, {"@type": "Question", "name": "Чем log отличается от ln?", "acceptedAnswer": {"@type": "Answer", "text": "log — десятичный логарифм (основание 10), ln — натуральный (основание e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Как вычислить корень n-й степени?", "acceptedAnswer": {"@type": "Answer", "text": "Используйте дробную степень: корень 4-й степени из 81 — это 81^(1/4) = 3, корень 5-й степени из 32 — 32^(1/5) = 2."}}, {"@type": "Question", "name": "Почему появляется «Ошибка»?", "acceptedAnswer": {"@type": "Answer", "text": "Выражение не определено или не завершено: деление на ноль, tan(90°), квадратный корень из отрицательного числа или логарифм нуля."}}, {"@type": "Question", "name": "Как округлить 12 345,678 до 3 значащих цифр?", "acceptedAnswer": {"@type": "Answer", "text": "Оставьте первые три цифры и округлите: 12 300, в научной записи 1,23 × 10⁴."}}]}</script>
 </body>
 </html>

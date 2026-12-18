@@ -176,6 +176,26 @@
   <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Needed semester GPA = (target × (completed + new hours) − current GPA × completed hours) ÷ new hours. Example: 3.80 after 60 h, 15 h this semester, target 4.00 → you need 4.80 out of 5.</span></p>
 </div>
 
+<!--fgx-->
+<div class="calc" id="fgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Final Exam Grade Needed</h2></div>
+  <p class="desc">What score do you need on the final to reach your target course grade?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fgxC">Current grade before the final (%)</label><input id="fgxC" type="number" step="any" min="0" value="82" inputmode="decimal"></div>
+    <div class="field"><label for="fgxW">Weight of the final exam (%)</label><input id="fgxW" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fgxT">Target course grade (%)</label><input id="fgxT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Score needed on the final</span><span class="big" id="fgxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Course grade with 100 % on the final</span><b id="fgxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Course grade with 0 % on the final</span><b id="fgxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">How it works:</b> <span>Needed = (target − current × (1 − weight)) ÷ weight. A result above 100 % means the target is out of reach with this final alone; below 0 % means you have already secured it.</span></p>
+</div>
+<!--/fgx-->
+
   <div hidden><span data-tr="ugHu">h</span><span data-tr="ugR1">Excellent</span><span data-tr="ugR2">Very Good</span><span data-tr="ugR3">Good</span><span data-tr="ugR4">Pass</span><span data-tr="ugR0">Below Pass</span><span data-tr="ugRNA">Depends on your faculty’s regulations</span><span data-tr="ugNAp">Exceptional</span><span data-tr="ugNA">Excellent</span><span data-tr="ugNBp">Superior</span><span data-tr="ugNB">Very Good</span><span data-tr="ugNCp">Above Average</span><span data-tr="ugNC">Good</span><span data-tr="ugNDp">High Pass</span><span data-tr="ugND">Pass</span><span data-tr="ugNF">Fail</span><span data-tr="utOk">Possible this semester ✓</span><span data-tr="utNo">Not possible this semester — the maximum is not enough</span><span data-tr="utSure">Already secured — even the lowest grades keep you at the target</span></div>
 <article class="article"><div class="article-body">
   <h2>How University GPA Is Calculated</h2>
@@ -216,6 +236,7 @@
   <div class="faq-item"><div class="faq-q">How do I convert a GPA from 5 to 4?</div><div class="faq-a">On the Saudi tables every grade is worth exactly 1 point less out of 4 than out of 5, so a cumulative GPA out of 4 is the GPA out of 5 minus 1 (for example 4.02 → 3.02).</div></div>
   <div class="faq-item"><div class="faq-q">Does a failed course count in the GPA?</div><div class="faq-a">Yes. An F counts with its hours: 1 point out of 5 or 0 out of 4 on the Saudi scales and 0 on the Egyptian scale, which lowers the average.</div></div>
   <div class="faq-item"><div class="faq-q">Is this the official GPA of my university?</div><div class="faq-a">It uses the published tables, but your university’s system is the official record. Rules for repeated courses and bands can differ between universities.</div></div>
+  <div class="faq-item"><div class="faq-q">What do I need on my final to get an 85?</div><div class="faq-a">With 82 % now and a final worth 30 %: (85 − 82 × 0.7) ÷ 0.3 = 92 %. A perfect final would give 87.4 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Think a result is wrong? <a href="contact.html">Report it</a> — we check every report. · <a href="how-we-verify.html">How we test our calculators</a></p>
@@ -258,6 +279,6 @@
 <script defer src="related.js"></script>
 <script defer src="analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcrely.com/"},{"@type":"ListItem","position":2,"name":"University GPA Calculator (5.0 and 4.0 Scales)","item":"https://calcrely.com/gpa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"University GPA Calculator (5.0 and 4.0 Scales)","url":"https://calcrely.com/gpa-calculator.html","description":"GPA formula: Σ (grade points × credit hours) ÷ Σ hours. Semester and cumulative GPA with a grade-points table for Saudi 5.0/4.0 and Egyptian 4.0 scales.","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my cumulative GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each course’s grade points by its credit hours, add all the results from every semester and divide by the total credit hours."}}, {"@type": "Question", "name": "What is the difference between semester and cumulative GPA?", "acceptedAnswer": {"@type": "Answer", "text": "The semester GPA covers one semester only. The cumulative GPA covers all courses you have taken since you started."}}, {"@type": "Question", "name": "How do I convert a GPA from 5 to 4?", "acceptedAnswer": {"@type": "Answer", "text": "On the Saudi tables every grade is worth exactly 1 point less out of 4 than out of 5, so a cumulative GPA out of 4 is the GPA out of 5 minus 1 (for example 4.02 → 3.02)."}}, {"@type": "Question", "name": "Does a failed course count in the GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An F counts with its hours: 1 point out of 5 or 0 out of 4 on the Saudi scales and 0 on the Egyptian scale, which lowers the average."}}, {"@type": "Question", "name": "Is this the official GPA of my university?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the published tables, but your university’s system is the official record. Rules for repeated courses and bands can differ between universities."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate my cumulative GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply each course’s grade points by its credit hours, add all the results from every semester and divide by the total credit hours."}}, {"@type": "Question", "name": "What is the difference between semester and cumulative GPA?", "acceptedAnswer": {"@type": "Answer", "text": "The semester GPA covers one semester only. The cumulative GPA covers all courses you have taken since you started."}}, {"@type": "Question", "name": "How do I convert a GPA from 5 to 4?", "acceptedAnswer": {"@type": "Answer", "text": "On the Saudi tables every grade is worth exactly 1 point less out of 4 than out of 5, so a cumulative GPA out of 4 is the GPA out of 5 minus 1 (for example 4.02 → 3.02)."}}, {"@type": "Question", "name": "Does a failed course count in the GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An F counts with its hours: 1 point out of 5 or 0 out of 4 on the Saudi scales and 0 on the Egyptian scale, which lowers the average."}}, {"@type": "Question", "name": "Is this the official GPA of my university?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the published tables, but your university’s system is the official record. Rules for repeated courses and bands can differ between universities."}}, {"@type": "Question", "name": "What do I need on my final to get an 85?", "acceptedAnswer": {"@type": "Answer", "text": "With 82 % now and a final worth 30 %: (85 − 82 × 0.7) ÷ 0.3 = 92 %. A perfect final would give 87.4 %."}}]}</script>
 </body>
 </html>

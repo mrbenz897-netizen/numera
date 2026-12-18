@@ -181,6 +181,26 @@
   <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Fórmula prismoidal: V = profundidad ÷ 6 × (área de fondo + 4 × área media + área superior). Ejemplo: fondo 12 × 10 m, profundidad 3 m, talud 0,5 : 1 → arriba 15 × 13 m, volumen 468 m³.</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Talud: proyección, longitud y ángulo</h2></div>
+  <p class="desc">Para un talud de 1 vertical por n horizontal: proyección horizontal, longitud del talud, ángulo y pendiente.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">Altura del talud (m)</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">Relación n (1 V : n H)</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Proyección horizontal (m)</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>Longitud del talud (m)</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ángulo con la horizontal</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>Pendiente</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Cómo se calcula:</b> <span>Proyección = altura × n; longitud = altura × √(1 + n²); ángulo = arctan(1 ÷ n); pendiente = 100 ÷ n %. Un talud 1:1,5 tiene unos 33,7°; en suelos sueltos se usan 1:2 o 1:3.</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">viajes</span><span data-tr="cfSurplus">Sobrante a retirar:</span><span data-tr="cfShort">Faltante a traer:</span><span data-tr="cfEven">Equilibrado (sin aporte ni retiro)</span><span data-tr="cfPts">puntos</span></div>
 <article class="article"><div class="article-body">
   <h2>Cómo se calcula el corte y relleno</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">¿Cuántos viajes de camión necesito?</div><div class="faq-a">Divide el volumen suelto entre la capacidad del camión y redondea hacia arriba. 262,5 m³ sueltos en camiones de 10 m³ = 27 viajes.</div></div>
   <div class="faq-item"><div class="faq-q">¿Cómo calculo una zanja con taludes?</div><div class="faq-a">Volumen = largo × (ancho de fondo + talud × profundidad) × profundidad, donde el talud es la distancia horizontal por cada metro de profundidad en cada lado.</div></div>
   <div class="faq-item"><div class="faq-q">¿Qué fórmula se usa para la excavación?</div><div class="faq-a">La fórmula prismoidal V = h/6 × (A1 + 4 Am + A2), exacta para una excavación con taludes planos.</div></div>
+  <div class="faq-item"><div class="faq-q">¿Cuánto ocupa un talud 1:1,5 de 3 m de altura?</div><div class="faq-a">4,5 m en horizontal, con una longitud de unos 5,41 m y un ángulo de 33,7°.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">¿Crees que un resultado es incorrecto? <a href="contact.html">Avísanos</a>: revisamos cada aviso. · <a href="how-we-verify.html">Cómo probamos nuestras calculadoras</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://calcrely.com/es/"},{"@type":"ListItem","position":2,"name":"Calculadora de corte, relleno y excavación (movimiento de tierras)","item":"https://calcrely.com/es/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculadora de corte, relleno y excavación (movimiento de tierras)","url":"https://calcrely.com/es/cut-fill-calculator.html","description":"Calculadora gratis de movimiento de tierras: corte y relleno con cotas y cota de proyecto, volumen de zanjas y excavaciones con taludes, abundamiento.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el corte y relleno?", "acceptedAnswer": {"@type": "Answer", "text": "Compara cada cota del terreno con la de proyecto, suma por separado las diferencias positivas (corte) y negativas (relleno) y multiplica cada suma por el área que representa cada punto."}}, {"@type": "Question", "name": "¿Qué es el factor de abundamiento?", "acceptedAnswer": {"@type": "Answer", "text": "El aumento de volumen de la tierra al excavarla: alrededor de 10–15 % en arena, 20–30 % en tierra común, 30–40 % en arcilla y 50–80 % en roca."}}, {"@type": "Question", "name": "¿Cuántos viajes de camión necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el volumen suelto entre la capacidad del camión y redondea hacia arriba. 262,5 m³ sueltos en camiones de 10 m³ = 27 viajes."}}, {"@type": "Question", "name": "¿Cómo calculo una zanja con taludes?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen = largo × (ancho de fondo + talud × profundidad) × profundidad, donde el talud es la distancia horizontal por cada metro de profundidad en cada lado."}}, {"@type": "Question", "name": "¿Qué fórmula se usa para la excavación?", "acceptedAnswer": {"@type": "Answer", "text": "La fórmula prismoidal V = h/6 × (A1 + 4 Am + A2), exacta para una excavación con taludes planos."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se calcula el corte y relleno?", "acceptedAnswer": {"@type": "Answer", "text": "Compara cada cota del terreno con la de proyecto, suma por separado las diferencias positivas (corte) y negativas (relleno) y multiplica cada suma por el área que representa cada punto."}}, {"@type": "Question", "name": "¿Qué es el factor de abundamiento?", "acceptedAnswer": {"@type": "Answer", "text": "El aumento de volumen de la tierra al excavarla: alrededor de 10–15 % en arena, 20–30 % en tierra común, 30–40 % en arcilla y 50–80 % en roca."}}, {"@type": "Question", "name": "¿Cuántos viajes de camión necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Divide el volumen suelto entre la capacidad del camión y redondea hacia arriba. 262,5 m³ sueltos en camiones de 10 m³ = 27 viajes."}}, {"@type": "Question", "name": "¿Cómo calculo una zanja con taludes?", "acceptedAnswer": {"@type": "Answer", "text": "Volumen = largo × (ancho de fondo + talud × profundidad) × profundidad, donde el talud es la distancia horizontal por cada metro de profundidad en cada lado."}}, {"@type": "Question", "name": "¿Qué fórmula se usa para la excavación?", "acceptedAnswer": {"@type": "Answer", "text": "La fórmula prismoidal V = h/6 × (A1 + 4 Am + A2), exacta para una excavación con taludes planos."}}, {"@type": "Question", "name": "¿Cuánto ocupa un talud 1:1,5 de 3 m de altura?", "acceptedAnswer": {"@type": "Answer", "text": "4,5 m en horizontal, con una longitud de unos 5,41 m y un ángulo de 33,7°."}}]}</script>
 </body>
 </html>

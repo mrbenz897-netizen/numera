@@ -175,6 +175,26 @@
   <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>GPA semestral necessário = (meta × (horas concluídas + novas) − GPA atual × horas concluídas) ÷ horas novas. Exemplo: 3,80 após 60 h, 15 h neste semestre, meta 4,00 → você precisa de 4,80 de 5.</span></p>
 </div>
 
+<!--fgx-->
+<div class="calc" id="fgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Nota necessária na prova final</h2></div>
+  <p class="desc">Que nota você precisa na prova final para atingir a meta da disciplina?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fgxC">Nota atual antes da final (%)</label><input id="fgxC" type="number" step="any" min="0" value="82" inputmode="decimal"></div>
+    <div class="field"><label for="fgxW">Peso da prova final (%)</label><input id="fgxW" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fgxT">Meta da disciplina (%)</label><input id="fgxT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Nota necessária na final</span><span class="big" id="fgxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nota da disciplina com 100 % na final</span><b id="fgxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Nota da disciplina com 0 % na final</span><b id="fgxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Como é calculado:</b> <span>Necessária = (meta − atual × (1 − peso)) ÷ peso. Acima de 100 % a meta não é alcançável só com a final; abaixo de 0 %, já está garantida.</span></p>
+</div>
+<!--/fgx-->
+
   <div hidden><span data-tr="ugHu">h</span><span data-tr="ugR1">Excelente</span><span data-tr="ugR2">Muito bom</span><span data-tr="ugR3">Bom</span><span data-tr="ugR4">Aprovado</span><span data-tr="ugR0">Abaixo de aprovado</span><span data-tr="ugRNA">Depende do regulamento da sua faculdade</span><span data-tr="ugNAp">Excepcional</span><span data-tr="ugNA">Excelente</span><span data-tr="ugNBp">Muito bom alto</span><span data-tr="ugNB">Muito bom</span><span data-tr="ugNCp">Bom alto</span><span data-tr="ugNC">Bom</span><span data-tr="ugNDp">Aprovado alto</span><span data-tr="ugND">Aprovado</span><span data-tr="ugNF">Reprovado</span><span data-tr="utOk">Possível neste semestre ✓</span><span data-tr="utNo">Não é possível neste semestre — nem a nota máxima basta</span><span data-tr="utSure">Já garantido — até as notas mais baixas mantêm você na meta</span></div>
 <article class="article"><div class="article-body">
   <h2>Como o GPA é calculado</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">Como converto um GPA de 5 para 4?</div><div class="faq-a">Nas tabelas sauditas cada nota vale exatamente 1 ponto a menos de 4 do que de 5, então o GPA de 4 é o GPA de 5 menos 1 (por exemplo 4,02 → 3,02).</div></div>
   <div class="faq-item"><div class="faq-q">Uma disciplina reprovada conta no GPA?</div><div class="faq-a">Sim. Um F conta com suas horas: 1 ponto de 5 ou 0 de 4 na Arábia Saudita e 0 no Egito, o que reduz a média.</div></div>
   <div class="faq-item"><div class="faq-q">É o GPA oficial da minha universidade?</div><div class="faq-a">A calculadora usa as tabelas publicadas, mas o sistema da sua universidade é o registro oficial. Regras de disciplinas repetidas e faixas podem variar.</div></div>
+  <div class="faq-item"><div class="faq-q">Quanto preciso na final para ficar com 85?</div><div class="faq-a">Com 82 % atuais e final valendo 30 %: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Uma final perfeita daria 87,4 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Acha que um resultado está errado? <a href="contact.html">Avise-nos</a> — analisamos cada aviso. · <a href="how-we-verify.html">Como testamos as nossas calculadoras</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://calcrely.com/pt/"},{"@type":"ListItem","position":2,"name":"Calculadora de GPA universitário (escalas 4,0 e 5,0)","item":"https://calcrely.com/pt/gpa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"Calculadora de GPA universitário (escalas 4,0 e 5,0)","url":"https://calcrely.com/pt/gpa-calculator.html","description":"Fórmula do GPA: Σ (pontos × créditos) ÷ Σ créditos. GPA semestral e acumulado com tabela de pontos por nota (escalas sauditas 5 e 4, Egito 4). Grátis.","inLanguage":"pt","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo meu GPA acumulado?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique os pontos de cada disciplina pelas horas-crédito, some todos os resultados de todos os semestres e divida pelo total de horas."}}, {"@type": "Question", "name": "Qual a diferença entre GPA semestral e acumulado?", "acceptedAnswer": {"@type": "Answer", "text": "O GPA semestral é de um único semestre; o acumulado inclui todas as disciplinas cursadas desde o início."}}, {"@type": "Question", "name": "Como converto um GPA de 5 para 4?", "acceptedAnswer": {"@type": "Answer", "text": "Nas tabelas sauditas cada nota vale exatamente 1 ponto a menos de 4 do que de 5, então o GPA de 4 é o GPA de 5 menos 1 (por exemplo 4,02 → 3,02)."}}, {"@type": "Question", "name": "Uma disciplina reprovada conta no GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Um F conta com suas horas: 1 ponto de 5 ou 0 de 4 na Arábia Saudita e 0 no Egito, o que reduz a média."}}, {"@type": "Question", "name": "É o GPA oficial da minha universidade?", "acceptedAnswer": {"@type": "Answer", "text": "A calculadora usa as tabelas publicadas, mas o sistema da sua universidade é o registro oficial. Regras de disciplinas repetidas e faixas podem variar."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como calculo meu GPA acumulado?", "acceptedAnswer": {"@type": "Answer", "text": "Multiplique os pontos de cada disciplina pelas horas-crédito, some todos os resultados de todos os semestres e divida pelo total de horas."}}, {"@type": "Question", "name": "Qual a diferença entre GPA semestral e acumulado?", "acceptedAnswer": {"@type": "Answer", "text": "O GPA semestral é de um único semestre; o acumulado inclui todas as disciplinas cursadas desde o início."}}, {"@type": "Question", "name": "Como converto um GPA de 5 para 4?", "acceptedAnswer": {"@type": "Answer", "text": "Nas tabelas sauditas cada nota vale exatamente 1 ponto a menos de 4 do que de 5, então o GPA de 4 é o GPA de 5 menos 1 (por exemplo 4,02 → 3,02)."}}, {"@type": "Question", "name": "Uma disciplina reprovada conta no GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Um F conta com suas horas: 1 ponto de 5 ou 0 de 4 na Arábia Saudita e 0 no Egito, o que reduz a média."}}, {"@type": "Question", "name": "É o GPA oficial da minha universidade?", "acceptedAnswer": {"@type": "Answer", "text": "A calculadora usa as tabelas publicadas, mas o sistema da sua universidade é o registro oficial. Regras de disciplinas repetidas e faixas podem variar."}}, {"@type": "Question", "name": "Quanto preciso na final para ficar com 85?", "acceptedAnswer": {"@type": "Answer", "text": "Com 82 % atuais e final valendo 30 %: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Uma final perfeita daria 87,4 %."}}]}</script>
 </body>
 </html>

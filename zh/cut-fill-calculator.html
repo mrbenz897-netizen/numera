@@ -181,6 +181,26 @@
   <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>拟柱体公式：V = 深度 ÷ 6 ×（坑底面积 + 4 × 中截面面积 + 坑口面积）。示例：坑底 12 × 10 m、深 3 m、放坡 0.5 → 坑口 15 × 13 m，体积 468 m³。</span></p>
 </div>
 
+<!--cfx-->
+<div class="calc" id="cfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>边坡：水平距离、坡长与坡角</h2></div>
+  <p class="desc">对于 1（竖向）: n（水平）的填挖边坡，计算水平距离、坡长、坡角和坡度。</p>
+  <div class="calc-grid">
+    <div class="field"><label for="cfxH">边坡高度（米）</label><input id="cfxH" type="number" step="any" min="0" value="3" inputmode="decimal"></div>
+    <div class="field"><label for="cfxN">坡率 n（1 : n）</label><input id="cfxN" type="number" step="any" min="0" value="1.5" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">水平距离（米）</span><span class="big" id="cfxR" dir="ltr">—</span></div>
+    <div class="rrow"><span>坡长（米）</span><b id="cfxL" dir="ltr">—</b></div>
+    <div class="rrow"><span>与水平面夹角</span><b id="cfxA" dir="ltr">—</b></div>
+    <div class="rrow"><span>坡度</span><b id="cfxG" dir="ltr">—</b></div>
+    <p class="b3-msg" id="cfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>水平距离 = 高度 × n；坡长 = 高度 × √(1 + n²)；坡角 = arctan(1 ÷ n)；坡度 = 100 ÷ n %。1:1.5 约为 33.7°；松散土常用 1:2 或 1:3。</span></p>
+</div>
+<!--/cfx-->
+
   <div hidden><span data-tr="btTrucks">车</span><span data-tr="cfSurplus">余土外运：</span><span data-tr="cfShort">缺土需外购：</span><span data-tr="cfEven">挖填平衡（无需外运或外购）</span><span data-tr="cfPts">个点</span></div>
 <article class="article"><div class="article-body">
   <h2>挖填方计算原理</h2>
@@ -215,6 +235,7 @@
   <div class="faq-item"><div class="faq-q">需要多少车次？</div><div class="faq-a">松方体积除以每车容量并向上取整。262.5 m³ 松方、每车 10 m³ = 27 车。</div></div>
   <div class="faq-item"><div class="faq-q">放坡沟槽怎么算？</div><div class="faq-a">体积 = 长 ×（槽底宽 + 放坡系数 × 深度）× 深度，放坡系数为每侧每 1 m 深度的水平距离。</div></div>
   <div class="faq-item"><div class="faq-q">基坑用什么公式？</div><div class="faq-a">拟柱体公式 V = h/6 ×（A1 + 4Am + A2），对直线放坡的基坑是精确的。</div></div>
+  <div class="faq-item"><div class="faq-q">高 3 米、坡率 1:1.5 的边坡水平延伸多远？</div><div class="faq-a">水平 4.5 米，坡长约 5.41 米，坡角 33.7°。</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">觉得结果有误？<a href="contact.html">告诉我们</a>——每条反馈我们都会核查。 · <a href="how-we-verify.html">我们如何测试计算器</a></p>
@@ -257,6 +278,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://calcrely.com/zh/"},{"@type":"ListItem","position":2,"name":"土方挖填与开挖计算器","item":"https://calcrely.com/zh/cut-fill-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"土方挖填与开挖计算器","url":"https://calcrely.com/zh/cut-fill-calculator.html","description":"免费土方计算器：根据地面高程点和设计标高计算挖方和填方，基槽和放坡基坑开挖量，考虑松散系数和压实系数，给出余土或缺土及运输车次。","inLanguage":"zh","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "挖方和填方怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "把每个原地面高程与设计标高比较，正差（挖方）和负差（填方）分别相加，再乘以每个点代表的面积。"}}, {"@type": "Question", "name": "土的松散系数是多少？", "acceptedAnswer": {"@type": "Answer", "text": "开挖后体积增加：砂约 10%–15%，普通土 20%–30%，黏土 30%–40%，岩石 50%–80%。"}}, {"@type": "Question", "name": "需要多少车次？", "acceptedAnswer": {"@type": "Answer", "text": "松方体积除以每车容量并向上取整。262.5 m³ 松方、每车 10 m³ = 27 车。"}}, {"@type": "Question", "name": "放坡沟槽怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "体积 = 长 ×（槽底宽 + 放坡系数 × 深度）× 深度，放坡系数为每侧每 1 m 深度的水平距离。"}}, {"@type": "Question", "name": "基坑用什么公式？", "acceptedAnswer": {"@type": "Answer", "text": "拟柱体公式 V = h/6 ×（A1 + 4Am + A2），对直线放坡的基坑是精确的。"}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "挖方和填方怎么计算？", "acceptedAnswer": {"@type": "Answer", "text": "把每个原地面高程与设计标高比较，正差（挖方）和负差（填方）分别相加，再乘以每个点代表的面积。"}}, {"@type": "Question", "name": "土的松散系数是多少？", "acceptedAnswer": {"@type": "Answer", "text": "开挖后体积增加：砂约 10%–15%，普通土 20%–30%，黏土 30%–40%，岩石 50%–80%。"}}, {"@type": "Question", "name": "需要多少车次？", "acceptedAnswer": {"@type": "Answer", "text": "松方体积除以每车容量并向上取整。262.5 m³ 松方、每车 10 m³ = 27 车。"}}, {"@type": "Question", "name": "放坡沟槽怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "体积 = 长 ×（槽底宽 + 放坡系数 × 深度）× 深度，放坡系数为每侧每 1 m 深度的水平距离。"}}, {"@type": "Question", "name": "基坑用什么公式？", "acceptedAnswer": {"@type": "Answer", "text": "拟柱体公式 V = h/6 ×（A1 + 4Am + A2），对直线放坡的基坑是精确的。"}}, {"@type": "Question", "name": "高 3 米、坡率 1:1.5 的边坡水平延伸多远？", "acceptedAnswer": {"@type": "Answer", "text": "水平 4.5 米，坡长约 5.41 米，坡角 33.7°。"}}]}</script>
 </body>
 </html>

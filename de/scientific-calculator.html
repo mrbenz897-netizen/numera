@@ -120,6 +120,25 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Der Rechner beachtet die übliche Rechenreihenfolge: zuerst Klammern, dann Funktionen und Potenzen (^), dann Punkt- vor Strichrechnung. 2 + 3 × 4 = 14, aber (2 + 3) × 4 = 20. Der Tangens von 90° ist nicht definiert und ergibt Fehler.</span></p>
 </div>
 
+<!--sfx-->
+<div class="calc" id="sfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Signifikante Stellen und wissenschaftliche Schreibweise</h2></div>
+  <p class="desc">Eine Zahl auf gewünschte signifikante Stellen runden und in wissenschaftlicher Schreibweise angeben.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfxX">Zahl</label><input id="sfxX" type="number" step="any" value="12345.678"></div>
+    <div class="field"><label for="sfxS">Signifikante Stellen (1–15)</label><input id="sfxS" type="number" step="1" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Wissenschaftliche Schreibweise</span><span class="big" id="sfxE" dir="ltr">—</span></div>
+    <div class="rrow"><span>Gerundete Zahl</span><b id="sfxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Größenordnung (Zehnerpotenz)</span><b id="sfxO" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Signifikante Stellen zählen ab der ersten Ziffer ungleich null. Die Zahl wird auf so viele Stellen gerundet und als m × 10ⁿ mit 1 ≤ |m| < 10 geschrieben.</span></p>
+</div>
+<!--/sfx-->
+
 <article class="article"><div class="article-body">
   <h2>So benutzen Sie den Taschenrechner</h2>
   <p>Geben Sie den ganzen Ausdruck ein und drücken Sie <b>=</b>. Funktionstasten wie <b>sin</b>, <b>log</b> oder <b>√</b> fügen die Funktion mit einer öffnenden Klammer ein — Zahl tippen und Klammer schließen, zum Beispiel <code>sin(30)</code> oder <code>√(2)</code>. Eine letzte schließende Klammer und das Malzeichen vor Klammern und Konstanten dürfen fehlen: <code>2π</code> und <code>3(4+1)</code> funktionieren. <b>Ans</b> übernimmt das letzte Ergebnis, <b>⌫</b> löscht ein Zeichen und <b>AC</b> alles. Am Computer tippen Sie einfach auf der Tastatur und drücken Enter. Dezimalzahlen geben Sie mit Punkt ein (2.5) — ein Komma wird automatisch als Dezimaltrennzeichen erkannt.</p>
@@ -172,6 +191,7 @@
   <div class="faq-item"><div class="faq-q">Was ist der Unterschied zwischen log und ln?</div><div class="faq-a">log ist der dekadische Logarithmus zur Basis 10, ln der natürliche Logarithmus zur Basis e ≈ 2,71828. log(100) = 2, ln(100) ≈ 4,605.</div></div>
   <div class="faq-item"><div class="faq-q">Wie berechne ich die n-te Wurzel?</div><div class="faq-a">Mit einer gebrochenen Potenz: Die 4. Wurzel aus 81 ist 81^(1/4) = 3, die 5. Wurzel aus 32 ist 32^(1/5) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Warum erscheint Fehler?</div><div class="faq-a">Der Ausdruck ist nicht definiert oder unvollständig — etwa Division durch null, tan(90°), die Wurzel aus einer negativen Zahl oder der Logarithmus von null.</div></div>
+  <div class="faq-item"><div class="faq-q">Wie runde ich 12.345,678 auf 3 signifikante Stellen?</div><div class="faq-a">Die ersten drei Ziffern behalten und runden: 12.300, wissenschaftlich 1,23 × 10⁴.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -214,6 +234,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"Wissenschaftlicher Taschenrechner","item":"https://calcrely.com/de/scientific-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Wissenschaftlicher Taschenrechner","url":"https://calcrely.com/de/scientific-calculator.html","description":"Kostenloser wissenschaftlicher Taschenrechner online: sin, cos, tan in Grad oder Bogenmaß, Logarithmus, Potenzen, Wurzeln, Fakultät, π und e.","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Taschenrechner kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Er läuft vollständig im Browser, ohne Download und ohne Anmeldung — auf Handy, Tablet und Computer."}}, {"@type": "Question", "name": "Warum ergibt sin(30) nicht 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Prüfen Sie die Winkeleinheit. Im Bogenmaß bedeutet sin(30) 30 rad und ergibt etwa −0,988. Stellen Sie auf Grad (DEG) um, dann erhalten Sie 0,5."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen log und ln?", "acceptedAnswer": {"@type": "Answer", "text": "log ist der dekadische Logarithmus zur Basis 10, ln der natürliche Logarithmus zur Basis e ≈ 2,71828. log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Wie berechne ich die n-te Wurzel?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer gebrochenen Potenz: Die 4. Wurzel aus 81 ist 81^(1/4) = 3, die 5. Wurzel aus 32 ist 32^(1/5) = 2."}}, {"@type": "Question", "name": "Warum erscheint Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "Der Ausdruck ist nicht definiert oder unvollständig — etwa Division durch null, tan(90°), die Wurzel aus einer negativen Zahl oder der Logarithmus von null."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist der Taschenrechner kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Er läuft vollständig im Browser, ohne Download und ohne Anmeldung — auf Handy, Tablet und Computer."}}, {"@type": "Question", "name": "Warum ergibt sin(30) nicht 0,5?", "acceptedAnswer": {"@type": "Answer", "text": "Prüfen Sie die Winkeleinheit. Im Bogenmaß bedeutet sin(30) 30 rad und ergibt etwa −0,988. Stellen Sie auf Grad (DEG) um, dann erhalten Sie 0,5."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen log und ln?", "acceptedAnswer": {"@type": "Answer", "text": "log ist der dekadische Logarithmus zur Basis 10, ln der natürliche Logarithmus zur Basis e ≈ 2,71828. log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Wie berechne ich die n-te Wurzel?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer gebrochenen Potenz: Die 4. Wurzel aus 81 ist 81^(1/4) = 3, die 5. Wurzel aus 32 ist 32^(1/5) = 2."}}, {"@type": "Question", "name": "Warum erscheint Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "Der Ausdruck ist nicht definiert oder unvollständig — etwa Division durch null, tan(90°), die Wurzel aus einer negativen Zahl oder der Logarithmus von null."}}, {"@type": "Question", "name": "Wie runde ich 12.345,678 auf 3 signifikante Stellen?", "acceptedAnswer": {"@type": "Answer", "text": "Die ersten drei Ziffern behalten und runden: 12.300, wissenschaftlich 1,23 × 10⁴."}}]}</script>
 </body>
 </html>

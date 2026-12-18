@@ -120,6 +120,25 @@
   <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>La calculatrice respecte les priorités opératoires : parenthèses d’abord, puis fonctions et puissances (^), puis multiplications et divisions, enfin additions et soustractions. 2 + 3 × 4 = 14, mais (2 + 3) × 4 = 20. La tangente de 90° n’est pas définie et affiche Erreur.</span></p>
 </div>
 
+<!--sfx-->
+<div class="calc" id="sfx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Chiffres significatifs et notation scientifique</h2></div>
+  <p class="desc">Arrondissez un nombre au nombre de chiffres significatifs voulu et écrivez-le en notation scientifique.</p>
+  <div class="calc-grid">
+    <div class="field"><label for="sfxX">Nombre</label><input id="sfxX" type="number" step="any" value="12345.678"></div>
+    <div class="field"><label for="sfxS">Chiffres significatifs (1 à 15)</label><input id="sfxS" type="number" step="1" min="0" value="3" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Notation scientifique</span><span class="big" id="sfxE" dir="ltr">—</span></div>
+    <div class="rrow"><span>Nombre arrondi</span><b id="sfxR" dir="ltr">—</b></div>
+    <div class="rrow"><span>Ordre de grandeur (puissance de 10)</span><b id="sfxO" dir="ltr">—</b></div>
+    <p class="b3-msg" id="sfxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">Mode de calcul :</b> <span>Les chiffres significatifs se comptent à partir du premier chiffre non nul. Le nombre est arrondi à ce nombre de chiffres puis écrit m × 10ⁿ avec 1 ≤ |m| < 10.</span></p>
+</div>
+<!--/sfx-->
+
 <article class="article"><div class="article-body">
   <h2>Comment utiliser la calculatrice scientifique</h2>
   <p>Tapez l’expression complète et appuyez sur <b>=</b>. Les touches de fonction comme <b>sin</b>, <b>log</b> ou <b>√</b> insèrent la fonction avec une parenthèse ouvrante : tapez le nombre et fermez la parenthèse, par exemple <code>sin(30)</code> ou <code>√(2)</code>. La dernière parenthèse fermante et le signe × devant une parenthèse ou une constante peuvent être omis : <code>2π</code> et <code>3(4+1)</code> fonctionnent. <b>Ans</b> reprend le dernier résultat, <b>⌫</b> efface un caractère et <b>AC</b> efface tout. Sur ordinateur, tapez simplement au clavier et appuyez sur Entrée. Une virgule est acceptée comme séparateur décimal.</p>
@@ -172,6 +191,7 @@
   <div class="faq-item"><div class="faq-q">Quelle différence entre log et ln ?</div><div class="faq-a">log est le logarithme décimal (base 10), ln le logarithme népérien (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605.</div></div>
   <div class="faq-item"><div class="faq-q">Comment calculer une racine n-ième ?</div><div class="faq-a">Utilisez une puissance fractionnaire : la racine 4e de 81 est 81^(1/4) = 3, la racine 5e de 32 est 32^(1/5) = 2.</div></div>
   <div class="faq-item"><div class="faq-q">Pourquoi s’affiche Erreur ?</div><div class="faq-a">L’expression n’est pas définie ou est incomplète : division par zéro, tan(90°), racine carrée d’un nombre négatif ou logarithme de zéro.</div></div>
+  <div class="faq-item"><div class="faq-q">Comment arrondir 12 345,678 à 3 chiffres significatifs ?</div><div class="faq-a">On garde les trois premiers chiffres et on arrondit : 12 300, soit 1,23 × 10⁴ en notation scientifique.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Un résultat vous semble faux ? <a href="contact.html">Signalez-le</a> — nous examinons chaque signalement. · <a href="how-we-verify.html">Comment nous testons nos calculateurs</a></p>
@@ -214,6 +234,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://calcrely.com/fr/"},{"@type":"ListItem","position":2,"name":"Calculatrice scientifique","item":"https://calcrely.com/fr/scientific-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-11","name":"Calculatrice scientifique","url":"https://calcrely.com/fr/scientific-calculator.html","description":"Calculatrice scientifique gratuite en ligne : trigonométrie en degrés ou radians, logarithmes, puissances, racines, factorielle, π et e.","inLanguage":"fr","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cette calculatrice scientifique est-elle gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Elle fonctionne entièrement dans votre navigateur, sans téléchargement ni inscription, sur téléphone, tablette et ordinateur."}}, {"@type": "Question", "name": "Pourquoi sin(30) ne donne pas 0,5 ?", "acceptedAnswer": {"@type": "Answer", "text": "Vérifiez l’unité d’angle. En radians, sin(30) signifie 30 rad et donne environ −0,988. Passez en degrés (DEG) pour obtenir 0,5."}}, {"@type": "Question", "name": "Quelle différence entre log et ln ?", "acceptedAnswer": {"@type": "Answer", "text": "log est le logarithme décimal (base 10), ln le logarithme népérien (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Comment calculer une racine n-ième ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez une puissance fractionnaire : la racine 4e de 81 est 81^(1/4) = 3, la racine 5e de 32 est 32^(1/5) = 2."}}, {"@type": "Question", "name": "Pourquoi s’affiche Erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "L’expression n’est pas définie ou est incomplète : division par zéro, tan(90°), racine carrée d’un nombre négatif ou logarithme de zéro."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cette calculatrice scientifique est-elle gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Elle fonctionne entièrement dans votre navigateur, sans téléchargement ni inscription, sur téléphone, tablette et ordinateur."}}, {"@type": "Question", "name": "Pourquoi sin(30) ne donne pas 0,5 ?", "acceptedAnswer": {"@type": "Answer", "text": "Vérifiez l’unité d’angle. En radians, sin(30) signifie 30 rad et donne environ −0,988. Passez en degrés (DEG) pour obtenir 0,5."}}, {"@type": "Question", "name": "Quelle différence entre log et ln ?", "acceptedAnswer": {"@type": "Answer", "text": "log est le logarithme décimal (base 10), ln le logarithme népérien (base e ≈ 2,71828). log(100) = 2, ln(100) ≈ 4,605."}}, {"@type": "Question", "name": "Comment calculer une racine n-ième ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez une puissance fractionnaire : la racine 4e de 81 est 81^(1/4) = 3, la racine 5e de 32 est 32^(1/5) = 2."}}, {"@type": "Question", "name": "Pourquoi s’affiche Erreur ?", "acceptedAnswer": {"@type": "Answer", "text": "L’expression n’est pas définie ou est incomplète : division par zéro, tan(90°), racine carrée d’un nombre négatif ou logarithme de zéro."}}, {"@type": "Question", "name": "Comment arrondir 12 345,678 à 3 chiffres significatifs ?", "acceptedAnswer": {"@type": "Answer", "text": "On garde les trois premiers chiffres et on arrondit : 12 300, soit 1,23 × 10⁴ en notation scientifique."}}]}</script>
 </body>
 </html>

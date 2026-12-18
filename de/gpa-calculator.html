@@ -175,6 +175,26 @@
   <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Benötigter Semester-GPA = (Ziel × (absolvierte + neue Stunden) − aktueller GPA × absolvierte Stunden) ÷ neue Stunden. Beispiel: 3,80 nach 60 h, 15 h in diesem Semester, Ziel 4,00 → Sie brauchen 4,80 von 5.</span></p>
 </div>
 
+<!--fgx-->
+<div class="calc" id="fgx">
+  <div class="calc-head"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 14 3 3-3 3"/></svg></div>
+  <h2>Nötige Note in der Abschlussprüfung</h2></div>
+  <p class="desc">Wie viele Prozent brauchen Sie in der Abschlussprüfung für Ihre Zielnote im Kurs?</p>
+  <div class="calc-grid">
+    <div class="field"><label for="fgxC">Aktueller Stand vor der Prüfung (%)</label><input id="fgxC" type="number" step="any" min="0" value="82" inputmode="decimal"></div>
+    <div class="field"><label for="fgxW">Gewicht der Abschlussprüfung (%)</label><input id="fgxW" type="number" step="any" min="0" value="30" inputmode="decimal"></div>
+    <div class="field"><label for="fgxT">Ziel für den Kurs (%)</label><input id="fgxT" type="number" step="any" min="0" value="85" inputmode="decimal"></div>
+  </div>
+  <div class="result">
+    <div class="rrow"><span style="font-weight:800;color:var(--ok)">Nötiges Ergebnis in der Prüfung</span><span class="big" id="fgxN" dir="ltr">—</span></div>
+    <div class="rrow"><span>Kursergebnis mit 100 % in der Prüfung</span><b id="fgxK" dir="ltr">—</b></div>
+    <div class="rrow"><span>Kursergebnis mit 0 % in der Prüfung</span><b id="fgxZ" dir="ltr">—</b></div>
+    <p class="b3-msg" id="fgxMsg" aria-live="polite"></p>
+  </div>
+  <p class="how"><b data-i18n="howLbl">So wird gerechnet:</b> <span>Nötig = (Ziel − aktuell × (1 − Gewicht)) ÷ Gewicht. Über 100 % ist das Ziel mit der Prüfung allein nicht erreichbar; unter 0 % ist es schon sicher.</span></p>
+</div>
+<!--/fgx-->
+
   <div hidden><span data-tr="ugHu">h</span><span data-tr="ugR1">Ausgezeichnet</span><span data-tr="ugR2">Sehr gut</span><span data-tr="ugR3">Gut</span><span data-tr="ugR4">Bestanden</span><span data-tr="ugR0">Unter Bestanden</span><span data-tr="ugRNA">Abhängig von der Prüfungsordnung Ihrer Fakultät</span><span data-tr="ugNAp">Hervorragend</span><span data-tr="ugNA">Ausgezeichnet</span><span data-tr="ugNBp">Sehr gut plus</span><span data-tr="ugNB">Sehr gut</span><span data-tr="ugNCp">Gut plus</span><span data-tr="ugNC">Gut</span><span data-tr="ugNDp">Bestanden plus</span><span data-tr="ugND">Bestanden</span><span data-tr="ugNF">Nicht bestanden</span><span data-tr="utOk">In diesem Semester möglich ✓</span><span data-tr="utNo">In diesem Semester nicht möglich — selbst die Bestnote reicht nicht</span><span data-tr="utSure">Bereits sicher — auch die niedrigsten Noten halten Sie beim Ziel</span></div>
 <article class="article"><div class="article-body">
   <h2>So wird der GPA berechnet</h2>
@@ -216,6 +236,7 @@
   <div class="faq-item"><div class="faq-q">Wie rechne ich einen GPA von 5 auf 4 um?</div><div class="faq-a">In den saudischen Tabellen ist jede Note von 4 genau 1 Punkt weniger wert als von 5; ein GPA von 4 ist also der GPA von 5 minus 1 (z. B. 4,02 → 3,02).</div></div>
   <div class="faq-item"><div class="faq-q">Zählt ein nicht bestandener Kurs im GPA?</div><div class="faq-a">Ja. Ein F zählt mit seinen Stunden: 1 Punkt von 5 bzw. 0 von 4 in Saudi-Arabien und 0 in Ägypten, was den Durchschnitt senkt.</div></div>
   <div class="faq-item"><div class="faq-q">Ist das der offizielle GPA meiner Universität?</div><div class="faq-a">Der Rechner nutzt die veröffentlichten Tabellen, maßgeblich ist aber das System Ihrer Universität. Regeln für Wiederholungen und Notengrenzen können abweichen.</div></div>
+  <div class="faq-item"><div class="faq-q">Was brauche ich in der Abschlussprüfung für 85 %?</div><div class="faq-a">Mit 82 % Stand und 30 % Prüfungsgewicht: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Eine perfekte Prüfung ergäbe 87,4 %.</div></div>
 </div>
 <!--/content-->
 <p class="t2-report">Ergebnis scheint falsch? <a href="contact.html">Melden Sie es</a> – wir prüfen jede Meldung. · <a href="how-we-verify.html">So testen wir unsere Rechner</a></p>
@@ -258,6 +279,6 @@
 <script defer src="/related.js"></script>
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json" id="t2ld">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://calcrely.com/de/"},{"@type":"ListItem","position":2,"name":"GPA-Rechner für Hochschulen (4,0- und 5,0-Skala)","item":"https://calcrely.com/de/gpa-calculator.html"}]},{"@type":"WebApplication","dateModified":"2026-12-16","name":"GPA-Rechner für Hochschulen (4,0- und 5,0-Skala)","url":"https://calcrely.com/de/gpa-calculator.html","description":"GPA-Formel: Σ (Notenpunkte × Credits) ÷ Σ Credits. Semester- und kumulierter GPA mit Notenpunkte-Tabelle (Saudi 5,0/4,0, Ägypten 4,0). Kostenlos.","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://calcrely.com/#org"}}]}</script>
-<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich meinen kumulativen GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Notenpunkte jedes Kurses mit seinen Credit Hours multiplizieren, alle Ergebnisse aller Semester addieren und durch die Gesamtstunden teilen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Semester- und kumulativem GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Der Semester-GPA gilt nur für ein Semester, der kumulative GPA für alle bisherigen Kurse."}}, {"@type": "Question", "name": "Wie rechne ich einen GPA von 5 auf 4 um?", "acceptedAnswer": {"@type": "Answer", "text": "In den saudischen Tabellen ist jede Note von 4 genau 1 Punkt weniger wert als von 5; ein GPA von 4 ist also der GPA von 5 minus 1 (z. B. 4,02 → 3,02)."}}, {"@type": "Question", "name": "Zählt ein nicht bestandener Kurs im GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ein F zählt mit seinen Stunden: 1 Punkt von 5 bzw. 0 von 4 in Saudi-Arabien und 0 in Ägypten, was den Durchschnitt senkt."}}, {"@type": "Question", "name": "Ist das der offizielle GPA meiner Universität?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner nutzt die veröffentlichten Tabellen, maßgeblich ist aber das System Ihrer Universität. Regeln für Wiederholungen und Notengrenzen können abweichen."}}]}</script>
+<script type="application/ld+json" id="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie berechne ich meinen kumulativen GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Notenpunkte jedes Kurses mit seinen Credit Hours multiplizieren, alle Ergebnisse aller Semester addieren und durch die Gesamtstunden teilen."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Semester- und kumulativem GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Der Semester-GPA gilt nur für ein Semester, der kumulative GPA für alle bisherigen Kurse."}}, {"@type": "Question", "name": "Wie rechne ich einen GPA von 5 auf 4 um?", "acceptedAnswer": {"@type": "Answer", "text": "In den saudischen Tabellen ist jede Note von 4 genau 1 Punkt weniger wert als von 5; ein GPA von 4 ist also der GPA von 5 minus 1 (z. B. 4,02 → 3,02)."}}, {"@type": "Question", "name": "Zählt ein nicht bestandener Kurs im GPA?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Ein F zählt mit seinen Stunden: 1 Punkt von 5 bzw. 0 von 4 in Saudi-Arabien und 0 in Ägypten, was den Durchschnitt senkt."}}, {"@type": "Question", "name": "Ist das der offizielle GPA meiner Universität?", "acceptedAnswer": {"@type": "Answer", "text": "Der Rechner nutzt die veröffentlichten Tabellen, maßgeblich ist aber das System Ihrer Universität. Regeln für Wiederholungen und Notengrenzen können abweichen."}}, {"@type": "Question", "name": "Was brauche ich in der Abschlussprüfung für 85 %?", "acceptedAnswer": {"@type": "Answer", "text": "Mit 82 % Stand und 30 % Prüfungsgewicht: (85 − 82 × 0,7) ÷ 0,3 = 92 %. Eine perfekte Prüfung ergäbe 87,4 %."}}]}</script>
 </body>
 </html>
