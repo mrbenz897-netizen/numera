@@ -58,6 +58,7 @@ def plan_slots(items, state, now):
                         out.add((slots[key], p))   # retry the same item inside its slot
                     continue
                 pool = [it for it in items if it.get('lang') == lang and it['at'] >= POOL_FROM
+                        and not (p == 'youtube' and it.get('youtube_long'))   # long videos keep their own time, never use a Shorts slot
                         and (p in it['platforms'] or POOL_ALIAS.get(p) in it['platforms'])
                         and not state.get(it['id'], {}).get(p, {}).get('ok')
                         and state.get(it['id'], {}).get(p, {}).get('tries', 0) < MAX_TRIES
@@ -669,7 +670,7 @@ def main():
         todo = []
         for p in list(it['platforms']) + [a for a, b in POOL_ALIAS.items() if b in it['platforms'] and a not in it['platforms']]:
             s0 = state.get(it['id'], {}).get(p, {})
-            if (it['lang'], p) in PLAN:
+            if (it['lang'], p) in PLAN and not (p == 'youtube' and it.get('youtube_long')):
                 recent = s0.get('ok') and (now - datetime.fromisoformat(s0['at'])) <= timedelta(hours=WINDOW_H)
                 if (it['id'], p) in chosen or recent:
                     todo.append(p)
