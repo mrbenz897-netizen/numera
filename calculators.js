@@ -155,12 +155,20 @@ function goldValue(){
   const purity = parseFloat($('gvPurity').value) / 100;
   // price basis: per troy ounce of 24K, per gram of 24K, or per gram of the chosen karat
   const basis = $('gvBasis') ? $('gvBasis').value : 'oz', price = get('gvPrice');
-  if(!(price > 0)){ ['gvPerGram','gvPure','gvValue'].forEach(id => setT(id, '—')); setT('gvPurityPct', num(purity * 100,1) + '%'); return; }
+  if(!(price > 0)){ ['gvPerGram','gvPure','gvValue'].forEach(id => setT(id, '—')); setT('gvPurityPct', num(purity * 100,1) + '%'); goldBuyback(0, grams, purity); return; }
   const perGram = basis === 'g24' ? price : (basis === 'gk' ? (purity > 0 ? price / purity : 0) : price / OZ_TO_G);
   setT('gvPerGram', money(perGram));
   setT('gvPure', money(perGram * grams));
   setT('gvPurityPct', num(purity * 100,1) + '%');
   setT('gvValue', money(perGram * grams * purity));
+  goldBuyback(perGram, grams, purity);
+}
+/* 20 Dec 2026: dealer buyback after a discount + live price per gram for every hallmark stamp (999 ... 333) */
+function goldBuyback(perGram, grams, purity){
+  const d = $('gvDisc') ? Math.min(100, Math.max(0, get('gvDisc'))) : 0, keep = 1 - d / 100, ok = perGram > 0;
+  if($('gvBuy')) setT('gvBuy', ok ? money(perGram * grams * purity * keep) : '—');
+  document.querySelectorAll('#gvTbl [data-gvs]').forEach(td => { td.textContent = ok ? money(perGram * parseFloat(td.dataset.gvs) / 100) : '—'; });
+  document.querySelectorAll('#gvTbl [data-gvb]').forEach(td => { td.textContent = ok ? money(perGram * parseFloat(td.dataset.gvb) / 100 * keep) : '—'; });
 }
 
 function goldUnits(){
@@ -10645,3 +10653,17 @@ function uagCalc(){
 }
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => { if(e.target && /^uag[A-Z]/.test(e.target.id || '')) uagCalc(); }));
 document.addEventListener('numera:languagechange', uagCalc); document.addEventListener('DOMContentLoaded', uagCalc);
+
+/* ageQuick: birth year -> age in a given year (age page mini tool, 20 Dec 2026) */
+function ageQuick(){
+  var box = document.getElementById('ageQ'), b = document.getElementById('agQb'), y = document.getElementById('agQy'), r = document.getElementById('agQr');
+  if(!box || !b || !y || !r) return null;
+  var by = parseInt(b.value, 10), ty = parseInt(y.value, 10);
+  if(!(by > 0) || !(ty > 0)){ r.textContent = ''; return null; }
+  var a = ty - by;
+  if(a < 0){ r.textContent = box.getAttribute('data-n'); return null; }
+  r.textContent = box.getAttribute('data-t').split('{y}').join(String(ty)).split('{a}').join(String(a)).split('{b}').join(String(Math.max(a - 1, 0)));
+  return a;
+}
+document.addEventListener('input', function(e){ var t = e.target; if(t && (t.id === 'agQb' || t.id === 'agQy')) ageQuick(); });
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ageQuick); else ageQuick();
