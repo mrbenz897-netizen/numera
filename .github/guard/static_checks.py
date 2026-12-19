@@ -63,6 +63,14 @@ try:
         path = u.replace('https://calcrely.com/', '')
         f = os.path.join(SITE, path + ('index.html' if path.endswith('/') or path == '' else ''))
         check(os.path.isfile(f), 'high', 'sitemap_file', f'sitemap URL has no file: {u}')
+    # every indexable page must be in the sitemap (20 Dec: 22 hi pages were missing for weeks)
+    locset = set(locs)
+    for pg in pages:
+        rel = os.path.relpath(pg, SITE).replace(os.sep, '/')
+        base = os.path.basename(rel)
+        if base == '404.html' or base.startswith(('google', 'yandex')): continue
+        u = 'https://calcrely.com/' + (rel[:-10] if rel.endswith('index.html') else rel)
+        check(u in locset, 'high', 'sitemap_missing', f'page not in sitemap.xml: {rel}')
 except Exception as e:
     check(False, 'critical', 'sitemap_parse', f'sitemap.xml cannot be read: {e}')
 

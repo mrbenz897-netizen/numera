@@ -11,7 +11,7 @@ Safety rules:
   * Only rolls back if the site changed since the last version that passed every check.
   * Every action is reported in an Arabic GitHub issue (GitHub e-mails the repository owner).
 """
-import json, os, subprocess, sys, time, urllib.request, urllib.error, urllib.parse
+import json, os, re, subprocess, sys, time, urllib.request, urllib.error, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import report
@@ -182,14 +182,18 @@ def notify_search_engines(prev, sha):
         for n in names:
             if not os.path.exists(n) or any(n.startswith(x) or n.endswith(x) for x in skip): continue
             urls.append('https://calcrely.com/' + (n[:-10] if n.endswith('index.html') else n))
+        # URLs newly added to sitemap.xml count too (20 Dec: a sitemap-only change sent nothing)
+        sm = subprocess.run(['git', 'diff', '-U0', prev, sha, '--', 'sitemap.xml'], capture_output=True, text=True).stdout
+        urls += [u for l in sm.splitlines() if l.startswith('+') and not l.startswith('+++') for u in re.findall(r'<loc>(https://calcrely\.com/[^<]*)</loc>', l)]
         urls = sorted(set(urls))[:10000]
         if urls:
             body = json.dumps({'host': 'calcrely.com', 'key': INDEXNOW_KEY,
                                'keyLocation': f'https://calcrely.com/{INDEXNOW_KEY}.txt', 'urlList': urls}).encode()
-            req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
-                                         headers={'Content-Type': 'application/json; charset=utf-8'})
-            try: print('indexnow:', len(urls), 'urls ->', urllib.request.urlopen(req, timeout=30).status)
-            except urllib.error.HTTPError as e: print('indexnow: HTTP', e.code)
+            # shared endpoint + Bing + Yandex directly (owner 20 Dec: Bing/Microsoft and Yandex first, every time)
+            for ep in ('https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow', 'https://yandex.com/indexnow'):
+                req = urllib.request.Request(ep, data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+                try: print('indexnow:', ep.split('/')[2], len(urls), 'urls ->', urllib.request.urlopen(req, timeout=30).status)
+                except Exception as e: print('indexnow:', ep.split('/')[2], 'ERR', str(e)[:80])
         data = urllib.parse.urlencode({'hub.mode': 'publish', 'hub.url': 'https://calcrely.com/feed.xml'}).encode()
         try: print('websub:', urllib.request.urlopen(urllib.request.Request('https://pubsubhubbub.appspot.com/', data=data), timeout=30).status)
         except urllib.error.HTTPError as e: print('websub: HTTP', e.code)
