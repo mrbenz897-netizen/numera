@@ -148,11 +148,11 @@
     featuredCards.forEach(card => { card.hidden = filter !== 'all' && card.dataset.group !== filter; });
   }));
 
-  // A real four-function quick calculator, with a small example shown initially.
+  // A real four-function quick calculator; starts at 0 so it is clearly live (owner audit 21 Dec).
   const calculator = document.getElementById('quickCalculator');
   const display = document.getElementById('calcDisplay');
   const history = document.getElementById('calcHistory');
-  let entry = '540', previous = null, operator = null, replaceEntry = true, failed = false;
+  let entry = '0', previous = null, operator = null, replaceEntry = true, failed = false;
   const symbols = {'+':'+','-':'−','*':'×','/':'÷'};
   function format(number) {
     const value = String(number);
