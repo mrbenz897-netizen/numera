@@ -263,3 +263,72 @@ if(document.readyState === 'loading'){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* lang-suggest:start — open the site in the visitor's language without breaking Google indexing.
+   Google: never auto-redirect between language versions (Googlebot crawls from the US with no
+   Accept-Language, so the other versions would disappear). So: (1) a small bar in the phone's language
+   offers the same page in that language; (2) after the visitor CHOOSES a language once (bar or menu),
+   the language-neutral entry "/" opens their language automatically. Bots never see either. */
+(function(){
+  try {
+    if (/bot|crawl|spider|slurp|lighthouse|inspectiontool|headless|preview/i.test(navigator.userAgent || '')) return;
+    if (window.self !== window.top) return;
+    var saved = null, hidden = null;
+    try { saved = localStorage.getItem(SAVE_KEY); hidden = localStorage.getItem('numera-lang-hint'); } catch (_) {}
+    var path = location.pathname;
+    if (saved && saved !== 'en' && SITE_LANGS.indexOf(saved) !== -1 && PAGE_LANG === 'en' &&
+        (path === '/' || path === '/index.html') && !/[?&]lang=en\b/.test(location.search)) {
+      location.replace('/' + saved + '/' + location.search + location.hash); return;
+    }
+    var want = saved;
+    if (!want) {
+      var ls = navigator.languages || [navigator.language || ''];
+      for (var i = 0; i < ls.length; i++) {
+        var c = String(ls[i] || '').slice(0, 2).toLowerCase();
+        if (c === PAGE_LANG) break;                                  /* top phone language = this page */
+        if (pageLangs().indexOf(c) !== -1) { want = c; break; }       /* first phone language this page has */
+      }
+    }
+    if (!want || want === PAGE_LANG || pageLangs().indexOf(want) === -1) return;
+    if (!saved && hidden === '1') return;
+    if (saved && hidden === saved + ':' + PAGE_LANG) return;
+    var T = {
+      en: ['This page is also available in English.', 'Open in English'],
+      ar: ['هذه الصفحة متاحة باللغة العربية.', 'افتحها بالعربية'],
+      de: ['Diese Seite gibt es auch auf Deutsch.', 'Auf Deutsch öffnen'],
+      fr: ['Cette page existe aussi en français.', 'Ouvrir en français'],
+      es: ['Esta página también está disponible en español.', 'Abrir en español'],
+      pt: ['Esta página também está disponível em português.', 'Abrir em português'],
+      ru: ['Эта страница есть и на русском языке.', 'Открыть на русском'],
+      zh: ['此页面有中文版本。', '打开中文版'],
+      hi: ['यह पेज हिंदी में भी उपलब्ध है।', 'हिंदी में खोलें']
+    }[want];
+    if (!T) return;
+    var show = function(){
+      if (document.getElementById('langHint')) return;
+      var st = document.createElement('style');
+      st.textContent = '#langHint{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;' +
+        'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#0f172a;color:#fff;' +
+        'box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+        '#langHint span{flex:1}#langHint a{background:#fff;color:#0f172a;padding:7px 12px;border-radius:10px;text-decoration:none;' +
+        'font-weight:700;white-space:nowrap}#langHint button{background:none;border:0;color:#cbd5e1;font-size:20px;line-height:1;' +
+        'cursor:pointer;padding:4px 6px}';
+      document.head.appendChild(st);
+      var bar = document.createElement('div');
+      bar.id = 'langHint'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T[1]);
+      bar.lang = want; bar.dir = want === 'ar' ? 'rtl' : 'ltr';
+      var tx = document.createElement('span'); tx.textContent = T[0];
+      var a = document.createElement('a'); a.href = langUrl(want); a.textContent = T[1]; a.hreflang = want;
+      a.addEventListener('click', function(){ try { localStorage.setItem(SAVE_KEY, want); } catch (_) {} });
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '×');
+      x.addEventListener('click', function(){
+        try { localStorage.setItem('numera-lang-hint', saved ? saved + ':' + PAGE_LANG : '1'); } catch (_) {}
+        bar.remove();
+      });
+      bar.appendChild(tx); bar.appendChild(a); bar.appendChild(x);
+      document.body.appendChild(bar);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  } catch (_) {}
+})();
+/* lang-suggest:end */
