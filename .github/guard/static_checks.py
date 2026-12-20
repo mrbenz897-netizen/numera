@@ -52,6 +52,9 @@ for p in pages:
         check('rel="canonical"' in s, 'high', 'canonical', f'{rel}: no canonical')
         check('noindex' not in s.lower(), 'critical', 'noindex', f'{rel}: page is set to noindex')
     check(s.rstrip().lower().endswith('</html>'), 'high', 'truncated', f'{rel}: file looks truncated (no closing </html>)')
+    # 20 Dec owner audit: homepage showed 'None' headings and raw i18n keys ('navFinance') as labels
+    bad = re.findall(r'data-i18n="\w+"[^>]*>(?:None|undefined|null)<|data-i18n="(\w+)">\1<|>nav[A-Z]\w*<', s)
+    check(not bad, 'high', 'raw_label', f'{rel}: {len(bad)} label(s) show None or a raw translation key')
 
 # 3) Sitemap: valid, big enough, every URL has a file
 try:
