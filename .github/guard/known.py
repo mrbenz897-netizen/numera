@@ -1317,6 +1317,11 @@ V += [
     ('uae-gratuity-calculator.html', {'uagB': 10000, 'uagS': '2021-01-01', 'uagE': '2027-12-31', 'uagA': 0}, {'uagG': A(55027.40, 0.006), 'uagF5': A(35000, 0.006), 'uagCap': A(240000, 0.006)}),   # default: 2556 days = 7.0027 y (Art. 51)
     ('uae-gratuity-calculator.html', {'uagB': 12000, 'uagS': '2024-01-01', 'uagE': '2027-12-31', 'uagA': 30}, {'uagG': A(32932.60, 0.006)}),   # 1461 − 30 unpaid days, basic only
     ('uae-gratuity-calculator.html', {'uagB': 8000, 'uagS': '2027-01-01', 'uagE': '2027-09-30', 'uagA': 0}, {'uagG': A(0, 0.006)}),   # under 1 year: no gratuity
+    ('saudi-social-security-calculator.html', {'ssaD': 3, 'ssaE': 3000, 'ssaU': 0}, {'ssaH': A(3300, 0.006), 'ssaC': A(1500, 0.006), 'ssaP': A(1800, 0.006), 'ssaX': A(2300, 0.006), 'ssaS': A(6600, 0.006)}),   # art. 9/13: 1320+3x660, half salary
+    ('saudi-social-security-calculator.html', {'ssaD': 0, 'ssaE': 2000, 'ssaU': 0}, {'ssaP': A(500, 0.006)}),   # gap 320 -> minimum 500
+    ('saudi-social-security-calculator.html', {'ssaD': 7, 'ssaE': 0, 'ssaU': 0}, {'ssaH': A(5940, 0.006), 'ssaP': A(5000, 0.006)}),   # cap 5,000
+    ('saudi-social-security-calculator.html', {'ssaD': 2, 'ssaE': 0, 'ssaU': 900}, {'ssaP': A(1740, 0.006)}),   # Citizen Account counted in full
+    ('saudi-social-security-calculator.html', {'ssaD': 3, 'ssaE': 7000, 'ssaU': 0}, {'ssaP': A(0, 0.006), 'ssaX': A(0, 0.006)}),   # above threshold: no pension
     ('uae-gratuity-calculator.html', {'uagB': 10000, 'uagS': '1995-01-01', 'uagE': '2027-12-31', 'uagA': 0}, {'uagG': A(240000, 0.006)}),   # capped at 2 years' wage
 ]
 
