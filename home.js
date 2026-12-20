@@ -228,3 +228,43 @@
   document.addEventListener('numera:languagechange', updateLanguage);
   updateLanguage();
 })();
+
+/* homepage-compact:start — owner audit 20 Dec: search + categories + picks first; the full list opens per category */
+(function () {
+  const lang = () => document.documentElement.lang || 'en';
+  const t = k => { const d = window.I18N || {}; return (d[lang()] && d[lang()][k]) || (d.en && d.en[k]) || ''; };
+  const sub = document.querySelector('[data-i18n="hStdPages"]');
+  const grid = sub && sub.nextElementSibling;
+  if (grid && grid.classList.contains('directory-grid')) {
+    grid.classList.add('dg-compact');
+    let head = null;
+    Array.from(grid.children).forEach(el => {
+      if (el.classList.contains('directory-group')) {
+        head = el; head.dataset.n = 0;
+        head.setAttribute('role', 'button'); head.setAttribute('tabindex', '0'); head.setAttribute('aria-expanded', 'false');
+      } else if (head) { el.classList.add('dg-hide'); head.dataset.n = +head.dataset.n + 1; el.dataset.g = head.dataset.i18n; }
+    });
+    grid.querySelectorAll('.directory-group').forEach(h => {
+      const toggle = () => {
+        const open = h.getAttribute('aria-expanded') !== 'true';
+        h.setAttribute('aria-expanded', open ? 'true' : 'false');
+        grid.querySelectorAll('[data-g="' + h.dataset.i18n + '"]').forEach(c => c.classList.toggle('dg-hide', !open));
+      };
+      h.addEventListener('click', toggle);
+      h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+  }
+  const gg = document.querySelector('.guide-grid');
+  if (gg) {
+    const cards = gg.querySelectorAll('.guide-card');
+    if (cards.length > 4) {
+      cards.forEach((c, i) => { if (i >= 4) c.classList.add('dg-hide'); });
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'dg-more';
+      const label = () => { b.textContent = t('hAllGuidesBtn').replace('{n}', cards.length); };
+      label(); document.addEventListener('numera:languagechange', label);
+      b.addEventListener('click', () => { cards.forEach(c => c.classList.remove('dg-hide')); b.remove(); });
+      gg.after(b);
+    }
+  }
+})();
+/* homepage-compact:end */
