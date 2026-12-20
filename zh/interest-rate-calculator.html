@@ -124,7 +124,7 @@
     <div class="rrow"><span>含手续费的名义年利率</span><b id="ircAprFee">—</b></div>
     <p class="b3-msg" id="ircMsg" aria-live="polite" data-x="请输入正的金额、1–600 的整数月数、正的月供或 0–100% 的平息利率，以及小于本金的手续费。" data-low="还款总额连本金都不够，不存在正利率。请检查月供和期限。"></p>
   </div>
-  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>等额本息时，月利率 r 满足：金额 = 月供 × (1 − (1 + r)^−n) ÷ r，通过数值方法求解。名义年利率 = 12 × r（与美国 Regulation Z 附录 J 的精算法一致）；实际年利率 = (1 + r)^12 − 1。平息利率 f 时：月供 = 金额 × (1 + f × n ÷ 12) ÷ n。含手续费时，用同样的月供与“金额 − 手续费”比较。</span></p>
+  <p class="how"><b data-i18n="howLbl">计算方法：</b> <span>等额本息时，月利率 r 满足：金额 = 月供 × (1 − (1 + r)<sup>−n</sup>) ÷ r，通过数值方法求解。名义年利率 = 12 × r（与美国 Regulation Z 附录 J 的精算法一致）；实际年利率 = (1 + r)<sup>12</sup> − 1。平息利率 f 时：月供 = 金额 × (1 + f × n ÷ 12) ÷ n。含手续费时，用同样的月供与“金额 − 手续费”比较。</span></p>
 </div>
 
 <!--dtx-->
@@ -157,7 +157,7 @@
 <section class="trust-box" id="sources" aria-labelledby="sourcesH">
   <h2 id="sourcesH">资料来源与审核</h2>
   <p class="trust-date"><b>最近审核:</b> <time datetime="2026-12-11">2026年12月11日</time> · 由 Calcrely 团队审核 · <a href="about.html#editorial">我们的审核方式</a></p>
-  <ol class="trust-src"><li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Appendix%20J%20to%20Part%201026" target="_blank" rel="noopener">eCFR，12 CFR 第 1026 部分（Regulation Z）附录 J——年利率（APR）计算：精算法；APR = 每期利率 × 每年期数（按月为 12）；所有月份视为等长</a></li><li>方法说明：月利率 r 由“金额 = 月供 × (1 − (1 + r)^−n) ÷ r”数值求解（二分法）；实际年利率 = (1 + r)^12 − 1。平息利率 f：月供 = 金额 × (1 + f × n ÷ 12) ÷ n。含手续费时，同样的月供与“金额 − 手续费”比较。结果为等额月供下的估算，各国年化利率规则可能不同。</li></ol>
+  <ol class="trust-src"><li><a href="https://www.ecfr.gov/current/title-12/chapter-X/part-1026/appendix-Appendix%20J%20to%20Part%201026" target="_blank" rel="noopener">eCFR，12 CFR 第 1026 部分（Regulation Z）附录 J——年利率（APR）计算：精算法；APR = 每期利率 × 每年期数（按月为 12）；所有月份视为等长</a></li><li>方法说明：月利率 r 由“金额 = 月供 × (1 − (1 + r)<sup>−n</sup>) ÷ r”数值求解（二分法）；实际年利率 = (1 + r)<sup>12</sup> − 1。平息利率 f：月供 = 金额 × (1 + f × n ÷ 12) ÷ n。含手续费时，同样的月供与“金额 − 手续费”比较。结果为等额月供下的估算，各国年化利率规则可能不同。</li></ol>
   <p class="trust-note">规则和官方金额可能会变化。如发现过时的数值，请通过<a href="contact.html">联系页面</a>告诉我们，我们会及时更正。</p>
 </section>
 
@@ -165,7 +165,7 @@
 <div class="faq">
   <div class="faq-item"><div class="faq-q">如何由月供求利率？</div><div class="faq-a">输入金额、期数和月供。100,000 元分 60 期、月供 2,000 元，名义年利率为 7.42%。</div></div>
   <div class="faq-item"><div class="faq-q">平息 5% 相当于多少真实年利率？</div><div class="faq-a">60 期约 9.15%，12 期约 9.10%。其他期限见上表。</div></div>
-  <div class="faq-item"><div class="faq-q">名义年利率和实际年利率有何区别？</div><div class="faq-a">名义 = 月利率 × 12；实际利率含复利：(1 + r)^12 − 1，例如 7.42% ≈ 7.68%。</div></div>
+  <div class="faq-item"><div class="faq-q">名义年利率和实际年利率有何区别？</div><div class="faq-a">名义 = 月利率 × 12；实际利率含复利：(1 + r)<sup>12</sup> − 1，例如 7.42% ≈ 7.68%。</div></div>
   <div class="faq-item"><div class="faq-q">手续费如何影响利率？</div><div class="faq-a">手续费减少实际到手金额。在平息 5% 的例子中，1,000 元手续费使年利率从 9.15% 升至 9.59%。</div></div>
   <div class="faq-item"><div class="faq-q">年利率 6% 时钱多久翻倍？</div><div class="faq-a">按年复利需 11.90 年，72 法则估算为 12 年；变为三倍需 18.85 年。年利率 10% 时 7.27 年翻倍（72 法则为 7.2 年）。</div></div>
 </div>
