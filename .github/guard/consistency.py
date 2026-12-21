@@ -62,6 +62,18 @@ def local_exists(url):
 # 1) visible junk + 5) digits + 6) caret + 8) scripts + 3) urls + 7) structure
 junk_rx = re.compile(r'>\s*(None|undefined|NaN|null|\[object Object\])\s*<|>\s*nav[A-Z]\w*\s*<|\{n\}|\{cur\}|\{c\}')  # run on tag-stripped text
 bad_urls, junk, digits, carets, scripts, nocrumb, norelall = [], [], [], [], [], [], []
+arwords = []
+mixed = []
+# a stray letter of another alphabet glued inside a word («travailleز», «روستруд») — found by the owner's suite 21 Dec.
+# Allowed: Arabic و / ال / ـ directly before a Latin abbreviation (وAPY، بالـBtu) and Arabic punctuation (، ؛ ؟).
+_AR, _CY, _LA = r'\u0621-\u063F\u0641-\u064A', r'\u0400-\u04FF', r'A-Za-z\u00C0-\u024F'
+MIXED_RX = re.compile(rf'[{_LA}][{_AR}]|(?<![و])(?<!ال)(?<!\u0640)(?<=[{_AR}])[{_LA}]|[{_AR}][{_CY}]|[{_CY}][{_AR}]')
+# Arabic wrong words found by the owner's suite (21 Dec): «حواسيب» = computers (we mean «حاسبات» calculators; «الحواسيب» stays
+# for real computers on the Unix page), «معدل التصادم» = collision rate (hash rate is «معدل التجزئة»)
+AR_WRONG = re.compile(r'(?<![\u0621-\u064A])ب?حواسيب(?![\u0621-\u064A])|معدل التصادم')
+_ar_js = open(ROOT + 'i18n-ar.js', encoding='utf-8').read() if os.path.isfile(ROOT + 'i18n-ar.js') else ''
+_m = AR_WRONG.search(_ar_js)
+if _m: arwords.append(f'i18n-ar.js: «{_m.group(0)}»')
 for (l, f), s in pages.items():
     rel = ('' if l == 'en' else l + '/') + f
     if f in ('yandex_e0898de5818435b4.html',): continue
@@ -75,6 +87,14 @@ for (l, f), s in pages.items():
         t = re.sub(r'<[^>]+>', ' ', v)
         if re.search(r'[٠-٩]', t): digits.append(rel)
         else: ok()
+        hd = ' '.join(a or b for a, b in re.findall(r'<title>([^<]*)</title>|<meta (?:name|property)="(?:description|og:title|og:description)" content="([^"]*)"', s[:20000]))
+        mw = AR_WRONG.search(t + ' ' + hd)
+        if mw: arwords.append(f'{rel}: «{mw.group(0)}»')
+        else: ok()
+    tm = re.sub(r'<[^>]+>', ' ', v)
+    mm = MIXED_RX.search(tm)
+    if mm: mixed.append(f'{rel}: «{re.search(r"[^\s]*$", tm[:mm.start() + 1]).group(0) + re.match(r"[^\s]*", tm[mm.start() + 1:]).group(0)}»')
+    else: ok()
     if 'scientific-calculator' not in f:
         t = re.sub(r'<[^>]+>', ' ', v)
         mc = re.search(r'[\w)]\^[\w(−-]', t)
@@ -105,6 +125,8 @@ def report(lst, sev, code, what):
 report(junk, 'high', 'raw_text', 'pages show None / undefined / NaN / an internal key / an unfilled {n} placeholder')
 report(bad_urls, 'high', 'struct_url', 'pages point Google (breadcrumb / canonical / hreflang / og:url) to a page that does not exist')
 report(digits, 'medium', 'mixed_digits', 'Arabic pages mix Arabic-Indic digits (٠-٩) with 0-9')
+report(mixed, 'medium', 'mixed_script_word', 'pages have a word with a stray letter from another alphabet inside it')
+report(arwords, 'medium', 'ar_wrong_word', 'Arabic pages use a wrong word («حواسيب» = computers instead of «حاسبات»; «معدل التصادم» instead of «معدل التجزئة»)')
 report(carets, 'medium', 'caret_power', 'pages write a power with ^ instead of a real exponent')
 report(scripts, 'high', 'wrong_script', 'pages list tool names that are not in the page language')
 report(nocrumb, 'high', 'no_crumbs', 'pages have no breadcrumb (Home › Category › Tool)')
