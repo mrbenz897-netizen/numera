@@ -43,6 +43,7 @@
 
   // cross-links between related tools (shown first)
   const EXTRA = {
+    'ai-math-solver.html': ['scientific-calculator.html#scientific', 'fraction-calculator.html#frc', 'linear-equation-solver.html#les', 'percentage-calculator.html#pct'],
     'saudi-social-security-calculator.html': ['end-of-service-calculator.html#eos', 'saudi-electricity-bill-calculator.html#seb', 'zakat-calculator.html#zakat', 'net-salary-calculator.html#np'],
     'uae-gratuity-calculator.html': ['end-of-service-calculator.html#eos', 'net-salary-calculator.html#np', 'overtime-calculator.html#overtime', 'days-between-dates-calculator.html#diff'],
     'body-fat-calculator.html': ['army-body-fat-calculator.html#abf', 'bmi-calculator.html#bmi', 'lean-body-mass-calculator.html#lbm', 'waist-to-height-ratio-calculator.html#wht'],
@@ -121,7 +122,7 @@
     'mortgage-points-calculator.html': ['closing-cost-calculator.html#ccs', 'refinance-calculator.html#rfi', 'mortgage-calculator.html#hm', 'mortgage-payoff-calculator.html#mpo'],
     'cat-age-calculator.html': ['dog-age-calculator.html#dga', 'age-calculator.html#age', 'birthday-calculator.html#bth', 'days-between-dates-calculator.html#diff'],
     'business-days-calculator.html': ['days-between-dates-calculator.html#diff', 'day-counter.html#dcn', 'week-number-calculator.html#wk', 'countdown-calculator.html#cdn'],
-    'fraction-calculator.html': ['decimal-to-fraction-converter.html#dtf', 'percentage-calculator.html#pct', 'long-division-calculator.html#ldv', 'math-calculators.html#mf', 'lcm-gcf-calculator.html#lcg'],
+    'fraction-calculator.html': ['decimal-to-fraction-converter.html#dtf', 'percentage-calculator.html#pct', 'long-division-calculator.html#ldv', 'math-calculators.html#mf', 'lcm-gcf-calculator.html#lcg', 'ai-math-solver.html#aims'],
     'rent-affordability-calculator.html': ['rent-vs-buy-calculator.html#rvb', 'budget-calculator.html#bgt', 'mortgage-calculators.html#mtAfford', 'finance-calculators.html#dti'],
     'auto-lease-calculator.html': ['car-loan-calculator.html#al', 'finance-calculators.html#loan', 'mileage-reimbursement-calculator.html#mlg', 'personal-loan-calculator.html#pln'],
     'wind-chill-calculator.html': ['heat-index-calculator.html#hix', 'celsius-to-fahrenheit-converter.html#ucv', 'kmh-to-mph-converter.html#ucv', 'tech-calculators.html#dew'],
@@ -214,7 +215,7 @@
     'salary-increase-calculator.html': ['net-salary-calculator.html#np', 'hourly-to-salary-calculator.html#hourly', 'percentage-calculator.html#pct', 'finance-calculators.html#if'],
     'military-time-converter.html': ['time-calculator.html#dur', 'time-zone-converter.html#tz', 'everyday-calculators.html#tc', 'everyday-calculators.html#tcard'],
     'decimal-to-fraction-converter.html': ['math-calculators.html#mf', 'percentage-calculator.html#pct', 'rounding-calculator.html#rnd', 'linear-equation-solver.html#les', 'fraction-calculator.html#frc'],
-    'linear-equation-solver.html': ['math-calculators.html#mat', 'math-calculators.html#quad', 'decimal-to-fraction-converter.html#dtf', 'scientific-calculator.html#scientific', 'matrix-calculator.html#mtx'],
+    'linear-equation-solver.html': ['math-calculators.html#mat', 'math-calculators.html#quad', 'decimal-to-fraction-converter.html#dtf', 'scientific-calculator.html#scientific', 'matrix-calculator.html#mtx', 'ai-math-solver.html#aims'],
     'amps-watts-converter.html': ['voltage-drop-calculator.html#vdr', 'tech-calculators.html#ohm', 'energy-calculators.html#e3', 'energy-calculators.html#ec', 'ac-btu-calculator.html#btu', 'energy-converter.html#enc'],
     'water-tank-calculator.html': ['construction-calculators.html#volume', 'concrete-mix-calculator.html#concrete-mix', 'converters.html', 'cut-fill-calculator.html#cut-fill', 'pool-volume-calculator.html#plv'],
     'day-of-the-week-calculator.html': ['week-number-calculator.html#wk', 'days-between-dates-calculator.html#diff', 'day-counter.html#dcn', 'hijri-date-converter.html#toHijri', 'age-calculator.html#age'],
@@ -308,7 +309,7 @@
     'due-date-calculator.html': ['ovulation-calculator.html#ov', 'days-between-dates-calculator.html#diff', 'calorie-calculator.html#calories', 'bmi-calculator.html#bmi', 'hijri-date-converter.html#toHijri', 'article-health-metrics.html', 'pregnancy-weight-gain-calculator.html#gwt', 'pregnancy-week-calculator.html#pwk', 'conception-date-calculator.html#cnc'],
     'bmi-calculator.html': ['calorie-calculator.html#calories', 'health-calculators.html#bf', 'health-calculators.html#hw', 'article-bmi-healthy-weight-guide.html', 'kg-to-lbs-converter.html#ucv', 'cm-to-feet-converter.html#ucv', 'waist-to-hip-ratio-calculator.html#whr', 'waist-to-height-ratio-calculator.html#wht', 'ideal-weight-calculator.html#iwc'],
     'percentage-calculator.html': ['discount-calculator.html#dc', 'vat-calculator.html#vat', 'weighted-percentage-calculator.html#weighted', 'scientific-calculator.html#scientific', 'cgpa-to-percentage-calculator.html#cgp', 'marks-percentage-calculator.html#mkp'],
-    'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd'],
+    'scientific-calculator.html': ['percentage-calculator.html#pct', 'math-calculators.html#quad', 'math-calculators.html#pyth', 'statistics-calculators.html#stStd', 'ai-math-solver.html#aims'],
     'age-calculator.html': ['days-between-dates-calculator.html#diff', 'date-calculators.html#add', 'hijri-date-converter.html#hijriAge', 'article-date-age-calculation-guide.html', 'dog-age-calculator.html#dga', 'height-calculator.html#hgt', 'birthday-calculator.html#bth'],
     'currency-converter.html': ['vat-calculator.html#vat', 'discount-calculator.html#dc', 'loan-calculator.html#loan', 'converters.html#conv'],
     'net-salary-calculator.html': ['end-of-service-calculator.html#eos', 'overtime-calculator.html#overtime', 'hourly-to-salary-calculator.html#hourly', 'labor-calculators.html#contractor', 'article-pay-time-clock-guide.html', 'salary-increase-calculator.html#sri', 'egypt-income-tax-calculator.html#egt', 'federal-income-tax-calculator.html#fit'],

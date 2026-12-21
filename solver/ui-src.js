@@ -73,9 +73,9 @@
 
   /* ---------- render ---------- */
   var VER_K = { subst: 'v_subst', engines: 'v_engines', points: 'v_points', sample: 'v_points', numint: 'v_numint', numdiff: 'v_numdiff', numlim: 'v_numlim', rank: 'v_rank', back: 'v_back', product: 'v_product' };
-  function ansLabel(a) {
+  function ansLabel(a, many) {
     var k = 'a_' + a.k, lab = t(k);
-    if (a.idx && (a.k === 'sol' || a.k === 'numeric' || a.k === 'periodic')) lab += ' ' + a.idx;
+    if (a.idx && many && (a.k === 'sol' || a.k === 'numeric' || a.k === 'periodic')) lab += ' ' + a.idx;
     return lab;
   }
   function render(r, raw) {
@@ -92,7 +92,7 @@
     if (r.answers && r.answers.length) {
       h += '<p class="aims-lbl">' + esc(t('answer')) + '</p><ul class="aims-ans">';
       r.answers.forEach(function (a, i) {
-        h += '<li><span class="aims-k">' + esc(ansLabel(a)) + '</span><span class="aims-v">' + a.h + '</span>' +
+        h += '<li><span class="aims-k">' + esc(ansLabel(a, r.answers.filter(function (z) { return z.k === a.k; }).length > 1)) + '</span><span class="aims-v">' + a.h + '</span>' +
           (a.copy ? '<button type="button" class="aims-copy" data-i="' + i + '" aria-label="' + esc(t('copy')) + '">' + esc(t('copy')) + '</button>' : '') + '</li>';
       });
       h += '</ul>';
@@ -189,7 +189,7 @@
       p.then(function () {
         if (ocrW) return ocrW;
         return (ocrW = window.Tesseract.createWorker('eng', 1, {
-          workerPath: BASE + 'ocr/worker.min.js?v=' + VER, corePath: BASE + 'ocr/', langPath: BASE + 'ocr/', gzip: true,
+          workerPath: BASE + 'ocr/worker.min.js?v=' + VER, corePath: BASE + 'ocr/', langPath: BASE + 'ocr/', gzip: true, cacheMethod: 'none',   // no IndexedDB copy: the browser's normal file cache is enough (privacy page lists every stored item)
           logger: function (m) { if (m && m.status === 'recognizing text') status(t('st_ocr', { p: Math.round((m.progress || 0) * 100) }), 'busy'); }
         }).then(function (w) { return w.setParameters({ tessedit_pageseg_mode: '6', tessedit_char_whitelist: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+-=()[]./*%^,:<>×÷√²³π ' }).then(function () { return w; }); }));
       }).then(function (w) {

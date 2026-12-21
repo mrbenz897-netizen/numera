@@ -237,7 +237,9 @@ def gate():
     # 21 Dec (owner: "how do errors pass the guard?"): two more guards for the error types the visitor audit found
     cons = run_json(['python3', os.path.join(HERE, 'consistency.py'), '.'], '/tmp/consistency.json')   # counts, None/keys, Google URLs, names, digits, ^
     vis = run_json(['python3', os.path.join(HERE, 'visitor.py'), 'http://127.0.0.1:8099/'], '/tmp/visitor.json')   # every page in a phone browser
-    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'), btn, srch, thm, cons, vis)
+    aims = run_json(['node', os.path.join(HERE, 'aims_check.js'), '.'], '/tmp/aims.json')   # AI math solver: known answers in 8 languages
+    aimb = run_json(['python3', os.path.join(HERE, 'aims_browser.py'), 'http://127.0.0.1:8099/'], '/tmp/aims_browser.json')   # solver page in a real browser
+    pre = merged(load('/tmp/static.json'), load('/tmp/smoke.json'), load('/tmp/known.json'), load('/tmp/keypads.json'), btn, srch, thm, cons, vis, aims, aimb)
     good = last_good()
     if branch == 'staging':
         # True pre-publication gate: main (the live site) is touched only if everything passes.
@@ -295,6 +297,8 @@ def guard():
         cmds.append(run_json(['python3', os.path.join(HERE, 'search_check.py'), 'https://calcrely.com/'], '/tmp/search_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'theme_check.py'), 'https://calcrely.com/'], '/tmp/theme_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'visitor.py'), 'https://calcrely.com/'], '/tmp/visitor_live.json'))   # daily: every live page
+        cmds.append(run_json(['node', os.path.join(HERE, 'aims_check.js'), '.'], '/tmp/aims_live.json'))   # daily: AI math solver known answers
+        cmds.append(run_json(['python3', os.path.join(HERE, 'aims_browser.py'), 'https://calcrely.com/'], '/tmp/aims_browser_live.json'))
     res = merged(*cmds)
     if simulate:
         res['fails'].append({'severity': 'critical', 'code': 'simulated',

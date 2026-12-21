@@ -301,6 +301,7 @@
   }
   function fromNerd(s) {
     s = String(s).replace(/_n/g, 'kZ');
+    if (!/[a-z]/i.test(s.replace(/kZ/g, ''))) return s;   // pure numbers keep every digit (parsing would round past 64 digits)
     try { return sortTerms(parse(s)).toString(); } catch (e) { return s; }
   }
   function N(s) { return nerd(s); }
@@ -536,7 +537,7 @@
         if (!check && big.abs().gt('1e300') && ex) check = true;
       }
       if (!check) return fail('unverified');
-      var exact = ex && !/[.]/.test(exTxt) && exTxt.replace(/\s/g, '') !== big.toString() && !/kZ/.test(exTxt) && exTxt.length < 400 && !(ex.isConstantNode);
+      var exact = ex && !/[.]/.test(exTxt) && exTxt.replace(/\s/g, '') !== big.toString() && !/kZ/.test(exTxt) && exTxt.length < 3000 && !(ex.isConstantNode);
       var intBig = null;
       if (ex && ex.isConstantNode && /^-?\d+$/.test(exTxt)) intBig = exTxt;   // exact integer of any size from nerdamer
       else if (ex && ex.isOperatorNode && ex.fn === 'unaryMinus' && /^\d+$/.test(String(stripP(ex.args[0]).value))) intBig = '-' + stripP(ex.args[0]).value;
