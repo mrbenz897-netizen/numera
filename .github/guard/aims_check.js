@@ -43,6 +43,22 @@ if (A) {
     if (ok) passed++; else fail('aims_wrong', `AI math solver (${l}): «${q}» should give ${want}, gave ${got}`.slice(0, 300));
   }
 }
+// smart fill: sentence → calculator + numbers; never fires on a maths problem; ui.js must contain the same fill.js
+try {
+  const fsrc = fs.readFileSync(path.join(site, 'solver', 'fill.js'), 'utf8'), ui = fs.readFileSync(path.join(site, 'solver', 'ui.js'), 'utf8');
+  if (!ui.startsWith(fsrc)) fail('aims_fill', 'solver/ui.js does not contain the current solver/fill.js (run qa/aic/build_ui.py)'); else passed++;
+  const fx = { console }; fx.self = fx; vm.createContext(fx); vm.runInContext(fsrc, fx, { filename: 'fill.js' });
+  const F = fx.AIMSFILL;
+  for (const ln of fs.readFileSync(path.join(__dirname, 'aims_fill_cases.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))) {
+    const [l, q, want] = ln.split('|'), r = F.parse(q, l);
+    const got = r ? r.p + '#' + Object.keys(r.f).map(k => k + '=' + r.f[k]).join('&') : 'null';
+    if (got === want) passed++; else fail('aims_fill', `smart fill (${l}): «${q}» should open ${want}, gave ${got}`.slice(0, 300));
+  }
+  for (const ln of fs.readFileSync(path.join(__dirname, 'aims_cases.txt'), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))) {
+    const [l, q] = ln.split('|'), r = F.parse(q, l);
+    if (r) fail('aims_fill', `smart fill (${l}): maths problem «${q}» was sent to ${r.p} instead of being solved`); else passed++;
+  }
+} catch (e) { fail('aims_fill', 'smart fill does not load: ' + String(e.message).slice(0, 200)); }
 const res = { passed, fails };
 if (out) fs.writeFileSync(out, JSON.stringify(res));
 console.log(`AIMS: ${passed} passed, ${fails.length} failed`); fails.slice(0, 20).forEach(f => console.log('FAIL', f.code, f.message));

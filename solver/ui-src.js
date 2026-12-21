@@ -8,6 +8,7 @@
   var LANG = (document.documentElement.lang || 'en').slice(0, 2);
   var T = __STRINGS__;
   var TOOLS = __TOOLS__;
+  var FILLM = __FILL__;   // smart fill: calculator names + field labels of every language (from the real pages)
   var S = T[LANG] || T.en;
   function t(k, v) { var s = S[k] != null ? S[k] : (T.en[k] != null ? T.en[k] : k); if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
   function $(id) { return document.getElementById(id); }
@@ -122,9 +123,25 @@
       });
     });
   }
+  function renderFill(fx) {   // a calculator request («loan 200k at 6.5% for 30 years»): open the tested calculator with the numbers typed in
+    var m = FILLM[fx.p][LANG] || FILLM[fx.p].en, loc = LANG === 'ar' ? 'ar-u-nu-latn' : (LANG === 'en' ? 'en-US' : LANG), nf;
+    try { nf = new Intl.NumberFormat(loc, { maximumFractionDigits: 6 }); } catch (e) { nf = { format: String }; }
+    var h = '<div class="aims-card aims-fill"><p class="aims-lbl">' + esc(t('f_lbl', { name: m.name })) + '</p><ul class="aims-ans">';
+    fx.show.forEach(function (x) {
+      var id = x[0], v = x[1], lab = m[id] || id, shown;
+      if (x[2] === 'mode') shown = m['vtMode_' + v] || v;
+      else shown = nf.format(+v) + (x[2] === 'pct' ? '%' : '');
+      h += '<li><span class="aims-k">' + esc(lab) + '</span><span class="aims-v"><bdi dir="' + (x[2] === 'mode' ? 'auto' : 'ltr') + '">' + esc(shown) + '</bdi></span></li>';
+    });
+    h += '</ul><p class="aims-tool"><a class="aims-fill-go" href="' + esc(window.AIMSFILL.href(fx, LANG)) + '">' + esc(t('f_open')) + '</a></p><p class="aims-tip">' + esc(t('f_note')) + '</p></div>';
+    out.innerHTML = h; out.hidden = false; status('');
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'smart_fill', { calculator: fx.kind, site_language: LANG }); } catch (e) { }
+  }
   function solve() {
     var v = q.value.trim();
     if (!v) { render({ ok: false, code: 'empty' }); q.focus(); return; }
+    var fx = window.AIMSFILL && FILLM ? window.AIMSFILL.parse(v, LANG) : null;
+    if (fx && FILLM[fx.p] && (FILLM[fx.p][LANG] || FILLM[fx.p].en)) { renderFill(fx); try { var u0 = new URL(location.href); u0.searchParams.set('q', v); history.replaceState(null, '', u0.pathname + u0.search); } catch (e) { } return; }
     status(ready ? t('st_solving') : t('st_loading'), 'busy'); go.disabled = true;
     run(v, function (r) { go.disabled = false; render(r, v); if (window.innerWidth < 760) out.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     try { var u = new URL(location.href); u.searchParams.set('q', v); history.replaceState(null, '', u.pathname + u.search); } catch (e) { }
