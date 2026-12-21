@@ -18,7 +18,7 @@ for x in (JSON_OUT, LANGS_ARG):
 BASE = (ARGS[0] if ARGS else 'http://127.0.0.1:8111/').rstrip('/') + '/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LANGS = ['' if l == 'en' else l + '/' for l in LANGS_ARG.split(',')]
-NO_BUTTONS = {'accounting', 'scientific'}
+NO_BUTTONS = {'accounting', 'scientific', 'aims'}   # aims = AI math solver: own copy buttons + Clear, no result rows (calculators.js adds no copy/reset there)
 
 PAGES = []
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):

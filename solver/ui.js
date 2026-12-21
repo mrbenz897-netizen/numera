@@ -235,7 +235,7 @@
 
   /* ---------- ?q= from the homepage box or a shared link ---------- */
   try {
-    var q0 = new URLSearchParams(location.search).get('q');
+    var sp0 = new URLSearchParams(location.search), q0 = sp0.get('q') || sp0.get('aimsQ');   // ?aimsQ= comes from the site-wide Share button
     if (q0) { q.value = q0.slice(0, 600); solve(); }
   } catch (e) { }
 })();
