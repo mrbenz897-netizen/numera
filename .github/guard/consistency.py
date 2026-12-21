@@ -64,6 +64,11 @@ junk_rx = re.compile(r'>\s*(None|undefined|NaN|null|\[object Object\])\s*<|>\s*n
 bad_urls, junk, digits, carets, scripts, nocrumb, norelall = [], [], [], [], [], [], []
 arwords = []
 mixed = []
+dupw = []
+# the same word twice in a row in visible text («des courants courants») — found by the owner's suite 22 Dec.
+# Grammatical doubles are allowed: fr «vous vous / nous nous», de «die die / der der / das das / Sie sie», en «that that / had had».
+DUP_RX = re.compile(r'(?<![\w-])([A-Za-z\u00C0-\u024F\u0400-\u04FF]{3,})[ \u00a0]+\1(?![\w-])')   # same text node only
+DUP_OK = {'vous', 'nous', 'die', 'der', 'das', 'den', 'dem', 'that', 'had'}
 # a stray letter of another alphabet glued inside a word («travailleز», «روستруд») — found by the owner's suite 21 Dec.
 # Allowed: Arabic و / ال / ـ directly before a Latin abbreviation (وAPY، بالـBtu) and Arabic punctuation (، ؛ ؟).
 _AR, _CY, _LA = r'\u0621-\u063F\u0641-\u064A', r'\u0400-\u04FF', r'A-Za-z\u00C0-\u024F'
@@ -92,6 +97,9 @@ for (l, f), s in pages.items():
         if mw: arwords.append(f'{rel}: «{mw.group(0)}»')
         else: ok()
     tm = re.sub(r'<[^>]+>', ' ', v)
+    md = next((m for m in DUP_RX.finditer(re.sub(r'<[^>]+>', '\x00', v)) if m.group(1).lower() not in DUP_OK), None)
+    if md: dupw.append(f'{rel}: «{md.group(0)}»')
+    else: ok()
     mm = MIXED_RX.search(tm)
     if mm: mixed.append(f'{rel}: «{re.search(r"[^\s]*$", tm[:mm.start() + 1]).group(0) + re.match(r"[^\s]*", tm[mm.start() + 1:]).group(0)}»')
     else: ok()
@@ -125,6 +133,7 @@ def report(lst, sev, code, what):
 report(junk, 'high', 'raw_text', 'pages show None / undefined / NaN / an internal key / an unfilled {n} placeholder')
 report(bad_urls, 'high', 'struct_url', 'pages point Google (breadcrumb / canonical / hreflang / og:url) to a page that does not exist')
 report(digits, 'medium', 'mixed_digits', 'Arabic pages mix Arabic-Indic digits (٠-٩) with 0-9')
+report(dupw, 'medium', 'double_word', 'pages repeat the same word twice in a row')
 report(mixed, 'medium', 'mixed_script_word', 'pages have a word with a stray letter from another alphabet inside it')
 report(arwords, 'medium', 'ar_wrong_word', 'Arabic pages use a wrong word («حواسيب» = computers instead of «حاسبات»; «معدل التصادم» instead of «معدل التجزئة»)')
 report(carets, 'medium', 'caret_power', 'pages write a power with ^ instead of a real exponent')
