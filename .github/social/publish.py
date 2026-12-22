@@ -477,10 +477,11 @@ def p_buffer(p, it, tk):
         aid = buffer_upload(org, media_file(it['video'], '.mp4'), it['id'] + '.mp4')
         assets = [{'video': {'id': aid}}]
     elif it.get('image'):
-        kind = 'image'
-        ext = '.png' if it['image'].lower().endswith('.png') else '.jpg'
-        aid = buffer_upload(org, media_file(it['image'], ext), it['id'] + ext)
-        assets = [{'image': {'id': aid}}]
+        kind = 'image'   # 'images' = carousel slides in order (Buffer assets is an ordered list); 'image' = slide 1 (Telegram/validate)
+        for k, url in enumerate(it.get('images') or [it['image']]):
+            ext = '.png' if url.lower().endswith('.png') else '.jpg'
+            aid = buffer_upload(org, media_file(url, ext), f"{it['id']}-{k}{ext}")
+            assets.append({'image': {'id': aid}})
     if p == 'instagram' and not assets:
         raise RuntimeError('instagram needs a video or an image')
     meta = {}
@@ -584,6 +585,9 @@ def validate(items):
             errs.append(f'{w}: needs video or image (text-only works for facebook/threads only)')
         if not it.get('video') and set(it.get('platforms', [])) & {'youtube', 'tiktok', 'snapchat', 'whatsapp'}:
             errs.append(f'{w}: youtube/tiktok/snapchat/whatsapp need a video')
+        if it.get('images') and (it.get('image') != it['images'][0] or len(it['images']) > 10
+                                 or not all(str(u).startswith('https://') for u in it['images'])):
+            errs.append(f'{w}: images = carousel (max 10 https URLs) and image must equal images[0]')
         if it.get('video') and it.get('image'):
             errs.append(f'{w}: video and image both set')
         if it.get('id') in ids:
