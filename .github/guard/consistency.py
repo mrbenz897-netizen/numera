@@ -170,6 +170,13 @@ for l in LANGS:
     if mm and total and not (0 <= total - int(mm.group(0)) < 10):
         total_bad.append(f'{l}: says «{claim}» but the category pages list {total}')
     else: ok()
+    # 22 Dec: ar home meta description said «أكثر من 370» while the lists had 353 -> every count claim in the home <head>
+    # (title, description, og/twitter, JSON-LD) must obey the same rule as the visible claim.
+    head_html = home.split('</head>')[0]
+    for mc in re.finditer(r'(?<![\d.,])(\d{3})\s*\+?\s*(?:多款|款)?\s*(?:حاسب|calculat|Rechner|калькулятор|计算器|कैलकुलेटर|tools|outils|herramientas|ferramentas)', head_html):
+        if total and not (0 <= total - int(mc.group(1)) < 10):
+            total_bad.append(f'{l}: home <head> says «{mc.group(0)}» but the category pages list {total}')
+        else: ok()
 report(cnt_bad, 'high', 'count_mismatch', 'category counts disagree (home tile / category heading / list)')
 report(dup_bad, 'high', 'dup_name', 'category lists show the same name twice')
 report(total_bad, 'high', 'total_claim', 'total-calculators claim does not match the lists')
