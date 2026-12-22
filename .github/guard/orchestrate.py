@@ -231,7 +231,7 @@ def gate():
     sha = os.environ.get('GITHUB_SHA') or sh('git', 'rev-parse', 'HEAD')
     # copy-result + reset buttons on every calculator (spec step 3): run here so the workflow file does not need to change;
     # the local test server started by the earlier workflow step is still running.
-    btn = run_json(['python3', os.path.join(HERE, 'buttons.py'), 'http://127.0.0.1:8099/', '--langs', 'en,ar'], '/tmp/buttons.json')
+    btn = run_json(['python3', os.path.join(HERE, 'buttons.py'), 'http://127.0.0.1:8099/', '--langs', 'en,ar,hi'], '/tmp/buttons.json')
     srch = run_json(['python3', os.path.join(HERE, 'search_check.py'), 'http://127.0.0.1:8099/'], '/tmp/search.json')   # spec step 4
     thm = run_json(['python3', os.path.join(HERE, 'theme_check.py'), 'http://127.0.0.1:8099/'], '/tmp/theme.json')     # spec step 5
     # 21 Dec (owner: "how do errors pass the guard?"): two more guards for the error types the visitor audit found
@@ -291,9 +291,9 @@ def guard():
     cmds = [run_json(['python3', os.path.join(HERE, 'live_checks.py'), mode], '/tmp/live.json')]
     if mode == 'daily':
         cmds.append(run_json(['python3', os.path.join(HERE, 'smoke.py'), 'https://calcrely.com/'], '/tmp/smoke_live.json'))
-        cmds.append(run_json(['python3', os.path.join(HERE, 'known.py'), 'https://calcrely.com/'], '/tmp/known_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'known.py'), 'https://calcrely.com/', '--langs', 'all'], '/tmp/known_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'keypads.py'), 'https://calcrely.com/'], '/tmp/keypads_live.json'))
-        cmds.append(run_json(['python3', os.path.join(HERE, 'buttons.py'), 'https://calcrely.com/', '--langs', 'en,ar'], '/tmp/buttons_live.json'))
+        cmds.append(run_json(['python3', os.path.join(HERE, 'buttons.py'), 'https://calcrely.com/', '--langs', 'en,ar,hi'], '/tmp/buttons_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'search_check.py'), 'https://calcrely.com/'], '/tmp/search_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'theme_check.py'), 'https://calcrely.com/'], '/tmp/theme_live.json'))
         cmds.append(run_json(['python3', os.path.join(HERE, 'visitor.py'), 'https://calcrely.com/'], '/tmp/visitor_live.json'))   # daily: every live page

@@ -68,11 +68,11 @@ jobs:
           python -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 2
           python .github/guard/smoke.py http://127.0.0.1:8099/ --json /tmp/smoke.json
-      - name: Known answers for every calculator (330 checks) + keypad calculators in 8 languages (112 checks)
+      - name: Known answers for every calculator in all 9 languages + keypad calculators in 8 languages
         continue-on-error: true
         run: |
           set +e   # run both even if the first fails, so a single failure is not reported twice
-          python .github/guard/known.py http://127.0.0.1:8099/ --json /tmp/known.json; k=$?
+          python .github/guard/known.py http://127.0.0.1:8099/ --langs all --json /tmp/known.json; k=$?
           python .github/guard/keypads.py http://127.0.0.1:8099/ --json /tmp/keypads.json; q=$?
           [ $k -eq 0 ] && [ $q -eq 0 ]
       - name: Decide (publish / block / roll back) and report

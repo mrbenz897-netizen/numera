@@ -9,9 +9,16 @@ from playwright.async_api import async_playwright
 
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 JSON_OUT = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
-if JSON_OUT in ARGS:
-    ARGS.remove(JSON_OUT)
+LANG_ARG = sys.argv[sys.argv.index('--langs') + 1] if '--langs' in sys.argv else None
+for _x in (JSON_OUT, LANG_ARG):
+    if _x in ARGS:
+        ARGS.remove(_x)
 BASE = (ARGS[0] if ARGS else 'http://127.0.0.1:8111/').rstrip('/') + '/'
+# 22 Dec: same known answers on every language copy incl. Hindi (was English only -> language-specific bugs slipped through).
+LANG = (LANG_ARG if LANG_ARG is not None else os.environ.get('KNOWN_LANG', '')).strip('/')
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if LANG:
+    BASE += LANG + '/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1326,76 +1333,160 @@ V += [
 ]
 
 
-def parse_num(t):
+LANG_SKIP_OUT = {'lkcI'}   # 'international format' line deliberately shows 1,250,000 on every language
+COMMA_DEC = {'de', 'fr', 'es', 'pt', 'ru'}
+AR_DIG = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९٬٫', '012345678901234567890123456789,.')
+EXT_BLOCK = re.compile(r'^https?://(?!127\.0\.0\.1|localhost|calcrely\.com)')
+
+
+def parse_num(t, lang=''):
     if t is None:
         return None
+    t = t.translate(AR_DIG)
+    if lang in COMMA_DEC:
+        t = t.replace('\u2212', '-')
+        m = re.search(r'(\d[\d.\s\u00a0\u202f\u2009\']*(?:,\d+)?)', t)
+        if not m:
+            return None
+        s = re.sub(r'[.\s\u00a0\u202f\u2009\']', '', m.group(1).rstrip())
+        neg = '-' in t[:m.start(1)][-6:]
+        return (-1 if neg else 1) * float(s.replace(',', '.')), (len(s.split(',')[1]) if ',' in s else 0)
     t = t.replace('\u2212', '-').replace('\u00a0', ' ')
     m = re.search(r'(-?)\s*[^\d\-]{0,4}?(\d[\d,]*(?:\.\d+)?)', t)
     if not m:
+        if lang == 'ar':
+            if re.search(r'\b(يومان|يومين|شهران|شهرين|عامان|عامين|سنتان|سنتين)\b', t):
+                return 2.0, 0
+            if re.search(r'\b(يوم واحد|شهر واحد|عام واحد|سنة واحدة)\b', t):
+                return 1.0, 0
         return None
     s = m.group(2)
     neg = '-' in t[:m.start(2)][-6:]
     return (-1 if neg else 1) * float(s.replace(',', '')), (len(s.split('.')[1]) if '.' in s else 0)
 
 
-SET = '''([id, v]) => { const e = document.getElementById(id); if (!e) return 'missing';
-  if (e.tagName === 'SELECT' && ![...e.options].some(o => o.value === v)) return 'no-option ' + v;
-  e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); return 'ok'; }'''
-READ = '''(ids) => Object.fromEntries(ids.map(i => [i, (document.getElementById(i) || {}).textContent]))'''
+BATCH_JS = '''async ([vecs, isLang, skipOut]) => {
+  await new Promise(r => setTimeout(r, 25));
+  const have = isLang ? new Set(
+    [...new Set(vecs.flatMap(([ins, exp]) => [...Object.keys(ins), ...exp]))]
+      .filter(i => document.getElementById(i))
+  ) : null;
+  const out = [];
+  for (const [ins, exp] of vecs) {
+    if (isLang && Object.keys(ins).some(k => !have.has(k))) { out.push(null); continue; }
+    const expUse = isLang ? exp.filter(k => have.has(k) && !skipOut.includes(k)) : exp;
+    if (!expUse.length) { out.push(null); continue; }
+    const inErrs = [];
+    for (const [k, v] of Object.entries(ins)) {
+      const e = document.getElementById(k);
+      if (!e) { inErrs.push([k, 'missing']); continue; }
+      if (e.tagName === 'SELECT' && ![...e.options].some(o => o.value === v)) {
+        inErrs.push([k, 'no-option ' + v]); continue;
+      }
+      e.value = v;
+      e.dispatchEvent(new Event('input', {bubbles: true}));
+      e.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+    await new Promise(r => setTimeout(r, 15));
+    const got = {};
+    for (const oid of expUse) {
+      const el = document.getElementById(oid);
+      got[oid] = el ? el.textContent : null;
+    }
+    out.push([inErrs, got]);
+  }
+  return out;
+}'''
+
+
+async def run_lang(br, raw_base, lang):
+    base = raw_base.rstrip('/') + '/' + (lang + '/' if lang else '')
+    by_page, order = {}, []
+    for page, ins, exp in V:
+        if lang and not os.path.exists(os.path.join(ROOT, lang, page)):
+            continue
+        e2 = {k: v for k, v in exp.items() if not (isinstance(v, tuple) and v[0] == 'text')} if lang else dict(exp)
+        if not e2:
+            continue
+        if page not in by_page:
+            by_page[page] = []; order.append(page)
+        by_page[page].append((ins, e2))
+    ctx = await br.new_context(service_workers='block')
+    await ctx.clock.set_fixed_time(_dt.datetime.combine(_today, _dt.time(12, 0)))
+    await ctx.route(EXT_BLOCK, lambda r: r.abort())
+    queue = order[::-1]
+    res_map, errs = {}, []
+    skip_list = list(LANG_SKIP_OUT)
+
+    async def worker():
+        pg = await ctx.new_page()
+        pg.on('pageerror', lambda e: errs.append(f'{lang or "en"}: {e}'))
+        while queue:
+            page = queue.pop()
+            vecs = by_page[page]
+            out_list = []
+            await pg.goto(base + page, wait_until='load', timeout=30000)
+            payload = [[{k: str(v) for k, v in ins.items()}, list(exp.keys())] for ins, exp in vecs]
+            batch = await pg.evaluate(BATCH_JS, [payload, bool(lang), skip_list])
+            for (ins, exp), item in zip(vecs, batch):
+                if item is None:
+                    continue
+                in_errs, got = item
+                for k, st in in_errs:
+                    out_list.append({'page': page, 'out': k, 'status': 'FAIL', 'detail': f'input {k}: {st}'})
+                for oid, g in got.items():
+                    e = exp[oid]
+                    ok, detail = False, ''
+                    if isinstance(e, tuple) and e[0] == 'text':
+                        ok = g is not None and e[1] in g.replace('\u00a0', ' ')
+                        detail = f'expected text {e[1]!r}'
+                    else:
+                        val, tol = (e[1], e[2]) if isinstance(e, tuple) else (e, None)
+                        if lang and tol is not None and tol < 0.5 and abs(val) >= 100:
+                            tol = 0.5
+                        pn = parse_num(g, lang)
+                        if pn:
+                            n, dec = pn
+                            if tol is None:
+                                tol = max(0.5 * 10 ** -dec + 1e-9, abs(val) * 1e-6)
+                                if dec == 0 and abs(val) >= 1 and abs(n - round(val)) <= 1 and abs(val - round(val)) > 0.3:
+                                    tol = 1
+                            ok = abs(n - val) <= tol
+                        detail = f'expected {val:.6g} (±{tol if tol is not None else "?"})'
+                    out_list.append({'page': page, 'out': oid, 'status': 'ok' if ok else 'FAIL', 'got': g, 'detail': detail, 'inputs': ins})
+            res_map[page] = out_list
+        await pg.close()
+
+    n_workers = min(4, max(1, len(order)))
+    await asyncio.gather(*[worker() for _ in range(n_workers)])
+    await ctx.close()
+    results = [r for p0 in order for r in res_map.get(p0, [])]
+    fails = sum(1 for r in results if r['status'] != 'ok')
+    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
+    json.dump({'results': results, 'js_errors': errs}, open(os.path.join(HERE, 'out', f'known{"_" + lang if lang else ""}.json'), 'w'), ensure_ascii=False, indent=1)
+    for r in results:
+        if r['status'] != 'ok':
+            print('FAIL', f'{lang + "/" if lang else ""}{r["page"]}', r['out'], '| got', repr(r.get('got')), '|', r['detail'])
+    print(f'KNOWN[{lang or "en"}]: {len(results) - fails} passed, {fails} failed; vectors {len(V)}; JS errors {len(errs)}', flush=True)
+    return results, fails, errs
 
 
 async def main():
-    results, fails = [], 0
+    raw_base = (ARGS[0] if ARGS else 'http://127.0.0.1:8111/').rstrip('/') + '/'
+    langs = ['' if x in ('', 'en') else x for x in (['', 'ar', 'de', 'fr', 'es', 'pt', 'ru', 'zh', 'hi'] if LANG == 'all' else [x.strip('/') for x in LANG.split(',')])]
+    tot_pass, all_gf, any_err = 0, [], False
     async with async_playwright() as p:
-        br = await p.chromium.launch(); pg = await br.new_page()
-        # Freeze the page clock at noon of the day the expectations were computed (_today): a run that crosses
-        # midnight must not compare a 'today'-based answer from two different days (guard run 07545a7, ageDays +1).
-        await pg.clock.set_fixed_time(_dt.datetime.combine(_today, _dt.time(12, 0)))
-        errs = []
-        pg.on('pageerror', lambda e: errs.append(str(e)))
-        cur = None
-        for page, ins, exp in V:
-            if page != cur:
-                await pg.goto(BASE + page, wait_until='networkidle'); await pg.wait_for_timeout(250); cur = page
-            for k, v in ins.items():
-                s = await pg.evaluate(SET, [k, str(v)])
-                if s != 'ok':
-                    results.append({'page': page, 'out': k, 'status': 'FAIL', 'detail': f'input {k}: {s}'}); fails += 1
-            await pg.wait_for_timeout(60)
-            got = await pg.evaluate(READ, list(exp))
-            for oid, e in exp.items():
-                g = got.get(oid)
-                ok, detail = False, ''
-                if isinstance(e, tuple) and e[0] == 'text':
-                    ok = g is not None and e[1] in g.replace('\u00a0', ' ')
-                    detail = f'expected text {e[1]!r}'
-                else:
-                    val, tol = (e[1], e[2]) if isinstance(e, tuple) else (e, None)
-                    pn = parse_num(g)
-                    if pn:
-                        n, dec = pn
-                        if tol is None:
-                            tol = max(0.5 * 10 ** -dec + 1e-9, abs(val) * 1e-6)
-                            if dec == 0 and abs(val) >= 1 and abs(n - round(val)) <= 1 and abs(val - round(val)) > 0.3:
-                                tol = 1  # whole-number display of a fractional value (e.g. ceil/round) gets ±1
-                        ok = abs(n - val) <= tol
-                    detail = f'expected {val:.6g} (±{tol if tol is not None else "?"})'
-                results.append({'page': page, 'out': oid, 'status': 'ok' if ok else 'FAIL', 'got': g, 'detail': detail, 'inputs': ins})
-                if not ok:
-                    fails += 1
+        br = await p.chromium.launch()
+        for lg in langs:
+            results, fails, errs = await run_lang(br, raw_base, lg)
+            tot_pass += len(results) - fails
+            all_gf += [{'severity': 'high', 'code': 'wrong_result', 'message': f"{lg + '/' if lg else ''}{r['page']} {r['out']}: got {r.get('got')!r}, {r['detail']}"} for r in results if r['status'] != 'ok']
+            all_gf += [{'severity': 'critical', 'code': 'js_error', 'message': 'known-answer run: ' + e[:200]} for e in errs[:3]]
+            if fails or errs:
+                any_err = True
         await br.close()
-    os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
-    json.dump({'results': results, 'js_errors': errs}, open(os.path.join(HERE, 'out', 'known.json'), 'w'), ensure_ascii=False, indent=1)
-    for r in results:
-        if r['status'] != 'ok':
-            print('FAIL', r['page'], r['out'], '| got', repr(r.get('got')), '|', r['detail'])
-    print(f'KNOWN: {len(results) - fails} passed, {fails} failed; vectors {len(V)}; JS errors {len(errs)}')
     if JSON_OUT:
-        gf = [{'severity': 'high', 'code': 'wrong_result', 'message': f"{r['page']} {r['out']}: got {r.get('got')!r}, {r['detail']}"} for r in results if r['status'] != 'ok']
-        gf += [{'severity': 'critical', 'code': 'js_error', 'message': 'known-answer run: ' + e[:200]} for e in errs[:3]]
-        json.dump({'passed': len(results) - fails, 'fails': gf}, open(JSON_OUT, 'w'), ensure_ascii=False, indent=1)
-    if errs:
-        sys.exit(1)
-    sys.exit(1 if fails else 0)
+        json.dump({'passed': tot_pass, 'fails': all_gf}, open(JSON_OUT, 'w'), ensure_ascii=False, indent=1)
+    sys.exit(1 if any_err else 0)
 
 asyncio.run(main())

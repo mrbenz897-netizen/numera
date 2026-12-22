@@ -58,14 +58,17 @@ async def main():
         pg = await ctx.new_page()
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.add_init_script("window.prompt = () => null;")
+        await pg.route(re.compile(r'^https?://(?!127\.0\.0\.1|localhost|calcrely\.com)'), lambda r: r.abort())
         for lang in LANGS:
             for page, ids in PAGES:
+                if lang and not os.path.exists(os.path.join(ROOT, lang.strip('/'), page)):
+                    continue
                 url = BASE + lang + page
-                r = await pg.goto(url, wait_until='networkidle')
+                r = await pg.goto(url, wait_until='load')
                 if not r or r.status not in (200, 304):
                     print('skip (not published in this language):', url, r and r.status)
                     continue                      # page not published in this language (e.g. English/Arabic-only pages)
-                await pg.wait_for_timeout(300)
+                await pg.wait_for_timeout(40)
                 for cid in ids:
                     tag = f'{lang or "en/"}{page}#{cid}'
                     if not await pg.evaluate('id => !!document.getElementById(id)', cid):
@@ -81,7 +84,7 @@ async def main():
                     # copy result (default values)
                     await pg.evaluate("() => navigator.clipboard.writeText('')")
                     await pg.click(f'.cr-share[data-crfor="{cid}"] [data-cr="cres"]')
-                    await pg.wait_for_timeout(120)
+                    await pg.wait_for_timeout(35)
                     clip = await pg.evaluate("() => navigator.clipboard.readText()")
                     miss = [v for v in s0['vals'] if v not in clip]
                     title = (s0['title'] or '').strip()
@@ -89,10 +92,10 @@ async def main():
                     rec(ok, 'copy result: ' + ('' if ok else f'missing {miss[:3]} / title {title in clip} / link {("#" + cid) in clip} | clip {clip[:160]!r}'))
                     # change everything, then reset
                     n = await pg.evaluate(MUTATE, cid)
-                    await pg.wait_for_timeout(80)
+                    await pg.wait_for_timeout(30)
                     s1 = await pg.evaluate(STATE, cid)
                     await pg.click(f'.cr-share[data-crfor="{cid}"] [data-cr="reset"]')
-                    await pg.wait_for_timeout(120)
+                    await pg.wait_for_timeout(35)
                     s2 = await pg.evaluate(STATE, cid)
                     fdiff = [a + ' -> ' + b for a, b in zip(s0['fields'], s2['fields']) if a != b]
                     ok = s2['fields'] == s0['fields'] and s2['rows'] == s0['rows']

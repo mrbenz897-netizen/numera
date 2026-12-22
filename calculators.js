@@ -1341,7 +1341,7 @@ function irrCalc(){
     guess=(lo+hi)/2;
     if(npv(guess)>0) lo=guess; else hi=guess;
   }
-  setT('irrResult', (guess*100).toFixed(2)+'%');
+  setT('irrResult', num(guess*100,2)+'%');
 }
 // APR
 function aprCalc(){
@@ -2913,7 +2913,7 @@ function svDMS(deg, sd){
   const neg = deg < 0; let a = Math.abs(deg), d = Math.floor(a), m = Math.floor((a - d) * 60);
   let s = Math.round(((a - d) * 60 - m) * 60 * Math.pow(10, sd)) / Math.pow(10, sd);
   if(s >= 60){ s -= 60; m++; } if(m >= 60){ m -= 60; d++; }
-  return (neg ? '−' : '') + d + '° ' + String(m).padStart(2, '0') + '′ ' + (s < 10 ? '0' : '') + s.toFixed(sd) + '″';
+  return (neg ? '−' : '') + d + '° ' + String(m).padStart(2, '0') + '′ ' + (s < 10 ? '0' : '') + num(s, sd) + '″';
 }
 function svAz(dE, dN){ let a = Math.atan2(dE, dN) * 180 / Math.PI; if(a < 0) a += 360; return a; }
 function svQuad(az, dE, dN){
@@ -5587,7 +5587,7 @@ document.addEventListener('numera:languagechange', u3All); document.addEventList
 /* ===== 17 Dec 2026 upgrades batch 4 (#enb #pyd #cia #wgs #ipd #dcp #exh #fdp #rps #bwd). Uses uxN/uxV/uxDash (batch 1) and u2F/u2P (batch 2). ===== */
 const U4_UNITS = {kwh: {ru: 'кВт·ч'}, gb: {fr: 'Go', ru: 'ГБ'}, mb: {fr: 'Mo', ru: 'МБ'}};
 function u4U(k){ const m = U4_UNITS[k] || {}; return m[pageLangCode()] || {kwh: 'kWh', gb: 'GB', mb: 'MB'}[k]; }
-function u4Big(x){ const a = Math.abs(x); if(a !== 0 && (a >= 1e15 || a < 1e-6)) return x.toExponential(6).replace(/\.?0+e/, 'e').replace('e+', ' × 10^').replace('e-', ' × 10^−').replace(/^-/, '−'); return uxN(x, 6); }
+function u4Big(x){ const a = Math.abs(x); if(a !== 0 && (a >= 1e15 || a < 1e-6)){ const p = x.toExponential(6).replace(/\.?0+e/, 'e').split('e'), d = (p[0].split('.')[1] || '').length, sup = String(+p[1]).replace('-', '⁻').replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); return '\u2066' + uxN(+p[0], d) + ' × 10' + sup + '\u2069'; } return uxN(x, 6); }
 function u4Sep(){ return uxN(1.5, 1).indexOf(',') >= 0 ? (pageLangCode() === 'fr' ? '\u202f; ' : '; ') : ', '; }
 function enbCalc(){
   if(!$('enb')) return; const ids = ['enbM', 'enbK', 'enbDay', 'enbY'], W = uxV('enbW'), H = uxV('enbH'), P = uxV('enbP');
@@ -6354,8 +6354,8 @@ function bnStr(v, grp){ // plain decimal string, '−' sign
 function bnSci(v){
   if(v.m === 0n) return '0';
   const r = bnRound(v.m, v.e, 15, false).v, d = (r.m < 0n ? -r.m : r.m).toString(), x = d.length - 1 + r.e;
-  const sup = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('');
-  return (r.m < 0n ? '−' : '') + d[0] + (d.length > 1 ? '.' + d.slice(1) : '') + (x ? ' × 10' + sup(x) : '');
+  const sup = n => String(n).split('').map(c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''), dec = (1.1).toLocaleString(curLocale()).charAt(1);
+  return '\u2066' + (r.m < 0n ? '−' : '') + d[0] + (d.length > 1 ? dec + d.slice(1) : '') + (x ? ' × 10' + sup(x) : '') + '\u2069';
 }
 const bnShowLen = v => bnLen(v.m) + Math.abs(v.e) + 2;
 function bnRun(op, X, Y, sig){ // returns {v, exact} or error key
@@ -6985,7 +6985,7 @@ function nwxCalc(){
     const g = G.find(x => a < x[0]), d = net - g[1];
     setT('nwaGrp', g[3]); setT('nwaMed', fnM(g[1])); setT('nwaMean', fnM(g[2]));
     setT('nwaDiff', tr(d >= 0 ? 'nwaAbove' : 'nwaBelow').replace('{v}', fnM(Math.abs(d))));
-    setT('nwaX', (Math.round(net / g[1] * 100) / 100).toFixed(2) + '×');
+    setT('nwaX', num(Math.round(net / g[1] * 100) / 100, 2) + '×');
   }
 }
 document.addEventListener('click', e => {
@@ -7504,7 +7504,7 @@ function hxcCalc(){
   const sw = $('hxcSwatch'); if(sw && sw.style) sw.style.background = hex;
 }
 const B19DS = {B: 1, kB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12, PB: 1e15, KiB: 1024, MiB: 1048576, GiB: 1073741824, TiB: 1099511627776, PiB: 1125899906842624, bit: 0.125};
-const b19Sig = x => { if(x === 0) return '0'; const a = Math.abs(x); if(a >= 1e15 || a < 1e-6) return x.toExponential(4).replace('e+', ' × 10^').replace('e-', ' × 10^-'); return fnM(x, Math.max(0, Math.min(10, 5 - Math.floor(Math.log10(a))))); };
+const b19Sig = x => { if(x === 0) return '0'; const a = Math.abs(x); if(a >= 1e15 || a < 1e-6){ const p = x.toExponential(4).split('e'), sup = String(+p[1]).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); return '\u2066' + fnM(+p[0], 4) + ' × 10' + sup + '\u2069'; } return fnM(x, Math.max(0, Math.min(10, 5 - Math.floor(Math.log10(a))))); };
 function dscCalc(){
   if(!$('dsc')) return;
   const outs = {dscBit: 'bit', dscB: 'B', dscKB: 'kB', dscMB: 'MB', dscGB: 'GB', dscTB: 'TB', dscKiB: 'KiB', dscMiB: 'MiB', dscGiB: 'GiB', dscTiB: 'TiB'}, ids = Object.keys(outs), msg = $('dscMsg');

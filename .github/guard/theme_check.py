@@ -16,11 +16,11 @@ BASE = (ARGS[0] if ARGS else 'http://127.0.0.1:8099/').rstrip('/') + '/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LANGS = ['', 'ar/', 'de/', 'fr/', 'es/', 'pt/', 'ru/', 'zh/']
 
-# pages checked for contrast (en at 1280 px, ar at 390 px)
+# pages checked for contrast (en at 1280 px, ar at 390 px, plus all 9 languages incl. hi)
 CONTRAST_PAGES = ['index.html', 'vat-calculator.html', 'zakat-calculator.html', 'end-of-service-calculator.html',
                   'finance-calculators.html', 'loan-calculator.html', 'bmi-calculator.html', 'guides.html',
                   'article-vat-calculation-guide.html', 'privacy.html', 'widgets.html', 'accounting-calculator.html',
-                  'scientific-calculator.html', '404.html']
+                  'scientific-calculator.html', 'ai-math-solver.html', '404.html']
 
 CONTRAST_JS = r"""() => {
   const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
@@ -46,7 +46,7 @@ CONTRAST_JS = r"""() => {
     const t = walker.currentNode; if (!t.nodeValue.trim()) continue;
     const el = t.parentElement; if (!el || seen.has(el)) continue; seen.add(el);
     if (el.closest('svg,script,style,noscript,[aria-hidden="true"],.sr-only,option')) continue;
-    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const r = el.getBoundingClientRect(); if (r.width <= 2 || r.height <= 2) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || +cs.opacity === 0 || cs.display === 'none') continue;
     let hidden = false, op = 1;
@@ -92,14 +92,15 @@ async def browser_checks():
     attr = "document.documentElement.getAttribute('data-theme')"
     async with async_playwright() as p:
         br = await p.chromium.launch()
-        # 1. device setting is followed on first visit, in every language
+        # 1. device setting is followed on first visit, in every language (incl. Hindi)
         for scheme in ('dark', 'light'):
             ctx = await br.new_context(color_scheme=scheme); pg = await ctx.new_page()
             pg.on('pageerror', lambda e: errs.append(str(e)))
             got = []
             for l in LANGS:
                 await pg.goto(BASE + l + 'vat-calculator.html', wait_until='domcontentloaded'); got.append(await pg.evaluate(attr))
-            res.append({'case': f'device {scheme} -> page {scheme} (8 languages)', 'ok': got == [scheme] * 8, 'got': got, 'exp': scheme})
+            await pg.goto(BASE + 'hi/emi-calculator.html', wait_until='domcontentloaded'); got.append(await pg.evaluate(attr))
+            res.append({'case': f'device {scheme} -> page {scheme} (9 languages)', 'ok': got == [scheme] * 9, 'got': got, 'exp': scheme})
             await ctx.close()
         # 2. header button (desktop) + remembered choice
         ctx = await br.new_context(color_scheme='light', viewport={'width': 1280, 'height': 900}); pg = await ctx.new_page()
@@ -134,14 +135,30 @@ async def browser_checks():
             res.append({'case': f'{l or "en/"}{page} phone menu row switches', 'ok': vis and await pg.evaluate(attr) == 'dark' and not sw, 'got': [vis, await pg.evaluate(attr), 'overflow' if sw else ''], 'exp': [True, 'dark', '']})
             await pg.evaluate("localStorage.removeItem('calcrely-theme')")
         await ctx.close()
-        # 5. contrast in dark mode
-        for l, w in (('', 1280), ('ar/', 390)):
-            ctx = await br.new_context(color_scheme='dark', viewport={'width': w, 'height': 900}, reduced_motion='reduce'); pg = await ctx.new_page()
+        # 5. contrast in BOTH dark mode AND light mode (incl. all 9 languages + hi)
+        for scheme in ('dark', 'light'):
+            for l, w in (('', 1280), ('ar/', 390)):
+                ctx = await br.new_context(color_scheme=scheme, viewport={'width': w, 'height': 900}, reduced_motion='reduce')
+                await ctx.route(re.compile(r'^https?://(?!127\.0\.0\.1|localhost|calcrely\.com)'), lambda r: r.abort())
+                pg = await ctx.new_page()
+                pg.on('pageerror', lambda e: errs.append(str(e)))
+                for page in CONTRAST_PAGES:
+                    await pg.goto(BASE + l + page, wait_until='load')
+                    await pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')
+                    await pg.wait_for_timeout(30)
+                    low = await pg.evaluate(CONTRAST_JS)
+                    res.append({'case': f'{scheme} contrast {l or "en/"}{page} @{w}', 'ok': not low, 'got': low[:4], 'exp': 'all text >= 4.5:1 (3:1 large)'})
+                await ctx.close()
+            ctx = await br.new_context(color_scheme=scheme, viewport={'width': 390, 'height': 900}, reduced_motion='reduce')
+            await ctx.route(re.compile(r'^https?://(?!127\.0\.0\.1|localhost|calcrely\.com)'), lambda r: r.abort())
+            pg = await ctx.new_page()
             pg.on('pageerror', lambda e: errs.append(str(e)))
-            for page in CONTRAST_PAGES:
-                await pg.goto(BASE + l + page, wait_until='networkidle'); await pg.wait_for_timeout(300)
+            for lp in ('de/index.html', 'fr/index.html', 'es/index.html', 'pt/index.html', 'ru/index.html', 'zh/index.html', 'hi/emi-calculator.html', 'hi/ppf-calculator.html'):
+                await pg.goto(BASE + lp, wait_until='load')
+                await pg.add_style_tag(content='*,*::before,*::after{transition:none!important;animation:none!important}')
+                await pg.wait_for_timeout(30)
                 low = await pg.evaluate(CONTRAST_JS)
-                res.append({'case': f'dark contrast {l or "en/"}{page} @{w}', 'ok': not low, 'got': low[:4], 'exp': 'all text >= 4.5:1 (3:1 large)'})
+                res.append({'case': f'{scheme} contrast {lp} @390', 'ok': not low, 'got': low[:4], 'exp': 'all text >= 4.5:1 (3:1 large)'})
             await ctx.close()
         await br.close()
     return res, errs

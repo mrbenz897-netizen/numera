@@ -174,6 +174,31 @@ report(cnt_bad, 'high', 'count_mismatch', 'category counts disagree (home tile /
 report(dup_bad, 'high', 'dup_name', 'category lists show the same name twice')
 report(total_bad, 'high', 'total_claim', 'total-calculators claim does not match the lists')
 
+# 22 Dec: double-escaped HTML entities (&amp;amp; etc.) across all 9 languages, and unlocalized .toFixed / raw 10^ in calculators.js
+dbl_ent = []
+ENT_RX = re.compile(r'&amp;(?:amp|lt|gt|nbsp|quot|apos|times|divide|minus|mdash|ndash|#\d+|#x[0-9a-fA-F]+);')
+for (l, f), s in sorted(pages.items()):
+    if f in ('html-entity-encoder.html', 'tech-calculators.html'): continue
+    rel = f if l == 'en' else f'{l}/{f}'
+    m = ENT_RX.search(re.sub(r'<(script|style|code|kbd|textarea)\b.*?</\1>', ' ', s, flags=re.S | re.I))
+    if m: dbl_ent.append(f'{rel}: {m.group(0)}')
+    else: ok()
+report(dbl_ent, 'high', 'double_entity', 'pages show a double-escaped HTML entity like &amp;amp;')
+
+js_fmt = []
+cjs_path = ROOT + 'calculators.js'
+if os.path.isfile(cjs_path):
+    cjs = open(cjs_path, encoding='utf-8').read()
+    for ln, line in enumerate(cjs.splitlines(), 1):
+        if "10^" in line and ('replace(' in line or 'setT(' in line):
+            js_fmt.append(f'calculators.js:{ln}: raw 10^ exponent')
+        for m in re.finditer(r'setT\([^;]+?\.toFixed\(', line):
+            seg = m.group(0)
+            if not any(fn in seg for fn in ('uxN(', 'nwNum(', 'num(', 'fnM(', 'Number(', '+')):
+                js_fmt.append(f'calculators.js:{ln}: raw toFixed in setT ({seg[:50]})')
+    if not js_fmt: ok()
+report(js_fmt, 'high', 'js_locale_format', 'calculators.js formats displayed numbers with raw English toFixed or 10^ instead of locale formatter')
+
 print(f'CONSISTENCY: {passed} passed, {len(fails)} failed')
 for x in fails: print('FAIL', x['severity'], x['code'], x['message'][:400])
 if JSON_OUT:
