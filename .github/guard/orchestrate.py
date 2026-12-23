@@ -281,6 +281,31 @@ def gate():
     print('published and verified', sha[:7])
 
 
+def sources_watch():
+    """Daily: official-sources alert (sources_alert.py). Never affects the site checks or rollbacks."""
+    try:
+        import sources_alert
+        subprocess.run(['git', 'fetch', '-q', 'origin', 'watch-state'], capture_output=True)
+        raw = subprocess.run(['git', 'show', 'FETCH_HEAD:report.json'], capture_output=True, text=True).stdout
+        rep = json.loads(raw) if raw.strip() else {'date': '2000-01-01'}
+        its = sources_alert.items(rep)
+        if not its:
+            close_kind('sources', '✅ كل المصادر الرسمية زي ما هي ومفيش مواعيد مراجعة مفتوحة. أغلقنا التنبيه تلقائيًا.')
+            print('sources: nothing to alert'); return
+        seen = ''
+        for i in open_issues('sources'):
+            seen += i.get('body') or ''
+            st, cs = api('GET', f"repos/{REPO}/issues/{i['number']}/comments?per_page=100")
+            if st == 200 and isinstance(cs, list):
+                seen += ''.join(c.get('body') or '' for c in cs)
+        new = [x for x in its if f'<!-- src:{x[0]} -->' not in seen]
+        print(f'sources: {len(its)} open, {len(new)} new')
+        if new:
+            issue('sources', 'تنبيه المصادر الرسمية: في تغيير محتاج مراجعة', sources_alert.body(new, len(its), RUN_URL))
+    except Exception as e:
+        print('sources watch skipped:', e)
+
+
 # ------------------------------------------------------------------ guard (scheduled)
 def guard():
     mode = os.environ.get('MODE', 'hourly')
@@ -299,6 +324,8 @@ def guard():
         cmds.append(run_json(['python3', os.path.join(HERE, 'visitor.py'), 'https://calcrely.com/'], '/tmp/visitor_live.json'))   # daily: every live page
         cmds.append(run_json(['node', os.path.join(HERE, 'aims_check.js'), '.'], '/tmp/aims_live.json'))   # daily: AI math solver known answers
         cmds.append(run_json(['python3', os.path.join(HERE, 'aims_browser.py'), 'https://calcrely.com/'], '/tmp/aims_browser_live.json'))
+    if mode == 'daily':
+        sources_watch()
     res = merged(*cmds)
     if simulate:
         res['fails'].append({'severity': 'critical', 'code': 'simulated',
