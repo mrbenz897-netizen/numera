@@ -123,8 +123,8 @@ for (l, f), s in pages.items():
         names = re.findall(r'<li><a[^>]*>([^<]+)</a></li>', (re.search(r'<!--cathub:start-->(.*?)<!--cathub:end-->', s, re.S) or [None, ''])[1])
         c = re.search(r'<!--crumbs:start-->(.*?)<!--crumbs:end-->', s, re.S)
         if c: names += re.findall(r'>([^<>]+)</(?:a|span)>', c.group(1))
-        # related-calculator cards (23 Dec audit): a card that links to a page IN THIS LANGUAGE must show the name in this language
-        names += [n for h, n in re.findall(r'<a class="card cat-rel" href="([^"]+)"><h3 class="rel-name">([^<]+)</h3>', s) if (not h.startswith(('/', 'http')) or h.startswith('/' + l + '/'))]
+        # related-calculator cards (23 Dec audit): every card must show the name in the page language
+        names += [n for h, n in re.findall(r'<a class="card cat-rel" href="([^"]+)"><h3 class="rel-name">([^<]+)</h3>', s)]   # 24 Dec: every card, also cards to English-only tools (hi shows a Hindi name + «अंग्रेज़ी में»)
         wrong = [n for n in names if n.strip() not in ('›', '‹') and not re.search(SCRIPT[l], n)]
         if wrong: scripts.append(f'{rel}: «{wrong[0][:40]}»')
         else: ok()
