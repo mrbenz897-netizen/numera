@@ -1,6 +1,7 @@
 """Official-sources alert (owner request 23 Dec 2026: «حارس يتابع المصادر الرسمية لكل حاسبة ويبلغنا لو حصل أي تغير»).
-Reads the daily law-watch report (branch watch-state, written by .github/watch/lawwatch.py) and turns it into
-Arabic alert lines for ONE GitHub issue (GitHub e-mails the owner). Called by orchestrate.py guard() in daily mode.
+Owner 24 Dec: «خلي الحارس يبعتك إنت عشان إللي هتعدل مش أنا» -> alerts go to the ASSISTANT, not to the owner's e-mail.
+Reads the daily law-watch report (branch watch-state) and turns it into alert lines; qa/health.py (run at the start of
+every assistant reply) prints them, and the assistant researches + fixes before answering. No GitHub issue is opened.
 Alerted:  key figure gone from an official page (likely law/rate change)       -> high
           a new year/rate row appeared (e.g. 2028 bend points)                  -> high
           confirmed text change on a source of a STATUTORY calculator           -> medium
