@@ -54,12 +54,17 @@ async def worker(ctx, queue, fh, stats):
         path = queue.pop()
         errs.clear(); bad.clear()
         rec = {'p': path}
-        try:
-            await pg.goto(BASE + path, wait_until='load', timeout=30000)
-            await pg.wait_for_timeout(350)
-            rec.update(await pg.evaluate(JS))
-        except Exception as e:
-            rec['fail'] = str(e)[:200]
+        for attempt in range(3):   # 28 Dec: GitHub Pages may answer a fast sweep with 429 -> wait and retry, not a site problem
+            errs.clear(); bad.clear(); rec = {'p': path}
+            try:
+                await pg.goto(BASE + path, wait_until='load', timeout=30000)
+                await pg.wait_for_timeout(350)
+                rec.update(await pg.evaluate(JS))
+            except Exception as e:
+                rec['fail'] = str(e)[:200]
+            if not any(b.startswith('429 ') for b in bad):
+                break
+            await asyncio.sleep(20 * (attempt + 1))
         rec['errs'] = list(dict.fromkeys(errs))[:5]; rec['bad'] = list(dict.fromkeys(bad))[:5]
         problem = rec.get('fail') or rec['errs'] or rec['bad'] or rec.get('over', 0) > 1 or rec.get('badimg') or rec.get('junk') or rec.get('h1') != 1
         rec['ok'] = not problem

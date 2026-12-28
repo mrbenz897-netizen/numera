@@ -304,10 +304,13 @@ def guard():
         res['fails'].append({'severity': 'critical', 'code': 'simulated',
                              'message': 'Drill: a fake problem was injected on purpose to test the guard'})
     if res['fails'] and not simulate:
-        print('problem found; re-checking in 3 minutes to rule out a temporary glitch')
-        time.sleep(180)
+        # 28 Dec: the 27 Dec alarm was GitHub Pages answering our OWN daily sweep with 429 (too many requests),
+        # which also broke page scripts inside the test browser. If 429 shows up, wait longer and re-check.
+        rl = any(re.search(r'\b429\b|Too Many Requests', str(f.get('message', ''))) for f in res['fails'])
+        print('problem found; re-checking in', '10 minutes (host rate limit 429 seen)' if rl else '3 minutes', 'to rule out a temporary glitch')
+        time.sleep(600 if rl else 180)
         again = merged(run_json(['python3', os.path.join(HERE, 'live_checks.py'), 'hourly'], '/tmp/live2.json'))
-        if not again['fails'] and all(f['code'] not in ('wrong_result', 'js_error', 'page_failed') for f in res['fails']):
+        if not again['fails'] and (rl or all(f['code'] not in ('wrong_result', 'js_error', 'page_failed') for f in res['fails'])):
             print('temporary glitch; site is fine now')
             res['fails'] = []
     if res['warnings']:
