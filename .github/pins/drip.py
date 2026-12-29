@@ -21,10 +21,16 @@ def rfc(d, hh):
     return f"{DAYS[d.weekday()]}, {d.day:02d} {MONS[d.month - 1]} {d.year} {hh}:00:00 +0000"
 
 
-today = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else datetime.datetime.now(datetime.timezone.utc).date()
+now = datetime.datetime.now(datetime.timezone.utc)
+today = datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else now.date()
+hour = 23 if len(sys.argv) > 1 else now.hour
 queue = json.load(open(os.path.join(PINS, 'queue.json')))
-live = [q for q in queue if datetime.date.fromisoformat(q['date']) <= today
-        and os.path.exists(os.path.join(PINS, q['slug'] + '.jpg'))]
+# 5 pins a day (29 Dec 2026): a pin goes live on its date once its hour (UTC, 'hh') has come,
+# so the day's pins are spread over the 5 drip runs instead of all at once.
+def due(q):
+    d = datetime.date.fromisoformat(q['date'])
+    return d < today or (d == today and int(q.get('hh', 15)) <= hour)
+live = [q for q in queue if due(q) and os.path.exists(os.path.join(PINS, q['slug'] + '.jpg'))]
 for b, (title, desc) in BOARDS.items():
     mine = [q for q in live if q['board'] == b]
     items = []

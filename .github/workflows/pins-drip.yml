@@ -1,9 +1,9 @@
-# بنترست: ينزّل البنات الجديدة من الطابور (pins/queue.json) للـ RSS كل يوم تلقائيًا — 2 في اليوم.
+# بنترست: ينزّل البنات الجديدة من الطابور (pins/queue.json) للـ RSS كل يوم تلقائيًا — 5 في اليوم (واحد كل 3 ساعات).
 # Only pins/*.xml are touched. Same concurrency group as the guard so they never run at the same time.
 name: Pins - daily drip
 on:
   schedule:
-    - cron: '7 12 * * *'      # 15:07 KSA
+    - cron: '12 7,10,13,16,19 * * *'   # 5 pins a day: 10:12 13:12 16:12 19:12 22:12 KSA
   workflow_dispatch:
 permissions:
   contents: write
