@@ -14,7 +14,7 @@ def S(n, months, save, exp): return dict(name=n, url=P, box='efc', inputs=dict(B
 SHOTS = [S('en_e1', 3, 400, ['3,200', '9,600', '7,600', '0.6', 'about 19 months']), S('en_e2', 6, 400, ['19,200', '17,200', 'about 43 months']),
          S('en_e3', 6, 600, ['17,200', 'about 29 months'])]
 FY = 0.6
-X = list(range(0, 44)); Y = [min(2000 + 400 * m, 19200) for m in X]
+X = list(range(0, 46)); Y = [min(2000 + 400 * m, 19200) for m in X]
 N0 = lambda v: f'{v:.0f}'
 SCENES = [
  dict(type='title', clip=0, at=None, title='How Big Should Your Emergency Fund Be?', sub='Step by step, with a free calculator'),
