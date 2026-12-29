@@ -157,8 +157,18 @@ class Tokens:
 
 
 # ---------------------------------------------------------------- text per platform
-def tags(it, n=5):
-    return ' '.join(it.get('hashtags', [])[:n])
+TIKTOK_ONLY_TAGS = {'#fyp', '#foryou', '#foryoupage', '#viral', '#tiktok', '#explore'}
+# PLATFORM-RULES.md (owner rule #36): Meta reach rules - no TikTok-style tags, <=5 tags, no links in reel captions,
+# AI disclosure on every AI-voiced video (Buffer has no Facebook AI toggle, so it goes in the caption).
+AI_NOTE = {'ar': '🎙️ التعليق الصوتي معمول بالذكاء الاصطناعي', 'de': '🎙️ Sprecherstimme KI-generiert',
+           'en': '🎙️ AI-generated voiceover'}
+
+
+def tags(it, n=5, meta=False):
+    hs = it.get('hashtags', [])
+    if meta:
+        hs = [h for h in hs if h.lower() not in TIKTOK_ONLY_TAGS]
+    return ' '.join(hs[:n])
 
 
 YT_CTA = {
@@ -192,10 +202,11 @@ def text_for(p, it):
             title += ' #Shorts'
         desc = it.get('youtube_description') or '\n\n'.join(x for x in [cap, link and '👉 ' + link, tags(it)] if x)
         return title[:100], yt_extras(desc, it)[:4900]
-    if p == 'facebook':
-        return '\n\n'.join(x for x in [cap, link and '👈 ' + link, tags(it)] if x)
+    if p == 'facebook':   # no link in the caption: reels -> link is on the end card; image posts -> link goes in the first comment
+        ai = AI_NOTE.get(lang, AI_NOTE['en']) if it.get('video') and it.get('ai', True) else ''
+        return '\n\n'.join(x for x in [cap, ai, tags(it, meta=True)] if x)
     if p == 'instagram':
-        return '\n\n'.join(x for x in [cap, BIO.get(lang, BIO['en']), tags(it)] if x)[:2200]
+        return '\n\n'.join(x for x in [cap, BIO.get(lang, BIO['en']), tags(it, meta=True)] if x)[:2200]
     if p == 'threads':
         t = '\n\n'.join(x for x in [cap, link] if x)
         return t if len(t) <= 500 else cap[:500 - len(link) - 3].rstrip() + '…\n\n' + link
@@ -490,6 +501,8 @@ def p_buffer(p, it, tk):
                               'isAiGenerated': bool(it.get('ai', kind == 'video'))}}
     elif p == 'facebook':
         meta = {'facebook': {'type': 'reel' if kind == 'video' else 'post'}}
+        if kind != 'video' and it.get('link'):   # Buffer: firstComment is rejected for reels/stories, fine for posts
+            meta['facebook']['firstComment'] = '👈 ' + it['link']
     elif p == 'threads':
         meta = {'threads': {'type': 'post'}}
     inp = {'channelId': ch['id'], 'text': text_for(p, it), 'schedulingType': 'automatic', 'mode': 'shareNow',
