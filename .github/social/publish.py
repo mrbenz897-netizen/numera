@@ -23,7 +23,7 @@ GAP_H = 14  # max hours without a YouTube upload per channel (only for channels 
 # Fixed daily plan (KSA): same times every day, 2 h between platforms, videos and image posts mixed.
 # Each slot posts the next unposted item for that platform: newest trend videos (auto-*) first, then the pool by date.
 PLAN = {   # AR: only 09:00-23:00 KSA (when the Arab audience is awake), a post every 75 min, each platform twice a day
-    ('ar', 'facebook'): [('09:00', 'video'), ('16:30', 'image')],
+    ('ar', 'facebook'): [('09:00', 'video'), ('16:30', 'image'), ('20:30', 'video')],   # 3rd slot 29 Dec: FB 'views on new posts' goal (Egypt prime time 19:30)
     ('ar', 'instagram'): [('10:15', 'video'), ('17:45', 'image')],
     ('ar', 'tiktok'): [('11:30', 'video'), ('19:00', 'video')],
     ('ar', 'youtube'): [('12:45', 'video'), ('20:15', 'video')],
