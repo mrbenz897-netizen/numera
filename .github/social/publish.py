@@ -162,6 +162,9 @@ TIKTOK_ONLY_TAGS = {'#fyp', '#foryou', '#foryoupage', '#viral', '#tiktok', '#exp
 # AI disclosure on every AI-voiced video (Buffer has no Facebook AI toggle, so it goes in the caption).
 AI_NOTE = {'ar': '🎙️ التعليق الصوتي معمول بالذكاء الاصطناعي', 'de': '🎙️ Sprecherstimme KI-generiert',
            'en': '🎙️ AI-generated voiceover'}
+# Stars needs 500 page followers for 30 days (status 29 Dec: 4 followers) -> every FB post asks for a follow (not engagement bait: no like/comment/share/tag ask)
+FB_FOLLOW = {'ar': '👍 تابع الصفحة عشان توصلك حسبة مفيدة كل يوم', 'de': '👍 Folge der Seite für täglich einen nützlichen Rechen-Tipp',
+             'en': '👍 Follow the page for a useful money calculation every day'}
 
 
 def tags(it, n=5, meta=False):
@@ -204,7 +207,7 @@ def text_for(p, it):
         return title[:100], yt_extras(desc, it)[:4900]
     if p == 'facebook':   # no link in the caption: reels -> link is on the end card; image posts -> link goes in the first comment
         ai = AI_NOTE.get(lang, AI_NOTE['en']) if it.get('video') and it.get('ai', True) else ''
-        return '\n\n'.join(x for x in [cap, ai, tags(it, meta=True)] if x)
+        return '\n\n'.join(x for x in [cap, FB_FOLLOW.get(lang, FB_FOLLOW['en']), ai, tags(it, meta=True)] if x)
     if p == 'instagram':
         return '\n\n'.join(x for x in [cap, BIO.get(lang, BIO['en']), tags(it, meta=True)] if x)[:2200]
     if p == 'threads':
