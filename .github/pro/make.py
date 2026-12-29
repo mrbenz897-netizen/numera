@@ -82,10 +82,12 @@ async def _capture(job, work):
     os.makedirs(os.path.join(work, 'shots'), exist_ok=True)
     res, bad = {}, []
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        de = job.get('LANG') == 'de'   # German date fields must show TT.MM.JJJJ (needs browser --lang + env, context locale alone is not enough)
+        b = await (p.chromium.launch(args=['--lang=de-DE'], env={**os.environ, 'LANG': 'de_DE.UTF-8', 'LANGUAGE': 'de'}) if de else p.chromium.launch())
         for sh in job['SHOTS']:
             name, url, sel, st = sh['name'], sh['url'], sh['box'], sh['inputs']
-            pg = await b.new_page(viewport={'width': 1000, 'height': 1000}, device_scale_factor=1.6)
+            pg = await b.new_page(viewport={'width': 1000, 'height': 1000}, device_scale_factor=1.6,
+                                  locale='de-DE' if de else 'en-US')
             for k in range(3):
                 try:
                     await pg.goto(BASE_URL + url, wait_until='networkidle', timeout=60000); break
