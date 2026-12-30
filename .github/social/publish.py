@@ -207,7 +207,8 @@ def text_for(p, it):
         return title[:100], yt_extras(desc, it)[:4900]
     if p == 'facebook':   # no link in the caption: reels -> link is on the end card; image posts -> link goes in the first comment
         ai = AI_NOTE.get(lang, AI_NOTE['en']) if it.get('video') and it.get('ai', True) else ''
-        return '\n\n'.join(x for x in [cap, FB_FOLLOW.get(lang, FB_FOLLOW['en']), ai, tags(it, meta=True)] if x)
+        fl = ('👈 ' + link) if (link and not it.get('video')) else ''   # image posts: link in the text (firstComment = paid plan)
+        return '\n\n'.join(x for x in [cap, fl, FB_FOLLOW.get(lang, FB_FOLLOW['en']), ai, tags(it, meta=True)] if x)
     if p == 'instagram':
         return '\n\n'.join(x for x in [cap, BIO.get(lang, BIO['en']), tags(it, meta=True)] if x)[:2200]
     if p == 'threads':
