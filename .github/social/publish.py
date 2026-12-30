@@ -25,13 +25,13 @@ GAP_H = 14  # max hours without a YouTube upload per channel (only for channels 
 PLAN = {   # AR: only 09:00-23:00 KSA (when the Arab audience is awake), a post every 75 min, each platform twice a day
     ('ar', 'facebook'): [('09:00', 'video'), ('16:30', 'image'), ('20:30', 'video')],   # 3rd slot 29 Dec: FB 'views on new posts' goal (Egypt prime time 19:30)
     ('ar', 'instagram'): [('10:15', 'video'), ('17:45', 'image')],
-    # 30 Dec 2026 focus decision: manual platforms (no money in EG/SA) stopped -> ('ar', 'tiktok'): [('11:30', 'video'), ('19:00', 'video')],
+    ('ar', 'tiktok'): [('11:30', 'video'), ('19:00', 'video')],
     ('ar', 'youtube'): [('12:45', 'video'), ('20:15', 'video')],
     ('ar', 'telegram'): [('14:00', 'any'), ('21:30', 'any')],
     ('ar', 'threads'): [('15:15', 'any'), ('22:45', 'any')],
     # no public API: the guard DMs the owner on Telegram (video + text with a copy button) at these times
-    # 30 Dec 2026 focus decision: manual platforms (no money in EG/SA) stopped -> ('ar', 'whatsapp'): [('12:00', 'video'), ('21:00', 'video')],
-    # 30 Dec 2026 focus decision: manual platforms (no money in EG/SA) stopped -> ('ar', 'snapchat'): [('13:30', 'video'), ('18:30', 'video')],
+    ('ar', 'whatsapp'): [('12:00', 'video'), ('21:00', 'video')],
+    ('ar', 'snapchat'): [('13:30', 'video'), ('18:30', 'video')],
     # foreign channels in THEIR daytime (= night in Saudi)
     ('en', 'youtube'): [('17:00', 'video'), ('03:00', 'video')],   # 9 am / 7 pm New York
     ('de', 'youtube'): [('10:00', 'video'), ('20:00', 'video')],   # 8 / 18 Uhr Berlin
