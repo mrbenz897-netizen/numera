@@ -504,8 +504,7 @@ def p_buffer(p, it, tk):
                               'isAiGenerated': bool(it.get('ai', kind == 'video'))}}
     elif p == 'facebook':
         meta = {'facebook': {'type': 'reel' if kind == 'video' else 'post'}}
-        if kind != 'video' and it.get('link'):   # Buffer: firstComment is rejected for reels/stories, fine for posts
-            meta['facebook']['firstComment'] = '👈 ' + it['link']
+        # 30 Dec 2026: Buffer free plan rejects firstComment ("requires a paid plan", eg-017 failed 3x) -> link stays in the post text
     elif p == 'threads':
         meta = {'threads': {'type': 'post'}}
     inp = {'channelId': ch['id'], 'text': text_for(p, it), 'schedulingType': 'automatic', 'mode': 'shareNow',
