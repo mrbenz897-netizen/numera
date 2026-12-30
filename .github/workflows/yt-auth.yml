@@ -1,0 +1,18 @@
+name: yt-auth
+on:
+  workflow_dispatch:
+    inputs:
+      code: {description: 'redirect URL or code', required: true}
+      label: {description: 'ar / en / de', required: true}
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/yt/auth.py
+        env:
+          CODE: ${{ github.event.inputs.code }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'rt-${{ github.event.inputs.label }}', path: out/rt.enc, retention-days: 1}
