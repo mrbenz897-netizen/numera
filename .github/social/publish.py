@@ -594,7 +594,7 @@ def validate(items):
     for i, it in enumerate(items):
         w = f'item {i} ({it.get("id")})'
         for k in ('id', 'at', 'lang', 'title', 'platforms'):
-            if not it.get(k):
+            if not it.get(k) and not (k == 'platforms' and it.get('hold')):   # held items keep platforms [] and are never posted
                 errs.append(f'{w}: missing {k}')
         media = it.get('video') or it.get('image')
         if not media and not set(it.get('platforms', [])) <= {'facebook', 'threads', 'telegram'}:
