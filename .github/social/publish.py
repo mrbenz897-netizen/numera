@@ -204,6 +204,10 @@ def text_for(p, it):
         if not it.get('youtube_long') and '#shorts' not in title.lower() and len(title) + 8 <= 100:
             title += ' #Shorts'
         desc = it.get('youtube_description') or '\n\n'.join(x for x in [cap, link and '👉 ' + link, tags(it)] if x)
+        if lang == 'ar' and 't.me/calcrely_ar' not in desc:   # #44: every AR YouTube video points to the Telegram channel (clickable in long-video descriptions)
+            tgl = '📢 قناتنا على تيليجرام، حسبة مفيدة كل يوم:\nhttps://t.me/calcrely_ar'
+            k = desc.find('⏱️')
+            desc = (desc[:k] + tgl + '\n\n' + desc[k:]) if k >= 0 else (desc.rstrip() + '\n\n' + tgl)
         return title[:100], yt_extras(desc, it)[:4900]
     if p == 'facebook':   # no link in the caption: reels -> link is on the end card; image posts -> link goes in the first comment
         ai = AI_NOTE.get(lang, AI_NOTE['en']) if it.get('video') and it.get('ai', True) else ''
