@@ -82,6 +82,14 @@ def exists(url):
     try: urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=60); return True
     except Exception: return False
 
+SLOTS = {'ar': ['12:45', '20:15'], 'en': ['10:00', '20:00'], 'de': ['10:00', '20:00']}
+def next_slot(lang, after):
+    d = datetime.strptime(after[:10], '%Y-%m-%d')
+    for k in range(60):
+        day = (d + timedelta(days=k)).strftime('%Y-%m-%d')
+        for hm in SLOTS[lang]:
+            if f'{day} {hm}' > after: return f'{day} {hm}'
+
 def main(posted_path, dry):
     q = json.load(open(QUEUE, encoding='utf-8')); posted = json.load(open(posted_path))
     made = json.load(open(MADE)) if os.path.exists(MADE) else {}
@@ -91,6 +99,10 @@ def main(posted_path, dry):
         if x['id'] not in posted and not x.get('youtube_long') and 'youtube' in x.get('platforms', []) and x.get('video') and not x.get('hold'):
             future[x['lang']] = future.get(x['lang'], 0) + 1
     print('future shorts per language:', future)
+    last = {}
+    for x in q:   # latest Short already scheduled per language: new ones go after it, one per free slot
+        if not x.get('youtube_long') and 'youtube' in x.get('platforms', []) and x.get('video') and x['at'] > now:
+            last[x['lang']] = max(last.get(x['lang'], now), x['at'])
     longs = [x for x in q if x.get('youtube_long') and (posted.get(x['id'], {}).get('youtube') or {}).get('ok')]
     longs.sort(key=lambda x: x['at'], reverse=True)   # newest first
     os.makedirs('/tmp/sx', exist_ok=True); added = 0
@@ -135,7 +147,8 @@ def main(posted_path, dry):
                     print('QUALITY CHECK FAILED, skipped', sid, bad); continue
                 if not dry:
                     gh(f'https://uploads.github.com/repos/{REPO}/releases/{RID}/assets?name={sid}.mp4', open(out, 'rb').read(), 'video/mp4')
-                item = {'id': sid, 'at': now, 'lang': lang, 'video': B + sid + '.mp4', 'title': hook, 'caption': hook,
+                last[lang] = next_slot(lang, last.get(lang, now))
+                item = {'id': sid, 'at': last[lang], 'lang': lang, 'video': B + sid + '.mp4', 'title': hook, 'caption': hook,
                         'youtube_title': (hook + ' #shorts')[:100],
                         'youtube_description': T[lang].format(hook=hook, lt=L['title'], vid=vid, link=L['link']),
                         'youtube_tags': L.get('youtube_tags', [])[:8], 'link': L['link'], 'hashtags': ['#calcrely'],
