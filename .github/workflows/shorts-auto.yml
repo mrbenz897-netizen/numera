@@ -1,0 +1,58 @@
+name: Auto Shorts (YouTube)
+
+# Cuts Shorts from the long videos that are already live (voice-only files), checks quality, uploads, queues.
+# Keeps about 6 future Shorts per channel (ar/en/de) so the channels never run dry.
+on:
+  schedule:
+    - cron: '0 4 * * *'      # 07:00 KSA, after video-pro
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'true = make only, no upload/queue'
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-auto
+  cancel-in-progress: false
+
+jobs:
+  shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libraqm0 libfribidi0
+          pip install -q pillow numpy imageio-ffmpeg
+          python -c "from PIL import features; assert features.check('raqm'), 'raqm missing'"
+      - name: Make Shorts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          git fetch -q origin social-state
+          git show origin/social-state:posted.json > /tmp/posted.json
+          DRY=""; [ "${{ github.event.inputs.dry }}" = "true" ] && DRY="--dry"
+          python .github/pro/shorts.py /tmp/posted.json $DRY
+      - name: Save the queue
+        if: github.event.inputs.dry != 'true'
+        run: |
+          if git diff --quiet -- .github/social/queue.json .github/pro/shorts_made.json; then echo "nothing new"; exit 0; fi
+          python3 -c "import json; json.load(open('.github/social/queue.json')); print('queue is valid JSON')"
+          git add .github/social/queue.json .github/pro/shorts_made.json
+          git -c user.name="Calcrely" -c user.email="calcrely@local" commit -q -m "Auto Shorts: queue $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push origin HEAD:main && break
+            sleep 9
+          done
