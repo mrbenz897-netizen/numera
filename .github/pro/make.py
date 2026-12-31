@@ -160,6 +160,26 @@ def probe(path):
     return int(h) * 3600 + int(mi) * 60 + float(s), (float(vol.group(1)) if vol else -99), 'Audio:' in err
 
 
+def qa(path, dur):
+    """Viewer-side checks (31 Dec 2026, after the owner heard bad sound): the video is REFUSED unless
+    1) loudness is -16..-12 LUFS (clear, not quiet), 2) there are real silent pauses between sentences
+    (no music/noise bed under the voice), 3) no clipping, 4) the picture actually changes (not a frozen slide)."""
+    bad = []
+    err = subprocess.run([ff(), '-i', path, '-af', 'ebur128=framelog=quiet,astats=metadata=0', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    I = re.findall(r'I:\s+(-?[\d.]+) LUFS', err); I = float(I[-1]) if I else -99
+    if not -16.5 <= I <= -11.5: bad.append(f'loudness {I} LUFS (want -14)')
+    pk = re.findall(r'Peak level dB: (-?[\d.]+)', err)
+    if pk and float(pk[-1]) > -0.5: bad.append(f'clipping peak {pk[-1]} dB')
+    err = subprocess.run([ff(), '-i', path, '-af', 'silencedetect=n=-50dB:d=0.2', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    gaps = len(re.findall('silence_start', err))
+    if gaps < max(6, int(dur / 12)): bad.append(f'only {gaps} silent pauses: something plays under the voice')
+    err = subprocess.run([ff(), '-i', path, '-vf', "select='gt(scene,0.02)',metadata=print", '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    ch = len(re.findall('lavfi.scene_score', err))
+    if ch < dur / 10: bad.append(f'picture changes only {ch} times in {dur:.0f}s (frozen)')
+    print(f'QA loudness {I} LUFS, pauses {gaps}, picture changes {ch}', flush=True)
+    return bad
+
+
 # ------------------------------------------------------------------ 4. thumbnail
 def thumb(job, out):
     import numpy as np
@@ -244,6 +264,9 @@ def make(jid, work, dry):
     print(f'video {dur:.1f}s mean {vol} dB audio={has_a}')
     if not (60 <= dur <= 1500) or not has_a or vol < -32:
         print('VIDEO CHECK FAILED'); sys.exit(4)
+    bad = qa(out, dur)
+    if bad:
+        print('QUALITY CHECK FAILED - not uploading:\n  ' + '\n  '.join(bad)); sys.exit(5)
     th = os.path.join(work, jid + '-thumb.jpg'); thumb(job, th)
     info = json.load(open(out + '.json')); M = job['META']
     ch = sorted([(0, M['chap_first'])] + [(t, l) for t, l in info['chapters']]); lines = []
