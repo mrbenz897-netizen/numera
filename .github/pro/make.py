@@ -173,10 +173,13 @@ def qa(path, dur):
     err = subprocess.run([ff(), '-i', path, '-af', 'silencedetect=n=-50dB:d=0.2', '-f', 'null', '-'], capture_output=True, text=True).stderr
     gaps = len(re.findall('silence_start', err))
     if gaps < max(6, int(dur / 12)): bad.append(f'only {gaps} silent pauses: something plays under the voice')
-    err = subprocess.run([ff(), '-i', path, '-vf', "select='gt(scene,0.02)',metadata=print", '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    ch = len(re.findall('lavfi.scene_score', err))
-    if ch < dur / 10: bad.append(f'picture changes only {ch} times in {dur:.0f}s (frozen)')
-    print(f'QA loudness {I} LUFS, pauses {gaps}, picture changes {ch}', flush=True)
+    import numpy as np
+    raw = subprocess.run([ff(), '-v', 'error', '-i', path, '-vf', 'fps=2,scale=108:192,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    fr = np.frombuffer(raw, np.uint8)[:len(raw) // (108 * 192) * 108 * 192].reshape(-1, 192, 108).astype(np.int16)
+    dd = np.abs(np.diff(fr, axis=0)).mean(axis=(1, 2)) if len(fr) > 1 else np.zeros(1)
+    ch = max((len(x) for x in ''.join('1' if v <= 0.6 else '0' for v in dd).split('0')), default=0) / 2
+    if ch > 8: bad.append(f'picture frozen for {ch:.1f}s')
+    print(f'QA loudness {I} LUFS, pauses {gaps}, longest still {ch}s', flush=True)
     return bad
 
 
