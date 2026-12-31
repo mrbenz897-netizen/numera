@@ -14,6 +14,9 @@ on:
       dry:
         description: 'true = make the videos as downloads only (no upload, no queue)'
         default: 'false'
+      suffix:
+        description: 'remake: upload as <id><suffix>.mp4 (e.g. -v2)'
+        default: ''
 
 permissions:
   contents: write
@@ -64,6 +67,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
+          PRO_SUFFIX: ${{ github.event.inputs.suffix }}
         run: |
           python -c "from PIL import features; assert features.check('raqm'), 'raqm missing'"
           DRY=""; [ "${{ github.event.inputs.dry }}" = "true" ] && DRY="--dry"

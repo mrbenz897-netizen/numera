@@ -412,13 +412,7 @@ if __name__ == '__main__':
         n = int(TOTAL * SR) + SR; mix = np.zeros(n, np.float32)
         for t0, a in audio: i = int(t0 * SR); mix[i:i + len(a)] += a
         del audio
-        kk = int(0.4 * SR); cs = np.concatenate([[0], np.cumsum(np.abs(mix) > 0.02, dtype=np.int32)])
-        cs = np.pad(cs, (kk, kk), mode='edge')
-        duck = ((cs[kk + kk // 2:kk + kk // 2 + n] - cs[kk - kk // 2:kk - kk // 2 + n]) / kk).astype(np.float32); del cs
-        np.clip(duck * 3, 0, 1, out=duck); duck *= -0.38; duck += 0.55; duck *= 0.55
-        mus = music.make(spec.get('MUSIC', 'calm'), TOTAL + 1, SR)[:n].astype(np.float32)
-        mus = np.pad(mus, (0, max(0, n - len(mus))))[:n]
-        mix *= 0.95; mus *= duck; mix += mus; del mus, duck
+        # 31 Dec 2026: owner said the sound was bad -> no generated music bed any more; voice only (cleaned + -14 LUFS at encode)
         k = int(2.5 * SR); mix[-k:] *= np.linspace(1, 0, k, dtype=np.float32)
         np.clip(mix, -1, 1, out=mix); mix.tofile(wav)
         print('AUDIO_OK', flush=True); sys.exit()
@@ -428,7 +422,8 @@ if __name__ == '__main__':
     out = os.environ.get('PRO_OUT') or spec['OUT']
     p = subprocess.Popen([FF, '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', wav, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-threads', '2', '-x264-params', 'rc-lookahead=10', '-pix_fmt', 'yuv420p',
-                          '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+                          '-af', 'highpass=f=80,lowpass=f=12000,equalizer=f=3000:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=3,loudnorm=I=-14:TP=-1.5:LRA=7', '-ar', str(SR),
+                          '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     for fi in range(NF_):
         p.stdin.write(frame(fi).tobytes())
         if fi % 900 == 0: print(f'{LANG} frame {fi}/{NF_}', flush=True)

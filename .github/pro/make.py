@@ -195,6 +195,9 @@ def thumb(job, out):
 
 
 # ------------------------------------------------------------------ 5. upload + queue entry
+SUF = os.environ.get('PRO_SUFFIX', '').strip()
+
+
 def gh(url, data=None, mime=None, method=None):
     h = {'Authorization': 'token ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'}
     if mime:
@@ -250,11 +253,11 @@ def make(jid, work, dry):
         lines.append((t, l))
     desc = M['desc'].replace('{CH}', '\n'.join(f'{mmss(t)} {l}' for t, l in lines))
     base = f'https://github.com/{REPO}/releases/download/{TAG}/'
-    entry = {'id': jid, 'at': M.get('at', ''), 'lang': job['LANG'], 'video': base + jid + '.mp4', 'youtube_long': True,
+    entry = {'id': jid, 'at': M.get('at', ''), 'lang': job['LANG'], 'video': base + jid + SUF + '.mp4', 'youtube_long': True,
              'title': M['title'], 'youtube_description': desc, 'youtube_tags': M['tags'], 'youtube_thumbnail': base + jid + '-thumb.jpg',
              'link': M['link'], 'hashtags': M['hashtags'], 'platforms': ['youtube'], 'ai': True}
     if not dry:
-        have = assets(); upload(out, jid + '.mp4', 'video/mp4', have); upload(th, jid + '-thumb.jpg', 'image/jpeg', have)
+        have = assets(); upload(out, jid + SUF + '.mp4', 'video/mp4', have); upload(th, jid + '-thumb.jpg', 'image/jpeg', have)
     json.dump(entry, open(os.path.join(work, 'entry.json'), 'w'), ensure_ascii=False, indent=1)
     print('DONE', jid, 'dry' if dry else 'uploaded')
 
