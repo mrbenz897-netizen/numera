@@ -1,0 +1,37 @@
+name: fb-delete
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'comma-separated FB video/post ids', required: true}
+      lang: {description: 'AR or DE', default: 'AR'}
+permissions: {contents: read}
+jobs:
+  del:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOK_AR: ${{ secrets.FB_PAGE_TOKEN_AR }}
+          TOK_DE: ${{ secrets.FB_PAGE_TOKEN_DE }}
+          IDS: ${{ inputs.ids }}
+          L: ${{ inputs.lang }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.parse, json
+          tok = os.environ['TOK_' + os.environ['L']]
+          if not tok: print('NO_TOKEN'); raise SystemExit(1)
+          bad = 0
+          for i in [x.strip() for x in os.environ['IDS'].split(',') if x.strip()]:
+              for path in (i,):
+                  u = f'https://graph.facebook.com/v25.0/{path}?' + urllib.parse.urlencode({'access_token': tok})
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(u, method='DELETE'), timeout=30).read().decode()
+                      print('DEL', i, r)
+                  except urllib.error.HTTPError as e:
+                      print('ERR', i, e.code, e.read().decode()[:300]); bad += 1
+              try:
+                  r = urllib.request.urlopen(f'https://graph.facebook.com/v25.0/{i}?' + urllib.parse.urlencode({'access_token': tok, 'fields': 'id'}), timeout=30).read().decode()
+                  print('STILL', i, r)
+              except urllib.error.HTTPError as e:
+                  print('GONE', i, e.code)
+          raise SystemExit(1 if bad else 0)
+          PY
