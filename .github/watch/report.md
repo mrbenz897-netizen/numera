@@ -1,0 +1,73 @@
+# Law/rate watch 2027-01-01
+sources checked 318 | key figure missing 0 | text changed 0 | unreachable 66 | review due 0
+## KEY FIGURE MISSING (likely change)
+## NEW RATE / YEAR PUBLISHED
+## REVIEW DUE
+## TEXT CHANGED
+## UNREACHABLE
+- https://www.irs.gov/pub/irs-pdf/i8606.pdf
+- https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html
+- https://codes.iccsafe.org/content/IRC2021P2/chapter-9-roof-assemblies
+- https://www.tn.gov/content/dam/tn/tdot/engineering-production-support/documents/design-standards/instructional-bulletins/2019/IB_19_19.pdf
+- https://www.cbse.gov.in/circulars/cir24-2010.pdf
+- https://www.cbse.gov.in/circulars/cir40-2009.pdf
+- https://www.kmk.org/fileadmin/Dateien/pdf/ZAB/Hochschulzugang_Beschluesse_der_KMK/GesNot05.pdf
+- https://www.indiapost.gov.in/banking-services/savings
+- https://www.indiapost.gov.in/api/documents/file/103pg0i2m4g701grd3jv2e3da860fhn10sjr80fiob3ennq01gju3mn7q07234
+- https://www.ncbi.nlm.nih.gov/books/NBK538226/
+- https://taxinformation.cbic.gov.in/view-pdf/1010436/ENG/Notifications
+- https://cbic-gst.gov.in/pdf/01072018-GST-Concept-Status.pdf
+- https://catvets.com/wp-content/uploads/2026/08/FelineVMA_Life-Stages.pdf
+- https://www.labour.gov.in/static/uploads/2026/09/4f607a88c5342aeb980c6b999997caab.pdf
+- https://www.dietaryguidelines.gov/sites/default/files/2024-06/2025_DGAC_FPM_Q2_NutrientImplicationsForReducingCHOContFoods_508c.pdf
+- http://web.archive.org/web/20200820155253id_/http://www.mof.gov.eg/MOFGallerySource/Arabic/PDF/Low182_2018.pdf
+- https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000687670
+- https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/SukanyaSamriddhiAccountScheme2019English.pdf
+- https://www.irs.gov/pub/irs-drop/rp-25-19.pdf
+- https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878
+- https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663
+- https://www.pfrda.org.in/documents/33652/86710/Press+Release+-+Key+changes+-+Exit+Regulations+.pdf
+- https://www.bls.gov/cpi/factsheets/calculating-percent-changes.htm
+- https://ncert.nic.in/textbook/pdf/gegp101.pdf
+- https://jansuraksha.gov.in/Files/APY/ENGLISH/APY.pdf
+- https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/calculating-your-dogs-age
+- https://www.ummulqura.org.sa/
+- https://home.army.mil/jackson/1816/9322/9706/FY23_4th_Quater_Newsletter.pdf
+- https://www.army.mil/e2/downloads/rv7/r2/policydocs/r600_9.pdf
+- https://www.army.mil/article/288357/army_exempts_soldiers_who_score_465_on_the_aft_from_body_fat_standards
+- https://www.labour.gov.in/static/uploads/2025/07/b0620548445580767b5c0d18c95c26f7.pdf
+- https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf
+- https://www.mea.gov.in/images/pdf1/Part12.pdf
+- https://codes.iccsafe.org/content/IRC2021P2/chapter-7-wall-covering
+- https://www.indiabudget.gov.in/doc/memo.pdf
+- https://www.elwatannews.com/news/details/8398427
+- https://www.federalreserve.gov/publications/files/scf23.pdf
+- https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf
+- https://eta.gov.eg/sites/default/files/2024-03/law_no.91-2005.pdf
+- https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf
+- https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044178669
+- https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000035644154
+- https://www.legifrance.gouv.fr/codes/id/LEGISCTA000018537572
+- https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf
+- https://www.finances.gov.ma/fr/vous-orientez/Pages/plf2027.aspx
+- https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+- https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
+- https://cdn.standards.iteh.ai/samples/20940/4ae014b83a7c49adb888d27fd4b35b6b/IEC-60062-2016.pdf
+- https://www.cdc.gov/maternal-infant-health/pregnancy-weight/index.html
+- https://www.se.com.sa/en/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT2/CT2
+- https://www.se.com.sa/-/media/sec-jss-app/atc/En_Giude.ashx
+- https://www.se.com.sa/en/Ourservices/ColumnC/Bills-and-Consumption/ConsumptionTariffs/CT1/
+- https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates
+- https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf
+- https://www.huduser.gov/portal/sites/default/files/pdf/New-Housing-Production-Report.pdf
+- https://www.istd.gov.jo/ebv4.0/root_storage/en/eb_list_page/income_tax_law_no_34_of_2014_amended_by_law_no_38_of_2018.pdf
+- https://www.indiapost.gov.in/documents/offerings/schemesandservices/posb/PublicProvidentFundScheme2019English.pdf
+- https://cdnmedia.mapei.com/docs/librariesprovider12/products-documents/1_02801_ultracolor-plus_en-gb_4e014253e6d14e8bbe6d0c1cecd5055d.pdf?sfvrsn=c89c5719_0
+- https://www.legislation.gov.uk/ukpga/1985/72/schedule/1
+- https://en.wikipedia.org/wiki/Lean_body_mass
+- https://files.consumerfinance.gov/f/201603_cfpb_rules-to-live-by_my-spending-rule-to-live-by.pdf
+- https://iris.who.int/server/api/core/bitstreams/ca408ade-05c9-4b7c-8967-6ee5b5e0ccd8/content
+- https://www.cdc.gov/sleep/about/index.html
+- https://www.incometaxindia.gov.in/documents/d/guest/en-notified-it-rules-2026-20-03-2026-pdf
+- https://goldbook.iupac.org/terms/view/A00295
+- https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf#page=11

@@ -7268,7 +7268,7 @@ function wedCalc(){
   document.addEventListener('change', e => { if(e.target && re.test(e.target.id || '')) fn(); });
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
-// Batch 18 (13 Dec 2026): RMD, HSA, IRS mileage, A1C/eAG, waist-to-hip, waist-to-height, running pace, Unix timestamp, color contrast.
+// Batch 18 (13 Dec 2026; IRS 2027 mileage rates 76.5/22.5/14 added 1 Jan 2027 per IR-2026-155 / Notice 2027-2): RMD, HSA, IRS mileage, A1C/eAG, waist-to-hip, waist-to-height, running pace, Unix timestamp, color contrast.
 const B18ULT = {72: 27.4, 73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0, 79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5, 83: 17.7, 84: 16.8, 85: 16.0, 86: 15.2, 87: 14.4, 88: 13.7, 89: 12.9,
   90: 12.2, 91: 11.5, 92: 10.8, 93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8, 98: 7.3, 99: 6.8, 100: 6.4, 101: 6.0, 102: 5.6, 103: 5.2, 104: 4.9, 105: 4.6, 106: 4.3, 107: 4.1, 108: 3.9, 109: 3.7,
   110: 3.5, 111: 3.4, 112: 3.3, 113: 3.1, 114: 3.0, 115: 2.9, 116: 2.8, 117: 2.7, 118: 2.5, 119: 2.3, 120: 2.0};
@@ -7296,12 +7296,12 @@ function hsaCalc(){
   setT('hsaLimit', fnM(lim, 2)); setT('hsaRoom', fnM(room, 2)); setT('hsaMonthly', fnM(room / mo, 2)); setT('hsaSave', fnM(room * rt / 100, 2));
   setT('hsaNote', emp > lim ? n.dataset.ov.replace('%n', fnM(emp - lim, 2)) : n.dataset.ok);
 }
-const B18MLG = {'2026b': [76, 23.5, 14], '2026a': [72.5, 20.5, 14], '2025': [70, 21, 14], '2024': [67, 21, 14], '2023': [65.5, 22, 14]};
+const B18MLG = {'2027': [76.5, 22.5, 14], '2026b': [76, 23.5, 14], '2026a': [72.5, 20.5, 14], '2025': [70, 21, 14], '2024': [67, 21, 14], '2023': [65.5, 22, 14]};
 const b18C = x => fnM(x, x % 1 ? 1 : 0);
 function mlgCalc(){
   if(!$('mlg')) return;
   const ids = ['mlgBizAmt', 'mlgMedAmt', 'mlgChAmt', 'mlgTotal', 'mlgMiles', 'mlgRates'], msg = $('mlgMsg');
-  const R = B18MLG[$('mlgYear').value] || B18MLG['2026b'], f = $('mlgUnit').value === 'km' ? 1 / 1.609344 : 1;
+  const R = B18MLG[$('mlgYear').value] || B18MLG['2027'], f = $('mlgUnit').value === 'km' ? 1 / 1.609344 : 1;
   const b = b16z(fnV('mlgBiz')), m = b16z(fnV('mlgMed')), c = b16z(fnV('mlgChar'));
   if(![b, m, c].every(x => fnOk(x, 0, 1e7)) || b + m + c <= 0) return b4Fail(ids, msg, 'v');
   b4Ok(msg);
@@ -8992,8 +8992,9 @@ function jotCalc(){
   document.addEventListener('numera:languagechange', fn); document.addEventListener('DOMContentLoaded', fn);
 });
 
-/* ===== Batch 57 (16 Dec 2026): Morocco income tax (IR) on salaries — LF 2025 barème (0 % to 40,000; 10/20/30/34 %; 37 % above 180,000; Note synthétique LF 2025, finances.gov.ma), family reduction 600 MAD per person up to 3,600 (LF 2026, Note circulaire 737), professional expenses 35 % if gross ≤ 78,000 else 25 % capped at 35,000 (LF 2023, art. 59 CGI), CNSS employee 4.48 % capped at 6,000 MAD/month and AMO 2.26 % (CLEISS, rates at 1 Jan 2024) ===== */
-function mirBareme(n){ const b = [[40000, 0, 0], [60000, 0.10, 4000], [80000, 0.20, 10000], [100000, 0.30, 18000], [180000, 0.34, 22000], [Infinity, 0.37, 27400]]; for(const [up, r, d] of b){ if(n <= up) return Math.max(0, n * r - d); } return 0; }
+/* Updated 1 Jan 2027 to Finance Law 60-26 for 2027 (BO 7568 bis, 11 Dec 2026): tax-free to 60,000; 10% to 80,000 (6,000); 20% to 100,000 (14,000); 34% to 180,000 (28,000); 37% above (33,400); professional expenses 45% capped at 35,000; family reduction 700 per person up to 4,200. Original note follows. */
+/* ===== Batch 57 (16 Dec 2026; updated 1 Jan 2027 for LF 2027, loi 60-26, BO 7568 bis of 11 Dec 2026): Morocco income tax (IR) on salaries — 2027 transitional barème (0 % to 60,000; 10 % to 80,000; 20 % to 100,000; 34 % to 180,000; 37 % above), family reduction 700 MAD per person up to 4,200 (art. 74-I as amended by LF 2027), professional expenses 45 % capped at 35,000 for all salaries (art. 59-I as amended by LF 2027), CNSS employee 4.48 % capped at 6,000 MAD/month and AMO 2.26 % (CLEISS, rates at 1 Jan 2024) ===== */
+function mirBareme(n){ const b = [[60000, 0, 0], [80000, 0.10, 6000], [100000, 0.20, 14000], [180000, 0.34, 28000], [Infinity, 0.37, 33400]]; /* 2027 scale: LF 60-26, CGI art. 247-XXXXVII */ for(const [up, r, d] of b){ if(n <= up) return Math.max(0, n * r - d); } return 0; }
 function mirCalc(){
   if(!$('mirG')) return;
   const ids = ['mirCn', 'mirAm', 'mirFp', 'mirSni', 'mirIr', 'mirNet', 'mirEr'], msg = $('mirMsg');
@@ -9002,9 +9003,9 @@ function mirCalc(){
   b4Ok(msg);
   const G = g * per, mo = G / 12;
   const cn = Math.min(mo, 6000) * 0.0448 * 12, am = G * 0.0226;
-  const fp = G <= 78000 ? G * 0.35 : Math.min(G * 0.25, 35000);
+  const fp = Math.min(G * 0.45, 35000); /* LF 2027: 45% for all salaries, cap 35,000 (CGI art. 59-I) */
   const sni = Math.max(0, G - fp - cn - am);
-  const ir = Math.max(0, mirBareme(sni) - Math.min(600 * n, 3600));
+  const ir = Math.max(0, mirBareme(sni) - Math.min(700 * n, 4200)); /* LF 2027: 700 per dependant, cap 4,200 (art. 74-I) */
   const lc = pageLangCode(), loc = lc === 'ar' ? 'ar-u-nu-latn' : (lc === 'en' ? 'en-US' : nwLoc());
   const d = per === 12 ? 12 : 1;
   const f2 = x => new Intl.NumberFormat(loc, {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(x / d);

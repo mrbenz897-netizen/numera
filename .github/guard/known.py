@@ -342,7 +342,7 @@ V = [
  ('jordan-income-tax-calculator.html', {'joxW': 1000}, {'joxE': A(75, 0.005), 'joxR': A(142.5, 0.005), 'joxN': A(925, 0.005), 'joxC': A(1142.5, 0.005)}),
  ('jordan-income-tax-calculator.html', {'joxW': 5000}, {'joxR': A(531.95, 0.01)}),
  ('morocco-income-tax-calculator.html', {'moxG': 10000}, {'moxT': A(494.8, 0.005), 'moxC': A(268.8, 0.005), 'moxA': A(226, 0.005), 'moxE': A(1749.8, 0.005)}),
- ('saudi-electricity-bill-calculator.html', {'sexW': 1500, 'sexH': 8, 'sexD': 30, 'sexP': 0.18, 'sexQ': 0.21}, {'sexC': A(64.8, 0.005), 'sexK': A(360, 0.05), 'sexN': A(75.6, 0.005)}),
+ ('saudi-electricity-bill-calculator.html', {'sexW': 1500, 'sexH': 8, 'sexD': 30, 'sexP': 0.21, 'sexQ': 0.18}, {'sexC': A(75.6, 0.005), 'sexK': A(360, 0.05), 'sexN': A(64.8, 0.005)}),
  ('net-salary-calculator.html', {'nsgN': 10000, 'nsgP': 10}, {'nsgG': A(11111.11, 0.005), 'nsgD': A(1111.11, 0.005)}),
  ('inheritance-calculator.html', {'ihxE': 240000, 'ihxA': 1, 'ihxB': 8}, {'ihxS': A(30000, 0.005), 'ihxP': A(12.5, 0.005), 'ihxR': A(210000, 0.005)}),
  ('progress-payment-calculator.html', {'pprC': 1000000, 'pprR': 10, 'pprL': 5, 'pprH': 50}, {'pprT': A(50000, 0.005), 'pprA': A(25000, 0.005), 'pprB': A(25000, 0.005)}),
@@ -949,6 +949,8 @@ V += [
   {'rmdDiv': 24.6, 'rmdAmt': A(20325.20, 0.01), 'rmdPct': A(4.07, 0.01), 'rmdMonthly': A(1693.77, 0.01), 'rmdLeft': A(503658.54, 0.02), 'rmdNext': A(21251.42, 0.02)}),
  ('hsa-calculator.html', {'hsaCov': 's', 'hsaAge': 'y', 'hsaMonths': 12, 'hsaEmp': 500, 'hsaRate': 22},
   {'hsaLimit': 5400, 'hsaRoom': 4900, 'hsaMonthly': A(408.33, 0.01), 'hsaSave': 1078}),
+ ('mileage-reimbursement-calculator.html', {'mlgYear': '2027', 'mlgUnit': 'mi', 'mlgBiz': 1000, 'mlgMed': 200, 'mlgChar': 100},
+  {'mlgBizAmt': 765, 'mlgMedAmt': 45, 'mlgChAmt': 14, 'mlgTotal': 824}),
  ('mileage-reimbursement-calculator.html', {'mlgYear': '2026b', 'mlgUnit': 'mi', 'mlgBiz': 1000, 'mlgMed': 200, 'mlgChar': 100},
   {'mlgBizAmt': 760, 'mlgMedAmt': 47, 'mlgChAmt': 14, 'mlgTotal': 821}),
  ('a1c-calculator.html', {'a1cMode': 'a', 'a1cGu': 'mg', 'a1cVal': 7},
@@ -1217,12 +1219,14 @@ V += [
     ('jordan-income-tax-calculator.html', {'jotG': 40000, 'jotP': 'y', 'jotD': 'y', 'jotE': 9999}, {'jotT': A(17000, 0.5), 'jotTot': A(1900, 0.5)}),   # bills capped 5,000, total cap 23,000
     ('jordan-income-tax-calculator.html', {'jotG': 300000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(70250, 0.5), 'jotNC': A(910, 0.5), 'jotTot': A(71160, 0.5)}),   # national contribution 1% > 200,000
     ('jordan-income-tax-calculator.html', {'jotG': 1500000, 'jotP': 'y', 'jotD': 'n', 'jotE': 0}, {'jotX': A(394800, 0.5), 'jotNC': A(12910, 0.5)}),   # 30% above 1,000,000
-    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 0}, {'mirSni': A(7005.2, 0.01), 'mirIr': A(601.56, 0.01), 'mirNet': A(8903.64, 0.01)}),   # LF 2025 barème, art. 59 CGI 25% (cap 35,000), CNSS 4.48% cap 6,000, AMO 2.26%
-    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 2}, {'mirIr': A(501.56, 0.01)}),   # LF 2026 family reduction 600/yr
-    ('morocco-income-tax-calculator.html', {'mirG': 6000, 'mirP': 'm', 'mirK': 0}, {'mirFp': A(2100, 0.01), 'mirIr': A(16.23, 0.01)}),   # 35% professional expenses (gross <= 78,000/yr)
+    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 0}, {'mirFp': A(2916.67, 0.01), 'mirSni': A(6588.53, 0.01), 'mirIr': A(158.85, 0.01), 'mirNet': A(9346.35, 0.01)}),   # LF 2027 (60-26): barème 0% to 60,000 / 10% (6,000), FP 45% cap 35,000, CNSS 4.48% cap 6,000, AMO 2.26%
+    ('morocco-income-tax-calculator.html', {'mirG': 10000, 'mirP': 'm', 'mirK': 2}, {'mirIr': A(42.19, 0.01)}),   # LF 2027 family reduction 700/yr per person
+    ('morocco-income-tax-calculator.html', {'mirG': 6000, 'mirP': 'm', 'mirK': 0}, {'mirFp': A(2700, 0.01), 'mirIr': A(0, 0.005), 'mirNet': A(5595.6, 0.01)}),   # 45% professional expenses below the cap
+    ('morocco-income-tax-calculator.html', {'mirG': 8000, 'mirP': 'm', 'mirK': 0}, {'mirSni': A(4633.73, 0.01), 'mirIr': A(0, 0.005), 'mirNet': A(7550.4, 0.01)}),   # under 5,000/month net taxable -> no IR in 2027
     ('morocco-income-tax-calculator.html', {'mirG': 3500, 'mirP': 'm', 'mirK': 0}, {'mirIr': A(0, 0.005), 'mirNet': A(3264.1, 0.01)}),
-    ('morocco-income-tax-calculator.html', {'mirG': 40000, 'mirP': 'm', 'mirK': 7}, {'mirFp': A(2916.67, 0.01), 'mirIr': A(10703.56, 0.01)}),   # cap 35,000/yr, family cap 3,600
-    ('morocco-income-tax-calculator.html', {'mirG': 120000, 'mirP': 'y', 'mirK': 0}, {'mirIr': A(7218.72, 0.01)}),   # yearly input
+    ('morocco-income-tax-calculator.html', {'mirG': 15000, 'mirP': 'm', 'mirK': 3}, {'mirIr': A(1393.35, 0.01), 'mirNet': A(12998.85, 0.01)}),   # 34% band (28,000), 3 dependants
+    ('morocco-income-tax-calculator.html', {'mirG': 40000, 'mirP': 'm', 'mirK': 7}, {'mirFp': A(2916.67, 0.01), 'mirIr': A(10153.56, 0.01)}),   # 37% band (33,400), family cap 4,200
+    ('morocco-income-tax-calculator.html', {'mirG': 120000, 'mirP': 'y', 'mirK': 0}, {'mirIr': A(1906.24, 0.01)}),   # yearly input
     ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 10, 'gtyM': 0, 'gtyT': 'reg'}, {'gtyG': A(288462, 0.5)}),   # Code on Social Security 2020 s.53 Expl.3: wages / 26 x 15 x years
     ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 5, 'gtyM': 7, 'gtyT': 'reg'}, {'gtyYc': A(6, 0), 'gtyG': A(173077, 0.5)}),   # part over six months = full year
     ('gratuity-calculator-india.html', {'gtyB': 50000, 'gtyX': 0, 'gtyY': 5, 'gtyM': 6, 'gtyT': 'reg'}, {'gtyYc': A(5, 0), 'gtyG': A(144231, 0.5)}),
