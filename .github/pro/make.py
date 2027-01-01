@@ -28,6 +28,14 @@ BUFFER = int(os.environ.get('PRO_BUFFER', '2'))
 SLOT = {'ar': '20:30', 'en': '21:30', 'de': '22:30'}
 
 
+# 1 Jan 2027: the Arabic voices misread colloquial number words (e.g. خمسطعش, ثمنمية) and partial diacritics (التُمن).
+# Spoken Arabic numbers must be written as digits; this check stops a job before anything is made.
+import re as _re
+BAD_AR = _re.compile(r'\S*(?:طعش|اثنعش|ثمنمية|تمنمية|سبعمية|خمسمية|ستمية|تسعمية|أربعمية|ربعمية|ثلاثمية|تلتمية|تلاتمية|ميتين|خمستاشر|حداشر|اتناشر|تلتاشر|ستاشر|سبعتاشر|تمنتاشر|تسعتاشر|اربعتاشر|أربعتاشر)\S*|(?<!\S)[وب]?مية(?!\S)|\S*[\u064E\u064F\u0650\u0651\u0652]\S*|[بلك]ـ\s*\d')
+def speech_lint(texts):
+    bad = sorted(set(m.group(0) for t in texts for m in BAD_AR.finditer(t)))
+    return bad
+
 def load_job(jid):
     d = {'__file__': os.path.join(JOBS, jid + '.py')}
     exec(open(d['__file__'], encoding='utf-8').read(), d)
@@ -255,6 +263,9 @@ def mmss(t):
 
 def make(jid, work, dry):
     job = load_job(jid); work = os.path.join(work, jid); os.makedirs(work, exist_ok=True)
+    if job.get('LANG') == 'ar':
+        bad = speech_lint(job['CLIPS'])
+        if bad: raise SystemExit(f'SPEECH LINT: write these as digits / without diacritics: {bad}')
     print('== job', jid, job['LANG'], job['VOICE'])
     bad = asyncio.run(_capture(job, work))
     if bad:
