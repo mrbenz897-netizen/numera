@@ -152,13 +152,16 @@
   });
   document.addEventListener('click', e => { if(!e.target.closest('.search-wrap')) results.classList.remove('open'); });
   document.addEventListener('numera:languagechange', () => { if(results.classList.contains('open')) render(input.value.trim()); });
+  /* names in the other languages load on first use of a search box (search-data.js) -> refresh open results */
+  document.addEventListener('calcrely:searchnames', () => { if(results.classList.contains('open') && input.value.trim()) render(input.value.trim()); });
   window.NumeraSearch = {fuzzy, suggested, same: SAME};   // shared with the home-page search box (home.js)
   /* ?q=... opens the search with that text (used by the WebSite SearchAction in the home-page JSON-LD) */
   try {
     const q0 = new URLSearchParams(location.search).get('q');
     if(q0){
       const go = () => { const box = document.getElementById('searchInput') || input; box.value = q0.slice(0, 100); box.focus(); box.dispatchEvent(new Event('input', {bubbles: true})); };
-      if(document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', go);
+      const go2 = () => (window.calcrelySearchNames ? window.calcrelySearchNames() : Promise.resolve()).then(go, go);
+      if(document.readyState === 'complete') setTimeout(go2, 0); else window.addEventListener('load', go2);
     }
   } catch(_){}
   document.addEventListener('keydown', e => {

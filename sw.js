@@ -2,7 +2,7 @@
    Network-first; only the accounting page, scripts, styles, fonts and icons are cached.
    2 Jan 2027: cache key = path + query (so /calculators.js?v=2 never answers for ?v=1), old caches are
    deleted on activate, and the cache keeps at most MAX entries (oldest removed first). */
-const CACHE = 'calcrely-ac-v2';
+const CACHE = 'calcrely-ac-v3';   /* v3 (2 Jan 2027): calculators split into /js/calc-core.js + /js/calc/<page>.js */
 const MAX = 60;
 const OK = /(accounting-calculator\.html|\.js|\.css|\.woff2|\/assets\/icons\/.+\.png|\.webmanifest)$/;
 self.addEventListener('install', () => self.skipWaiting());

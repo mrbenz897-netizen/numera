@@ -3409,23 +3409,23 @@ const CR_SH = {
   de: {cres: 'Ergebnis kopieren', reset: 'Zurücksetzen', rcopied: 'Ergebnis kopiert', rdone: 'Standardwerte wiederhergestellt', print: 'Drucken / PDF', pfoot: 'Berechnet am {d} mit Calcrely (unverbindliche Schätzung):', share: 'Ergebnis teilen', wa: 'WhatsApp', copy: 'Link kopieren', embed: 'Auf Ihrer Website einbinden', copied: 'Link kopiert', more: 'Weitere Optionen', email: 'E-Mail',
        msg: 'Mit Calcrely berechnet — {t}: {r}. Rechne es kostenlos selbst nach:', msg0: '{t} kostenlos bei Calcrely:', priv: 'Der Link enthält nur Ihre eingegebenen Zahlen. Wir speichern nichts.',
        recv: 'Dieses Ergebnis wurde mit Ihnen geteilt. Ändern Sie die Zahlen, um selbst zu rechnen.', eh: 'Diesen Rechner auf Ihrer Website einbinden', ep: 'Kostenlos für Schulen, Hochschulen, Unternehmen und Shops. Code kopieren und in Ihre Seite einfügen (HTML-Block). Der Calcrely-Link unter dem Rechner muss erhalten bleiben.',
-       ecopy: 'Code kopieren', eterms: 'Nutzungsbedingungen', ewall: 'Alle fertigen Widgets ansehen (Englisch) →', close: 'Schließen', by: 'Rechner von Calcrely', of: 'von'},
+       ecopy: 'Code kopieren', eterms: 'Nutzungsbedingungen', ewall: 'Alle fertigen Widgets ansehen →', close: 'Schließen', by: 'Rechner von Calcrely', of: 'von'},
   fr: {cres: 'Copier le résultat', reset: 'Réinitialiser', rcopied: 'Résultat copié', rdone: 'Valeurs par défaut rétablies', print: 'Imprimer / PDF', pfoot: 'Calculé le {d} avec Calcrely (estimation indicative) :', share: 'Partager le résultat', wa: 'WhatsApp', copy: 'Copier le lien', embed: 'Ajouter à votre site', copied: 'Lien copié', more: 'Plus d’options', email: 'E-mail',
        msg: 'Calculé avec Calcrely — {t} : {r}. Essayez gratuitement :', msg0: '{t} gratuit sur Calcrely :', priv: 'Le lien contient uniquement les nombres saisis. Nous n’enregistrons rien.',
        recv: 'Quelqu’un a partagé ce résultat avec vous. Modifiez les nombres pour faire votre propre calcul.', eh: 'Ajouter ce calculateur à votre site', ep: 'Gratuit pour les écoles, universités, entreprises et boutiques. Copiez le code et collez-le dans votre page (bloc HTML). Conservez le lien Calcrely sous le calculateur.',
-       ecopy: 'Copier le code', eterms: 'Conditions d’utilisation', ewall: 'Voir tous les widgets prêts à l’emploi (en anglais) →', close: 'Fermer', by: 'Calculateur par Calcrely', of: 'par'},
+       ecopy: 'Copier le code', eterms: 'Conditions d’utilisation', ewall: 'Voir tous les widgets prêts à l’emploi →', close: 'Fermer', by: 'Calculateur par Calcrely', of: 'par'},
   es: {cres: 'Copiar resultado', reset: 'Restablecer', rcopied: 'Resultado copiado', rdone: 'Valores predeterminados restablecidos', print: 'Imprimir / PDF', pfoot: 'Calculado el {d} con Calcrely (estimación orientativa):', share: 'Compartir resultado', wa: 'WhatsApp', copy: 'Copiar enlace', embed: 'Añadir a tu web', copied: 'Enlace copiado', more: 'Más opciones', email: 'Correo',
        msg: 'Lo calculé con Calcrely — {t}: {r}. Pruébalo gratis:', msg0: '{t} gratis en Calcrely:', priv: 'El enlace solo contiene los números que introdujiste. No guardamos nada.',
        recv: 'Alguien compartió este resultado contigo. Cambia los números para hacer tu propio cálculo.', eh: 'Añade esta calculadora a tu web', ep: 'Gratis para colegios, universidades, empresas y tiendas. Copia el código y pégalo en tu página (bloque HTML). Mantén el enlace de Calcrely debajo de la calculadora.',
-       ecopy: 'Copiar código', eterms: 'Términos de uso', ewall: 'Ver todos los widgets listos (en inglés) →', close: 'Cerrar', by: 'Calculadora de Calcrely', of: 'de'},
+       ecopy: 'Copiar código', eterms: 'Términos de uso', ewall: 'Ver todos los widgets listos →', close: 'Cerrar', by: 'Calculadora de Calcrely', of: 'de'},
   zh: {cres: '复制结果', reset: '重置', rcopied: '结果已复制', rdone: '已恢复默认值', print: '打印 / PDF', pfoot: '{d} 使用 Calcrely 计算（结果仅供参考）：', share: '分享结果', wa: 'WhatsApp', copy: '复制链接', embed: '添加到您的网站', copied: '链接已复制', more: '更多选项', email: '邮件',
        msg: '我在 Calcrely 上算了一下——{t}：{r}。你也免费试试：', msg0: 'Calcrely 免费{t}：', priv: '链接只包含您输入的数字，我们不保存任何内容。',
        recv: '这是朋友分享给您的结果。修改数字即可自己计算。', eh: '把这个计算器添加到您的网站', ep: '学校、大学、公司和商店均可免费使用。复制代码并粘贴到您的网页（HTML 区块），请保留计算器下方的 Calcrely 链接。',
-       ecopy: '复制代码', eterms: '使用条款', ewall: '查看所有现成的小工具（英文）→', close: '关闭', by: '计算器由 Calcrely 提供', of: '来自'},
+       ecopy: '复制代码', eterms: '使用条款', ewall: '查看所有现成的小工具 →', close: '关闭', by: '计算器由 Calcrely 提供', of: '来自'},
   pt: {cres: 'Copiar resultado', reset: 'Redefinir', rcopied: 'Resultado copiado', rdone: 'Valores padrão restaurados', print: 'Imprimir / PDF', pfoot: 'Calculado em {d} com Calcrely (estimativa apenas para orientação):', share: 'Compartilhar resultado', wa: 'WhatsApp', copy: 'Copiar link', embed: 'Adicionar ao seu site', copied: 'Link copiado', more: 'Mais opções', email: 'E-mail',
        msg: 'Calculei no Calcrely — {t}: {r}. Experimente grátis:', msg0: '{t} grátis no Calcrely:', priv: 'O link contém apenas os números que você digitou. Não guardamos nada.',
        recv: 'Alguém compartilhou este resultado com você. Mude os números para fazer o seu cálculo.', eh: 'Adicione esta calculadora ao seu site', ep: 'Grátis para escolas, universidades, empresas e lojas. Copie o código e cole na sua página (bloco HTML). Mantenha o link do Calcrely abaixo da calculadora.',
-       ecopy: 'Copiar código', eterms: 'Termos de uso', ewall: 'Ver todos os widgets prontos (em inglês) →', close: 'Fechar', by: 'Calculadora do Calcrely', of: 'do'},
+       ecopy: 'Copiar código', eterms: 'Termos de uso', ewall: 'Ver todos os widgets prontos →', close: 'Fechar', by: 'Calculadora do Calcrely', of: 'do'},
   hi: {cres: 'नतीजा कॉपी करें', reset: 'रीसेट करें', rcopied: 'नतीजा कॉपी हो गया', rdone: 'शुरुआती मान वापस आ गए', print: 'प्रिंट / PDF', pfoot: '{d} को Calcrely पर कैलकुलेट किया गया (केवल अनुमान, मार्गदर्शन के लिए):', share: 'नतीजा शेयर करें', wa: 'WhatsApp', copy: 'लिंक कॉपी करें', embed: 'अपनी वेबसाइट पर लगाएँ', copied: 'लिंक कॉपी हो गया', more: 'और विकल्प', email: 'ईमेल',
        msg: 'मैंने Calcrely पर कैलकुलेट किया — {t}: {r}. आप भी मुफ़्त में आज़माएँ:', msg0: 'Calcrely पर मुफ़्त {t}:', priv: 'लिंक में सिर्फ़ आपके डाले गए नंबर होते हैं। हम कुछ भी सेव नहीं करते।',
        recv: 'किसी ने यह नतीजा आपके साथ शेयर किया है। अपना हिसाब लगाने के लिए नंबर बदलें।', eh: 'यह कैलकुलेटर अपनी वेबसाइट पर लगाएँ', ep: 'स्कूल, कॉलेज, कंपनियों और दुकानों के लिए मुफ़्त। कोड कॉपी करके अपने पेज (HTML ब्लॉक) में पेस्ट करें। कैलकुलेटर के नीचे Calcrely का लिंक रहने दें।',
@@ -3433,7 +3433,7 @@ const CR_SH = {
   ru: {cres: 'Копировать результат', reset: 'Сбросить', rcopied: 'Результат скопирован', rdone: 'Значения по умолчанию восстановлены', print: 'Печать / PDF', pfoot: 'Рассчитано {d} на Calcrely (ориентировочная оценка):', share: 'Поделиться', wa: 'WhatsApp', copy: 'Копировать ссылку', embed: 'Добавить на свой сайт', copied: 'Ссылка скопирована', more: 'Другие варианты', email: 'E-mail',
        msg: 'Посчитал на Calcrely — {t}: {r}. Попробуйте бесплатно:', msg0: '{t} бесплатно на Calcrely:', priv: 'Ссылка содержит только введённые вами числа. Мы ничего не сохраняем.',
        recv: 'Этим результатом с вами поделились. Измените числа, чтобы посчитать своё.', eh: 'Добавьте этот калькулятор на свой сайт', ep: 'Бесплатно для школ, вузов, компаний и магазинов. Скопируйте код и вставьте на свою страницу (HTML-блок). Ссылка на Calcrely под калькулятором должна остаться.',
-       ecopy: 'Копировать код', eterms: 'Условия использования', ewall: 'Все готовые виджеты (на английском) →', close: 'Закрыть', by: 'Калькулятор от Calcrely', of: 'от'}
+       ecopy: 'Копировать код', eterms: 'Условия использования', ewall: 'Все готовые виджеты →', close: 'Закрыть', by: 'Калькулятор от Calcrely', of: 'от'}
 };
 function crT(k){ const l = pageLangCode(); return (CR_SH[l] || CR_SH.en)[k]; }
 const CR_SKIP = new Set(['c', 'embed', 'source', 'fbclid', 'gclid']);
@@ -3522,7 +3522,7 @@ function crEmbedModal(calc){
     m.innerHTML = '<div class="cr-box" role="dialog" aria-modal="true" aria-labelledby="crEmbedH"><button type="button" class="cr-x" data-crm="close" aria-label="' + crT('close') + '">×</button>'
       + '<h3 id="crEmbedH">' + crT('eh') + '</h3><p>' + crT('ep') + '</p><textarea id="crEmbedCode" readonly spellcheck="false" dir="ltr"></textarea>'
       + '<div class="cr-mact"><button type="button" class="cr-main" data-crm="copy">' + crT('ecopy') + '</button><a href="terms.html#embed" target="_blank" rel="noopener">' + crT('eterms') + '</a></div>'
-      + '<a class="cr-wall" href="' + (pageLangCode() === 'ar' ? '/ar/widgets.html' : '/widgets.html') + '" target="_blank" rel="noopener">' + crT('ewall') + '</a></div>';
+      + '<a class="cr-wall" href="' + (/^(ar|de|fr|es|pt|ru|zh)$/.test(pageLangCode()) ? '/' + pageLangCode() + '/widgets.html' : '/widgets.html') + '" target="_blank" rel="noopener">' + crT('ewall') + '</a></div>';
     document.body.appendChild(m);
     m.addEventListener('click', e => {
       const a = e.target.closest('[data-crm]');
@@ -8919,7 +8919,7 @@ function emiCalc(){
   setT('emiE', f0(E)); setT('emiI', f0(I0)); setT('emiT', f0(P + I0));
   setT('emiIP', f0(I)); setT('emiSv', f0(Math.max(I0 - I, 0))); setT('emiN', dur(m));
   setT('emiE2', f0(e1 === null ? E : e1));
-  if(body) body.innerHTML = rows.map(w => '<tr><td>' + w[0] + '</td>' + w.slice(1).map(v => '<td dir="ltr">' + f0(v) + '</td>').join('') + '</tr>').join('');
+  if(body) body.innerHTML = rows.map(w => '<tr><td>' + hEsc(w[0]) + '</td>' + w.slice(1).map(v => '<td dir="ltr">' + f0(v) + '</td>').join('') + '</tr>').join('');
 }
 [['emi', emiCalc]].forEach(([p, fn]) => {
   const re = new RegExp('^' + p + '[A-Z0-9]');

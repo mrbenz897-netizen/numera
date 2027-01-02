@@ -16,6 +16,10 @@ GitHub Pages cannot send custom response headers (it ignores `_headers`) and alw
 3. Second rule "No CORS on HTML": when `http.request.uri.path` does not end in `.js`, `.css`, `.woff2`, `.png`,
    `.svg`, `.json`, `.webmanifest` → **Remove** `Access-Control-Allow-Origin`.
 4. Third rule "Font cache": path starts with `/assets/fonts/` → Set `Cache-Control` = `public, max-age=31536000, immutable`.
+5. Fourth rule "Versioned bundles": path starts with `/js/` **and** the query contains `v=` → Set `Cache-Control` =
+   `public, max-age=31536000, immutable`. These files are rebuilt with a new `?v=<content hash>` whenever
+   calculators.js changes (`.github/seo/jsbuild/build.py`), so a stale copy can never be served. Old names stay on the
+   normal GitHub Pages cache (10 min).
 
 Not used on purpose: `X-Frame-Options` / `frame-ancestors` — calculators are embedded on other sites
 through the `?embed=` widgets (widgets.html), and those headers would break every widget.

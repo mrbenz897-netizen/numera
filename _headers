@@ -20,6 +20,11 @@
 /solver/ocr/*
   Cache-Control: public, max-age=2592000
 
+# Split calculator bundles: every page asks for /js/calc-core.js?v=<content hash> and /js/calc/<page>.js?v=<hash>
+# (.github/seo/jsbuild/build.py). A new version always has a new ?v=, so the file may be cached for a year.
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Scripts and styles keep the same name when they change: short cache + revalidate
 /*.js
   Cache-Control: public, max-age=3600, must-revalidate

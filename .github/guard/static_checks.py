@@ -121,6 +121,21 @@ for js in sorted(glob.glob(os.path.join(SITE, '*.js'))):
     r = subprocess.run(['node', '--check', js], capture_output=True, text=True)
     check(r.returncode == 0, 'critical', 'js_syntax', f'{os.path.basename(js)}: {r.stderr.strip()[:200]}')
 
+# 5b) Split calculator bundles (js/calc-core.js + js/calc/*.js) must parse and be rebuilt from the current calculators.js
+for js in sorted(glob.glob(os.path.join(SITE, 'js', '*.js')) + glob.glob(os.path.join(SITE, 'js', 'calc', '*.js'))):
+    r = subprocess.run(['node', '--check', js], capture_output=True, text=True)
+    check(r.returncode == 0, 'critical', 'js_syntax', f'{os.path.relpath(js, SITE)}: {r.stderr.strip()[:200]}')
+_jb = os.path.join(SITE, '.github', 'seo', 'jsbuild', 'build.py')
+if os.path.exists(_jb):
+    r = subprocess.run([sys.executable, _jb, '--check'], capture_output=True, text=True)
+    check(r.returncode == 0, 'critical', 'js_bundles_stale',
+          'js/ bundles are out of date with calculators.js - run python3 .github/seo/jsbuild/build.py: ' + (r.stdout + r.stderr).strip()[-300:])
+
+_ss = os.path.join(SITE, '.github', 'seo', 'split_search_data.py')
+if os.path.exists(_ss):
+    r = subprocess.run([sys.executable, _ss, '--check'], capture_output=True, text=True)
+    check(r.returncode == 0, 'high', 'search_split_stale', 'search-data.js / search-names.js: ' + (r.stdout + r.stderr).strip()[-300:])
+
 # 6) Zakat engine unit tests (59 known answers)
 r = subprocess.run(['node', os.path.join(HERE, 'zakat_unit.js'), os.path.join(SITE, 'calculators.js')], capture_output=True, text=True)
 m = re.search(r'UNIT: (\d+) passed, (\d+) failed', r.stdout)

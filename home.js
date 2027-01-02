@@ -116,6 +116,7 @@
     searchInput.setAttribute('aria-expanded','false');
   }
   searchInput.addEventListener('focus', showResults);
+  document.addEventListener('calcrely:searchnames', () => { if (!searchResults.hidden && searchInput.value.trim()) showResults(); });
   searchInput.addEventListener('input', showResults);
   searchForm.addEventListener('submit', event => {
     event.preventDefault();

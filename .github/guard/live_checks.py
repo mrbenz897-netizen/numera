@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = ['', 'ar/', 'de/', 'fr/', 'es/', 'zh/', 'pt/', 'ru/']
 KEY = ['', 'zakat-calculator.html', 'vat-calculator.html', 'end-of-service-calculator.html',
        'finance-calculators.html', 'percentage-calculator.html', 'gold-calculator.html', 'privacy.html']
-JS = ['calculators.js', 'i18n.js', 'analytics.js', 'search.js', 'search-data.js', 'related.js']
+JS = ['calculators.js', 'js/calc-core.js', 'js/calc/zakat-calculator.js', 'i18n.js', 'analytics.js', 'search.js', 'search-data.js', 'related.js']
 fails, warnings, passed = [], [], 0
 UA = 'CalcrelyGuard/1.0 (+https://github.com/mrbenz897-netizen/numera)'
 
@@ -65,7 +65,7 @@ for name in JS:
     st, body = get(BASE + name)
     check(st == 200, 'critical', 'js_http', f'{name}: HTTP {st}')
     if st == 200:
-        p = os.path.join(tmp, name)
+        p = os.path.join(tmp, name.replace('/', '_'))
         with open(p, 'wb') as f:
             f.write(body)
         r = subprocess.run(['node', '--check', p], capture_output=True, text=True)
@@ -75,6 +75,17 @@ if os.path.isfile(os.path.join(tmp, 'calculators.js')):
     m = re.search(r'UNIT: (\d+) passed, (\d+) failed', r.stdout)
     check(bool(m) and m.group(2) == '0', 'critical', 'zakat_unit',
           'live zakat engine: ' + (m.group(0) if m else (r.stdout[-200:] + r.stderr[-200:]).strip()))
+
+# 2b) the split bundles visitors actually run (core + zakat page file) must pass the same engine tests
+_core, _zk = os.path.join(tmp, 'js_calc-core.js'), os.path.join(tmp, 'js_calc_zakat-calculator.js')
+if os.path.isfile(_core) and os.path.isfile(_zk):
+    _cat = os.path.join(tmp, 'zakat-bundle.js')
+    with open(_cat, 'wb') as f:
+        f.write(open(_core, 'rb').read() + b'\n' + open(_zk, 'rb').read())
+    r = subprocess.run(['node', os.path.join(HERE, 'zakat_unit.js'), _cat], capture_output=True, text=True)
+    m = re.search(r'UNIT: (\d+) passed, (\d+) failed', r.stdout)
+    check(bool(m) and m.group(2) == '0', 'critical', 'zakat_unit_bundle',
+          'live zakat engine (split bundles): ' + (m.group(0) if m else (r.stdout[-200:] + r.stderr[-200:]).strip()))
 
 # 3) robots.txt must not block the site
 st, body = get(BASE + 'robots.txt')
