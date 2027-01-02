@@ -16,7 +16,7 @@
   const ownPage = tool => /PageTitle$/.test(tool.key || '');   // stand-alone page with a guide: wins a tie
   const lang = () => (document.documentElement.lang || 'en');
   const dict = () => (window.I18N && (I18N[lang()] || I18N.en)) || {};
-  const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return d.textContent || ''; };
+  const plain = v => window.calcrelyHtmlText ? window.calcrelyHtmlText(v) : (v == null ? '' : String(v).indexOf('<') === -1 && String(v).indexOf('&') === -1 ? String(v) : (new DOMParser().parseFromString(String(v), 'text/html').documentElement.textContent || ''));
   const t = key => { const d = dict(); const en = (window.I18N && I18N.en) || {}; return plain(d[key] !== undefined ? d[key] : en[key]); };
   const norm = s => String(s || '').toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '')
@@ -153,6 +153,14 @@
   document.addEventListener('click', e => { if(!e.target.closest('.search-wrap')) results.classList.remove('open'); });
   document.addEventListener('numera:languagechange', () => { if(results.classList.contains('open')) render(input.value.trim()); });
   window.NumeraSearch = {fuzzy, suggested, same: SAME};   // shared with the home-page search box (home.js)
+  /* ?q=... opens the search with that text (used by the WebSite SearchAction in the home-page JSON-LD) */
+  try {
+    const q0 = new URLSearchParams(location.search).get('q');
+    if(q0){
+      const go = () => { const box = document.getElementById('searchInput') || input; box.value = q0.slice(0, 100); box.focus(); box.dispatchEvent(new Event('input', {bubbles: true})); };
+      if(document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', go);
+    }
+  } catch(_){}
   document.addEventListener('keydown', e => {
     if(e.key === '/' && document.activeElement !== input && !/^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement.tagName) && !document.getElementById('searchInput')){
       e.preventDefault(); input.focus();
@@ -185,7 +193,7 @@
   const tool = h => all().find(x => x.href === h);
   const read = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v.filter(h => typeof h === 'string' && tool(h)) : []; } catch(_) { return []; } };
   const write = (k, v) => { try { if(v.length) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch(_) {} };
-  const plain = v => { const d = document.createElement('span'); d.innerHTML = v || ''; return (d.textContent || '').trim(); };
+  const plain = v => (window.calcrelyHtmlText ? window.calcrelyHtmlText(v) : (new DOMParser().parseFromString(String(v == null ? '' : v), 'text/html').documentElement.textContent || '')).trim();
   const title = h => { const x = tool(h); if(!x) return h; const D = window.I18N && (I18N[lang()] || I18N.en); return plain(D && D[x.key]) || plain(window.I18N && I18N.en && I18N.en[x.key]) || x.title; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
@@ -201,7 +209,8 @@
   };
   window.CalcrelyMy = api;
 
-  function links(list, cls){ return list.map(h => '<a class="' + cls + '" href="' + esc(window.numeraToolHref && tool(h) ? numeraToolHref(tool(h)) : h) + '">' + esc(title(h)) + '</a>').join(''); }   /* saved/recent tools: English page when the tool is not in this language */
+  const safeHref = h => typeof h === 'string' && /^\/?[a-z0-9][a-z0-9\-\/.]*\.html(#[\w\-]*)?$/i.test(h);   /* saved lists come from localStorage: only plain site pages */
+  function links(list, cls){ return list.filter(safeHref).map(h => '<a class="' + cls + '" href="' + esc(window.numeraToolHref && tool(h) ? numeraToolHref(tool(h)) : h) + '">' + esc(title(h)) + '</a>').join(''); }   /* saved/recent tools: English page when the tool is not in this language */
   function render(){
     const f = api.favs(), r = api.recent().filter(h => !f.includes(h)).slice(0, 5);
     /* menu: top of the "More" drop-down (desktop and mobile) */

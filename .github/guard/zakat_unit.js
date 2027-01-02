@@ -31,6 +31,10 @@ t('U14', 'jewelry = gold, exclude -> 0 taxable gold', () => { const r = run({gol
 t('U15', 'silver counted once: 1000 g x 1.6 = 1600', () => { const r = run({silverG: 1000}); return eq([r.silverValueC, r.assetsC], [160000, 160000]); });
 t('U16', 'gold nisab 85 x 120.43 = 10236.55', () => eq(run({}).nisabC, 1023655));
 t('U17', 'gold21 nisab = 8956.98', () => eq(run({nisabStd: 'gold21'}).nisabC, 895698));
+t('U17h', 'Hanafi gold nisab 87.48 g = 10535.22', () => eq(run({nisabStd: 'goldH'}).nisabC, 1053522));
+t('U17s', 'Hanafi silver nisab 612.36 g = 979.78', () => eq(run({nisabStd: 'silverH'}).nisabC, 97978));
+t('U17b', 'Hanafi gold: 10300 cash is below (majority 85 g would be due)', () => eq([run({cash: 10300, nisabStd: 'goldH'}).status, run({cash: 10300}).status], ['below', 'due']));
+t('U17w', 'Hanafi silver without silver price asks for it', () => run({silverPrice: null, nisabStd: 'silverH'}).warnings.some(w => w.code === 'needNisabSilver'));
 t('U18', 'silver nisab 595 x 1.6 = 952.00', () => eq(run({nisabStd: 'silver'}).nisabC, 95200));
 t('U19', 'EQUAL to nisab (10236.55) -> due, 255.91', () => { const r = run({cash: 10236.55}); return eq([r.status, r.zakatC], ['due', 25591]); });
 t('U20', 'one cent below nisab -> below', () => { const r = run({cash: 10236.54}); return eq([r.status, r.zakatC], ['below', 0]); });

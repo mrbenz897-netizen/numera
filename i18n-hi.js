@@ -1,5 +1,9 @@
 /* Calcrely — hi translations (India pages only; missing keys fall back to English) */
-I18N.hi = {footerAbout:"हमारे बारे में",
+I18N.hi = {nfH1:"पेज नहीं मिला",
+nfDesc:"आप जो पेज ढूँढ रहे हैं वह मौजूद नहीं है या हटा दिया गया है। ऊपर सर्च बॉक्स का इस्तेमाल करें या नीचे हमारे लोकप्रिय कैलकुलेटर चुनें।",
+nfPopular:"लोकप्रिय कैलकुलेटर",
+backBtn:"← सभी कैलकुलेटर पर वापस",
+footerAbout:"हमारे बारे में",
 footerCalcs:"कैलकुलेटर",
 footerContact:"संपर्क",
 footerCopy:"© 2026 Calcrely. सर्वाधिकार सुरक्षित। कैलकुलेटर के नतीजे अनुमान हैं; ज़रूरी फ़ैसलों से पहले इन्हें जाँच लें।",

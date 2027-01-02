@@ -1,3 +1,5 @@
+/* 2 Jan 2027: escape text that is placed into innerHTML (page data-* labels, etc.) */
+const hEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
 const NUMERA_LOCALES = {en:'en-US', ar:'en-US', de:'de-DE', fr:'fr-FR', es:'es-ES', zh:'zh-CN', pt:'pt-BR', ru:'ru-RU', hi:'en-IN'};
@@ -1728,7 +1730,7 @@ function zkParseNumber(raw, opts){
 }
 function zkCents(x){ return Math.round(+(x * 100).toPrecision(15)); }
 /* input: {cash, goldG, karat, gold2G, karat2 (optional second karat), goldPrice, jewelG, jewelRule:'include'|'exclude', silverG, silverPrice, invest, recv, debts,
-           nisabStd:'gold'|'gold21'|'silver'}; numbers >= 0, or null/undefined for an empty field.
+           nisabStd:'gold'|'gold21'|'silver'|'goldH'|'silverH'}   // goldH/silverH = Hanafi weights 87.48 g / 612.36 g (2 Jan 2027); numbers >= 0, or null/undefined for an empty field.
    Prices are per gram in the visitor's currency (24K gold, silver). All money results are integer cents. */
 function zakatEngine(inp){
   inp = inp || {};
@@ -1745,7 +1747,8 @@ function zakatEngine(inp){
   const karat2 = Number(inp.karat2 == null ? 18 : inp.karat2);
   if(ZK_KARATS.indexOf(karat2) < 0) errors.push({field: 'karat2', code: 'invalid'});
   const rule = inp.jewelRule === 'exclude' ? 'exclude' : 'include';
-  const std = ['gold', 'gold21', 'silver'].indexOf(inp.nisabStd) >= 0 ? inp.nisabStd : 'gold';
+  const std = ['gold', 'gold21', 'silver', 'goldH', 'silverH'].indexOf(inp.nisabStd) >= 0 ? inp.nisabStd : 'gold';
+  const isSilver = std === 'silver' || std === 'silverH';
   if(!errors.length && v.jewelG > v.goldG) errors.push({field: 'jewelG', code: 'jewelGtGold'});
   const base = {ok: false, status: 'invalid', errors, warnings, karat, jewelRule: rule, nisabStd: std};
   if(errors.length) return base;
@@ -1755,14 +1758,14 @@ function zakatEngine(inp){
     excludedPureG: rule === 'exclude' ? v.jewelG * karat / 24 : 0,
     goldValueC: null, silverValueC: null, assetsC: null, debtsC: zkCents(v.debts), netC: null, nisabC: null, zakatC: null});
   const needGold = (taxableG > 0 || v.gold2G > 0) && !(v.goldPrice > 0), needSilver = v.silverG > 0 && !(v.silverPrice > 0);
-  const nisabPrice = std === 'silver' ? v.silverPrice : v.goldPrice;
+  const nisabPrice = isSilver ? v.silverPrice : v.goldPrice;
   if(needGold) warnings.push({field: 'goldPrice', code: 'needGoldPrice'});
   if(needSilver) warnings.push({field: 'silverPrice', code: 'needSilverPrice'});
-  if(!(nisabPrice > 0) && !(std === 'silver' ? needSilver : needGold))
-    warnings.push({field: std === 'silver' ? 'silverPrice' : 'goldPrice', code: std === 'silver' ? 'needNisabSilver' : 'needNisabGold'});
+  if(!(nisabPrice > 0) && !(isSilver ? needSilver : needGold))
+    warnings.push({field: isSilver ? 'silverPrice' : 'goldPrice', code: isSilver ? 'needNisabSilver' : 'needNisabGold'});
   if(!needGold) r.goldValueC = zkCents(r.pureGoldG * v.goldPrice);
   if(!needSilver) r.silverValueC = zkCents(v.silverG * v.silverPrice);
-  if(nisabPrice > 0) r.nisabC = zkCents(std === 'silver' ? 595 * nisabPrice : std === 'gold21' ? 85 * 21 * nisabPrice / 24 : 85 * nisabPrice);
+  if(nisabPrice > 0) r.nisabC = zkCents(std === 'silver' ? 595 * nisabPrice : std === 'silverH' ? 612.36 * nisabPrice : std === 'gold21' ? 85 * 21 * nisabPrice / 24 : std === 'goldH' ? 87.48 * nisabPrice : 85 * nisabPrice);
   if(r.goldValueC !== null && r.silverValueC !== null){
     r.assetsC = zkCents(v.cash) + r.goldValueC + r.silverValueC + zkCents(v.invest) + zkCents(v.recv);
     r.netC = r.assetsC - r.debtsC;
@@ -6538,7 +6541,7 @@ function anpCalc(){
   }
   setT('anpPay', fnM(pmt)); const yrsTxt = (n / f).toFixed(n % f ? 2 : 0);
   setT('anpN', n + ' (' + nwNum(+yrsTxt, 2) + ' ' + ($('anpN').dataset.y || 'y') + ')'); setT('anpTotal', fnM(tot)); setT('anpInt', fnM(tint));
-  if(sch){ const h = sch.dataset; sch.innerHTML = '<table class="eng-table"><thead><tr><th>' + h.h1 + '</th><th>' + h.h2 + '</th><th>' + h.h3 + '</th><th>' + h.h4 + '</th></tr></thead><tbody>'
+  if(sch){ const h = sch.dataset; sch.innerHTML = '<table class="eng-table"><thead><tr><th>' + hEsc(h.h1) + '</th><th>' + hEsc(h.h2) + '</th><th>' + hEsc(h.h3) + '</th><th>' + hEsc(h.h4) + '</th></tr></thead><tbody>'
     + rows.slice(0, 100).map(x => '<tr><td>' + x[0] + '</td><td dir="ltr">' + fnM(x[1]) + '</td><td dir="ltr">' + fnM(x[2]) + '</td><td dir="ltr">' + fnM(x[3]) + '</td></tr>').join('') + '</tbody></table>'; }
 }
 function dpmCalc(){
@@ -6737,7 +6740,7 @@ function egtCalc(){
   setT('egtMarg', fnP(N > 0 ? B[B.length - 1].r : 0, 1)); setT('egtNet', fnM((G - SI - tax) / per));
   if(box){
     const d = box.dataset, row = b => '<tr><td dir="ltr">' + fnM(b.lo, 0) + (b.hi === Infinity ? '+' : ' – ' + fnM(b.hi, 0)) + '</td><td dir="ltr">' + fnP(b.r, 1) + '</td><td dir="ltr">' + fnM(b.amt, 0) + '</td><td dir="ltr">' + fnM(b.tax) + '</td></tr>';
-    box.innerHTML = N > 0 ? '<div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>' + d.h1 + '</th><th>' + d.h2 + '</th><th>' + d.h3 + '</th><th>' + d.h4 + '</th></tr></thead><tbody>' + B.map(row).join('') + '</tbody></table></div>' : '';
+    box.innerHTML = N > 0 ? '<div style="overflow-x:auto"><table class="eng-table"><thead><tr><th>' + hEsc(d.h1) + '</th><th>' + hEsc(d.h2) + '</th><th>' + hEsc(d.h3) + '</th><th>' + hEsc(d.h4) + '</th></tr></thead><tbody>' + B.map(row).join('') + '</tbody></table></div>' : '';
   }
 }
 const FDN_M2 = {fed: 4200, kir: 175, sahm: 4200 / 576, m2: 1, ha: 10000, acre: 4046.8564224, ft2: 0.09290304};
@@ -9348,7 +9351,7 @@ function swpCalc(){
   const T = $('swpT');
   if(T){
     const h = (T.dataset.h || 'Year|Withdrawn|Returns|Balance').split('|');
-    T.innerHTML = '<div style="overflow-x:auto"><table class="eng-table"><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+    T.innerHTML = '<div style="overflow-x:auto"><table class="eng-table"><thead><tr>' + h.map(x => '<th>' + hEsc(x) + '</th>').join('') + '</tr></thead><tbody>' +
       r.yr.map(y => '<tr><td>' + y[0] + '</td><td dir="ltr">' + dpF(y[1], d) + '</td><td dir="ltr">' + dpF(y[2], d) + '</td><td dir="ltr">' + dpF(y[3], d) + '</td></tr>').join('') + '</tbody></table></div>';
   }
 }

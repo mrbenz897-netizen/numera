@@ -3,7 +3,67 @@
    instead of bundling all four languages in one file. Saves ~60-80% of
    translation payload on first load. */
 window.I18N = {};
-var SAVE_KEY = 'numera-lang';
+/* Safe HTML helpers (2 Jan 2027): translation strings may hold simple markup (<b>, <a>, <sup>, <bdi>).
+   htmlText() turns markup into plain text without ever rendering it; setSafeHTML() renders only an allowlist
+   of tags/attributes and drops everything else (no on* handlers, no javascript:/data: links). */
+var SAFE_TAGS = {B:1, STRONG:1, I:1, EM:1, SUP:1, SUB:1, A:1, BDI:1, BR:1, SPAN:1, SMALL:1, CODE:1};
+var SAFE_ATTR = {href:1, target:1, rel:1, dir:1, lang:1, 'class':1, title:1, style:1};
+function htmlEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function htmlText(v){
+  var s = v == null ? '' : String(v);
+  if(s.indexOf('<') === -1 && s.indexOf('&') === -1) return s;
+  return new DOMParser().parseFromString(s, 'text/html').documentElement.textContent || '';
+}
+function cleanNode(root){
+  Array.prototype.slice.call(root.childNodes).forEach(function(n){
+    if(n.nodeType === 3) return;
+    if(n.nodeType !== 1){ n.parentNode.removeChild(n); return; }
+    cleanNode(n);
+    if(!SAFE_TAGS[n.tagName]){
+      if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH)$/i.test(n.tagName)){ n.parentNode.removeChild(n); return; }
+      while(n.firstChild) n.parentNode.insertBefore(n.firstChild, n);
+      n.parentNode.removeChild(n); return;
+    }
+    Array.prototype.slice.call(n.attributes).forEach(function(a){
+      var k = a.name.toLowerCase();
+      if(!SAFE_ATTR[k] && k.indexOf('aria-') !== 0){ n.removeAttribute(a.name); return; }
+      if(k === 'href' && /^\s*(javascript|data|vbscript):/i.test(a.value)) n.removeAttribute(a.name);
+      if(k === 'style' && /url\s*\(|expression\s*\(/i.test(a.value)) n.removeAttribute(a.name);
+    });
+    if(n.tagName === 'A' && n.getAttribute('target') === '_blank'){
+      var rel = (n.getAttribute('rel') || '').split(/\s+/);
+      if(rel.indexOf('noopener') === -1) rel.push('noopener');
+      n.setAttribute('rel', rel.join(' ').trim());
+    }
+  });
+}
+function setSafeHTML(el, v){
+  var s = v == null ? '' : String(v);
+  if(s.indexOf('<') === -1 && s.indexOf('&') === -1){ el.textContent = s; return; }
+  var tpl = document.createElement('template');
+  tpl.innerHTML = s;                 /* template content is inert: no scripts run, no images load */
+  cleanNode(tpl.content);
+  el.replaceChildren(tpl.content);
+}
+window.calcrelyHtmlText = htmlText;
+window.calcrelySetSafeHTML = setSafeHTML;
+/* 2 Jan 2027: storage keys renamed numera-* -> calcrely-*. Old values are copied once (then removed);
+   reads still fall back to the old key if the copy could not be written. */
+(function migrateKeys(){
+  try {
+    var ls = window.localStorage, i, k, moves = [];
+    for(i = 0; i < ls.length; i++){ k = ls.key(i); if(k && k.indexOf('numera-') === 0) moves.push(k); }
+    moves.forEach(function(oldK){
+      var newK = 'calcrely-' + oldK.slice(7);
+      if(ls.getItem(newK) === null) ls.setItem(newK, ls.getItem(oldK));
+      if(ls.getItem(newK) !== null) ls.removeItem(oldK);
+    });
+  } catch (_) {}
+})();
+function lsGet(k){
+  try { var v = localStorage.getItem(k); if(v === null && k.indexOf('calcrely-') === 0) v = localStorage.getItem('numera-' + k.slice(9)); return v; } catch (_) { return null; }
+}
+var SAVE_KEY = 'calcrely-lang';
 /* Each language has its own URL: / (English), /ar/, /de/ ... The page language comes from the URL. */
 var SITE_LANGS = ['en','ar','de','fr','es','zh','pt','ru'];
 var PART_LANGS = ['hi'];   /* only on the pages that list it in calcrely-langs (India pages) */
@@ -19,10 +79,11 @@ function langUrl(lang){
   return (lang === 'en' ? '/' : '/' + lang + '/') + file + location.search + location.hash;
 }
 window.numeraLangUrl = langUrl;
+window.calcrelyLangUrl = langUrl;
 /* link to a tool that may not exist in the current language -> fall back to its English page */
 window.numeraToolHref = function(t){ var ls = (t && t.l) || (PART_LANGS.indexOf(PAGE_LANG) !== -1 ? [] : null); return (ls && ls.indexOf(PAGE_LANG) === -1) ? '/' + t.href : t.href; };
 /* ---- Currency (label only, no conversion) ---- */
-var CUR_KEY = 'numera-currency';
+var CUR_KEY = 'calcrely-currency';
 var CUR_LIST = ['USD','EUR','GBP','SAR','AED','EGP','KWD','QAR','BHD','OMR','JOD','IQD','LBP','SYP','YER','SDG','LYD','TND','DZD','MAD','MRU','TRY','INR','PKR','BDT','IDR','MYR','PHP','NGN','KES','ZAR','CNY','JPY','KRW','RUB','UAH','KZT','BRL','MXN','ARS','COP','CLP','PEN','CAD','AUD','NZD','CHF','SEK','NOK','DKK','PLN','CZK','HUF','RON'];
 var CUR_BY_REGION = {US:'USD',SA:'SAR',AE:'AED',EG:'EGP',KW:'KWD',QA:'QAR',BH:'BHD',OM:'OMR',JO:'JOD',IQ:'IQD',LB:'LBP',SY:'SYP',YE:'YER',SD:'SDG',LY:'LYD',TN:'TND',DZ:'DZD',MA:'MAD',MR:'MRU',TR:'TRY',IN:'INR',PK:'PKR',BD:'BDT',ID:'IDR',MY:'MYR',PH:'PHP',NG:'NGN',KE:'KES',ZA:'ZAR',CN:'CNY',JP:'JPY',KR:'KRW',RU:'RUB',UA:'UAH',KZ:'KZT',BR:'BRL',MX:'MXN',AR:'ARS',CO:'COP',CL:'CLP',PE:'PEN',CA:'CAD',AU:'AUD',NZ:'NZD',CH:'CHF',SE:'SEK',NO:'NOK',DK:'DKK',PL:'PLN',CZ:'CZK',HU:'HUF',RO:'RON',GB:'GBP',
   DE:'EUR',FR:'EUR',ES:'EUR',PT:'EUR',IT:'EUR',NL:'EUR',BE:'EUR',AT:'EUR',IE:'EUR',FI:'EUR',GR:'EUR',LU:'EUR',SK:'EUR',SI:'EUR',EE:'EUR',LV:'EUR',LT:'EUR',CY:'EUR',MT:'EUR',HR:'EUR'};
@@ -69,7 +130,7 @@ var CURRENT_CUR = null;
 function numeraCurrency(){
   if(CURRENT_CUR) return CURRENT_CUR;
   var c = null;
-  try { c = localStorage.getItem(CUR_SAVE_KEY); } catch (_) {}
+  c = lsGet(CUR_SAVE_KEY);
   if(!c || CUR_LIST.indexOf(c) === -1) c = defaultCurrency();
   if(CUR_LIST.indexOf(c) === -1) c = 'USD';
   CURRENT_CUR = c;
@@ -86,12 +147,14 @@ function numeraCurLabel(lang){
 function fillCurrencySelect(lang){
   var sel = document.getElementById('curSel');
   if(!sel) return;
-  var cur = numeraCurrency(), html = '';
+  var cur = numeraCurrency();
+  while (sel.firstChild) sel.removeChild(sel.firstChild);
   CUR_LIST.forEach(function(code){
-    var n = curName(code, lang);
-    html += '<option value="' + code + '"' + (code === cur ? ' selected' : '') + '>' + code + (n && n !== code ? ' — ' + n.replace(/</g, '&lt;') : '') + '</option>';
+    var n = curName(code, lang), o = document.createElement('option');
+    o.value = code; o.textContent = code + (n && n !== code ? ' — ' + n : '');
+    if (code === cur) o.selected = true;
+    sel.appendChild(o);
   });
-  sel.innerHTML = html;
   sel.value = cur;
   if(!sel.dataset.bound){
     sel.dataset.bound = '1';
@@ -115,10 +178,10 @@ function applyLang(lang){
   const en = I18N.en || {};
   const curLbl = numeraCurLabel(lang);
   const val = k => { const v = (dict[k] !== undefined ? dict[k] : en[k]); return (typeof v === 'string' && v.indexOf('{cur}') !== -1) ? v.split('{cur}').join(curLbl) : v; };
-  const plain = v => { const d = document.createElement('span'); d.innerHTML = v; return d.textContent; };
+  const plain = htmlText;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const v = val(el.dataset.i18n);
-    if(v !== undefined) el.innerHTML = v;
+    if(v !== undefined) setSafeHTML(el, v);
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const v = val(el.dataset.i18nPh);
@@ -245,7 +308,7 @@ if(document.readyState === 'loading'){
     var b = document.createElement('button'); b.type = 'button'; b.className = cls;
     var label = L[lang] || L.en;
     b.setAttribute('aria-pressed', String(current() === 'dark'));
-    if (withText) b.innerHTML = MOON + SUN + '<span class="theme-text">' + label + '</span><span class="theme-switch" aria-hidden="true"></span>';
+    if (withText) b.innerHTML = MOON + SUN + '<span class="theme-text">' + htmlEsc(label) + '</span><span class="theme-switch" aria-hidden="true"></span>';
     else { b.innerHTML = MOON + SUN; b.setAttribute('aria-label', label); b.title = label; }
     b.addEventListener('click', function () { set(current() === 'dark' ? 'light' : 'dark', true); });
     return b;
@@ -274,10 +337,11 @@ if(document.readyState === 'loading'){
     if (/bot|crawl|spider|slurp|lighthouse|inspectiontool|headless|preview/i.test(navigator.userAgent || '')) return;
     if (window.self !== window.top) return;
     var saved = null, hidden = null;
-    try { saved = localStorage.getItem(SAVE_KEY); hidden = localStorage.getItem('numera-lang-hint'); } catch (_) {}
+    saved = lsGet(SAVE_KEY); hidden = lsGet('calcrely-lang-hint');
     var path = location.pathname;
     if (saved && saved !== 'en' && SITE_LANGS.indexOf(saved) !== -1 && PAGE_LANG === 'en' &&
-        (path === '/' || path === '/index.html') && !/[?&]lang=en\b/.test(location.search)) {
+        (path === '/' || path === '/index.html') && !/[?&]lang=en\b/.test(location.search) &&
+        !(document.referrer && document.referrer.indexOf(location.origin + '/') === 0)) {   /* a click on our own English link stays in English */
       location.replace('/' + saved + '/' + location.search + location.hash); return;
     }
     var want = saved;
@@ -322,7 +386,7 @@ if(document.readyState === 'loading'){
       a.addEventListener('click', function(){ try { localStorage.setItem(SAVE_KEY, want); } catch (_) {} });
       var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', '×');
       x.addEventListener('click', function(){
-        try { localStorage.setItem('numera-lang-hint', saved ? saved + ':' + PAGE_LANG : '1'); } catch (_) {}
+        try { localStorage.setItem('calcrely-lang-hint', saved ? saved + ':' + PAGE_LANG : '1'); } catch (_) {}
         bar.remove();
       });
       bar.appendChild(tx); bar.appendChild(a); bar.appendChild(x);

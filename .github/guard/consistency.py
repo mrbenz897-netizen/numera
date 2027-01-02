@@ -147,6 +147,7 @@ report(norelall, 'medium', 'no_seeall', 'tool pages have no «all calculators in
 cnt_bad, dup_bad, total_bad = [], [], []
 for l in LANGS:
     if (l, 'index.html') not in pages: continue
+    if l == 'hi': continue   # hi/ is a partial language (India pages only): its home lists those pages, no category hubs
     home = pages[(l, 'index.html')]
     total = 0
     for hub in HUBS:

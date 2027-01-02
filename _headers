@@ -1,56 +1,32 @@
-# Security headers for Calcrely
-# Applied to all text content
+# Calcrely response headers.
+# NOTE: GitHub Pages (current host) ignores this file. It is used as-is by Cloudflare Pages / Netlify,
+# No X-Frame-Options / frame-ancestors: every calculator can be embedded on other sites (?embed= widgets).
+# The same values are set for the live site with Cloudflare rules (see .github/seo/cloudflare-headers.md).
 
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
-  X-XSS-Protection: 1; mode=block
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), geolocation=(), payment=(), usb=(), interest-cohort=(), microphone=(self)
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https://api.gold-api.com https://open.er-api.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://pagead2.googlesyndication.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; media-src 'self' blob:; manifest-src 'self'
 
-# Long-cache static assets (content-hashed not used here, but CSS/JS are stable)
-/styles.css
+# Only files whose name never changes content may be immutable (fonts, icons).
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/icons/*
+  Cache-Control: public, max-age=2592000
+/solver/ocr/*
+  Cache-Control: public, max-age=2592000
 
-/calculators.js
-  Cache-Control: public, max-age=31536000, immutable
+# Scripts and styles keep the same name when they change: short cache + revalidate
+/*.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/*.css
+  Cache-Control: public, max-age=3600, must-revalidate
 
-/i18n.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/search-index.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/search.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/related.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-en.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-ar.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-de.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-fr.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-es.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-zh.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-pt.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/i18n-ru.js
-  Cache-Control: public, max-age=31536000, immutable
-
-# HTML pages - revalidate
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

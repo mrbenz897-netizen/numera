@@ -4,9 +4,9 @@
   const currentLanguage = () => I18N[document.documentElement.lang] ? document.documentElement.lang : 'en';
   const copy = key => (I18N[currentLanguage()] && I18N[currentLanguage()][key]) || (I18N.en && I18N.en[key]) || '';
   const plainText = value => {
-    const node = document.createElement('span');
-    node.innerHTML = value || '';
-    return node.textContent || '';
+    const s = value == null ? '' : String(value);
+    if (s.indexOf('<') === -1 && s.indexOf('&') === -1) return s;
+    return new DOMParser().parseFromString(s, 'text/html').documentElement.textContent || '';
   };
   const normalize = text => String(text || '').toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '')

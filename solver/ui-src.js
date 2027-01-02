@@ -113,7 +113,7 @@
     if (r.trig) h += '<p class="aims-tip">' + esc(t(r.deg === false ? 'trigRad' : 'trigDeg')) + '</p>';
     var tl = toolFor(r, raw); if (tl) h += toolLink(tl);
     h += '</div>';
-    out.innerHTML = h; out.hidden = false; status('');
+    safeSet(out, h); out.hidden = false; status('');
     out.querySelectorAll('.aims-copy').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = r.answers[+b.getAttribute('data-i')].copy;
@@ -134,7 +134,7 @@
       h += '<li><span class="aims-k">' + esc(lab) + '</span><span class="aims-v"><bdi dir="' + (x[2] === 'mode' ? 'auto' : 'ltr') + '">' + esc(shown) + '</bdi></span></li>';
     });
     h += '</ul><p class="aims-tool"><a class="aims-fill-go" href="' + esc(window.AIMSFILL.href(fx, LANG)) + '">' + esc(t('f_open')) + '</a></p><p class="aims-tip">' + esc(t('f_note')) + '</p></div>';
-    out.innerHTML = h; out.hidden = false; status('');
+    safeSet(out, h); out.hidden = false; status('');
     try { if (typeof window.gtag === 'function') window.gtag('event', 'smart_fill', { calculator: fx.kind, site_language: LANG }); } catch (e) { }
   }
   function solve() {
@@ -155,6 +155,21 @@
     b.addEventListener('click', function () { q.value = b.getAttribute('data-ex'); solve(); });
   });
 
+  /* 2 Jan 2027: answers are built as HTML; render only an allowlist of tags/attributes (defence in depth) */
+  var OK_TAG = { DIV: 1, P: 1, UL: 1, OL: 1, LI: 1, SPAN: 1, I: 1, B: 1, EM: 1, STRONG: 1, SUP: 1, SUB: 1, BR: 1, BDI: 1, DETAILS: 1, SUMMARY: 1, A: 1, BUTTON: 1, SMALL: 1, CODE: 1 };
+  function clean(root) {
+    Array.prototype.slice.call(root.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) return;
+      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|IMG|LINK|META)$/i.test(n.tagName)) { n.parentNode.removeChild(n); return; }
+      clean(n);
+      if (!OK_TAG[n.tagName]) { while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.parentNode.removeChild(n); return; }
+      Array.prototype.slice.call(n.attributes).forEach(function (a) {
+        var k = a.name.toLowerCase();
+        if (!/^(class|dir|href|role|type|open|title|lang|target|rel|data-[\w-]+|aria-[\w-]+)$/.test(k) || (k === 'href' && /^\s*(javascript|data|vbscript):/i.test(a.value))) n.removeAttribute(a.name);
+      });
+    });
+  }
+  function safeSet(el, html) { var tp = document.createElement('template'); tp.innerHTML = html; clean(tp.content); el.replaceChildren(tp.content); }
   /* ---------- photo: on-device OCR (tesseract.js, self-hosted) ---------- */
   var ocrW = null;
   function loadScript(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -196,17 +211,22 @@
     s = s.replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1 × ');
     return s.trim();
   }
+  var MAX_BYTES = 15 * 1024 * 1024, MAX_PX = 40e6;   // 2 Jan 2027: refuse huge files before decoding them
   function ocr(fileObj) {
     if (!fileObj) return;
+    if (fileObj.type && !/^image\//.test(fileObj.type)) { status(t('st_ocr_type'), 'bad'); return; }
+    if (fileObj.size > MAX_BYTES) { status(t('st_ocr_big'), 'bad'); return; }
     status(t('st_ocr_load'), 'busy');
     var img = new Image(), url = URL.createObjectURL(fileObj);
     img.onload = function () {
-      var canvas = prep(img); URL.revokeObjectURL(url);
+      URL.revokeObjectURL(url);
+      if ((img.naturalWidth || img.width) * (img.naturalHeight || img.height) > MAX_PX) { status(t('st_ocr_big'), 'bad'); return; }
+      var canvas = prep(img);
       var p = window.Tesseract ? Promise.resolve() : loadScript(BASE + 'ocr/tesseract.min.js?v=' + VER);
       p.then(function () {
         if (ocrW) return ocrW;
         return (ocrW = window.Tesseract.createWorker('eng', 1, {
-          workerPath: BASE + 'ocr/worker.min.js?v=' + VER, corePath: BASE + 'ocr/', langPath: BASE + 'ocr/', gzip: true, cacheMethod: 'none',   // no IndexedDB copy: the browser's normal file cache is enough (privacy page lists every stored item)
+          workerPath: BASE + 'ocr/worker.min.js?v=' + VER, corePath: BASE + 'ocr/', langPath: BASE + 'ocr/', gzip: true, cacheMethod: 'write', cachePath: 'calcrely-ocr-' + VER,   // 2 Jan 2027: keep the unpacked model in IndexedDB so it is downloaded once, not revalidated every visit (listed on the privacy page)
           logger: function (m) { if (m && m.status === 'recognizing text') status(t('st_ocr', { p: Math.round((m.progress || 0) * 100) }), 'busy'); }
         }).then(function (w) { return w.setParameters({ tessedit_pageseg_mode: '6', tessedit_char_whitelist: '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ+-=()[]./*%^,:<>×÷√²³π ' }).then(function () { return w; }); }));
       }).then(function (w) {
@@ -220,7 +240,7 @@
         boot();
       }).catch(function () { ocrW = null; status(t('st_ocr_fail'), 'bad'); });
     };
-    img.onerror = function () { status(t('st_ocr_fail'), 'bad'); };
+    img.onerror = function () { URL.revokeObjectURL(url); status(t('st_ocr_fail'), 'bad'); };
     img.src = url;
   }
   cam.addEventListener('click', function () { file.click(); });

@@ -56,7 +56,7 @@
 
   function siteLang() {
     var l = (document.documentElement && document.documentElement.lang) || '';
-    if (!l) { try { l = localStorage.getItem('numera-lang') || ''; } catch (e) {} }
+    if (!l) { try { l = localStorage.getItem('calcrely-lang') || localStorage.getItem('numera-lang') || ''; } catch (e) {} }
     return (l || 'en').slice(0, 5);
   }
 
